@@ -3,7 +3,7 @@
   "roadmapId": 485724,
   "title": "Microsoft Copilot app on iOS: open the app with the Action button or Siri",
   "status": "verified-with-gaps",
-  "date": "2026-12-22",
+  "date": "2026-12-29",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 42,
-    "confirmed": 41,
+    "claims": 48,
+    "confirmed": 47,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The launch methods, roadmap details, licensing model and Siri controls are supported, including the updated Copilot overview. Minor corrections remain: include the omitted Intune section heading, cite the app PIN reference, and remove the PIN-specific checklist instruction whose control has no table row.",
+  "summary": "The launch methods, roadmap details, licensing background and Siri restrictions are supported. Minor corrections should complete the Intune path's section heading, cite the app PIN reference and remove the PIN-specific checklist check that has no controls-table row.",
   "claims": [
     {
       "n": 1,
@@ -37,17 +37,6 @@
     },
     {
       "n": 2,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The item lists Microsoft 365 app and Microsoft Copilot (Microsoft 365) as its products.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft 365 app\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -58,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is May CY2025.",
@@ -69,21 +58,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
+      "n": 4,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -91,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "iOS is the only platform listed on the roadmap item.",
@@ -102,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed, without an assertion that other clouds are unavailable.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed, without an assertion excluding other clouds.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -113,10 +91,43 @@
       "fix": null
     },
     {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft 365 app and Microsoft Copilot (Microsoft 365) as products.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365 app\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 9,
-      "where": "summary; What's changing; Scope",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-11T23:15:28.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-11T23:15:28\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; summary; Scope",
       "type": "behaviour",
-      "claim": "Long-pressing the device's Action button can launch the Copilot app on iOS.",
+      "claim": "Long-pressing the device's Action button can open the Copilot app on iOS.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "You can now launch the Microsoft 365 Copilot app on iOS by long pressing the device's Action button or by asking Siri.",
@@ -124,8 +135,8 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing",
+      "n": 11,
+      "where": "What's changing; summary",
       "type": "behaviour",
       "claim": "Microsoft suggests saying 'Hey Siri, open Copilot' to launch the app.",
       "status": "supported",
@@ -135,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "What's changing; Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "After launching the app, the user can begin chatting as usual.",
@@ -146,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Microsoft describes the faster, hands-free access as maintaining device security controls.",
+      "claim": "The release notes say the update maintains device security controls, without naming them in the feature entry.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "This update enables faster, hands-free access while maintaining device security controls.",
@@ -157,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "What's changing; title",
       "type": "behaviour",
-      "claim": "The Microsoft 365 Copilot app is now called Microsoft Copilot.",
+      "claim": "Learn now calls the Microsoft 365 Copilot app Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
       "quote": "The Microsoft 365 Copilot app is now called Microsoft Copilot.",
@@ -168,54 +179,65 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "What's changing",
       "type": "date",
-      "claim": "The release notes list the launch feature under July 01, 2026, later than the roadmap target.",
+      "claim": "The release notes include this feature in the July 01, 2026 entry, later than the roadmap target.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "## July 01, 2026\nQuickly launch the Microsoft 365 Copilot app on your iOS device\nRoadmap ID: 485724",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "User-opt-in describes the optional launch methods rather than an administrator enabling a new service.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"Siri\" \"policy\"; \"Copilot\" \"Siri\" \"Graph\". Read release-notes launch instructions, configure-copilot-admin-center and Intune configure-microsoft-365-mobile; found user-triggered launch methods and no shortcut-specific admin enablement switch.",
+      "quote": "## July 01, 2026\nUpdates released between June 17, 2026, and July 01, 2026.\nQuickly launch the Microsoft 365 Copilot app on your iOS device",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "controls[1].ui and controls[1].api; Why it matters; Governance controls",
+      "where": "What's changing",
       "type": "absence",
-      "claim": "No Copilot-specific admin UI setting or API for disabling these two launch shortcuts is documented as of December 2026.",
+      "claim": "No Message Center post was supplied for this item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Copilot iOS Action button Siri admin disable policy app configuration shortcut license price; \"Copilot\" \"Siri\" \"Graph\". Read configure-copilot-admin-center, configure-microsoft-365-mobile and the feature release notes; no shortcut-specific control found.",
+      "quote": "Searched: supplied pre-check and roadmap record for a Message Center post; neither supplies one.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "The sources do not describe changed behavior for users who continue opening the app from the home screen.",
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "User-opt-in describes the optional launch methods: users choose to press the button or ask Siri.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"Siri\" \"policy\". Read the release-notes entry for 485724 and copilot-app-overview; the entry adds Action button and Siri launch, with no change stated to continued home-screen launch.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Long press the Action button on your iOS device to open Copilot.\nSay \"Hey Siri, open Copilot\" to launch the app using voice.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "Risk assessment: Data exposure",
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No reviewed source says existing behaviour changes for users who continue opening the app from the home screen.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Siri Action button disable policy Graph app configuration'; read release-notes feature entry, copilot-app-overview and configure-copilot-admin-center. No replacement of home-screen launch is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1]; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No shortcut-specific Copilot admin UI setting or API to disable Action button or Siri launch is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Siri Action button disable policy Graph app configuration'; read configure-copilot-admin-center, configure-microsoft-365-mobile and the release-notes entry. No shortcut-specific UI switch, Graph property or app configuration key was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Data entered in the personal account experience does not flow into the work or school experience.",
+      "claim": "Data entered in the app's personal account experience does not flow into its work or school experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
       "quote": "Data entered in the Microsoft account (personal) experience does not flow into the Microsoft Entra ID (work or school) experience",
@@ -223,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "Risk assessment: Data exposure",
+      "n": 21,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Data entered in the work or school experience does not flow into the personal experience.",
+      "claim": "Data entered in the app's work or school experience does not flow into its personal account experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
       "quote": "data entered in the Microsoft Entra ID (work or school) experience does not flow into the Microsoft account (personal) experience.",
@@ -234,21 +256,21 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "Microsoft does not specify shortcut-specific handling of an app protection PIN or a locked device in the launch documentation checked.",
+      "claim": "The reviewed Microsoft documentation does not explain the shortcuts' particular interaction with an Intune app PIN or a locked device.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot\" \"Siri\" \"locked\" \"PIN\". Read the launch release notes, Intune protected apps and iOS app protection access requirements; general PIN and Siri restrictions are documented, but no shortcut-specific PIN or locked-device enforcement explanation was found.",
+      "quote": "Searched: 'Copilot Siri Intune PIN locked'; read the release-notes entry, protected-apps core settings and iOS access-requirement search excerpts. General PIN protection is documented, but shortcut-specific lock/PIN interaction is not explained.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "controls[0].governs and note; summary; Risk assessment; Governance controls",
+      "n": 23,
+      "where": "controls[0].note; Risk assessment; Governance controls",
       "type": "applicability",
-      "claim": "Block Siri restricts access to Siri generally, rather than only Siri's Copilot launch route.",
+      "claim": "Intune Block Siri blocks access to Siri generally, rather than only Siri's route into Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/templates/ref-device-restrictions-apple",
       "quote": "Block Siri: Yes blocks access to Siri.",
@@ -256,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Risk assessment: Security & identity; Governance guidance; Governance controls",
+      "n": 24,
+      "where": "Risk assessment; Governance guidance: Before rollout; Governance controls",
       "type": "applicability",
-      "claim": "Block Siri while device is locked restricts Siri access on locked devices.",
+      "claim": "Block Siri while device is locked prevents Siri access on locked devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/templates/ref-device-restrictions-apple",
       "quote": "Block Siri while device is locked: Yes prevents access to Siri when devices are locked.",
@@ -267,43 +289,186 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Siri settings are under the iOS/iPadOS section labeled All enrollment types.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/templates/ref-device-restrictions-apple",
-      "quote": "## Built-in Apps\n::: zone pivot=\"ios-ipados\"\n### Settings apply to: All enrollment types\n- Block Siri",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The printed Microsoft Intune admin center path leads to Built-in Apps > Block Siri.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/device-configuration/templates/ref-device-restrictions-apple",
-      "quote": "## Built-in Apps\n### Settings apply to: All enrollment types\nBlock Siri: Yes blocks access to Siri.",
-      "severity": "minor",
-      "fix": "In both copies, use 'Devices > Manage devices > Configuration > Create > New policy > iOS/iPadOS > Templates > Device restrictions > Create > Configuration settings > Built-in Apps > Settings apply to: All enrollment types > Block Siri'. Earlier steps are supported by the already-cited https://learn.microsoft.com/intune/device-configuration/templates/configure-device-restrictions; the pre-check's missing words are not incorrect navigation."
-    },
-    {
       "n": 25,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "PATCH /v1.0/deviceManagement/deviceConfigurations/{deviceConfigurationId} updates an iosGeneralDeviceConfiguration.",
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The described change launches the app; Microsoft describes user-started interactions rather than new autonomous actions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-iosgeneraldeviceconfiguration-update?view=graph-rest-1.0",
-      "quote": "PATCH https://graph.microsoft.com/v1.0/deviceManagement/deviceConfigurations/{deviceConfigurationId}",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Say \"Hey Siri, open Copilot\" to launch the app using voice.\nBegin chatting or issuing commands immediately after launch.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft's feature description describes no new data access, only faster launch followed by interaction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "This change reduces the steps needed to start Copilot, improving user efficiency and supporting accessibility through voice commands.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The release notes link to Microsoft's support article about adding the Copilot action button.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "[Add a Microsoft 365 Copilot widget and action button on iOS devices](https://support.microsoft.com/Microsoft-365-Copilot/add-a-microsoft-365-copilot-widget-and-action-button-on-ios-devices)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The release notes link to Microsoft's support article about using Siri with the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "[Use Siri with the Microsoft 365 Copilot mobile app](https://support.microsoft.com/Microsoft-365-Copilot/use-siri-with-the-microsoft-365-copilot-mobile-app)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.model; rationale: cost; Cost and licensing",
+      "type": "licensing",
+      "claim": "Included is the licensing model for this new launch option inside the already licensed app, not an assertion that all Copilot capabilities are included.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
+      "quote": "The app features available for work or school experiences depend on the Microsoft 365 license(s) assigned to the user. Users with a Copilot license get the full Microsoft Copilot app experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "availability",
+      "claim": "Copilot Chat (Basic) is accessible through the Microsoft Copilot app on web, desktop and mobile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You can access Copilot Chat (Basic) through:\n- copilot.cloud.microsoft\n- Microsoft Copilot app (web, desktop, mobile)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The work or school app features available depend on the Microsoft 365 licences assigned to the user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
+      "quote": "The app features available for work or school experiences depend on the Microsoft 365 license(s) assigned to the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Users with a Copilot licence get the full Microsoft Copilot app experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
+      "quote": "Users with a Copilot license get the full Microsoft Copilot app experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to the Action button or Siri launch shortcut is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Siri Action button license price meter PIN lock'; read copilot-app-overview, copilot-overview, release-notes entry and licensing search results. They describe product entitlements, not a shortcut-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Meter; front matter: cost; rationale: cost",
+      "type": "absence",
+      "claim": "No shortcut-specific meter or charge is published; the cost assessment therefore covers known indirect work.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Siri Action button license price meter PIN lock'; read release-notes entry, copilot-overview, copilot-app-overview and licensing/metering search excerpts. No meter or charge for launching with these shortcuts was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Indirect; Governance controls",
+      "type": "licensing",
+      "claim": "The Microsoft Graph API for Intune requires an active Intune licence for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-iosgeneraldeviceconfiguration-update?view=graph-rest-1.0",
+      "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Admin roles",
+      "type": "record",
+      "claim": "The roadmap item names no admin role for the feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"description\": \"Press the Action button or ask Siri to launch Copilot on your iOS device.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: Admin roles",
+      "type": "record",
+      "claim": "The roadmap item names no prerequisite for the feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"description\": \"Press the Action button or ask Siri to launch Copilot on your iOS device.\", \"moreInfoLink\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Microsoft Intune admin center path reaches Built-in Apps > Block Siri.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/templates/ref-device-restrictions-apple",
+      "quote": "## Built-in Apps\n### Settings apply to: All enrollment types\nBlock Siri: Yes blocks access to Siri.",
+      "severity": "minor",
+      "fix": "In both path copies use 'Devices > Manage devices > Configuration > Create > New policy > iOS/iPadOS > Templates > Device restrictions > Create > Configuration settings > Built-in Apps > Settings apply to: All enrollment types > Block Siri'. Earlier steps are supported by the already-cited https://learn.microsoft.com/intune/device-configuration/templates/configure-device-restrictions; the pre-check's missing words are not incorrect navigation."
+    },
+    {
+      "n": 40,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /v1.0/deviceManagement/deviceConfigurations/{deviceConfigurationId} updates an iosGeneralDeviceConfiguration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-iosgeneraldeviceconfiguration-update?view=graph-rest-1.0",
+      "quote": "Update the properties of a iosGeneralDeviceConfiguration object.\nPATCH https://graph.microsoft.com/v1.0/deviceManagement/deviceConfigurations/{deviceConfigurationId}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "The v1.0 update request supports siriBlocked to block Siri.",
+      "claim": "The request-body property siriBlocked sets whether Siri is blocked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-iosgeneraldeviceconfiguration-update?view=graph-rest-1.0",
       "quote": "| siriBlocked | Boolean | Indicates whether or not to block the user from using Siri. |",
@@ -311,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 42,
       "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "The v1.0 update request supports siriBlockedWhenLocked to block Siri on locked devices.",
+      "claim": "The request-body property siriBlockedWhenLocked sets whether Siri is blocked while the device is locked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-iosgeneraldeviceconfiguration-update?view=graph-rest-1.0",
       "quote": "| siriBlockedWhenLocked | Boolean | Indicates whether or not to block the user from using Siri when locked. |",
@@ -322,10 +487,21 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 43,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The Siri restrictions appear under the iOS/iPadOS settings heading All enrollment types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/templates/ref-device-restrictions-apple",
+      "quote": "::: zone pivot=\"ios-ipados\"\n### Settings apply to: All enrollment types\nBlock Siri: Yes blocks access to Siri.\nBlock Siri while device is locked: Yes prevents access to Siri when devices are locked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
       "where": "controls[0].scope; Governance controls; Scope: Admin roles",
       "type": "applicability",
-      "claim": "The device restrictions profile can be assigned to users or groups.",
+      "claim": "The Siri restriction is an Intune device configuration profile setting assignable to users or groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-device-restrictions",
       "quote": "In Assignments, select the users or groups that will receive your profile.",
@@ -333,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 45,
       "where": "Governance controls",
       "type": "command",
       "claim": "The Graph update operation requires DeviceManagementConfiguration.ReadWrite.All.",
@@ -344,118 +520,30 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Cost and licensing: Indirect; Governance controls",
-      "type": "licensing",
-      "claim": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfig-iosgeneraldeviceconfiguration-update?view=graph-rest-1.0",
-      "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The included licensing model rests on Copilot Chat (Basic) being included with eligible Microsoft 365 licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Copilot Chat (Basic) is accessible through the Microsoft Copilot app on web, desktop and mobile.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "You can access Copilot Chat (Basic) through:\n- copilot.cloud.microsoft\n- Microsoft Copilot app (web, desktop, mobile)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Available work or school app features depend on the Microsoft 365 licenses assigned to the user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
-      "quote": "The app features available for work or school experiences depend on the Microsoft 365 license(s) assigned to the user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Users with a Copilot license get the full Microsoft Copilot app experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
-      "quote": "Users with a Copilot license get the full Microsoft Copilot app experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: licensing.notes and cost; Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No license, meter or charge specific to these launch shortcuts is published in the documentation checked.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"Action button\" \"license\"; \"Copilot\" \"Siri\" \"price\" \"charge\". Read copilot-overview, copilot-app-overview and the launch release notes; product licensing is stated, but no shortcut-specific entitlement, meter or charge was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Governance controls",
+      "n": 46,
+      "where": "Governance controls; controls[1].note",
       "type": "behaviour",
-      "claim": "The cited admin settings page lists Search, Chat, Agents, Pages and Notebooks, Create, and the Windows Copilot key, not these iOS launch shortcuts.",
+      "claim": "The Copilot admin settings page lists Search, Chat, Agents, Pages and Notebooks, Create and the Windows Copilot key as app features admins can control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-      "quote": "Configure the Microsoft Copilot app experience\nSearch\nChat\nAgents\nPages and Notebooks\nCreate\nCopilot key",
+      "quote": "## Configure the Microsoft Copilot app experience\nSearch\nChat\nAgents\nPages and Notebooks\nCreate\nCopilot key",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The release notes link to Microsoft's support article about adding the Copilot action button on iOS.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Add a Microsoft 365 Copilot widget and action button on iOS devices",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The release notes link to Microsoft's support article about using Siri with the mobile app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Use Siri with the Microsoft 365 Copilot mobile app",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "n": 47,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout; Open questions",
       "type": "applicability",
-      "claim": "The Copilot iOS app supports Intune app protection requirements, including an app PIN.",
+      "claim": "The Copilot iOS app supports Intune app protection access requirements, including an app PIN.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios#access-requirements",
       "quote": "PIN for access | Select Require to require a PIN to use this app. The user is prompted to set up this PIN the first time they run the app in a work or school context.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios#access-requirements to sources for the app PIN background. The already-cited protected apps page lists Microsoft Copilot on iOS as supporting core app protection settings; neither reference establishes shortcut-specific PIN behavior."
+      "fix": "Add https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios#access-requirements to sources for the app PIN background. The already-cited protected apps page lists Microsoft Copilot on iOS as supporting core app protection settings, including access requirements; neither reference explains shortcut-specific PIN interaction."
     },
     {
-      "n": 40,
-      "where": "Governance guidance: Before rollout",
+      "n": 48,
+      "where": "Governance guidance: Before rollout; Governance controls",
       "type": "consistency",
       "claim": "Every control the governance checklist asks the reader to check appears in the controls table.",
       "status": "contradicted",
@@ -463,32 +551,10 @@
       "quote": "Test on a managed iPhone whether a Siri or Action button launch still asks for the Copilot app's Intune app protection PIN. Controls table: Siri device restriction; Copilot shortcut-specific setting.",
       "severity": "minor",
       "fix": "Replace the PIN-specific Before rollout testing bullet with 'Test the Siri and Action button launch methods on a managed iPhone before approving the shortcuts.' This removes the checklist control absent from the table without adding a row."
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "The launch change describes no new data access.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Copilot iOS Action button Siri admin disable policy app configuration shortcut license price. Read the release-notes entry for 485724 and copilot-app-overview; the change describes opening the app and beginning chat, not a new data-access capability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft describes no autonomous action introduced by these user-triggered launch shortcuts.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"Siri\" \"policy\". Read the release-notes entry for 485724: users long press or ask Siri to open the app, then begin chatting or issuing commands; no autonomous action is described for this launch change.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-22T11:05:41.727Z",
+    "at": "2026-12-29T12:45:50.279Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -593,6 +659,12 @@
     },
     {
       "date": "2026-12-11",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-22",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

@@ -3,7 +3,7 @@
   "roadmapId": 583106,
   "title": "Copilot in SharePoint: built-in design skill applied to HTML reports and dashboards by default",
   "status": "verified",
-  "date": "2026-12-22",
+  "date": "2026-12-29",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,98 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 54,
-    "confirmed": 54,
+    "claims": 58,
+    "confirmed": 58,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing matches the roadmap's planned automatic design change and January 2027 target. Microsoft's documentation supports the licensing, site-skill controls and Restricted Content Discovery guidance; no actionable inaccuracies were found.",
+  "summary": "The briefing passes: its planned behaviour, default and rollout scope match the roadmap. Microsoft documentation supports the licensing distinction, site-skill controls and Restricted Content Discovery paths and command; targeted searches found no documentation contradicting the stated gaps.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Why it matters; Governance guidance; rationale: impact",
+      "where": "front matter: status; What's changing; Scope",
       "type": "record",
-      "claim": "Copilot in SharePoint automatically applies a built-in design skill to requested HTML reports or dashboards from library files or a list.",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Why it matters; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap target is January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap identifies SharePoint and Microsoft Copilot (Microsoft 365) as the products.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\n    \"SharePoint\",\n    \"Microsoft Copilot (Microsoft 365)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The planned design skill styles HTML reports or dashboards requested from files in a document library.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When you ask Microsoft Copilot in SharePoint to create an HTML report or dashboard from files in a document library or from a list, Copilot now applies a built-in design skill automatically.",
@@ -36,10 +113,32 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 9,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The planned design skill also applies to HTML reports or dashboards requested from a list.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When you ask Microsoft Copilot in SharePoint to create an HTML report or dashboard from files in a document library or from a list, Copilot now applies a built-in design skill automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; summary; What's changing; Risk assessment; Governance guidance",
+      "type": "default",
+      "claim": "The design change is on by default and is applied automatically without an administrator enabling it.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot now applies a built-in design skill automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes consistent reports with clean layouts.",
+      "claim": "The roadmap promises a consistent report look with clean layouts.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Reports get a consistent, professional look: clean layouts",
@@ -47,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 12,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap describes colour used to show status and meaning.",
@@ -58,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 13,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap describes accessible charts.",
@@ -69,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 14,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap describes clearly formatted numbers.",
@@ -80,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 15,
       "where": "summary; What's changing; controls[0].note; Governance controls",
       "type": "record",
       "claim": "An organisation's existing design skill or instructions take precedence over the built-in design.",
@@ -91,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 16,
       "where": "summary; What's changing; Why it matters; controls[0].note; Governance controls",
       "type": "record",
       "claim": "A site's existing design skill or instructions take precedence over the built-in design.",
@@ -102,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 17,
       "where": "summary; What's changing",
       "type": "record",
       "claim": "The roadmap says no admin action is required.",
@@ -113,109 +212,21 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: status; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap status is In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: targetDate; What's changing; Why it matters; Scope; Governance guidance",
-      "type": "record",
-      "claim": "The roadmap target is January CY2027, not a committed rollout date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap lists SharePoint and Microsoft Copilot (Microsoft 365) as products.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"SharePoint\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: defaultState; Risk assessment: Change & support; rationale: impact",
-      "type": "default",
-      "claim": "The planned design change is on by default for its intended users.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot now applies a built-in design skill automatically.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
+      "n": 18,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this particular built-in design skill.",
+      "claim": "Microsoft Learn does not yet describe this built-in design skill.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint Copilot built-in design skill HTML reports dashboards 583106 admin disable design pricing credits. Opened copilot-in-sharepoint-skills and copilot-in-sharepoint-get-started; neither describes this design skill.",
+      "quote": "Searched: SharePoint Copilot built-in design skill HTML reports dashboards; \"SharePoint\" \"design skill\" \"HTML\". Opened copilot-in-sharepoint-skills and copilot-in-sharepoint-get-started; neither describes this design skill.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "What's changing",
       "type": "default",
-      "claim": "Copilot in SharePoint includes built-in skills available by default.",
+      "claim": "Copilot in SharePoint includes built-in skills that are available by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
       "quote": "Copilot in SharePoint includes built-in skills that are available by default.",
@@ -223,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Microsoft creates the built-in skills.",
@@ -234,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Microsoft maintains the built-in skills.",
@@ -245,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
       "where": "What's changing; Governance controls",
       "type": "behaviour",
       "claim": "Users cannot edit built-in skills directly.",
@@ -256,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 23,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "command",
       "claim": "Entering /skills in Copilot in SharePoint chat lists the currently available built-in skills.",
@@ -267,8 +278,8 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 24,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "Site skills are Markdown files.",
       "status": "supported",
@@ -278,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 25,
       "where": "What's changing; Governance controls",
       "type": "behaviour",
       "claim": "Site skills are stored in the site's Agent Assets library.",
@@ -289,10 +300,21 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[1].note; What's changing; Scope: Roles; Governance controls",
+      "n": 26,
+      "where": "controls[1].ui; What's changing; Scope; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "A site skill can be disabled from the SharePoint site through Settings > Site skills > skill > Disable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "To manage the skills associated with a site, select **Settings** > **Site skills**. To manage one or more skills from the list, select the skills, and then select **Enable** or **Disable**, **Copy to sites**, or **Delete**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; What's changing; Scope; Governance controls",
       "type": "role",
-      "claim": "Site owners manage site skills on the site's Site skills page.",
+      "claim": "Site owners manage site skills on the Site skills page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
       "quote": "Site owners can use the **Site skills** page to upload, review, edit, enable, disable, copy, replace, restore, download, and delete site skills.",
@@ -300,30 +322,19 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "controls[1].ui; What's changing; Scope; Governance guidance; Governance controls",
-      "type": "admin-path",
-      "claim": "A site owner can disable a site skill through Settings > Site skills > skill > Disable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
-      "quote": "To manage the skills associated with a site, select **Settings** > **Site skills**. ... To manage one or more skills from the list, select the skills, and then select **Enable** or **Disable**, **Copy to sites**, or **Delete**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[1].api",
+      "n": 28,
+      "where": "controls[1].api; Governance controls table",
       "type": "absence",
       "claim": "An API or PowerShell operation to enable or disable a site skill is not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint site skills enable disable API PowerShell Microsoft Graph Agent Assets SKILL.md; site:learn.microsoft.com/powershell/module/sharepoint-online \"skill\" \"Disable\"; site:learn.microsoft.com/graph \"SharePoint\" \"skills\" \"enabled\". Opened the skills page; found only UI enable/disable.",
+      "quote": "Searched: SharePoint site skills enable disable PowerShell Microsoft Graph API Agent Assets skills; \"SharePoint\" \"site skills\" \"disable\" \"PowerShell\". Read skills management and Graph SharePoint overview results; no operation sets a skill's enabled state.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "controls[1].note",
+      "n": 29,
+      "where": "controls[1].note; Governance controls table",
       "type": "default",
       "claim": "New site skills are enabled by default.",
       "status": "supported",
@@ -333,8 +344,8 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[1].note",
+      "n": 30,
+      "where": "controls[1].note; Governance controls table",
       "type": "default",
       "claim": "Uploaded site skills are enabled by default.",
       "status": "supported",
@@ -344,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "Why it matters; Risk assessment: Change & support; Governance controls",
       "type": "role",
-      "claim": "By default, any user with Edit permission on a site can create a site skill.",
+      "claim": "By default, anyone with Edit permission on the site can create a site skill.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
       "quote": "By default, any user with **Edit** permissions on the site can create a site skill",
@@ -355,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
       "where": "Governance controls",
       "type": "role",
-      "claim": "By default, any user with View permission on a site can use a site skill.",
+      "claim": "By default, anyone with View permission on the site can use a site skill.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
       "quote": "any user with **View** permissions can use it.",
@@ -366,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 33,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Breaking permission inheritance on the Agent Assets library allows more restrictive site-skill permissions.",
+      "claim": "Breaking permission inheritance on the Agent Assets library can restrict who creates or uses site skills.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
       "quote": "If you need a different model, you can break permission inheritance on the **Agent Assets** library and apply more restrictive permissions.",
@@ -377,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 34,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "applicability",
       "claim": "A skill can act only on sites and content the person running it already has permission to access.",
@@ -388,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Skills do not introduce capabilities beyond what Copilot in SharePoint provides.",
+      "claim": "Skills do not expand access or introduce capabilities beyond what Copilot in SharePoint provides.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
       "quote": "A skill can only perform actions the user already has permission to do and doesn't expand access or introduce new capabilities beyond what Copilot in SharePoint provides.",
@@ -399,18 +410,18 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions; Change & support",
       "type": "behaviour",
-      "claim": "A site skill contains written workflow instructions that Copilot follows.",
+      "claim": "A site skill contains editable written instructions for Copilot to interpret.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
-      "quote": "Review the draft skill definition that Copilot returns. If needed, ask Copilot to refine the steps, inputs, or outputs. ... On the **Overview** tab, you can review its instructions and details.",
+      "quote": "On the **Overview** tab, you can review its instructions and details. From this page, you can try the skill in Copilot, edit it manually or with Copilot",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 37,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "The skill indicator card in chat can confirm that a skill was loaded.",
@@ -421,57 +432,46 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[0].ui; controls[0].api",
+      "n": 38,
+      "where": "controls[0].ui; controls[0].api; controls[0].note; Governance controls",
       "type": "absence",
-      "claim": "A tenant-wide UI or API switch specifically controlling the built-in report design skill is not yet documented.",
+      "claim": "No separate tenant-wide UI or automation control for turning the built-in design skill on or off is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot SharePoint built-in skills turn off admin controls PowerShell design skill; SharePoint Copilot built-in design skill HTML reports dashboards 583106 admin disable design pricing credits. Opened skills and get-started pages; no design-only tenant switch documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft's skills page says there are no separate admin controls to turn skills on or off.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
-      "quote": "Skills are a native capability within Copilot in SharePoint. There are no separate admin controls to turn skills on or off.",
+      "quote": "Searched: SharePoint Copilot built-in design skill HTML reports dashboards disable tenant admin controls; \"Copilot in SharePoint\" \"design skill\" \"disable\". Opened skills and get-started pages; skills says there are no separate admin controls to turn skills on or off.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Restricted Content Discovery is enabled at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "where": "controls[2].governs; controls[2].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery removes Copilot in SharePoint and AI actions from a site, rather than disabling only the design skill.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "In the SharePoint admin center, expand **Sites** and select **Active sites**. ... Select the site you want to configure. ... Open the **Settings** tab, and then turn **Restrict content from Microsoft Copilot** on.",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Restricted Content Discovery is an existing setting that's respected. If it's enabled on a site, Copilot in SharePoint and AI actions don't appear on that site. This rule applies regardless of your other availability settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery on the site.",
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The SharePoint admin center path is Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Enable Restricted Content Discovery for a site ... Use PowerShell ... Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+      "quote": "In the SharePoint admin center, expand **Sites** and select **Active sites**. Select the site you want to configure. Open the **Settings** tab, and then turn **Restrict content from Microsoft Copilot** on.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "controls[2].note; Risk assessment: Data exposure; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "When Restricted Content Discovery is enabled, Copilot in SharePoint and AI actions do not appear on the site, rather than only the design skill being disabled.",
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery for a site.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "If it's enabled on a site, Copilot in SharePoint and AI actions don't appear on that site. This rule applies regardless of your other availability settings.",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "### Use PowerShell\n\nOpen PowerShell as an administrator and run the following command:\n\n```powershell\nSet-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true\n```",
       "severity": null,
       "fix": null
     },
@@ -515,18 +515,18 @@
       "claim": "Users must have an active Microsoft 365 Copilot licence to use Copilot in SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "Users must have an active Microsoft 365 Copilot license.",
+      "quote": "**Microsoft 365 Copilot license.** Users must have an active Microsoft 365 Copilot license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost",
+      "where": "front matter: licensing.model, licensing.notes, cost; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Everyday HTML file creation in Copilot in SharePoint is included with the Microsoft 365 Copilot licence.",
+      "claim": "Everyday HTML file creation is included with the Microsoft 365 Copilot licence at no extra cost, supporting included licensing and none for the design change's cost.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "Included with the Microsoft 365 Copilot license ... Create HTML, Word, Excel, or PowerPoint files",
+      "quote": "Everyday Copilot in SharePoint capabilities are included with this license at no extra cost, and no opt-in step is required.\nIncluded with the Microsoft 365 Copilot license\nCreate HTML, Word, Excel, or PowerPoint files",
       "severity": null,
       "fix": null
     },
@@ -537,29 +537,29 @@
       "claim": "Advanced work, including creating and editing files at scale, requires usage-based billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "Advanced work requires usage-based billing and consumes Copilot Credits. ... Create and edit files, pages, libraries, and lists at scale",
+      "quote": "Advanced work requires usage-based billing and consumes Copilot Credits.\nCreate and edit files, pages, libraries, and lists at scale",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter",
+      "type": "licensing",
+      "claim": "Advanced work requires usage-based billing enabled through a spending policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "To use advanced capabilities or to work at greater scale, users need usage-based billing enabled through a spending policy in the Microsoft 365 admin center and available Copilot Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "cost",
       "claim": "Advanced work consumes Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
       "quote": "Advanced work requires usage-based billing and consumes Copilot Credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter",
-      "type": "licensing",
-      "claim": "Advanced work needs usage-based billing enabled through a spending policy and available Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "To use advanced capabilities or to work at greater scale, users need usage-based billing enabled through a spending policy in the Microsoft 365 admin center and available Copilot Credits.",
       "severity": null,
       "fix": null
     },
@@ -578,10 +578,10 @@
       "n": 51,
       "where": "Cost and licensing: Meter; Open questions",
       "type": "absence",
-      "claim": "A working-at-scale threshold specific to reports using this built-in design skill is not published.",
+      "claim": "Microsoft has not stated specifically whether an HTML report built from a large library or list crosses the working-at-scale threshold.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot SharePoint HTML reports design skill credit rate working at scale threshold. Opened get-started, skills and usage-based-billing-overview-copilot-credits; found general scale-based billing but no design-report-specific threshold.",
+      "quote": "Searched: \"Copilot in SharePoint\" \"HTML report\" \"threshold\". Opened copilot-in-sharepoint-get-started; it distinguishes everyday HTML creation from work at scale but gives no report-specific threshold.",
       "severity": null,
       "fix": null
     },
@@ -592,7 +592,7 @@
       "claim": "No price or credit rate specific to the built-in design skill is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot SharePoint HTML reports design skill credit rate working at scale threshold. Opened get-started, skills and usage-based-billing-overview-copilot-credits; none publishes a rate or price specific to the built-in design skill.",
+      "quote": "Searched: SharePoint Copilot built-in design skill HTML reports dashboards price credits; \"SharePoint\" \"design skill\" \"price\" \"credits\". Opened skills and get-started pages; neither publishes a price or credit rate specific to the design skill.",
       "severity": null,
       "fix": null
     },
@@ -600,7 +600,7 @@
       "n": 53,
       "where": "Scope: Clouds",
       "type": "availability",
-      "claim": "Copilot in SharePoint is not currently supported in GCC, GCC High, DoD, Office 365 air-gapped cloud environments or Microsoft 365 operated by 21Vianet.",
+      "claim": "GCC does not currently support Copilot in SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
       "quote": "Microsoft 365 Government—GCC, GCC High, DoD, Office 365 air-gapped cloud environments, and Microsoft 365 operated by 21Vianet don't currently support Copilot in SharePoint.",
@@ -609,18 +609,62 @@
     },
     {
       "n": 54,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The default design change is rated as included in existing licensing, with advanced work separately qualified as credit-billed.",
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "GCC High does not currently support Copilot in SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-      "quote": "Everyday Copilot in SharePoint capabilities are included with this license at no extra cost ... Create HTML, Word, Excel, or PowerPoint files ... Advanced work requires usage-based billing and consumes Copilot Credits.",
+      "quote": "Microsoft 365 Government—GCC, GCC High, DoD, Office 365 air-gapped cloud environments, and Microsoft 365 operated by 21Vianet don't currently support Copilot in SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "DoD does not currently support Copilot in SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Microsoft 365 Government—GCC, GCC High, DoD, Office 365 air-gapped cloud environments, and Microsoft 365 operated by 21Vianet don't currently support Copilot in SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Office 365 air-gapped cloud environments do not currently support Copilot in SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Microsoft 365 Government—GCC, GCC High, DoD, Office 365 air-gapped cloud environments, and Microsoft 365 operated by 21Vianet don't currently support Copilot in SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Microsoft 365 operated by 21Vianet does not currently support Copilot in SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Microsoft 365 Government—GCC, GCC High, DoD, Office 365 air-gapped cloud environments, and Microsoft 365 operated by 21Vianet don't currently support Copilot in SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "The cited skills page documents personal and site skills, leaving organisation-level design skills as an open question.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Understand the difference between personal and site skills.\nChoose the appropriate skill type for a workflow.\nCreate and run personal and site skills from natural-language requests.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-22T19:39:53.364Z",
+    "at": "2026-12-29T12:45:48.484Z",
     "summary": {
       "links": 4,
       "unreachable": 0,
@@ -696,6 +740,12 @@
   "history": [
     {
       "date": "2026-12-10",
+      "status": "verified",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-22",
       "status": "verified",
       "version": 1,
       "model": "gpt-6.1-sol"

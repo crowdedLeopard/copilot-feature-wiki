@@ -81,15 +81,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 48
+  confirmed: 47
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -184,10 +186,10 @@ cost: Low. The app comes with the Microsoft 365 and Copilot licences users alrea
 impact: Low. Only iOS users of the Copilot app who choose to use the Action button or Siri shortcut notice it.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Intune admin center path leads to Built-in Apps > Block Siri. | Found: ## Built-in Apps ### Settings apply to: All enrollment types Block Siri: Yes blocks access to Siri. | Fix: In both copies, use 'Devices > Manage devices > Configuration > Create > New policy > iOS/iPadOS > Templates > Device restrictions > Create > Configuration settings > Built-in Apps > Settings apply to: All enrollment types > Block Siri'. Earlier steps are supported by the already-cited https://learn.microsoft.com/intune/device-configuration/templates/configure-device-restrictions; the pre-check's missing words are not incorrect navigation. | Source: https://learn.microsoft.com/intune/device-configuration/templates/ref-device-restrictions-apple
-- [supported, minor] Risk assessment: Security & identity; Governance guidance: Before rollout / applicability: The Copilot iOS app supports Intune app protection requirements, including an app PIN. | Found: PIN for access | Select Require to require a PIN to use this app. The user is prompted to set up this PIN the first time they run the app in a work or school context. | Fix: Add https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios#access-requirements to sources for the app PIN background. The already-cited protected apps page lists Microsoft Copilot on iOS as supporting core app protection settings; neither reference establishes shortcut-specific PIN behavior. | Source: https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios#access-requirements
-- [contradicted, minor] Governance guidance: Before rollout / consistency: Every control the governance checklist asks the reader to check appears in the controls table. | Found: Test on a managed iPhone whether a Siri or Action button launch still asks for the Copilot app's Intune app protection PIN. Controls table: Siri device restriction; Copilot shortcut-specific setting. | Fix: Replace the PIN-specific Before rollout testing bullet with 'Test the Siri and Action button launch methods on a managed iPhone before approving the shortcuts.' This removes the checklist control absent from the table without adding a row.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Intune admin center path reaches Built-in Apps > Block Siri. | Found: ## Built-in Apps ### Settings apply to: All enrollment types Block Siri: Yes blocks access to Siri. | Fix: In both path copies use 'Devices > Manage devices > Configuration > Create > New policy > iOS/iPadOS > Templates > Device restrictions > Create > Configuration settings > Built-in Apps > Settings apply to: All enrollment types > Block Siri'. Earlier steps are supported by the already-cited https://learn.microsoft.com/intune/device-configuration/templates/configure-device-restrictions; the pre-check's missing words are not incorrect navigation. | Source: https://learn.microsoft.com/intune/device-configuration/templates/ref-device-restrictions-apple
+- [supported, minor] Risk assessment: Security & identity; Governance guidance: Before rollout; Open questions / applicability: The Copilot iOS app supports Intune app protection access requirements, including an app PIN. | Found: PIN for access | Select Require to require a PIN to use this app. The user is prompted to set up this PIN the first time they run the app in a work or school context. | Fix: Add https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios#access-requirements to sources for the app PIN background. The already-cited protected apps page lists Microsoft Copilot on iOS as supporting core app protection settings, including access requirements; neither reference explains shortcut-specific PIN interaction. | Source: https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios#access-requirements
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the governance checklist asks the reader to check appears in the controls table. | Found: Test on a managed iPhone whether a Siri or Action button launch still asks for the Copilot app's Intune app protection PIN. Controls table: Siri device restriction; Copilot shortcut-specific setting. | Fix: Replace the PIN-specific Before rollout testing bullet with 'Test the Siri and Action button launch methods on a managed iPhone before approving the shortcuts.' This removes the checklist control absent from the table without adding a row.
 -->
