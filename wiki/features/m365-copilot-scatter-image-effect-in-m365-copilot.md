@@ -90,15 +90,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -187,8 +189,9 @@ cost: Low. Microsoft publishes no separate licence or meter for the Scatter effe
 impact: Low. Only users who open the image editor in Copilot Chat or work in the Create module see the new effect, and they choose whether to use it.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; rendered controls table; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the imagegeneration resource through an applyOnce baseline. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Append to controls[1].note and the matching rendered note: 'The request body sets mode to applyOnce and baseline.resources[].properties.value to "1" (block) or "0" (retain), using resourceType microsoft.copilot.imagegeneration and resourceVersion 1.' The prose below already explains these verified properties. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[1].api; rendered controls table / API and automation; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the imagegeneration setting through an applyOnce baseline. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Append to controls[1].note and the matching rendered note: 'The request body sets mode to applyOnce and baseline.resources[].properties.value to "1" (block) or "0" (retain), using resourceType microsoft.copilot.imagegeneration and resourceVersion 1.' The prose already explains these verified properties. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] Governance controls / automation paragraph / availability: TCM is available only in the global service, not in national clouds. | Found: TCM is available only in the global service, not in national clouds. | Fix: Replace the sentence with: 'The TCM remediation/applyOnce guide states global-only availability, while the configuration-monitor endpoint reference also lists US Government L4 and US Government L5 (DOD); the Microsoft pages disagree on national-cloud availability.' Both pages are already cited: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources and https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources
 -->

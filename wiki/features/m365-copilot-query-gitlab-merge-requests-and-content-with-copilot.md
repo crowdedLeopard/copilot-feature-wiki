@@ -64,6 +64,15 @@ sources:
   - title: "Create, update, and delete connections in Microsoft Graph"
     url: "https://learn.microsoft.com/graph/connecting-external-content-manage-connections"
     kind: "learn"
+  - title: "GitLab Knowledge Server connector overview"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-knowledge-server-overview"
+    kind: "learn"
+  - title: "GitLab Merge Requests Server connector overview"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-merge-requests-server-overview"
+    kind: "learn"
+  - title: "Copilot connectors overview"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview"
+    kind: "learn"
 videos: []
 related: ["m365-copilot-copilot-extensibility-customers-can-connect-m365-copilot-with-gitlab-issues-c","copilot-connectors","oversharing","m365-copilot-m365-copilot-query-bitbucket-pull-requests-with-copilot-connectors","declarative-agents"]
 controls:
@@ -71,7 +80,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Gallery > GitLab Merge Requests Cloud > Roll out > Create"
+      path: "Copilot > Connectors > Gallery > GitLab Merge Requests Cloud > Choose authentication type > Authorize > Roll out > Create"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-merge-requests-cloud-deployment"
     api: null
     note: "Needs a GitLab OAuth client ID and secret with read_api, read_repository and read_user scopes. Indexing starts as soon as the connection is created."
@@ -87,7 +96,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Gallery > GitLab Knowledge Cloud > Roll out > Create"
+      path: "Copilot > Connectors > Gallery > GitLab Knowledge Cloud > Choose authentication type > OAuth 2.0 > Authorize > Roll out > Create"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-knowledge-cloud-deployment"
     api: null
     note: "Indexes the last 365 days of content by default. Indexing starts as soon as the connection is created."
@@ -95,7 +104,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Connectors > Gallery > GitLab Knowledge Server > Choose Microsoft Graph connector agent > agent > Roll out > Create"
+      path: "Copilot > Connectors > Gallery > GitLab Knowledge Server > Choose Microsoft Graph connector agent > agent > Choose authentication type > Authorize > Roll out > Create"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-knowledge-server-deployment"
     api: null
     note: "Default table lists Users as All eligible Microsoft 365 users; check Access permissions under Custom setup before creating."
@@ -133,7 +142,7 @@ controls:
     note: "AI administrator. Up to 100 users and 15 Microsoft 365 groups; ending staging shows results to all users in the organisation who have access."
 confidence: "high"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-29"
 roadmapModified: "2026-02-11T00:15:04"
 changes:
   - date: "2026-12-05"
@@ -146,19 +155,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 109 statements not yet confirmed"
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 6 of 100 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-29"
+    note: "Corrected the admin paths for creating GitLab Merge Requests Cloud, Knowledge Cloud and Knowledge Server connections to include the authentication steps; narrowed the crawl-failure statement; removed checklist steps that had no control row."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 105 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-29"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 94
+  claims: 105
+  confirmed: 105
   unconfirmed: 0
-  contradicted: 6
-  attempts: 1
-  hash: "5acabf6d5993be70abb26e22c4ee9e38"
+  contradicted: 0
+  attempts: 0
+  hash: "d679783eb6b5ad235296b21df1cf9580"
 ---
 
 ## What's changing
@@ -194,7 +207,7 @@ Nothing happens until an administrator creates a connection. The work falls on t
 
 **Change & support**
 - Indexing starts on creation and a large instance can take days to weeks to complete, per the ingestion tables on the deployment pages. Expect questions while results are incomplete.
-- Failed crawls raise a service health notification that someone must act on.
+- Permanent crawl failures mark the connection Failed and raise a service health notification requiring administrator action; temporary failures can recover automatically.
 
 ## Cost and licensing
 
@@ -225,9 +238,8 @@ Indirect costs: a GitLab OAuth application, and for the Server connectors a mach
 - Narrow the time-range filter (Knowledge Cloud **Content filter**, Merge Requests Server **Query string**) if older content should stay out.
 
 ### After rollout
-- Check **Connection state** on **Your Connections** and subscribe to service health email for issues that require action, which carry crawl failure notifications.
 - Test results with pilot users who lack access to a sample GitLab project before ending staged rollout.
-- End staging only when results match GitLab permissions; delete the connection to remove indexed content.
+- End staging only when results match GitLab permissions.
 
 ## Governance controls
 
@@ -236,10 +248,10 @@ Indirect costs: a GitLab OAuth application, and for the Server connectors a mach
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a GitLab Merge Requests Cloud connection is created for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Needs a GitLab OAuth client ID and secret with read_api, read_repository and read_user scopes. Indexing starts as soon as the connection is created.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › GitLab Merge Requests Cloud › Roll out › Create <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-merge-requests-cloud-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a GitLab Merge Requests Cloud connection is created for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Needs a GitLab OAuth client ID and secret with read_api, read_repository and read_user scopes. Indexing starts as soon as the connection is created.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › GitLab Merge Requests Cloud › Choose authentication type › Authorize › Roll out › Create <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-merge-requests-cloud-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a GitLab Merge Requests Server connection is created for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">The page then sets instance URL, Graph connector agent, OAuth and Roll out. Needs GitLab 17.7 or later and connector agent 3.1.8.0 or later. Indexing begins on deployment.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Connectors › Gallery › GitLab Merge Requests Server <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-merge-requests-server-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether a GitLab Knowledge Cloud connection is created for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Indexes the last 365 days of content by default. Indexing starts as soon as the connection is created.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › GitLab Knowledge Cloud › Roll out › Create <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-knowledge-cloud-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether a GitLab Knowledge Server connection is created for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Default table lists Users as All eligible Microsoft 365 users; check Access permissions under Custom setup before creating.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › GitLab Knowledge Server › Choose Microsoft Graph connector agent › agent › Roll out › Create <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-knowledge-server-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a GitLab Knowledge Cloud connection is created for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Indexes the last 365 days of content by default. Indexing starts as soon as the connection is created.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › GitLab Knowledge Cloud › Choose authentication type › OAuth 2.0 › Authorize › Roll out › Create <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-knowledge-cloud-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a GitLab Knowledge Server connection is created for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Default table lists Users as All eligible Microsoft 365 users; check Access permissions under Custom setup before creating.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › GitLab Knowledge Server › Choose Microsoft Graph connector agent › agent › Choose authentication type › Authorize › Roll out › Create <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-knowledge-server-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who can see indexed GitLab content in search and Copilot</strong><br><small>App</small><br><small class="controls__note">Only people with access to this data source (default) or Everyone. The other three GitLab deployment pages document the same two options.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › GitLab Merge Requests Cloud › Custom setup › Customize user settings › Access permissions <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-merge-requests-cloud-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>How GitLab users are matched to Microsoft Entra ID accounts</strong><br><small>App</small><br><small class="controls__note">Email, Sign in or Name, with a regular expression where direct mapping fails.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › GitLab Merge Requests Cloud › Custom setup › Customize user settings › Map identities <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-merge-requests-cloud-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>How far back the GitLab Knowledge Cloud connection indexes content</strong><br><small>App</small><br><small class="controls__note">Time-range filter; default 365 days. The Merge Requests Server page documents a time-range Query string with the same default.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Gallery › GitLab Knowledge Cloud › Custom setup › Customize content settings › Content filter <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-knowledge-cloud-deployment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -262,20 +274,11 @@ cost: Low. Microsoft's connector prerequisites page says indexing synced connect
 impact: Medium. Only tenants that create a GitLab connection see a change; there, engineering, support and project staff with GitLab access find merge requests and documentation in Copilot and Microsoft Search.
 -->
 
-<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui; Governance controls: row 1 / admin-path: Merge Requests Cloud creation goes directly from its Gallery entry to Roll out and Create. | Found: Choose authentication type ... Enter your client ID and client secret. ... Select Authorize to complete the OAuth flow. ... Roll out ... Choose Create to deploy the connection. | Fix: Replace controls[0].ui.path and the corresponding rendered path with 'Copilot > Connectors > Gallery > GitLab Merge Requests Cloud > Choose authentication type > Authorize > Roll out > Create'. Authorize is a required intervening action, not merely a heading or a field to fill. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-merge-requests-cloud-deployment
-- [contradicted, blocker] controls[2].ui; Governance controls: row 3 / admin-path: Knowledge Cloud creation goes directly from its Gallery entry to Roll out and Create. | Found: Choose authentication type ... Choose OAuth 2.0, enter your client ID and client secret, and choose Authorize. ... Roll out ... Choose Create to deploy the connection. | Fix: Replace controls[2].ui.path and the corresponding rendered path with 'Copilot > Connectors > Gallery > GitLab Knowledge Cloud > Choose authentication type > OAuth 2.0 > Authorize > Roll out > Create'. The omitted authentication selection and authorization must precede deployment. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-knowledge-cloud-deployment
-- [contradicted, blocker] controls[3].ui; Governance controls: row 4 / admin-path: Knowledge Server creation goes from selecting the Graph connector agent directly to Roll out and Create. | Found: Choose authentication type ... Provide the client ID and client secret from your GitLab application, then select Authorize. ... Roll out ... Choose Create to deploy the connection. | Fix: Replace controls[3].ui.path and its rendered path with 'Copilot > Connectors > Gallery > GitLab Knowledge Server > Choose Microsoft Graph connector agent > agent > Choose authentication type > Authorize > Roll out > Create'. Keep typed instance URLs and credentials out of the route. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-knowledge-server-deployment
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: row 2 / admin-path: Merge Requests Server setup is reached through Copilot > Connectors > Connectors > Gallery > GitLab Merge Requests Server. | Found: choose Copilot > Connectors. ... Go to the Connectors tab and select Gallery. ... select GitLab Merge Requests Server. | Fix: The path stops on the correct connector setup page. Extend controls[1].ui.path and its rendered path to 'Copilot > Connectors > Connectors > Gallery > GitLab Merge Requests Server > Choose Graph Connector Agent > agent > Choose authentication type > Authorize > Roll out', where the cited deployment instructions end. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-merge-requests-server-deployment
-- [supported, minor] summary; What's changing: Knowledge Server; rationale: impact / behaviour: Knowledge Server indexes Markdown knowledge, wikis and repository documentation from self-managed GitLab. | Found: index knowledge content stored in GitLab self-managed (on-premises) instances—including Markdown files, wiki pages, and other documentation repositories | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-knowledge-server-overview to sources for the Knowledge Server content description. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-knowledge-server-overview
-- [supported, minor] What's changing; Risk assessment: Autonomy & actions / behaviour: Merge Requests Server is a knowledge source for declarative agents built with Copilot Studio, Agent Builder or Microsoft 365 Agents Toolkit. | Found: Developers can use this connector as a knowledge source in declarative agents built with: ... Copilot Studio ... Agent Builder in Microsoft 365 Copilot ... Microsoft 365 Agents Toolkit | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-merge-requests-server-overview to sources for Merge Requests Server declarative-agent support. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-merge-requests-server-overview
-- [supported, minor] What's changing; Risk assessment: Autonomy & actions / behaviour: Knowledge Server is a knowledge source for declarative agents built with Copilot Studio, Agent Builder or Microsoft 365 Agents Toolkit. | Found: Developers can use this connector as a knowledge source in declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-knowledge-server-overview to sources for Knowledge Server declarative-agent support. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-knowledge-server-overview
-- [supported, minor] Risk assessment: Data exposure / behaviour: Indexed external GitLab content is stored in the Microsoft 365 tenant. | Found: External content is stored securely in your tenant, and users only see what they're allowed to access. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/overview to sources for the tenant-storage statement. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/overview
-- [supported, minor] Risk assessment: Change & support; Governance guidance: After rollout / behaviour: Failed crawls raise a service health notification requiring administrator action. | Found: Some failures are temporary, and crawl resume automatically, while others are permanent and require administrative intervention to restart. If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard | Fix: Replace 'Failed crawls raise a service health notification that someone must act on' with 'Permanent crawl failures mark the connection Failed and raise a service health notification requiring administrator action; temporary failures can recover automatically.' The notification-driven action remains correct. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instruction to check Connection state is represented in the controls table. | Found: Check Connection state on Your Connections ... The eight rows cover connection creation, access permissions, identity mapping, a content filter and staged rollout, not connection-state monitoring. | Fix: Remove 'Check Connection state on Your Connections' from the governance checklist because no controls-table row represents it; do not add a row.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instruction to subscribe to service health email is represented in the controls table. | Found: subscribe to service health email for issues that require action ... None of the eight controls-table rows covers service health email subscriptions. | Fix: Remove the service health email subscription instruction from the governance checklist because no controls-table row represents it; do not add a row.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instruction to delete a connection is represented in the controls table. | Found: delete the connection to remove indexed content ... None of the eight controls-table rows covers connection deletion. | Fix: Remove 'delete the connection to remove indexed content' from the governance checklist; retain the supported explanation in Risk assessment and do not add a row.
+- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: The Merge Requests Cloud creation route is Copilot > Connectors > Gallery > GitLab Merge Requests Cloud > Choose authentication type > Authorize > Roll out > Create in the Microsoft 365 admin center. | Found: Set display name | Fix: Include the omitted field-section heading: 'Copilot > Connectors > Gallery > GitLab Merge Requests Cloud > Set display name > Choose authentication type > Authorize > Roll out > Create'. Update the matching rendered row. The cited deployment page documents this order. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-merge-requests-cloud-deployment
+- [supported, minor] controls[1].ui; Governance controls: second table row / admin-path: The Merge Requests Server creation route reaches Copilot > Connectors > Connectors > Gallery > GitLab Merge Requests Server. | Found: Go to the Connectors tab and select Gallery. | Fix: Complete the route on the correct connector page as far as the source documents it: 'Copilot > Connectors > Connectors > Gallery > GitLab Merge Requests Server > Set display name > Set instance URL > Choose Graph Connector Agent > agent > Choose authentication type > Authorize > Roll out'. Keep the note that indexing begins on deployment; the source does not name a final Create button. Update the matching rendered row. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-merge-requests-server-deployment
+- [supported, minor] controls[2].ui; Governance controls: third table row / admin-path: The Knowledge Cloud creation route is Copilot > Connectors > Gallery > GitLab Knowledge Cloud > Choose authentication type > OAuth 2.0 > Authorize > Roll out > Create. | Found: Set display name | Fix: Include the omitted field-section heading: 'Copilot > Connectors > Gallery > GitLab Knowledge Cloud > Set display name > Choose authentication type > OAuth 2.0 > Authorize > Roll out > Create'. Update the matching rendered row. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-knowledge-cloud-deployment
+- [supported, minor] controls[3].ui; Governance controls: fourth table row / admin-path: The Knowledge Server creation route includes agent selection, authentication, Authorize, Roll out and Create after selecting its Gallery entry. | Found: Set display name The display name identifies references in Copilot responses | Fix: Include the omitted field-section headings: 'Copilot > Connectors > Gallery > GitLab Knowledge Server > Set display name > Set instance URL > Choose Microsoft Graph connector agent > agent > Choose authentication type > Authorize > Roll out > Create'. Update the matching rendered row. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-knowledge-server-deployment
 -->

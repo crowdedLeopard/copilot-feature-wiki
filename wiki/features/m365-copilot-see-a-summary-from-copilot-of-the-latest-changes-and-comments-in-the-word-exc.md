@@ -85,15 +85,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 57 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 54
+  claims: 57
+  confirmed: 56
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -189,12 +191,12 @@ cost: Low. Copilot in Word, Excel and PowerPoint comes with Microsoft 365 Copilo
 impact: Medium. Users who open files from the backstage view in Word, Excel or PowerPoint on Windows or Mac may see a new Copilot summary there; administrators see no new setting.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The roadmap describes a read-only summary. | Found: Searched: Copilot backstage summary changes comments read-only editing resolving comments. Opened the roadmap and Copilot release notes; viewing a summary is described, but no text establishes that the feature is read-only. | Fix: Replace 'The roadmap describes a read-only summary.' with 'The roadmap describes viewing a summary.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The roadmap describes a read-only summary. | Found: Searched: Copilot backstage comments edit resolve; 489826 summary changes comments files timeframe read only. Opened roadmap record and Copilot release notes; viewing a summary is described, but no text establishes that the feature is read-only. | Fix: Replace 'The roadmap describes a read-only summary.' with 'The roadmap describes viewing a summary.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing: backstage parenthesis / behaviour: The backstage view is the File screen. | Found: In Office applications, clicking the File tab opens the Backstage view. | Fix: Add https://learn.microsoft.com/visualstudio/vsto/office-ui-customization?view=visualstudio#backstage-view to sources for the File-screen explanation. | Source: https://learn.microsoft.com/visualstudio/vsto/office-ui-customization?view=visualstudio#backstage-view
 - [supported, minor] What's changing: backstage parenthesis / behaviour: The File screen lists files. | Found: The items in the RecentFiles collection are displayed at the bottom of the File menu. | Fix: Add https://learn.microsoft.com/office/vba/api/word.recentfiles to sources for the statement that the File screen lists files. | Source: https://learn.microsoft.com/office/vba/api/word.recentfiles
-- [supported, minor] What's changing: related Word item / record: The related Word item describes summaries of recent comments and changes through the Copilot chat pane. | Found: Item 489825: Use Copilot to see a summary of the latest comments and changes made to your Word files using the Copilot chat pane. | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=489825 to sources for the description of the related Word item.
+- [supported, minor] What's changing: related Word item / record: The related Word item describes summaries of recent comments and changes through the Copilot chat pane. | Found: Use Copilot to see a summary of the latest comments and changes made to your Word files using the Copilot chat pane. | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=489825 to sources for the description of the related Word item.
 -->

@@ -93,15 +93,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -194,8 +196,8 @@ cost: Low. Microsoft publishes no separate meter or charge for this feature; the
 impact: Medium. Users of Copilot in PowerPoint on Desktop notice it, because they can name a file in a prompt instead of attaching it; it does not change anything for users who do not use Copilot in PowerPoint.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The service description lists Edit with Copilot in PowerPoint as Premium functionality requiring a Microsoft 365 Copilot licence. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^ Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: After this sentence in Cost and licensing add: 'The Copilot overview also lists creating and editing presentations among Microsoft 365 Copilot (Basic) capabilities; these pages do not reconcile that description with the service description's Premium designation for Edit with Copilot.' Both pages are already cited: https://learn.microsoft.com/copilot/plan/copilot-overview and https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Edit with Copilot / licensing: The service description lists Edit with Copilot in PowerPoint as Premium functionality requiring a Microsoft 365 Copilot license. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote; ^2^**Microsoft 365 Copilot (Premium) features:** A Microsoft 365 Copilot license is required to access this feature. | Fix: After the Edit with Copilot sentence in Cost and licensing, add: "The Copilot overview also lists creating and editing presentations among Microsoft 365 Copilot (Basic) capabilities; these pages do not reconcile that description with the service description's Premium designation for Edit with Copilot." The overview is already cited at https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

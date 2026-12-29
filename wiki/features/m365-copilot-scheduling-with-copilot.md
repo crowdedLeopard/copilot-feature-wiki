@@ -96,15 +96,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -205,10 +207,10 @@ cost: Low. The only cost the sources show is admin and help desk time; which lic
 impact: Medium. Meeting organisers who use Copilot Chat notice it, and so do the colleagues and room mailboxes that receive the invitations it sends.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Microsoft lists the same scheduling feature separately as roadmap item 532735. | Found: "id": 532735, "title": "Microsoft Copilot (Microsoft 365): Scheduling with Copilot" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=532735 to sources with kind roadmap to support the worldwide item's identity, cloud, status and target.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The requirements page says Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. | Fix: After the requirements-page statement in Cost and licensing, add: "The Microsoft Copilot service description instead describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites." Link that sentence to https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. Keep the requirements-page attribution rather than choosing between the pages. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-- [supported, minor] Why it matters; Governance guidance: Before rollout; rationale: impact / behaviour: Room mailboxes receive meeting requests as part of reserving rooms. | Found: Resource mailboxes are special mailboxes that users can include in meeting requests to easily reserve resources. Two types of resources mailboxes are available: - **Room mailbox**: A resource assigned to a physical location, such as a conference room, an auditorium, or a training room. | Fix: Add https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes to sources with kind learn to support the room-mailbox premise. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes
+- [supported, minor] What's changing; Scope / record: Microsoft lists the same scheduling feature separately as roadmap item 532735. | Found: "id": 532735, "title": "Microsoft Copilot (Microsoft 365): Scheduling with Copilot" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=532735 to sources with kind roadmap for the worldwide item's identity, cloud, status and target.
+- [supported, minor] Why it matters; Governance guidance: Before rollout; rationale: impact / behaviour: Room mailboxes receive meeting requests as part of reserving rooms. | Found: Resource mailboxes are special mailboxes that users can include in meeting requests to easily reserve resources. Two types of resources mailboxes are available: | Fix: Add https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes to sources with kind learn to support the room-mailbox premise. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The requirements page says Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. | Fix: After this requirements-page statement in Cost and licensing, add: "The Microsoft Copilot service description instead describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites." Link the sentence to https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and retain the requirements-page attribution. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 -->
