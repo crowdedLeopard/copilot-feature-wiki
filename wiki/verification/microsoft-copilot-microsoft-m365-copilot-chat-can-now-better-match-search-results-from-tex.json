@@ -3,7 +3,7 @@
   "roadmapId": 570469,
   "title": "Microsoft 365 Copilot Chat: search results match text inside images in Word and PowerPoint files",
   "status": "verified-with-gaps",
-  "date": "2026-12-22",
+  "date": "2026-12-29",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 43,
-    "confirmed": 43,
+    "claims": 42,
+    "confirmed": 42,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing accurately reports the planned search improvement, roadmap target and existing SharePoint controls without inventing feature-specific settings or charges. One qualification should be added: Microsoft's pages disagree about whether Restricted Content Discovery excludes content a user owns or recently interacted with.",
+  "summary": "The roadmap facts, licensing context and documented SharePoint controls are supported. One minor correction should acknowledge conflicting Microsoft guidance about whether Restricted Content Discovery excludes content a user owns or recently interacted with.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap plans better Copilot Chat search matching on text inside embedded images.",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Scope: Files",
+      "type": "record",
+      "claim": "The roadmap plans better Copilot Chat search matching on text inside images embedded in Word and PowerPoint files.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Copilot Chat can now better match search results from text that appears inside images embedded in Word and PowerPoint files",
@@ -36,19 +47,8 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "title; What's changing; Scope: Files",
-      "type": "record",
-      "claim": "The roadmap names Word and PowerPoint files as the file types containing the embedded images.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "images embedded in Word and PowerPoint files",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 3,
-      "where": "summary; What's changing",
+      "where": "What's changing; summary",
       "type": "record",
       "claim": "The roadmap gives scanned contracts in Word as an example.",
       "status": "supported",
@@ -61,15 +61,26 @@
       "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap also gives text from tables and text from images as examples.",
+      "claim": "The roadmap gives text from tables as an example.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "text from tables, text from images",
+      "quote": "text from tables",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap gives text from images as an example.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "text from images",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap describes this content as previously difficult to search and find.",
@@ -80,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: status; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is In development, not Launched.",
@@ -91,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: targetDate; What's changing; Why it matters; Scope: Rollout",
       "type": "record",
-      "claim": "The roadmap target is January CY2027.",
+      "claim": "The roadmap target is January CY2027 and is presented as a target rather than a commitment.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -102,7 +113,18 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -113,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: platforms; What's changing; Scope: Platforms; rationale: impact",
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -124,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 12,
       "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record, without asserting exclusion elsewhere.",
+      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant), without asserting other clouds are excluded.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -135,172 +157,18 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: previewDate",
+      "n": 13,
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap modification timestamp is 2026-12-15T00:07:57.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No Microsoft Learn page describing this specific search-matching enhancement was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat 570469 text images embedded Word PowerPoint search matching license default setting disable Graph PowerShell; opened Copilot overview, release notes and OCR overview. Results describe uploaded-file analysis or declarative agents, not this enhancement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Cost and licensing",
-      "type": "absence",
-      "claim": "The cited Microsoft 365 Copilot release notes do not list this enhancement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: fetched microsoft-365/copilot/release-notes for 570469, better match search, scanned contracts, embedded and image/text passages. Found other image-understanding features, but no entry for this search-matching enhancement.",
+      "quote": "\"modified\": \"2026-12-15T00:07:57\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap does not identify which service reads the image text.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot Chat can now better match search results from text that appears inside images embedded in Word and PowerPoint files",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Open questions: file locations",
-      "type": "record",
-      "claim": "The roadmap does not specify the covered file-storage locations.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Word and PowerPoint files is user's working files",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The feature's default state is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat 570469 text images embedded Word PowerPoint search matching license default setting disable Graph PowerShell; read roadmap, Copilot overview, release notes and Configure Microsoft Copilot settings. No default for this enhancement was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[0]; summary; Risk assessment: Change & support; Governance controls",
-      "type": "absence",
-      "claim": "No dedicated tenant UI setting or automation for enabling or disabling this image-text matching is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat image text matching tenant setting PowerShell Microsoft Graph admin; read Configure Microsoft Copilot settings, Copilot overview, Manage Microsoft Copilot Search and Graph TCM search excerpt. No dedicated image-text-matching switch or call was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The included licensing model refers to an enhancement inside the generally licensed Copilot product.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Copilot is available with Microsoft 365 E7.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-      "quote": "Microsoft Copilot is available with Microsoft 365 E7",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Copilot is available as an add-on for eligible commercial, US Government and education subscription plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-      "quote": "or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "summary; licensing.notes; Cost and licensing; Scope: Users and licences; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Licensing specific to this enhancement has not been published, and the roadmap names no licence.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat search text embedded images Word PowerPoint OCR billing licensing rollout enable disable; read roadmap, Copilot license options and Copilot overview. General Copilot and work-data entitlements are described, but no enhancement-specific entitlement is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to this enhancement is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat search text embedded images Word PowerPoint OCR billing licensing rollout enable disable; read Copilot license options, Copilot overview, OCR overview and release notes. None assigns a meter to this enhancement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "No price specific to this enhancement is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat search text embedded images Word PowerPoint OCR billing licensing rollout enable disable; read Copilot license options, Copilot overview, OCR overview and release notes. None quotes a price for this enhancement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The separate SharePoint OCR overview includes a pay-as-you-go billing note.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr-overview",
-      "quote": "Through June 2026, you can try out a limited amount of optical character recognition and other selected content services at no cost if you have pay-as-you-go billing set up.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Cost and licensing; Open questions: extraction service",
-      "type": "absence",
-      "claim": "Microsoft has not published whether this search enhancement uses the separately documented SharePoint OCR service.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat search text embedded images Word PowerPoint OCR billing licensing rollout enable disable; read roadmap, OCR overview, Copilot overview and release notes. OCR supports embedded Office images, but no passage links its service or billing to this roadmap enhancement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap names no new identity.",
@@ -311,18 +179,18 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 15,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap names no new permission.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "such as scanned contracts in Word, text from tables, text from images — content that was previously difficult to search and find.",
+      "quote": "Copilot Chat can now better match search results from text that appears inside images embedded in Word and PowerPoint files",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 16,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap names no new connector.",
@@ -333,54 +201,197 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 17,
+      "where": "Risk assessment: Autonomy & actions; rationale: impact",
       "type": "record",
-      "claim": "The roadmap describes search matching rather than actions performed by Copilot.",
+      "claim": "The roadmap describes search matching rather than new actions or changes to the chat interaction itself.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Copilot Chat can now better match search results from text that appears inside images",
+      "quote": "Copilot Chat can now better match search results from text that appears inside images embedded in Word and PowerPoint files",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not identify which service reads the image text.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot Chat can now better match search results from text that appears inside images embedded in Word and PowerPoint files",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Open questions: file locations",
+      "type": "record",
+      "claim": "The roadmap does not specify the covered file locations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "inside images embedded in Word and PowerPoint files is user's working files",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated this enhancement's default state, so unknown is appropriate.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat embedded image text search matching enable disable default admin settings Graph PowerShell; \"Copilot Chat\" \"image-text\" \"default\". Read roadmap, Manage Copilot Chat, Manage Microsoft Copilot Search and release notes; no feature-specific default found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0]; summary; Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "No dedicated admin UI setting or automation for enabling or disabling this image-text search matching enhancement is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat embedded image text search matching enable disable default admin settings Graph PowerShell; \"Copilot Chat\" \"embedded images\" \"RestrictContent\" \"Graph\". Read Manage Copilot Chat, Copilot Search management, RCD and Set-SPOSite; no dedicated switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "No Microsoft Learn page describing this specific roadmap enhancement was found beyond the roadmap description.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"570469\"; \"Copilot Chat\" \"scanned contracts\"; Copilot Chat \"text\" \"images\" \"Word\" \"PowerPoint\" search 570469. Read release notes, OCR overview, Copilot overview and management pages; results concerned other features, not this search-matching enhancement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Cost and licensing",
+      "type": "absence",
+      "claim": "The Microsoft 365 Copilot release notes do not list this enhancement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat \"text\" \"images\" \"Word\" \"PowerPoint\" search 570469. Opened Microsoft 365 Copilot release notes and searched 570469, scanned contracts, better match, OCR, embedded and image-text; found other image features, not this enhancement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "licensing.notes; summary; Cost and licensing; Scope: Users and licences; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Licensing specific to this image-text matching enhancement is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat search embedded images Word PowerPoint licensing price OCR rollout prerequisites. Read Copilot license options, Copilot overview, requirements excerpts, OCR overview and release notes; found product licensing but no enhancement-specific entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to this enhancement is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat search embedded images Word PowerPoint licensing price OCR rollout prerequisites. Read Copilot license options, Copilot overview, OCR overview and release notes; no meter identified for this particular enhancement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "No price specific to this enhancement is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat search embedded images Word PowerPoint licensing price OCR rollout prerequisites. Read Copilot license options, Copilot overview, OCR overview and release notes; no price identified for this particular enhancement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "Feature-specific rollout mechanics are not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat search embedded images Word PowerPoint licensing price OCR rollout prerequisites; \"570469\". Read roadmap and release notes; no rollout mechanics for this enhancement found, distinct from the release notes' general safe-deployment description.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "A release channel for this enhancement is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat search embedded images Word PowerPoint licensing price OCR rollout prerequisites; \"570469\". Read roadmap and release notes; no feature-specific release channel found. The roadmap gives Web and General Availability, not a release channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "Prerequisites specific to this enhancement are not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat search embedded images Word PowerPoint licensing price OCR rollout prerequisites. Read roadmap, Copilot requirements excerpts, license options, OCR overview and release notes; general product requirements exist but no enhancement-specific prerequisites were found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Scope: Rollout",
+      "where": "Cost and licensing; Open questions: extraction service",
       "type": "absence",
-      "claim": "Rollout mechanics specific to this enhancement are not published.",
+      "claim": "Microsoft has not published whether this enhancement uses SharePoint's separately documented OCR service.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Chat search text embedded images Word PowerPoint OCR billing licensing rollout enable disable; read roadmap and release notes. General gradual Copilot deployment is described, but no rollout mechanics for this enhancement were found.",
+      "quote": "Searched: Copilot Chat search embedded images Word PowerPoint licensing price OCR rollout prerequisites; \"Copilot Chat\" \"scanned contracts\". Read roadmap, OCR overview and release notes; OCR supports embedded Office images, but no link to this Copilot Chat enhancement was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Scope: Rollout",
-      "type": "absence",
-      "claim": "No release channel specific to this enhancement is published.",
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education subscription plans.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat search text embedded images Word PowerPoint OCR billing licensing rollout enable disable; read roadmap and release notes. Neither identifies a release channel for this enhancement.",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Scope: Rollout",
-      "type": "absence",
-      "claim": "No prerequisites specific to this enhancement are published.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The included licensing model refers to an enhancement inside the generally licensed Copilot product, not to Copilot itself being free.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat 570469 text images embedded Word PowerPoint search matching license default setting disable Graph PowerShell; read roadmap, Copilot overview, license options and release notes. No enhancement-specific prerequisites were found.",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "SharePoint's separate OCR service is documented with a pay-as-you-go billing note.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/ocr-overview",
+      "quote": "Through June 2026, you can try out a limited amount of optical character recognition and other selected content services at no cost if you have pay-as-you-go billing set up.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "controls[1].ui; Governance controls: table",
       "type": "admin-path",
-      "claim": "The control is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "claim": "Restricted Content Discovery is configured in SharePoint admin center through Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "In the SharePoint admin center, expand Sites and select Active sites. 2. Select the site you want to configure. 3. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
@@ -388,18 +399,29 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 35,
       "where": "controls[1].api; Governance controls: table",
       "type": "command",
       "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery for a site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Enable Restricted Content Discovery for a site ... Use PowerShell ... Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+      "quote": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 36,
+      "where": "controls[1].scope; Governance controls",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery applies per SharePoint site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery is a site-level setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "controls[1].note; Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
       "claim": "Restricted Content Discovery limits discovery of selected SharePoint sites in organization-wide search and Microsoft Copilot discovery scenarios.",
@@ -407,10 +429,10 @@
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses",
       "severity": "minor",
-      "fix": "Add to Governance controls: 'Microsoft's Restricted Content Discovery page includes recently interacted files in the restriction, while Manage Microsoft Copilot Search says content a user owns or recently interacted with can still appear; the Microsoft guidance differs.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-manage alongside https://learn.microsoft.com/sharepoint/restricted-content-discovery."
+      "fix": "Add: 'Microsoft guidance differs: the Restricted Content Discovery page includes recently interacted files in the restriction, while Manage Microsoft Copilot Search says content a user owns or recently interacted with can still appear.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-manage alongside https://learn.microsoft.com/sharepoint/restricted-content-discovery. The former says: 'unless a user owns or has recently interacted with content on those sites.'"
     },
     {
-      "n": 36,
+      "n": 38,
       "where": "controls[1].note; Risk assessment: Data exposure; Governance controls",
       "type": "behaviour",
       "claim": "Restricted Content Discovery changes discoverability, not existing access permissions.",
@@ -421,21 +443,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[1].scope; Governance controls",
-      "type": "behaviour",
-      "claim": "Restricted Content Discovery is configured per SharePoint site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Restricted Content Discovery is a site-level setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
+      "n": 39,
       "where": "Governance guidance: At rollout; Governance controls",
       "type": "licensing",
-      "claim": "Restricted Content Discovery requires SharePoint Advanced Management to be available.",
+      "claim": "Restricted Content Discovery requires SharePoint Advanced Management availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
@@ -443,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 40,
       "where": "Governance guidance: At rollout",
       "type": "licensing",
-      "claim": "A Copilot licence is required for Restricted Content Discovery.",
+      "claim": "Restricted Content Discovery requires the organization to have a Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Ensure your organization has a Microsoft Copilot license. Restricted Content Discovery is intended for Microsoft Copilot deployment and governance scenarios.",
@@ -454,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 41,
       "where": "Governance controls",
       "type": "role",
-      "claim": "By default only SharePoint administrators can manage Restricted Content Discovery.",
+      "claim": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
@@ -465,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 42,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Restricted Content Discovery updates can take time to propagate.",
@@ -474,32 +485,10 @@
       "quote": "Because the setting must propagate across indexing systems, updates can take time to become fully effective.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The existing Copilot experience scopes access by user permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "However, all experiences are powered by: ... Access scoped by user permissions (security and compliance enforced)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "rationale: impact",
-      "type": "record",
-      "claim": "The roadmap names no change to how the chat itself works beyond improved search matching.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot Chat can now better match search results from text that appears inside images embedded in Word and PowerPoint files",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-22T01:50:00.931Z",
+    "at": "2026-12-29T20:54:32.069Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -612,6 +601,12 @@
     },
     {
       "date": "2026-12-15",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-22",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

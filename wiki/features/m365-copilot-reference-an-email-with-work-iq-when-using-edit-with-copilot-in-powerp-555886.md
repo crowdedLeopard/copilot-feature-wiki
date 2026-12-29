@@ -93,7 +93,7 @@ controls:
     note: "No setting specific to this capability is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-12-13"
+updated: "2026-12-29"
 roadmapModified: "2026-10-08T23:04:12"
 changes:
   - date: "2026-11-29"
@@ -120,19 +120,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 77 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-29"
+    note: "Removed the open question on whether Microsoft 365 Copilot (Basic) users can reference an email, which Microsoft's Copilot service description answers."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-29"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 76
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "02c8456db013de4d7f857eee72a4d0a9"
+  contradicted: 0
+  attempts: 0
+  hash: "0cb6ee8b4ca3155ba01685582c974092"
 ---
 
 ## What's changing
@@ -216,7 +220,6 @@ The licence row is a general control: it decides who has Microsoft Copilot, not 
 
 ## Open questions
 
-- Can users with Microsoft 365 Copilot (Basic), who have Copilot in PowerPoint without the add-on licence, reference an email on Mac, or is it limited to Premium? Watch the Microsoft Copilot overview and the release notes.
 - Does a sensitivity label on a referenced email carry over to the presentation Copilot creates? Watch the Microsoft Purview guidance for Copilot.
 - Does the Work IQ on or off choice described on the Microsoft Copilot overview also stop Copilot in PowerPoint referencing an email?
 
@@ -224,12 +227,4 @@ The licence row is a general control: it decides who has Microsoft Copilot, not 
 risk: Medium. Email content becomes slide material that can be shared beyond the original recipients; Copilot only surfaces data the user can already view, and a Purview DLP policy can keep sensitivity-labelled emails out of Copilot's processing.
 cost: Medium. Microsoft Copilot comes with Microsoft 365 E7 or as an add-on, and Microsoft's overview places grounding in emails through Work IQ in the add-on licensed (Premium) experience. No licence statement specific to this feature is published.
 impact: Medium. Presentation authors on PowerPoint for Mac notice it when they choose to reference an email in a Copilot prompt; nobody else sees a change.
--->
-
-<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: first bullet / absence: Whether Basic users can use the email-reference capability in Edit with Copilot, or whether Premium is required, remains an open licensing question. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^ ... ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Remove the first Open questions bullet. The Microsoft Copilot service description identifies Edit with Copilot in PowerPoint as a Premium feature requiring a Microsoft 365 Copilot licence; this roadmap capability is explicitly part of Edit with Copilot. The narrower statement that no separate email-reference licence rule is published can remain. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Purview path through Data Loss Prevention, Policies, Create policy, Custom, Custom policy and Locations reaches the Copilot policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The path reaches the correct location but stops before the rule. Extend it to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Content contains > Sensitivity labels', retaining the existing note naming the Prevent Copilot and Cowork from processing content action. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->
