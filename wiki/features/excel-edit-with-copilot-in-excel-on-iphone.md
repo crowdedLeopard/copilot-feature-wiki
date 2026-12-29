@@ -133,15 +133,17 @@ changes:
     note: "Corrected: removed the open questions on whether Purview label controls apply and on which models and the Anthropic subprocessor setting affect Edit with Copilot, which Microsoft documents for Copilot in Excel."
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -232,9 +234,10 @@ cost: Medium. Microsoft's Copilot service description lists Edit with Copilot in
 impact: Medium. Excel users on iPhone who hold a Microsoft 365 Copilot licence notice it, along with the owners of workbooks they edit with Copilot.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: The service description calls Microsoft 365 Copilot an add-on plan with licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Keep the add-on model and attribution, but append in Cost and licensing: "The Copilot overview also says Copilot is available as a standalone SKU without an existing qualifying Microsoft 365 subscription; available experiences still depend on the user's Microsoft 365 app and service licences." Cite https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The connected-experiences policy is reached through Customization > Policy Management > Policy configurations > Create > Configure Settings. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: Complete controls[1].ui.path and the rendered path as "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content". The cited iOS preferences page documents the final policy, and the already-cited Cloud Policy overview documents the navigation. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] front matter: licensing.notes; summary; Cost and licensing; Scope; Open questions; rationale: cost / licensing: The service description lists Edit with Copilot in Word, Excel, PowerPoint and OneNote as a Premium feature requiring a Microsoft 365 Copilot licence. | Found: Microsoft 365 Copilot (Premium) features:** A Microsoft 365 Copilot license is required to access this feature. | Fix: Keep the service-description attribution, but append in Cost and licensing: "Microsoft's Excel Support FAQ gives a broader account: M365 Copilot (Basic) users without the add-on have standard access to Copilot in Excel. The FAQ lists iPhone in its platform scope but does not give a separate edit-mode licensing table." Cite https://support.microsoft.com/en-us/excel/copilot/frequently-asked-questions-about-copilot-in-excel. Replace the licensing Open questions bullet with "How should administrators reconcile the service description's Premium-only Edit with Copilot row with the Excel Support FAQ's statement that Basic users have standard access to Copilot in Excel?" | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: Microsoft's service description calls Microsoft 365 Copilot an add-on plan with licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Keep the attributed add-on description and model. Append in Cost and licensing: "The Copilot overview also says Copilot is available as a standalone SKU without an existing qualifying Microsoft 365 subscription; available experiences still depend on the user's Microsoft 365 app and service licences." Cite https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Microsoft 365 Apps admin center route through Customization > Policy Management > Policy configurations > Create > Configure Settings reaches the named content-analysis connected-experiences policy. | Found: Under **Customization**, select **Policy Management**. ... On the **Policy configurations** page, select **Create**. ... On the **Configure Settings** page, select the policies | Fix: Complete the path in controls[1].ui and the rendered table as "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content". The already-cited Cloud Policy overview documents the wizard; the cited iOS privacy page documents the final policy. The omitted pages concern fields and targeting, not a different wizard branch. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

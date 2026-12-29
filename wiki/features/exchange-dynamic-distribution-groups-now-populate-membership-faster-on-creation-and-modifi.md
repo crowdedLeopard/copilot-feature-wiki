@@ -89,10 +89,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -191,8 +193,9 @@ cost: None. Dynamic distribution groups are part of Exchange Online, and Microso
 impact: Low. Exchange administrators and scripts that create or edit dynamic distribution groups notice; recipients see no change beyond mail reaching a new group sooner.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Membership rules can be edited in EAC at Recipients > Groups > Dynamic distribution list > group > Members. | Found: In the EAC, select Recipients > Groups > Dynamic distribution list. ... Members ... Use Members section to change the conditions used to determine membership of the group. | Fix: Set controls[0].ui.path and its rendered table path to 'Recipients > Groups > Dynamic distribution list > group > Members > Members'. The final Members is the section heading within the Members tab documented at https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups
+- [supported, minor] What's changing; Why it matters; Risk assessment; Governance guidance / behaviour: Changing a recipient attribute does not immediately update stored DDG membership; its delivery effect waits for a refresh. | Found: **Recipient attribute changes don't affect DDG mail delivery until the next refresh** | Fix: After the routine-refresh paragraph, add: 'The shared Set-DynamicDistributionGroup reference, which also covers on-premises Exchange, still says membership is recalculated whenever an email is sent; the Exchange Online-specific guidance instead describes a stored list and refreshes.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-dynamicdistributiongroup?view=exchange-ps, whose Description says 'The group membership is recalculated whenever an email message is sent to a group.' Keep the Exchange Online-specific behaviour as written. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Membership rules can be edited in the EAC at Recipients > Groups > Dynamic distribution list > group > Members. | Found: Use **Members** section to change the conditions used to determine membership of the group. You can change the types of recipients for the group, delete or change existing membership rules, and add new rules. | Fix: Set controls[0].ui.path and the corresponding rendered table path to 'Recipients > Groups > Dynamic distribution list > group > Members > Members'. The first Members is the selected properties section/tab; the last is the heading containing the membership conditions. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups
 -->

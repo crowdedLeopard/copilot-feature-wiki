@@ -90,15 +90,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 41
+  claims: 42
+  confirmed: 42
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,8 +194,8 @@ cost: Low. The change sits inside Microsoft Copilot, which needs the Microsoft C
 impact: Medium. Copilot users with busy calendars notice longer meeting lists in responses; no feature-specific control is documented.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Open questions / behaviour: The briefing refers to the app by its former name, Microsoft 365 Copilot app. | Found: The Microsoft 365 Copilot app is now called Microsoft Copilot. | Fix: Replace 'Microsoft 365 Copilot app' with 'Microsoft Copilot app' in What's changing and Open questions. Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources for the current app name. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps
+- [supported, minor] What's changing; Open questions / behaviour: The briefing refers to the app by its former name, Microsoft 365 Copilot app. | Found: The Microsoft 365 Copilot app is now called Microsoft Copilot | Fix: Replace 'Microsoft 365 Copilot app' with 'Microsoft Copilot app' in What's changing and Open questions. Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources for the current app name. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps
 -->

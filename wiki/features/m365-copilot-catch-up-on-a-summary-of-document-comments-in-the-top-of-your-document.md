@@ -80,15 +80,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 43 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
+  claims: 43
+  confirmed: 42
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -186,8 +188,8 @@ cost: Low. Copilot in Word comes with or without the Microsoft 365 Copilot add-o
 impact: Medium. People who review and discuss documents through comments in Word on desktop will notice the new tab; others see no change.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The roadmap describes a read-only summary. | Found: Searched: Word Copilot Discussion comments read-only resolve reply permissions. Read roadmap and July 22, 2025 release notes: both say the tab summarises open comments; neither describes it as read-only. | Fix: Replace 'The roadmap describes a read-only summary.' with 'The roadmap describes a summary of open comments.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The roadmap describes a read-only summary. | Found: Searched: Word Discussion tab comments summary Microsoft Graph PowerShell policy setting read only edit reply. Read roadmap and July 22, 2025 release notes; both describe summarising open comments, neither calls the summary read-only. | Fix: Replace 'The roadmap describes a read-only summary.' with 'The roadmap describes a summary of open comments.'
 -->

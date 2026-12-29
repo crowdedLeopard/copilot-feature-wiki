@@ -123,15 +123,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -232,8 +234,8 @@ cost: Low. No charge or meter specific to this capability is published; it arriv
 impact: Medium. Analysts and teams who work with survey exports, feedback logs or other free-text columns in Excel notice it; other users are unaffected unless they choose to use it.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: policy precedence / behaviour: Cloud Policy settings take precedence over Group Policy. | Found: policy settings implemented by using Cloud Policy take precedence over policy settings implemented by using Group Policy on Windows Server | Fix: Replace the precedence sentence with: 'The Cloud Policy overview says Cloud Policy takes precedence over Group Policy; Microsoft's Australia and New Zealand regulated-customer guide instead says Group Policy takes precedence for Win32 Office apps and advises keeping the policies aligned.' Cite https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig#connected-experiences alongside the existing Cloud Policy overview. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] Governance controls: policy precedence / behaviour: Cloud Policy settings take precedence over Group Policy. | Found: policy settings implemented by using Cloud Policy take precedence over policy settings implemented by using Group Policy on Windows Server | Fix: Replace the precedence sentence with: 'The Cloud Policy overview says Cloud Policy takes precedence over Group Policy; Microsoft's Australia and New Zealand regulated-customer guide instead says Group Policy takes precedence for Win32 Office apps and advises keeping the policies aligned.' Add https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig#connected-experiences to sources alongside the existing Cloud Policy overview. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

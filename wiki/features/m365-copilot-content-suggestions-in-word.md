@@ -102,15 +102,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 41 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 37 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 38
+  claims: 37
+  confirmed: 36
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -204,10 +206,10 @@ cost: Low. Copilot in Word is offered to users without the Microsoft 365 Copilot
 impact: Medium. Word on the web users who see the Copilot summary at the top of a document will notice a new tab, but they have to select it to see suggestions.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing; controls[1].note; Governance controls / licensing: The labelled-file DLP control requires Purview DLP entitlement and is included in Microsoft 365 E5/A5 and some Purview and Information Protection plans. | Found: Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5 Information Protection and Governance ... Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails ... Included | Fix: After the DLP licensing sentence, add: 'The DLP setup page also says the tenant must have an E5 licence to configure Content contains > Sensitivity labels; verify that requirement alongside the service-description plan table.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. That page states: 'Your tenant must have an E5 license to configure the following DLP controls' and lists this condition. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Purview path is Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the printed path and add to controls[1].note: 'This path enables the policy location; in the policy rule, use Content contains > Sensitivity labels and Prevent Copilot and Cowork from processing content.' The cited page documents that condition and action; the printed path stops early on the correct wizard page. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [unsupported, minor] rationale: risk / behaviour: The Suggestions tab only proposes changes. | Found: Searched: "Word" "Suggestions tab" license default apply; Word Copilot summary Suggestions tab default hide admin policy license apply suggestions. Read roadmap and release notes; neither establishes that proposing changes is the tab's only behaviour. | Fix: Replace the risk rationale with: 'Low. The roadmap describes content-improvement suggestions for the document the user has open; Purview DLP can stop Copilot processing labelled files in Word.'
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Purview route is Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the printed path and append to controls[1].note: 'This path enables the policy location; in the rule, use Content contains > Sensitivity labels with Prevent Copilot and Cowork from processing content.' The cited page documents this condition and action; the route currently stops early on the correct page. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] Cost and licensing; controls[1].note; Governance controls / licensing: Labelled-file Copilot DLP requires Purview DLP licensing and is included in Microsoft 365 E5/A5 and some Purview and Information Protection plans. | Found: Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5 Information Protection and Governance ... Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails ... Included | Fix: Append to the DLP licensing paragraph: 'The DLP setup page also says the tenant must have an E5 licence to configure Content contains > Sensitivity labels; check that requirement alongside the service-description plan table.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about, which states 'Your tenant must have an E5 license to configure the following DLP controls' and lists this condition. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [unsupported, minor] rationale: risk / behaviour: The tab only proposes changes. | Found: Searched: Word Copilot summary "Suggestions" tab default license apply suggestions; "Suggestions tab" Copilot Word license apply. Read roadmap, 2025 release notes and document-summary support page; no source establishes that proposals are the tab's only behaviour. | Fix: Replace the risk rationale with: 'Low. The roadmap describes content-improvement suggestions for the document the user has open; Purview DLP can stop Copilot processing labelled files in Word.'
 -->

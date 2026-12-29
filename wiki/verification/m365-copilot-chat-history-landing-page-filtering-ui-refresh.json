@@ -3,7 +3,7 @@
   "roadmapId": 543423,
   "title": "Microsoft 365 Copilot Chat: simpler filters on the Chat History page",
   "status": "verified-with-gaps",
-  "date": "2026-12-22",
+  "date": "2026-12-29",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,30 +14,30 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 36,
-    "confirmed": 35,
+    "claims": 38,
+    "confirmed": 37,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 0
   },
-  "summary": "The roadmap details, redesigned filters and included licensing are supported, including by the updated Copilot overview. One descriptive claim remains unconfirmed: Microsoft describes individuals revisiting their own history, but does not establish that the page shows only their own conversations.",
+  "summary": "The briefing passes: its roadmap details, licensing description and reported lack of a filtering control are supported. Microsoft describes revisiting one's own chat history, but the sources checked do not establish the stronger claim that the page shows only the user's own conversations.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; What's changing",
+      "where": "front matter: title, products, roadmapId; What's changing",
       "type": "record",
-      "claim": "The roadmap identifies the product as Microsoft Copilot (Microsoft 365).",
+      "claim": "Roadmap item 543423 concerns the Chat History filtering UI refresh in Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "\"id\": 543423, \"title\": \"Microsoft Copilot (Microsoft 365): Chat History Landing page: Filtering UI Refresh\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: status; summary; What's changing; Scope",
+      "where": "front matter: status; summary; What's changing; Scope; Governance guidance",
       "type": "record",
       "claim": "The roadmap item is Launched.",
       "status": "supported",
@@ -59,9 +59,31 @@
     },
     {
       "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "Web is the platform listed by the roadmap.",
+      "claim": "Web is the platform listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -69,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -80,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC.",
@@ -91,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC High.",
@@ -102,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists DoD.",
@@ -113,32 +135,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: targetDate; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap target is January CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 11,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-03-06T23:00:47.",
+      "claim": "The roadmap record was modified on 2026-03-06T23:00:47.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-03-06T23:00:47\"",
@@ -147,9 +147,9 @@
     },
     {
       "n": 12,
-      "where": "title; summary; What's changing; Risk assessment; rationale",
+      "where": "title; summary; What's changing; Risk assessment; Governance controls; rationale: risk",
       "type": "behaviour",
-      "claim": "The Chat History landing page has a simplified, redesigned filtering interface.",
+      "claim": "The Chat History landing page filtering interface has been redesigned and simplified.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "The filtering interface on the Chat History landing page has been simplified to help users locate conversations more quickly.",
@@ -171,7 +171,7 @@
       "n": 14,
       "where": "summary; What's changing",
       "type": "behaviour",
-      "claim": "The updated design provides a clearer way to remove filters.",
+      "claim": "The refresh provides a clearer way to remove filters.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "The updated design makes filters easier to apply and provides a clearer way to remove them, reducing the chance of getting stuck in a filtered view.",
@@ -191,20 +191,9 @@
     },
     {
       "n": 16,
-      "where": "What's changing; Risk assessment: Change & support",
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "Applying a Chat History filter narrows the conversation results.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Open the Chat History page and apply a filter to narrow your results.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "Selecting the clear option removes all filters and restores the full list.",
+      "claim": "Selecting the clear option removes all filters and returns to the full list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Select the clear option to remove all filters and return to the full list.",
@@ -212,43 +201,32 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 17,
       "where": "What's changing; Scope: Rollout; front matter: changes",
       "type": "date",
       "claim": "The March 10, 2026 release notes list the refresh among updates released between February 24 and March 10, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "## March 10, 2026\nUpdates released between February 24, 2026, March 10, 2026\n### Microsoft 365 Copilot Chat\n- **Chat History filtering experience refresh**",
+      "quote": "March 10, 2026\nUpdates released between February 24, 2026, March 10, 2026\nMicrosoft 365 Copilot Chat\nChat History filtering experience refresh",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing; Why it matters",
+      "type": "absence",
+      "claim": "The release notes entry describes no admin step for this refresh.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat History filtering UI refresh admin setting disable old layout default enabled 543423. Read the complete release-notes entry: Try this lists opening Chat History, applying a filter, selecting clear and switching filter types, with no admin step.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing; Scope: Platforms",
-      "type": "absence",
-      "claim": "The release notes entry names no platform for this refresh.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat History filtering UI refresh admin setting disable default Graph copilotPolicySetting'; opened release-notes and read the complete refresh entry, which has no platform label.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "summary; What's changing; Why it matters",
-      "type": "absence",
-      "claim": "The release notes entry describes no administrator step.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat History filtering UI refresh admin setting disable default Graph copilotPolicySetting'; read the complete release-notes entry and configure-copilot-admin-center; the entry lists only user actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
       "where": "What's changing; Scope: Rollout",
       "type": "behaviour",
-      "claim": "Microsoft introduces Copilot features gradually to a subset of tenant users before expanding across the organisation.",
+      "claim": "Copilot features deploy gradually to a subset of users within a tenant before expanding across the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
@@ -256,76 +234,87 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 20,
+      "where": "What's changing; Scope: Platforms",
+      "type": "absence",
+      "claim": "The refresh's release notes entry names no platform.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat History filtering UI refresh admin setting disable old layout default enabled 543423. Opened release-notes and read the complete March 10 Chat History filtering experience refresh entry; its heading and details contain no platform designation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "Why it matters: first sentence",
       "type": "behaviour",
       "claim": "The Chat History page is a page each user sees only for their own conversations.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: 'Microsoft 365 Copilot Chat history only own conversations shared conversations access users'; read release-notes, microsoft-365-copilot-privacy, manage-copilot-chat and content-sharing excerpts. None establishes this exclusivity.",
+      "quote": "Searched: Microsoft 365 Copilot Chat History page only own conversations shared chats access history. Read release-notes, microsoft-365-copilot-privacy and manage-copilot-chat; none establishes that the Chat History page exclusively shows conversations belonging to its viewer.",
       "severity": "major",
       "fix": "Replace the first sentence of Why it matters with: 'This is a usability change that Microsoft describes as making it easier for individuals to manage and revisit their own chat history.'"
     },
     {
-      "n": 23,
+      "n": 22,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft describes no new data access for this filtering refresh.",
+      "claim": "Microsoft describes no new data exposure for the filtering refresh.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Chat History filtering UI refresh admin setting disable default Graph copilotPolicySetting'; read the complete release-notes entry and roadmap description; both describe filter usability, not new data access.",
+      "quote": "Searched: 543423 permission sign-in data. Read the complete release-notes refresh entry and privacy page; the refresh describes filtering past conversations and revisiting one's own history, not new data exposure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft describes no new permission requirement or permission behaviour for this refresh.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 543423 permission sign-in data. Opened release-notes, configure-copilot-admin-center and microsoft-365-copilot-privacy; the complete refresh entry describes filter layout and clearing, with no permission change.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft describes no new permission requirement for this filtering refresh.",
+      "claim": "Microsoft describes no new sign-in or identity behaviour for this refresh.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Chat History filtering UI refresh admin setting disable default Graph copilotPolicySetting'; read release-notes, configure-copilot-admin-center and copilotPolicySetting; no refresh-specific permission is described.",
+      "quote": "Searched: 543423 permission sign-in data. Read release-notes and manage-copilot-chat; no sign-in or identity change is described for the filtering refresh.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Risk assessment: Security & identity",
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft describes no new sign-in or identity behaviour for this filtering refresh.",
+      "claim": "Microsoft describes no new Copilot action as part of this filter-layout refresh.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Chat History filtering UI refresh admin setting disable default Graph copilotPolicySetting'; read the complete release-notes entry and manage-copilot-chat; no refresh-specific sign-in or identity behaviour is described.",
+      "quote": "Searched: Copilot Chat History filtering UI refresh admin setting disable old layout default enabled 543423. Read the complete refresh entry in release-notes and the Copilot actions catalogue in configure-copilot-admin-center; no new Copilot action is described for this refresh.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft describes no new Copilot action for this filter-layout refresh.",
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not explicitly stated the default state of this refresh, so defaultState is unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Chat History filtering UI refresh admin setting disable default Graph copilotPolicySetting'; read the complete release-notes entry and configure-copilot-admin-center; only applying, clearing and switching filters are described.",
+      "quote": "Searched: Copilot Chat History filtering UI refresh admin setting disable old layout default enabled 543423; Copilot Chat History filter default. Read roadmap description and complete release-notes entry; neither explicitly states a default or enabling requirement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The refresh's default state is unknown because Microsoft has not explicitly stated it.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat History filtering refresh licensing price meter default enabled'; read roadmap, release-notes, configure-copilot-admin-center and copilotPolicySetting. No explicit refresh default is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
       "where": "Why it matters; Governance controls: closing paragraph",
       "type": "applicability",
-      "claim": "Administrators can use Microsoft Purview retention policies for Copilot chat interaction data.",
+      "claim": "Admins can use Microsoft Purview to set retention policies for Copilot chat interaction data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "Admins can also use Microsoft Purview to set retention policies for the data related to chat interactions with Copilot.",
@@ -333,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 28,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Users can delete their Copilot activity history through the My Account portal.",
+      "claim": "Users can delete their own Copilot activity history through the My Account portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "Your users can delete their Copilot activity history, which includes their prompts and the responses Copilot returns, by going to the My Account portal.",
@@ -344,8 +333,8 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Data exposure; Scope: Users; rationale",
+      "n": 29,
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
       "claim": "Microsoft describes the refresh as helping individuals manage and revisit their own chat history.",
       "status": "supported",
@@ -355,10 +344,43 @@
       "fix": null
     },
     {
+      "n": 30,
+      "where": "controls[0].ui and .api; summary; Risk assessment; Governance guidance; Governance controls",
+      "type": "absence",
+      "claim": "No tenant-wide or per-user UI or automation switch for the refreshed filters, including a setting to keep the old layout, is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat History filtering UI refresh admin setting disable old layout default enabled 543423; Copilot Chat History filtering UI refresh Microsoft Graph PowerShell policy disable filters. Read release-notes, configure-copilot-admin-center, copilotPolicySetting and manage-copilot-chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 31,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "where": "controls[0].note; Governance controls: closing paragraph",
+      "type": "absence",
+      "claim": "The documented Microsoft 365 admin center Copilot settings catalogue includes no Chat History filtering setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat History filtering UI refresh admin setting disable old layout default enabled 543423. Read configure-copilot-admin-center in full, including User access, Data access, Copilot actions, Other settings and app experience tables; no Chat History filtering entry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Governance controls: closing paragraph",
+      "type": "absence",
+      "claim": "The documented copilotPolicySetting supported identifiers include no setting for Chat History filtering.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat History filtering UI refresh Microsoft Graph PowerShell policy disable filters. Read copilotPolicySetting Supported settings: pinning, block access to open content, image generation, web search and admin-center availability; no Chat History filtering identifier.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing model is included: the refresh belongs to Copilot Chat, whose Basic baseline experience is included with eligible Microsoft 365 licenses.",
+      "claim": "The refresh is listed under Copilot Chat, whose Basic baseline experience is included with eligible Microsoft 365 licenses, supporting the included licensing model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
@@ -366,63 +388,63 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 34,
       "where": "front matter: licensing.notes; Cost and licensing: Licence; Open questions",
       "type": "absence",
-      "claim": "Microsoft publishes no licensing distinction specific to the filtering refresh, including differences between users with and without the Copilot add-on.",
+      "claim": "Microsoft publishes no licensing requirement specific to this filtering refresh or a distinction for the refresh between users with and without a Copilot add-on license.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Chat History filtering refresh licensing price meter default enabled' and 'Microsoft 365 Copilot Chat pricing chat history filters included no additional cost'; read release-notes, copilot-overview and copilot-license-options.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft documents no meter or charge specific to this filtering refresh.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat History filtering refresh licensing price meter default enabled' and 'Microsoft 365 Copilot Chat pricing chat history filters included no additional cost'; read release-notes, copilot-overview and pay-as-you-go-overview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Scope: Prerequisites",
-      "type": "absence",
-      "claim": "The release notes entry names no prerequisite beyond using Copilot Chat.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat History filtering refresh licensing price meter default enabled'; read the complete refresh entry under Microsoft 365 Copilot Chat in release-notes. Its Try this steps begin with opening Chat History and name no prerequisite.",
+      "quote": "Searched: Copilot Chat history filtering refresh licensing price meter charge Basic Copilot licensed; Copilot Chat History filtering license. Read the complete release-notes entry and copilot-overview licensing sections; neither states refresh-specific entitlement or license-based differences.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "controls[0]; summary; Risk assessment: Change & support; Governance guidance; Governance controls",
+      "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "No tenant-wide or per-user switch for the refreshed filters or retaining the old layout is documented in the admin UI or automation, including the cited setting catalogs.",
+      "claim": "Microsoft documents no meter or charge specific to the filtering refresh.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Microsoft 365 Copilot Chat history filtering refresh admin disable old layout PowerShell Graph beta policy'; read release-notes, configure-copilot-admin-center, manage-copilot-chat and copilotPolicySetting supported identifiers. No filter-layout switch found.",
+      "quote": "Searched: Copilot Chat history filtering refresh licensing price meter charge Basic Copilot licensed. Read release-notes, copilot-overview and pay-as-you-go-meters search excerpt; the latter meters agent messages, not Chat History filter UI use.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Open questions: government-cloud release timing",
+      "where": "Scope: Prerequisites",
       "type": "absence",
-      "claim": "The release notes entry does not say whether government clouds received the refresh in the same release as the worldwide cloud.",
+      "claim": "The release notes entry names no prerequisite beyond using Copilot Chat.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Chat History filtering UI refresh admin setting disable default Graph copilotPolicySetting'; read the complete release-notes entry and compared the roadmap cloud list. The entry gives no cloud-specific rollout timing.",
+      "quote": "Searched: Copilot Chat History filtering license. Read the complete refresh entry under Microsoft 365 Copilot Chat in release-notes; its Try this steps begin with opening Chat History, and it lists no additional prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Open questions: government-cloud release timing",
+      "type": "absence",
+      "claim": "The release notes entry does not say whether GCC, GCC High and DoD received the refresh in the same release as the worldwide cloud.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat History filtering UI refresh admin setting disable old layout default enabled 543423. Read the complete March 10 refresh entry in release-notes; it specifies no cloud-specific rollout windows or government-cloud release timing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: Users; What's changing",
+      "type": "behaviour",
+      "claim": "The affected user workflow is opening the Copilot Chat History page and filtering past conversations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open the Chat History page and apply a filter to narrow your results.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-22T08:52:54.643Z",
+    "at": "2026-12-29T07:47:28.919Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -482,6 +504,12 @@
     },
     {
       "date": "2026-12-10",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-22",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

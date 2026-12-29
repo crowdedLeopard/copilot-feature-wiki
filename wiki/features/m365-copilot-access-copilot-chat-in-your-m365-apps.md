@@ -120,15 +120,17 @@ changes:
     note: "Corrected the meter statement: baseline Copilot Chat is included with eligible licences, and Microsoft lists models with usage-based billing in Copilot Chat and Office among services billed using Copilot Credits."
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0

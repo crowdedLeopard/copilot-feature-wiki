@@ -79,15 +79,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 43 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 42
+  claims: 45
+  confirmed: 44
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -181,8 +183,8 @@ cost: Low. Microsoft publishes no separate charge or meter for audio overviews, 
 impact: Low. Only Word for the web users with Copilot in Word who choose to generate an audio overview from the Summary tab will notice it.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support / behaviour: Audio plays from the user's device. | Found: Searched: Word audio overview playback device permissions identity document edits; "audio overview" "Word" "playback" "device". Read the 2025 release notes; no passage specifies the playback device. The linked support page could not be opened because access was denied. | Fix: Replace 'Audio plays from the user's device, so expect help desk questions about playback and about using it near other people.' with 'Plan for help desk questions about audio playback and about using it near other people.'
+- [unsupported, major] Risk assessment: Change & support / behaviour: Audio plays from the user's device. | Found: Searched: "audio overview" "Word" "device"; Word audio overview playback device document permissions identity edits audio summary. Read 2025 release notes and current-release-notes excerpts. The linked support URL returns the Copilot help hub; no passage specifies the playback device. | Fix: Replace 'Audio plays from the user's device, so expect help desk questions about playback and about using it near other people.' with 'Plan for help desk questions about audio playback and about using it near other people.'
 -->

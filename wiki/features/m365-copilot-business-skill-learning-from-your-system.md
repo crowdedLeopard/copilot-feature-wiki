@@ -100,15 +100,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -202,9 +204,11 @@ cost: Variable. Learning runs consume Copilot Credits; reviewing each suggestion
 impact: Low. Makers and administrators who manage business skills in Work IQ-enabled environments see suggestions; agent users notice only skills someone has activated.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Environments; Governance guidance: Before rollout / default: Business Applications in Work IQ is on by default for new public production environments outside the documented exceptions. | Found: Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants. The following environments are exceptions: | Fix: Keep the qualified new-environment statement. Add: 'Microsoft's general Manage feature settings reference still lists the default for Turn on Dataverse intelligence (Work IQ) for agents and AI experiences as Off, unlike the new-environment default described here.' Cite https://learn.microsoft.com/power-platform/admin/settings-features#dataverse-intelligence-preview, whose table gives that setting's default value as Off. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
 - [supported, minor] controls[1].ui; Governance controls table / admin-path: Power Apps > environment > More > Business skills > Set up learning > Learn from your system reaches the learning opt-in. | Found: Select Set up learning on the command bar, or select the Let your system learn card. 4. In the Let your system learn pane, select the Learn from your system checkbox. | Fix: Set controls[1].ui.path and the corresponding rendered path to 'environment > More > Business skills > Set up learning > Let your system learn > Learn from your system'. The omitted pane is a nonselectable container, not a blocking navigation choice. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-learning
+- [supported, minor] Cost and licensing: Licence / licensing: Using skills through Business Applications in Work IQ requires access to a supported Copilot experience or connected agent under Work IQ licensing requirements. | Found: To use skills through Business Applications in Work IQ, you need access to a supported Copilot experience or connected agent. | Fix: After the prerequisites sentence, add: 'The older Dataverse intelligence page also lists a configured Dataverse MCP environment as a business-skills prerequisite, whereas Create and use business skills requires it only for direct Dataverse MCP connections, not Work IQ MCP.' Cite https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intelligence#business-skills-prerequisites alongside https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills#prerequisites. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skills
+- [supported, minor] Scope: Environments; Governance guidance: Before rollout / default: Business Applications in Work IQ is on by default for new public production environments outside the documented exceptions. | Found: Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants. The following environments are exceptions: | Fix: Keep the qualified new-environment statement. Add: 'Microsoft's general Manage feature settings reference still lists the default for Turn on Dataverse intelligence (Work IQ) for agents and AI experiences as Off, unlike the new-environment default described here.' Cite https://learn.microsoft.com/power-platform/admin/settings-features#dataverse-intelligence-preview, whose setting table gives the default value as Off. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
+- [supported, minor] controls[0].note; Governance controls / applicability: Turning off the Work IQ environment switch removes Dataverse access through Copilot Chat, Research and Agent Builder. | Found: The Work IQ setting turns on business skills, semantic modeling, and access to Dataverse data through Microsoft 365 Copilot Chat, Research, and Agent Builder. If you turn off this setting, these features aren't available in the environment. | Fix: After this statement, add: 'Microsoft's Manage participation page separately distinguishes enabling environment features from allowing Work IQ to reason over and return environment data.' Cite https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation#environment-features-for-work-iq, which says these are separate decisions. Keep the existing default-settings citation for the stated switch effects. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
 -->
