@@ -112,18 +112,20 @@ changes:
     note: "Corrected after the independent check: reworded who Microsoft 365 Copilot (Basic) covers in Word, as the Copilot overview defines it, and noted that the Purview DLP path ends at selecting the policy location."
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-22"
+  status: "held"
+  date: "2026-12-29"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 75
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "39d8208467232a09562b71ebdcb46507"
 ---
 
@@ -226,8 +228,8 @@ cost: Low. Grounding in emails and meetings is part of the Microsoft 365 Copilot
 impact: Medium. Users with a Microsoft 365 Copilot licence who draft in Word for the web would notice different, more personal drafts. Admins and compliance teams need to check what those drafts can draw on.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: The printed Purview route reaches the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location, stopping before rule configuration. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Clarify controls[2].governs as 'Restrictions on Copilot processing of labelled files and emails (UI route ends at policy location)'. Retain the documented route 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork', the existing rule-configuration note and the automation call. The cited page gives the remaining setup as adding a rule with Content contains > Sensitivity labels and the action Prevent Copilot and Cowork from processing content, not a fully labelled wizard route. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not describe this feature yet, so its behaviour is known only from the roadmap. | Found: A prompt without explicit references can still use relevant work context or available web information, depending on your permissions and settings. | Fix: Replace 'Microsoft Learn does not describe this feature yet. What follows about its behaviour is the roadmap's description.' with 'The supplied roadmap record still says In development. Current Microsoft Learn training describes Copilot in Word as able to use relevant work context without explicit references, depending on permissions and settings; it does not identify a rollout date or arrival default for this roadmap item.' Cite https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot. Microsoft also describes files, emails and meetings as possible work context at https://support.microsoft.com/office/draft-and-add-content-with-copilot-in-word-069c91f0-9e42-4c9a-bbce-fddf5d581541; add that citation to the same paragraph rather than implying all such behaviour is exclusively a future plan. | Source: https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot
 -->

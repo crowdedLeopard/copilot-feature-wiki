@@ -122,18 +122,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-22"
+  status: "held"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 61
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "5ed8523faf614d1821440793760b6dbb"
 ---
 
@@ -236,8 +238,10 @@ cost: Low. The roadmap item makes the pane available to Copilot Chat users with 
 impact: High. Every DoD user with an eligible Microsoft 365 licence is in scope across desktop, Mac, mobile and web, and Basic and Premium users see different experiences.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Open questions: copilotChatSidePane availability to DoD; Governance controls: TCM paragraph / availability: Whether the copilotChatSidePane setting in Tenant Configuration Management is available to DoD tenants remains an open question. | Found: TCM as a service is available only in the global service, not in national clouds. | Fix: Remove the DoD-availability question from Open questions. Add to the existing Tenant Configuration Management paragraph: 'Tenant Configuration Management is available only in the global service, not in national clouds, so this TCM control is not available to DoD tenants.' Cite https://learn.microsoft.com/graph/unified-tenant-configuration-management-concept-overview. Do not imply that this establishes availability of the underlying Cloud Policy setting in DoD. | Source: https://learn.microsoft.com/graph/unified-tenant-configuration-management-concept-overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] licensing.notes; Cost and licensing: Premium add-on; sources: License options / licensing: The licensing page lists Microsoft 365 G5, G3 and F1 and Office 365 G5, G3, G1 and F3 as government prerequisite plans. | Found: | Microsoft 365 | Microsoft 365 G5Microsoft 365 G3Microsoft 365 F1 | | Office 365 | Office 365 G5Office 365 G3Office 365 G1Office 365 F3 | | Fix: The Learn search excerpt retains this table, but the live page now broadens purchasing eligibility. Replace the listed-plan wording in licensing.notes and the Premium add-on paragraph with: 'Microsoft Copilot is available as an add-on for eligible US Government Microsoft 365 subscription plans. Microsoft also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use it.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options and rename that source 'What you need to use Microsoft Copilot'. Preserve the Work IQ qualification and the statement that the roadmap does not require the add-on for the pane. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
+- [supported, minor] licensing.notes; Cost and licensing: Premium add-on; sources / licensing: The licensing page lists Microsoft 365 G5, G3 and F1 and Office 365 G5, G3, G1 and F3 as government prerequisite plans. | Found: | Microsoft 365 | Microsoft 365 G5Microsoft 365 G3Microsoft 365 F1 | | Office 365 | Office 365 G5Office 365 G3Office 365 G1Office 365 F3 | | Fix: The search excerpt retains the plan table, but the fetched page now permits broader purchasing. Replace the listed-plan wording in licensing.notes and Premium add-on with: 'Microsoft Copilot is available as an add-on for eligible US Government Microsoft 365 subscription plans. Microsoft also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use it.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options and rename that source 'What you need to use Microsoft Copilot'. Preserve the Work IQ qualification and the roadmap's baseline entitlement. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
 -->

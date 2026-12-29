@@ -87,10 +87,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -194,9 +196,9 @@ cost: Low. Copilot in Word comes with Microsoft 365 Copilot (Basic) or the Micro
 impact: Medium. Word for Mac users who use Copilot see a new element at the top of their documents; Windows and web users are covered by other roadmap items or release notes.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls / Admin UI / admin-path: The named content-analysis policy is reached through Customization, Policy Management, a policy configuration, Choose the scope and Configure Settings in the Microsoft 365 Apps admin center. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Start with the basics page, enter a name (required) and a description (optional), then select Next. | Fix: Expand controls[0].ui.path and the rendered route to 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. The already-cited Cloud Policy overview documents the navigation; retain the Mac privacy link for the policy label. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] controls[1].scope; Governance controls / device-preference scope / applicability: Mac preferences have user scope. | Found: Because preferences are user-specific, you need to run the script in the user's context. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/mac/deploy-preferences-for-office-for-mac to sources to support the Mac preference row's user scope. | Source: https://learn.microsoft.com/microsoft-365-apps/mac/deploy-preferences-for-office-for-mac
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The Cloud Policy route reaches the named content-analysis setting in the Microsoft 365 Apps admin center. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Start with the basics page, enter a name (required) and a description (optional), then select Next. | Fix: Make the route unambiguous by replacing controls[0].ui.path and the rendered route with 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. The already-cited Cloud Policy overview documents the wizard; retain the Mac privacy preferences docs link, which supplies the setting's exact label. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] controls[1].scope; Governance controls: second row / applicability: Office for Mac preferences have user scope. | Found: Because preferences are user-specific, you need to run the script in the user's context. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/mac/deploy-preferences-for-office-for-mac to sources to support the Mac preference row's user scope. | Source: https://learn.microsoft.com/microsoft-365-apps/mac/deploy-preferences-for-office-for-mac
 -->

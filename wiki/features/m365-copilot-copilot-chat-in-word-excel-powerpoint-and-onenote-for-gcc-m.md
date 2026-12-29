@@ -99,15 +99,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -209,9 +211,9 @@ cost: Low. The roadmap item makes the pane available to users with a Microsoft 3
 impact: High. The pane sits inside the four Office apps most users open every day, for licensed and unlicensed users alike.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; Cost and licensing: Premium add-on / behaviour: Premium responses use organizational data through Microsoft Graph and Work IQ. | Found: Microsoft 365 Copilot (Premium) uses both web and organizational data via Microsoft Graph and Work IQ, and pulls information automatically. ... When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ. | Fix: Replace the Premium grounding sentence in Risk assessment with 'Premium supports organizational-data grounding through Microsoft Graph and Work IQ when Work IQ is on; turning Work IQ off removes that grounding.' Add 'when Work IQ is on' to the grounding statement in Cost and licensing. The overview's comparison supports the general statement, but its Premium section qualifies it: https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [supported, minor] Risk assessment: Autonomy & actions / record: Edit with Copilot in Excel is a separate roadmap change from this side-pane item. | Found: Edit with Copilot in Excel to enhance your productivity (formerly Agent Mode) [Windows, Web, Mac] ... Roadmap IDs: 542182, 527835 | Fix: Cite https://learn.microsoft.com/copilot/improve/release-notes#march-10,-2026 after 'Edit with Copilot is a separate roadmap item' and add that URL to sources; the linked wiki briefing is not Microsoft evidence. | Source: https://learn.microsoft.com/copilot/improve/release-notes#march-10,-2026
+- [supported, minor] Risk assessment: Data exposure; Cost and licensing: Premium add-on; Governance guidance: After rollout / behaviour: Premium responses use organizational data through Microsoft Graph and Work IQ. | Found: When Work IQ is on, Copilot responses are grounded in web, and in Microsoft Graph and Work IQ. ... When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ. | Fix: Replace the Premium grounding sentence in Risk assessment with 'Premium supports organizational-data grounding through Microsoft Graph and Work IQ when Work IQ is on; turning Work IQ off removes that grounding.' Add 'when Work IQ is on' to the grounding statement under Premium add-on. The overview's comparison supports the general statement, but its Premium section gives this qualification: https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] Risk assessment: Autonomy & actions / record: Edit with Copilot in Excel is a separate roadmap change. | Found: Edit with Copilot in Excel to enhance your productivity (formerly Agent Mode) [Windows, Web, Mac] ... Roadmap IDs: 542182, 527835 | Fix: Cite https://learn.microsoft.com/copilot/improve/release-notes#march-10,-2026 after 'Edit with Copilot is a separate roadmap item' and add that URL to sources. The linked wiki briefing is not Microsoft evidence. | Source: https://learn.microsoft.com/copilot/improve/release-notes#march-10,-2026
 -->

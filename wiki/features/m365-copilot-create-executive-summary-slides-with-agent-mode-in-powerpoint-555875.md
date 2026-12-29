@@ -96,15 +96,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -203,8 +205,8 @@ cost: Medium. Microsoft's service description lists editing with Copilot in Powe
 impact: Low. People who build decks with Copilot in PowerPoint on Mac notice it; the roadmap item names no change for other users and no administrator step.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Microsoft's overview says Microsoft 365 Copilot (Premium) uses web and work data through Microsoft Graph and Work IQ. | Found: Microsoft 365 Copilot (Premium) uses both web and organizational data via Microsoft Graph and Work IQ, and pulls information automatically. When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ. | Fix: Replace the overview sentence with: "Microsoft's Copilot overview says Microsoft 365 Copilot (Premium) can use web and work data through Microsoft Graph and Work IQ; when Work IQ is off, responses are not grounded in Microsoft Graph or Work IQ." Keep the existing feature-specific caveat. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] Risk assessment: Data exposure / behaviour: Microsoft's overview says Microsoft 365 Copilot (Premium) uses web and work data through Microsoft Graph and Work IQ. | Found: Microsoft 365 Copilot (Premium) uses both web and organizational data via Microsoft Graph and Work IQ, and pulls information automatically. ... When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ. | Fix: Replace the overview sentence with: "Microsoft's Copilot overview says Microsoft 365 Copilot (Premium) can use web and work data through Microsoft Graph and Work IQ; when Work IQ is off, responses are not grounded in Microsoft Graph or Work IQ." Keep the existing feature-specific caveat. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

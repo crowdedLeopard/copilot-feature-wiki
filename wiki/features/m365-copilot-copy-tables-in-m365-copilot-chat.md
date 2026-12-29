@@ -69,10 +69,12 @@ changes:
     note: "Corrected the Microsoft Copilot licence statement: it can be bought without a qualifying Microsoft 365 subscription; added the Microsoft Copilot overview as a source for Copilot Chat's inclusion with eligible licences."
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 32 statements confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 32 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

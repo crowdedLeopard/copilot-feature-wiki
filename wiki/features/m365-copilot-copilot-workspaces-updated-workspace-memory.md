@@ -76,10 +76,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -186,8 +188,8 @@ cost: Low. No licence, meter or credit rate specific to workspace memory is publ
 impact: Medium. People who use Copilot Workspaces on desktop or the web would see Copilot reuse saved context; the roadmap does not say how many users have workspaces or whether the memory is on by default.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls: nearest documented control / applicability: Enhanced personalization is documented for Copilot memory and recommendations, while workspace memory is not explicitly named. | Found: The enhanced personalization control governs the organization's consent to the data processing required to generate memory. When disabled, memory generation stops and dependent features, including Memory in Work IQ and recommendations in Copilot, are disabled. | Fix: Replace 'The nearest documented control belongs to a different feature.' with 'Enhanced personalization governs organisational consent to generate memory in Work IQ; disabling it stops memory generation and disables dependent features. The control page does not explicitly name workspace memory.' Replace the controls note's 'Enhanced personalization is documented for Copilot memory and personalized recommendations' with 'Enhanced personalization governs consent for Work IQ memory generation and its dependent features, including Memory in Work IQ and personalized recommendations'. Retain the narrow workspace-specific documentation gap. Source: https://learn.microsoft.com/graph/control-enhanced-personalization-privacy. | Source: https://learn.microsoft.com/graph/control-enhanced-personalization-privacy
+- [supported, minor] controls[0].note; Governance controls; Governance guidance: Before rollout / applicability: Enhanced personalization is documented for Copilot memory and recommendations, while the control page does not explicitly name workspace memory. | Found: The enhanced personalization control governs the organization's consent to the data processing required to generate memory. When disabled, memory generation stops and dependent features, including Memory in Work IQ and recommendations in Copilot, are disabled. | Fix: Replace 'The nearest documented control belongs to a different feature.' with 'Enhanced personalization governs organisational consent for Work IQ memory generation; disabling it stops memory generation and disables dependent features. The control page does not explicitly name workspace memory.' In controls[0].note and the rendered note, replace 'Enhanced personalization is documented for Copilot memory and personalized recommendations' with 'Enhanced personalization governs consent for Work IQ memory generation and dependent features, including Memory in Work IQ and personalized recommendations'. Retain the narrow workspace-specific documentation gap. Source: https://learn.microsoft.com/graph/control-enhanced-personalization-privacy. | Source: https://learn.microsoft.com/graph/control-enhanced-personalization-privacy
 -->
