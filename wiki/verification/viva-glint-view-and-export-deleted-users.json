@@ -1,0 +1,733 @@
+{
+  "slug": "viva-glint-view-and-export-deleted-users",
+  "roadmapId": 583497,
+  "title": "Viva Glint: Service Admins can view and export a list of deleted users",
+  "status": "held",
+  "date": "2026-12-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 51: severity blocker on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
+    "claim 52: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-29",
+    "reasons": [
+      "2 blocking findings (claims 41, 53)"
+    ]
+  },
+  "counts": {
+    "claims": 55,
+    "confirmed": 50,
+    "unconfirmed": 4,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "Hold: the reinstatement advice omits the setting that excludes deleted employee IDs from uploads by default. The page also asserts an exclusive access boundary and a retention guarantee for downloaded exports that Microsoft has not documented for this view.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap targets February CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Viva as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Viva\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-12-29T00:15:13.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-29T00:15:13\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft plans for Glint Service Admins to view a list of eligible deleted users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Glint service admins can view and export a list of eligible deleted users, including deletion details, to support user management, auditing, and reconciliation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "Microsoft plans for Glint Service Admins to export the list of eligible deleted users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Glint service admins can view and export a list of eligible deleted users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The planned list includes deletion details.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "a list of eligible deleted users, including deletion details",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap gives user management, auditing and reconciliation as the purpose.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "to support user management, auditing, and reconciliation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The planned view is read-only.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The view is read-only and does not restore users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Risk assessment; Scope",
+      "type": "record",
+      "claim": "The view does not restore users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The view is read-only and does not restore users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the view appears for every Service Admin on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Glint view export deleted users eligible deletion details default Service Admin'; '\"Viva Glint\" \"deleted users\" \"export\" default enable configuration'. Read the roadmap, Delete user data, General Settings and role-assignment pages; none states this view's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The view is an included option inside Viva Glint, whose use requires a Viva Suite or Viva Glint subscription plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Individual user licence assignment is not required for using Viva Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "Individual user license assignment isn't required for using Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence or add-on specific to the deleted users view is published as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Glint deleted users view export licensing price meter subscription'. Opened Viva Glint licensing and Delete user data; reviewed General Settings and the roadmap. The licensing page gives the product requirement, not a licence or add-on for this view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No price or meter specific to this view is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Glint deleted users view export licensing price meter subscription'. Opened Viva Glint licensing and Delete user data; read General Settings. No result or passage specifies a price or meter for the deleted users view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "Service Admin assignment is at Microsoft 365 admin center > Settings > Viva > Viva Glint > Assign Glint service admin > Add users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Go to Settings and select Viva. In the list of applications, select Viva Glint. Select Assign Glint service admin and choose Add users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no PowerShell or Microsoft Graph operation for assigning the Viva Glint Service Admin role.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Glint Service Admin role assignment Microsoft Graph PowerShell API'. Read Assign Viva Glint Service and Tenant Administrators and Key roles for Viva Glint. Results describe the portal or unrelated Entra role operations, not a Glint Service Admin assignment operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Scope; Governance controls: first row",
+      "type": "role",
+      "claim": "Only a Microsoft 365 Global Administrator or Viva Glint Tenant Administrator can add or remove Service Admins through the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Risk assessment: Security & identity; rationale: risk",
+      "type": "role",
+      "claim": "Viva Glint Service Admins have access to all administrative functionality within the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users in this role are the \"owners\" of the Viva Glint app, having access to all administrative functionality and all survey data within the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance guidance; rationale: risk",
+      "type": "role",
+      "claim": "Viva Glint Service Admins already have access to all survey data within the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users in this role are the \"owners\" of the Viva Glint app, having access to all administrative functionality and all survey data within the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "The deleted-user retention setting is under Configuration > Service Configuration > General Settings > User Data > Retain survey responses and identifiable data for deleted users on the Viva Glint admin dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+      "quote": "Select the Configuration symbol on your Viva Glint admin dashboard and then General Settings in the Service Configuration section. ... User Data ... Retain survey responses and identifiable data for deleted users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation for the User Data retention setting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Glint User Data retain deleted users settings API PowerShell Microsoft Graph'. Opened Manage General Settings and Delete user data. Results describe portal settings and audit records of changes, not an operation that sets this control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].scope and note; Governance controls",
+      "type": "applicability",
+      "claim": "The retention setting is configured at platform level and applies to all delete requests equally.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "This configuration is set at the platform level and applies to all delete requests equally",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "Retain survey responses and identifiable data for deleted users is On by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+      "quote": "On (default) | Retain all survey responses and identifiable data for deleted users, including first and last name, email address and employee ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].governs; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "When On, the setting retains deleted users' survey responses and identifiable data, including first and last name, email address and employee ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+      "quote": "Retain all survey responses and identifiable data for deleted users, including first and last name, email address and employee ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].governs; Governance controls: second row",
+      "type": "behaviour",
+      "claim": "The alternative retention setting erases the requester's data, including survey responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+      "quote": "Off | Erase all data related to the requester, including survey responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "How the User Data setting changes membership or contents of the new deleted users list is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Glint view export deleted users eligible deletion details default Service Admin'; 'Viva Glint User Data retain deleted users settings API PowerShell Microsoft Graph'. Read General Settings and Delete user data; neither describes this new list's selection or export.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].ui; Governance controls: third row",
+      "type": "admin-path",
+      "claim": "The Viva Glint Activity Audit Log is at Configuration > Service Configuration > Activity Audit Log on the admin dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "From the admin dashboard, select the Configuration symbol, then in Service Configuration, choose Activity Audit Log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation for the in-app Activity Audit Log is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Glint Activity Audit Log API PowerShell Microsoft Graph deleted users export event'. Read Activity Audit Log and Graph vivaGlintUserAuditRecord search text. The latter is a unified audit log record, not an interface to Glint's in-app Activity Audit Log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Activity Audit Log keeps a rolling year of platform activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "The Activity Audit Log keeps a rolling year of platform activity and files are downloadable for 28 days",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Viva Glint Service Admin users have access to the Activity Audit Log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "Microsoft Viva Glint Service Admin users have access to the Activity Audit Log to view actions taken in the platform.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].governs; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The Activity Audit Log records Service Admin role changes, including Service Admin added events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "Service Admin added | A user was added to the Service Admin role. ... Service Admin removed | A user was removed from the Service Admin role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].governs; Governance controls: third row",
+      "type": "behaviour",
+      "claim": "The Activity Audit Log records employee data export activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "Data export | Employee data export activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].note; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "No audit event specifically identified as exporting this deleted users list is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Glint Activity Audit Log API PowerShell Microsoft Graph deleted users export event'. Read the Activity Audit Log event table and Purview Viva Glint activities search excerpts; they list general employee exports, not an event identified with this new list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "A deleted user's employee record stays soft-deleted for 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "A user's employee record is in a soft-deleted state for 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "After the 30-day period, employee data is permanently deleted in accordance with User Data controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "After the 30-day period, all data related to the employee is permanently deleted in accordance with User Data controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A wrongful deletion can be reversed within 30 days by updating the soft-deleted record through employee data upload, without mentioning the employee-ID reuse setting.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+      "quote": "On (default) | Exclude data associated with employee IDs of previously removed employees from uploads. ... Off | Update the already soft deleted records with the status provided in the HRIS file. Note: The uploaded employee IDs and email addresses must match the soft deleted user records.",
+      "severity": "blocker",
+      "fix": "Qualify each reinstatement statement: 'Within the 30-day soft-delete period, reinstatement through employee data upload requires Disregard Employee IDs of previously deleted employees to be Off, with uploaded employee IDs and email addresses matching the soft-deleted records; the setting is On by default and excludes those records from uploads.' Cite https://learn.microsoft.com/viva/glint/setup/manage-general-settings#disregard-employee-ids-of-previously-deleted-employees. Alternatively remove the reinstatement instructions from these passages."
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "After the soft-delete period, reinstatement requires uploading the person as a new employee.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "If the 30-day soft-delete period has passed, the user has been permanently deleted. Upload the person as a new employee record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Creating a new record with the same email address during the soft-delete period can make the upload fail.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "If you create a new record with the same email address while the deleted user is still in the soft-delete period, the upload can fail because the email address is still assigned to the deleted user record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Learn tells admins to verify that a deleted user no longer appears in the People page's All, Active or Inactive lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "Return to the People page and verify that the user doesn't appear in the list of All, Active or Inactive employees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Learn tells admins to verify the deletion in the Activity Audit Log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+      "quote": "The user deletion action should be listed in the Event column and its status should read Success. The Details column shows Deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the planned deleted users view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Glint view export deleted users eligible deletion details default Service Admin'; '\"Viva Glint\" \"deleted users\" \"view\" \"eligible\"'. Read Delete user data, General Settings and role documentation; results cover deletion and existing exports, not this planned view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing; Scope; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not defined which deleted users count as eligible for the planned list.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Viva Glint\" \"deleted users\" \"view\" \"eligible\"'. Read the roadmap, Delete user data and General Settings. The roadmap says 'eligible deleted users' without criteria; the opened documentation does not supply criteria for this list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the new list includes soft-deleted records.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Glint view export deleted users eligible deletion details default Service Admin'; '\"Viva Glint\" \"deleted users\" \"view\" \"eligible\"'. Read Delete user data and General Settings; they describe soft deletion but not membership of the planned list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The specific deletion details and exported fields for the new list have not been documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Glint view export deleted users eligible deletion details default Service Admin'; '\"Viva Glint\" \"deleted users\" \"export\" \"file\" retention'. Read the roadmap, Delete user data and General Settings; none defines this view's fields or export schema.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No setting specific to enabling or restricting the planned deleted users view is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Viva Glint\" \"deleted users\" \"export\" default enable configuration'; '\"Viva Glint\" \"deleted users\" \"Service Admin\" access permissions'. Read General Settings, role assignment and Key roles pages; no control specifically for this view was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "rationale: risk",
+      "type": "role",
+      "claim": "The new view is limited to Service Admins.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Viva Glint\" \"deleted users\" \"Service Admin\" access permissions'. Read the roadmap, Assign Viva Glint Service and Tenant Administrators and Key roles. The roadmap names Service Admins as users but does not state exclusive access; the role pages do not describe this view.",
+      "severity": "minor",
+      "fix": "Replace 'The view is read-only and limited to Service Admins' in the risk rationale with 'The roadmap describes a read-only view for Service Admins'. This preserves the documented audience without claiming Microsoft has excluded every other role."
+    },
+    {
+      "n": 52,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Employees and managers see nothing new.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Viva Glint view export deleted users eligible deletion details default Service Admin'; '\"Viva Glint\" \"deleted users\" \"Service Admin\" access permissions'. Read the roadmap and role pages. None states there will be no employee- or manager-facing change.",
+      "severity": "minor",
+      "fix": "Replace 'employees and managers see nothing new' with 'the roadmap announces no employee- or manager-facing change', matching the narrower statement already used in the summary."
+    },
+    {
+      "n": 53,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Once downloaded, the new export file is outside Glint's own retention settings.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Viva Glint\" \"deleted users\" \"export\" \"file\" retention'. Read General Settings and Delete user data; reviewed Data residency search text. These describe retention inside Glint, not which controls can or cannot govern downloaded copies of this new export.",
+      "severity": "blocker",
+      "fix": "Remove 'and once downloaded that file is outside Glint's own retention settings'. Keep the advice to agree where exported lists are stored and how long they are kept, without asserting an undocumented retention-control boundary."
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The view adds nothing to what the Service Admin role can reach in Glint.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Viva Glint\" \"deleted users\" \"Service Admin\" access permissions'. Read the roadmap, role assignment and Key roles pages. General all-data permissions are documented, but no source compares access to the new deletion details with what admins could previously retrieve.",
+      "severity": "major",
+      "fix": "Remove 'The view adds nothing to what that role can reach in Glint'. Retain the sourced statement that Service Admins already have access to all administrative functionality and all survey data, and the advice to review role membership."
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "When raw data export is enabled, deleted users' data is exported in accordance with User Data controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+      "quote": "If raw data export is enabled, the data for deleted users is exported in accordance with User Data controls.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-29T02:22:16.379Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=583497",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/delete-user-data",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Who holds Viva Glint Service Admin, the role the roadmap names as able to view and export the list",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Viva Glint",
+          "Assign Glint service admin",
+          "Add users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether survey responses and identifiable data for deleted users are retained or erased",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+        "reachable": true,
+        "segments": [
+          "Configuration",
+          "Service Configuration",
+          "General Settings",
+          "User Data",
+          "Retain survey responses and identifiable data for deleted users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Review of Service Admin changes and data export activity in the Activity Audit Log",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+        "reachable": true,
+        "segments": [
+          "Configuration",
+          "Service Configuration",
+          "Activity Audit Log"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

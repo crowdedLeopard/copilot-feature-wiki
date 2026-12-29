@@ -107,10 +107,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-21"
+  status: "verified-with-gaps"
+  date: "2026-12-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -217,4 +219,10 @@ A mailbox can have only one MRM retention policy at a time, and the Default MRM 
 risk: Low. The roadmap describes Outlook for Mac reaching calendar items in the user's own archive mailbox; today, existing Exchange Online archive and retention policy settings determine which mailboxes have an archive and what moves into it.
 cost: Low. No licence or price specific to this feature is published; the archive mailbox it relies on comes with plans such as Exchange Online Plan 2 and Microsoft 365 E3, or as the Exchange Online Archiving add-on for plans such as Exchange Online Plan 1.
 impact: Low. Noticed by Outlook for Mac users whose archive mailbox holds calendar items, for example items moved there by the default two-year move-to-archive tag.
+-->
+
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].ui / admin-path: The retention-policy setting is in Exchange admin center > Recipients > Mailboxes > mailbox > Mailbox > Retention policy > Manage mailbox policies > Retention policy. | Found: select **Mailbox**, and then for the **Retention policy** section, select **Manage mailbox policies**. In the **Mailbox policies** pane, use the dropdown list box for **Retention policy** | Fix: Include the pane heading in controls[2].ui.path and the matching table path: 'Recipients > Mailboxes > mailbox > Mailbox > Retention policy > Manage mailbox policies > Mailbox policies > Retention policy', as documented at https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/apply-retention-policy. | Source: https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/apply-retention-policy
 -->

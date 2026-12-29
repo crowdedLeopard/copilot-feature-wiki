@@ -150,18 +150,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 100 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 8
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-22"
+  status: "held"
+  date: "2026-12-29"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 92
+  claims: 100
+  confirmed: 99
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "412401650b995b836888dbe52f864e9a"
 ---
 
@@ -276,10 +278,12 @@ cost: Variable. Microsoft's notice MC1449180 says usage is billed through the Mi
 impact: Low. Administrators who create and run the policies notice it first; the roadmap and notice name no end-user experience, and Learn says policy tips and user overrides are not supported for these apps.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].ui; Governance guidance: Before rollout; Governance controls: connectors row / admin-path: The cited setup guide directs administrators through Settings > Cloud Apps > Connected Apps > App Connectors > + Connect an app. | Found: In the Microsoft Defender Portal, select Settings. Then choose SaaS security. Under Connected Apps, select App Connectors. Select the +Connect an app to add an app and then select an app. | Fix: Replace Cloud Apps with SaaS security in controls[2].ui.path, the rendered connectors path and the Before rollout inventory bullet. The complete connector path is Microsoft Defender portal > Settings > SaaS security > Connected Apps > App Connectors > + Connect an app, as documented at https://learn.microsoft.com/defender-cloud-apps/get-started. Retain the existing docs link. Add to the row note: 'The separately cited app connector guide still gives Cloud Apps > Connected apps > Connect an app (or Add a new connector).' That alternative is documented at https://learn.microsoft.com/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps. | Source: https://learn.microsoft.com/defender-cloud-apps/get-started
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: DLP policy row / admin-path: The DLP wizard path reaches Choose where to apply the policy, with instance-scoping steps supplied in the note. | Found: On Choose where to apply the policy, select one or more of the supported non-Microsoft apps | Fix: Move the existing instance-scoping continuation into controls[0].ui.path and the rendered path: Solutions > Data Loss Prevention > Policies > + Create policy > What info do you want to protect? > Enterprise applications & devices > Custom > Custom policy > Assign admin units > Full directory > Choose where to apply the policy > app > Edit > Specific instances > + Include instance. The cited Learn page documents this route. | Source: https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications
-- [supported, minor] controls[1].ui; Governance controls: Auto-labeling policy row / admin-path: The auto-labeling wizard path is correct through Custom policy, with label and location steps supplied in its note. | Found: On What type of auto-labeling policy do you want to create?, choose Automatically apply labels only. Select Custom > Custom policy > Next. | Fix: Complete controls[1].ui.path and the rendered path with its existing continuation: Solutions > Information protection > Policies > Auto-labeling policies > + Create auto-labeling policy > What type of auto-labeling policy do you want to create? > Automatically apply labels only > Custom > Custom policy > Choose a label to auto-apply > Choose a label > Choose a sensitivity label > Add > Assign admin units > Full directory > Choose locations where you want to apply the label > app. The cited Learn page documents these steps. | Source: https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps
-- [supported, minor] controls[2].ui; Governance guidance: Before rollout; Governance controls: connectors row / admin-path: The cited get-started page gives Settings > Cloud Apps > Connected Apps > App Connectors > + Connect an app. | Found: In the Microsoft Defender Portal, select Settings. Then choose Cloud Apps. Under Connected Apps, select App Connectors. Select the +Connect an app to add an app and then select an app. | Fix: Keep the supported path and append to controls[2].note and the rendered note: 'The app connector guide also gives Microsoft Defender portal > Cloud Apps > Connected apps > Connect an app (or Add a new connector).' The alternative route appears at https://learn.microsoft.com/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps, which is already cited. | Source: https://learn.microsoft.com/defender-cloud-apps/get-started
+- [supported, minor] controls[0].ui; Governance controls: DLP policy row / admin-path: The dedicated DLP path reaches Choose where to apply the policy, with instance-scoping steps in the note. | Found: On Choose where to apply the policy, select one or more of the supported non-Microsoft apps | Fix: Complete controls[0].ui.path and the rendered path using its existing continuation: Solutions > Data Loss Prevention > Policies > + Create policy > What info do you want to protect? > Enterprise applications & devices > Custom > Custom policy > Assign admin units > Full directory > Choose where to apply the policy > app > Edit > Specific instances > + Include instance. This is the route documented at https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications. | Source: https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications
+- [supported, minor] controls[1].ui; Governance controls: auto-labeling policy row / admin-path: The auto-labeling path is correct through Custom policy but leaves its label and location steps in the note. | Found: On What type of auto-labeling policy do you want to create?, choose Automatically apply labels only. Select Custom > Custom policy > Next. | Fix: Complete controls[1].ui.path and the rendered path: Solutions > Information protection > Policies > Auto-labeling policies > + Create auto-labeling policy > What type of auto-labeling policy do you want to create? > Automatically apply labels only > Custom > Custom policy > Choose a label to auto-apply > Choose a label > Choose a sensitivity label > Add > Assign admin units > Full directory > Choose locations where you want to apply the label > app. These steps are documented at https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps. | Source: https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps
+- [supported, minor] controls[3].ui; Governance controls: file policies row / admin-path: The migration page gives Cloud apps > Policies > Policy management > All policies for finding existing file policies. | Found: In the Microsoft Defender portal, go to Cloud apps > Policies > Policy management. Select the All policies tab. | Fix: Keep the path supported by the migration page and append to controls[3].note and the rendered note: 'The get-started guide instead gives SaaS security > Policies > Policy management.' The conflicting navigation is documented at https://learn.microsoft.com/defender-cloud-apps/get-started, which is already cited. | Source: https://learn.microsoft.com/defender-cloud-apps/migrate-file-policies-to-purview
 -->

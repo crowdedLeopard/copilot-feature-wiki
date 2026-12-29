@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,9 +194,10 @@ cost: Low. Copilot Notebooks already require a Microsoft Copilot licence per Mic
 impact: Medium. Mac users of OneNote who hold the licence Copilot Notebooks require will notice a new workspace; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk / behaviour: New Copilot Notebooks are stored in the user's OneDrive for Business. | Found: Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live. | Fix: After the storage distinction, add: 'Microsoft documentation is inconsistent: the storage page distinguishes new OneDrive notebooks from legacy SharePoint Embedded notebooks, but the admin policies and requirements pages still describe notebooks generally as SharePoint Embedded content using SharePoint quota, and the compliance summary still reports no end-user notebook recycle bin.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary alongside the existing storage, admin policies and requirements sources. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
-- [supported, minor] Risk assessment: Data exposure / applicability: New notebook content stored in OneDrive is covered by applicable OneDrive retention rules. | Found: All files stored in SharePoint (and SharePoint Embedded) or OneDrive sites can be retained by applying a retention policy or retention label. | Fix: Cite https://learn.microsoft.com/purview/retention-policies-sharepoint for the statement about OneDrive retention and add that URL to sources. | Source: https://learn.microsoft.com/purview/retention-policies-sharepoint
+- [supported, minor] controls[0].api; Governance controls / absence: An API equivalent for the row's group-scoped Copilot Pages and Copilot Notebooks policy is not documented. | Found: Searched: '"Create and view Copilot Pages and Copilot Notebooks" "PowerShell" Graph API Cloud Policy'; opened graph/utcm-copilot-resources and graph/utcm-remediation-applyonce-resources. TCM supports tenant-level policies only and fails when the setting exists in any group-level policy. | Fix: Keep controls[0].api null for its group scope, but append to its note: 'No API is documented for group-scoped configurations. Microsoft Graph Tenant Configuration Management supports this setting in preview for tenant-level policies only; it fails if the setting is configured in any group-level policy.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Do not describe the tenant-only preview as equivalent group-scoped automation.
+- [supported, minor] What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk / behaviour: New Copilot Notebooks are stored in the user's OneDrive for Business. | Found: Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live. | Fix: After the new-versus-legacy storage distinction, add: 'Microsoft documentation is inconsistent: the storage page distinguishes new OneDrive notebooks from legacy SharePoint Embedded notebooks, but the admin policies and requirements pages describe notebooks generally as SharePoint Embedded content using SharePoint quota, and the compliance summary reports no end-user notebook recycle bin.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary alongside the existing storage, admin policies and requirements sources. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
+- [supported, minor] Risk assessment: Data exposure / applicability: Notebook content stored in OneDrive is covered by applicable OneDrive retention rules. | Found: All files stored in SharePoint (and SharePoint Embedded) or OneDrive sites can be retained by applying a retention policy or retention label. | Fix: Cite https://learn.microsoft.com/purview/retention-policies-sharepoint for the statement about OneDrive retention and add that URL to sources. | Source: https://learn.microsoft.com/purview/retention-policies-sharepoint
 -->

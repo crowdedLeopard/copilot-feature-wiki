@@ -96,15 +96,17 @@ changes:
     note: "Corrected: the Data exposure bullet now gives the roadmap's description instead of Android condition types; licensing now says a Standard/Plan 1 licence must be assigned alongside Premium/Plan 2; added the iOS roadmap item to sources."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0

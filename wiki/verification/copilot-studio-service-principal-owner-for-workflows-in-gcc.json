@@ -1,0 +1,730 @@
+{
+  "slug": "copilot-studio-service-principal-owner-for-workflows-in-gcc",
+  "roadmapId": 583878,
+  "title": "Copilot Studio: service principal as owner of workflows in GCC",
+  "status": "held",
+  "date": "2026-12-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-29",
+    "reasons": [
+      "1 blocking finding (claim 38)"
+    ]
+  },
+  "counts": {
+    "claims": 56,
+    "confirmed": 54,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the Power Automate licensing comparison omits Microsoft's Dynamics 365 exemption and other qualifications, so it could lead readers to an unnecessary licence purchase. The GCC roadmap facts and the application-user control references are supported; workflow ownership defaults and feature-specific controls remain undocumented.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft plans service principal ownership of workflows in GCC instead of named-user ownership.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In GCC, workflows can now be owned by a service principal, a Microsoft Entra app registration, instead of a named user account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The roadmap item concerns Microsoft Copilot Studio.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot Studio\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development despite the description's 'can now be' wording.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "January CY2027 is the roadmap target, not a committed release date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap record lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate; Scope",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-12-29T00:15:13.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-29T00:15:13\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary",
+      "type": "absence",
+      "claim": "No administrator action specific to this planned ownership feature is stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows service principal owner GCC default existing workflows application user ownership roles. Read the roadmap, workflows overview and government page; no feature-specific administrator action was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; front matter: changes",
+      "type": "absence",
+      "claim": "Learn does not yet describe service principal ownership of Copilot Studio workflows.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows service principal owner GCC; site:learn.microsoft.com/microsoft-copilot-studio/workflows-experience owner service principal. Read workflows overview, connections, government and Power Automate support; no description of this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Workflows are an automation experience built in Copilot Studio.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "quote": "Workflows are an automation experience built in Copilot Studio and powered by the Microsoft Copilot harness.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "These workflows are powered by the Microsoft Copilot harness.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "quote": "Workflows are an automation experience built in Copilot Studio and powered by the Microsoft Copilot harness.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A workflow consists of a trigger and at least one action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "quote": "A workflow consists of a trigger and at least one action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "End user account makes each person running the workflow use their own connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow",
+      "quote": "End user account: Each person who runs the workflow uses their own connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "Shared account makes everyone running the workflow use the selected shared connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow",
+      "quote": "Shared account: Everyone who runs the workflow uses the shared connection that you select, such as your own maker connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "How to select a service principal as workflow owner is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/microsoft-copilot-studio/workflows-experience owner service principal. Read roadmap, workflows overview and connections page; search found Power Automate ownership instructions, not instructions for this Copilot Studio feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "How service principal ownership interacts with connection-account choices and execution identity is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows service principal owner GCC default existing workflows application user ownership roles. Read workflows overview and Manage connections; they describe account choices but not their interaction with service principal ownership.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; Why it matters; Open questions; rationale: risk",
+      "type": "default",
+      "claim": "The feature's default state and what happens on arrival are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows service principal default; Copilot Studio workflows service principal owner GCC default existing workflows application user ownership roles. Read roadmap, workflows overview and connections; no ownership rollout default was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether existing user-owned workflows change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows service principal owner GCC default existing workflows application user ownership roles. Read roadmap and workflows overview; neither describes a migration or a change to existing ownership.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "Who may assign service principal ownership and the roles required for that operation are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows service principal owner GCC default existing workflows application user ownership roles. Read workflow overview, application-user management and Power Automate ownership documentation; no role for this Copilot Studio ownership operation was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Security & identity; Scope; Open questions",
+      "type": "absence",
+      "claim": "An application-user prerequisite for the new Copilot Studio workflow ownership option is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows service principal owner GCC default existing workflows application user ownership roles. Read workflow overview, government page and Power Automate service-principal support; no prerequisite is expressly given for this new workflow option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Security & identity",
+      "type": "licensing",
+      "claim": "An application user can be an unlicensed user in a Power Platform environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
+      "quote": "You can create an unlicensed application user in your environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "behaviour",
+      "claim": "An application user represents an Entra app registration in an environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
+      "quote": "The Custom app type is your local app registration, as created in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "Security roles can be selected and reviewed for an application user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
+      "quote": "You can select or deselect roles, and then select Save. All selected roles become the current assigned roles for the application user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Workflow connector actions reach Microsoft 365 services, third-party services and custom connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "quote": "Connect to various services to perform tasks and retrieve data. Connectors include Microsoft 365 services, third-party services, and custom connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "An enabled workflow starts runs whenever its trigger fires on schedule, on a connector event or when called by an agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "quote": "When a workflow is enabled, its trigger is active, so a new run starts whenever the trigger fires: on schedule, on a connector event, or when an agent calls it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support; Cost and licensing",
+      "type": "behaviour",
+      "claim": "When the environment has no Copilot Credits available, new workflow runs, including tests, are blocked until credits are available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "quote": "When the environment has no Copilot Credits available, new workflow runs, including test runs, are blocked until credits are available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Running workflows complete normally when credits are unavailable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "quote": "Running workflows complete normally.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.model, licensing.notes, cost; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Workflows consume Copilot Studio capacity per executed action, supporting consumption licensing and variable metered cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "quote": "Workflows consume Copilot Studio capacity for each action they execute.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Using, building, testing and evaluating agents might consume Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow",
+      "quote": "Using, building, testing, and evaluating agents might consume Copilot Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Licensing for Copilot Studio US government plans is the same as for public cloud.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-gcc",
+      "quote": "Licensing for Copilot Studio US government plans is the same as for public cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "admin-path",
+      "claim": "Agent flow actions used by each workflow can be reviewed in Power Platform admin center > Licensing > Copilot Studio.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "quote": "In the Power Platform admin center > Licensing > Copilot Studio, review the Agent flow actions used by each workflow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Learn suggests capacity monitoring and considering pay-as-you-go billing to avoid workflow interruption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
+      "quote": "To avoid interruption, monitor capacity usage and consider turning on pay-as-you-go billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "A licence requirement, rate or charge specific to service principal ownership of these workflows is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows service principal owner licensing price rate Copilot Credits; Copilot Studio workflows ownership licensing. Read workflow overview, government licensing and workflow credit-consumption excerpts; found no ownership-specific charges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Power Automate already supports service principal application users owning and running flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "Power Automate supports service principal application users owning and running flows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Power Automate says a licence cannot be assigned to the service principal application user itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "A service principal application user is a non-interactive user, so you can't assign a license to the service principal itself.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Power Automate comparison",
+      "type": "licensing",
+      "claim": "Premium automated flows owned by a service principal need a Process or per-flow licence or a licensed co-owner.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "However, if a flow doesn't use premium connectors, or is used exclusively within the context of a Dynamics 365 application, it's exempted from the need for a Power Automate process or Power Automate per-flow license.",
+      "severity": "blocker",
+      "fix": "Remove the sentence beginning 'For comparison only, Power Automate documents'. It omits the Dynamics 365 exemption, the Process-licensed flow-group option for solution-aware flows, and the requirement that a designated co-owner's licence cover every premium feature. Retain the preceding sentence about unpublished ownership-specific licensing."
+    },
+    {
+      "n": 39,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "The GCC Copilot Studio service URL is gcc.powerva.microsoft.us.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-gcc",
+      "quote": "| copilotstudio.microsoft.com | gcc.powerva.microsoft.us | high.powerva.microsoft.us |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope; Governance controls",
+      "type": "availability",
+      "claim": "The GCC Power Platform admin center URL is gcc.admin.powerplatform.microsoft.us.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-gcc",
+      "quote": "| admin.powerplatform.microsoft.com | gcc.admin.powerplatform.microsoft.us | high.admin.powerplatform.microsoft.us |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "GCC uses public Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-gcc",
+      "quote": "By contrast, GCC uses the public Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Workflows are not listed in the government page's GCC feature-limitations table.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows service principal owner GCC. Opened requirements-licensing-gcc and read the complete feature-limitations table; it lists Teams, transfer, triggers, orchestration, answers, prompts, models and Azure AI Search, not workflows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Rollout mechanics beyond the roadmap target month are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows service principal owner GCC default existing workflows application user ownership roles. Read roadmap, workflow overview and government page; no ownership rollout sequence, version or release-channel mechanics were stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0]; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant or environment switch or corresponding API specifically controls service principal ownership of these workflows in the documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows service principal ownership tenant environment setting API restrict owner Dataverse workflow ownerid. Read workflows overview and Power Platform application-user/API pages; results documented other flow and app operations, not this ownership switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The application-user UI route runs through Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > Create a new app user > + Add an app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
+      "quote": "Select + New app user to open the Create a new app user pane. Select + Add an app to choose the registered Microsoft Entra application that was created for the selected user, and then select Add.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "The printed versioned POST addAppUser operation creates an application user in the target environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-dataverseapplicationuser",
+      "quote": "POST https://api.bap.microsoft.com/providers/Microsoft.BusinessAppPlatform/scopes/admin/environments/{environmentIdGuid}/addAppUser?api-version=2020-10-01",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The application-user creation endpoint is documented as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-dataverseapplicationuser",
+      "quote": "Create a Dataverse application user (preview)\n[This article is pre-release documentation and is subject to change.]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The application-user creation request body identifies the application through servicePrincipalAppId.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-dataverseapplicationuser",
+      "quote": "\"servicePrincipalAppId\": \"AzureAD_App_Registration_ClientID\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "The endpoint always adds the application user as System Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-dataverseapplicationuser",
+      "quote": "This always adds the application user as a System Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Callers must be Power Platform administrators or a Power Platform Service Principal application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-dataverseapplicationuser",
+      "quote": "Callers of this endpoint must either be Power Platform administrators or a Power Platform Service Principal application.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Application users can be deactivated from the Application user page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
+      "quote": "To deactivate an application user, select Deactivate on the menu bar, and then select Deactivate in the confirmation dialog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Manage connections shows workflow connection references and their account choices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow",
+      "quote": "The Manage connections dialog lists the workflow's connection references.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].note; Why it matters; Cost and licensing; Governance controls",
+      "type": "absence",
+      "claim": "Learn does not connect the existing application-user control and Power Automate ownership rules to this new Copilot Studio workflow option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows ownership licensing; Copilot Studio workflows service principal ownership tenant environment setting API restrict owner Dataverse workflow ownerid. Read workflows overview, connections, application-user management and Power Automate support; no explicit connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "rationale: impact",
+      "type": "absence",
+      "claim": "No source states that this ownership change changes the end-user experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio workflows service principal owner GCC default existing workflows application user ownership roles. Read roadmap, workflows overview and connection-account documentation; no end-user experience change specific to service principal ownership was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "What's changing: related worldwide item",
+      "type": "record",
+      "claim": "A matching roadmap item exists for the worldwide cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "580863: \"Microsoft Copilot Studio: Service principal owner for workflows\"; \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance guidance; Governance controls table",
+      "type": "consistency",
+      "claim": "The governance checklist names connection-account review, application-user role review and deactivation controls without corresponding table rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'confirm, under Manage connections'; 'Review application users and their security roles ... and deactivate'. Table: ownership-switch absence and application-user creation only.",
+      "severity": "minor",
+      "fix": "Remove the At rollout instruction to confirm connection accounts under Manage connections, and remove 'and their security roles' and 'and deactivate those no workflow needs' from the After rollout application-user review instruction. Those controls have no corresponding table rows."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-29T02:22:12.245Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=583878",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-licensing-gcc",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/service-principal-support",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/create-dataverseapplicationuser",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which Entra app registrations exist as application users in an environment",
+        "docs": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Users + permissions",
+          "Application users",
+          "+ New app user",
+          "Create a new app user",
+          "+ Add an app"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which Entra app registrations exist as application users in an environment",
+        "docs": "https://learn.microsoft.com/power-platform/admin/create-dataverseapplicationuser",
+        "reachable": true,
+        "token": "api.bap.microsoft.com/providers/Microsoft.BusinessAppPlatform/scopes/admin/environments/{environmentIdGuid}/addAppUser",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

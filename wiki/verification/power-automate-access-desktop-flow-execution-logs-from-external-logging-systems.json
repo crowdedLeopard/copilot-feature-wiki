@@ -1,0 +1,602 @@
+{
+  "slug": "power-automate-access-desktop-flow-execution-logs-from-external-logging-systems",
+  "roadmapId": 582583,
+  "title": "Power Automate: link desktop flow runs to execution logs in your own external logging system",
+  "status": "held",
+  "date": "2026-12-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-29",
+    "reasons": [
+      "2 blocking findings (claims 37, 39)"
+    ]
+  },
+  "counts": {
+    "claims": 43,
+    "confirmed": 39,
+    "unconfirmed": 3,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 2,
+    "minor": 0
+  },
+  "summary": "Hold: the briefing incorrectly groups failure-only logging with disabling logs, although Microsoft says failure-only logging retains all action logs for failed runs. It also presents the external system's access controls as a documented security boundary when the available sources do not describe authentication for the new link.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft plans a link from desktop flow runs in Power Automate to corresponding execution logs in the organisation's external logging system.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When users investigate a desktop flow run, Power Automate provides a link to the corresponding logs in the configured external system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Scope; controls[0].note",
+      "type": "record",
+      "claim": "Administrators configure the external logging URL in environment settings in the Power Platform admin center.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Administrators configure the external logging URL in the environment settings in Power Platform Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; Scope: Granularity; Risk assessment: Change & support",
+      "type": "record",
+      "claim": "The external logging URL is configured once per environment for its desktop flow runs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Configure the external logging URL once for an environment, enabling consistent access to execution logs across desktop flow runs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Power Automate uses the environment and run identifiers to navigate to the relevant external execution logs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Power Automate uses the environment and run identifiers to direct users to the relevant execution logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The planned link opens corresponding external logs directly from a run without manually searching for the execution.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Direct access from run history: Open the corresponding external logs directly from a desktop flow run, without manually searching for the execution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "The roadmap describes accessing logs already stored externally rather than describing Power Automate exporting logs to that system.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We're introducing a new capability that allows organizations to access desktop flow execution logs stored in their own external logging systems directly from Power Automate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is January CY2027, presented as a target rather than a committed release date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability as the release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The planned link requires an administrator to configure an external logging URL, supporting admin-opt-in.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Administrators configure the external logging URL in the environment settings in Power Platform Admin Center. Power Automate then displays a link for desktop flow runs",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: first paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this external logging link as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate external logging URL desktop flow environment run identifiers logging system; opened Desktop flow action logs configuration, Manage feature settings and Organization reference. No feature-specific Learn description found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0]; Governance controls; Scope; Open questions",
+      "type": "absence",
+      "claim": "No exact admin UI path or API for configuring the external logging URL is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: external logging URL Power Platform API; desktop flow external logging URL environment settings administrator role Dataverse organization table Power Platform CLI pac admin. Opened settings-features, Organization reference and pac admin; no matching setting or operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Scope: Who configures it; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented the exact administrator role for configuring the external logging URL.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: desktop flow external logging URL environment settings administrator role Dataverse organization table Power Platform CLI pac admin. Opened Manage feature settings and logs configuration; their existing log-setting roles do not identify a role for this new URL.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: third paragraph; controls[1].note",
+      "type": "default",
+      "claim": "Desktop flow run action logs are enabled by default for existing and new environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Enabled (default) | This option is the default for both existing and new environments where the system captures logs as usual.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Cost and licensing: Indirect costs",
+      "type": "cost",
+      "claim": "V1 action logs are stored in Dataverse and consume Dataverse file capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Logs are stored in the AdditionalContext field of the Flow Session table, which is a file attribute stored as a blob in Microsoft Dataverse. Logs V1 consumes Dataverse file capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Cost and licensing: Indirect costs",
+      "type": "cost",
+      "claim": "V2 action logs are stored in Dataverse and consume Dataverse log capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "This option allows you to store logs in the Flow Logs table, which is stored in Elastic Tables. Logs V2 consumes Dataverse log capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Both Dataverse action-log versions use role-based access control inherited from the parent flow session record.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Both versions use Dataverse RBAC, inheriting action log permissions from their parent flow session record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters: second paragraph; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft warns that changing run action log settings can significantly affect troubleshooting and auditing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Changing any of these settings can significantly affect features such as run failure troubleshooting and auditing. Consider the implications of changing these settings before proceeding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Activation status of run action logs offers Enabled, On run failure and Disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Enabled (default) ... On run failure ... Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Activation status is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > Desktop flow run action logs configuration > Activation status of run action logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/settings-features",
+      "quote": "select Manage ... select Environments ... select an environment ... select Settings ... Expand Product, and then select Features. ... Desktop flow run action logs configuration ... Activation status of run action logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "PATCH <organization-uri>/api/data/v9.2/organizations(<organization-id>) updates activation through desktopflowrunactionlogsstatus.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+      "quote": "Update ... PATCH /organizations(organizationid) ... Writable columns/attributes ... DesktopFlowRunActionLogsStatus ... Toggle the activation of the Power Automate Desktop Flow run action logs. ... LogicalName | desktopflowrunactionlogsstatus",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Action logs verbosity is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > Desktop flow run action logs configuration > Action logs verbosity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "select Manage ... select Environments and then select the environment ... Select Settings. ... Expand Product and select Features. ... Locate the Action logs verbosity setting in the Desktop flow run action logs configuration section.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "PATCH <organization-uri>/api/data/v9.2/organizations(<organization-id>) updates verbosity through desktopflowrunactionlogverbosity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+      "quote": "Update ... PATCH /organizations(organizationid) ... Writable columns/attributes ... DesktopFlowRunActionLogVerbosity ... What verbosity level the Power Automate Desktop Flow Run Action Logs allow. ... LogicalName | desktopflowrunactionlogverbosity",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2]: governs and scope",
+      "type": "behaviour",
+      "claim": "Administrators can configure an environment-wide default verbosity for desktop flow action logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Admins can set the default verbosity level for an entire environment. This setting applies to all desktop flows unless overridden at the flow level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Makers can override verbosity per desktop flow only at a level equal to or higher than the environment default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "When a maker changes the verbosity level for an individual desktop flow, they can only select a verbosity level that is equal to or higher than the environment's default value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: Licence; Governance controls",
+      "type": "licensing",
+      "claim": "The logs configuration page requires a Premium Power Automate license to configure log settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Premium Power Automate license and administrative privileges to configure log settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Licence; Governance controls",
+      "type": "role",
+      "claim": "The logs configuration page requires administrative privileges to configure log settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Premium Power Automate license and administrative privileges to configure log settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The attended RPA entitlement is required to access RPA management portal pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "The attended RPA entitlement is needed to perform most of the RPA related operations: register a machine, access RPA management portal pages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "A Process license allocated to a machine provides an unattended bot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "When allocated to a machine, a Process license becomes an unattended bot that can run one desktop flow at a time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Multiple monitoring pages in the Power Automate portal are displayed only to Power Automate Premium users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "Multiple monitoring pages in the Power Automate portal (for example, workqueue page, machine list page, desktop flow list page, and more) are displayed only to Power Automate Premium users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.model and licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model uses the existing desktop automation and portal licensing requirements while noting that feature-specific terms are unpublished.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "With a Power Automate Premium user license, users gain the full set of capabilities for cloud and desktop automation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No license specific to the external logging link or additional entitlement for it is published as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate external logging pricing license; external logging URL desktop flow run logs Power Automate license meter billing. Opened Types of Power Automate licenses and Desktop flow action logs configuration; neither states feature-specific entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter or charge specific to the external logging link as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: external logging URL desktop flow run logs Power Automate license meter billing. Opened Types of Power Automate licenses and Pay-as-you-go meters; searched the meters page for external logging and logging link, with no matching meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure, first bullet",
+      "type": "applicability",
+      "claim": "The external logging system's own sign-in and permissions decide who can read the logs reached through the new link.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Power Automate external logging authentication; Power Automate external logging sign-in permissions logs. Read the roadmap and Desktop flow action logs configuration; no source describes authentication or permission enforcement for the new external link.",
+      "severity": "blocker",
+      "fix": "Remove 'so the external system's own sign-in and permissions decide who can read the logs behind it.' Keep the following advice to confirm that the external system requires its own authentication, without presenting an undocumented security mechanism as fact."
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature performs no action on its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Power Automate external logging URL desktop flow environment run identifiers logging system. Read the roadmap and Desktop flow action logs configuration; the roadmap describes a user-followed link but does not state this unrestricted negative.",
+      "severity": "major",
+      "fix": "Replace the bullet with 'The roadmap describes a link that users follow when investigating a desktop flow run.'"
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Change & support, second bullet",
+      "type": "behaviour",
+      "claim": "Selecting either On run failure or Disabled removes the in-product record used for run failure troubleshooting and auditing.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "However, if an error does occur, all logs for that particular run are available, including both successful and failed actions.",
+      "severity": "blocker",
+      "fix": "Replace the bullet with 'On run failure captures action logs only when a runtime error occurs, retaining all action logs for that failed run. Disabled turns off desktop flow run action logs. Microsoft warns that changing these settings can significantly affect troubleshooting and auditing.' Source: https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs"
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "The external logging feature cannot change Dataverse action-log storage unless log settings are changed.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Power Automate external logging Dataverse storage capacity. Read the roadmap and Desktop flow action logs configuration; neither guarantees the new feature leaves Dataverse logging unchanged unless settings change.",
+      "severity": "major",
+      "fix": "Delete ', and this feature does not change that unless the log settings are changed'. Retain the verified statement that V1 consumes Dataverse file capacity and V2 consumes Dataverse log capacity."
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap item does not name a new identity, connection or permission for the link.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Administrators configure the external logging URL in the environment settings in Power Platform Admin Center. Power Automate then displays a link for desktop flow runs that directs users to the corresponding logs in their organization's external logging system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The low cost rating reflects the known administrative configuration work rather than a claim that the link is free.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Configure the external logging URL once for an environment, enabling consistent access to execution logs across desktop flow runs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].note; controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "The two existing log controls govern captured Power Automate action logs and their verbosity, rather than configuring an external logging URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "The Activation status of run action logs setting defines when desktop flow run action logs should be captured ... Admins can set the default verbosity level for an entire environment.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-29T02:22:07.871Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 2,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582583",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/settings-features",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether desktop flow run action logs are captured in Dataverse (existing control)",
+        "docs": "https://learn.microsoft.com/power-platform/admin/settings-features",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Product",
+          "Features",
+          "Desktop flow run action logs configuration",
+          "Activation status of run action logs"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether desktop flow run action logs are captured in Dataverse (existing control)",
+        "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+        "reachable": true,
+        "token": "PATCH <organization-uri>/api/data/v9.2/organizations(<organization-id>)",
+        "found": false
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Default verbosity of desktop flow action logs in an environment (existing control)",
+        "docs": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Product",
+          "Features",
+          "Desktop flow run action logs configuration",
+          "Action logs verbosity"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Default verbosity of desktop flow action logs in an environment (existing control)",
+        "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+        "reachable": true,
+        "token": "PATCH <organization-uri>/api/data/v9.2/organizations(<organization-id>)",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

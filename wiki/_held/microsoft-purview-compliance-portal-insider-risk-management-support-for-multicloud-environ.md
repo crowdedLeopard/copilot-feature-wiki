@@ -115,18 +115,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-22"
+  status: "held"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 75
+  claims: 73
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 3
-  attempts: 0
+  contradicted: 4
+  attempts: 1
   hash: "c3067654efa435403104608f645134b1"
 ---
 
@@ -228,11 +230,13 @@ cost: Variable. Learn says Insider Risk Management cloud indicators are billed p
 impact: Low. Administrators and Insider Risk Management analysts configure and review it; it changes nothing until an admin enables the indicators.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].note; Governance controls: connector row note / admin-path: The Defender get-started guide instead gives Settings > Cloud Apps > Connected Apps > App Connectors > +Connect an app. | Found: In the Microsoft Defender Portal, select Settings. Then choose SaaS security. ... Under Connected Apps, select App Connectors. ... Select the +Connect an app to add an app and then select an app. | Fix: Replace the alternate-route sentence in controls[1].note and the rendered table note with: 'The Defender get-started guide instead gives Settings > SaaS security > Connected Apps > App Connectors > +Connect an app.' Keep the main route attributed to the connector guide, which still documents Cloud Apps > Connected apps > Connect an app; https://learn.microsoft.com/defender-cloud-apps/get-started now documents the different SaaS security route. | Source: https://learn.microsoft.com/defender-cloud-apps/get-started
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls; Governance guidance: At rollout / admin-path: Microsoft Purview portal > Insider Risk Management > Settings > Policy indicators reaches the page holding cloud indicator controls. | Found: In the Microsoft Purview portal, go to Insider Risk Management > Settings > Policy indicators. ... Policy indicators are organized into two tabs: ... Built-in indicators | Fix: Extend the indicator route to 'Insider Risk Management > Settings > Policy indicators > Built-in indicators > Cloud storage indicators'. In the row note, give 'Insider Risk Management > Settings > Policy indicators > Built-in indicators > Cloud service indicators' as the corresponding service route, following https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators. Keep repeated paths consistent. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instruction to review the Insider Risk Management pay-as-you-go report has a corresponding controls-table row. | Found: Review the pay-as-you-go usage report in Insider Risk Management Reports ... [The table's usage row instead points to Usage center > Pay-as-you-go; no row covers the Reports control.] | Fix: Remove the After rollout bullet beginning 'Review the pay-as-you-go usage report in Insider Risk Management Reports': that reporting control has no corresponding controls-table row. Do not add a row as part of this correction.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instruction to add indicators to a policy and set policy thresholds has a corresponding controls-table row. | Found: Add the indicators to a data theft or data leaks policy and set thresholds deliberately to tune alert volume. [The table covers global indicators, app connections, usage and roles, not policy-level selection or thresholds.] | Fix: Remove the At rollout bullet 'Add the indicators to a data theft or data leaks policy and set thresholds deliberately to tune alert volume.': these policy-level controls have no corresponding controls-table row. Do not add a row as part of this correction.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist instruction to confirm the tenant's Azure subscription association has a corresponding controls-table row. | Found: confirm the tenant is associated with it (billing models page). [The billing row is Usage center > Pay-as-you-go and says 'Shows usage'; no row covers configuring or checking the tenant's billing association.] | Fix: Replace the first Before rollout bullet with 'Decide who owns the Azure subscription that the pay-as-you-go bill will go to.' This removes the instruction to check an association control absent from the table while retaining the ownership advice. Do not add a row.
+- [supported, minor] controls[0].ui; Governance guidance: At rollout; Governance controls / admin-path: Microsoft Purview portal > Insider Risk Management > Settings > Policy indicators reaches the page holding cloud indicators. | Found: In the Microsoft Purview portal, go to Insider Risk Management > Settings > Policy indicators. ... Policy indicators are organized into two tabs: ... Built-in indicators | Fix: Extend the route to 'Insider Risk Management > Settings > Policy indicators > Built-in indicators > Cloud storage indicators'. Give 'Insider Risk Management > Settings > Policy indicators > Built-in indicators > Cloud service indicators' as the corresponding service route in the note, following https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators. Keep repeated paths consistent. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instruction to review the Insider Risk Management pay-as-you-go report is covered by the controls table. | Found: Review the pay-as-you-go usage report in Insider Risk Management Reports ... [The table's usage row instead points to Usage center > Pay-as-you-go; no row covers the Reports control.] | Fix: Remove the After rollout bullet beginning 'Review the pay-as-you-go usage report in Insider Risk Management Reports': that reporting control has no corresponding controls-table row. Do not add a row as part of this correction.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instruction to add policy indicators and set policy thresholds is covered by the controls table. | Found: Add the indicators to a data theft or data leaks policy and set thresholds deliberately to tune alert volume. [The table covers global indicators, app connections, usage and roles, not policy-level selection or thresholds.] | Fix: Remove the At rollout bullet 'Add the indicators to a data theft or data leaks policy and set thresholds deliberately to tune alert volume.': these policy-level controls have no corresponding controls-table row. Do not add a row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist instruction to confirm the tenant's Azure subscription association is covered by the controls table. | Found: confirm the tenant is associated with it (billing models page). [The billing row is Usage center > Pay-as-you-go and says 'Shows usage'; no row covers checking the tenant's billing association.] | Fix: Replace the first Before rollout bullet with 'Decide who owns the Azure subscription that the pay-as-you-go bill will go to.' This removes the instruction to check an association control absent from the table while retaining the ownership advice. Do not add a row.
 -->

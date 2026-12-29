@@ -1,0 +1,871 @@
+{
+  "slug": "power-automate-replay-desktop-flow-runs-in-the-designer",
+  "roadmapId": 582582,
+  "title": "Power Automate: replay desktop flow runs in the designer",
+  "status": "held",
+  "date": "2026-12-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-29",
+    "reasons": [
+      "1 blocking finding (claim 58)"
+    ]
+  },
+  "counts": {
+    "claims": 64,
+    "confirmed": 62,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 7
+  },
+  "summary": "Hold: the briefing assumes that anyone who can open a run can see its replayed data within existing permission boundaries, but Microsoft has not documented replay permissions. The roadmap facts and existing log controls are supported; several paths, qualifications and citations need small corrections.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This roadmap item concerns replaying Power Automate desktop flow runs in the designer.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Power Automate: Replay desktop flow runs in the designer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap targets January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The planned release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record publishes no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-12-29T00:03:59.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-29T00:03:59\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Makers will be able to open a previously executed desktop flow run from portal run history in the designer.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Navigate from a desktop flow's run history in the Power Automate portal to the designer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Replay opens the exact flow version used during the execution.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "the exact flow version used during execution opens in replay mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Stepping through replay highlights corresponding actions in synchronization with execution logs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Step through a previous run and see the corresponding actions highlighted in the designer, synchronized with their execution logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Replay permits inspection of action logs, inputs, outputs and variable values at different execution points.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Investigate action logs, inputs, outputs, and variable values at different points in the execution",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Risk assessment: Data exposure; Scope",
+      "type": "record",
+      "claim": "Available video logs for an unattended run can be replayed beside its actions and logs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When video logs are available for an unattended run, review the recorded screen activity alongside the corresponding actions and logs",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "Replay is a read-only investigation that does not rerun the flow.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Safe, read-only investigation: Analyze previous executions without rerunning the flow",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Replay does not change the flow's actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Analyze previous executions without rerunning the flow or changing its actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this replay feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"replay\" \"designer\"; opened desktop-flows/flow-designer, debugging-flow, monitor-run-details and configure-desktop-flow-logs. No desktop-run replay documentation found; search matches for replay concerned Edge's recorder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "Replay examines logs and recordings from previous executions rather than performing a new execution.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Analyze previous executions without rerunning the flow or changing its actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].governs; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The environment's Activation status of run action logs setting controls when desktop flow action logs are captured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "The Activation status of run action logs setting defines when desktop flow run action logs should be captured and even allows you to turn them off completely.",
+      "severity": "minor",
+      "fix": "Add this qualification: 'The governance page still labels environment-level action log configuration as preview, although the dedicated configuration page does not.' The differing label is at https://learn.microsoft.com/power-automate/desktop-flows/governance#configure-or-disable-desktop-flow-action-logs-per-environment-preview."
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "Action log activation defaults to Enabled in existing and new environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Enabled (default) | This option is the default for both existing and new environments where the system captures logs as usual.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "The default action log verbosity level is Full.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Full | Captures all logs, including built-in system actions. | Condition, loop, and all other system-generated logs. | Default setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "On run failure captures desktop flow action logs only for runs with a runtime error.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "This option only captures desktop flow actions logs when there's a runtime error. This setting means that logs aren't available for every single run, but only when an error occurs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabled turns off desktop flow run action logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Disabled | This option disables desktop flow run action logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Makers can choose per-flow verbosity only at or above the environment default, and logging follows the higher setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "they can only select a verbosity level that is equal to or higher than the environment's default value.\nthe logs generated always follow the highest value between the environment setting and the desktop flow's own configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Cost and licensing: Storage",
+      "type": "cost",
+      "claim": "Desktop flow logs V1 consume Dataverse file capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Logs V1 consumes Dataverse file capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Cost and licensing: Storage; rationale: cost",
+      "type": "cost",
+      "claim": "Desktop flow logs V2 consume Dataverse log capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Logs V2 consumes Dataverse log capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing: Storage",
+      "type": "behaviour",
+      "claim": "The FlowLogs entity time to live in minutes value determines V2 action log retention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "The time-to-live (TTL) setting only applies to log records created after the configuration change. Existing log records retain their original TTL value and are not affected by subsequent changes to this setting.",
+      "severity": "minor",
+      "fix": "After the sentence about the FlowLogs time-to-live value, add: 'Changes apply only to newly created log records; existing records keep their original TTL.' Keep the replay lookback statement explicitly as an expectation, not a documented replay limit."
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: Storage",
+      "type": "cost",
+      "claim": "Microsoft's V2 storage estimates assume an average of 3 KB per action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "It outlines the approximate storage demand for different numbers of actions, assuming an average of 3 KB of storage per action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing: Storage",
+      "type": "cost",
+      "claim": "The sample sizing table estimates 29.3 MB for a 10,000-action run.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "| Number of actions | Storage demand per action (KB) | Total storage consumption (MB) |\n| 10,000 | 3 | 29.3 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: Storage",
+      "type": "cost",
+      "claim": "The sample storage consumption figures are estimates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "The Dataverse log storage consumption figures are just estimates. Actual storage consumption can vary significantly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Enabled video logging captures the last 60 seconds of on-screen activity before an unattended run failure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/trigger-desktop-flows",
+      "quote": "When enabled, Power Automate records the last 60 seconds of on-screen activity before the failure",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Why it matters; Cost and licensing: Storage; Open questions",
+      "type": "behaviour",
+      "claim": "Video recordings are stored locally on the machine.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/trigger-desktop-flows",
+      "quote": "Saves recordings locally",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The default video recording directory is %localappdata%\\Microsoft\\Power Automate Desktop\\VideoLogs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/trigger-desktop-flows",
+      "quote": "Default path: %localappdata%\\Microsoft\\Power Automate Desktop\\VideoLogs",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note; Scope",
+      "type": "availability",
+      "claim": "Video logging requires Power Automate for desktop 2.66 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/trigger-desktop-flows",
+      "quote": "Prerequisites\n- Power Automate for desktop version 2.66 or later",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Sensitive variable values are not stored in portal run history for console or cloud-flow runs under an organization premium account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
+      "quote": "Additionally, if you've logged in with an organization premium account, the values of sensitive variables aren't stored in the Run history in the portal, when the desktop flows run through the console or cloud flows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Variables not marked sensitive do not get sensitive-variable protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
+      "quote": "Sensitivity isn't inheritable in variables. If you add or assign a sensitive variable to another variable, the resulting variable won't be sensitive by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Secure inputs and outputs appear as {} rather than their values on the run details page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/monitor-run-details",
+      "quote": "When inputs / outputs are secure inputs / outputs, you won't see the value in the details but only {}.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Both versions of desktop flow action logs use Dataverse role-based access control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Both versions use Dataverse RBAC",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Desktop flow action log permissions are inherited from the parent flow session record.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Both versions use Dataverse RBAC, inheriting action log permissions from their parent flow session record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented the permission needed to open replay mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"desktop flow\" \"replay\" \"video\" permissions; \"Power Automate\" \"replay\" \"Dataverse\" \"permissions\". Read monitor-run-details, configure-desktop-flow-logs and search excerpts for manage#manage-desktop-flows-access. None states replay access requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not explained how the designer retrieves locally stored video for replay.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"desktop flow\" \"replay\" \"video\" permissions; \"Power Automate\" \"replay\" \"designer\". Opened trigger-desktop-flows, governance, flow-designer and monitor-run-details; local video storage is documented, replay retrieval is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Power Automate Premium includes centralized management of desktop flows and viewing their detailed run logs in the portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/premium-features",
+      "quote": "the Power Automate Premium user license includes\nCentralized flow management and reporting | Manage desktop flows and view their detailed run logs centrally from the Power Automate portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Unattended executions, including runs with video logs, require the Power Automate Process plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/premium-features",
+      "quote": "Unattended desktop flow executions require the Power Automate Process plan (previously named Power Automate per flow).",
+      "severity": "minor",
+      "fix": "In licensing.notes and the Licence paragraph, qualify the Process requirement as the statement on the Premium RPA features page. Replace 'so runs with video to replay are runs already licensed under Process' with 'The Premium RPA features page names Process for unattended execution; Microsoft also documents per-run billing for unattended runs in pay-as-you-go environments.' Cite https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters#power-automate-meters-preview, which says Process capacity is ignored in those environments."
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Power Automate Premium covers premium RPA features except unattended RPA and hosted RPA.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/premium-features",
+      "quote": "The Power Automate Premium license provides access to all RPA premium features, except unattended RPA and hosted RPA.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "No replay-specific licence has been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"desktop flow\" \"replay\" license meter pricing. Read premium-features and pay-as-you-go-meters, and searched for replay in the meter reference. Product licensing is documented; no replay-specific licence was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no meter or charge specific to replay.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"desktop flow\" \"replay\" license meter pricing. Opened pay-as-you-go-meters and premium-features; searched the meter page for replay. It meters flow execution and storage but documents no replay-specific charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Admin time; Governance controls",
+      "type": "licensing",
+      "claim": "Configuring desktop flow log settings requires a Premium Power Automate licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Premium Power Automate license and administrative privileges to configure log settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Admin time; Scope: Configured by; Governance controls",
+      "type": "role",
+      "claim": "Administrative privileges are required to configure environment log settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Premium Power Automate license and administrative privileges to configure log settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Power Platform admin center > Manage > Environments > environment > Settings > Product > Features reaches the action log activation control's page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "In the Manage section, select Environments and then select the environment where your desktop flows run.\nSelect Settings.\nExpand Product and select Features.",
+      "severity": "minor",
+      "fix": "Extend controls[0].ui.path and its rendered counterpart to 'Manage > Environments > environment > Settings > Product > Features > Desktop flow run action logs configuration > Activation status of run action logs'. Apply the same full route to the activation check in Before rollout."
+    },
+    {
+      "n": 49,
+      "where": "controls[0].api; controls[0].note; Governance controls table and prose",
+      "type": "command",
+      "claim": "PATCH <organization-uri>/api/data/v9.2/organizations(<organization-id>) updates desktopflowrunactionlogsstatus with 0 Enabled, 1 OnFailure or 2 Disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+      "quote": "`Update`Event: True | `PATCH` /organizations(*organizationid*)\nLogicalName | `desktopflowrunactionlogsstatus`\n| 0 | Enabled |\n| 1 | OnFailure |\n| 2 | Disabled |",
+      "severity": "minor",
+      "fix": "Keep the call and property values. Add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization?view=dataverse-latest to sources; that reference explicitly gives '[organization URI]/api/data/v9.2/organizations' and the desktopflowrunactionlogsstatus property."
+    },
+    {
+      "n": 50,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The environment verbosity setting is at Manage > Environments > environment > Settings > Product > Features > Desktop flow run action logs configuration > Action logs verbosity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Expand Product and select Features.\nLocate the Action logs verbosity setting in the Desktop flow run action logs configuration section.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].api; controls[1].note; Governance controls table and prose",
+      "type": "command",
+      "claim": "PATCH <organization-uri>/api/data/v9.2/organizations(<organization-id>) updates desktopflowrunactionlogverbosity with 0 Full, 1 Debug, 2 Custom, 3 Warning or 4 Error.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+      "quote": "`Update`Event: True | `PATCH` /organizations(*organizationid*)\nLogicalName | `desktopflowrunactionlogverbosity`\n| 0 | Full |\n| 1 | Debug |\n| 2 | Custom |\n| 3 | Warning |\n| 4 | Error |",
+      "severity": "minor",
+      "fix": "Keep the call and property values. The same source addition identified for controls[0].api also supports this versioned endpoint and property: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization?view=dataverse-latest."
+    },
+    {
+      "n": 52,
+      "where": "controls[2].ui; controls[2].note; Governance guidance: Before rollout; Scope: Configured by",
+      "type": "admin-path",
+      "claim": "A maker enables video logs in a cloud flow's Run a flow built with Power Automate for desktop action through Run mode > Unattended > Advanced parameters > Video logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/trigger-desktop-flows",
+      "quote": "In Power Automate, create or edit your cloud flow.\nAdd the action: Run a flow built with Power Automate for desktop.\nUnder Run mode, select Unattended.\nExpand Advanced parameters.\nTurn on Video logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].api; controls[2].note; Risk assessment; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "The VideoLoggerModeOverride DWORD at HKLM\\SOFTWARE\\Microsoft\\Power Automate Desktop\\Global disables video generation with 0 and enables it with 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/governance",
+      "quote": "| HKEY_LOCAL_MACHINE | SOFTWARE\\Microsoft\\Power Automate Desktop\\Global | VideoLoggerModeOverride | DWORD |\n0: Disable video logs generation\n1: Enable video logs generation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[3].ui; controls[3].api; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft has documented neither an admin UI nor an API switch that turns designer run replay on or off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"desktop flow\" \"replay\" enable disable admin setting. Opened settings-features, configure-desktop-flow-logs, governance and the Organization table reference; searched those references for replay. No replay switch found on either surface.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Replay is user-opt-in: a maker chooses to open a past run, with no documented admin enablement prerequisite.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"desktop flow\" \"replay\" enable disable admin setting; opened settings-features, governance and configure-desktop-flow-logs. No admin switch found. The roadmap says makers navigate from run history to open the run in replay mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Included is the licensing model for this new view inside the already licensed desktop-flow monitoring product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/premium-features",
+      "quote": "Centralized flow management and reporting | Manage desktop flows and view their detailed run logs centrally from the Power Automate portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that this release changes existing flows, runs or log settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"replay\" \"existing flows\" \"log settings\". Read the roadmap record, configure-desktop-flow-logs, monitor-run-details, flow-designer and debugging-flow; found no statement that replay changes existing flows, runs or settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Why it matters: first paragraph; rationale: risk",
+      "type": "applicability",
+      "claim": "Anyone who can open the run can see its combined replay data, with replay retaining existing Dataverse permission boundaries.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Power Automate\" \"replay\" \"Dataverse\" \"permissions\"; \"desktop flow\" \"replay\" \"video\" permissions. Read the roadmap, configure-desktop-flow-logs, monitor-run-details and manage access excerpts. Log RBAC is documented; replay authorization is not.",
+      "severity": "blocker",
+      "fix": "Replace 'replay puts them, with variable values, in front of whoever can open the run' with 'the roadmap brings these together with variable values in replay; Microsoft has not documented who can open replay mode'. In the risk rationale, remove 'which keep their existing Dataverse permissions and environment log settings' and replace it with 'although Microsoft has not documented replay access permissions'. Keep the separately supported statement that action logs inherit flow-session permissions."
+    },
+    {
+      "n": 59,
+      "where": "Governance controls: prose",
+      "type": "behaviour",
+      "claim": "DisableFlowExecutionActionLogging prevents uploading detailed action logs to the run history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/governance",
+      "quote": "Use the following registry entry to prevent Power Automate for desktop from uploading detailed logs per action for the respective run of the flow's run history, after a desktop flow execution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft cautions that changes to environment action log settings can significantly affect troubleshooting and auditing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Changing any of these settings can significantly affect features such as run failure troubleshooting and auditing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Open questions: first bullet",
+      "type": "behaviour",
+      "claim": "V1 action logs are held in the Flow Session table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "Logs are stored in the AdditionalContext field of the Flow Session table, which is a file attribute stored as a blob in Microsoft Dataverse.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Open questions: first bullet; Cost and licensing: Storage",
+      "type": "behaviour",
+      "claim": "V2 action logs are held in the Flow Logs table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+      "quote": "V2 - Stored in the FlowLogs entity | This option allows you to store logs in the Flow Logs table",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope",
+      "type": "availability",
+      "claim": "The documented video logging feature requires Unattended run mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/trigger-desktop-flows",
+      "quote": "Prerequisites\n- Power Automate for desktop version 2.66 or later\n- A cloud flow that uses the Run a flow built with Power Automate for desktop connector\n- Run mode configured as Unattended",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: After rollout",
+      "type": "consistency",
+      "claim": "The checklist asks readers to check VideoLogs folder access, but the controls table has no folder-access row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check who can read the VideoLogs folder on unattended machines, since recordings are saved locally. | The table lists log activation, verbosity, video generation and the absent replay switch, not folder access.",
+      "severity": "minor",
+      "fix": "The 'Check who can read the VideoLogs folder' checklist step has no corresponding controls-table row. Remove that checklist step; this correction does not require adding a new control."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-29T02:22:15.134Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 3,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582582",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/trigger-desktop-flows",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/governance",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/monitor-run-details",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/manage-variables",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/premium-features",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "When desktop flow run action logs are captured in an environment (Enabled, On run failure, Disabled)",
+        "docs": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Product",
+          "Features"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "When desktop flow run action logs are captured in an environment (Enabled, On run failure, Disabled)",
+        "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+        "reachable": true,
+        "token": "PATCH <organization-uri>/api/data/v9.2/organizations(<organization-id>)",
+        "found": false
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Default action log verbosity for desktop flows in an environment",
+        "docs": "https://learn.microsoft.com/power-automate/desktop-flows/configure-desktop-flow-logs",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Product",
+          "Features",
+          "Desktop flow run action logs configuration",
+          "Action logs verbosity"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Default action log verbosity for desktop flows in an environment",
+        "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+        "reachable": true,
+        "token": "PATCH <organization-uri>/api/data/v9.2/organizations(<organization-id>)",
+        "found": false
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether video logs are recorded for unattended desktop flow runs",
+        "docs": "https://learn.microsoft.com/power-automate/desktop-flows/trigger-desktop-flows",
+        "reachable": true,
+        "segments": [
+          "cloud flow",
+          "Run a flow built with Power Automate for desktop",
+          "Run mode",
+          "Unattended",
+          "Advanced parameters",
+          "Video logs"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether video logs are recorded for unattended desktop flow runs",
+        "docs": "https://learn.microsoft.com/power-automate/desktop-flows/governance",
+        "reachable": true,
+        "token": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Power Automate",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

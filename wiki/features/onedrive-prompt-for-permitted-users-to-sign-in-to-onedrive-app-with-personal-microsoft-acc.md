@@ -77,15 +77,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 42 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 41 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 41
+  confirmed: 40
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -177,10 +179,10 @@ cost: Low. The prompt is part of the OneDrive sync app; the cost is admin time t
 impact: Medium. Only users who already have a personal Microsoft account signed in on a corporate Windows device see the prompt, unless an admin has hidden it or blocked personal sync.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: If a user accepts this prompt, a personal account is added to the OneDrive app on the managed device alongside the work account. | Found: Searched: "DisableNewAccountDetection" "prompt" "accept"; "DisableNewAccountDetection" "sign in". Read Use OneDrive policies and Sync your computer's files and folders with OneDrive; neither states the result of accepting this particular prompt. | Fix: Replace "If a user accepts, a personal account is added to the OneDrive app on a managed device alongside the work account." with "The prompt invites users to sign in with their personal Microsoft account and sync their Consumer files."
+- [unsupported, major] Risk assessment: Security & identity / behaviour: Accepting this prompt adds a personal account to the OneDrive app on the managed device alongside the work account. | Found: Searched: OneDrive DisableNewAccountDetection accept prompt sign in personal account. Read Use OneDrive policies and Sync your computer's files and folders with OneDrive; neither describes the result of accepting this prompt. | Fix: Replace "If a user accepts, a personal account is added to the OneDrive app on a managed device alongside the work account." with "The prompt invites users to sign in with their personal Microsoft account and sync their Consumer files."
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: A work file copied into a syncing personal OneDrive folder uploads to the personal OneDrive. | Found: If you add, change, or delete a file or folder in your OneDrive folder, the file or folder is added, changed, or deleted on the OneDrive website and vice versa. | Fix: Add https://support.microsoft.com/en-us/office/sync-files-with-onedrive-in-windows-615391c4-2bd3-4aae-a42a-858262e42a49 to sources with the title "Sync your computer's files and folders with OneDrive". | Source: https://support.microsoft.com/en-us/office/sync-files-with-onedrive-in-windows-615391c4-2bd3-4aae-a42a-858262e42a49
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: A work file copied into a syncing personal OneDrive folder uploads to that personal OneDrive. | Found: If you add, change, or delete a file or folder in your OneDrive folder, the file or folder is added, changed, or deleted on the OneDrive website and vice versa. | Fix: Add https://support.microsoft.com/en-us/office/sync-files-with-onedrive-in-windows-615391c4-2bd3-4aae-a42a-858262e42a49 to sources with the title "Sync your computer's files and folders with OneDrive". This source also supports the description of personal and work accounts coexisting in the app. | Source: https://support.microsoft.com/en-us/office/sync-files-with-onedrive-in-windows-615391c4-2bd3-4aae-a42a-858262e42a49
 -->

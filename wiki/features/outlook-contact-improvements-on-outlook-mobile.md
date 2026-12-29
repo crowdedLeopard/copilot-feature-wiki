@@ -74,15 +74,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 44
+  claims: 46
+  confirmed: 43
   unconfirmed: 1
   contradicted: 2
   attempts: 0
@@ -179,11 +181,11 @@ cost: Low. No separate licence or meter is published for this change; it comes w
 impact: Medium. Every user who opens Contacts in Outlook for iOS or Android sees a changed list, because the change is on by default and no admin control exists; the roadmap item lists only Android and iOS.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; Risk assessment: Change & support; Scope: Prerequisites; Governance guidance: At rollout / record: MC1093912 asks administrators to ensure users have the latest Outlook app after rollout, presented in Scope as a prerequisite. | Found: After the feature is rolled out, please ensure that users have updated to the latest version of Outlook for iOS or Outlook for Android. | Fix: Replace the first sentence of Scope's Prerequisites bullet with 'App update: MC1093912 asks administrators to ensure users have updated to the latest version after the feature rolls out.' The post requests an update rather than specifying a minimum supported build.
-- [unsupported, minor] rationale: risk / behaviour: The enhancement gives no new access to data or actions. | Found: Searched: "Outlook" "contacts" "enrichment" "permissions"; Outlook mobile enriched contacts duplicate hiding licensing pricing meter charge directory fields permissions. Read roadmap, MC1093912, FAQ and configuration reference; no explicit no-new-access assurance found. | Fix: Replace the risk rationale with 'Low. The change shows directory profile information inside Outlook mobile and hides identical duplicate contacts; inaccurate directory data may become more visible.'
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: A medium impact rating fits the briefing's on-by-default change to the Outlook mobile Contacts list. | Found: impact: "medium"; rationale: "Every user who opens Contacts in Outlook for iOS or Android sees a changed list, because the change is on by default". The assessment scale defines high as "most users, or a change to default behaviour". | Fix: Set impact to 'high' and replace the opening 'Medium.' in the impact rationale with 'High.'; retain the explanation.
+- [supported, minor] summary; Risk assessment: Change & support; Scope: Prerequisites; Governance guidance: At rollout / record: MC1093912 asks administrators to ensure users have the latest Outlook app after rollout, presented in Scope as a prerequisite. | Found: After the feature is rolled out, please ensure that users have updated to the latest version of Outlook for iOS or Outlook for Android. | Fix: Replace the first sentence of Scope's Prerequisites bullet with 'App update: MC1093912 asks administrators to ensure users have updated to the latest version after the feature rolls out.' The notice requests a post-rollout update rather than specifying a minimum supported build.
+- [unsupported, minor] rationale: risk / behaviour: The enhancement gives no new access to data or actions. | Found: Searched: "Outlook mobile" "contact" "enrichment" pricing license meter permissions. Read roadmap, MC1093912, Outlook mobile FAQ and configuration reference; no statement guarantees no new data or action access. | Fix: Replace the risk rationale with 'Low. The change shows directory profile information inside Outlook mobile and hides identical duplicate contacts; inaccurate directory data may become more visible.'
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: A medium impact rating fits the briefing's on-by-default change to the Outlook mobile Contacts list. | Found: impact: "medium"; rationale: "Every user who opens Contacts in Outlook for iOS or Android sees a changed list, because the change is on by default". The assessment scale defines high as "most users, or a change to default behaviour". | Fix: Set impact to 'high' and replace the opening 'Medium.' in the impact rationale with 'High.'; retain the rest of the explanation.
 - [contradicted, minor] Governance guidance: Before rollout; controls[1] / consistency: The controls table covers every directory field the governance checklist asks administrators to check. | Found: Checklist: "Check that job title, department and manager are filled in and correct". Directory control row: "Job title and department held for each user in the directory". | Fix: Replace the checklist instruction with 'Check that job title and department are filled in and correct in Microsoft Entra ID for staff, and correct synchronised users in Windows Server Active Directory instead.'
 -->

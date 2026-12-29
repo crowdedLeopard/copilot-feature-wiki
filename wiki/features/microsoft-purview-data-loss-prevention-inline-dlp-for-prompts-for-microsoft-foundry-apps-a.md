@@ -5,7 +5,7 @@ roadmapId: 558565
 topic: "governance"
 products: ["Microsoft Purview"]
 summary: "Microsoft plans inline Purview DLP policies for prompts sent to Foundry-built apps and agents. Nothing changes until an admin creates a policy, and Purview pay-as-you-go billing is required. Learn documents a PowerShell route today."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -87,7 +87,7 @@ controls:
     note: "Read-only monitoring. Needs the Audit Logs or View-Only Audit Logs role. Run the cmdlet in Exchange Online PowerShell."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-19"
+updated: "2026-12-29"
 roadmapModified: "2026-06-17T23:15:06"
 changes:
   - date: "2026-11-20"
@@ -112,6 +112,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 78 statements not yet confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 73 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-29"
+  lastSeen: "2026-12-29"
 version: 4
 verification:
   status: "verified-with-gaps"

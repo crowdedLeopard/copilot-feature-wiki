@@ -2,8 +2,8 @@
   "slug": "onenote-dark-mode-in-onenote-for-the-web",
   "roadmapId": 582579,
   "title": "OneNote for the web: Dark Mode for the ribbon, navigation pane and page",
-  "status": "verified",
-  "date": "2026-12-21",
+  "status": "verified-with-gaps",
+  "date": "2026-12-29",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,46 +14,46 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 31,
-    "confirmed": 31,
+    "claims": 33,
+    "confirmed": 32,
     "unconfirmed": 0,
-    "contradicted": 0,
+    "contradicted": 1,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 2
   },
-  "summary": "The briefing matches the roadmap's planned behaviour, scope and January 2027 target. Product-level licensing supports the included model, and targeted searches found no documented administrator switch, automation or feature-specific charge.",
+  "summary": "The briefing matches the roadmap's planned display behaviour, scope and January 2027 target, and the product documentation supports its licensing model. Fresh searches found no documented administrator switch or feature-specific charge. Minor corrections concern a source attribution and a checklist control missing from the table.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "title; front matter: products; What's changing",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "Microsoft plans Dark Mode for OneNote for the web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"title\": \"OneNote: Dark Mode in OneNote for the web\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: targetDate; What's changing; Scope",
+      "where": "front matter: status; What's changing; Scope",
       "type": "record",
-      "claim": "General Availability is targeted for January CY2027.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\", \"releasePhase\": [\"General Availability\"]",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: previewDate",
+      "where": "front matter: targetDate; What's changing; Scope; changes",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap target is January CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"targetDate\": \"January CY2027\"",
       "severity": null,
       "fix": null
     },
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only, not GCC, GCC High or DoD.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only listed cloud; GCC, GCC High and DoD are not listed.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -83,18 +83,29 @@
       "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "This roadmap item covers OneNote on the web rather than its desktop or mobile apps.",
+      "claim": "The roadmap item covers the web, not the desktop or mobile applications.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"title\": \"OneNote: Dark Mode in OneNote for the web\", \"platforms\": [\"Web\"]",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "summary; What's changing; Governance guidance; controls[0].note",
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "Users can turn on Dark Mode in OneNote for the web from View > Dark Mode.",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; controls[0].note",
+      "type": "record",
+      "claim": "The roadmap says users can turn on Dark Mode through View > Dark Mode in OneNote for the web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can turn on Dark Mode in OneNote for the web from View > Dark Mode.",
@@ -102,21 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "title; What's changing",
-      "type": "record",
-      "claim": "Turning on Dark Mode switches the ribbon to a dark colour scheme.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The ribbon, navigation pane and page switch to a dark color scheme",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 9,
       "where": "title; What's changing",
       "type": "record",
-      "claim": "Turning on Dark Mode switches the navigation pane to a dark colour scheme.",
+      "claim": "The ribbon switches to a dark colour scheme.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The ribbon, navigation pane and page switch to a dark color scheme",
@@ -127,7 +127,7 @@
       "n": 10,
       "where": "title; What's changing",
       "type": "record",
-      "claim": "Turning on Dark Mode switches the page to a dark colour scheme.",
+      "claim": "The navigation pane switches to a dark colour scheme.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The ribbon, navigation pane and page switch to a dark color scheme",
@@ -136,7 +136,18 @@
     },
     {
       "n": 11,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "where": "title; What's changing",
+      "type": "record",
+      "claim": "The page switches to a dark colour scheme.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The ribbon, navigation pane and page switch to a dark color scheme",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support",
       "type": "record",
       "claim": "Text colours are adjusted to remain readable in Dark Mode.",
       "status": "supported",
@@ -146,8 +157,8 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "n": 13,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support",
       "type": "record",
       "claim": "Ink colours are adjusted to remain readable in Dark Mode.",
       "status": "supported",
@@ -157,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "What's changing; Governance controls; rationale: impact",
       "type": "record",
-      "claim": "OneNote remembers each user's Dark Mode choice.",
+      "claim": "OneNote remembers each user's choice.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "OneNote remembers each user's choice.",
@@ -168,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "record",
       "claim": "Turning on Dark Mode does not change notebook content.",
@@ -179,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Scope; rationale: impact",
+      "n": 16,
+      "where": "summary; What's changing; Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The dark display is a per-user choice rather than a notebook edit imposed on co-authors.",
+      "claim": "The planned change is a personal display choice, not a notebook edit that changes co-authors' views.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can turn on Dark Mode in OneNote for the web from View > Dark Mode. The ribbon, navigation pane and page switch to a dark color scheme, text and ink colors are adjusted so they stay readable, and OneNote remembers each user's choice. Notebook content is not changed.",
@@ -190,8 +201,8 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: defaultState; Why it matters; Scope; rationale: impact",
+      "n": 17,
+      "where": "front matter: defaultState; Why it matters; Scope: Users; rationale: impact",
       "type": "default",
       "claim": "The default state is user-opt-in: each user chooses to turn on Dark Mode.",
       "status": "supported",
@@ -201,29 +212,29 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "controls[0].ui and api; Risk assessment; Governance controls; summary",
+      "n": 18,
+      "where": "controls[0].ui and api; summary; Risk assessment: Change & support; Governance controls",
       "type": "absence",
       "claim": "No administrator UI, Cloud Policy setting or API for turning OneNote web Dark Mode on or off is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'OneNote web \"Dark Mode\" View default admin policy'; 'OneNote web dark mode Cloud Policy Microsoft Graph API setting'. Opened Cloud Policy overview, OneNote web service description and Graph onenote beta reference; none documents this switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; front matter: confidence",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this OneNote web Dark Mode feature, so its behaviour is sourced to the roadmap.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"OneNote for the web\" \"Dark Mode\"' and 'OneNote web \"Dark Mode\" View default admin policy'. Opened OneNote for the web and Office for the web service descriptions; neither describes this feature. Results concern other products or desktop OneNote.",
+      "quote": "Searched: OneNote web dark mode Cloud Policy admin setting; \"OneNote\" \"dark mode\" \"Graph\" \"PowerShell\"; \"OneNote\" \"dark mode\" \"policy\". Opened Cloud Policy overview and Graph onenote beta reference; read deployment-guide excerpts. No matching control found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this OneNote web Dark Mode feature, so its behaviour is attributed to the roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneNote for the web\" \"Dark Mode\". Opened OneNote for the web and Office for the web service descriptions; neither describes Dark Mode. Returned excerpts concern desktop OneNote, unrelated themes and general web documentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Word for the web already documents Dark Mode.",
@@ -234,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
       "where": "What's changing",
       "type": "admin-path",
       "claim": "Word for the web's Dark Mode settings are in its View tab.",
@@ -245,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "n": 22,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope: Users; rationale: cost",
       "type": "licensing",
-      "claim": "Dark Mode follows the existing OneNote for the web entitlement, so its licensing model is included.",
+      "claim": "As an option inside OneNote for the web, Dark Mode follows the existing product entitlement and has the included licensing model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-online-service-description/office-online-service-description",
       "quote": "Microsoft 365 customers with Word, Excel, OneNote, or PowerPoint can view, create, and edit files on the go.",
@@ -256,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 23,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The Office for the web service description says Microsoft 365 customers with OneNote can view, create and edit files in the browser.",
@@ -267,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 24,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "The Office for the web service description says edit mode needs a suite licence such as Office 365 Enterprise E1.",
@@ -278,35 +289,24 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 25,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "All customers can view and lightly edit Office files using Microsoft 365 for the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-online-service-description/onenote-online",
       "quote": "All customers can view and lightly edit Office files using Microsoft 365 for the web.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence specific to Dark Mode in OneNote for the web.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'OneNote web dark mode licensing price additional license'. Opened OneNote for the web and Office for the web service descriptions. They give general product entitlement, not a Dark Mode-specific licence.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "In licensing.notes, replace 'and that all customers can view and lightly edit' with 'and the OneNote for the web service description says that all customers can view and lightly edit'. The body already attributes this statement to the correct cited page."
     },
     {
       "n": 26,
-      "where": "Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft publishes no price specific to Dark Mode in OneNote for the web.",
+      "claim": "Microsoft publishes no licence specific to Dark Mode in OneNote for the web at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'OneNote web dark mode licensing price additional license'. Opened OneNote for the web and Office for the web service descriptions; neither publishes a price for Dark Mode.",
+      "quote": "Searched: \"OneNote for the web\" \"Dark Mode\" license price meter. Opened OneNote for the web and Office for the web service descriptions; they state product-level entitlement but no Dark Mode-specific licence.",
       "severity": null,
       "fix": null
     },
@@ -314,15 +314,26 @@
       "n": 27,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft publishes no meter specific to Dark Mode in OneNote for the web.",
+      "claim": "Microsoft publishes no meter specific to Dark Mode in OneNote for the web at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'OneNote web dark mode licensing price additional license'. Opened OneNote for the web and Office for the web service descriptions; neither documents metered billing for this display option.",
+      "quote": "Searched: \"OneNote for the web\" \"Dark Mode\" license price meter. Opened OneNote for the web and Office for the web service descriptions; neither documents a Dark Mode meter and the search found none.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no price specific to Dark Mode in OneNote for the web at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneNote for the web\" \"Dark Mode\" license price meter. Opened OneNote for the web and Office for the web service descriptions; neither publishes a Dark Mode-specific price and the search found none.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "Scope: Prerequisites",
       "type": "record",
       "claim": "The roadmap item states no prerequisites.",
@@ -333,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 30,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The roadmap describes a display change, not a feature that moves data.",
+      "claim": "The roadmap describes a display change and describes nothing that moves data.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The ribbon, navigation pane and page switch to a dark color scheme, text and ink colors are adjusted so they stay readable, and OneNote remembers each user's choice. Notebook content is not changed.",
@@ -344,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "Why it matters; Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap describes no changes to sign-in, permissions or sharing.",
+      "claim": "The roadmap describes nothing that affects sign-in, permissions or sharing.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can turn on Dark Mode in OneNote for the web from View > Dark Mode. The ribbon, navigation pane and page switch to a dark color scheme, text and ink colors are adjusted so they stay readable, and OneNote remembers each user's choice. Notebook content is not changed.",
@@ -355,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
       "where": "Why it matters",
       "type": "record",
       "claim": "The roadmap item describes nothing that adds spend.",
@@ -364,10 +375,21 @@
       "quote": "Users can turn on Dark Mode in OneNote for the web from View > Dark Mode. The ribbon, navigation pane and page switch to a dark color scheme, text and ink colors are adjusted so they stay readable, and OneNote remembers each user's choice. Notebook content is not changed.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance guidance: At rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist asks readers to check the per-user View > Dark Mode control, but the table contains only the separate tenant administrator-control gap.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check in OneNote for the web, once the roadmap item shows Rolling out, that **View > Dark Mode** appears and behaves as the roadmap item describes. / Whether administrators can turn Dark Mode on or off for users of OneNote for the web",
+      "severity": "minor",
+      "fix": "Remove the 'At rollout' bullet beginning 'Check in OneNote for the web': it asks readers to check the user-level View > Dark Mode control, which has no controls-table row. The existing row describes the different tenant administrator-control gap."
     }
   ],
   "precheck": {
-    "at": "2026-12-21T14:00:48.344Z",
+    "at": "2026-12-29T02:22:25.735Z",
     "summary": {
       "links": 5,
       "unreachable": 0,
@@ -410,6 +432,12 @@
   "history": [
     {
       "date": "2026-12-08",
+      "status": "verified",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified",
       "version": 1,
       "model": "gpt-6.1-sol"

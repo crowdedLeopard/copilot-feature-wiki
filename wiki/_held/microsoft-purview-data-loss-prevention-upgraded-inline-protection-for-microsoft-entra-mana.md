@@ -87,18 +87,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-22"
+  status: "held"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
+  claims: 71
   confirmed: 69
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "28a120d6e31c39e4b50d6e5fb27e41b0"
 ---
 
@@ -192,10 +194,12 @@ cost: Low. The only cost the sources show is admin time to rework policy configu
 impact: Medium. Security and compliance administrators who run managed-app DLP policies see the new configuration; users may notice policy actions and work-profile prompts in Edge for Business.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: The cited Defender article routes admins through System > Settings > Cloud apps > Conditional Access App Control > Edge for Business protection > Enforce usage of Edge for Business > Allow access only from Edge. | Found: In the Microsoft Defender portal at https://security.microsoft.com, go to Setup & configuration > Settings > SaaS security > Conditional Access App Control section > Edge for Business protection. | Fix: Replace controls[1].ui.path and the rendered path with 'Setup & configuration > Settings > SaaS security > Conditional Access App Control > Edge for Business protection > Enforce usage of Edge for Business > Allow access only from Edge'. Add to its note: 'The Purview setup article still lists System > Settings > Cloud apps; the Defender article now lists Setup & configuration > Settings > SaaS security.' | Source: https://learn.microsoft.com/defender-cloud-apps/in-browser-protection
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview path through the Enterprise apps and Devices custom policy wizard reaches the Managed cloud apps coverage page. | Found: Select Data loss prevention > Policies > + Create policy. ... Select Enterprise apps and Devices. ... Accept the default Full directory on the Assign admin units page. ... Select Managed cloud apps | Fix: Replace controls[0].ui.path and the rendered path with 'Data loss prevention > Policies > + Create policy > Enterprise apps and Devices > Categories > Custom > Regulations > Custom policy > Assign admin units > Full directory > Managed cloud apps > Specific users and groups > + Include > Include groups > group > + Include managed apps > app'. The cited page gives these steps; the existing path stops on the right page before its coverage selectors. | Source: https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz
-- [supported, minor] Governance controls / role: Creating and deploying Purview DLP policies is governed by the permissions documented on the DLP deployment page. | Found: The account you use to create and deploy policies must be a member of one of these role groups: Compliance administrator; Compliance data administrator; Information Protection; Information Protection Admin; Security administrator | Fix: Add https://learn.microsoft.com/purview/dlp-create-deploy-policy to sources with the title 'Create and deploy data loss prevention policies', and link the DLP permissions sentence to its #permissions section. | Source: https://learn.microsoft.com/purview/dlp-create-deploy-policy
+- [supported, minor] Governance controls / role: Creating and deploying Purview DLP policies is governed by the permissions documented on the DLP deployment page. | Found: The account you use to create and deploy policies must be a member of one of these role groups: - Compliance administrator - Compliance data administrator - Information Protection - Information Protection Admin - Security administrator | Fix: Add https://learn.microsoft.com/purview/dlp-create-deploy-policy to sources with the title 'Create and deploy data loss prevention policies', and link the existing DLP permissions sentence to its #permissions section. | Source: https://learn.microsoft.com/purview/dlp-create-deploy-policy#permissions
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Purview path through Enterprise apps and Devices and the custom policy wizard reaches Managed cloud apps coverage. | Found: Select Data loss prevention > Policies > + Create policy. ... Select Enterprise apps and Devices. ... Select Custom from the Categories list and then Custom policy from the Regulations list. ... Accept the default Full directory on the Assign admin units page. ... Select Managed cloud apps | Fix: Replace controls[0].ui.path and the rendered path with 'Data loss prevention > Policies > + Create policy > Enterprise apps and Devices > Categories > Custom > Regulations > Custom policy > Assign admin units > Full directory > Managed cloud apps > Specific users and groups > + Include > Include groups > group > + Include managed apps > app'. The current path stops on the right page before its coverage selectors. | Source: https://learn.microsoft.com/purview/dlp-create-policy-prevent-cloud-sharing-from-edge-biz
 - [contradicted, minor] Governance guidance: At rollout / consistency: The checklist's instruction to use simulation mode and then enable block actions is represented in the controls table. | Found: Checklist: 'Use simulation mode, once documented, before turning block actions on.' Table rows cover managed-app/user scope and enforcement of Edge access, not policy mode or block actions. | Fix: Remove the checklist bullet 'Use simulation mode, once documented, before turning block actions on.' It names controls with no corresponding table row; do not add a row as part of this correction.
 -->

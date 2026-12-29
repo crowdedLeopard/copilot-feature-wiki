@@ -57,17 +57,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 48
+  claims: 48
+  confirmed: 47
   unconfirmed: 1
-  contradicted: 1
+  contradicted: 0
   attempts: 0
   hash: "951d115511a0418419a67bf121e55ba0"
 ---
@@ -159,10 +161,8 @@ cost: Low. The known cost is a short communication to calendar-heavy users and t
 impact: Low. We expect the change to be noticed mainly by users selecting several dates in the mini-month; the roadmap does not describe changes to single-click behaviour.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The roadmap describes selecting dates in a view of the user's own calendar. | Found: Searched: Outlook mini-month non-consecutive dates Shift Ctrl selection limit actions own shared calendar. Read roadmap and returned excerpts; neither identifies ownership of calendars covered by this update. | Fix: Replace the Data exposure bullet with: "The roadmap describes date selection in the calendar mini-month and names no new data source."
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action; Governance guidance: Before rollout; Cost and licensing: Indirect cost / consistency: The action rating is none despite the briefing recommending pre-rollout communication and helpdesk preparation. | Found: action: "none"; "Add a line to helpdesk notes explaining that Shift+Click and CTRL+Click in the calendar mini-month will select non-consecutive dates."; "Indirect cost. A short communication to calendar-heavy users and the helpdesk." | Fix: Set action to "prepare" to match the recommended pre-rollout communication and the standard's category for low-risk, low-cost changes needing communication.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The roadmap describes date selection in a view of the user's own calendar. | Found: Searched: Outlook calendar mini-month non-consecutive dates Shift Ctrl click 502562 default rollout limit actions shared calendar; "Outlook" "mini-month". Read roadmap and returned excerpts; none identifies calendar ownership for this update. | Fix: Replace the Data exposure bullet with: "The roadmap describes date selection in the calendar mini-month and names no new data source."
 -->

@@ -4,12 +4,12 @@ slug: "microsoft-edge-pdf-viewer-performance-improvement-and-minor-visual-update
 roadmapId: 516043
 topic: "modern-work"
 products: ["Microsoft Edge"]
-summary: "Microsoft plans a more responsive Edge PDF viewer with small visual changes, targeted for January CY2027, and says workflows stay the same. No policy for it is documented; plan user communication and check existing PDF policies."
+summary: "Microsoft plans a more responsive Edge PDF viewer with small visual changes, targeted for February CY2027, and says workflows stay the same. No policy for it is documented; plan user communication and check existing PDF policies."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "January CY2027"
+targetDate: "February CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "unknown"
 action: "prepare"
 licensing:
-  model: "unknown"
-  notes: "Not yet published. The Learn page for the Edge PDF reader says the reader is deployed and updated with the rest of Edge, and names a licence only for opening Microsoft Purview Information Protection (MIP) protected files."
+  model: "included"
+  notes: "The built-in Microsoft Edge PDF reader is free. Licensing specific to this performance and visual update is not yet published. A licence is required for MIP protected files."
 audiences: ["service-owner","m365-admin","change-adoption"]
 tags: ["microsoft-edge","pdf-viewer","performance","group-policy"]
 sources:
@@ -28,6 +28,9 @@ sources:
   - title: "PDF reader in Microsoft Edge"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-pdf"
     kind: "learn"
+  - title: "Microsoft Edge and Adobe partner to improve the PDF experience"
+    url: "https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481"
+    kind: "blog"
   - title: "Microsoft Edge - Policies"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies"
     kind: "learn"
@@ -89,8 +92,8 @@ controls:
     note: "Requires a browser restart. To be removed after the OOPIF viewer has fully rolled out. Per profile."
 confidence: "low"
 created: "2026-12-05"
-updated: "2026-12-05"
-roadmapModified: "2026-12-04T23:12:53"
+updated: "2026-12-29"
+roadmapModified: "2026-12-29T00:08:27"
 changes:
   - date: "2026-12-05"
     note: "New briefing: planned performance and visual update to the Edge PDF viewer, with the existing PDF viewer policies and no policy yet documented for the update."
@@ -114,19 +117,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
-version: 1
+  - date: "2026-12-29"
+    note: "Licensing corrected to included: Microsoft says the built-in Edge PDF reader is free, and licensing for this update is not yet published. Target date updated to February CY2027 to match the roadmap."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-23"
-  version: 1
+  status: "verified"
+  date: "2026-12-29"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "179fc815f779b7ae8a797d597de7b94d"
+  hash: "786e41c35d2945340102c2755ed98a94"
 ---
 
 ## What's changing
@@ -135,7 +142,7 @@ Microsoft plans to make the PDF viewer in Microsoft Edge more responsive and to 
 
 The viewer is Edge's built-in PDF reader, which Microsoft Learn describes as opening local PDF files, online PDF files and PDF files embedded in web pages. Edge is already moving users to a newer reader: the Stable channel release notes say version 156 deprecates the NewPDFReaderEnabled policy "as part of the transition to the new PDF viewer experience". Microsoft has not said whether this roadmap item applies to that newer reader, the older one, or both.
 
-The roadmap item is In development, with a General Availability target of January CY2027, for the Worldwide (Standard Multi-Tenant) cloud and the Web platform. Microsoft has not stated whether the update is on by default, which Edge version carries it, or how it rolls out.
+The roadmap item is In development, with a General Availability target of February CY2027, for the Worldwide (Standard Multi-Tenant) cloud and the Web platform. Microsoft has not stated whether the update is on by default, which Edge version carries it, or how it rolls out.
 
 ## Why it matters
 
@@ -161,7 +168,7 @@ Microsoft has not stated what happens on arrival or whether an administrator can
 
 ## Cost and licensing
 
-The roadmap item names no licence, meter or price. The Learn page "PDF reader in Microsoft Edge" says the PDF reader is deployed and updated with the rest of the Microsoft Edge browser, and mentions a licence only for Microsoft Purview Information Protection (MIP) protected files. Licensing specific to this update is not yet published, so the licensing model is recorded as not yet published.
+The roadmap item names no licence, meter or price. Microsoft's Tech Community post "Microsoft Edge and Adobe partner to improve the PDF experience" says "The built-in Microsoft Edge PDF solution will continue to be free." The Learn page "PDF reader in Microsoft Edge" says the PDF reader is deployed and updated with the rest of the Microsoft Edge browser, and says a licence is required for Microsoft Purview Information Protection (MIP) protected files. Licensing specific to this performance and visual update is not yet published.
 
 The cost the sources show is indirect: updating user guidance and screenshots of the PDF viewer, and helpdesk time for questions about the new look.
 
@@ -169,7 +176,7 @@ The cost the sources show is indirect: updating user guidance and screenshots of
 
 - **Users:** anyone who opens PDF files in Edge's built-in viewer. Learn says the PDF reader works across the Windows and macOS desktop platforms; the roadmap item lists the Web platform.
 - **Cloud:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
-- **Release:** General Availability, status In development, target January CY2027.
+- **Release:** General Availability, status In development, target February CY2027.
 - **Edge version and channel:** Not yet published.
 - **Viewer disabled by policy:** where AlwaysOpenPdfExternally is enabled, Learn says Edge treats PDF files as downloads and lets users open them with the default application, unless Edge is itself the default PDF reader, in which case PDFs continue to open in Edge.
 
@@ -210,19 +217,13 @@ All three are Edge browser policies set through Group Policy (MSEdge.admx) or th
 ## Open questions
 
 - Does the update apply to the Adobe Acrobat powered reader, the earlier reader, or both, and does it depend on the out-of-process iframe (OOPIF) viewer? Watch the Edge release notes.
-- Which Edge version and channel will first carry the update, against the January CY2027 target?
+- Which Edge version and channel will first carry the update, against the February CY2027 target?
 - Will a policy let administrators delay or turn off the visual changes? Watch the Edge policy reference.
 - Do protected PDFs (MIP and IRM), forms and digital signatures behave the same in the updated viewer?
 - The roadmap lists only the Web platform: does the update reach Edge on Windows and macOS desktops, where Learn says the reader works?
 
 <!-- rationale
 risk: Low. The roadmap describes performance and visual changes to the existing PDF viewer that alter no workflow and name no new data the viewer reads or sends.
-cost: Low. The only cost the sources show is time to refresh user guidance and answer helpdesk questions. The roadmap names no licence or meter, and licensing for the update is not yet published.
+cost: Low. The only cost the sources show is time to refresh user guidance and answer helpdesk questions. Microsoft says the built-in Edge PDF reader is free; licensing specific to this update is not yet published.
 impact: Medium. People who open PDFs in Edge will see a refreshed viewer, but the roadmap says their existing workflows do not change.
--->
-
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: Licensing is recorded as unknown because licensing specific to this update is unpublished. | Found: The built-in Microsoft Edge PDF solution will continue to be free. | Fix: Set licensing.model to "included". Replace licensing.notes with "The built-in Microsoft Edge PDF reader is free. Licensing specific to this performance and visual update is not yet published. A licence is required for MIP protected files." Cite https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481 alongside the existing PDF reader article. Use the same distinction in Cost and licensing and the cost rationale; retain cost low for communication and support time. | Source: https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481
 -->

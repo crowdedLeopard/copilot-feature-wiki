@@ -56,17 +56,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 34 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 31 statements confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 33 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-21"
+  status: "verified-with-gaps"
+  date: "2026-12-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 31
-  confirmed: 31
+  claims: 33
+  confirmed: 32
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "64ccdaa1b637f898b8b22846adeb83a8"
 ---
@@ -154,4 +156,11 @@ Microsoft Learn documents no admin setting, Cloud Policy setting or API for Dark
 risk: Low. Dark Mode changes only how OneNote for the web looks to the user who turns it on; the roadmap item states that notebook content is not changed.
 cost: Low. Dark Mode is an option inside OneNote for the web, which comes with Microsoft 365 plans that include OneNote; the only cost the sources show is helpdesk and communication time. No price specific to Dark Mode is published.
 impact: Low. Only users who choose View > Dark Mode see a change, and the roadmap item states that OneNote remembers each user's own choice.
+-->
+
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: All customers can view and lightly edit Office files using Microsoft 365 for the web. | Found: All customers can view and lightly edit Office files using Microsoft 365 for the web. | Fix: In licensing.notes, replace 'and that all customers can view and lightly edit' with 'and the OneNote for the web service description says that all customers can view and lightly edit'. The body already attributes this statement to the correct cited page. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-online-service-description/onenote-online
+- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist asks readers to check the per-user View > Dark Mode control, but the table contains only the separate tenant administrator-control gap. | Found: Check in OneNote for the web, once the roadmap item shows Rolling out, that **View > Dark Mode** appears and behaves as the roadmap item describes. / Whether administrators can turn Dark Mode on or off for users of OneNote for the web | Fix: Remove the 'At rollout' bullet beginning 'Check in OneNote for the web': it asks readers to check the user-level View > Dark Mode control, which has no controls-table row. The existing row describes the different tenant administrator-control gap.
 -->
