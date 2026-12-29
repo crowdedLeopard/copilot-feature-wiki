@@ -134,15 +134,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 115 statements confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
 version: 7
 verification:
-  status: "verified"
-  date: "2026-12-22"
+  status: "verified-with-gaps"
+  date: "2026-12-29"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 115
-  confirmed: 115
+  claims: 103
+  confirmed: 103
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -250,4 +252,10 @@ The capacity row limits credits for the linked environment, but it cannot be set
 risk: Medium. Designed agents act through the Business Central UI under an assigned profile and permission sets, and sandboxes can hold copies of production data; Learn documents the capability as sandbox-only preview.
 cost: Variable. Business Central bills agent capabilities in Copilot Credits (prepaid capacity or pay-as-you-go), but Learn says billing events for the AI development toolkit will be announced in a future update.
 impact: Low. Learn aims the designer at product owners, domain experts, consultants and developers working in sandboxes; most Business Central users will not see it in day-to-day work.
+-->
+
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls / admin-path: The Allow data movement toggle is on the Business Central Copilot & agent capabilities page. | Found: enter **Copilot & agent capabilities**, and then choose the related link. 2. Switch the **Allow data movement** toggle on or off as desired. | Fix: Expand controls[1].ui.path to 'Search (Alt+Q) > Copilot & agent capabilities > Allow data movement' to include the documented entry step; retain its existing applicability note. | Source: https://learn.microsoft.com/dynamics365/business-central/enable-ai
 -->

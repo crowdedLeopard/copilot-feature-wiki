@@ -3,7 +3,7 @@
   "roadmapId": 567894,
   "title": "Copilot Studio: share autonomous agents with end users (run-only)",
   "status": "verified",
-  "date": "2026-12-22",
+  "date": "2026-12-29",
   "version": 8,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,43 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 95,
-    "confirmed": 95,
+    "claims": 104,
+    "confirmed": 104,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "Pass. The roadmap facts, sharing workflow, licensing qualification and documented controls are supported by the sources checked. The updated trigger documentation preserves the shared-agent behaviour described here; no dedicated run-only sharing switch was found.",
+  "summary": "The briefing passes: the roadmap targets, preview sharing behaviour, billing model and documented controls are supported. The cited pages opened successfully in this check; targeted searches did not establish the sharing-specific controls or automation that the briefing reports as undocumented.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "The roadmap says autonomous agents could previously only be used and managed by makers.",
+      "claim": "The roadmap feature belongs to Microsoft Copilot Studio.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Previously, autonomous agents could only be used and managed by makers, limiting their reach to the people who needed them.",
+      "quote": "\"products\": [\"Microsoft Copilot Studio\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Run-only sharing is intended to let end users benefit from autonomous agents without edit permission or ownership.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Run-only sharing enables makers to securely share autonomous agents with end users, allowing users to benefit from agent-driven automation without requiring edit permissions or ownership.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap item is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -58,7 +47,29 @@
       "fix": null
     },
     {
+      "n": 3,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "General Availability is targeted for January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: previewDate; What's changing; Scope",
       "type": "record",
       "claim": "Preview is targeted for August CY2026.",
@@ -69,51 +80,117 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: targetDate; What's changing; Scope",
-      "type": "record",
-      "claim": "General Availability is targeted for January CY2027.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\", \"releasePhase\": [ \"General Availability\", \"Preview\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 6,
-      "where": "front matter: releasePhase",
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The release phases listed are General Availability and Preview.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record; no government cloud is listed.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record, which lists no government cloud.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap says autonomous agents could previously only be used and managed by makers.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Web\" ]",
+      "quote": "Previously, autonomous agents could only be used and managed by makers, limiting their reach to the people who needed them.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Run-only sharing does not require recipients to have edit permissions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "allowing users to benefit from agent-driven automation without requiring edit permissions or ownership",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Run-only sharing does not require recipients to own the agent.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "allowing users to benefit from agent-driven automation without requiring edit permissions or ownership",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "A maker can share a published autonomous agent that has triggers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
+      "quote": "You can share a published agent that has triggers with people who need to run it by using their own credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Recipients can be individual users or security groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
+      "quote": "Find and select the intended users or security groups. Choose Can use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Recipients run their shared autonomous agent using their own credentials rather than the maker's credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
+      "quote": "Recipients use the agent management page to activate the agent for themselves, connect services with their own credentials, and manage the permitted trigger settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Scope; controls[4].note",
+      "type": "behaviour",
+      "claim": "Triggers must be configured for user authentication before sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
+      "quote": "Before sharing, configure the agent's triggers and tools for user authentication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Scope; controls[4].note",
+      "type": "behaviour",
+      "claim": "Tools must be configured for user authentication before sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
+      "quote": "Before sharing, configure the agent's triggers and tools for user authentication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "Scope",
       "type": "applicability",
       "claim": "The documented sharing experience applies to agents powered by the Microsoft Copilot harness.",
@@ -124,109 +201,54 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "summary; What's changing; Scope",
-      "type": "behaviour",
-      "claim": "Run-only sharing is documented for a published agent that has triggers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "You can share a published agent that has triggers with people who need to run it by using their own credentials.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Autonomous runs can start from events without a person opening a chat or prompting the agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger",
-      "quote": "Autonomous agents run when an event occurs in a connected service. For example, an agent can respond when an item is created in SharePoint, an email arrives, or a scheduled time occurs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Scope",
-      "type": "behaviour",
-      "claim": "Individual users can receive Can use access to a shared autonomous agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "Find and select the intended users or security groups. Choose Can use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Scope",
-      "type": "behaviour",
-      "claim": "Security groups can receive Can use access to a shared autonomous agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "Find and select the intended users or security groups. Choose Can use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "Recipients run the shared autonomous agent using their own credentials and connections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "Recipients use the agent management page to activate the agent for themselves, connect services with their own credentials, and manage the permitted trigger settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "Scope; controls[4].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The maker must configure triggers for user authentication before sharing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "Before sharing, configure the agent's triggers and tools for user authentication.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "Scope; controls[4].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The maker must configure tools for user authentication before sharing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "Before sharing, configure the agent's triggers and tools for user authentication.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 17,
-      "where": "controls[6].ui; What's changing; Governance controls table",
-      "type": "admin-path",
-      "claim": "The maker path is Copilot Studio > Agents > agent > Share > Add people > Access level > Can use.",
+      "where": "What's changing; Scope; controls[6].note",
+      "type": "availability",
+      "claim": "Learn documents autonomous sharing as a preview, with prerelease end-user documentation subject to change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "Open the agent from the Agents page. ... Select the Share ... icon in the toolbar. ... In Add people, open Access level and choose the appropriate access. ... Can use | Can configure for own use",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/end-user-manage-shared-agent",
+      "quote": "Set up a shared autonomous agent (Microsoft Copilot) (preview)\n\n[This article is prerelease documentation and is subject to change.]",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing; Governance guidance: At rollout; controls[6].note",
+      "where": "controls[6].ui; What's changing; Governance controls",
       "type": "admin-path",
-      "claim": "After sharing, the maker uses Copy sharing link > Copy link to set up and sends that link to recipients.",
+      "claim": "The maker path is Copilot Studio > Agents > agent > Share > Add people > Access level > Can use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "Complete sharing if you're adding recipients, then select Copy sharing link > Copy link to set up. ... Send the setup link to the recipients.",
+      "quote": "Open the agent from the Agents page.\nSelect the Share ... icon in the toolbar.\nIn Add people, open Access level and choose the appropriate access.\nCan use | Can configure for own use",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "After completing sharing, the maker selects Copy sharing link > Copy link to set up.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
+      "quote": "Complete sharing if you're adding recipients, then select Copy sharing link > Copy link to set up.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment: Change & support; controls[6].note",
+      "type": "behaviour",
+      "claim": "The maker must send recipients the setup link.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
+      "quote": "Send the setup link to the recipients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Autonomous-sharing preview recipients receive no notification when an agent is shared with them.",
+      "claim": "Recipients do not receive a notification when an autonomous agent is shared with them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
       "quote": "Recipients don't receive a notification when you share an autonomous agent with them. Send them the setup link. This limitation applies to the autonomous-sharing preview.",
@@ -234,32 +256,32 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Why it matters; rationale: impact",
+      "n": 22,
+      "where": "What's changing; Why it matters; rationale: impact",
       "type": "behaviour",
-      "claim": "Recipients activate a shared autonomous agent for themselves on the agent management page.",
+      "claim": "Recipients activate the shared agent for themselves on its agent management page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "Recipients use the agent management page to activate the agent for themselves, connect services with their own credentials, and manage the permitted trigger settings.",
+      "quote": "Recipients use the agent management page to activate the agent for themselves",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The agent cannot run for a recipient until every trigger, tool and workflow requiring their credentials is connected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
+      "quote": "An autonomous agent can't run for a recipient until they connect every trigger, tool, and workflow that requires their credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "An autonomous agent cannot run for a recipient until every trigger, tool and workflow requiring their credentials is connected.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/end-user-manage-shared-agent",
-      "quote": "An autonomous agent can't run until you connect every trigger, tool, and workflow that requires your credentials.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Scope",
-      "type": "behaviour",
-      "claim": "Recipients can change only the trigger options the maker permits.",
+      "claim": "Recipients can change only trigger options the maker permits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
       "quote": "Recipients complete the required connections on the shared-agent page and can change only the trigger options you allow.",
@@ -267,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "What's changing",
       "type": "admin-path",
-      "claim": "Editable by user is the trigger-option control that determines whether recipients may configure an option.",
+      "claim": "Editable by user determines which trigger options recipients may configure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger",
       "quote": "If you're sharing this agent with others to use, choose which options users can or can't configure themselves by turning on or off Editable by user for each option.",
@@ -278,8 +300,8 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing",
+      "n": 26,
+      "where": "What's changing; Scope",
       "type": "behaviour",
       "claim": "Run-only recipients cannot change the agent's instructions.",
       "status": "supported",
@@ -289,7 +311,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Run-only recipients cannot change the agent's tools.",
@@ -300,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Run-only recipients cannot change other authoring settings.",
@@ -311,18 +333,18 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Scope; Risk assessment: Autonomy & actions",
+      "n": 29,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Scope",
       "type": "behaviour",
-      "claim": "Recipients cannot specify or modify tool parameters in the autonomous-sharing preview.",
+      "claim": "Recipients cannot specify or modify tool parameters.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "Tool parameters: Recipients can't specify or modify tool parameters.",
+      "quote": "Recipients can't specify or modify tool parameters.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 30,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "AI invokes and executes tool calls based on the maker's configuration.",
@@ -333,43 +355,21 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Scope",
-      "type": "behaviour",
-      "claim": "A workflow used as a tool in the autonomous-sharing preview accepts only end-user credentials.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "Workflow credentials: A workflow used as a tool can accept only end-user credentials. Workflows that use maker-only credentials aren't supported for autonomous agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Recipients need to bookmark the agent management URL to check health, fix issues and review updates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "Agent management: Recipients need to bookmark the agent management URL to check agent health, fix issues, and review or consent to maker updates.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 31,
-      "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
+      "where": "What's changing; Scope; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Maker updates can prompt recipients to connect services or consent to changes on the agent management page.",
+      "claim": "A workflow used as a tool can accept only end-user credentials in this preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger",
-      "quote": "Republish the agent after you change a trigger, its instructions, or its tools. Updating an agent prompts users to accept the new changes.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
+      "quote": "A workflow used as a tool can accept only end-user credentials. Workflows that use maker-only credentials aren't supported for autonomous agents.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment: Security & identity",
+      "where": "Risk assessment: Data exposure; Security & identity",
       "type": "behaviour",
-      "claim": "The maker-credential article states that an action running under end-user identity cannot do something the user lacks permission to do.",
+      "claim": "An action using end-user credentials cannot perform something the user lacks permission to do.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
       "quote": "The action runs under the end-user's identity. If the user lacks permission for something, the agent is unable to do it on their behalf, by design.",
@@ -378,130 +378,141 @@
     },
     {
       "n": 33,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "No approval setting specific to run-only shared autonomous agents is documented in the sources searched.",
+      "where": "Risk assessment: Security & identity; Change & support",
+      "type": "behaviour",
+      "claim": "Updating an agent prompts users to accept changes.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio autonomous agents Can use run-only sharing disable admin tenant environment switch approval; run-only approval Copilot; opened authoring-share-agent, end-user-manage-shared-agent and authoring-add-event-trigger.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger",
+      "quote": "Republish the agent after you change a trigger, its instructions, or its tools. Updating an agent prompts users to accept the new changes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "The end-user agent management article does not state what administrators can see of recipients' individual instances.",
+      "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "An update can require connecting a new service or confirming updated connection configuration on the agent management page.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio shared autonomous agents existing running instances data policy maker disabled administrator approval credit rates per user reports; opened end-user-manage-shared-agent and authoring-share-agent; neither describes admin visibility into personal instances.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/end-user-manage-shared-agent",
+      "quote": "When the owner updates the shared agent, you might need to connect a new service or apply an updated connection configuration.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "Data policies govern Copilot Studio agents' access to connectors and services in the environments covered by the policy.",
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft tells recipients to bookmark the agent management URL.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-      "quote": "These data policies apply to Copilot Studio agents in the environments included in the policy's scope.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
+      "quote": "Recipients need to bookmark the agent management URL to check agent health, fix issues, and review or consent to maker updates.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Risk assessment: Data exposure; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The pages checked do not explain the effect of blocking event triggers on a shared run-only instance already running.",
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Recipients use agent management to check health and fix connection issues.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio shared autonomous agents existing running instances data policy; Copilot Studio autonomous agent shared end user instances maker leaves data policy approval management; opened admin-data-loss-prevention, authoring-share-agent and end-user-manage-shared-agent.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
+      "quote": "Recipients need to bookmark the agent management URL to check agent health, fix issues, and review or consent to maker updates.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "summary; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Usage is measured and billed in Copilot Credits.",
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The agent management Activity tab shows recent runs and failures.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Usage-based billing measures consumption in Copilot Credits.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/end-user-manage-shared-agent",
+      "quote": "Use the Activity tab to review recent runs and identify failed runs.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The variable cost rating describes metered Copilot Credit usage.",
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Recipients can turn triggers on or off with the Enabled toggle.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "The number of Copilot Credits these experiences consume depends on how they're designed, how often they run, and the features they use.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/end-user-manage-shared-agent",
+      "quote": "To pause a trigger without removing its configuration, turn the Enabled toggle off. Turn it on again when you want the trigger to run.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "licensing.notes; summary; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Each end user's autonomous-agent usage is totalled and billed through the hosting environment.",
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Autonomous runs can start from events without a chat prompt.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "Each recipient's autonomous-agent usage is totaled and billed through the environment where the agent is hosted.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger",
+      "quote": "Autonomous agents run when an event occurs in a connected service. For example, an agent can respond when an item is created in SharePoint, an email arrives, or a scheduled time occurs.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Microsoft Copilot harness credit charges include large language model tokens.",
+      "where": "Risk assessment: Data exposure; Security & identity; Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The maker's instructions and tools determine what the agent does with trigger event data.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Charges cover large language model (LLM) tokens, tools such as knowledge and Model Context Protocol (MCP) tools, and the harness itself.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger",
+      "quote": "The trigger sends event details to the agent. Your agent's instructions and tools determine what the agent does with those details.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Microsoft Copilot harness credit charges include tools.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "No approval setting specific to run-only shared autonomous agents is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Charges cover large language model (LLM) tokens, tools such as knowledge and Model Context Protocol (MCP) tools, and the harness itself.",
+      "source": null,
+      "quote": "Searched: shared autonomous agent approval administrator instances maker disabled; Copilot Studio Microsoft Copilot harness autonomous agent tools human approval setting. Read sharing, setup, triggers and autonomy guidance search excerpts; no run-only approval setting found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Microsoft Copilot harness credit charges include the harness itself.",
+      "where": "Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "The cited agent management article does not state what an administrator can see of recipients' individual instances.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Charges cover large language model (LLM) tokens, tools such as knowledge and Model Context Protocol (MCP) tools, and the harness itself.",
+      "source": null,
+      "quote": "Searched: shared autonomous agent approval administrator instances maker disabled. Opened end-user-manage-shared-agent in full and authoring-share-agent; the setup article describes recipient connections, updates and activity, not administrator instance visibility.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Administrators can manage credits in the Power Platform admin center and allocate them to environments.",
+      "where": "controls[0]; summary; Why it matters; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No dedicated tenant or environment admin switch for Can use autonomous sharing is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Manage Copilot Credits through the Power Platform admin center. Administrators can allocate credits to environments and monitor usage to ensure that sufficient credits are available.",
+      "source": null,
+      "quote": "Searched: Copilot Studio Can use autonomous share admin disable tenant setting run only; autonomous agent Can use sharing tenant environment administrator disable setting API. Opened sharing, sharing-controls and Managed Environments limits; found adjacent controls, not a dedicated Can use switch.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The capability is user-opt-in: a maker chooses sharing and recipients activate it, with no dedicated admin enablement switch found.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
+      "quote": "Recipients use the agent management page to activate the agent for themselves, connect services with their own credentials, and manage the permitted trigger settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is consumption.",
+      "claim": "Consumption is the documented licensing model for this capability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
       "quote": "Each recipient's autonomous-agent usage is totaled and billed through the environment where the agent is hosted.",
@@ -509,21 +520,87 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The sharing article does not establish a Copilot Studio per-user licence requirement for autonomous Can use recipients.",
+      "n": 46,
+      "where": "summary; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Each recipient's autonomous usage is totalled and billed through the hosting environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "For the earlier viewing-and-testing workflow, recipients need a Copilot Studio per-user license. ... Ask your administrator to confirm the applicable licensing and permissions for the recipient's task and channel.",
+      "quote": "Each recipient's autonomous-agent usage is totaled and billed through the environment where the agent is hosted.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 47,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Microsoft Copilot harness charges cover large language model tokens.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "Charges cover large language model (LLM) tokens, tools such as knowledge and Model Context Protocol (MCP) tools, and the harness itself.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Microsoft Copilot harness charges cover tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "Charges cover large language model (LLM) tokens, tools such as knowledge and Model Context Protocol (MCP) tools, and the harness itself.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Charges also cover the Microsoft Copilot harness itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "Charges cover large language model (LLM) tokens, tools such as knowledge and Model Context Protocol (MCP) tools, and the harness itself.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Copilot Credits are managed through the Power Platform admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "Manage Copilot Credits through the Power Platform admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Administrators can allocate credits to environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "Administrators can allocate credits to environments and monitor usage to ensure that sufficient credits are available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The sharing article does not establish a Copilot Studio per-user licence requirement for autonomous Can use recipients.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Can use autonomous API share agent Dataverse; read authoring-share-agent prerequisites and autonomous-sharing section. Its per-user licence prerequisite is expressly for the earlier viewing-and-testing workflow; autonomous recipients are referred to task/channel licensing checks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "The article lists Authenticate with Microsoft for user authentication in its Microsoft 365 sharing workflow.",
+      "claim": "The sharing article's Microsoft 365 sharing workflow requires Authenticate with Microsoft.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
       "quote": "For the Microsoft 365 sharing workflow, set user authentication to Authenticate with Microsoft.",
@@ -531,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 54,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "The article lists publication to Teams + Microsoft 365 for its Microsoft 365 sharing workflow.",
+      "claim": "That Microsoft 365 workflow lists publication to Teams + Microsoft 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
       "quote": "Publish to Teams + Microsoft 365 with Make agent available in Microsoft Copilot turned on.",
@@ -542,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 55,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "The article lists Make agent available in Microsoft Copilot turned on for that publication workflow.",
+      "claim": "That workflow lists Make agent available in Microsoft Copilot turned on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
       "quote": "Publish to Teams + Microsoft 365 with Make agent available in Microsoft Copilot turned on.",
@@ -553,32 +630,21 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "The cited pages do not state a credit rate specific to autonomous run-only sharing.",
+      "n": 56,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Cost is variable because usage is metered in Copilot Credits.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio shared autonomous agents credit rates per user reports; read billing-credit-overview, authoring-share-agent and authoring-add-event-trigger. The cited billing page describes LLM, tool and harness charges, not a run-only-specific rate.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "Usage-based billing measures consumption in Copilot Credits. The number of credits you consume depends on the work you perform and the rate of consumption.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "The cited pages do not explain how shared-autonomous per-user totals appear in reports.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio shared autonomous agents credit rates per user reports; opened billing-credit-overview and usage-based-billing-manage-copilot-studio-costs. They describe agent/environment reporting, not presentation of each shared autonomous recipient's totals.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
+      "n": 57,
       "where": "Cost and licensing; controls[5]",
       "type": "applicability",
-      "claim": "Microsoft 365 admin center resource-based spending policies can cover individual agents or environments.",
+      "claim": "Resource-based spending policies can cover selected agents or environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
       "quote": "Manage Copilot Studio spending in the Microsoft 365 admin center by creating policies for environments or individual agents.",
@@ -586,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Cost and licensing; controls[5].note; Governance guidance: Before rollout",
+      "n": 58,
+      "where": "Cost and licensing; Governance guidance: Before rollout; controls[5].note",
       "type": "cost",
-      "claim": "A resource-based spending policy can set a monthly spending limit.",
+      "claim": "A resource-based policy supports a monthly spending limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
       "quote": "Choose No limit or set a monthly spending limit for the policy.",
@@ -597,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Cost and licensing; controls[5].note; Governance guidance: Before rollout",
+      "n": 59,
+      "where": "Cost and licensing; Governance guidance: Before rollout; controls[5].note",
       "type": "cost",
-      "claim": "An optional per-agent limit can be set within the spending policy.",
+      "claim": "The policy also supports an optional per-agent spending limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
       "quote": "You can also set a per-agent limit so that no single agent covered by the policy uses more than the amount you specify.",
@@ -608,76 +674,131 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 60,
       "where": "Cost and licensing; controls[5].note",
       "type": "cost",
-      "claim": "Creating a covering resource-based policy moves credit management to Microsoft 365 and replaces covered Power Platform capacity allocations.",
+      "claim": "Creating a resource-based policy moves covered resources' Copilot Credit management into the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
-      "quote": "For resources covered by the spending policy, Copilot Credit management moves to the Microsoft 365 admin center, replacing their Power Platform admin center capacity allocations and linked billing plans.",
+      "quote": "For resources covered by the spending policy, Copilot Credit management moves to the Microsoft 365 admin center",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 61,
       "where": "Cost and licensing; controls[5].note",
       "type": "cost",
-      "claim": "Linked Power Platform billing plans no longer apply while the environment is covered by the Microsoft 365 resource-based policy.",
+      "claim": "The resource-based policy replaces covered resources' Power Platform capacity allocations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
-      "quote": "Existing Power Platform capacity allocations and linked billing plans don't apply while spending for that environment is managed by a resource-based spending policy in the Microsoft 365 admin center.",
+      "quote": "replacing their Power Platform admin center capacity allocations and linked billing plans.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Cost and licensing; controls[5].note; Governance guidance: Before rollout",
+      "n": 62,
+      "where": "Cost and licensing; controls[5].note",
+      "type": "cost",
+      "claim": "The resource-based policy replaces covered resources' linked Power Platform billing plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
+      "quote": "replacing their Power Platform admin center capacity allocations and linked billing plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing; Governance guidance: Before rollout; controls[5].note",
       "type": "applicability",
-      "claim": "Resource-based policies do not cover AI Builder credits, and the article warns against moving resources that use AI Builder to them.",
+      "claim": "Microsoft 365 resource-based policies do not cover AI Builder features or their credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
-      "quote": "Resource-based policies created in the Microsoft 365 admin center don't apply to AI Builder features or the credits they consume. ... Don't move resources, agents, workflows or environments that use AI Builder to these policies.",
+      "quote": "Resource-based policies created in the Microsoft 365 admin center don't apply to AI Builder features or the credits they consume.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[0]; summary; Why it matters; Governance controls; rationale: risk",
+      "n": 64,
+      "where": "Governance controls",
+      "type": "cost",
+      "claim": "A covering Microsoft 365 spending policy takes precedence over Power Platform spending controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
+      "quote": "If a spending policy in the Microsoft 365 admin center covers the environment or agent, its controls take precedence over the Power Platform admin center controls for that usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Why it matters",
+      "type": "cost",
+      "claim": "Until a resource-based spending policy is created, the environment's existing Power Platform configuration remains in effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
+      "quote": "To opt in, create a Microsoft 365 admin center resource-based spending policy. Until then, your existing Power Platform admin center configuration remains in effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "licensing.notes; Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "No dedicated tenant or environment admin switch for Can use autonomous-agent sharing is documented in the sources searched.",
+      "claim": "The pages read do not state a credit rate specific to autonomous run-only sharing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio autonomous agents Can use run-only sharing disable admin tenant environment switch approval; opened authoring-share-agent, admin-sharing-controls-limits and managed-environment-sharing-limits. Found general controls, not a dedicated Can use switch.",
+      "quote": "Searched: autonomous run-only credits rates reporting recipients; autonomous run-only credit rate. Opened sharing, triggers and billing-credit-overview; read billing-rates search excerpts. Found harness billing and general rates, not a rate specific to run-only sharing.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "front matter: defaultState; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "User-opt-in describes the maker sharing and recipient activation workflow, with no dedicated admin switch found.",
+      "n": 67,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "The pages read do not explain how shared autonomous recipients' per-user credit totals appear in reports.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio autonomous agents Can use run-only sharing disable admin tenant environment switch approval; read authoring-share-agent's maker sharing and recipient activation steps, plus admin-sharing-controls-limits. No dedicated admin enablement switch found.",
+      "quote": "Searched: Copilot harness per-user credit report. Read billing-credit-overview, cost-management article and report search excerpts. Found agent/environment reporting and Copilot Chat user reports, not the presentation of per-recipient autonomous-sharing totals.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[1].ui; Governance controls table",
+      "n": 68,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Environment membership and security-role assignments are separate controls from agent sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
+      "quote": "Environment membership and security-role assignments are separate controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Can edit is a separate access level from Can use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
+      "quote": "Can edit | Can make any changes\nCan use | Can configure for own use",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[1].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Sharing limits are at Power Platform admin center > Manage > Environments > environment > Edit Managed Environments > Manage sharing.",
+      "claim": "Managed Environments sharing controls are at Manage > Environments > environment > Edit Managed Environments > Manage sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "In the navigation pane, select Manage. ... select Environments. ... select a managed environment. ... Edit Managed Environments. ... The sharing rules are located in the Manage sharing section.",
+      "quote": "select Manage ... select Environments ... select a managed environment ... Edit Managed Environments.\nThe sharing rules are located in the Manage sharing section.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[1].api; Governance controls table and prose",
+      "n": 71,
+      "where": "controls[1].api; Governance controls",
       "type": "command",
-      "claim": "Set-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName <EnvironmentId> -UpdatedGovernanceConfiguration $governanceConfiguration saves the sharing settings.",
+      "claim": "Set-AdminPowerAppEnvironmentGovernanceConfiguration accepts EnvironmentName and UpdatedGovernanceConfiguration to save sharing settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
       "quote": "Set-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName <EnvironmentId> -UpdatedGovernanceConfiguration $governanceConfiguration",
@@ -685,21 +806,21 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 72,
       "where": "controls[1].note; Governance guidance: Before rollout",
       "type": "applicability",
       "claim": "These sharing rules are Managed Environments controls.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-sharing-controls-limits",
-      "quote": "You configure the sharing limits for agents as a Managed Environments control in the Power Platform admin center.",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
+      "quote": "In managed environments, admins can limit how broadly users can share canvas apps, flows, and agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[1].note; Why it matters; Governance controls; Open questions; rationale: risk",
+      "n": 73,
+      "where": "controls[1].note; Why it matters; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "The sharing-limits documentation describes agent controls in terms of Editor and Viewer permission assignments.",
+      "claim": "The sharing-limits documentation describes agent Editor and Viewer permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-sharing-controls-limits",
       "quote": "When you set sharing controls in the Power Platform admin center, you can enforce how makers share Editor or Viewer assignments with other individuals for their agents in Copilot Studio.",
@@ -707,65 +828,76 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 74,
       "where": "controls[1].note; Governance controls; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "The checked sharing-rule pages do not explicitly confirm how their Editor and Viewer rules evaluate autonomous Can use sharing.",
+      "claim": "The sharing-limits documentation does not explicitly establish whether its Editor/Viewer rules evaluate Can use sharing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio autonomous agents Can use run-only sharing disable admin tenant environment switch approval; opened managed-environment-sharing-limits, admin-sharing-controls-limits and authoring-share-agent. No explicit Can use mapping to the Editor/Viewer rules found.",
+      "quote": "Searched: Copilot Studio autonomous agent Can use sharing tenant environment administrator disable setting API approval shared instances. Read managed-environment-sharing-limits and admin-sharing-controls-limits; both describe Editor/Viewer rules, without mapping them to Can use.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 75,
       "where": "controls[1].note; Governance controls",
       "type": "command",
-      "claim": "The sharing-limits examples retrieve the environment with Get-AdminPowerAppEnvironment and obtain its governanceConfiguration.",
+      "claim": "The agent sharing example sets extendedSettings bot-limitSharingMode and bot-maxLimitUserSharing before saving governanceConfiguration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "$environment = Get-AdminPowerAppEnvironment -EnvironmentName <EnvironmentId> ... $governanceConfiguration = $environment.Internal.properties.governanceConfiguration",
+      "quote": "-Name 'bot-limitSharingMode' -Value \"ExcludeSharingToSecurityGroups\" -Force\n-Name 'bot-maxLimitUserSharing' -Value \"20\" -Force",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[1].note; Governance controls",
+      "n": 76,
+      "where": "Governance controls",
       "type": "command",
-      "claim": "The agent example sets extendedSettings bot-limitSharingMode and bot-maxLimitUserSharing to restrict security-group sharing and viewer counts.",
+      "claim": "The sharing-limits examples retrieve environment governanceConfiguration with Get-AdminPowerAppEnvironment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "-Name 'bot-limitSharingMode' -Value \"ExcludeSharingToSecurityGroups\" -Force ... -Name 'bot-maxLimitUserSharing' -Value \"20\" -Force",
+      "quote": "$environment = Get-AdminPowerAppEnvironment -EnvironmentName <EnvironmentId>\n$governanceConfiguration = $environment.Internal.properties.governanceConfiguration",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[2].ui; Governance controls table",
+      "n": 77,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The agent example restricts security-group sharing and the number of viewers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
+      "quote": "Here's a PowerShell script that prevents agents from being shared with security groups and limits the number of viewers that can access an agent to 20.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[2].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The data-policy route is Security > Data and privacy > Data policy > New Policy > Add an environment > Available > environment > Add to policy > Assign connectors > Microsoft Copilot Studio > three dots > Block.",
+      "claim": "The data policy path through Security > Data and privacy > Data policy > New Policy > Add an environment > Available > environment > Add to policy > Assign connectors > Microsoft Copilot Studio > three dots > Block is documented.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-      "quote": "select Security, and then select Data and privacy. ... Select Data policy. ... select New Policy ... The Add an environment page appears. ... Available tab ... Add to policy. ... Assign connectors ... Select the three dots ... select Block.",
+      "quote": "select Security, and then select Data and privacy ... Select Data policy ... select New Policy ... Add an environment ... Available ... Add to policy ... Assign connectors ... Select the three dots ... select Block.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[2].api; Governance controls table and prose",
+      "n": 79,
+      "where": "controls[2].api; Governance controls",
       "type": "command",
-      "claim": "Add-ConnectorsToPolicy -PolicyName <PolicyGuid> -Classification Blocked -Connectors <ConnectorObjects> assigns connectors to the Blocked data-policy group.",
+      "claim": "Add-ConnectorsToPolicy -PolicyName <PolicyGuid> -Classification Blocked -Connectors <ConnectorObjects> moves specified connectors to the policy's Blocked group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest",
-      "quote": "Add-ConnectorsToPolicy [-PolicyName] <String> [-Classification] <String> [-Connectors] <Object[]> ... Allowed values are 'General', 'Confidential', and 'Blocked' (for Non-business, Business, and Blocked, respectively).",
+      "quote": "Add-ConnectorsToPolicy\n    [-PolicyName] <String>\n    [-Classification] <String>\n    [-Connectors] <Object[]>\nAllowed values are 'General', 'Confidential', and 'Blocked' (for Non-business, Business, and Blocked, respectively).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 80,
       "where": "controls[2].note; Governance controls",
       "type": "role",
-      "claim": "The documented data-policy UI steps require a tenant admin or Environment Admin.",
+      "claim": "The data policy instructions require tenant admin or Environment Admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
       "quote": "Be a tenant admin or have the Environment Admin role.",
@@ -773,32 +905,32 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 81,
       "where": "controls[2].note",
       "type": "command",
-      "claim": "Each connector object passed to Add-ConnectorsToPolicy requires id, type and name properties.",
+      "claim": "Each connector object passed to Add-ConnectorsToPolicy needs id, type and name.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest",
-      "quote": "Each entry in the list is required to have 3 properties: ... id: The unique identifier of the connector. ... type: The type of the connector: ... name: The friendly name of the connector",
+      "quote": "Each entry in the list is required to have 3 properties:\n- id: The unique identifier of the connector.\n- type: The type of the connector:\n- name: The friendly name of the connector",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
+      "n": 82,
       "where": "controls[2].governs; Governance guidance: At rollout; Governance controls",
       "type": "applicability",
-      "claim": "Blocking the Microsoft Copilot Studio connector in a data policy prevents makers from adding event triggers.",
+      "claim": "Blocking the Microsoft Copilot Studio connector prevents makers from adding event triggers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-      "quote": "To prevent agent makers from adding event triggers to their agents or running automated evaluations by using an authenticated account, configure a data policy that blocks the Microsoft Copilot Studio connector.",
+      "quote": "To prevent agent makers from adding event triggers to their agents ... configure a data policy that blocks the Microsoft Copilot Studio connector.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
+      "n": 83,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "An enforced event-trigger data policy produces an error in the Triggers section.",
+      "claim": "An enforced event-trigger policy displays an error in the Triggers section.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
       "quote": "If the policy is enforced, a detailed error message appears in the Triggers section on the Overview page. The message mentions the name of the data policy and suggests you contact your admin.",
@@ -806,65 +938,54 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "controls[3].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "For an ungrouped environment, the credential control is at Manage > Environments > environment > Settings > Product > Features > Copilot Studio agents > Control maker credential options.",
+      "n": 84,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Data policies govern agents' connections to data and services in the environments within policy scope.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
-      "quote": "select Manage. ... Select Environments or Environment groups. ... select Settings on the top menu bar. Expand the Product section, and select Features. ... Copilot Studio agents ... Under Control maker credential options",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
+      "quote": "Data policies let you govern how agents connect and interact with data and services ... These data policies apply to Copilot Studio agents in the environments included in the policy's scope.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
-      "where": "controls[3].api; Governance controls table",
+      "n": 85,
+      "where": "Risk assessment: Data exposure; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No API or command setting Control maker credential options was found in the references searched.",
+      "claim": "The documentation does not explain the specific effect of changing a data policy on an already-running shared autonomous instance or trigger.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Control maker credential options PowerShell API pac admin settings; Control maker credential options API Power Platform; read configure-no-maker-authentication and Learn excerpts for pac admin, pac env and Power Apps PowerShell. No setting-specific write operation found.",
+      "quote": "Searched: shared autonomous data policy running. Read admin-data-loss-prevention, its real-time enforcement statement and event-trigger sections, plus sharing/setup pages. General enforcement is documented, but not the lifecycle of already-running shared autonomous instances after a policy change.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
-      "where": "controls[3].note; Governance controls",
-      "type": "applicability",
-      "claim": "The maker credential setting cannot be configured on an individual environment's details page when that environment is in a group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
-      "quote": "You can't configure this feature on the individual details page for environments that are in a group. Use the group's details page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Governance controls",
+      "n": 86,
+      "where": "controls[3].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The group path is Manage > Environment groups > group > Rules > Add rules > Control maker credential options (preview).",
+      "claim": "For an ungrouped environment, Control maker credential options is at Manage > Environments > environment > Settings > Product > Features > Copilot Studio agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
-      "quote": "select Manage. ... Select Environment groups. ... select the Rules tab and select the Add rules button. ... select the Control maker credential options (preview) rule.",
+      "quote": "select Manage ... Select Environments ... select Settings ... Expand the Product section, and select Features.\nScroll to the Copilot Studio agents section.\nUnder Control maker credential options",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Configuring the grouped environment requires a tenant admin with access to the group.",
+      "n": 87,
+      "where": "controls[3].api",
+      "type": "absence",
+      "claim": "No automation operation setting Control maker credential options is documented in the references found.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
-      "quote": "If the environment you want to configure is part of an environment group, you must be a tenant admin with access to the group.",
+      "source": null,
+      "quote": "Searched: Control maker credential options API; Control maker credential Power Platform CLI; credential controls PowerShell Power Platform API extendedSettings. Read configure-no-maker-authentication and API/CLI search excerpts; no deciding property found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
-      "where": "Governance controls",
+      "n": 88,
+      "where": "Governance controls; controls[3].note",
       "type": "applicability",
-      "claim": "The maker-credential article warns that the change immediately affects tools for all agents in the impacted environment.",
+      "claim": "The maker credential policy changes tool authentication for all agents in the affected environment immediately.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
       "quote": "All tools for all agents in the impacted environments instantly change to require end-user credentials at runtime.",
@@ -872,10 +993,10 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 89,
       "where": "controls[3].note; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The credential-control article warns that preventing maker credentials makes scheduled or autonomous background agents fail for missing credentials.",
+      "claim": "Learn warns that preventing maker-provided credentials makes scheduled or autonomous background agents fail for missing credentials.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
       "quote": "As a result, agents triggered by scheduled or autonomous events, or that attempt to run in the background, fail due to missing credentials. All agent triggers must involve an active user.",
@@ -883,32 +1004,65 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "controls[4].ui; Governance controls table",
+      "n": 90,
+      "where": "controls[3].note; Governance controls",
+      "type": "applicability",
+      "claim": "Grouped environments must configure maker credential options through the group rather than the individual environment page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
+      "quote": "You can't configure this feature on the individual details page for environments that are in a group. Use the group's details page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Governance controls",
       "type": "admin-path",
-      "claim": "The embedded-credentials sharing control is at Power Platform admin center > Manage > Environments > environment > Settings > Features > Sharing agents with embedded maker credentials.",
+      "claim": "The group path is Manage > Environment groups > group > Rules > Add rules > Control maker credential options (preview).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
+      "quote": "select Manage ... Select Environment groups ... select the name ... select the Rules tab and select the Add rules button ... select the Control maker credential options (preview) rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Group configuration requires a tenant admin with access to that group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
+      "quote": "If the environment you want to configure is part of an environment group, you must be a tenant admin with access to the group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "controls[4].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Sharing agents with embedded maker credentials is at Manage > Environments > environment > Settings > Features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
-      "quote": "Go to Manage > Environments, and then select the environment that you want to configure. ... Select Settings, and then select Features. ... Find Sharing agents with embedded maker credentials.",
+      "quote": "Go to Manage > Environments, and then select the environment ... Select Settings, and then select Features.\nFind Sharing agents with embedded maker credentials.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
-      "where": "controls[4].api; Governance controls table",
+      "n": 94,
+      "where": "controls[4].api",
       "type": "absence",
-      "claim": "No API or command configuring the embedded maker credentials sharing restriction was found.",
+      "claim": "No automation operation setting embedded maker credential sharing restrictions is documented in the references found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Sharing agents with embedded maker credentials API PowerShell; Sharing agents with embedded maker credentials PowerShell organization; opened configure-sharing-agents-embedded-maker-credentials and admin-sharing-controls-limits. No setting-specific write operation found.",
+      "quote": "Searched: embedded maker credentials PowerShell; embedded maker credentials API organization; credential controls Power Platform API extendedSettings. Read configure-sharing-agents-embedded-maker-credentials, sharing-controls, and search excerpts; no API property or setting command found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 81,
+      "n": 95,
       "where": "controls[4].note; Governance controls",
       "type": "applicability",
-      "claim": "Connections configured for end-user credentials are not subject to the embedded maker credentials connection-sharing restriction.",
+      "claim": "Connections configured for end-user credentials are not subject to the embedded maker credential connection-sharing restriction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-sharing-controls-limits",
       "quote": "Connections configured to use end-user credentials aren't subject to this connection-sharing restriction because each user authenticates by using their own connection at runtime.",
@@ -916,51 +1070,40 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "controls[5].ui; Governance controls table",
+      "n": 96,
+      "where": "controls[5].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The documented spending-policy procedure follows Copilot > Cost Management > Configuration > Add spending policy > Resources > Specific environments > environment > monthly spending limit.",
+      "claim": "The documented spending-policy creation route is Copilot > Cost Management > Configuration > Add spending policy > Resources > Specific environments > environment > monthly spending limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
-      "quote": "go to Copilot > Cost Management. ... Select Configuration, and then select Add spending policy. ... select Resources as its scope. ... Specific environments ... Select one or more environments ... Choose No limit or set a monthly spending limit for the policy.",
+      "quote": "go to Copilot > Cost Management.\nSelect Configuration, and then select Add spending policy.\n... select Resources as its scope.\n... Specific environments ... Select one or more environments ... set a monthly spending limit for the policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 83,
-      "where": "controls[5].api; Governance controls table",
+      "n": 97,
+      "where": "controls[5].api",
       "type": "absence",
-      "claim": "No documented API for this resource-based, environment-scoped spending policy was found.",
+      "claim": "No documented automation equivalent was found for the resource-based environment/agent spending policy in this row.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Graph resource based spending policies Copilot Studio create update API; opened Cost Management API overview and spendingPolicy reference. Documented types are allUsersSpendingPolicy and selectedGroupsSpendingPolicy, not resource/environment-scoped policies.",
+      "quote": "Searched: Copilot spending policies Graph API resource. Opened Cost Management API overview and spendingPolicy resource reference. Documented derived types are allUsersSpendingPolicy and selectedGroupsSpendingPolicy; no environment/resource scope or per-agent limit operation was documented there.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "Microsoft 365 spending policies take precedence for covered resources, while existing Power Platform configurations remain in effect until opt-in.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
-      "quote": "Until then, your existing Power Platform admin center configuration remains in effect. ... If a spending policy in the Microsoft 365 admin center covers the environment or agent, its controls take precedence over the Power Platform admin center controls for that usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "controls[6].api; Governance controls table",
+      "n": 98,
+      "where": "controls[6].api",
       "type": "absence",
-      "claim": "No documented API equivalent for autonomous Can use sharing was found.",
+      "claim": "No documented API equivalent was found for granting autonomous Can use access.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio autonomous shared agent Can use permissions Dataverse bot table API sharing; Can use autonomous API sharing; opened authoring-share-agent and read Dataverse bot/security-role search excerpts. No documented mapping to autonomous Can use grants found.",
+      "quote": "Searched: Can use autonomous API share agent Dataverse; autonomous sharing GrantAccess. Read sharing article and Dataverse sharing/GrantAccess search excerpts. General record-sharing APIs were found, but no documented mapping to autonomous Can use grants.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
+      "n": 99,
       "where": "Governance controls",
       "type": "role",
       "claim": "The cost-management article recommends AI Administrator for Power Platform or Dynamics 365 administrators managing spending policies.",
@@ -971,7 +1114,7 @@
       "fix": null
     },
     {
-      "n": 87,
+      "n": 100,
       "where": "Governance controls",
       "type": "role",
       "claim": "The roles article lists Global administrator or Billing administrator for creating spending policies.",
@@ -982,10 +1125,10 @@
       "fix": null
     },
     {
-      "n": 88,
+      "n": 101,
       "where": "Governance controls",
       "type": "role",
-      "claim": "AI administrator and License administrator can edit existing spending policies but cannot create them.",
+      "claim": "AI administrators can edit existing spending policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/roles-responsibilities",
       "quote": "The AI administrator and License administrator roles can edit existing spending policies, but they can't create them.",
@@ -993,92 +1136,48 @@
       "fix": null
     },
     {
-      "n": 89,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The agent management page has an Enabled toggle for pausing and resuming a trigger.",
+      "n": 102,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "License administrators can edit existing spending policies.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/end-user-manage-shared-agent",
-      "quote": "To pause a trigger without removing its configuration, turn the Enabled toggle off. Turn it on again when you want the trigger to run.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/roles-responsibilities",
+      "quote": "The AI administrator and License administrator roles can edit existing spending policies, but they can't create them.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 90,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The agent management page's Activity tab shows recent runs and failures.",
+      "n": 103,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The AI administrator role cannot create spending policies.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/end-user-manage-shared-agent",
-      "quote": "Use the Activity tab to review recent runs and identify failed runs.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/roles-responsibilities",
+      "quote": "The AI administrator and License administrator roles can edit existing spending policies, but they can't create them.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 91,
-      "where": "Governance guidance: After rollout; Open questions",
-      "type": "absence",
-      "claim": "The shared-agent pages do not state what happens to recipient instances when the maker leaves or their account is disabled.",
+      "n": 104,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The License administrator role cannot create spending policies.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: shared autonomous disabled administrator; Copilot Studio autonomous agent shared end user instances maker leaves data policy approval management; opened authoring-share-agent and end-user-manage-shared-agent. No maker-departure lifecycle for personal instances stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 92,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Environment access and security-role assignments are separate controls from agent sharing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "Environment membership and security-role assignments are separate controls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 93,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Can edit is a separate access level from Can use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "Can edit | Can make any changes ... Can use | Can configure for own use",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 94,
-      "where": "What's changing; Scope; controls[6].note",
-      "type": "availability",
-      "claim": "Microsoft Learn describes autonomous run-only sharing as preview behaviour subject to change.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/end-user-manage-shared-agent",
-      "quote": "Set up a shared autonomous agent (Microsoft Copilot) (preview) ... [This article is prerelease documentation and is subject to change.]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 95,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The maker's agent instructions and tools determine what the agent does with trigger event details.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger",
-      "quote": "The trigger sends event details to the agent. Your agent's instructions and tools determine what the agent does with those details.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/roles-responsibilities",
+      "quote": "The AI administrator and License administrator roles can edit existing spending policies, but they can't create them.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-22T05:42:23.410Z",
+    "at": "2026-12-29T06:26:49.887Z",
     "summary": {
       "links": 13,
-      "unreachable": 0,
+      "unreachable": 12,
       "uiPaths": 6,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 6,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1089,63 +1188,63 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/end-user-manage-shared-agent",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/admin-sharing-controls-limits",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/apps/roles-responsibilities",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1154,30 +1253,35 @@
         "side": "ui",
         "governs": "Who may share agents and with how many people (Managed Environments)",
         "docs": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environments",
           "Edit Managed Environments",
           "Manage sharing"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Environments",
+          "Edit Managed Environments",
+          "Manage sharing"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Who may share agents and with how many people (Managed Environments)",
         "docs": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-AdminPowerAppEnvironmentGovernanceConfiguration",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether event triggers can be added (Microsoft Copilot Studio connector)",
         "docs": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Security",
           "Data and privacy",
@@ -1191,23 +1295,35 @@
           "three dots",
           "Block"
         ],
-        "missing": []
+        "missing": [
+          "Security",
+          "Data and privacy",
+          "Data policy",
+          "New Policy",
+          "Add an environment",
+          "Available",
+          "Add to policy",
+          "Assign connectors",
+          "Microsoft Copilot Studio",
+          "three dots",
+          "Block"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether event triggers can be added (Microsoft Copilot Studio connector)",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-ConnectorsToPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Which credential types makers may use for agent tools",
         "docs": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environments",
@@ -1217,14 +1333,22 @@
           "Copilot Studio agents",
           "Control maker credential options"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Product",
+          "Features",
+          "Copilot Studio agents",
+          "Control maker credential options"
+        ]
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Sharing agents with embedded maker credentials",
         "docs": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environments",
@@ -1232,14 +1356,20 @@
           "Features",
           "Sharing agents with embedded maker credentials"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Features",
+          "Sharing agents with embedded maker credentials"
+        ]
       },
       {
         "index": 5,
         "side": "ui",
         "governs": "Spending limits for agents and environments (resource-based spending policy)",
         "docs": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Cost Management",
@@ -1249,14 +1379,22 @@
           "Specific environments",
           "monthly spending limit"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Cost Management",
+          "Configuration",
+          "Add spending policy",
+          "Resources",
+          "Specific environments",
+          "monthly spending limit"
+        ]
       },
       {
         "index": 6,
         "side": "ui",
         "governs": "Which users can run a shared autonomous agent",
         "docs": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Agents",
           "Share",
@@ -1264,7 +1402,13 @@
           "Access level",
           "Can use"
         ],
-        "missing": []
+        "missing": [
+          "Agents",
+          "Share",
+          "Add people",
+          "Access level",
+          "Can use"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -1332,6 +1476,12 @@
     },
     {
       "date": "2026-12-19",
+      "status": "verified",
+      "version": 8,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-22",
       "status": "verified",
       "version": 8,
       "model": "gpt-6.1-sol"

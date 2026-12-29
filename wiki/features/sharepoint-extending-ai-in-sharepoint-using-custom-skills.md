@@ -90,15 +90,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 100
+  claims: 110
+  confirmed: 110
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -204,8 +206,8 @@ cost: Variable. Creating and managing skills is included with the Microsoft 365 
 impact: Medium. Users with a Microsoft 365 Copilot licence and site owners notice: skills appear in Copilot in SharePoint chat and on each site's Site skills page.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].governs; Risk assessment: Autonomy & actions; Governance guidance: After rollout / cost: A spending policy can impose a per-user Copilot Credit consumption limit over the same monthly period. | Found: periodLimit ... A period is a UTC calendar month: consumption is counted month-to-date and resets at 00:00 UTC on the first of each month. ... perUserLimit ... The uniform per-user consumption limit over the same period. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicy to sources to support the monthly per-user limit. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicy
+- [supported, minor] controls[3].governs; Risk assessment: Autonomy & actions; Governance guidance: After rollout / cost: The spending policy also sets a per-user limit over the same monthly period. | Found: A period is a UTC calendar month: consumption is counted month-to-date and resets at 00:00 UTC on the first of each month. ... The uniform per-user consumption limit over the same period. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicy to sources. Its periodLimit and perUserLimit descriptions establish that both limits use the same UTC calendar month. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicy
 -->

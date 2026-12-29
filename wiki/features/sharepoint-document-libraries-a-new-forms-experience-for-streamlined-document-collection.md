@@ -63,15 +63,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 37
+  claims: 44
+  confirmed: 43
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -164,8 +166,8 @@ cost: Low. Using SharePoint needs a licence that includes SharePoint; Microsoft 
 impact: Medium. Site owners and teams that collect documents (HR, procurement, project offices) will build forms; people sent a form link see a new way to submit files.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The pilot checklist names sensitivity and retention controls that have no corresponding controls-table rows. | Found: confirm where the file lands, who can see it and whether the library's sensitivity label and retention apply. Controls table: Whether forms in document libraries are available in the tenant or on a site | Fix: Remove 'and whether the library's sensitivity label and retention apply' from the At rollout pilot bullet. Those controls have no table rows; do not add rows as part of this correction.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The pilot checklist names sensitivity and retention controls without corresponding controls-table rows. | Found: confirm where the file lands, who can see it and whether the library's sensitivity label and retention apply. Controls table: Whether forms in document libraries are available in the tenant or on a site | Fix: Remove 'and whether the library's sensitivity label and retention apply' from the At rollout pilot bullet. Those controls have no table rows; do not add rows as part of this correction.
 -->

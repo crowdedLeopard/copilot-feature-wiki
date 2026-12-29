@@ -121,14 +121,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,8 +214,8 @@ Microsoft's Office 365 DSR guide is written around features and administrative t
 - Which applications does the Azure portal log export leave out at the time of a request? The guide says it omits a few and lists them on a separate page.
 - For apps that keep data in app-owned SharePoint Embedded containers, does each app document its own DSR route?
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risks and limits: Account deletion / behaviour: A deleted user's OneDrive is retained and restorable for 30 days before moving to the SharePoint Recycle Bin. | Found: their OneDrive site is retained and restorable for 30 days. After 30 days, the site is moved to the SharePoint Recycle Bin (soft-deleted) | Fix: Replace "A deleted user's OneDrive is restorable for 30 days" with "By default, a deleted user's OneDrive is retained for 30 days; this retention period is configurable". The already-cited https://learn.microsoft.com/microsoft-365/admin/add-users/delete-a-user says "By default, the retention period is 30 days" and links to increasing it. Keep the subsequent 93-day Recycle Bin statement. | Source: https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365
+- [supported, minor] Risks and limits: Account deletion is not immediate erasure / behaviour: A deleted user's OneDrive is retained and restorable for 30 days before moving to the SharePoint Recycle Bin. | Found: If you delete the user's Microsoft 365 account, their OneDrive site is retained and restorable for 30 days. After 30 days, the site is moved to the SharePoint Recycle Bin (soft-deleted) | Fix: Replace the OneDrive sentence with: "By default, a deleted user's OneDrive is retained and restorable for 30 days (this period is configurable), then moves to the SharePoint Recycle Bin and is permanently deleted after a further 93 days." The already-cited https://learn.microsoft.com/microsoft-365/admin/add-users/delete-a-user says "By default, the retention period is 30 days" and links to increasing it. | Source: https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365
 -->

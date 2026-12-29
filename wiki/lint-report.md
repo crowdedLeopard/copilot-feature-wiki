@@ -1,13 +1,12 @@
 # Lint report
 
-Generated 2026-12-29T05:56:25.022Z. 1973 briefings, 111 concepts, 0 quarantined.
-Independent check: 629 verified, 1455 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 15 held and not published.
+Generated 2026-12-29T07:14:28.488Z. 1974 briefings, 112 concepts, 0 quarantined.
+Independent check: 627 verified, 1459 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 13 held and not published.
 
 ## Errors (0)
 
-## Warnings (29)
+## Warnings (27)
 - _held/agent-365-control-plane-for-agents.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 30, 71, 73, 75)
-- _held/connection-references.md: held (failed since 2026-12-29, 1 attempt): 1 blocking finding (claim 46)
 - _held/copilot-studio-computer-use-for-web-browsing-on-microsoft-copilot-harness.md: held (parked since 2026-11-16, 6 attempts): 5 blocking findings (claims 28, 48, 64, 66, 73)
 - _held/copilot-studio-mcp-tools-in-agents.md: held (parked since 2026-11-16, 6 attempts): 6 blocking findings (claims 20, 50, 51, 52, 68, 72)
 - _held/dataverse-agent-users-entra-agent-identity.md: held (parked since 2026-11-16, 6 attempts): 2 blocking findings (claims 33, 49)
@@ -18,8 +17,7 @@ Independent check: 629 verified, 1455 verified with gaps, 0 awaiting correction 
 - _held/planner-support-for-microsoft-information-protection-mip-content-sensitivity-labels.md: held (parked since 2026-12-03, 5 attempts): 3 blocking findings (claims 25, 45, 54)
 - _held/power-apps-manage-model-driven-app-ai-features-from-consolidated-settings.md: held (parked since 2026-11-18, 6 attempts): 8 blocking findings (claims 24, 26, 27, 28, 29, 80, 81, 82)
 - _held/retention.md: held (parked since 2026-11-18, 4 attempts): 4 blocking findings (claims 71, 73, 77, 115)
-- _held/service-principals.md: held (failed since 2026-12-29, 1 attempt): 6 blocking findings (claims 10, 37, 60, 61, 63, 85)
-- _held/sharepoint-create-charts-on-pages-with-ai.md: held (failed since 2026-12-29, 1 attempt): 1 blocking finding (claim 21)
+- _held/service-principals.md: held (failed since 2026-12-29, 2 attempts): 3 blocking findings (claims 96, 98, 99)
 - _held/table-permissions.md: held (parked since 2026-12-01, 4 attempts): 1 blocking finding (claim 90)
 - features/m365-copilot-copilot-in-sharepoint.md: status drift. Briefing says cancelled, roadmap says launched (queued for refresh)
 - concepts/app-management.md: body link to missing concepts/facilitator
@@ -36,7 +34,7 @@ Independent check: 629 verified, 1455 verified with gaps, 0 awaiting correction 
 - concepts/sensitivity-labels.md: body link to missing concepts/retention
 - concepts/version-history.md: body link to missing concepts/retention
 
-## Info (2330)
+## Info (2313)
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: control "Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes" has neither an admin UI nor an API documented
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: low confidence, roadmap text only
 - features/access-design-access-forms-and-reports-without-22-inch-size-constraints.md: control "Whether designers can build forms and reports wider than 22 inches" has neither an admin UI nor an API documented
@@ -53,18 +51,14 @@ Independent check: 629 verified, 1455 verified with gaps, 0 awaiting correction 
 - features/copilot-studio-safe-sharing-credential-oversharing.md: roadmap record modified 2026-12-07T19:23:51, briefing based on 2026-07-01T23:03:18
 - features/copilot-studio-service-principal-owner-for-workflows-in-gcc-high.md: control "Whether a service principal can be set as owner of a workflow" has neither an admin UI nor an API documented
 - features/copilot-studio-service-principal-owner-for-workflows-in-gcc.md: control "Whether a service principal can be set as a workflow owner" has neither an admin UI nor an API documented
-- features/copilot-studio-share-autonomous-agents-run-only.md: last checked 7 days ago (re-check due)
 - features/copilot-studio-share-autonomous-agents-run-only.md: control "Whether autonomous agents may be shared with Can use (admin switch)" has neither an admin UI nor an API documented
 - features/data-loss-prevention-dlp-policy-change-insights-with-security-copilot.md: last checked 30 days ago (re-check due)
 - features/data-loss-prevention-dlp-policy-change-insights-with-security-copilot.md: roadmap record modified 2026-12-16T00:24:58, briefing based on 2026-09-09T22:36:54
-- features/dynamics-365-business-central-copilot-and-agents-envision-and-design-ai-agents-in-business.md: last checked 7 days ago (re-check due)
 - features/dynamics-365-contact-center-administrator-experiences-use-service-operations-agent-to-acce.md: control "Tenant or environment switch to turn Service Operations Agent off" has neither an admin UI nor an API documented
 - features/dynamics-365-contact-center-copilot-and-ai-innovation-use-agentic-simulations-to-evaluate.md: control "Tenant or environment switch to turn agentic simulations off" has neither an admin UI nor an API documented
 - features/dynamics-365-customer-insights-data-agents-and-copilot-increase-ai-accuracy-by-grounding-a.md: last checked 34 days ago (re-check due)
 - features/dynamics-365-customer-insights-data-agents-and-copilot-increase-ai-accuracy-by-grounding-a.md: roadmap record modified 2026-12-04T23:18:53, briefing based on 2026-10-22T23:45:47
-- features/dynamics-365-customer-service-copilot-and-ai-innovation-view-next-best-actions-with-custom.md: last checked 7 days ago (re-check due)
 - features/dynamics-365-customer-service-manage-intraday-operations-with-ai-agent.md: control "Whether the Intraday Agent is available and which of its actions are allowed" has neither an admin UI nor an API documented
-- features/dynamics-365-finance-and-operations-cross-app-boost-productivity-with-copilot-boost-agent.md: last checked 7 days ago (re-check due)
 - features/dynamics-365-finance-business-performance-mcp-for-erp-analytics.md: last checked 7 days ago (re-check due)
 - features/dynamics-365-finance-business-performance-mcp-for-erp-analytics.md: control "Dedicated on/off setting for the ERP Analytics MCP server" has neither an admin UI nor an API documented
 - features/dynamics-365-finance-core-financials-enable-import-of-customer-payment-remittance-advice-f.md: control "Enabling or disabling remittance advice import and AI processing" has neither an admin UI nor an API documented
@@ -1545,7 +1539,7 @@ Independent check: 629 verified, 1455 verified with gaps, 0 awaiting correction 
 - features/sharepoint-ai-overview-for-sharepoint-news-posts-in-the-sharepoint-app-for-teams.md: control "Tenant-wide or per-user switch for the AI audio summary of News posts" has neither an admin UI nor an API documented
 - features/sharepoint-ai-overview-for-sharepoint-news-posts-in-the-sharepoint-app-for-teams.md: low confidence, roadmap text only
 - features/sharepoint-copilot-search-in-sharepoint-and-onedrive.md: control "Deferring the updated search experience at tenant and site level" has neither an admin UI nor an API documented
-- features/sharepoint-create-word-excel-and-powerpoint-files-with-ai.md: related "sharepoint-create-charts-on-pages-with-ai" is held and not published (the link is dropped from the page until it returns)
+- features/sharepoint-create-charts-on-pages-with-ai.md: control "Tenant or site switch for AI chart creation on pages alone" has neither an admin UI nor an API documented
 - features/sharepoint-create-word-excel-and-powerpoint-files-with-ai.md: control "Tenant-wide switch for Copilot in SharePoint, or for its file creation alone, after November 1, 2026" has neither an admin UI nor an API documented
 - features/sharepoint-cross-post-sharepoint-news-to-engage.md: control "Tenant-wide switch for SharePoint News to Engage cross-posting" has neither an admin UI nor an API documented
 - features/sharepoint-dark-mode-support-in-sharepoint-admin-center.md: control "Tenant-wide switch for dark mode in the SharePoint admin center" has neither an admin UI nor an API documented
@@ -1556,20 +1550,15 @@ Independent check: 629 verified, 1455 verified with gaps, 0 awaiting correction 
 - features/sharepoint-design-ideas-for-quick-links-webpart.md: control "Tenant or site switch for Design ideas suggestions on Quick links web parts" has neither an admin UI nor an API documented
 - features/sharepoint-design-ideas-for-quick-links-webpart.md: low confidence, roadmap text only
 - features/sharepoint-design-ideas-suggests-images-from-org-assets.md: control "Tenant-wide or site switch for Design ideas or its organisation image suggestions" has neither an admin UI nor an API documented
-- features/sharepoint-document-libraries-a-new-forms-experience-for-streamlined-document-collection.md: last checked 8 days ago (re-check due)
 - features/sharepoint-document-libraries-a-new-forms-experience-for-streamlined-document-collection.md: control "Whether forms in document libraries are available in the tenant or on a site" has neither an admin UI nor an API documented
 - features/sharepoint-enterprise-store-plugins-in-copilot-in-sharepoint.md: control "Switch for plugins in Copilot in SharePoint only" has neither an admin UI nor an API documented
 - features/sharepoint-esignature-for-m365-recipient-groups.md: last checked 7 days ago (re-check due)
 - features/sharepoint-esignature-for-m365-recipient-groups.md: control "A separate switch for recipient groups" has neither an admin UI nor an API documented
-- features/sharepoint-extending-ai-in-sharepoint-using-custom-skills.md: last checked 8 days ago (re-check due)
 - features/sharepoint-extending-ai-in-sharepoint-using-custom-skills.md: control "Tenant-wide switch to turn skills on or off" has neither an admin UI nor an API documented
-- features/sharepoint-file-actions-in-sharepoint.md: last checked 8 days ago (re-check due)
 - features/sharepoint-file-actions-in-sharepoint.md: control "Switch that turns file actions on or off separately from the rest of Copilot in SharePoint" has neither an admin UI nor an API documented
 - features/sharepoint-flexible-section-authoring-improvements.md: last checked 7 days ago (re-check due)
 - features/sharepoint-flexible-section-authoring-improvements.md: control "Tenant-wide switch for Flexible Sections or their new authoring tools" has neither an admin UI nor an API documented
-- features/sharepoint-get-relevant-information-from-lists-in-knowledge-agent.md: last checked 8 days ago (re-check due)
 - features/sharepoint-governance-reviews-dashboard-for-site-owners.md: control "Whether the Governance Hub is available to site owners" has neither an admin UI nor an API documented
-- features/sharepoint-inline-comments-and-notifications-for-markdown-files.md: last checked 8 days ago (re-check due)
 - features/sharepoint-inline-comments-and-notifications-for-markdown-files.md: control "Switch for Markdown inline comments separate from other file comments" has neither an admin UI nor an API documented
 - features/sharepoint-inline-comments-and-notifications-for-markdown-files.md: low confidence, roadmap text only
 - features/sharepoint-lists-as-a-knowledge-source-for-agents-in-sharepoint-and-onedrive.md: control "A switch that turns Microsoft Lists on or off as an agent knowledge source" has neither an admin UI nor an API documented
@@ -1579,7 +1568,6 @@ Independent check: 629 verified, 1455 verified with gaps, 0 awaiting correction 
 - features/sharepoint-modern-sharepoint-page-templates.md: control "Whether the Template Gallery or its From Microsoft templates are shown to page authors" has neither an admin UI nor an API documented
 - features/sharepoint-neutral-themed-sharepoint-ui-in-page-editing-and-property-panes.md: control "Tenant or site switch to turn off or postpone neutral theming in page editing and property panes" has neither an admin UI nor an API documented
 - features/sharepoint-new-file-format-support-for-document-translation.md: last checked 7 days ago (re-check due)
-- features/sharepoint-new-mobile-experience-on-ios-and-android.md: last checked 8 days ago (re-check due)
 - features/sharepoint-new-mobile-experience-on-ios-and-android.md: control "Tenant setting to keep the previous SharePoint mobile app design or defer the redesign" has neither an admin UI nor an API documented
 - features/sharepoint-new-sharepoint-experience.md: last checked 7 days ago (re-check due)
 - features/sharepoint-new-sharepoint-experience.md: control "Whether the new SharePoint experience is turned on or deferred for the tenant" has neither an admin UI nor an API documented
@@ -1593,8 +1581,6 @@ Independent check: 629 verified, 1455 verified with gaps, 0 awaiting correction 
 - features/sharepoint-pages-heading-levels-for-web-parts.md: control "Tenant-wide switch for the web part heading level option" has neither an admin UI nor an API documented
 - features/sharepoint-pages-heading-levels-for-web-parts.md: low confidence, roadmap text only
 - features/sharepoint-personal-skills-in-copilot-in-sharepoint.md: control "Tenant-wide switch to turn personal skills on or off" has neither an admin UI nor an API documented
-- features/sharepoint-plan-and-create-pages-with-ai.md: related "sharepoint-create-charts-on-pages-with-ai" is held and not published (the link is dropped from the page until it returns)
-- features/sharepoint-plan-and-create-pages-with-ai.md: last checked 8 days ago (re-check due)
 - features/sharepoint-plan-and-create-pages-with-ai.md: control "Tenant-wide switch for AI page creation separate from the rest of Copilot in SharePoint" has neither an admin UI nor an API documented
 - features/sharepoint-prompt-gallery-in-copilot.md: control "Tenant-wide switch for the Prompt Gallery in Copilot in SharePoint" has neither an admin UI nor an API documented
 - features/sharepoint-sharepoint-agent-usage-statistics-across-all-sharepoint-sites.md: last checked 30 days ago (re-check due)
@@ -1610,26 +1596,22 @@ Independent check: 629 verified, 1455 verified with gaps, 0 awaiting correction 
 - features/sharepoint-text-editor-copilot-refine-update.md: control "Tenant or site switch for Copilot in the rich text editor alone" has neither an admin UI nor an API documented
 - features/sharepoint-updated-document-library-user-experience.md: control "Tenant-wide or site-wide switch to turn the updated document library experience on or off" has neither an admin UI nor an API documented
 - features/sharepoint-updated-document-library-user-experience.md: low confidence, roadmap text only
-- features/sharepoint-updates-to-news-page-in-sharepoint-sites.md: last checked 8 days ago (re-check due)
 - features/sharepoint-updates-to-news-page-in-sharepoint-sites.md: control "Tenant or site switch for the redesigned News page" has neither an admin UI nor an API documented
 - features/sharepoint-updates-to-news-page-in-sharepoint-sites.md: control "Switch specific to the News page's Copilot capabilities" has neither an admin UI nor an API documented
 - features/sharepoint-updates-to-news-page-in-sharepoint-sites.md: low confidence, roadmap text only
 - features/sharepoint-updates-to-sharepoint-home-sites.md: last checked 7 days ago (re-check due)
 - features/sharepoint-viva-connections-multi-home-site-management-moving-to-sharepoint-admin-center.md: last checked 7 days ago (re-check due)
-- features/teams-ai-generated-meeting-memory.md: last checked 8 days ago (re-check due)
 - features/teams-intelligent-recap-without-saving-transcript.md: last checked 7 days ago (re-check due)
 - features/teams-meetings-in-copilot-notebooks.md: control "A switch for meeting references in Copilot Notebooks, separate from the Notebooks policy" has neither an admin UI nor an API documented
 - features/thumbnail-view-for-pdfs-is-available-in-onedrive-and-sharepoint-on-the-web.md: control "Tenant-wide switch for the PDF thumbnail panel in the web viewer" has neither an admin UI nor an API documented
 - features/universal-print-audit-logging.md: control "Separate switch for Universal Print audit records" has neither an admin UI nor an API documented
 - features/universal-print-badge-api.md: control "Tenant-managed mapping of badge credentials to user identities" has neither an admin UI nor an API documented
-- features/universal-print-scan-with-universal-print.md: last checked 8 days ago (re-check due)
 - features/universal-print-scan-with-universal-print.md: control "Whether users can scan through Universal Print" has neither an admin UI nor an API documented
 - features/universal-print-universal-print-portal.md: control "Conditional Access policy aimed at the Universal Print portal as its own application" has neither an admin UI nor an API documented
 - features/universal-print-universal-print-portal.md: control "Tenant-wide switch to turn the Universal Print portal on or off" has neither an admin UI nor an API documented
 - features/visio-desktop-model-context-protocol-mcp-server.md: control "Whether the Visio Desktop MCP server is available" has neither an admin UI nor an API documented
 - features/visio-desktop-model-context-protocol-mcp-server.md: low confidence, roadmap text only
 - features/viva-engage-my-team-audiences-and-flexible-targeting-for-leader-communications.md: control "Tenant-wide switch for My Team and publish-time targeting" has neither an admin UI nor an API documented
-- features/viva-glint-action-taking-report-public-preview.md: last checked 8 days ago (re-check due)
 - features/whiteboard-existing-azure-board-migration.md: control "Tenant-wide opt-out or scheduling of the Azure to OneDrive migration" has neither an admin UI nor an API documented
 - features/word-3rd-party-citation-add-in-in-reference-tab.md: control "Tenant-wide switch for the References-tab citation provider integration" has neither an admin UI nor an API documented
 - features/word-3rd-party-citation-add-in-in-reference-tab.md: low confidence, roadmap text only
@@ -1637,7 +1619,6 @@ Independent check: 629 verified, 1455 verified with gaps, 0 awaiting correction 
 - features/word-draft-on-a-selection-and-retain-your-existing-formatting-473444.md: control "Separate switch for retained formatting when drafting on a selection" has neither an admin UI nor an API documented
 - features/word-draft-on-a-selection-and-retain-your-existing-formatting.md: last checked 7 days ago (re-check due)
 - features/word-draft-on-a-selection-and-retain-your-existing-formatting.md: control "Separate switch for retained formatting when drafting on a selection" has neither an admin UI nor an API documented
-- features/word-legal-plugin.md: last checked 8 days ago (re-check due)
 - features/work-iq-a2a-and-mcp-elicitation.md: control "Whether tasks may request missing information or authorisation, and from which agents" has neither an admin UI nor an API documented
 - features/work-iq-a2a-and-mcp-long-running-tasks.md: control "Tenant switch for Work IQ A2A and MCP long-running tasks" has neither an admin UI nor an API documented
 - features/work-iq-dynamic-skills.md: control "Setting specific to dynamic skill selection" has neither an admin UI nor an API documented

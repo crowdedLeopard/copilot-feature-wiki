@@ -3,7 +3,7 @@
   "roadmapId": 577819,
   "title": "Dynamics 365 Customer Service: next best actions from Customer Intent Agent in the Copilot pane",
   "status": "verified-with-gaps",
-  "date": "2026-12-22",
+  "date": "2026-12-29",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,20 +12,20 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "pass",
   "notes": [
-    "claim 59: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page",
-    "claim 60: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 58: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page",
+    "claim 59: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
   ],
   "hold": null,
   "counts": {
-    "claims": 61,
-    "confirmed": 58,
+    "claims": 62,
+    "confirmed": 59,
     "unconfirmed": 2,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The documented enablement controls, licensing prerequisites and roadmap details are supported. The impact rationale makes unsupported blanket statements about other users and customers; the profile-selection path and governance checklist also need small corrections.",
+  "summary": "The administrator opt-in, configuration controls, Dataverse updates and billing prerequisites are supported. The impact rationale makes unsupported blanket exclusions, while the profile-selection path and governance checklist need minor corrections.",
   "claims": [
     {
       "n": 1,
@@ -64,7 +64,7 @@
       "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -75,7 +75,7 @@
       "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists the Web platform.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -84,20 +84,9 @@
     },
     {
       "n": 6,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The record associates the feature with Microsoft Copilot (Microsoft 365) and Dynamics 365 Customer Service.",
+      "claim": "The record lists Microsoft Copilot (Microsoft 365) and Dynamics 365 Customer Service.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Customer Service\"]",
@@ -105,43 +94,87 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "title; summary; What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Customer Service shows next best actions for a case in the Copilot pane.",
+      "n": 7,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap describes an administrator enabling the feature for the entire organisation in Customer Service admin center.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-intent-suggestions",
-      "quote": "The agent also provides next best actions in the case experience, so you can take recommended actions - such as reviewing a response or resolving a case - directly from the Copilot pane.",
+      "source": "roadmap record",
+      "quote": "An administrator can enable this feature for the entire organization in the Customer Service admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes consolidating important case attributes in one place.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Important case attributes are consolidated in one place as the representative gathers information through back-and-forth exchanges with the customer.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Creating a case triggers analysis and next-best-action suggestions.",
+      "type": "record",
+      "claim": "The roadmap describes suggested knowledge articles.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-intent-suggestions",
-      "quote": "When you create or update a case, the agent analyzes the case and suggests next best actions in the Copilot pane.",
+      "source": "roadmap record",
+      "quote": "Knowledge articles are suggested so representatives can dig deeper and understand the reasoning behind the recommendations.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Updating a case triggers analysis and next-best-action suggestions.",
+      "type": "record",
+      "claim": "The roadmap lists drafting emails among one-click Copilot-powered actions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-intent-suggestions",
-      "quote": "When you create or update a case, the agent analyzes the case and suggests next best actions in the Copilot pane.",
+      "source": "roadmap record",
+      "quote": "Next Best Action (NBA) allows service representatives to perform a suite of Copilot-powered actions in one click. These actions include, but aren't limited to, drafting emails",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "title; What's changing; Why it matters",
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists updating knowledge articles among one-click actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "These actions include, but aren't limited to, drafting emails, updating knowledge articles, updating case notes, and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists updating case notes among one-click actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "These actions include, but aren't limited to, drafting emails, updating knowledge articles, updating case notes, and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Next best actions require administrator enablement and experience-profile configuration before representatives use them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
+      "quote": "To use next best actions, turn them on from the Intent-based suggestions page in Copilot Service admin center and add them to your representatives' experience profiles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "title; summary; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Next best actions use Customer Intent Agent.",
+      "claim": "Customer Intent Agent recommends next steps for a case in the Copilot pane.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
       "quote": "Next best actions use Customer Intent Agent to recommend next steps for a case in the Copilot pane.",
@@ -149,10 +182,21 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The agent analyzes case context after a case is created or updated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
+      "quote": "After a case is created or updated, the agent analyzes the case context, such as emails and notes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "The agent analyzes case emails to generate suggestions.",
+      "claim": "Case emails are part of the context used to generate suggestions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps",
       "quote": "For a case, the autonomous agent analyzes case data such as emails and notes and maps the customer's issue to the available intents.",
@@ -160,10 +204,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 17,
       "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "The agent analyzes case notes to generate suggestions.",
+      "claim": "Case notes are part of the context used to generate suggestions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps",
       "quote": "For a case, the autonomous agent analyzes case data such as emails and notes and maps the customer's issue to the available intents.",
@@ -171,7 +215,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 18,
       "where": "What's changing; Open questions",
       "type": "behaviour",
       "claim": "Suggested actions include following up with the customer.",
@@ -182,32 +226,32 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Risk assessment: Autonomy & actions, Change & support; Governance guidance; rationale: risk",
+      "n": 19,
+      "where": "What's changing; Risk assessment: Autonomy & actions, Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "Representatives can select review of a generated email response and refine it before sending.",
+      "claim": "Representatives can select an action to review the generated email response and refine it before sending.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-intent-suggestions",
-      "quote": "You can view and select the following next actions that help you complete the next step in resolving the issue: ... Review the email response generated for the customer, and refine it before sending.",
+      "quote": "You can view and select the following next actions that help you complete the next step in resolving the issue: Review the email response generated for the customer, and refine it before sending.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 20,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "Learn documents resolving the case as a possible next best action.",
+      "claim": "Learn lists resolving the case as a possible next best action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps",
-      "quote": "For this scenario, the autonomous agent might recommend the following actions: ... Resolve the case after confirming that the return request is completed.",
+      "quote": "Resolve the case after confirming that the return request is completed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 21,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "Learn lists copying the generated response as a next action.",
+      "claim": "Learn lists copying the generated response as a next best action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-intent-suggestions",
       "quote": "Copy the generated response.",
@@ -215,95 +259,7 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap describes an administrator enabling the feature for the entire organisation.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "An administrator can enable this feature for the entire organization in the Customer Service admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes important case attributes being consolidated in one place.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Important case attributes are consolidated in one place as the representative gathers information through back-and-forth exchanges with the customer.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes suggested knowledge articles explaining recommendations.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Knowledge articles are suggested so representatives can dig deeper and understand the reasoning behind the recommendations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap lists drafting emails as a one-click action.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Next Best Action (NBA) allows service representatives to perform a suite of Copilot-powered actions in one click. These actions include, but aren't limited to, drafting emails",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 22,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
-      "type": "record",
-      "claim": "The roadmap lists updating knowledge articles as a one-click action.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Next Best Action (NBA) allows service representatives to perform a suite of Copilot-powered actions in one click. These actions include, but aren't limited to, drafting emails, updating knowledge articles, updating case notes, and more.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
-      "type": "record",
-      "claim": "The roadmap lists updating case notes as a one-click action.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "These actions include, but aren't limited to, drafting emails, updating knowledge articles, updating case notes, and more.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "The feature requires administrator enablement before representatives receive it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
-      "quote": "To use next best actions, turn them on from the Intent-based suggestions page in Copilot Service admin center and add them to your representatives' experience profiles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "summary; What's changing; Risk assessment: Data exposure; Scope; Governance controls; rationale: impact",
-      "type": "applicability",
-      "claim": "Administrators choose the experience profiles that receive next best actions in Copilot Service workspace.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps",
-      "quote": "Actions: Select to enable next best actions for cases, such as drafting emails or resolving the case. ... In Enable in experience profiles, select Select experience profiles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
       "where": "controls[0].ui; Governance controls: row 1; Governance guidance: At rollout",
       "type": "admin-path",
       "claim": "The printed Copilot Service admin center path reaches Actions on the Intent-based suggestions page.",
@@ -311,13 +267,24 @@
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps",
       "quote": "Select Productivity in Support experience. ... Select Manage for Intent-based suggestions. ... In the Turn on intent-based suggestions section ... Actions ... In Enable in experience profiles, select Select experience profiles.",
       "severity": "minor",
-      "fix": "The path reaches enablement but stops before profile selection, which the same row governs. Replace controls[0].ui.path and the rendered row 1 path with 'Support experience > Productivity > Intent-based suggestions > Manage > Turn on intent-based suggestions > Actions > Enable in experience profiles > Select experience profiles', as documented at https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps."
+      "fix": "The path reaches enablement but stops before the profile selection that the same row governs. Replace controls[0].ui.path and the rendered row 1 path with 'Support experience > Productivity > Intent-based suggestions > Manage > Turn on intent-based suggestions > Actions > Enable in experience profiles > Select experience profiles', as documented at https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps."
     },
     {
-      "n": 27,
-      "where": "controls[0].api; Governance controls: row 1 and notes",
+      "n": 23,
+      "where": "controls[0].note; What's changing; Scope; Governance guidance; rationale: impact",
+      "type": "applicability",
+      "claim": "Administrators select the experience profiles that receive next best actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps",
+      "quote": "In Enable in experience profiles, select Select experience profiles. In Select experience profiles, select one or more experience profiles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].api; Governance controls: row 1",
       "type": "command",
-      "claim": "PATCH /msdyn_nextbestactionsconfigs(msdyn_nextbestactionsconfigid) updates a next-best-action configuration record.",
+      "claim": "PATCH /msdyn_nextbestactionsconfigs(msdyn_nextbestactionsconfigid) updates a next-best-actions configuration record.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_nextbestactionsconfig",
       "quote": "Update ... PATCH /msdyn_nextbestactionsconfigs(msdyn_nextbestactionsconfigid)",
@@ -325,32 +292,32 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 25,
       "where": "controls[0].note; Governance controls: row 1",
       "type": "command",
-      "claim": "The request body property msdyn_isenabled controls next-best-action enablement for the target entity.",
+      "claim": "The request property msdyn_isenabled controls next-best-action enablement for the target entity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_nextbestactionsconfig",
-      "quote": "Writable columns/attributes ... msdyn_isenabled ... Description | Whether Next Best Actions is enabled for this target entity. ... LogicalName | msdyn_isenabled ... Type | Boolean",
+      "quote": "msdyn_isenabled ... Description ... Whether Next Best Actions is enabled for this target entity. ... LogicalName ... msdyn_isenabled ... Type ... Boolean",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 26,
       "where": "controls[0].note; Governance controls: row 1",
       "type": "command",
-      "claim": "msdyn_targetentity identifies the target Dataverse entity, such as incident.",
+      "claim": "msdyn_targetentity identifies the target entity, such as incident.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_nextbestactionsconfig",
-      "quote": "Description | Logical name of the Dataverse entity Next Best Actions is scoped to (e.g. incident). ... LogicalName | msdyn_targetentity",
+      "quote": "Logical name of the Dataverse entity Next Best Actions is scoped to (e.g. incident).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 27,
       "where": "controls[0].note; Governance controls: row 1",
       "type": "applicability",
-      "claim": "The documented API operation shown covers next-best-action enablement rather than experience-profile assignment.",
+      "claim": "The documented next-best-actions update configures target-entity enablement rather than assigning experience profiles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_nextbestactionsconfig",
       "quote": "Whether Next Best Actions is enabled for this target entity. ... Logical name of the Dataverse entity Next Best Actions is scoped to (e.g. incident).",
@@ -358,19 +325,19 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[1].ui; Governance controls: row 2 and notes",
+      "n": 28,
+      "where": "controls[1].ui; Governance controls: row 2",
       "type": "admin-path",
-      "claim": "Support experience > Workspaces > Experience profiles > profile > Productivity pane > Copilot is the profile-level Copilot control in Copilot Service admin center.",
+      "claim": "Copilot Service admin center > Support experience > Workspaces > Experience profiles > profile > Productivity pane > Copilot reaches the profile's Copilot control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/create-agent-experience-profile",
-      "quote": "In Copilot Service admin center, go to Experience profiles in Support experience > Workspaces. ... Select the profile ... In the Productivity pane ... Copilot ... Turn on the toggle next to each option",
+      "quote": "go to Experience profiles in Support experience > Workspaces. ... Select the profile ... In the Productivity pane ... Copilot ... Turn on the toggle next to each option",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[1].api; Governance controls: row 2 and notes",
+      "n": 29,
+      "where": "controls[1].api; Governance controls: row 2 and closing paragraph",
       "type": "command",
       "claim": "PATCH /msdyn_appcopilotconfigurations(msdyn_appcopilotconfigurationid) updates an App Profile Copilot Configuration record.",
       "status": "supported",
@@ -380,54 +347,54 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 30,
       "where": "controls[1].note; Governance controls: row 2",
       "type": "command",
-      "claim": "The profile Copilot configuration request body uses msdyn_enabled to enable an individual feature.",
+      "claim": "msdyn_enabled is the writable Boolean property for enabling an individual profile Copilot feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_appcopilotconfiguration",
-      "quote": "Writable columns/attributes ... msdyn_enabled ... DisplayName | Enabled ... LogicalName | msdyn_enabled ... Type | Boolean ... True Label | Yes ... False Label | No",
+      "quote": "Writable columns/attributes ... msdyn_enabled ... DisplayName ... Enabled ... LogicalName ... msdyn_enabled ... Type ... Boolean ... True Label ... Yes ... False Label ... No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Governance controls: row 2",
+      "type": "command",
+      "claim": "msdyn_copilotfeature identifies the Copilot feature being configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_appcopilotconfiguration",
+      "quote": "DisplayName ... Copilot Feature ... LogicalName ... msdyn_copilotfeature ... Type ... Picklist ... Ask a question ... Intent-based suggestions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].note; Governance controls: row 2",
+      "type": "command",
+      "claim": "msdyn_appconfigurationid links the configuration to the app profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_appcopilotconfiguration",
+      "quote": "DisplayName ... App profile ... LogicalName ... msdyn_appconfigurationid ... Type ... Lookup ... Targets ... msdyn_appconfiguration",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Governance controls: closing paragraph",
+      "type": "role",
+      "claim": "Experience-profile administration requires the App Profile Manager Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/create-agent-experience-profile",
+      "quote": "Prerequisites: The App Profile Manager Administrator role.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[1].note; Governance controls: row 2",
-      "type": "command",
-      "claim": "msdyn_copilotfeature identifies the Copilot feature in the profile configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_appcopilotconfiguration",
-      "quote": "DisplayName | Copilot Feature ... LogicalName | msdyn_copilotfeature ... Type | Picklist",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].note; Governance controls: row 2",
-      "type": "command",
-      "claim": "msdyn_appconfigurationid links the Copilot configuration to the app profile.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_appcopilotconfiguration",
-      "quote": "DisplayName | App profile ... LogicalName | msdyn_appconfigurationid ... Type | Lookup ... Targets | msdyn_appconfiguration",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[1].note; Governance controls",
+      "where": "controls[1].note; Governance controls: closing paragraph",
       "type": "role",
-      "claim": "Creating experience profiles requires the App Profile Manager Administrator role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/create-agent-experience-profile",
-      "quote": "Prerequisites ... The App Profile Manager Administrator role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1].note; Governance controls",
-      "type": "role",
-      "claim": "Creating experience profiles in Copilot Service admin center requires the Basic User role.",
+      "claim": "Creating profiles in Copilot Service admin center requires the Basic User role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/create-agent-experience-profile",
       "quote": "The Basic User role, which is required to create profiles in Copilot Service admin center.",
@@ -435,65 +402,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Scope",
-      "type": "role",
-      "claim": "The Copilot features page requires the System Administrator role for setup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
-      "quote": "Before you set up Copilot features, ensure that: ... You have the System Administrator role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "role",
-      "claim": "By default, only users with the Customer Service Representative role can use Copilot features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
-      "quote": "By default, only users with the Customer Service Representative role can use Copilot features.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Security & identity; Scope; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Users with custom security roles need the documented Copilot privileges for Copilot to work.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/guidance/resources/cs-contact-center-copilot-setup",
-      "quote": "For Copilot to work properly, users must have the relevant privileges. You can assign users one of the out-of-the-box security roles, or by adding the required privileges to custom security roles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Custom security roles need Miscellaneous privileges > prvIntelligenceUsage for Copilot access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
-      "quote": "Ensure that your custom security roles include Miscellaneous privileges > prvIntelligenceUsage so that users can access Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "For regions without Copilot available in region by default, cross-region data movement must be allowed in Power Platform admin center before opting in.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
-      "quote": "For other regions, you must allow data movement across regions in Power Platform admin center before you can opt in to use Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
+      "n": 35,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The Copilot features page requires production licensing compliance and refers readers to the Dynamics 365 Licensing Guide.",
+      "claim": "The Copilot features page requires production-environment licensing and points to the Dynamics 365 Licensing Guide.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
       "quote": "You meet the licensing requirements for using the feature with production environments. Learn more in the Dynamics 365 Licensing Guide.",
@@ -501,21 +413,21 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Cost and licensing",
+      "n": 36,
+      "where": "Cost and licensing: first paragraph",
       "type": "absence",
-      "claim": "The Copilot features page names no specific licence for next best actions.",
+      "claim": "The Copilot features page itself names no specific licence for next best actions.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"next best actions\" licensing Customer Service Premium Enterprise. Read configure-copilot-features, including Prerequisites and Enable next best actions; it refers to the Dynamics 365 Licensing Guide without naming a next-best-actions licence.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
+      "quote": "You meet the licensing requirements for using the feature with production environments. Learn more in the Dynamics 365 Licensing Guide.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 37,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "Licensing is mixed, with production product licensing requirements and a pay-as-you-go prerequisite for the next-best-action tool.",
+      "claim": "The mixed licensing model reflects the documented production licensing requirement together with a pay-as-you-go prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/suggest_next_action_for_case",
       "quote": "Customer Intent Agent must be enabled, and a pay-as-you-go plan is required.",
@@ -523,29 +435,29 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; Governance guidance; rationale: cost",
+      "n": 38,
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "The Customer Intent Agent page lists setting up a pay-as-you-go plan as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-customer-intent-agent",
-      "quote": "Prerequisites ... Set up a pay-as-you-go plan.",
+      "quote": "Prerequisites: Set up a pay-as-you-go plan.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 39,
       "where": "Cost and licensing",
-      "type": "licensing",
+      "type": "applicability",
       "claim": "The Next best action for case tool reference requires Customer Intent Agent to be enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/suggest_next_action_for_case",
-      "quote": "This tool requires the following: ... Customer Intent Agent must be enabled, and a pay-as-you-go plan is required.",
+      "quote": "This tool requires the following: Customer Intent Agent must be enabled, and a pay-as-you-go plan is required.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 40,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The Next best action for case tool reference requires a pay-as-you-go plan.",
@@ -556,29 +468,51 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "n": 41,
+      "where": "Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Selected Dynamics 365 Copilot and agent capabilities use consumption-based billing with Copilot Credits.",
+      "claim": "Selected Copilot and agent capabilities in Dynamics 365 use consumption-based billing that charges per use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
-      "quote": "Selected Copilot and agent capabilities in Dynamics 365 use consumption-based billing, which charges per use. These capabilities use Copilot Credits for AI interactions and tasks",
+      "quote": "Selected Copilot and agent capabilities in Dynamics 365 use consumption-based billing, which charges per use.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 42,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "These consumption-billed Dynamics 365 capabilities use Copilot Credits for AI interactions and tasks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
+      "quote": "These capabilities use Copilot Credits for AI interactions and tasks, such as retrieving information and responding to prompts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
       "claim": "A Copilot Credits rate specific to next best actions is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"next best actions\" \"Copilot Credits\" rate Customer Intent Agent; \"Customer Intent Agent\" \"next best\" \"rate\" billing. Read setup-pay-as-you-go, suggest_next_action_for_case and requirements-messages-management; no feature-specific rate.",
+      "quote": "Searched: \"next best actions\" \"Copilot Credits\" rate licensing; Dynamics 365 Customer Intent Agent next best actions licensing price rate credits. Read setup-pay-as-you-go, the tool prerequisite, Studio rate excerpts and December 2026 announcements; no next-best-actions-specific rate found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 44,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Enable intent-based suggestions page does not repeat the billing prerequisite.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"next best actions\" \"Copilot Credits\" rate licensing Customer Intent Agent. Read enable-intent-for-service-reps in full, including prerequisites and next-best-actions setup; it lists Intent or knowledge management and Ask a question, not a billing plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Risk assessment: Change & support; Cost and licensing",
       "type": "cost",
       "claim": "The billing page says the AI capability is unavailable when its quota is depleted until more capacity is added.",
@@ -589,21 +523,54 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Dynamics 365 sends notifications about low or depleted Copilot Credits quota.",
+      "n": 46,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "By default, only users with the Customer Service Representative role can use Copilot features.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
-      "quote": "If your organization's quota is low or depleted, users receive in-app notifications with the status and required actions.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
+      "quote": "By default, only users with the Customer Service Representative role can use Copilot features.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 47,
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Custom security roles need the documented Copilot privileges for their users to access Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
+      "quote": "If your users have custom security roles, ensure those roles include the following privileges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The required custom-role privileges include Miscellaneous privileges > prvIntelligenceUsage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
+      "quote": "Ensure that your custom security roles include Miscellaneous privileges > prvIntelligenceUsage so that users can access Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "For regions without Copilot available in region by default, cross-region data movement must be allowed in Power Platform admin center before opting in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
+      "quote": "For other regions, you must allow data movement across regions in Power Platform admin center before you can opt in to use Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Scope",
       "type": "default",
-      "claim": "By default, representatives added to the default experience profiles can use Copilot features.",
+      "claim": "Representatives added to default experience profiles can use Copilot features by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
       "quote": "By default, representatives you add to the default experience profiles can use Copilot features.",
@@ -611,21 +578,21 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 51,
       "where": "Scope; Governance guidance: Before rollout",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "The next-best-actions setup page lists configured Intent or knowledge management as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps",
-      "quote": "Before you set up the autonomous agent, make sure the following configurations are in place. ... Intent or knowledge management is configured.",
+      "quote": "Intent or knowledge management is configured. ... Knowledge management isn't set up automatically when the page is saved.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 52,
       "where": "Scope; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "The next-best-actions setup page lists Ask a question enabled in the Copilot help pane as a prerequisite.",
+      "type": "applicability",
+      "claim": "The next-best-actions setup page requires Ask a question to be enabled in the Copilot help pane.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps",
       "quote": "Ask a question is enabled in the Copilot help pane.",
@@ -633,21 +600,54 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The Enable intent-based suggestions page does not repeat the billing prerequisite.",
+      "n": 53,
+      "where": "Scope",
+      "type": "role",
+      "claim": "The Copilot features page lists the System Administrator role as a setup prerequisite.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"next best actions\" licensing Customer Service Premium Enterprise. Read enable-intent-for-service-reps in full; prerequisites name Intent or knowledge management, Ask a question, and optional connectors, not billing.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
+      "quote": "Before you set up Copilot features, ensure that: You have the System Administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope; Governance controls: closing paragraph",
+      "type": "applicability",
+      "claim": "The experience-profile Copilot control governs Copilot features in Copilot Service workspace generally.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/create-agent-experience-profile",
+      "quote": "To enable service representatives to use the Copilot features in Copilot Service workspace, you need to enable the Copilot features in experience profiles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Learn's validation steps say to open a case as a test representative and confirm the Copilot pane shows next best actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
+      "quote": "If next best actions are enabled, sign in to Copilot Service workspace as a test representative, open a case, and confirm that the Copilot pane shows recommended next best actions for the case.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Dynamics 365 sends notifications when Copilot Credits quota is low or depleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
+      "quote": "If your organization's quota is low or depleted, users receive in-app notifications with the status and required actions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Governance controls",
+      "where": "Governance controls: paragraph after table",
       "type": "behaviour",
-      "claim": "Turning off intent-based suggestions or removing it from an experience profile does not revert Copilot or other shared settings.",
+      "claim": "Turning off intent-based suggestions or removing them from a profile does not revert Copilot or other shared settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps",
       "quote": "If you turn off intent-based suggestion or remove it from an experience profile, it doesn't revert the Copilot or other shared settings.",
@@ -656,58 +656,69 @@
     },
     {
       "n": 58,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Learn's validation steps tell administrators to open a case as a test representative and confirm the Copilot pane shows recommended next best actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
-      "quote": "If next best actions are enabled, sign in to Copilot Service workspace as a test representative, open a case, and confirm that the Copilot pane shows recommended next best actions for the case.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
       "where": "rationale: impact",
       "type": "behaviour",
       "claim": "Other users do not see the actions.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: \"next best actions\" \"customers\" \"experience profiles\" access. Read use-intent-suggestions, enable-intent-for-service-reps, configure-copilot-features and suggest_next_action_for_case; no blanket exclusion of other users.",
+      "quote": "Searched: \"next best actions\" \"customers\" \"experience profiles\" access. Read enable-intent-for-service-reps, use-intent-suggestions, configure-copilot-features and the MCP tool reference; none states this blanket exclusion of other users.",
       "severity": "minor",
       "fix": "Replace the impact rationale with 'Low. Representatives in the experience profiles an administrator selects see the actions.' This removes the unsupported blanket exclusion without changing the supported profile-scoping statement."
     },
     {
-      "n": 60,
+      "n": 59,
       "where": "rationale: impact",
       "type": "behaviour",
       "claim": "Customers do not see the actions.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: \"next best actions\" \"customers\" \"experience profiles\" access. Read use-intent-suggestions, enable-intent-for-service-reps, configure-copilot-features and suggest_next_action_for_case; none states a blanket exclusion of customers.",
+      "quote": "Searched: \"next best actions\" \"customers\" \"experience profiles\" access. Read enable-intent-for-service-reps, use-intent-suggestions, configure-copilot-features and the MCP tool reference; no text states a blanket exclusion of customers.",
       "severity": "minor",
       "fix": "Replace the impact rationale with 'Low. Representatives in the experience profiles an administrator selects see the actions.' Remove the unsupported customer-exclusion clause."
     },
     {
-      "n": 61,
+      "n": 60,
       "where": "Governance guidance: Before rollout, After rollout; Governance controls",
       "type": "consistency",
-      "claim": "The checklist asks readers to check prerequisite, billing, security-role and data-movement controls that have no corresponding controls-table rows.",
+      "claim": "The governance checklist asks readers to check prerequisite, billing, security-role and data-movement controls that have no corresponding controls-table rows.",
       "status": "contradicted",
       "source": "page",
       "quote": "Check that custom security roles carry the Copilot privileges listed on the Copilot features page. ... The controls table does not cover the prerequisite, billing, security-role and data-movement checks in the governance checklist.",
       "severity": "minor",
       "fix": "Remove the four Before rollout bullets about Intent or knowledge management and Ask a question, pay-as-you-go billing, custom-role privileges, and cross-region data movement. Remove the After rollout bullet 'Watch Copilot Credits consumption and the quota alerts Dynamics 365 sends.' Remove the sentence 'The controls table does not cover the prerequisite, billing, security-role and data-movement checks in the governance checklist.' Keep the verified facts elsewhere; do not add control rows."
+    },
+    {
+      "n": 61,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No mandatory enablement deadline is documented for this optional next-best-actions capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"next best actions\" \"Customer Intent Agent\" deadline required enable rollout. Read the record, enable-intent-for-service-reps, configure-copilot-features and rollout-plan search excerpts; no mandatory feature-enablement deadline found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The variable cost rating reflects metered pay-as-you-go consumption using Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
+      "quote": "Selected Copilot and agent capabilities in Dynamics 365 use consumption-based billing, which charges per use. These capabilities use Copilot Credits for AI interactions and tasks",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-22T12:08:22.483Z",
+    "at": "2026-12-29T06:26:50.127Z",
     "summary": {
       "links": 11,
-      "unreachable": 0,
+      "unreachable": 10,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -718,53 +729,53 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/customer-service/administer/configure-copilot-features",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/contact-center/use/use-intent-suggestions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-customer-intent-agent",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/customer-service/administer/create-agent-experience-profile",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_nextbestactionsconfig",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_appcopilotconfiguration",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/guidance/resources/cs-contact-center-copilot-setup",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/developer/reference/mcp-tools/suggest_next_action_for_case",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -773,7 +784,7 @@
         "side": "ui",
         "governs": "Whether next best actions are turned on, and which experience profiles get them",
         "docs": "https://learn.microsoft.com/dynamics365/contact-center/administer/enable-intent-for-service-reps",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Support experience",
           "Productivity",
@@ -782,23 +793,30 @@
           "Turn on intent-based suggestions",
           "Actions"
         ],
-        "missing": []
+        "missing": [
+          "Support experience",
+          "Productivity",
+          "Intent-based suggestions",
+          "Manage",
+          "Turn on intent-based suggestions",
+          "Actions"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether next best actions are turned on, and which experience profiles get them",
         "docs": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_nextbestactionsconfig",
-        "reachable": true,
+        "reachable": false,
         "token": "PATCH /msdyn_nextbestactionsconfigs(msdyn_nextbestactionsconfigid)",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which representatives have Copilot features in Copilot Service workspace",
         "docs": "https://learn.microsoft.com/dynamics365/customer-service/administer/create-agent-experience-profile",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Support experience",
           "Workspaces",
@@ -807,16 +825,23 @@
           "Productivity pane",
           "Copilot"
         ],
-        "missing": []
+        "missing": [
+          "Support experience",
+          "Workspaces",
+          "Experience profiles",
+          "profile",
+          "Productivity pane",
+          "Copilot"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which representatives have Copilot features in Copilot Service workspace",
         "docs": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_appcopilotconfiguration",
-        "reachable": true,
+        "reachable": false,
         "token": "PATCH /msdyn_appcopilotconfigurations(msdyn_appcopilotconfigurationid)",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -884,6 +909,12 @@
     },
     {
       "date": "2026-12-17",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-22",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

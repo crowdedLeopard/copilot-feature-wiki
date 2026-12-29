@@ -136,15 +136,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -240,8 +242,8 @@ cost: Low. Compliance review, configuration and communication are the known cost
 impact: High. Memory generation begins four weeks after the controls arrive, for eligible meetings with Intelligent Recap enabled and a Copilot-licensed invitee, so most recapped meetings are affected unless an admin changes the default.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: The printed Purview route through New retention policy, Static and Choose locations reaches the SharePoint location used for memory retention. | Found: If you chose Static: On the Choose locations page, toggle on or off any of the locations except the locations for Teams and Viva Engage. For Decide if you want to retain content, delete it, or both page, specify the configuration options for retaining and deleting content. | Fix: Extend controls[3].ui.path and its rendered counterpart to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > SharePoint classic and communication sites > Decide if you want to retain content, delete it, or both', following https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy. The printed route reaches the correct location selection but stops before the retention settings page. | Source: https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: The Purview route through New retention policy, Static and Choose locations reaches the SharePoint location used for memory retention. | Found: For the Assign admin units page, keep the default of Full directory. ... For Decide if you want to retain content, delete it, or both page, specify the configuration options for retaining and deleting content. | Fix: Set controls[3].ui.path and the rendered route to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > SharePoint classic and communication sites > Decide if you want to retain content, delete it, or both'. The existing route reaches location selection but stops before the retention settings; the omitted admin-units page retains its default. | Source: https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy
 -->

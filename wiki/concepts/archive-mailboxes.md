@@ -133,14 +133,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 137 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 138 statements confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 143 statements not yet confirmed"
 verification:
-  status: "verified"
-  date: "2026-12-21"
+  status: "verified-with-gaps"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 138
-  confirmed: 138
+  claims: 143
+  confirmed: 143
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,3 +225,15 @@ Auto-archiving has the same licence requirements as time-based archiving. For th
 - Which statement on the auto-archiving page holds: that it cannot be disabled at organisation level, or that a threshold of 100 disables it for the tenant?
 - Has the 3 TB auto-expanding limit finished rolling out to every eligible mailbox, and how does an administrator see which limit a mailbox has?
 - Is auto-archiving out of preview in every cloud, given that its Learn page still describes a preview?
+
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[4].ui; Governance controls table / admin-path: The mailbox MRM retention policy is selected at Recipients > Mailboxes > mailbox > Mailbox > Retention policy > Manage mailbox policies > Retention policy in Exchange admin center. | Found: In the **Mailbox policies** pane, use the dropdown list box for **Retention policy** to select the policy you want to apply to the mailbox, and then select **Save**. | Fix: Include the intervening pane heading in both copies of this path: 'Recipients > Mailboxes > mailbox > Mailbox > Retention policy > Manage mailbox policies > Mailbox policies > Retention policy'. The printed selections are correct; the omitted pane heading is not a blocking navigation choice. | Source: https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/apply-retention-policy
+- [supported, minor] controls[4].note; What it is: MRM table row / default: New mailboxes get Default MRM Policy, described in the mechanism table as assigned to every mailbox. | Found: In this optional step, you can replace the current retention policy that's assigned to the mailbox plan (by default, the Default MRM Policy) with the MRM retention policy that you created in Step 3. | Fix: Qualify the control note as 'New mailboxes get the retention policy configured in the default mailbox plan, initially Default MRM Policy.' In the mechanism table replace 'assigned to every mailbox' with 'the initial default for new mailboxes'. The cited setup article documents replacing that default. | Source: https://learn.microsoft.com/purview/set-up-an-archive-and-deletion-policy-for-mailboxes
+- [supported, minor] controls[5].ui; Governance controls table / admin-path: The Microsoft Purview route through MRM Retention tags, New tag, the default mailbox choice and retention settings reaches Move item to archive. | Found: On the **MRM Retention tags** page, select **+ New tag**, and then on the **Name your tag** page, type a name for the new retention tag, and an optional description | Fix: Include the omitted name-entry wizard page in both paths: 'Solutions > Data Lifecycle Management > Exchange (legacy) > MRM Retention tags > New tag > Name your tag > Define how the tag will be applied > Automatically to entire mailbox (default) > Define retention settings > Retention Action > Move item to archive'. It is a non-branching name-entry step, not a blocker. | Source: https://learn.microsoft.com/purview/set-up-an-archive-and-deletion-policy-for-mailboxes
+- [supported, minor] What it is: archive capacity; Cost and licensing / licensing: Auto-expanding archives have a 1.5 TB limit for licences outside the documented 3 TB eligibility list, including standalone Plan 2. | Found: For all other licenses, the existing 1.5 TB limit remains unchanged. | Fix: Keep the finite licence-dependent limits, but add: 'Microsoft's education add-ons guide describes archiving as unlimited; the Exchange Online limits and Purview archiving documentation instead specify finite licence-dependent caps.' Cite https://learn.microsoft.com/microsoft-365/education/guide/1-addons/addons-exchange#exchange-online-archiving, which says 'Provides unlimited storage for archived emails with an automatically expanding archive feature.' | Source: https://learn.microsoft.com/purview/autoexpanding-archiving
+- [supported, minor] Why it matters; Risks and limits: Auto-expanding archiving / behaviour: An inactive mailbox configured with an auto-expanding archive cannot be recovered. | Found: An inactive mailbox that's configured with an auto-expanding archive can't be recovered or restored. | Fix: Add https://learn.microsoft.com/purview/inactive-mailboxes-in-office-365 to sources for the recovery, restoration and Content search export statements. This Microsoft page supports those statements but is absent from the concept page's source list. | Source: https://learn.microsoft.com/purview/inactive-mailboxes-in-office-365
+- [supported, minor] Cost and licensing: add-on capabilities / licensing: The Exchange Online Archiving add-on adds In-Place Hold. | Found: Exchange Online Archiving for Exchange Online add-on adds auto-expanding archiving and In-Place Hold and Litigation Hold. | Fix: Remove 'In-Place Hold and' from the add-on capabilities sentence, leaving auto-expanding archiving and Litigation Hold. Although the cited service description still lists In-Place Hold, https://learn.microsoft.com/purview/inactive-mailboxes-in-office-365 says 'In-Place Holds in the Exchange admin center are now retired' and that new holds could not be created from July 1, 2020. | Source: https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description
+- [supported, minor] Risks and limits: Auto-expanding archiving / behaviour: Content search export is the documented way to retrieve data from an inactive mailbox whose auto-expanding archive prevents recovery or restoration. | Found: use content search to export the data from the mailbox. This action is supported for eDiscovery purposes only, and can't be used as a backup solution. | Fix: After the Content search export statement add: 'Microsoft supports this export for eDiscovery purposes only, not as a backup solution.' The documented retrieval mechanism is correct, but its supported-purpose qualification is omitted. | Source: https://learn.microsoft.com/purview/inactive-mailboxes-in-office-365
+-->

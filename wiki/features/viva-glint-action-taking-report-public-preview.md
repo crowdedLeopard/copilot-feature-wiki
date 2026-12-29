@@ -81,15 +81,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 60 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 63 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 65 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 61
+  claims: 65
+  confirmed: 63
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -192,9 +194,9 @@ cost: Low. Viva Glint needs a Viva Suite or Viva Glint subscription, and the rep
 impact: Low. Only roles given the report in Report Template Access see it, so the people who notice are Glint admins and the report users they choose.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The report reads activity and takes no action. | Found: Searched: Viva Glint Action Taking report automatic actions automation activity audit log. Opened Action Taking report and read Activity Audit Log excerpts; reporting is described, but an absence of actions is not explicitly established. | Fix: Replace 'No change: the report reads activity and takes no action.' with 'The report summarizes action-taking activity for a survey cycle.'
-- [unsupported, major] title / behaviour: The report shows which managers held Team Conversations. | Found: Searched: "Viva Glint" "Action Taking" "held" "conversation". Read Action Taking report and Team Conversations search excerpts; the metric counts selecting Mark as done, not independently established conversations held. | Fix: Replace 'held Team Conversations' in the title with 'marked Team Conversations done'.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The report reads activity and takes no action. | Found: Searched: "Viva Glint" "Action Taking report" "automatic actions" "held". Opened Action Taking report and Activity Audit Log; they describe reporting and logging but do not explicitly establish an absence of actions by the report. | Fix: Replace 'No change: the report reads activity and takes no action.' with 'The report summarizes action-taking activity for a survey cycle.'
+- [unsupported, major] title / behaviour: The report shows which managers held Team Conversations. | Found: Searched: "Viva Glint" "Action Taking report" "automatic actions" "held". Opened Action Taking report and read Team Conversations search excerpts; the documented metric counts selecting Mark as done, not independently established conversations held. | Fix: Replace 'held Team Conversations' in the title with 'marked Team Conversations done'.
 -->

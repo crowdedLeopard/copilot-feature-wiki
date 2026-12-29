@@ -3,7 +3,7 @@
   "roadmapId": 498923,
   "title": "Viva Glint: Action Taking report shows which managers viewed results, held Team Conversations and created Focus Areas",
   "status": "verified-with-gaps",
-  "date": "2026-12-21",
+  "date": "2026-12-29",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,18 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 63,
-    "confirmed": 61,
+    "claims": 65,
+    "confirmed": 63,
     "unconfirmed": 2,
     "contradicted": 0,
     "blocker": 0,
     "major": 2,
     "minor": 0
   },
-  "summary": "The briefing passes: its roadmap facts, licensing, report permissions and confidentiality guidance are supported. Two descriptive statements need narrowing: the report records conversations marked done rather than verifying that they happened, and Microsoft does not explicitly establish that the report takes no actions.",
+  "summary": "The briefing passes with two descriptive gaps: Microsoft documents conversations marked done, not independently verified conversations held, and does not explicitly establish that the report takes no actions. The control paths, licensing, confidentiality distinctions and roadmap details are supported.",
   "claims": [
     {
       "n": 1,
+      "where": "What's changing: roadmap title",
+      "type": "record",
+      "claim": "The roadmap title describes the Action Taking Report as Public Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Viva Glint - Action Taking Report (Public Preview)\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "front matter: status; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -36,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is November CY2026.",
@@ -47,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: releasePhase; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -80,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists the Web platform.",
@@ -91,30 +102,41 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What's changing: roadmap title",
+      "n": 8,
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap item's title identifies the Action Taking Report as Public Preview.",
+      "claim": "The roadmap assigns the feature to Microsoft Viva.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"title\": \"Viva Glint - Action Taking Report (Public Preview)\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing; summary",
-      "type": "behaviour",
-      "claim": "The Action Taking report summarizes managers' and leaders' engagement and follow-up activity after survey results are available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "The Action Taking report helps organizations understand whether managers and leaders are engaging with survey results and taking follow-up action after survey results are available.",
+      "quote": "\"products\": [\"Microsoft Viva\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing: report metrics; Scope",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-09-28T22:58:08.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-28T22:58:08\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing: introduction",
+      "type": "record",
+      "claim": "Viva Glint gains a new report showing dashboard users' activity following survey results.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Introduction of a new report that provides transparency into platform activity by dashboard users. Metrics such as report views, Team Conversations completed, and Focus Areas created will be visible and filterable with this report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: population metric; Scope: Who is counted",
       "type": "behaviour",
       "claim": "The report counts the users included in the role-level report population.",
       "status": "supported",
@@ -124,19 +146,19 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing: report metrics",
+      "n": 12,
+      "where": "What's changing: Met threshold metric",
       "type": "behaviour",
-      "claim": "The report counts included users who met the reporting threshold.",
+      "claim": "The report counts included users who received enough responses to meet the reporting threshold.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "Counts the unique number of included users whose data can be shown based on the response threshold",
+      "quote": "Users included in the report population who received sufficient response to meet the reporting threshold",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
-      "where": "title; summary; What's changing; Governance guidance",
+      "n": 13,
+      "where": "title; summary; What's changing: viewed results metric; Governance guidance",
       "type": "behaviour",
       "claim": "The report counts included users who viewed at least one qualifying report with results.",
       "status": "supported",
@@ -146,8 +168,8 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "summary; What's changing; Risk assessment; Governance guidance",
+      "n": 14,
+      "where": "summary; What's changing: Team Conversation metric; Risk assessment; Governance guidance",
       "type": "behaviour",
       "claim": "The Team Conversation metric counts included users who selected Mark as done on the final Team Conversation slide.",
       "status": "supported",
@@ -157,8 +179,8 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
+      "n": 15,
+      "where": "title; summary; What's changing: Focus Area metric; Risk assessment; Governance guidance",
       "type": "behaviour",
       "claim": "The report counts included users who created at least one Focus Area.",
       "status": "supported",
@@ -168,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 16,
       "where": "What's changing: distinct counts; Governance guidance",
       "type": "behaviour",
-      "claim": "Each user is counted once per metric even if they repeat the action.",
+      "claim": "Each user is counted once per metric.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
       "quote": "The Action Taking report uses distinct user counts. A user is counted once per metric, even if they complete the same type of action more than once.",
@@ -179,162 +201,8 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing: Cycle Overview",
-      "type": "behaviour",
-      "claim": "Cycle Overview displays the key outcome score.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "Cycle Overview provides survey context through the key outcome score and response rate",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing: Cycle Overview",
-      "type": "behaviour",
-      "claim": "Cycle Overview displays the response rate.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "Cycle Overview provides survey context through the key outcome score and response rate",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 17,
-      "where": "What's changing: Cycle Overview",
-      "type": "behaviour",
-      "claim": "Cycle Overview measures use survey responses from the downline of included users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "calculated from unique survey responses from the downline of users included in the report",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "summary; What's changing; controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "Admins and program owners determine population inclusion per role during survey program setup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "Admins and program owners determine which roles are included in the Action Taking report population during program setup.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[0].note; What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "At least one role must be included for the report to generate.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "At least one role must be included for the report to generate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Scope: Who is counted; Governance controls",
-      "type": "behaviour",
-      "claim": "Users in roles not included in the population are excluded from report calculations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "Users in roles that are not included are excluded from the report’s calculations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "summary; What's changing; controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "Report Template Access separately governs which roles can open the report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "Admins provide access to the Action Taking report separately through Report template access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Governance controls: population versus access",
-      "type": "behaviour",
-      "claim": "Including a role in the report population does not automatically give that role report access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "Including a role in the Action Taking report population determines whether users in that role are counted in report calculations. It does not automatically provide access to the report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[1].note; controls[2].governs; What's changing; Risk assessment; Scope; Governance guidance",
-      "type": "default",
-      "claim": "For new programs created after release, the default Viva Glint Service Admin role gets the report in Report Template Access automatically.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "For new programs created after the Action Taking report is released, the default Viva Glint Service Admin role includes the report in Report template access automatically.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].note; What's changing; Scope; Governance guidance",
-      "type": "default",
-      "claim": "The new report-access default does not change settings in existing or historical programs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "This default does not change settings for existing or historical programs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Scope: Who can see it; Governance guidance; rationale: impact",
-      "type": "applicability",
-      "claim": "Other roles must be granted report access through Report Template Access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "Other roles must be granted access through Report template access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Why it matters; Governance controls; rationale: impact",
-      "type": "applicability",
-      "claim": "Report access remains subject to applicable survey, data-access and threshold requirements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "Users assigned to that role can access the Action Taking report if they meet the applicable survey, data access, and threshold requirements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; controls[0].note; Scope; Risk assessment",
-      "type": "availability",
-      "claim": "Microsoft Learn currently describes the report as Public Preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "The Action Taking report is currently in Public Preview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Risk assessment; Scope; Governance guidance",
-      "type": "date",
-      "claim": "Report-viewing activity is available only from August 24, 2026 onward.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "Data for users who viewed results is available only from August 24, 2026 forward. Report viewing activity before August 24, 2026, is not included in the Action Taking report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "summary; What's changing; Scope",
+      "where": "summary; What's changing: cycle scope and preview limits",
       "type": "behaviour",
       "claim": "The report analyzes one completed survey cycle at a time.",
       "status": "supported",
@@ -344,10 +212,274 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing; Open questions",
+      "n": 18,
+      "where": "What's changing: Cycle Overview",
       "type": "behaviour",
-      "claim": "Trend and delta views are unavailable during Public Preview.",
+      "claim": "Cycle Overview shows the key outcome score for the downline of included users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "Cycle Overview provides survey context through the key outcome score and response rate, calculated from unique survey responses from the downline of users included in the report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: Cycle Overview",
+      "type": "behaviour",
+      "claim": "Cycle Overview shows the response rate for the downline of included users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "Cycle Overview provides survey context through the key outcome score and response rate, calculated from unique survey responses from the downline of users included in the report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: settings; controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Admins and program owners choose the roles included in the population during survey program setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "Admins and program owners determine which roles are included in the Action Taking report population during program setup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Scope: Who is counted; Governance controls: population",
+      "type": "behaviour",
+      "claim": "Users in roles not included in the population are excluded from report calculations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "Users in roles that are not included are excluded from the report’s calculations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing: settings; controls[0].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "At least one role must be included in the population for the report to generate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "At least one role must be included for the report to generate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing: separate settings; Governance controls",
+      "type": "behaviour",
+      "claim": "Including a role in the population does not automatically grant report access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "Including a role in the Action Taking report population determines whether users in that role are counted in report calculations. It does not automatically provide access to the report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Why it matters; Scope; Governance controls; rationale: impact",
+      "type": "applicability",
+      "claim": "Report Template Access determines whether users in a role can open the report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "Users without Report template access do not see the report tile and cannot access the report data directly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; controls[1].note; controls[2].governs; Risk assessment; Scope; Governance guidance",
+      "type": "default",
+      "claim": "New programs created after release automatically include the report in the Service Admin role's Report Template Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "For new programs created after the Action Taking report is released, the default Viva Glint Service Admin role includes the report in Report template access automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; controls[1].note; Scope; Governance guidance: After rollout",
+      "type": "default",
+      "claim": "The new Service Admin access default does not change settings in existing or historical programs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "This default does not change settings for existing or historical programs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope: Who can see it; Governance controls",
+      "type": "role",
+      "claim": "Other roles must be granted report access through Report Template Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "Other roles must be granted access through Report template access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "The overall default is unknown because Microsoft does not state whether roles are included in the population by default.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"Action Taking\" \"default\" \"population\". Opened Action Taking report and Reporting setup; population default is unstated, although new-program Service Admin report access is explicitly automatic.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].ui; Governance controls: row 1; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Population is configured in the Viva Glint admin dashboard at Configuration > Survey Programs > program > Program Summary > Reporting > Program roles > role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "Open the relevant survey program configuration. ... Go to the Reporting section. ... Find the role you want to configure. ... Turn on the setting to include that role in the Action Taking report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].ui; Governance controls: row 2; What's changing",
+      "type": "admin-path",
+      "claim": "Access is configured in the Viva Glint admin dashboard at Configuration > Survey Programs > program > Program Summary > Reporting > Program roles > role > Report Template Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
+      "quote": "In the Program roles section, view which roles have access ... Report Template Access | The individual reports this role can view. Select the X to delete a report or use the Search option to add a report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].ui; Governance controls: row 3; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Service Admins are assigned in the Microsoft 365 admin center at Settings > Viva > Viva Glint > Assign Glint service admin > Add users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Go to Settings and select Viva. ... In the list of applications, select Viva Glint. ... Select Assign Glint service admin and choose Add users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].api; Governance controls: automation absence",
+      "type": "absence",
+      "claim": "Microsoft documents no API or PowerShell operation to configure the report population or its program-role setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint program configuration reporting role settings Microsoft Graph REST API PowerShell; \"Viva Glint\" \"Action Taking\" \"PowerShell\" \"Graph\". Opened Action Taking report and Reporting setup; no population-setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].api; Governance controls: automation absence",
+      "type": "absence",
+      "claim": "Microsoft documents no API or PowerShell operation to configure the report's Report Template Access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"Action Taking\" \"Report Template Access\" \"API\"; Viva Glint program configuration reporting role settings Microsoft Graph REST API PowerShell. Opened Reporting setup and Action Taking report; no access-setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "An API or automation operation for assigning the Viva Glint Service Admin role is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph PowerShell assign Viva Glint Service Administrator role service admin; \"Viva Glint\" \"Service Admin\" \"assign\" \"API\". Opened Assign Viva Glint Service and Tenant Administrators; Entra search results describe different roles, not this assignment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "The report is an included Viva Glint capability under the product requirement for a Viva Suite or Viva Glint subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Individual user licence assignment is not required for using Viva Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "Individual user license assignment isn't required for using Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "The Action Taking report page names no separate licence or add-on for the report.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"Action Taking\" \"pricing\" \"general availability\"; Viva Glint Action Taking report meter charge license. Opened the complete Action Taking report and Viva Glint licensing pages; no report-specific licence or add-on is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Neither the report page nor the Viva Glint licensing page describes a meter or charge for the report.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Action Taking report meter charge license; \"Viva Glint\" \"Action Taking\" \"pricing\" \"general availability\". Opened the complete Action Taking report and Viva Glint licensing pages; neither describes a report meter or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft has not published whether the report's licensing changes at general availability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"Action Taking\" \"pricing\" \"general availability\". Opened Action Taking report and Viva Glint licensing; neither states a future general-availability licensing change for this report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; controls[0].note; Scope; changes",
+      "type": "availability",
+      "claim": "Microsoft Learn describes the report as currently in Public Preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "The Action Taking report is currently in Public Preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance",
+      "type": "date",
+      "claim": "Report-viewing activity is available only from August 24, 2026 onward.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "Data for users who viewed results is available only from August 24, 2026 forward. Report viewing activity before August 24, 2026, is not included in the Action Taking report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing: preview limits; Open questions",
+      "type": "behaviour",
+      "claim": "The preview does not include trend views.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
       "quote": "Trend and delta views are not included at this time.",
@@ -355,10 +487,21 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing; Open questions",
+      "n": 43,
+      "where": "What's changing: preview limits",
       "type": "behaviour",
-      "claim": "Benchmarks are unavailable during Public Preview.",
+      "claim": "The preview does not include delta views.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "Trend and delta views are not included at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing: preview limits; Open questions",
+      "type": "behaviour",
+      "claim": "The preview does not include benchmarks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
       "quote": "Benchmarks are not included at this time.",
@@ -366,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing: preview limitations",
+      "n": 45,
+      "where": "What's changing: preview exports; Open questions",
       "type": "behaviour",
-      "claim": "Exporting the report to the new PowerPoint experience is unavailable during Public Preview.",
+      "claim": "Exporting to the new PowerPoint experience is unavailable in the preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
       "quote": "Exporting to the new PowerPoint experience is unavailable and export to .csv is limited",
@@ -377,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "What's changing: preview limitations",
+      "n": 46,
+      "where": "What's changing: preview exports; Open questions",
       "type": "behaviour",
-      "claim": "Export to .csv is limited during Public Preview.",
+      "claim": "CSV export is limited in the preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
       "quote": "Exporting to the new PowerPoint experience is unavailable and export to .csv is limited",
@@ -388,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing; Risk assessment: Change & support",
+      "n": 47,
+      "where": "What's changing: preview caveat; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Labels, metric definitions and report sections may change before general availability.",
+      "claim": "Preview labels, metric definitions and report sections may change before general availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
       "quote": "Some labels, metric definitions, and report sections may change before general availability.",
@@ -399,21 +542,21 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "summary; Why it matters; Risk assessment; Governance guidance; rationale: risk",
-      "type": "applicability",
-      "claim": "Survey confidentiality and suppression rules do not apply to the report's action-taking metrics.",
+      "n": 48,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Action-taking metrics use individual user telemetry rather than survey responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "Unlike Cycle Overview survey results, these telemetry metrics are not subject to survey confidentiality or suppression rules.",
+      "quote": "Action-taking metrics use individual telemetry for users included in the report",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "n": 49,
+      "where": "Why it matters; Governance guidance: Before rollout; rationale: risk",
       "type": "behaviour",
-      "claim": "Action-taking metrics use individual telemetry and may identify which included users completed each action.",
+      "claim": "The activity metrics may identify which individual users completed an action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
       "quote": "Action-taking metrics use individual telemetry for users included in the report and may identify which users completed each action.",
@@ -421,21 +564,21 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 50,
+      "where": "summary; Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk",
       "type": "applicability",
-      "claim": "Action-taking metrics cover included users regardless of team size.",
+      "claim": "Survey confidentiality and suppression rules do not protect action-taking metrics, regardless of team size.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "This report will include action taking metrics for all users included in the report, regardless of team size or response rate.",
+      "quote": "Viva Glint confidentiality and suppression rules do not apply to the action taking metrics listed below. This report will include action taking metrics for all users included in the report, regardless of team size or response rate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 51,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
-      "claim": "Report authorization and data-access controls still govern the individual action-taking telemetry.",
+      "claim": "Report authorization and data-access controls still apply to the activity metrics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
       "quote": "Report authorization and data-access controls still apply.",
@@ -443,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 52,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Cycle Overview survey results follow confidentiality and suppression rules using the survey-level threshold when configured.",
+      "claim": "Cycle Overview survey results follow Glint confidentiality using the survey-level threshold when configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
       "quote": "Viva Glint confidentiality and suppression rules apply to Cycle Overview survey results. If a survey-level threshold is configured, that threshold is used for this section of the Action Taking report.",
@@ -454,7 +597,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 53,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
       "claim": "Cycle Overview uses the tenant-level threshold when no survey-level threshold is configured.",
@@ -465,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 54,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Viva Glint Service Admins have access to all survey data within the app.",
+      "claim": "Service Admins already have access to all survey data within the app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
       "quote": "Users in this role are the \"owners\" of the Viva Glint app, having access to all administrative functionality and all survey data within the app.",
@@ -476,7 +619,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 55,
       "where": "controls[2].note; Risk assessment: Security & identity; Governance controls",
       "type": "role",
       "claim": "Only a Microsoft 365 Global Administrator or Viva Glint Tenant Administrator can add or remove Service Admins, from the Microsoft 365 admin center.",
@@ -487,32 +630,21 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Risk assessment: Change & support",
+      "n": 56,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Saved report views do not count toward the report-viewing metric.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "Dashboard visits where results are not displayed and saved report views do not qualify.",
-      "severity": null,
-      "fix": null
+      "claim": "The report reads activity and takes no action.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"Action Taking report\" \"automatic actions\" \"held\". Opened Action Taking report and Activity Audit Log; they describe reporting and logging but do not explicitly establish an absence of actions by the report.",
+      "severity": "major",
+      "fix": "Replace 'No change: the report reads activity and takes no action.' with 'The report summarizes action-taking activity for a survey cycle.'"
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Change & support",
+      "n": 57,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Dashboard visits without displayed results do not count toward the report-viewing metric.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "Dashboard visits where results are not displayed and saved report views do not qualify.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Change & support; Governance guidance",
-      "type": "behaviour",
-      "claim": "The role-level eligible population can make report counts differ from other Glint reports with different denominators.",
+      "claim": "The role-level population denominator can make counts differ from other Glint reports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
       "quote": "Because the Action Taking report uses this role-level eligible population, counts may differ from other Viva Glint reports that use a different population or denominator.",
@@ -520,10 +652,32 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 58,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Saved report views do not count toward the report-viewing metric.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "Saved report views are not counted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Dashboard visits without displayed results do not count toward the report-viewing metric.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "Dashboard visits without displayed results are not counted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
       "where": "Scope: What is measured",
       "type": "behaviour",
-      "claim": "Team Conversation and Focus Area measures appear only when their corresponding survey-program features are enabled.",
+      "claim": "Team Conversation measures appear only when Team Conversations is enabled for the survey program.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
       "quote": "Team Conversation and Focus Area measures are available only when the corresponding features are enabled for the survey program. If a feature is disabled, its corresponding Action Taking cards, columns, and sections are not shown.",
@@ -531,164 +685,21 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The report falls under Viva Glint's existing subscription entitlement, represented by licensing model included.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
-      "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Using Viva Glint does not require individual user licence assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
-      "quote": "Individual user license assignment isn't required for using Viva Glint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The Action Taking report page names no separate report licence or add-on.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint Action Taking report population roles enabled included by default licensing general availability charge meter. Opened Action Taking report and Viva Glint licensing; neither names a separate report licence or add-on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Neither the report page nor the Viva Glint licensing page describes a meter or charge specifically for this report.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint Action Taking report population roles enabled included by default licensing general availability charge meter. Read Action Taking report and Viva Glint licensing in full; neither describes a report-specific charge or meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing: Not yet published",
-      "type": "absence",
-      "claim": "Microsoft has not published whether report licensing changes at general availability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Glint\" \"Action Taking\" \"licensing\" \"general availability\". Opened Action Taking report and Viva Glint licensing; the search returned product licensing, not a future report-licensing change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "The overall default state is unknown because Microsoft does not state whether roles are included in the report population by default.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Glint\" \"Action Taking\" \"default\". Read roadmap, Action Taking report and Reporting setup. Report-access defaults are documented, but no population-inclusion default is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The population setting is in Viva Glint admin dashboard > Configuration > Survey Programs > program > Program Summary > Reporting > Program roles > role, with the note explaining the inclusion setting.",
+      "n": 61,
+      "where": "Scope: What is measured",
+      "type": "behaviour",
+      "claim": "Focus Area measures appear only when Focus Areas is enabled for the survey program.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
-      "quote": "Open the relevant survey program configuration. Go to the Reporting section. Find the role you want to configure. Turn on the setting to include that role in the Action Taking report.",
+      "quote": "Team Conversation and Focus Area measures are available only when the corresponding features are enabled for the survey program. If a feature is disabled, its corresponding Action Taking cards, columns, and sections are not shown.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].api; Governance controls table; Governance controls closing paragraph",
-      "type": "absence",
-      "claim": "No Microsoft Learn PowerShell or Graph operation is documented for setting the Action Taking report's role-level population inclusion.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint Action Taking report Reporting program role settings PowerShell Microsoft Graph API configure population report template access. Opened Action Taking report and Reporting setup; results document UI settings, not a population-setting operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[1].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Report access is configured in Viva Glint admin dashboard > Configuration > Survey Programs > program > Program Summary > Reporting > Program roles > role > Report Template Access, where reports can be added or removed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
-      "quote": "In the Program roles section, view which roles have access ... Report Template Access ... The individual reports this role can view. Select the X to delete a report or use the Search option to add a report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].api; Governance controls table; Governance controls closing paragraph",
-      "type": "absence",
-      "claim": "No Microsoft Learn PowerShell or Graph operation is documented for changing this report's role-level Report Template Access.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint Action Taking report Reporting program role settings PowerShell Microsoft Graph API configure population report template access. Opened Reporting setup and Action Taking report; no operation setting Report Template Access was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[2].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Service Admin assignment is reached through Microsoft 365 admin center > Settings > Viva > Viva Glint > Assign Glint service admin > Add users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
-      "quote": "Go to Settings and select Viva. In the list of applications, select Viva Glint. Select Assign Glint service admin and choose Add users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[2].api; Governance controls table",
-      "type": "absence",
-      "claim": "No Microsoft-documented automation operation was found for assigning the Viva Glint Service Admin role.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Glint Service Admin assign role Microsoft Graph PowerShell API Add users. Read Assign Viva Glint Service and Tenant Administrators and Entra assignment excerpts; generic Entra role/app assignment does not establish assignment of this Glint application role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The report reads activity and takes no action.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Viva Glint Action Taking report automatic actions automation activity audit log. Opened Action Taking report and read Activity Audit Log excerpts; reporting is described, but an absence of actions is not explicitly established.",
-      "severity": "major",
-      "fix": "Replace 'No change: the report reads activity and takes no action.' with 'The report summarizes action-taking activity for a survey cycle.'"
-    },
-    {
-      "n": 60,
-      "where": "title",
-      "type": "behaviour",
-      "claim": "The report shows which managers held Team Conversations.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Viva Glint\" \"Action Taking\" \"held\" \"conversation\". Read Action Taking report and Team Conversations search excerpts; the metric counts selecting Mark as done, not independently established conversations held.",
-      "severity": "major",
-      "fix": "Replace 'held Team Conversations' in the title with 'marked Team Conversations done'."
-    },
-    {
-      "n": 61,
+      "n": 62,
       "where": "Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "Preview feedback can be submitted by selecting the question mark icon and then Give feedback.",
+      "claim": "In-product preview feedback is submitted using the question mark icon and Give feedback.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
       "quote": "You can provide feedback via the question mark icon in the upper right corner and then choose \"Give feedback.\"",
@@ -696,30 +707,41 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap associates the feature with Microsoft Viva.",
+      "n": 63,
+      "where": "Governance controls: access requirements",
+      "type": "applicability",
+      "claim": "Users with Report Template Access still need to meet applicable survey, data-access and threshold requirements.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Viva\"]",
+      "source": "https://learn.microsoft.com/viva/glint/reports/action-taking-report",
+      "quote": "Users assigned to that role can access the Action Taking report if they meet the applicable survey, data access, and threshold requirements.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record's modification timestamp is 2026-09-28T22:58:08.",
+      "n": 64,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Report Template Access supports removing a report from a role.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-09-28T22:58:08\"",
+      "source": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
+      "quote": "The individual reports this role can view. Select the X to delete a report or use the Search option to add a report.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 65,
+      "where": "title",
+      "type": "behaviour",
+      "claim": "The report shows which managers held Team Conversations.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"Action Taking report\" \"automatic actions\" \"held\". Opened Action Taking report and read Team Conversations search excerpts; the documented metric counts selecting Mark as done, not independently established conversations held.",
+      "severity": "major",
+      "fix": "Replace 'held Team Conversations' in the title with 'marked Team Conversations done'."
     }
   ],
   "precheck": {
-    "at": "2026-12-21T02:57:26.448Z",
+    "at": "2026-12-29T06:26:46.341Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -831,6 +853,12 @@
   "history": [
     {
       "date": "2026-12-05",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

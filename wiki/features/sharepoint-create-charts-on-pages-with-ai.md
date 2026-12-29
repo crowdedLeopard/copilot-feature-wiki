@@ -14,7 +14,7 @@ previewDate: null
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "on"
+defaultState: "user-opt-in"
 action: "act-now"
 licensing:
   model: "included"
@@ -50,7 +50,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create"
     kind: "learn"
 videos: []
-related: ["m365-copilot-copilot-in-sharepoint","sharepoint-page-agent","restricted-content-discovery","spending-policies","copilot-credits"]
+related: ["sharepoint-page-agent","restricted-content-discovery","spending-policies","copilot-credits"]
 controls:
   - governs: "Whether Copilot in SharePoint and AI actions, including AI page authoring, appear on a site"
     scope: "site"
@@ -92,7 +92,7 @@ controls:
     note: "Availability is managed for Copilot in SharePoint as a whole, through Site AI settings and Restricted Content Discovery."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-29"
 roadmapModified: "2026-09-21T23:04:49"
 changes:
   - date: "2026-11-30"
@@ -109,19 +109,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-29"
+    note: "Corrected the default state to user opt-in: licensed authors choose to request a chart while editing, with no opt-in step and no chart-specific admin switch documented."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 61
+  confirmed: 60
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "be2fb54e75cdb5a5aec9ddfcbec0541d"
+  attempts: 0
+  hash: "dbef01671f7ff4d4e1ca2d0a2a217227"
 ---
 
 ## What's changing
@@ -219,10 +223,8 @@ cost: Low. Creating and editing pages is listed as everyday Copilot in SharePoin
 impact: Medium. Page authors with a Microsoft 365 Copilot licence notice it; readers see the charts they publish.
 -->
 
-<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState / consistency: The chart-creation feature has defaultState on rather than user-opt-in. | Found: defaultState: "on"; "Page authors can add charts to SharePoint pages by describing them in plain language." Standard: "user-opt-in: available, but each user or maker chooses to turn it on or to use it." | Fix: Set defaultState to "user-opt-in". Authors request charts while editing; no chart-specific admin switch was found. Keep the separately supported statement that everyday Copilot in SharePoint availability requires no opt-in step.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance guidance; Governance controls / applicability: Restricted Content Discovery limits the site's content in organisation-wide search and Copilot discovery. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Add: "Microsoft's SharePoint service description still describes an exception for recent interaction, whereas the Restricted Content Discovery feature page explicitly includes recently interacted files." Cite https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description#sharepoint-advanced-management alongside the existing feature-page citation. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [contradicted, minor] front matter: action / consistency: The act-now action rating fits the standard for this optional chart-authoring capability. | Found: action: "act-now"; defaultState: "user-opt-in". The standard defines review as "an optional capability, or a new control, that changes nothing until an admin or maker chooses it. Check fit." | Fix: Change action from "act-now" to "review": authors choose whether to request a chart, and no supplied Microsoft notice sets an administrator deadline.
 -->
