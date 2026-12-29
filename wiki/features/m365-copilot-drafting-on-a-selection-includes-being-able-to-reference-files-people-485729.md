@@ -113,16 +113,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
+  claims: 65
   confirmed: 63
-  unconfirmed: 0
+  unconfirmed: 1
   contradicted: 1
   attempts: 0
   hash: "dd35901a4f9d96cf0c587dd77d774243"
@@ -216,8 +218,10 @@ cost: Low. No meter specific to this selection-referencing option is published; 
 impact: Medium. People who draft with Copilot in Word for Mac get a new way to add context to a rewrite; nobody else sees a change.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Governance guidance: At rollout / behaviour: Content drafted from a referenced email or meeting takes on the destination document's sharing rather than that of the original mailbox. | Found: Searched: 'Microsoft Copilot generated content document permissions sharing original source email'. Read Copilot privacy and Purview considerations, plus results on label inheritance; none states this mailbox-to-document sharing rule. | Fix: Replace the At rollout bullet with 'Ask Word for Mac users to review the destination document's sharing before adding content from emails or meetings.' This keeps the advice without asserting an undocumented permission-transfer rule.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist directs readers to review DLP alerts, but no controls-table row covers alert monitoring. | Found: Review DLP alerts for the Copilot location to see whether labelled content is being referenced. The table covers licence assignment, processing exclusions, Mac connected experiences and the absent dedicated switch, not DLP alerts. | Fix: Remove the After rollout bullet 'Review DLP alerts for the Copilot location to see whether labelled content is being referenced.' It names a monitoring control that has no row in the controls table.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist directs readers to review DLP alerts, but no controls-table row covers that monitoring control. | Found: Review DLP alerts for the Copilot location to see whether labelled content is being referenced. ... Which users hold the Microsoft 365 Copilot licence ... Whether Copilot processes files and emails ... Whether Copilot features are available in Word on Mac devices ... Separate switch for referencing | Fix: Remove the After rollout bullet 'Review DLP alerts for the Copilot location to see whether labelled content is being referenced.' It names a monitoring control that has no row in the controls table.
 -->

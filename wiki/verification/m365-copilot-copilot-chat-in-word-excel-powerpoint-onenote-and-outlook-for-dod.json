@@ -2,39 +2,33 @@
   "slug": "m365-copilot-copilot-chat-in-word-excel-powerpoint-onenote-and-outlook-for-dod",
   "roadmapId": 502855,
   "title": "Microsoft Copilot Chat: side pane in Word, Excel, PowerPoint, OneNote and Outlook for DoD users",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-29",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-29",
-    "reasons": [
-      "1 blocking finding (claim 61)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 61,
-    "confirmed": 60,
+    "claims": 67,
+    "confirmed": 67,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "Hold: the briefing leaves DoD availability of Tenant Configuration Management open, but Microsoft explicitly excludes national clouds from that service. The roadmap facts and listed controls are supported; the licensing paragraph also needs a small update to reflect Microsoft's broader purchasing eligibility.",
+  "summary": "The briefing passes: its roadmap facts, licensing statements and documented controls are supported. It correctly excludes Tenant Configuration Management from DoD and preserves the documented limitations for Basic users and the disagreement about Teams blocking.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; Scope; rationale: risk",
       "type": "record",
-      "claim": "The DoD change provides Copilot Chat in a side pane in Word, Excel, PowerPoint, OneNote and Outlook.",
+      "claim": "The feature provides a Copilot Chat side pane in Word, Excel, PowerPoint, OneNote and Outlook.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Easily access Copilot Chat from a side pane in Word, Excel, PowerPoint, OneNote, and Outlook.",
@@ -43,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "summary; licensing.notes; What's changing; Cost and licensing; Scope; rationale: cost",
+      "where": "summary; What's changing; Cost and licensing; Scope; rationales",
       "type": "record",
-      "claim": "The roadmap includes Copilot Chat users with a Microsoft 365 licence and Microsoft 365 Copilot licensed users.",
+      "claim": "The pane is available to Copilot Chat users with a Microsoft 365 licence, without requiring the Copilot add-on.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This is available for Copilot Chat users with a Microsoft 365 license and for Microsoft 365 Copilot licensed users.",
@@ -54,6 +48,17 @@
     },
     {
       "n": 3,
+      "where": "summary; What's changing; Cost and licensing; Scope",
+      "type": "record",
+      "claim": "Microsoft 365 Copilot licensed users are also in scope.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This is available for Copilot Chat users with a Microsoft 365 license and for Microsoft 365 Copilot licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -64,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -75,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: clouds; What's changing; Scope; rationale: impact",
+      "n": 6,
+      "where": "front matter: clouds; title; What's changing; Scope; rationales",
       "type": "record",
-      "claim": "The roadmap record lists DoD as the cloud.",
+      "claim": "This roadmap item covers the DoD cloud.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"DoD\"]",
@@ -86,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope; At rollout; rationale: impact",
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
+      "claim": "The roadmap lists Android, desktop, iOS, Mac and web platforms.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
@@ -97,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is November CY2025.",
@@ -108,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -119,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2025-11-21T00:00:57.",
+      "claim": "The roadmap record was modified on 21 November 2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2025-11-21T00:00:57\"",
@@ -130,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "What's changing",
       "type": "record",
-      "claim": "The record still shows Rolling out more than a year after its November 2025 target.",
+      "claim": "At the run date, the supplied record still shows Rolling out more than a year after its target.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Rolling out\"; \"targetDate\": \"November CY2025\"",
@@ -141,10 +146,21 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: licensing.model; rationale: cost",
+      "n": 12,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated the arrival default for this DoD Office side-pane rollout.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat Word Excel PowerPoint OneNote DoD default automatically enabled side pane administrator; \"Copilot Chat\" \"DoD\" \"default\" and \"automatically\". Read roadmap, service description, overview, Manage Copilot Chat and pinning guidance; no DoD side-pane default stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The pane's baseline entitlement is included rather than requiring the Copilot add-on.",
+      "claim": "The pane's baseline entitlement is included with Microsoft 365 rather than requiring the Premium add-on.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This is available for Copilot Chat users with a Microsoft 365 license and for Microsoft 365 Copilot licensed users.",
@@ -152,41 +168,63 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "licensing.notes; Cost and licensing: Premium add-on",
-      "type": "licensing",
-      "claim": "Microsoft Copilot is available as an add-on in GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses",
-      "quote": "Microsoft Copilot is available as an add-on in Government Community Cloud (GCC), Government Community Cloud High (GCC High), and Department of Defense (DoD) environments for the following plans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "licensing.notes; Cost and licensing: Premium add-on; sources",
-      "type": "licensing",
-      "claim": "The licensing page lists Microsoft 365 G5, G3 and F1 and Office 365 G5, G3, G1 and F3 as government prerequisite plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses",
-      "quote": "| Microsoft 365 | Microsoft 365 G5Microsoft 365 G3Microsoft 365 F1 | | Office 365 | Office 365 G5Office 365 G3Office 365 G1Office 365 F3 |",
-      "severity": "minor",
-      "fix": "The search excerpt retains the plan table, but the fetched page now permits broader purchasing. Replace the listed-plan wording in licensing.notes and Premium add-on with: 'Microsoft Copilot is available as an add-on for eligible US Government Microsoft 365 subscription plans. Microsoft also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use it.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options and rename that source 'What you need to use Microsoft Copilot'. Preserve the Work IQ qualification and the roadmap's baseline entitlement."
-    },
-    {
       "n": 14,
-      "where": "What's changing; Cost and licensing: Licence",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Basic) describes users without the add-on who can use Copilot inside apps such as Word and Excel.",
+      "claim": "Microsoft Copilot is available as an add-on for eligible US Government Microsoft 365 subscription plans.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot can also be purchased without a qualifying Microsoft 365 subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Users need licences for the Microsoft 365 apps and services in which they plan to use Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Make sure users have licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Cost and licensing; Why it matters",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Basic) users do not have the Copilot add-on but can use Copilot in Word, Excel, PowerPoint and OneNote.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; rationale: impact",
       "type": "behaviour",
       "claim": "Copilot experiences in Microsoft 365 apps vary with tenant configuration and licence.",
       "status": "supported",
@@ -196,8 +234,8 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "Cost and licensing: Licence",
+      "n": 20,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Some Copilot features are subject to fair use limits.",
       "status": "supported",
@@ -207,21 +245,21 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "Cost and licensing: Licence",
+      "n": 21,
+      "where": "Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Copilot Chat (Basic) is the standalone baseline included with eligible Microsoft 365 licences.",
+      "claim": "The Premium add-on provides the full in-app Copilot experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "quote": "You have the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing",
+      "n": 22,
+      "where": "What's changing; Governance guidance",
       "type": "availability",
-      "claim": "The service description lists Copilot Chat in Word, Excel, PowerPoint and OneNote for Basic and Premium users in DoD, subject to its qualifications.",
+      "claim": "The service description lists Copilot Chat in Word, Excel, PowerPoint and OneNote for Basic and Premium users in DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Copilot Chat in Word, Excel, PowerPoint, and OneNote: Available for M365 Copilot (Basic) and M365 Copilot (Premium) users.",
@@ -229,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Change & support; Scope; At rollout; Open questions",
+      "n": 23,
+      "where": "What's changing; Risk assessment; Cost and licensing; Scope; Governance guidance; Open questions",
       "type": "availability",
-      "claim": "Copilot Chat is not currently available in the Word, Excel, PowerPoint and OneNote web apps for Basic users in GCC, GCC High and DoD.",
+      "claim": "Copilot Chat is currently unavailable in the Word, Excel, PowerPoint and OneNote web apps for Basic users in DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Copilot Chat is currently not available in Web apps for M365 Copilot (Basic) users in GCC, GCC-High and DoD.",
@@ -240,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; After rollout; Open questions",
+      "n": 24,
+      "where": "What's changing; Governance guidance; Open questions",
       "type": "behaviour",
-      "claim": "Analysing structured Excel data is impacted until Edit with Copilot in Excel is released in the government clouds.",
+      "claim": "Copilot's structured Excel data analysis is impacted until Edit with Copilot in Excel reaches DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Copilot's ability to analyze structured Excel data is impacted until Edit with Copilot in Excel is released in GCC, GCC-High and DoD.",
@@ -251,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 25,
       "where": "What's changing",
       "type": "availability",
       "claim": "The service description lists Copilot in Outlook as available in DoD.",
@@ -262,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 26,
       "where": "What's changing",
       "type": "availability",
-      "claim": "Schedule with Copilot is not yet available in DoD.",
+      "claim": "Schedule with Copilot in Outlook is not yet available in DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Schedule with Copilot and Themes by Copilot scenarios are not yet available in GCC, GCCH, or DOD.",
@@ -273,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 27,
       "where": "What's changing",
       "type": "availability",
-      "claim": "Themes by Copilot is not yet available in DoD.",
+      "claim": "Themes by Copilot in Outlook is not yet available in DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Schedule with Copilot and Themes by Copilot scenarios are not yet available in GCC, GCCH, or DOD.",
@@ -284,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 28,
       "where": "Risk assessment: Autonomy & actions",
       "type": "availability",
       "claim": "Edit with Copilot in Word, Excel, PowerPoint and OneNote is not currently available in DoD.",
@@ -295,43 +333,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether this DoD side pane appears without administrator action.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat side pane Word Excel DoD default automatically admin enabled'; 'Copilot Chat Word default DoD'. Read roadmap, service description, Copilot overview, Manage Copilot Chat and TCM side-pane resource. No DoD side-pane arrival default found; navigation pinning is a different setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
-      "type": "behaviour",
-      "claim": "Prompts, responses and generated content stay in the government cloud.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/gov-overview",
-      "quote": "Prompts, responses, and generated content stay in the government cloud.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Copilot inherits the underlying government environment's security and compliance controls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/gov-overview",
-      "quote": "Copilot inherits the security and compliance controls of the underlying environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Basic users can supply organisational content by uploading it with their prompt.",
+      "claim": "Basic users can provide work content by uploading it with their prompt.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) users can provide organizational content as part of their prompt by manually uploading a file directly",
@@ -339,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Basic users can work with open content in supported app contexts.",
+      "claim": "Basic users can also bring work content into chat through supported open-content experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "You must upload the content with your prompt, work with open content (Teams and Outlook), or use a pay-as-you-go agent that has access to organizational data.",
@@ -350,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Data exposure",
+      "n": 31,
+      "where": "Risk assessment: Data exposure; Governance guidance",
       "type": "behaviour",
-      "claim": "Basic users cannot use organisational data through Microsoft Graph in Copilot Chat.",
+      "claim": "Basic users cannot use organisational data via Microsoft Graph when interacting with Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) can't use organizational data via Microsoft Graph when interacting with Copilot Chat.",
@@ -361,10 +366,32 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
+      "where": "Risk assessment: Data exposure; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "With Work IQ on, Premium responses are grounded in web data and organisational data through Microsoft Graph and Work IQ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "When Work IQ is on, Copilot responses are grounded in web, and in Microsoft Graph and Work IQ. Responses are enriched with work-specific contexts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Basic responses are grounded in public web data.",
+      "claim": "With Work IQ off, Premium responses are not grounded in Microsoft Graph or Work IQ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Basic responses use public-web grounding, subject to the stated government-cloud qualification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) responses are grounded in data from the public web.",
@@ -372,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "default",
       "claim": "Web grounding is not enabled by default for government clouds.",
@@ -383,32 +410,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Data exposure; Cost and licensing: Premium add-on; After rollout",
+      "n": 36,
+      "where": "Risk assessment: Security & identity; Governance guidance",
       "type": "behaviour",
-      "claim": "When Work IQ is on, Premium responses use web and organisational grounding through Microsoft Graph and Work IQ.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "When Work IQ is on, Copilot responses are grounded in web, and in Microsoft Graph and Work IQ. Responses are enriched with work-specific contexts such as emails, files, meetings, calendars, teams, or organizational relationships.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "When Work IQ is off, Premium responses are not grounded in Microsoft Graph or Work IQ.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Security & identity; At rollout",
-      "type": "applicability",
-      "claim": "Enterprise Data Protection covers all three listed Copilot experiences when users sign in with Microsoft Entra accounts.",
+      "claim": "Copilot Chat (Basic), Microsoft 365 Copilot (Basic) and Premium have Enterprise Data Protection when users sign in with Microsoft Entra accounts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Copilot Chat (Basic), Microsoft 365 Copilot (Basic), and Microsoft 365 Copilot (Premium) are protected by Enterprise Data Protection (EDP) when you sign in with Microsoft Entra accounts.",
@@ -416,10 +421,43 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 37,
+      "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "Prompts, responses and generated content stay in the government cloud.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/gov-overview",
+      "quote": "Prompts, responses, and generated content stay in the government cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Copilot inherits the security and compliance controls of the underlying government environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/gov-overview",
+      "quote": "Copilot inherits the security and compliance controls of the underlying environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope; Governance guidance; controls[1]; controls[2]",
+      "type": "applicability",
+      "claim": "The Copilot app provides Copilot Chat in Outlook and is managed through Integrated Apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "The Copilot app provides Copilot Chat in the Microsoft Copilot app and Outlook across web, desktop, and mobile, and on the web at m365.cloud.microsoft/chat. You manage the app through the Integrated Apps portal in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "The AI Administrator role manages Copilot and AI features without Global Administrator permissions.",
+      "claim": "AI Administrators can manage Copilot and AI features without Global Administrator permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "AI Administrator role, which provides least-privilege access to manage Copilot and AI features across Copilot Chat (Basic), Microsoft 365 Copilot (Basic), and Microsoft 365 Copilot (Premium) without requiring Global Administrator permissions.",
@@ -427,54 +465,32 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 41,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Group Policy Management exposes the analyse-content control under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
+      "claim": "Group Policy Management exposes the content-analysis policy under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center. ... Allow the use of connected experiences in Office that analyze content",
+      "quote": "If you’re using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 42,
       "where": "controls[0].api; controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "Setting usercontentdisabled to DWORD 2 at HKCU\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy disables connected experiences that analyse content.",
+      "claim": "Setting usercontentdisabled to DWORD 2 at the printed HKCU Office privacy key disables connected experiences that analyse content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "| Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled  2=Disabled | ... [HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy]",
+      "quote": "Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled  2=Disabled\n[HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[0].governs; Why it matters; Before rollout; rationale: risk",
+      "n": 43,
+      "where": "controls[0].note; Governance guidance",
       "type": "applicability",
-      "claim": "Turning off connected experiences that analyse content removes Copilot features from Word, Excel, PowerPoint, Outlook and OneNote.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps: ... Excel ... OneNote ... Outlook ... PowerPoint ... Word",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[0].note; Why it matters; rationale: risk",
-      "type": "behaviour",
-      "claim": "The analyse-content privacy policy also disables other connected experiences of that class.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "You can use the Allow the use of connected experiences in Office that analyze content policy setting to control whether these types of connected experiences are available to your users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[0].note; Before rollout",
-      "type": "applicability",
-      "claim": "The privacy policy can also be implemented through Cloud Policy.",
+      "claim": "The privacy policy can also be configured through Cloud Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
       "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy.",
@@ -482,19 +498,96 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The block-app path is Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app.",
+      "n": 44,
+      "where": "controls[0].governs; Why it matters; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling connected experiences that analyse content removes Copilot features from Word, Excel, PowerPoint, Outlook and OneNote.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "Select Settings, and then select Integrated Apps. ... Select the Available Apps list. ... Select an app from the Available Apps list to open the overview pane. ... Select Block app.",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[1].note; controls[2].note; Scope: Roles; Governance controls",
+      "n": 45,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The Copilot privacy-control restriction applies to current app versions on Windows, Mac, iOS and Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].note; Why it matters; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "The content-analysis policy also governs other connected features such as PowerPoint Designer and Translator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "For example, PowerPoint Designer or Translator. ... You can use the Allow the use of connected experiences in Office that analyze content policy setting to control whether these types of connected experiences are available to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "The content-analysis connected experiences are available when that privacy policy is not configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you don’t configure this policy setting, these connected experiences will be available to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The app-blocking path is Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, and then select Integrated Apps.\nSelect the Available Apps list.\nSelect an app from the Available Apps list to open the overview pane.\nSelect Block app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API or PowerShell equivalent is documented for this Integrated Apps Copilot-app blocking control for DoD.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Integrated Apps Copilot block app Microsoft Graph PowerShell API; \"Copilot\" \"Integrated Apps\" \"PowerShell\" block. Read Manage Copilot Chat, cross-application app controls, TCM resources and package-block API excerpts; no DoD operation for this control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "The app availability control is Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, then select Integrated Apps. ... Select the Available Apps list. ... select the app you want to edit. ... select the Users tab ... Specific users/group in the organization can install",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API or PowerShell equivalent is documented for this Copilot-app self-installation availability setting for DoD.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot app\" \"Integrated Apps\" \"API\" \"availability\"; Integrated Apps Copilot availability specific users groups Microsoft Graph PowerShell API. Read app availability and Manage Copilot Chat pages and Copilot API excerpts; no equivalent operation for this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].note; controls[2].note; Scope; Governance controls",
       "type": "role",
       "claim": "The cited Integrated Apps controls are documented for Global Administrators.",
       "status": "supported",
@@ -504,32 +597,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[1].governs; controls[1].note; Risk assessment: Change & support; Governance controls",
-      "type": "applicability",
-      "claim": "Blocking the Copilot app is tenant-wide and includes users assigned a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide across the Microsoft Copilot app, Outlook, and the web, including for users assigned a Microsoft 365 Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The Integrated Apps reference says changes affect Outlook and the Microsoft Copilot app, not Teams; the briefing reports Manage Copilot Chat's conflicting Teams statement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "The app is only be blocked in the Microsoft Copilot application and Outlook. Teams continues to honor the current setting for Teams Apps made in the Teams admin center",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 53,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "The Integrated Apps Copilot entry controls both Microsoft Copilot and Copilot Chat apps.",
+      "claim": "Integrated Apps Copilot settings apply to both the Microsoft Copilot and Copilot Chat apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "On the Integrated Apps page, the CoPilot app settings apply to both Microsoft Copilot and the Copilot Chat apps. Any changes made to this app from the integrated apps portal apply to both.",
@@ -537,65 +608,65 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "No automation operation is documented for this Integrated Apps Copilot blocking control for DoD.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Integrated Apps Copilot PowerShell block'; 'site:learn.microsoft.com/graph Copilot integrated apps block'. Read Manage Copilot Chat and Integrated Apps reference. Found copilotPackage:block for packages, not this Copilot app control; that API also excludes US Government L5.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[2].ui; At rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "The availability path is Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "Select Settings, then select Integrated Apps. ... Select the Available Apps list. ... select the app you want to edit. ... select the Users tab ... Specific users/group in the organization can install",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[2].api; Governance controls table",
-      "type": "absence",
-      "claim": "No automation operation is documented for the Integrated Apps Copilot self-installation availability setting for DoD.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Integrated Apps Copilot block app PowerShell Graph API availability specific users groups install'; 'Integrated Apps API availability app'; 'site:learn.microsoft.com/powershell Copilot Integrated Apps'. Read Integrated Apps and Manage Copilot Chat; no corresponding operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[2].governs; controls[2].ui; Before rollout; At rollout",
+      "n": 54,
+      "where": "controls[1].governs; controls[1].note; Risk assessment; Governance controls",
       "type": "applicability",
-      "claim": "Specific users/group in the organization can install restricts self-installation and use to the selected users or groups.",
+      "claim": "Blocking the Copilot app is tenant-wide and also blocks Microsoft 365 Copilot licence holders.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "Specific users/group in the organization can install means that only the users selected by you are able to install the app on their own from the store and use it in the client. Unselected users are not able to do so.",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide across the Microsoft Copilot app, Outlook, and the web, including for users assigned a Microsoft 365 Copilot license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[2].note; At rollout",
+      "n": 55,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The cross-application app documentation says Integrated Apps controls affect Outlook and the Microsoft Copilot application, not Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The app is only be blocked in the Microsoft Copilot application and Outlook. Teams continues to honor the current setting for Teams Apps made in the Teams admin center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Manage Copilot Chat gives a conflicting statement that Integrated Apps blocking also blocks Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[2].governs; controls[2].note; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The availability setting controls which users can self-install and use the app rather than changing administrator deployments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The availability setting of an app doesn't impact any admin deployed apps. The availability setting only allows you to control which end users can install and use these apps on their own.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].note; Governance guidance",
       "type": "behaviour",
-      "claim": "Availability settings do not affect administrator deployments, and earlier administrator deployments remain honoured.",
+      "claim": "Previous administrator deployments remain honoured after changing app availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "The availability setting of an app doesn't impact any admin deployed apps. The availability setting only allows you to control which end users can install and use these apps on their own. Any previous admin deployments made are still be honored.",
+      "quote": "Any previous admin deployments made are still be honored.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[2].note; Before rollout; At rollout",
+      "n": 59,
+      "where": "controls[2].note; Governance guidance",
       "type": "applicability",
-      "claim": "Microsoft documents assigning a licensed-users-only group to this availability option when restricting Copilot Chat to licensed users, including government customers.",
+      "claim": "A licensed-users-only group can be assigned to restrict Copilot app self-installation, including for government customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
       "quote": "To prevent the Copilot app from being available in the App store for unlicensed users, select Specific users/group in the organization can install and assign a group that includes only licensed users.",
@@ -603,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[3].ui; Before rollout; Governance controls table",
+      "n": 60,
+      "where": "controls[3].ui; Governance guidance; Governance controls table",
       "type": "admin-path",
-      "claim": "User licences can be managed at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "claim": "User licences are managed at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
@@ -614,32 +685,21 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 61,
       "where": "controls[3].api; Governance controls table",
       "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a user licence through Microsoft Graph PowerShell.",
+      "claim": "The printed Set-MgUserLicense command assigns the selected SKU to the identified user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. ... Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[3].governs; controls[3].note; Before rollout; After rollout",
+      "n": 62,
+      "where": "controls[3].governs; controls[3].note; Governance guidance",
       "type": "licensing",
-      "claim": "Assignment of the Copilot add-on distinguishes the Premium experience from Basic.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience ... which includes everything in Microsoft 365 Copilot (Basic)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[3].note; Governance controls table; rationale: cost",
-      "type": "licensing",
-      "claim": "Not assigning the Copilot add-on does not by itself remove the Basic in-app experience.",
+      "claim": "The Copilot add-on distinguishes Premium from Basic, so withholding it does not itself remove the Basic in-app experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "You don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word, Excel, PowerPoint, and OneNote.",
@@ -647,21 +707,21 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Scope: Apps; controls[1].governs; controls[2].governs",
-      "type": "behaviour",
-      "claim": "The Copilot integrated app provides Copilot Chat in Outlook and is managed through Integrated Apps.",
+      "n": 63,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The Copilot resources in Tenant Configuration Management are documented as preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "The Copilot app provides Copilot Chat in the Microsoft Copilot app and Outlook across web, desktop, and mobile, and on the web at m365.cloud.microsoft/chat. You manage the app through the Integrated Apps portal in the Microsoft 365 admin center.",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "This article lists the Copilot resource types supported in preview for monitoring and snapshots through the Tenant Configuration Management (TCM) APIs in Microsoft Graph beta.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance controls: Tenant Configuration Management paragraph",
-      "type": "behaviour",
-      "claim": "The preview TCM Copilot resource list includes a side-pane setting that shows or hides Copilot Chat entry points in Microsoft 365 apps for unlicensed users.",
+      "n": 64,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The TCM side-pane resource shows or hides Microsoft 365 app Copilot Chat entry points for users without the Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "Shows or hides Microsoft 365 Copilot Chat entry points in Microsoft 365 apps for users without a Microsoft 365 Copilot license.",
@@ -669,10 +729,10 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Governance controls: Tenant Configuration Management paragraph",
+      "n": 65,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "The TCM side-pane setting does not apply to Microsoft 365 Copilot licensed users.",
+      "claim": "The TCM side-pane policy does not apply to licensed users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "This policy doesn't apply to licensed users.",
@@ -680,32 +740,32 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Governance controls: Tenant Configuration Management paragraph",
+      "n": 66,
+      "where": "Governance controls",
       "type": "role",
-      "claim": "AI Administrator is the least-privileged signed-in-user role for TCM Copilot remediation and applyOnce.",
+      "claim": "AI Administrator is the least-privileged signed-in-user role for remediation and applyOnce on this TCM resource.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "For remediation and applyOnce, AI Administrator is the least-privileged Microsoft Entra role for the signed-in user. This role requirement applies to the user, not to the TCM service principal.",
+      "quote": "For remediation and applyOnce, AI Administrator is the least-privileged Microsoft Entra role for the signed-in user.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Open questions: copilotChatSidePane availability to DoD; Governance controls: TCM paragraph",
+      "n": 67,
+      "where": "Governance controls",
       "type": "availability",
-      "claim": "Whether the copilotChatSidePane setting in Tenant Configuration Management is available to DoD tenants remains an open question.",
-      "status": "contradicted",
+      "claim": "TCM is available only in the global service, not national clouds, so the TCM side-pane control is unavailable to DoD.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/graph/unified-tenant-configuration-management-concept-overview",
       "quote": "TCM as a service is available only in the global service, not in national clouds.",
-      "severity": "blocker",
-      "fix": "Remove the DoD-availability question from Open questions. Add to the existing Tenant Configuration Management paragraph: 'Tenant Configuration Management is available only in the global service, not in national clouds, so this TCM control is not available to DoD tenants.' Cite https://learn.microsoft.com/graph/unified-tenant-configuration-management-concept-overview. Do not imply that this establishes availability of the underlying Cloud Policy setting in DoD."
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-29T08:50:33.764Z",
+    "at": "2026-12-29T11:42:57.185Z",
     "summary": {
-      "links": 15,
+      "links": 16,
       "unreachable": 0,
       "uiPaths": 4,
       "uiPathsWithMissingWords": 0,
@@ -755,12 +815,17 @@
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "url": "https://learn.microsoft.com/graph/unified-tenant-configuration-management-concept-overview",
         "ok": true,
         "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
         "ok": true,
         "status": 200
       },
@@ -912,6 +977,12 @@
     {
       "date": "2026-12-22",
       "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-29",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

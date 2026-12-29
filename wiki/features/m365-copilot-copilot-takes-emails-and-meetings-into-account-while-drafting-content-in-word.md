@@ -55,6 +55,9 @@ sources:
   - title: "Which labelled files and emails Copilot may not process, including in Copilot in Word (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
     kind: "learn"
+  - title: "Craft content with Copilot in Microsoft Word"
+    url: "https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot"
+    kind: "learn"
 videos: []
 related: ["m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-emails-and-mee","oversharing","sensitivity-labels","m365-copilot-current-web-content-included-when-drafting-with-copilot-in-word"]
 controls:
@@ -87,7 +90,7 @@ controls:
     note: "The path ends at selecting the policy location. Add a rule with Content contains > Sensitivity labels and the action Prevent Copilot and Cowork from processing content."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-22"
+updated: "2026-12-29"
 roadmapModified: "2025-03-04T00:30:04"
 changes:
   - date: "2026-12-03"
@@ -114,26 +117,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-29"
+    note: "Corrected after the independent check: replaced the statement that Microsoft Learn does not describe this feature with what current Learn training says about Copilot in Word using work context without explicit references."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-29"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 74
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "39d8208467232a09562b71ebdcb46507"
+  contradicted: 0
+  attempts: 0
+  hash: "b30df7df66dc188608c67ea76c75bac7"
 ---
 
 ## What's changing
 
 Microsoft plans to let Copilot in Word use a user's emails and meetings as context when it drafts content, so that the user no longer has to reference them by hand. The roadmap item states: "You will no longer need to reference certain types of organizational data for Copilot to generate contextually relevant content. People and chats will still need to be referenced explicitly."
 
-Microsoft Learn does not describe this feature yet. What follows about its behaviour is the roadmap's description. The item does not say which emails or meetings Copilot selects, whether the user sees or can remove them before the draft is written, or whether the behaviour is on by default. Microsoft has not stated what happens on arrival. Today, users can attach files, emails and meetings as references in Draft with Copilot ([2025 Microsoft 365 Copilot release notes](https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes)). Microsoft's Ignite 2024 Word blog also described a related step in which Copilot looks for related files, emails and meetings that might be useful as sources.
+The roadmap record still says In development. Current Microsoft Learn training ([Craft content with Copilot in Microsoft Word](https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot)) describes Copilot in Word as able to use relevant work context without explicit references, depending on permissions and settings; it does not identify a rollout date or arrival default for this roadmap item. The item does not say which emails or meetings Copilot selects, whether the user sees or can remove them before the draft is written, or whether the behaviour is on by default. Microsoft has not stated what happens on arrival. Today, users can attach files, emails and meetings as references in Draft with Copilot ([2025 Microsoft 365 Copilot release notes](https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes)). Microsoft's Ignite 2024 Word blog also described a related step in which Copilot looks for related files, emails and meetings that might be useful as sources.
 
 The roadmap item is **In development** for Worldwide (Standard Multi-Tenant), web platform, General Availability release phase, with a target of **March CY2025**. The record was last modified in March 2025. That target is now well past and the item has not moved to Rolling out, so treat the date as out of date and watch the item and Message center for a new one.
 
@@ -226,10 +233,4 @@ The privacy control for connected experiences that analyse content turns off Cop
 risk: Medium. Copilot would pull mailbox and meeting content into drafts that the user did not choose. Existing permissions and Purview DLP for Copilot cover this, but no switch for this behaviour alone is documented.
 cost: Low. Grounding in emails and meetings is part of the Microsoft 365 Copilot (Premium) licensed experience. The new cost shown is admin time, plus E5-level licensing if you want DLP to keep labelled emails out of Copilot.
 impact: Medium. Users with a Microsoft 365 Copilot licence who draft in Word for the web would notice different, more personal drafts. Admins and compliance teams need to check what those drafts can draw on.
--->
-
-<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not describe this feature yet, so its behaviour is known only from the roadmap. | Found: A prompt without explicit references can still use relevant work context or available web information, depending on your permissions and settings. | Fix: Replace 'Microsoft Learn does not describe this feature yet. What follows about its behaviour is the roadmap's description.' with 'The supplied roadmap record still says In development. Current Microsoft Learn training describes Copilot in Word as able to use relevant work context without explicit references, depending on permissions and settings; it does not identify a rollout date or arrival default for this roadmap item.' Cite https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot. Microsoft also describes files, emails and meetings as possible work context at https://support.microsoft.com/office/draft-and-add-content-with-copilot-in-word-069c91f0-9e42-4c9a-bbce-fddf5d581541; add that citation to the same paragraph rather than implying all such behaviour is exclusively a future plan. | Source: https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot
 -->

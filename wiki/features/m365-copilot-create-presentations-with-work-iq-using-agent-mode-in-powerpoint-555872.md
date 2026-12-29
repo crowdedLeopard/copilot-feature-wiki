@@ -71,17 +71,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 46
+  confirmed: 45
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "71a6da2ef9f8afc963cc7f56e416dcc3"
 ---
@@ -179,10 +181,10 @@ cost: Low. The roadmap item names no meter or price; the known cost is the Micro
 impact: Medium. Copilot-licensed people who use PowerPoint on Mac notice it directly; the roadmap record lists the Mac platform and Worldwide (Standard Multi-Tenant) only.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Change & support; Scope; Open questions / availability: The Work IQ presentation release-note entry is tagged Windows, not Mac, presented as a separate entry that differs from this roadmap item's platform. | Found: Create presentations with Work IQ using Agent Mode in Copilot in PowerPoint [Windows] ... Roadmap ID: 555874 | Fix: Replace the sentences from 'A Microsoft 365 Copilot release-notes entry' through 'follows the roadmap record for Mac' with: 'The Microsoft 365 Copilot release notes dated 1 July 2026 describe the Windows counterpart, roadmap item 555874, under "Create presentations with Work IQ using Agent Mode in Copilot in PowerPoint". That entry says Work IQ gathers relevant files, meetings and emails to help build presentations; it does not confirm the Mac implementation described by roadmap item 555872.' In Change & support, replace 'Microsoft lists Mac, web and Windows separately, and the release notes tag the feature [Windows] only' with 'Microsoft lists Mac, web and Windows counterparts separately, and this release-note entry describes the Windows counterpart'. Replace the second Open question with 'Is the feature available in our Mac clients as roadmap item 555872 states? The release notes describe the Windows counterpart.' In Scope, replace the last Platform sentence with 'The release notes describe the Windows counterpart, roadmap item 555874.' | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence; Scope / licensing: The comparison table describes the Basic experiences as web-data-only. | Found: Securely interact with Copilot Chat using web data only ... Pay-as-you-go work data agents. | Fix: In licensing.notes and the Licence paragraph, replace the unqualified Basic comparison with: 'The table describes Copilot Chat in the Basic columns as web-data-only, but also lists pay-as-you-go work-data agents; this does not establish entitlement to the Work IQ option in PowerPoint on Mac.' Keep the narrower Mac-specific entitlement question open. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [supported, minor] front matter: cost; rationale: cost / cost: The low cost rating is accompanied by a rationale naming the Copilot add-on licence as a known cost without distinguishing licences already held. | Found: Work IQ is included with Microsoft 365 Copilot (Premium), whereas the Work IQ API is a distinct usage-based billing offering | Fix: Keep cost low for the existing licensed audience. Replace the cost rationale with: 'Low. For users who already hold Microsoft 365 Copilot (Premium), Work IQ is included; the known incremental costs of this change are admin review and user communication. A licence or credit rule specific to this Mac capability is not yet published.' | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] What's changing; Risk assessment: Change & support; Scope; Open questions / availability: The presentation release-note entry is tagged Windows rather than Mac, presented as a platform difference from this roadmap record. | Found: Create presentations with Work IQ using Agent Mode in Copilot in PowerPoint [Windows] Roadmap ID: 555874 | Fix: Replace the platform-discrepancy explanation with: 'The release notes dated 1 July 2026 describe the Windows counterpart, roadmap item 555874. They do not confirm the Mac implementation described by roadmap item 555872.' In Scope and Change & support, call it the Windows counterpart rather than a platform conflict. Replace the second Open question with 'Is the feature available in our Mac clients as roadmap item 555872 states? The release notes describe the Windows counterpart.' | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: The overview's Basic columns describe a web-data-only experience. | Found: Securely interact with Copilot Chat using web data only ... Pay-as-you-go work data agents. | Fix: In licensing.notes and the Licence paragraph, replace the unqualified Basic comparison with: 'The table describes Copilot Chat in the Basic columns as web-data-only, but also lists pay-as-you-go work-data agents; this does not establish entitlement to the Work IQ option in PowerPoint on Mac.' | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [contradicted, minor] front matter: cost; rationale: cost / consistency: The low cost rating is explained by a rationale that names an add-on licence as a known cost without distinguishing licences already held. | Found: cost: "low"; "the known cost is the Microsoft 365 Copilot add-on licence ... plus admin time." The standard defines low as indirect cost only and medium as add-on licences for a subset of users. | Fix: Keep cost low for the existing licensed audience. Replace the cost rationale with: 'Low. For users who already hold Microsoft 365 Copilot (Premium), Work IQ is included; the known incremental costs of this change are admin review and user communication. A licence or credit rule specific to this Mac capability is not yet published.'
 -->

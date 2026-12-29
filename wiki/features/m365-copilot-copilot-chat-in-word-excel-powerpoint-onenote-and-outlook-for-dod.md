@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "The roadmap item says the pane is available to Copilot Chat users with a Microsoft 365 licence and to Microsoft 365 Copilot licensed users. Microsoft Copilot is an add-on in DoD for listed plans including Microsoft 365 G5 and G3 (License options page)."
+  notes: "The roadmap item says the pane is available to Copilot Chat users with a Microsoft 365 licence and to Microsoft 365 Copilot licensed users. Microsoft Copilot is available as an add-on for eligible US Government Microsoft 365 subscription plans (What you need to use Microsoft Copilot)."
 audiences: ["m365-admin","security","service-owner","change-adoption"]
 tags: ["copilot-chat","m365-copilot","word","excel","powerpoint","onenote","outlook","microsoft-365-apps","unlicensed-users","web-grounding","licensing","dod"]
 sources:
@@ -34,7 +34,7 @@ sources:
   - title: "Microsoft Copilot overview"
     url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
-  - title: "License options for Microsoft Copilot"
+  - title: "What you need to use Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
     kind: "learn"
   - title: "Data, Privacy, and Security for Microsoft Copilot"
@@ -46,11 +46,14 @@ sources:
   - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
     url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
     kind: "learn"
-  - title: "Apps for Microsoft 365 that work across application hosts"
-    url: "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365"
+  - title: "Overview of the Tenant Configuration Management APIs in Microsoft Graph"
+    url: "https://learn.microsoft.com/graph/unified-tenant-configuration-management-concept-overview"
     kind: "learn"
   - title: "Copilot features in Word, Excel, PowerPoint, Outlook and OneNote (connected experiences that analyse content) (Group Policy Management)"
     url: "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls"
+    kind: "learn"
+  - title: "Whether the Copilot app (Copilot Chat in Outlook and the Microsoft Copilot app) is blocked for the whole organisation (Microsoft 365 admin center)"
+    url: "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365"
     kind: "learn"
   - title: "Which users hold a Microsoft 365 Copilot licence (Premium rather than Basic experience) (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
@@ -101,7 +104,7 @@ controls:
     note: "Decides Premium versus Basic; it does not remove the Basic pane from users without the add-on."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-29"
 roadmapModified: "2025-11-21T00:00:57"
 changes:
   - date: "2026-11-29"
@@ -124,19 +127,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-29"
+    note: "Corrected: Tenant Configuration Management is available only in the global service, so its copilotChatSidePane control is not available to DoD tenants (open question removed); add-on licensing now follows the current What you need to use Microsoft Copilot page."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "5ed8523faf614d1821440793760b6dbb"
+  contradicted: 0
+  attempts: 0
+  hash: "15251ae16f62b226b708a827fec75210"
 ---
 
 ## What's changing
@@ -176,7 +183,7 @@ For DoD tenants the questions are where prompts go, what content users can feed 
 
 **Licence.** The roadmap item says the pane is available to Copilot Chat users with a Microsoft 365 licence and to Microsoft 365 Copilot licensed users. The [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) calls Copilot Chat (Basic) the standalone baseline experience included with eligible Microsoft 365 licences, and says Microsoft 365 Copilot (Basic) users don't have the add-on but can use Copilot in Word, Excel, PowerPoint and OneNote. It notes that some features are subject to fair use limits.
 
-**Premium add-on.** The [License options](https://learn.microsoft.com/copilot/plan/copilot-license-options) page says Microsoft Copilot is available as an add-on in GCC, GCC High and DoD for listed plans, including Microsoft 365 G5, G3 and F1 and Office 365 G5, G3, G1 and F3. The add-on gives the full in-app experience grounded in organisational data when Work IQ is on; the roadmap item does not make it a condition for the pane.
+**Premium add-on.** Microsoft Copilot is available as an add-on for eligible US Government Microsoft 365 subscription plans. Microsoft also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use it ([What you need to use Microsoft Copilot](https://learn.microsoft.com/copilot/plan/copilot-license-options)). The add-on gives the full in-app experience grounded in organisational data when Work IQ is on; the roadmap item does not make it a condition for the pane.
 
 **Indirect costs.** Admin time to decide who gets the pane, and help desk time for the web-app gap for Basic users.
 
@@ -223,25 +230,16 @@ The connected-experiences policy is broad: it removes Copilot from Word, Excel, 
 
 In Integrated Apps, the Copilot app settings apply to both the Microsoft Copilot and Copilot Chat apps, and blocking the app is tenant-wide, including for Microsoft 365 Copilot licence holders. The Integrated Apps controls affect Outlook and the Microsoft Copilot app, not Teams, and are documented for Global Administrators. The [Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat#block-users-from-using-copilot-chat) page disagrees: its Block users from using Copilot Chat section says Integrated Apps blocking also blocks Teams.
 
-Microsoft Graph Tenant Configuration Management (preview) lists a [copilotChatSidePane resource](https://learn.microsoft.com/graph/utcm-copilot-resources#copilotchatsidepane-resource-type) that shows or hides Copilot Chat entry points in Microsoft 365 apps for users without a Microsoft 365 Copilot license; it does not apply to licensed users, and AI Administrator is the least-privileged role for remediation and applyOnce.
+Microsoft Graph Tenant Configuration Management (preview) lists a [copilotChatSidePane resource](https://learn.microsoft.com/graph/utcm-copilot-resources#copilotchatsidepane-resource-type) that shows or hides Copilot Chat entry points in Microsoft 365 apps for users without a Microsoft 365 Copilot license; it does not apply to licensed users, and AI Administrator is the least-privileged role for remediation and applyOnce. [Tenant Configuration Management](https://learn.microsoft.com/graph/unified-tenant-configuration-management-concept-overview) is available only in the global service, not in national clouds, so this TCM control is not available to DoD tenants.
 
 ## Open questions
 
 - When will Copilot Chat reach the Word, Excel, PowerPoint and OneNote web apps for Microsoft 365 Copilot (Basic) users in DoD? Watch the service description's feature availability table.
 - Does the pane appear for eligible DoD users without an administrator acting, or does it depend on a tenant setting? Watch Message center and the Copilot overview.
-- Is the copilotChatSidePane setting in Tenant Configuration Management available to DoD tenants, and where does it appear in the admin centre? Watch the Tenant Configuration Management documentation.
 - When will Edit with Copilot in Excel reach DoD, ending the stated limit on analysing structured Excel data? Watch the service description.
 
 <!-- rationale
 risk: Medium. A generative AI chat reaches the everyday Office apps of DoD users, including users without the Copilot add-on; it stays in the government cloud, but the documented app-side switch also removes other Office features.
 cost: Low. The roadmap item makes the pane available to Copilot Chat users with a Microsoft 365 licence; the Microsoft 365 Copilot add-on is needed only for the Premium experience. The known cost is admin and help desk time.
 impact: High. Every DoD user with an eligible Microsoft 365 licence is in scope across desktop, Mac, mobile and web, and Basic and Premium users see different experiences.
--->
-
-<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: copilotChatSidePane availability to DoD; Governance controls: TCM paragraph / availability: Whether the copilotChatSidePane setting in Tenant Configuration Management is available to DoD tenants remains an open question. | Found: TCM as a service is available only in the global service, not in national clouds. | Fix: Remove the DoD-availability question from Open questions. Add to the existing Tenant Configuration Management paragraph: 'Tenant Configuration Management is available only in the global service, not in national clouds, so this TCM control is not available to DoD tenants.' Cite https://learn.microsoft.com/graph/unified-tenant-configuration-management-concept-overview. Do not imply that this establishes availability of the underlying Cloud Policy setting in DoD. | Source: https://learn.microsoft.com/graph/unified-tenant-configuration-management-concept-overview
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] licensing.notes; Cost and licensing: Premium add-on; sources / licensing: The licensing page lists Microsoft 365 G5, G3 and F1 and Office 365 G5, G3, G1 and F3 as government prerequisite plans. | Found: | Microsoft 365 | Microsoft 365 G5Microsoft 365 G3Microsoft 365 F1 | | Office 365 | Office 365 G5Office 365 G3Office 365 G1Office 365 F3 | | Fix: The search excerpt retains the plan table, but the fetched page now permits broader purchasing. Replace the listed-plan wording in licensing.notes and Premium add-on with: 'Microsoft Copilot is available as an add-on for eligible US Government Microsoft 365 subscription plans. Microsoft also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use it.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options and rename that source 'What you need to use Microsoft Copilot'. Preserve the Work IQ qualification and the roadmap's baseline entitlement. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
 -->
