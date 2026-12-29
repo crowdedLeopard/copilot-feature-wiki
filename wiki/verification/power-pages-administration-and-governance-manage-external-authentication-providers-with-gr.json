@@ -3,7 +3,7 @@
   "roadmapId": 578062,
   "title": "Power Pages: environment-level governance of external authentication providers",
   "status": "verified-with-gaps",
-  "date": "2026-12-21",
+  "date": "2026-12-29",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -20,13 +20,13 @@
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 4
+    "minor": 5
   },
-  "summary": "The briefing passes: the roadmap facts, unrestricted authentication default and effects on existing sign-in methods are supported. Minor corrections should complete both admin paths, reproduce the targeting labels exactly and distinguish published Power Pages licensing from unpublished terms specific to authentication governance.",
+  "summary": "The defaults, enforcement behaviour and control locations are supported. Minor corrections should complete the admin paths and option labels, acknowledge published Power Pages licensing, and distinguish the roadmap target from a conflicting release-plan date.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title; Scope",
+      "where": "front matter: products; title; summary",
       "type": "record",
       "claim": "This feature belongs to Power Pages.",
       "status": "supported",
@@ -54,8 +54,8 @@
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "Replace the timing sentence with: 'The roadmap lists preview for November CY2026 and targets general availability for January CY2027, in Worldwide, GCC, GCC High and DoD; the Power Platform release-plan page instead lists general availability as Jan 2026.' Add https://learn.microsoft.com/power-platform/release-plan/2025wave2/power-pages/manage-external-authentication-provider-governance to sources; its table reads 'Users, automatically | - | Jan 2026'. Keep the front-matter dates aligned with the supplied roadmap record."
     },
     {
       "n": 4,
@@ -70,31 +70,9 @@
     },
     {
       "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The listed clouds are Worldwide, GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms",
-      "type": "record",
-      "claim": "The listed platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The listed release phases are General Availability and Preview.",
+      "claim": "The release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -102,10 +80,43 @@
       "fix": null
     },
     {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms",
+      "type": "record",
+      "claim": "The platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 8,
-      "where": "title; summary; What's changing; controls[0].scope; Why it matters",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-10-23T22:45:54.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-23T22:45:54\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; controls[0].scope; What's changing; Scope",
       "type": "behaviour",
-      "claim": "Learn documents administrator governance of authentication options for Power Pages sites at environment level.",
+      "claim": "Administrators can govern which authentication options makers may configure across sites in an environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
       "quote": "Authentication governance gives you, as an admin, control over which authentication options makers can configure for Power Pages sites in your environments.",
@@ -113,21 +124,21 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "summary; What's changing; rationale: impact",
+      "n": 10,
+      "where": "summary; What's changing",
       "type": "behaviour",
-      "claim": "Authentication governance supports site-specific exceptions within an environment.",
+      "claim": "Environment-level authentication governance supports site-specific exceptions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
+      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control#configure-authentication-governance-controls",
       "quote": "All sites except specific sites | Makers can configure the option for every site except the sites you select.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "What's changing; rationale: impact",
       "type": "record",
-      "claim": "The roadmap says makers will only see and select approved identity providers when configuring authentication.",
+      "claim": "The roadmap says makers will only see and select approved identity providers when setting up authentication.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Makers will only see and select from the approved IDPs when setting up authentication, ensuring consistent governance and alignment with enterprise security policies.",
@@ -135,21 +146,21 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing",
+      "n": 12,
+      "where": "What's changing; Governance guidance: At rollout; rationale: impact",
       "type": "behaviour",
-      "claim": "Learn says a governance-blocked protocol or identity provider appears dimmed in the design studio and cannot be configured.",
+      "claim": "Learn says a blocked protocol or identity provider appears dimmed in the design studio and cannot be configured.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
+      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control#maker-and-user-experience",
       "quote": "In the design studio, a protocol or identity provider that governance blocks appears dimmed and can't be configured.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "front matter: defaultState; What's changing; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "The authentication restriction control is admin-opt-in: all authentication options are allowed by default unless administrators restrict them.",
+      "claim": "Authentication restrictions are admin-opt-in: all authentication options are allowed by default unless administrators configure restrictions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
       "quote": "By default, all authentication options are allowed for makers to configure. No action is required unless your organization wants to restrict the options available to makers.",
@@ -157,24 +168,13 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Previously configured tenant external-authentication restrictions are preserved.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
-      "quote": "If you set an external-authentication control for your tenant before environment-level granular governance was introduced, that setting is preserved.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn advises reviewing preserved tenant authentication settings for each environment.",
+      "claim": "Previously configured tenant external-authentication controls are preserved and Learn recommends reviewing them per environment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
-      "quote": "Review it for each environment to confirm that it still matches your intent.",
+      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control#configure-authentication-governance-controls",
+      "quote": "If you set an external-authentication control for your tenant before environment-level granular governance was introduced, that setting is preserved. Review it for each environment to confirm that it still matches your intent.",
       "severity": null,
       "fix": null
     },
@@ -182,7 +182,7 @@
       "n": 15,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap labels the feature Enabled for end users automatically, separately from Learn's default restriction behavior.",
+      "claim": "The roadmap says Enabled for end users automatically, separately from Learn's documented restriction default.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enabled for:\n\nEnabled for end users automatically",
@@ -195,7 +195,7 @@
       "type": "availability",
       "claim": "Learn marks authentication protocol controls as preview and subject to change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
+      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control#how-each-authentication-control-works",
       "quote": "Authentication protocols (preview)\n\n[This section is prerelease documentation and is subject to change.]",
       "severity": null,
       "fix": null
@@ -206,7 +206,7 @@
       "type": "availability",
       "claim": "Learn marks OAuth 2.0 identity provider controls as preview and subject to change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
+      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control#how-each-authentication-control-works",
       "quote": "OAuth 2.0 identity providers (preview)\n\n[This section is prerelease documentation and is subject to change.]",
       "severity": null,
       "fix": null
@@ -217,7 +217,7 @@
       "type": "availability",
       "claim": "Learn marks local authentication controls as preview and subject to change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
+      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control#how-each-authentication-control-works",
       "quote": "Local authentication (preview)\n\n[This section is prerelease documentation and is subject to change.]",
       "severity": null,
       "fix": null
@@ -226,7 +226,7 @@
       "n": 19,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap gives the Power Platform admin center path Manage > Power Pages > Governance settings > Authentication providers.",
+      "claim": "The roadmap gives the path Power Platform admin center > Manage > Power Pages > Governance settings > Authentication providers.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "To enable this feature, go to the Power Platform admin center. Navigate to Manage > Power Pages > Governance settings > Authentication providers.",
@@ -237,18 +237,18 @@
       "n": 20,
       "where": "controls[0].ui; What's changing; Governance controls table",
       "type": "admin-path",
-      "claim": "Authentication governance is reached in Power Platform admin center through Manage > Products > Power Pages > Settings > Authentication > option > environment > Manage.",
+      "claim": "Learn gives Power Platform admin center > Manage > Products > Power Pages > Settings > Authentication > option > environment > Manage for authentication governance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/external-auth-control#configure-authentication-governance-controls",
       "quote": "Under Authentication, select the authentication option you want to manage.\nSelect an environment, and then select Manage.\nChoose the sites where makers can configure the authentication option.",
       "severity": "minor",
-      "fix": "Extend controls[0].ui.path and its prose and rendered copies to 'Manage > Products > Power Pages > Settings > Authentication > option > environment > Manage > site-targeting option'. The final placeholder denotes the documented site-targeting choice, not a literal menu label."
+      "fix": "Extend controls[0].ui.path and its prose and rendered copies to 'Manage > Products > Power Pages > Settings > Authentication > option > environment > Manage > site-targeting option'. The last placeholder denotes the documented site-targeting choice, not a literal menu label."
     },
     {
       "n": 21,
       "where": "controls[0].note; Governance controls table",
       "type": "behaviour",
-      "claim": "The targeting choices are all sites, all sites except specific sites, specific sites, and none of the sites.",
+      "claim": "Authentication governance offers all-sites, all-sites-except-specific-sites, specific-sites and no-sites targeting choices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/external-auth-control#configure-authentication-governance-controls",
       "quote": "All sites in this environment\nAll sites except specific sites\nSpecific sites\nNone of the sites in this environment",
@@ -259,15 +259,26 @@
       "n": 22,
       "where": "controls[0].api; Governance controls table and following paragraph",
       "type": "absence",
-      "claim": "Microsoft documents no API or automation equivalent for the environment-level authentication governance setting.",
+      "claim": "No API or automation operation is documented for setting the environment-level authentication governance policy.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages authentication governance Power Platform API pac admin PowerShell Set-TenantSettings; authentication governance Dataverse Web API. Opened external-auth-control, admin/admin-api, pac power-pages and pac admin references; no equivalent governance-setting operation found.",
+      "quote": "Searched: 'Power Pages authentication governance external-auth-control Power Platform API pac admin pages PowerShell Set-TenantSettings'; read external-auth-control, Power Platform Websites operations, pac admin/pages/power-pages and Set-TenantSettings. No operation sets this governance policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
+      "where": "controls[1].governs; controls[1].scope; Governance controls table",
+      "type": "applicability",
+      "claim": "An environment-level governance policy controls whether makers may make non-production Power Pages sites public.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/admin/site-visibility-governance",
+      "quote": "Tenant admins can control whether makers can make a Power Pages site public when either the site or its environment is non-production.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
       "claim": "Non-production visibility governance is reached through Manage > Products > Power Pages > Settings > Set site visibility to public access for non-production sites > environment in Power Platform admin center.",
@@ -275,33 +286,55 @@
       "source": "https://learn.microsoft.com/power-pages/admin/site-visibility-governance",
       "quote": "Select the Settings tab.\nSelect Set site visibility to public access for non-production sites.\nSelect the environment you want to manage.\nChoose a policy value:",
       "severity": "minor",
-      "fix": "Extend controls[1].ui.path and its rendered copy to 'Manage > Products > Power Pages > Settings > Set site visibility to public access for non-production sites > environment > policy value'. The final placeholder denotes None, All, All sites except specific sites, or Specific sites."
-    },
-    {
-      "n": 24,
-      "where": "controls[1].governs; controls[1].scope; Governance controls table",
-      "type": "applicability",
-      "claim": "Public visibility governance for non-production sites is configured per environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/admin/site-visibility-governance",
-      "quote": "This governance control applies when either the site or its environment is non-production.\nSelect the environment you want to manage.",
-      "severity": null,
-      "fix": null
+      "fix": "Extend controls[1].ui.path and its rendered copy to 'Manage > Products > Power Pages > Settings > Set site visibility to public access for non-production sites > environment > policy value'. The last placeholder denotes None, All, All sites except specific sites, or Specific sites."
     },
     {
       "n": 25,
       "where": "controls[1].api; Governance controls table",
       "type": "absence",
-      "claim": "Microsoft documents no API or automation equivalent for the environment policy governing public visibility of non-production sites.",
+      "claim": "No API or automation operation is documented for setting the non-production public-access governance policy.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages non production site visibility governance Power Platform API PowerShell pac admin; site visibility non-production governance PowerShell. Opened site-visibility-governance, admin/admin-api, pac power-pages and pac admin; no equivalent environment-policy operation found.",
+      "quote": "Searched: 'Power Pages non-production site visibility governance Power Platform API PowerShell pac admin Set-TenantSettings'; read site-visibility-governance, site-visibility, Websites operations and pac references. Site visibility and role-delegation operations do not set this governance policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Governance controls: final sentence",
+      "where": "Why it matters; Risk assessment: Change & support; Governance controls; rationale: risk and impact",
+      "type": "behaviour",
+      "claim": "Blocking an authentication option can prevent users of an existing live site from signing in through that option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control#configure-authentication-governance-controls",
+      "quote": "When a governance setting that blocks an authentication option takes effect, users can no longer sign in or register by using that authentication option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "The authentication governance setting takes precedence over existing maker configuration that uses a blocked option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control#configure-authentication-governance-controls",
+      "quote": "If an existing site configuration uses a sign-in method associated with a blocked option, the governance setting takes precedence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls: paragraph after table",
+      "type": "absence",
+      "claim": "The authentication governance Learn page does not specify the exact administrator role required.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Power Pages authentication governance controls required administrator role'; read external-auth-control in full and role-search excerpts, including Power Pages RBAC. The cited authentication page says admin but specifies no exact role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls: paragraph after table",
       "type": "role",
       "claim": "Tenant administrators configure non-production public-access governance.",
       "status": "supported",
@@ -311,29 +344,7 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Governance controls: final paragraph",
-      "type": "behaviour",
-      "claim": "An authentication governance block takes precedence over existing maker configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
-      "quote": "If an existing site configuration uses a sign-in method associated with a blocked option, the governance setting takes precedence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Why it matters; Risk assessment: Change & support; Governance controls; rationale: risk and impact",
-      "type": "behaviour",
-      "claim": "Blocking an authentication option stops users of existing sites from signing in through that option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/security/external-auth-control",
-      "quote": "When a governance setting that blocks an authentication option takes effect, users can no longer sign in or register by using that authentication option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
+      "n": 30,
       "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "The licensing model is unknown and licensing is described as not yet published.",
@@ -344,24 +355,13 @@
       "fix": "Set licensing.model to 'included'. Set licensing.notes to 'An option within Power Pages, whose licensing is capacity based for authenticated users per website/month and anonymous users per website/month, through subscriptions or pay-as-you-go meters. No licensing or meter specific to authentication governance is published.' Cite https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-pages. Replace the cost rationale's 'No licence is published' with 'No licence specific to this control is published'."
     },
     {
-      "n": 30,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Feature-specific licensing for authentication governance has not been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages authentication governance licensing Managed Environments pricing; Power Pages authentication governance licensing. Opened external-auth-control and Power Platform licensing FAQs, including Power Pages and security/governance requirements; no feature-specific licence found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 31,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Metering specific to authentication governance has not been published.",
+      "claim": "No licensing requirement specific to authentication governance has been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages authentication governance licensing Managed Environments pricing. Opened external-auth-control and Power Platform licensing FAQs; the Power Pages section publishes authenticated and anonymous user meters, not an authentication governance meter.",
+      "quote": "Searched: 'Power Pages authentication governance licensing Managed Environments license metering'; read external-auth-control, Power Platform licensing FAQs and managed-environment licensing excerpts. Product licensing is published; no licence specific to authentication governance was found.",
       "severity": null,
       "fix": null
     },
@@ -369,27 +369,27 @@
       "n": 32,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft has not published a Managed Environments dependency for authentication governance.",
+      "claim": "No meter specific to authentication governance has been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages authentication governance Managed Environments; Power Pages authentication governance licensing Managed Environments pricing. Read external-auth-control and licensing FAQ security/governance requirements, plus managed-environment licensing search excerpts; no dependency found.",
+      "quote": "Searched: 'Power Pages authentication governance licensing Managed Environments license metering' and 'Power Pages licensing capacity authenticated users website month anonymous users pay as you go FAQ'; read licensing FAQs, meter excerpts and external-auth-control. No governance-specific meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Governance controls: final paragraph",
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The authentication governance Learn page does not specify the exact administrator role required.",
+      "claim": "A Managed Environments dependency for authentication governance has not been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: external authentication governance role Power Pages. Opened and read external-auth-control in full; it describes actions by an admin without naming a required security role. The security dashboard page's viewing roles do not specify permission to configure this control.",
+      "quote": "Searched: 'Power Pages authentication governance licensing Managed Environments license metering'; read external-auth-control, licensing FAQs and managed-environment overview/licensing excerpts. None states authentication governance requires Managed Environments.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-21T09:07:49.295Z",
+    "at": "2026-12-29T05:16:51.996Z",
     "summary": {
       "links": 5,
       "unreachable": 0,
@@ -489,6 +489,12 @@
     },
     {
       "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

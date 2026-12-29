@@ -12,7 +12,7 @@ platforms: ["Desktop","Web"]
 targetDate: "January CY2027"
 previewDate: null
 risk: "low"
-cost: "none"
+cost: "low"
 impact: "low"
 defaultState: "user-opt-in"
 action: "none"
@@ -50,7 +50,7 @@ controls:
     note: "Microsoft Learn documents no Cloud Policy or mailbox policy setting for this option at the time of writing (November 2026)."
 confidence: "low"
 created: "2026-11-27"
-updated: "2026-12-09"
+updated: "2026-12-29"
 roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-11-27"
@@ -69,19 +69,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 45 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-29"
+    note: "Cost rating changed from none to low: Microsoft has not published a price or meter specific to this option; Why it matters no longer says the change leaves spend untouched."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-29"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
-  unconfirmed: 1
+  claims: 48
+  confirmed: 48
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "8013028b03c04c2ea594f107b2a6a129"
+  attempts: 0
+  hash: "00dd5d5fac18c3899e1f7078ea4ab306"
 ---
 
 ## What's changing
@@ -96,7 +100,7 @@ The roadmap item lists the feature as In development, for General Availability, 
 
 ## Why it matters
 
-For administrators this is a layout convenience, not a change to data, identity or spend. It matters to people who keep several accounts in Outlook: new Outlook for Windows supports Microsoft 365 work and school accounts alongside Outlook.com, Gmail, Yahoo, iCloud and IMAP or POP accounts, and shared and delegated mailboxes can be opened from the folder list too. Expect the main effect to be on how-to questions and on internal guides that show the folder pane.
+For administrators this is a layout convenience, not a change to data or identity as the roadmap describes it. It matters to people who keep several accounts in Outlook: new Outlook for Windows supports Microsoft 365 work and school accounts alongside Outlook.com, Gmail, Yahoo, iCloud and IMAP or POP accounts, and shared and delegated mailboxes can be opened from the folder list too. Expect the main effect to be on how-to questions and on internal guides that show the folder pane.
 
 If nobody acts, the roadmap describes users gaining an option they choose to use; no source says the folder pane's existing layout changes. There is nothing to configure, so the only work is keeping user guidance current once the option ships.
 
@@ -164,12 +168,6 @@ Microsoft Learn documents no admin setting for this option at the time of writin
 
 <!-- rationale
 risk: Low. The roadmap describes a change to how accounts already added to Outlook are shown in the folder pane, not to which data users can reach or what Outlook does on its own.
-cost: None. The option is part of Outlook, which users already need a licence for; Microsoft publishes no separate licence or charge for it. The only indirect cost is updating user guides.
+cost: Low. Allow for updating user guides and helpdesk scripts; Microsoft has not published a price or meter specific to this option.
 impact: Low. Only people with several accounts in Outlook who choose to use the option will notice it.
--->
-
-<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: cost; Why it matters; rationale: cost / cost: The feature has no additional direct cost, expressed by the none cost rating and rationale. | Found: Searched: Outlook expand collapse all accounts folder pane license pricing meter command remember state. Read the roadmap and Understand licensing in new Outlook for Windows; these establish the product entitlement but do not state that this option has no additional charge. | Fix: Set cost to low. Replace the cost rationale with 'Low. Allow for updating user guides and helpdesk scripts; Microsoft has not published a price or meter specific to this option.' In Why it matters, replace 'not a change to data, identity or spend' with 'not a change to data or identity as the roadmap describes it'. Keep the published Outlook licensing requirements and the narrower absence statements.
 -->

@@ -1,0 +1,850 @@
+{
+  "slug": "connection-references",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Connection references: which credentials does a solution's app, flow or agent use in each environment?",
+  "status": "held",
+  "date": "2026-12-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-29",
+    "reasons": [
+      "1 blocking finding (claim 46)"
+    ]
+  },
+  "counts": {
+    "claims": 59,
+    "confirmed": 56,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 1,
+    "minor": 5
+  },
+  "summary": "The desktop-flow embedding path omits the navigation needed to find the flow. Most documented mechanisms and commands are supported, but the page also overstates where direct-connection credentials are stored and should explain Microsoft's differing guidance about embedding for cloud-initiated runs.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "A connection reference is a Dataverse solution component pointing to a connection for a specific connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "A connection reference is a solution component that contains a reference to a connection about a specific connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "A connection is a stored authentication credential, such as OAuth credentials for SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "A connection is a stored authentication credential for a connector, for example OAuth credentials for the SharePoint connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Solution-aware canvas apps and flow operations bind to connection references rather than directly to connections, subject to the canvas-app qualification given later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "Both solution-aware canvas apps and operations within a solution-aware flow bind to a connection reference instead of directly to a connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Editing the connection reference changes the connection associated with the app or flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "To change a specific connection associated with a canvas app or flow, you edit the connection reference component within the solution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; Why it matters",
+      "type": "behaviour",
+      "claim": "Choosing the bound connection determines the user credentials used for the automation's connected operations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/guidance/coding-guidelines/understand-benefits-solution-aware-flows#connections-vs-connection-references",
+      "quote": "Connections establish a direct link between Power Automate and external services such as Office 365 and SharePoint to allow flows to perform actions on behalf of a user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is: Created implicitly or by hand",
+      "type": "behaviour",
+      "claim": "Creating a new connection in the flow designer or Power Apps Studio automatically creates a connection reference.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "A connection reference is automatically created when you create new connections from the flow designer or Power Apps Studio.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What it is: Created implicitly or by hand",
+      "type": "behaviour",
+      "claim": "When an action is added to a solution flow, Power Automate first tries to reuse references from the current or another solution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "When an action is added to a solution flow, Power Automate will try to reuse existing connection references from the current solution or other solutions before creating a new connection reference.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is: Flows and canvas apps differ",
+      "type": "behaviour",
+      "claim": "Flows use connection references for all connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "Flows use connection references for all connectors",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What it is: Flows and canvas apps differ",
+      "type": "behaviour",
+      "claim": "Canvas apps use connection references only for implicitly shared non-OAuth connections, such as SQL Server Authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "canvas apps only use them for implicitly shared (non-OAuth) connections, such as SQL Server Authentication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is: Swapped at import",
+      "type": "behaviour",
+      "claim": "During solution import, connections are supplied for connection references so referencing flows can be enabled after import.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "During solution import into a target environment, a connection is provided for all the connection references so any referencing flows can be turned on automatically after the import completes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What it is: Swapped at import",
+      "type": "behaviour",
+      "claim": "A deployment settings file can pre-populate target-environment connection information for automated import.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/alm/conn-ref-env-variables-build-tools",
+      "quote": "use the deployment settings file (JSON) to store the information, and pass it as a parameter when importing the solution using Power Platform Build Tools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is: Stored in Dataverse",
+      "type": "behaviour",
+      "claim": "Connection references are user-owned rows in the connectionreference table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/connectionreference",
+      "quote": "| **LogicalName** | `connectionreference` |\n| **OwnershipType** | `UserOwned` |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is: Stored in Dataverse",
+      "type": "behaviour",
+      "claim": "The connectionid column contains the connection ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/connectionreference",
+      "quote": "| Description | **Id of the connection in API hub** |\n| LogicalName | `connectionid` |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is: Copilot Studio paragraph",
+      "type": "applicability",
+      "claim": "Copilot Studio's target connections do not move with the solution and need configuration in downstream environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/guidance/alm",
+      "quote": "Some Copilot Studio settings aren't solution-aware. They don't move with the solution and need configuration in each downstream environment.\nConnections that connection references bind to in the target environment",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The person initially enabling a flow must own or have permission to use all its connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "When a flow is turned on (enabled), the user turning on the flow needs to own or have permission to use all the connections in the flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "After the connections' owner enables the flow, a co-owner can enable it again.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "Once the flow has been turned on by the owner of the connections, then the flow has permissions to use those connections. From that point on, any co-owner of the flow can turn on the flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters: second paragraph",
+      "type": "behaviour",
+      "claim": "Apps and flows added from outside solutions are not automatically upgraded from direct connections to connection references.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "Canvas apps and flows added from outside solutions will not automatically be upgraded to use connection references.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters: second paragraph",
+      "type": "behaviour",
+      "claim": "Until converted, these apps and flows carry the credential inside the app or flow itself.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"connection reference\" \"credentials\" \"stored\" flow connection. Read create-connection-reference and understand-benefits-solution-aware-flows: they describe direct connections and authentication details in connections, not credentials stored inside the app or flow.",
+      "severity": "major",
+      "fix": "Replace the final sentence with: 'Until converted, those items use connections directly rather than connection references.' The distinction is documented at https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference."
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing: first sentence",
+      "type": "absence",
+      "claim": "Microsoft has not published a licence or meter specific to the connection reference component itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"connection reference\" licensing price meter; \"connection reference\" \"license\" \"component\". Read create-connection-reference, connectionreference metadata and Power Platform licensing FAQs; no component-specific licence or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing: second sentence",
+      "type": "availability",
+      "claim": "The Dataverse solution component requires an environment with Dataverse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/overview-solution-flows",
+      "quote": "You must have the following components to create solutions, and solution-aware flows.\n- Dataverse.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing: third sentence",
+      "type": "licensing",
+      "claim": "Premium connector use remains subject to the licensing of the consuming Power Platform product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "Can customers with Power Apps, Power Automate, and Microsoft Copilot Studio subscriptions use premium connectors with Dataverse for Teams?\nYes. Accessing premium connectors in a specific Dataverse for Teams environment requires users in that environment to be licensed accordingly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing: final sentence",
+      "type": "licensing",
+      "claim": "The desktop-flow cloud-connectors documentation requires an Attended RPA licence for premium connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/actions-reference/cloudconnectors",
+      "quote": "To use premium connectors, you need an Attended RPA license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risks and limits: Ownership is fixed in the maker UI; controls[4].note",
+      "type": "behaviour",
+      "claim": "Connection reference ownership cannot be transferred from the Solutions area in Power Apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "Ownership of a connection reference can't be transferred to another user from the Solutions area in Power Apps (make.powerapps.com).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risks and limits: Ownership is fixed in the maker UI",
+      "type": "behaviour",
+      "claim": "Classic solution explorer can change connection reference privileges, including sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "the classic solution explorer can be used to change privileges of a connection reference including sharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risks and limits: OAuth connections share narrowly; controls[2].note",
+      "type": "behaviour",
+      "claim": "OAuth connections can be explicitly shared only with a user representing a service principal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "OAuth connections can only be explicitly shared with a user representing a service principal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risks and limits: Import validation",
+      "type": "behaviour",
+      "claim": "Import validates whether the connections will be usable by the connection reference owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/alm/conn-ref-env-variables-build-tools",
+      "quote": "During solution import, the connection references are validated to ensure that the connections placed inside them will be usable by the owner of the connection reference.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risks and limits: Import validation",
+      "type": "behaviour",
+      "claim": "The reference owner needs to own the supplied connections or have them shared to satisfy that validation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/alm/conn-ref-env-variables-build-tools",
+      "quote": "Ensure that the connections are owned by the owner of the connection references or that the connections are shared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risks and limits: Pipelines cannot fill an empty reference",
+      "type": "behaviour",
+      "claim": "Pipelines cannot update connection references lacking a value in the solution or target environment during deployment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/alm/pipelines",
+      "quote": "Currently, connection references without a value in the solution or targeted environment can't be updated during deployment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risks and limits: Pipelines cannot fill an empty reference",
+      "type": "behaviour",
+      "claim": "Delegated deployment as the pipeline stage owner cannot deploy solutions containing OAuth connection references.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/alm/delegated-deployments-setup",
+      "quote": "Regular users, including those used as service accounts, can also serve as delegates. Configuration is more straightforward when compared to service principals, but you can't deploy solutions containing connection references for OAuth connections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risks and limits: Custom connectors",
+      "type": "behaviour",
+      "claim": "Canvas apps do not recognise connection references on custom connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "Canvas apps don't recognize connection references on custom connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risks and limits: Custom connectors; What to check",
+      "type": "behaviour",
+      "claim": "Custom connectors must be imported in a separate solution before their connection references or flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "Custom connectors need to be imported in a separate solution, before connection references or flows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risks and limits: Custom connectors",
+      "type": "behaviour",
+      "claim": "After copying an environment, a new reference must be created to the new custom connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "After a copy environment operation, a new connection reference must be created to the new custom connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What it is: desktop flows; Risks and limits: Desktop flows",
+      "type": "behaviour",
+      "claim": "Embedding a desktop flow's connection reference gives other co-owners access to underlying data for editing and running that flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/how-to/share-desktop-flows-that-contain-connector-actions",
+      "quote": "By embedding a connection reference to a desktop flow, you allow other co-owners to access the underlying data it provides, for both modifying and running the desktop flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risks and limits: Desktop flows",
+      "type": "behaviour",
+      "claim": "Cloud-initiated runs of a shared desktop flow require every connection reference to be embedded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/actions-reference/cloudconnectors",
+      "quote": "To enable attended or unattended runs (cloud-initiated runs), make sure that your desktop flow uses the Power Automate v2 schema and all connection references are marked as embedded, in case your flow is shared.",
+      "severity": "minor",
+      "fix": "Replace with: 'The cloud-connectors reference says shared cloud-initiated desktop flows need embedded connection references. The sharing guide documents an exception: a desktop flow connection with an explicit run owner can use non-embedded references when that run owner has access to each underlying connection.' Cite https://learn.microsoft.com/power-automate/desktop-flows/how-to/share-desktop-flows-that-contain-connector-actions#cloud-initiated-runs-with-an-explicit-run-owner, which states this exception."
+    },
+    {
+      "n": 35,
+      "where": "Risks and limits: Desktop flows",
+      "type": "behaviour",
+      "claim": "Importing a desktop flow through a pipeline removes its embedded connection references.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/how-to/share-desktop-flows-that-contain-connector-actions",
+      "quote": "Embedded connection references stay embedded only when a user who owns all the embedded connections imports the solution manually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risks and limits: Desktop flows",
+      "type": "behaviour",
+      "claim": "Import by someone who does not own all the connections also removes the embedding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/how-to/share-desktop-flows-that-contain-connector-actions",
+      "quote": "If you import through a pipeline, or the importing user doesn't own all the connections, the connection owner must embed them again after the import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risks and limits: Desktop flows",
+      "type": "behaviour",
+      "claim": "The connection owner must restore embedding after those imports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/how-to/share-desktop-flows-that-contain-connector-actions",
+      "quote": "the connection owner must embed them again after the import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risks and limits: No reference limit",
+      "type": "behaviour",
+      "claim": "Microsoft no longer limits the number of flows referencing the same connection reference.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "Unlike during the preview period, there's no longer a limit to how many flows can reference the same connection reference.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].ui; What it is: Created implicitly or by hand",
+      "type": "admin-path",
+      "claim": "Power Apps or Power Automate exposes connection selection at Solutions > solution > New > More > Connection Reference > Connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "On the command bar, select New > More > Connection Reference.\nOn the New Connection Reference pane, enter the following information.\nConnection: Based on the Connector you selected, select an existing connection",
+      "severity": "minor",
+      "fix": "Include the omitted pane heading in controls[0].ui.path and the rendered row: 'Solutions > solution > New > More > Connection Reference > New Connection Reference > Connection'."
+    },
+    {
+      "n": 40,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "PATCH [Organization URI]/api/data/v9.2/connectionreferences(<connectionreferenceid>) updates the bound connection through connectionid.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/connectionreference",
+      "quote": "`Update`Event: True | `PATCH` /connectionreferences(*connectionreferenceid*)\nWritable columns/attributes: ConnectionId\nDescription: Id of the connection in API hub\nLogicalName: connectionid",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Build Tools Import Solution task has a Use deployment settings file option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/alm/conn-ref-env-variables-build-tools",
+      "quote": "When using the Import Solution task in Power Platform Build Tools, select Use deployment settings file and provide the path to the deployment settings file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "pac solution import --path <solution zip> --settings-file <settings file> supplies connection reference deployment settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/solution",
+      "quote": "pac solution import --path c:\\Users\\Documents\\Solution.zip\n--path: Path to solution zip file.\n--settings-file: The .json file with the deployment settings for connection references and environment variables.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "pac solution create-settings generates a deployment settings file whose missing ConnectionId values are then populated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/alm/conn-ref-env-variables-build-tools",
+      "quote": "pac solution create-settings --solution-zip <solution_zip_file_path> --settings-file <settings_file_name>\nIn the JSON file, few values are empty in the ConnectionReferences section.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "A connection is shared for flow enablement through Power Apps > Connections > connection > Share > Can use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "Go to Power Apps and select the environment containing the connection.\nSelect Connections on the left navigation pane, and then select the connection you want to share.\nFrom the menu, select Share.\nFor the permissions, select Can use.",
+      "severity": "minor",
+      "fix": "Include environment selection in controls[2].ui.path and the rendered row: 'environment > Connections > connection > Share > Can use'."
+    },
+    {
+      "n": 45,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "The Power Apps for Makers connector's Edit Connection Role Assignment action automates connection sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "To automate sharing of connections, use the Edit Connection Role Assignment action on the Power Apps for Makers connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The complete maker-portal route to embedding starts at desktop flow > Details > Connection references > Manage > Embedded in desktop flow.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/manage",
+      "quote": "To achieve all these tasks, go to My flows > Desktop flows in the Power Automate portal.\nFollow these steps to see the details for a desktop flow:\n1. Sign in to the Power Automate portal.\n2. Go to My flows > Desktop flows.\n3. Select any of your desktop flows.",
+      "severity": "blocker",
+      "fix": "Replace controls[3].ui.path and its rendered counterpart with 'My flows > Desktop flows > desktop flow > Details > Connection references > Manage > Embedded in desktop flow'. The existing cloudconnectors citation documents the control's final steps; https://learn.microsoft.com/power-automate/desktop-flows/manage documents the missing navigation."
+    },
+    {
+      "n": 47,
+      "where": "controls[3].api; Open questions: embedding API",
+      "type": "absence",
+      "claim": "An API operation specifically embedding a connection reference into a desktop flow is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: desktop flow embed connection references API Dataverse workflow; msdyn desktop flow connection reference table entity reference embedding isembedded. Read cloudconnectors, sharing guide, connectionreference metadata and desktop-flow-public-apis; no embedding operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[3].note; Governance controls: notes",
+      "type": "behaviour",
+      "claim": "Embedding or removing a reference requires ownership of the underlying connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/how-to/share-desktop-flows-that-contain-connector-actions",
+      "quote": "You can only embed or remove connection references from a desktop flow if you own the underlying connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls: notes",
+      "type": "behaviour",
+      "claim": "Other desktop-flow co-owners can manage only references they added.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/how-to/share-desktop-flows-that-contain-connector-actions",
+      "quote": "Other co-owners can only manage connection references they added.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[4].ui",
+      "type": "absence",
+      "claim": "A UI operation transferring connection reference ownership is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"connection reference\" \"ownership\" \"UI\". Read create-connection-reference FAQ and connectionreference metadata. The FAQ rules out transfer in Solutions and mentions classic sharing, but gives no ownership-transfer UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "PATCH [Organization URI]/api/data/v9.2/connectionreferences(<connectionreferenceid>) changes reference ownership through ownerid.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/connectionreference",
+      "quote": "`Assign`Event: True | `PATCH` /connectionreferences(*connectionreferenceid*) Update the `ownerid` property.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls: notes",
+      "type": "absence",
+      "claim": "A Power Platform admin center setting specifically for connection references is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"connection reference\" \"Power Platform admin center\" settings. Read returned admin-settings and power-platform-settings excerpts, create-connection-reference and the table reference; found maker-portal and API controls, not a dedicated admin-center setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: notes",
+      "type": "behaviour",
+      "claim": "Delegated pipelines can deploy using a service principal identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/alm/delegated-deployments-setup",
+      "quote": "You can run delegated deployments as a service principal or pipeline stage owner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: notes; What to check",
+      "type": "behaviour",
+      "claim": "A pipeline pre-approval extension can update connection reference deployment settings before approval.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/alm/extend-pipelines",
+      "quote": "inserts a custom step before a delegated deployment goes to approval.\nUse it to review the deployment request, or to update the deployment settings and solution parameters for the target environment, such as connection references and environment variable values.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls: final sentence",
+      "type": "admin-path",
+      "claim": "The connection details page identifies apps using it under Apps using this connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "Permissions granted to apps and flows using a connection can be seen in the details page for that connection in the Apps using this connection and Flows using this connection tabs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls: final sentence",
+      "type": "admin-path",
+      "claim": "The connection details page identifies flows using it under Flows using this connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+      "quote": "Permissions granted to apps and flows using a connection can be seen in the details page for that connection in the Apps using this connection and Flows using this connection tabs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Open questions: promptingbehavior",
+      "type": "behaviour",
+      "claim": "The promptingbehavior column has an option labelled Skip.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/connectionreference",
+      "quote": "LogicalName: promptingbehavior\nPromptingBehavior Choices/Options\n0 | Prompt on import\n1 | Skip",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "What to check: third and fifth bullets",
+      "type": "consistency",
+      "claim": "The checklist's direct-connection conversion and separate custom-connector import controls are represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "What to check: 'convert them to connection references'; 'Confirm that custom connectors are imported in their own solution'. The table covers connection selection, import settings, sharing, embedding and reference ownership, but neither conversion nor custom-connector import ordering.",
+      "severity": "minor",
+      "fix": "Remove the third and fifth What to check bullets; their relevant product behaviour is already explained in the body. This aligns the checklist with the existing table without adding unverified control rows."
+    },
+    {
+      "n": 59,
+      "where": "sources",
+      "type": "behaviour",
+      "claim": "The page's connection-identity, Dataverse prerequisite and consuming-product licensing statements have Microsoft support beyond the cited source list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/overview-solution-flows",
+      "quote": "You must have the following components to create solutions, and solution-aware flows.\n- Dataverse.",
+      "severity": "minor",
+      "fix": "Add the Microsoft pages relied on during verification to sources: https://learn.microsoft.com/power-automate/guidance/coding-guidelines/understand-benefits-solution-aware-flows, https://learn.microsoft.com/power-automate/overview-solution-flows, https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq and https://learn.microsoft.com/power-automate/desktop-flows/manage."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-29T05:16:44.221Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 2,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/alm/conn-ref-env-variables-build-tools",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/developer/cli/reference/solution",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/connectionreference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/update-delete-table-rows",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/how-to/share-desktop-flows-that-contain-connector-actions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/actions-reference/cloudconnectors",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/alm/pipelines",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/alm/delegated-deployments-setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/alm/extend-pipelines",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-copilot-studio/guidance/alm",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which connection a connection reference points at in an environment",
+        "docs": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "solution",
+          "New",
+          "More",
+          "Connection Reference",
+          "Connection"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which connection a connection reference points at in an environment",
+        "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/connectionreference",
+        "reachable": true,
+        "token": "PATCH [Organization",
+        "found": false
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Connections supplied to connection references during unattended solution import",
+        "docs": "https://learn.microsoft.com/power-platform/alm/conn-ref-env-variables-build-tools",
+        "reachable": true,
+        "segments": [
+          "Import Solution task",
+          "Use deployment settings file"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Connections supplied to connection references during unattended solution import",
+        "docs": "https://learn.microsoft.com/power-platform/developer/cli/reference/solution",
+        "reachable": true,
+        "token": "pac solution import",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Who may use a connection so that a flow using it can be turned on",
+        "docs": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+        "reachable": true,
+        "segments": [
+          "Connections",
+          "connection",
+          "Share",
+          "Can use"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Who may use a connection so that a flow using it can be turned on",
+        "docs": "https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference",
+        "reachable": true,
+        "token": "Edit Connection",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether a desktop flow's connection references are embedded for co-owners and cloud-initiated runs",
+        "docs": "https://learn.microsoft.com/power-automate/desktop-flows/actions-reference/cloudconnectors",
+        "reachable": true,
+        "segments": [
+          "desktop flow",
+          "Details",
+          "Connection references",
+          "Manage",
+          "Embedded in desktop flow"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Owner of a connection reference",
+        "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/connectionreference",
+        "reachable": true,
+        "token": "PATCH [Organization",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

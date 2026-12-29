@@ -92,15 +92,17 @@ changes:
     note: "Correction: replaced the statements that Microsoft Learn names no minimum version with the Build 2606 release (installer 2.69.213.26156; Microsoft Store 11.2606.213.0) and removed the minimum-version open question."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
   contradicted: 0
   attempts: 0

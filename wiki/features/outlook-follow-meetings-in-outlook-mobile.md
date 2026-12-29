@@ -40,6 +40,9 @@ sources:
   - title: "responseStatus resource type"
     url: "https://learn.microsoft.com/graph/api/resources/responsestatus?view=graph-rest-1.0"
     kind: "learn"
+  - title: "Follow a meeting in Outlook"
+    url: "https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook"
+    kind: "docs"
 videos: []
 related: ["outlook-keep-invitations-after-responding-in-outlook-mobile","outlook-duplicate-events-in-outlook-mobile-apps","outlook-book-a-workspace-when-creating-an-event"]
 controls:
@@ -50,7 +53,7 @@ controls:
     note: "Microsoft documents no admin setting, app configuration key or cmdlet parameter for the Follow response at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-07"
-updated: "2026-12-08"
+updated: "2026-12-29"
 roadmapModified: "2026-09-30T23:31:03"
 changes:
   - date: "2026-12-07"
@@ -65,26 +68,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 34 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-29"
+    note: "Corrected organiser tracking, recording prompt and recap access from Microsoft's Follow support page (Tentative on classic, Mac and mobile clients; Teams recording prompt; recap access); noted the page lists only new Outlook and Outlook on the web."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
-  confirmed: 30
+  claims: 37
+  confirmed: 37
   unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "58252d3d86778cc4c4b32bf2b0945061"
+  contradicted: 0
+  attempts: 0
+  hash: "f6dc4bdedcc98324e59342521470c691"
 ---
 
 ## What's changing
 
 Outlook for iOS and Android gains a new meeting response, **Follow**, for invitees who cannot attend. The roadmap item states that an invitee who is unable to attend can select Follow as their response to stay informed of the meeting, and that following a meeting reminds the organiser to record it and to alert the follower to any follow-up items.
 
-Microsoft Learn's Outlook mobile release notes list Follow for iOS in build 5.2630.0 on 7 August 2026; the reminder behaviour described here comes from the roadmap. Microsoft has not documented how a Follow response appears to the organiser, whether it counts as a decline or a tentative acceptance in the organiser's tracking, or what the follower receives after the meeting. Each invitee chooses whether to use it when responding to an invitation.
+Microsoft Learn's Outlook mobile release notes list Follow for iOS in build 5.2630.0 on 7 August 2026; the reminder behaviour described here comes from the roadmap. Microsoft's [Follow support page](https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook) still says responses are available only in new Outlook for Windows and Outlook on the web, whereas this roadmap item lists Android and iOS and the mobile release notes document iOS. Microsoft's Follow support page says organisers using new Outlook or Outlook on the web see Follow responses, while classic Outlook, Outlook for Mac and Outlook Mobile show tentative acceptance; it does not separately describe responses originating from mobile. Microsoft's Follow support page documents access to available recordings and transcripts through Meeting recap in new Outlook, Outlook on the web and Teams; mobile-specific delivery behaviour is not separately stated. Each invitee chooses whether to use it when responding to an invitation.
 
 The roadmap item lists the feature as Launched, in General Availability, with a target of June CY2026, for Android and iOS in the Worldwide (Standard Multi-Tenant) cloud. No Message center post was supplied for this item.
 
@@ -97,17 +104,17 @@ If nobody acts, the option is there for each user to choose when responding in O
 ## Risk assessment
 
 **Data exposure**
-- The roadmap item says following prompts the organiser to record the meeting and alert the follower to follow-up items; it does not say the follower is given the recording, transcript or recap. Confirm what a follower actually receives before advising users.
+- The roadmap item says following prompts the organiser to record the meeting and alert the follower to follow-up items; it does not say the follower is given the recording, transcript or recap. Microsoft's [Follow support page](https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook) documents access to available recordings and transcripts through Meeting recap in new Outlook, Outlook on the web and Teams; mobile-specific delivery behaviour is not separately stated.
 
 **Security & identity**
 - No change: the roadmap item describes no new sign-in, permission or identity behaviour.
 
 **Autonomy & actions**
-- The roadmap describes a reminder to the organiser, not an automatic recording. Microsoft has not documented what the reminder looks like or which client shows it.
+- The roadmap describes a reminder to the organiser, not an automatic recording. Microsoft's Follow support page documents a prompt to record in Teams at the beginning of the meeting, provided the admin has set the recording policy in Teams; it does not separately describe the reminder for responses originating from mobile.
 
 **Change & support**
 - Microsoft Graph's responseStatus reference lists the possible response values as none, organizer, tentativelyAccepted, accepted, declined and notResponded, with no Follow value at the time of writing (December 2026). Scripts, room systems or reports that read attendee responses may show a Follow response as one of those values or not at all; test before relying on them.
-- Microsoft has not documented how a Follow response is shown to organisers on other Outlook clients, so expect organisers to ask the service desk what it means.
+- Microsoft's Follow support page says organisers using new Outlook or Outlook on the web see Follow responses, while classic Outlook, Outlook for Mac and Outlook Mobile show tentative acceptance; it does not separately describe responses originating from mobile.
 
 ## Cost and licensing
 
@@ -122,7 +129,7 @@ If nobody acts, the option is there for each user to choose when responding in O
 ## Scope
 
 - **Users:** anyone responding to a meeting invitation in Outlook for iOS or Android, licensed for the app as set out under Cost and licensing.
-- **Organisers:** receive Follow responses and, per the roadmap, a reminder to record the meeting. Which organiser clients show the reminder is not stated.
+- **Organisers:** receive Follow responses and, per the roadmap, a reminder to record the meeting. Microsoft's Follow support page documents a prompt to record in Teams at the beginning of the meeting, provided the admin has set the recording policy in Teams; it does not separately describe the reminder for responses originating from mobile.
 - **Platforms:** Android and iOS, as the roadmap record lists them.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
 - **Release:** Launched, General Availability, target June CY2026.
@@ -157,8 +164,8 @@ Microsoft documents no tenant, policy or app configuration setting for the Follo
 
 ## Open questions
 
-- How does a Follow response appear to the organiser in classic Outlook, new Outlook and Teams: as its own status, as tentative, or as a decline? Watch the Outlook for iOS and Android documentation.
-- Does following give the follower any access to the recording, transcript or recap, or only remind the organiser? Watch Message center.
+- How does a Follow response sent from Outlook for iOS or Android appear in the organiser's tracking, and how does Teams track it? Watch the Follow support page and the Outlook for iOS and Android documentation.
+- How are recordings and transcripts surfaced to users following from Outlook mobile? Watch Message center and the Follow support page.
 - How will Microsoft Graph and Exchange report a Follow response, given that responseStatus lists no Follow value? Watch the Graph responseStatus reference.
 - Will Microsoft add an app configuration key or mailbox setting to hide the Follow option in Outlook mobile? Watch the Outlook for iOS and Android app configuration page.
 
@@ -166,15 +173,4 @@ Microsoft documents no tenant, policy or app configuration setting for the Follo
 risk: Low. Follow is a meeting response each invitee chooses; the roadmap item describes no new data access, only a reminder to the organiser to record and share follow-up items.
 cost: Low. No separate licence or charge is published for Follow; it sits inside Outlook for iOS and Android, which needs a qualifying Microsoft 365 or Office 365 subscription for commercial use. The only other cost is user communication.
 impact: Medium. Outlook mobile users see a new response option, and meeting organisers start receiving Follow responses and the prompt to record.
--->
-
-<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Risk assessment: Change & support; Open questions / absence: Microsoft has not documented how a Follow response appears to organisers on other Outlook clients. | Found: For those meeting organizers using classic Outlook, Outlook on a Mac, Outlook Mobile, you'll receive email responses from attendees who choose to follow the meeting, however these attendees will show as tentatively accepted. | Fix: Replace the broad appearance gap in What's changing and Change & support with: "Microsoft's Follow support page says organisers using new Outlook or Outlook on the web see Follow responses, while classic Outlook, Outlook for Mac and Outlook Mobile show tentative acceptance; it does not separately describe responses originating from mobile." Cite https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook and narrow the first Open question to mobile-originated responses and Teams tracking. | Source: https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook
-- [contradicted, blocker] What's changing: organiser tracking; Open questions / absence: Microsoft has not documented whether Follow is tracked as a decline or tentative acceptance. | Found: However, if they're using classic Outlook on Windows, Outlook for Mac, or Outlook on Mobile, your meeting response will appear as Tentative. | Fix: Remove the unqualified statement that decline versus tentative tracking is undocumented. Use the client-specific statement in the preceding finding, retaining only this narrower gap: "Tracking of responses originating from Outlook mobile is not separately described in that support page." | Source: https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook
-- [contradicted, blocker] What's changing; Open questions: recording, transcript or recap / absence: Microsoft has not documented what the follower receives after the meeting, including recording or transcript access. | Found: All attendees, including those following the meeting will have access to the recording and any accompanying transcript through Meeting recap in new Outlook and Teams. | Fix: Replace the broad post-meeting gap with: "Microsoft's Follow support page documents access to available recordings and transcripts through Meeting recap in new Outlook, Outlook on the web and Teams; mobile-specific delivery behaviour is not separately stated." Cite https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook. Replace the second Open question with "How are recordings and transcripts surfaced to users following from Outlook mobile?" Keep the narrower statement about what the roadmap itself does not promise. | Source: https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook
-- [contradicted, blocker] Risk assessment: Autonomy & actions; Scope: Organisers / absence: Microsoft has not documented what the recording reminder looks like or which client shows it. | Found: At the beginning of your meeting, you'll be prompted to record it in Teams. | Fix: Replace the reminder gap in Risk assessment and Scope with: "Microsoft's Follow support page documents a prompt to record in Teams at the beginning of the meeting, provided the admin has set the recording policy in Teams; it does not separately describe the reminder for responses originating from mobile." Cite https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook. | Source: https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: platforms; What's changing; Scope: Platforms / record: The roadmap lists Android and iOS as the feature's platforms. | Found: "platforms": ["Android", "iOS"] | Fix: After the release-notes sentence, add: "Microsoft's Follow support page still says responses are available only in new Outlook for Windows and Outlook on the web, whereas this roadmap item lists Android and iOS and the mobile release notes document iOS." Cite and add https://support.microsoft.com/en-us/outlook/calendar/follow-a-meeting-in-outlook to sources. Keep the roadmap platform fields unchanged.
 -->

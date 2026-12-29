@@ -92,19 +92,23 @@ changes:
     note: "Corrected the Manage connections path to include the Build tab that opens the workflow designer, and cited the designer page."
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-29"
+    note: "Corrected the AI-node cost statement: Microsoft Copilot execution in a Copilot node is covered by the user's Microsoft 365 Copilot licence if they have one, while the action still consumes 0.13 credits."
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-29"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "a3ecc3f77f2cfa13e49070a128ee650d"
+  contradicted: 0
+  attempts: 0
+  hash: "cc743b99612ff44a2918fc91834b3273"
 ---
 
 ## What's changing
@@ -140,7 +144,7 @@ Power Automate already documents service principal application users owning and 
 
 Workflows use Copilot Studio capacity and do not need a separate Power Automate licence, as the [workflows FAQ](https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/faq-workflows) states. Microsoft's page on Copilot Studio for US government customers says licensing for Copilot Studio US government plans is the same as for public cloud.
 
-The meter is Copilot Credits. Every workflow action consumes 0.13 credits, and AI nodes add usage-based consumption on top, per [Plan cost and credit consumption for workflows](https://learn.microsoft.com/microsoft-copilot-studio/guidance/workflows-credit-consumption). The [Workflows overview](https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview) directs administrators to Power Platform admin center > Licensing > Copilot Studio to review the Agent flow actions used by each workflow. See [Copilot Credits](/concepts/copilot-credits/).
+The meter is Copilot Credits. Every workflow action consumes 0.13 credits, and AI nodes add usage-based consumption on top, per [Plan cost and credit consumption for workflows](https://learn.microsoft.com/microsoft-copilot-studio/guidance/workflows-credit-consumption). For a Copilot node, Microsoft Copilot execution is covered by the user's Microsoft 365 Copilot licence if they have one; the workflow action still consumes 0.13 credits. The [Workflows overview](https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview) directs administrators to Power Platform admin center > Licensing > Copilot Studio to review the Agent flow actions used by each workflow. See [Copilot Credits](/concepts/copilot-credits/).
 
 For comparison only: Power Automate says a service principal application user is a non-interactive user that cannot be assigned a licence. A licence or rate specific to service principal ownership of Copilot Studio workflows is not yet published.
 
@@ -196,14 +200,12 @@ The connection choice is maker-side, set per connection reference, and Microsoft
 
 <!-- rationale
 risk: Medium. An app registration would own automation in place of a person, and Microsoft has not said which identity the workflow's connections then use or who can assign the owner.
-cost: Variable. Workflows consume Copilot Credits at 0.13 credits per action plus usage-based charges for AI nodes; no charge specific to service principal ownership is published.
+cost: Variable. Every workflow action consumes 0.13 Copilot Credits; AI-node work adds usage-based consumption, except Microsoft Copilot execution covered by the user's Microsoft 365 Copilot licence. No charge specific to service principal ownership is published.
 impact: Low. Makers and Power Platform administrators who own or govern workflows notice it; people who only run workflows see no stated change.
 -->
 
-<!-- verifier-findings (2026-12-29, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing; rationale: cost / cost: AI nodes add usage-based charges on top of the action charge, without a licence-coverage qualification. | Found: the workflow action itself still incurs the 0.13 charge, but the Microsoft Copilot execution is covered by the user's Microsoft 365 Copilot license if the user has one. | Fix: After the AI-node consumption sentence add: 'For a Copilot node, Microsoft Copilot execution is covered by the user's Microsoft 365 Copilot licence if they have one; the workflow action still consumes 0.13 credits.' Replace the cost rationale with: 'Variable. Every workflow action consumes 0.13 Copilot Credits; AI-node work adds usage-based consumption, except Microsoft Copilot execution covered by the user's Microsoft 365 Copilot licence. No charge specific to service principal ownership is published.' Keep the existing workflows-credit-consumption citation. | Source: https://learn.microsoft.com/microsoft-copilot-studio/guidance/workflows-credit-consumption
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout / behaviour: Shared account makes workflow runners use a shared connection selected by the maker. | Found: Shared account: Everyone who runs the workflow uses the shared connection that you select, such as your own maker connection. | Fix: Add: 'Microsoft Learn guidance conflicts here: the preview Add a workflow to your agent as a tool page says that, when an agent calls a workflow, Shared account on the workflow tool does not apply to connector actions and each connector action uses the invoking user. Confirm this in the pilot.' Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/tools-add-workflow#understand-workflow-connections alongside the existing Manage connections source. | Source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow
+- [supported, minor] What's changing: comparison with the commercial briefing / record: A separate roadmap item covers the same ownership capability for Worldwide tenants. | Found: 580863: "Microsoft Copilot Studio: Service principal owner for workflows"; "clouds": ["Worldwide (Standard Multi-Tenant)"]; "Workflows can now be owned under a service principal (a Microsoft Entra app registration) instead of a named user account." | Fix: Add Microsoft 365 Roadmap 580863, https://www.microsoft.com/microsoft-365/roadmap?id=580863, to sources for the Worldwide comparison.
 -->

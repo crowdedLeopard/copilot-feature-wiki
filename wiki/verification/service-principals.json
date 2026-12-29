@@ -1,0 +1,1275 @@
+{
+  "slug": "service-principals",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Service principals: which apps act in your tenant without a person, and how do you stop them?",
+  "status": "held",
+  "date": "2026-12-29",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-29",
+    "reasons": [
+      "6 blocking findings (claims 10, 37, 60, 61, 63, 85)"
+    ]
+  },
+  "counts": {
+    "claims": 92,
+    "confirmed": 85,
+    "unconfirmed": 0,
+    "contradicted": 7,
+    "blocker": 6,
+    "major": 0,
+    "minor": 7
+  },
+  "summary": "Hold: Microsoft documents an API for changing solution-aware flow ownership, although the page says none is documented. The licensing and request-limit statements omit exceptions, and the registration and shutdown descriptions need narrower wording.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Tenant-local sign-in is controlled at Entra ID > Enterprise apps > All applications > application > Properties > Enabled for users to sign-in?.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+      "quote": "Browse to Entra ID > Enterprise apps > All applications. ... Select Properties. ... Select No for Enabled for users to sign-in?.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Update-MgServicePrincipal -ServicePrincipalId <id> -AccountEnabled:$false disables sign-in using Microsoft Graph PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+      "quote": "Update-MgServicePrincipal -ServicePrincipalId $servicePrincipal.Id -AccountEnabled:$false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "App registration deactivation is at App registrations > app > Deactivate in the Microsoft Entra admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Browse to App registrations. ... Once you have identified the app to deactivate, select the Deactivate button on its app registration page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "PATCH /beta/applications/{applicationObjectId}, with isDisabled set in the body, deactivates an app registration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "PATCH https://graph.microsoft.com/beta/applications/{applicationObjectId}\nContent-Type: application/json\n    \n    {\n        \"isDisabled\": true\n    }",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The workload-identity Conditional Access path ends at New policy > Assignments > Users or workload identities > What does this policy apply to? > Workload identities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "Under Assignments, select Users or workload identities. ... Under What does this policy apply to?, select Workload identities.",
+      "severity": "minor",
+      "fix": "The path reaches the policy but stops before its restrictions. Keep it and append to the note: 'Then select the service principals under Include, target All resources, configure Conditions > Locations or Conditions > Service principal risk, and select Grant > Block access.'"
+    },
+    {
+      "n": 6,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "POST /beta/identity/conditionalAccess/policies creates a Conditional Access policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/identity/conditionalAccess/policies",
+      "severity": "minor",
+      "fix": "Keep the call and append to the note: 'The Microsoft Graph beta API is subject to change and is not supported for production applications.' The cited reference explicitly gives this warning."
+    },
+    {
+      "n": 7,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Application users are added through Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > + Add an app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
+      "quote": "Select + New app user to open the Create a new app user pane. ... Select + Add an app to choose the registered Microsoft Entra application",
+      "severity": "minor",
+      "fix": "Keep the supported path, which stops at app selection, and append to the note: 'During creation, select the business unit and then use the edit icon to select security roles.' The existing note correctly gives Edit security roles for subsequent changes."
+    },
+    {
+      "n": 8,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "The versioned addAppUser POST endpoint adds an Entra service principal as an application user in the target environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-dataverseapplicationuser",
+      "quote": "POST https://api.bap.microsoft.com/providers/Microsoft.BusinessAppPlatform/scopes/admin/environments/{environmentIdGuid}/addAppUser?api-version=2020-10-01",
+      "severity": "minor",
+      "fix": "Keep the call and add to the note: 'The request body sets servicePrincipalAppId to the app registration client ID.' The reference documents that deciding body property."
+    },
+    {
+      "n": 9,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "A maker changes flow ownership at flow > Details > Edit > Owner in Power Automate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "On Power Automate portal, open a flow. ... On the Details section, select Edit. ... Replace the Owner with the name of the service principal application user.",
+      "severity": "minor",
+      "fix": "Expand the path to 'My flows > flow > Details > Edit > Owner'. Add https://learn.microsoft.com/power-automate/change-cloud-flow-owner to sources; it supplies the My flows entry point and calls the field 'Primary owner', unlike the cited page's 'Owner'. Mention that alternate field label in the note."
+    },
+    {
+      "n": 10,
+      "where": "controls[4].api; Open questions, flow ownership API",
+      "type": "absence",
+      "claim": "Microsoft has not documented automation for making a service principal application user a flow owner.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-automate/manage-flows-with-code",
+      "quote": "PATCH [Organization URI]/api/data/v9.2/workflows(7598c284-01ee-ed11-8849-000d3a993550) ... \"ownerid@odata.bind\": \"systemusers(8061643d-ebf7-e811-a974-000d3a1e1c9a)\"",
+      "severity": "blocker",
+      "fix": "Set controls[4].api to kind 'rest', call 'PATCH /api/data/v9.2/workflows(<workflowId>)', and docs https://learn.microsoft.com/power-automate/manage-flows-with-code. Add that URL to sources. Append to the note: 'For solution-aware cloud flows in Dataverse, the request body sets ownerid@odata.bind to systemusers(<applicationUserId>); the caller needs the required Dataverse privileges.' Remove the open question asking whether Microsoft will document this API."
+    },
+    {
+      "n": 11,
+      "where": "controls[5].ui",
+      "type": "admin-path",
+      "claim": "Fabric read-only admin API access is configured at OneLake catalog > Govern > Configurations > Tenant settings > Service principals can access read-only admin APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/service-admin-portal-admin-api-settings",
+      "quote": "These settings are configured in OneLake catalog > Govern > Configurations > Tenant settings. ... Service principals can access read-only admin APIs",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[5].api",
+      "type": "command",
+      "claim": "POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update sets enabled and enabledSecurityGroups for the read-only admin API tenant setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
+      "quote": "POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update ... enabled ... The status of the tenant setting. ... enabledSecurityGroups ... A list of enabled security groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[6].ui",
+      "type": "admin-path",
+      "claim": "Fabric update admin API access is configured at OneLake catalog > Govern > Configurations > Tenant settings > Service principals can access admin APIs used for updates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/service-admin-portal-admin-api-settings",
+      "quote": "These settings are configured in OneLake catalog > Govern > Configurations > Tenant settings. ... Service principals can access admin APIs used for updates",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[6].api",
+      "type": "command",
+      "claim": "POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update sets enabled and enabledSecurityGroups for the update admin API tenant setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
+      "quote": "POST https://api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update ... enabled ... The status of the tenant setting. ... enabledSecurityGroups ... A list of enabled security groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].governs and note; Risks and limits, Two switches",
+      "type": "applicability",
+      "claim": "Disabling enterprise-app sign-in prevents token issuance within that single tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+      "quote": "The steps in this article disable user sign-in for a single tenant by setting the service principal's accountEnabled property to false.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; Governance controls, Roles",
+      "type": "role",
+      "claim": "Disabling sign-in requires Cloud Application Administrator, Application Administrator or ownership of the service principal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+      "quote": "One of the following roles: ... Cloud Application Administrator ... Application Administrator ... owner of the service principal",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].governs; Risks and limits, Two switches",
+      "type": "applicability",
+      "claim": "App registration deactivation applies across all tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "| Deactivate | Blocked | Yes | Yes | Global (all tenants) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].governs; Risks and limits, Deactivation",
+      "type": "behaviour",
+      "claim": "A deactivated app registration receives no new access tokens.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "When you deactivate an application, it immediately stops receiving new access tokens, but existing tokens remain valid until they expire.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].note; Risks and limits, Deactivation",
+      "type": "behaviour",
+      "claim": "Previously issued access tokens remain valid until expiry after app registration deactivation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Existing access tokens remain valid until their configured lifetime expires",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[2].note; Cost and licensing; What to check",
+      "type": "licensing",
+      "claim": "Workload Identities Premium licences are required to create or modify Conditional Access policies scoped to service principals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "Workload Identities Premium licenses are required to create or modify Conditional Access policies scoped to service principals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing, Conditional Access",
+      "type": "licensing",
+      "claim": "Existing workload-identity Conditional Access policies continue functioning without the appropriate licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "In directories without appropriate licenses, existing Conditional Access policies for workload identities continue to function, but can't be modified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing, Conditional Access",
+      "type": "licensing",
+      "claim": "Existing workload-identity policies cannot be modified without the appropriate licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "In directories without appropriate licenses, existing Conditional Access policies for workload identities continue to function, but can't be modified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The workload-identity policy body identifies service principals through conditions.clientApplications.includeServicePrincipals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "\"conditions\": { ... \"clientApplications\": { \"includeServicePrincipals\": [ \"[Service principal Object ID] OR ServicePrincipalsInMyTenant\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].note; Risks and limits, Conditional Access; What to check",
+      "type": "applicability",
+      "claim": "Workload-identity Conditional Access applies to single-tenant service principals registered in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "Policy can be applied to single tenant service principals that are registered in your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[3].note; Risks and limits, addAppUser",
+      "type": "availability",
+      "claim": "The addAppUser API is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-dataverseapplicationuser",
+      "quote": "Create a Dataverse application user (preview) ... [This article is pre-release documentation and is subject to change.]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[3].note; Risks and limits, addAppUser",
+      "type": "role",
+      "claim": "The addAppUser API always assigns System Administrator to the application user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-dataverseapplicationuser",
+      "quote": "This always adds the application user as a System Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[3].note",
+      "type": "admin-path",
+      "claim": "Application-user security roles can be changed through Edit security roles on the Application users page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
+      "quote": "you can select Edit security roles on the menu bar on the Application users page. ... You can select or deselect roles, and then select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[4].note; Risks and limits, Flow ownership",
+      "type": "behaviour",
+      "claim": "A service principal application user cannot be a flow co-owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "You can't make a service principal application user a co-owner of a flow. You can't find a service principal application user in the Owners edit dialog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[5].note; What it is, How other services use it; What to check",
+      "type": "applicability",
+      "claim": "Fabric read-only admin API service principal access is admitted through an allowed security group containing the service principal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/service-admin-portal-admin-api-settings",
+      "quote": "To allow an app to use service principal authentication, its service principal must be included in an allowed security group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[6].note; What it is, How other services use it; What to check",
+      "type": "applicability",
+      "claim": "Fabric update admin API service principal access is admitted through an allowed security group containing the service principal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/service-admin-portal-admin-api-settings",
+      "quote": "To allow an app to use service principal authentication, include its service principal in an allowed security group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[5].note",
+      "type": "applicability",
+      "claim": "The Fabric read-only admin API service principal setting is required for Purview DSPM for AI Fabric data risk assessments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/service-admin-portal-admin-api-settings",
+      "quote": "This setting is also required to run Fabric data risk assessments in Microsoft Purview Data Security Posture Management (DSPM) for AI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "A service principal is an application's local identity within one Microsoft Entra tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "the service principal is the local representation for use in a specific tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What it is, opening paragraph",
+      "type": "behaviour",
+      "claim": "The application's security principal enables authentication during sign-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "This enables core features such as authentication of the user/application during sign-in, and authorization during resource access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What it is; Why it matters, reach",
+      "type": "behaviour",
+      "claim": "The service principal defines the application's access policy and permissions in its tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "The security principal defines the access policy and permissions for the user/application in the Microsoft Entra tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What it is, opening paragraph",
+      "type": "behaviour",
+      "claim": "User principals represent users, whereas service principals represent applications rather than people.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "This requirement is true for both users (user principal) and applications (service principal).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "title; What it is, opening paragraph",
+      "type": "behaviour",
+      "claim": "Service principal application users can own and run resources without an interactive user signing in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "Power Automate supports service principal application users owning and running flows. ... a service principal application user is a non-interactive user",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What it is, App registration and service principal",
+      "type": "behaviour",
+      "claim": "Registering an application automatically creates both an application object and its home-tenant service principal.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "If you register/create an application using the Microsoft Graph APIs, creating the service principal object is a separate step.",
+      "severity": "blocker",
+      "fix": "Add immediately after the registration sentence: 'When an application is registered or created using Microsoft Graph APIs, creating its service principal is a separate step.' The cited page explicitly qualifies automatic creation this way."
+    },
+    {
+      "n": 38,
+      "where": "What it is, App registration and service principal",
+      "type": "behaviour",
+      "claim": "The application object is the application's global representation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "The application object is the global representation of your application for use across all tenants",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What it is, App registration and service principal",
+      "type": "behaviour",
+      "claim": "A multitenant application has a service principal created in each tenant where a tenant user consents to its use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "A multitenant application also has a service principal created in each tenant where a user from that tenant has consented to its use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What it is, App registration and service principal",
+      "type": "admin-path",
+      "claim": "The Entra admin center App registrations page manages application objects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "You can use the App registrations page in the Microsoft Entra admin center to list and manage the application objects in your home tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What it is, App registration and service principal",
+      "type": "admin-path",
+      "claim": "The Entra admin center Enterprise applications page manages tenant service principals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "You can use the Enterprise applications page in the Microsoft Entra admin center to list and manage the service principals in a tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What it is, type table, Application",
+      "type": "behaviour",
+      "claim": "An Application-type service principal is the local application instance defining what the app can do, who can access it and which resources it can access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "The service principal object defines what the app can actually do in the specific tenant, who can access the app, and what resources the app can access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What it is, type table, Managed identity",
+      "type": "behaviour",
+      "claim": "Managed-identity service principals provide identities for applications connecting to resources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "Managed identities provide an identity for applications to use when connecting to resources that support Microsoft Entra authentication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What it is, type table, Managed identity",
+      "type": "behaviour",
+      "claim": "A managed-identity service principal has no associated app registration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "A service principal representing a managed identity doesn't have an associated app object",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What it is, type table, Managed identity",
+      "type": "behaviour",
+      "claim": "Managed-identity service principals cannot be updated directly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "Service principals representing managed identities can be granted access and permissions, but can't be updated or modified directly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What it is, type table, Legacy",
+      "type": "behaviour",
+      "claim": "Legacy service principals represent apps created before app registrations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "This type of service principal represents a legacy app, which is an app created before app registrations were introduced or an app created through legacy experiences.",
+      "severity": "minor",
+      "fix": "Replace 'An app created before app registrations' with 'An app created before app registrations were introduced or through legacy experiences'. The source includes both origins; this descriptive qualification changes no control."
+    },
+    {
+      "n": 47,
+      "where": "What it is, type table, Legacy",
+      "type": "applicability",
+      "claim": "A legacy service principal can be used only in its creation tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "The service principal can only be used in the tenant where it was created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "summary; What it is, How other services use it",
+      "type": "behaviour",
+      "claim": "Power Platform represents an Entra app registration in an environment through an application user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-dataverseapplicationuser",
+      "quote": "the service principal from your Microsoft Entra tenant was added to the environment as an application user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What it is, How other services use it",
+      "type": "behaviour",
+      "claim": "Connections can be shared with a service principal application user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "An application user can have connections shared with them and own resources such as flows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "summary; What it is, How other services use it",
+      "type": "behaviour",
+      "claim": "A service principal application user can own flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "Power Automate supports service principal application users owning and running flows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters; What to check, mission-critical flows",
+      "type": "behaviour",
+      "claim": "Microsoft recommends service principal ownership for mission-critical departmental or enterprise flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "Use a service principal to run the flow in the following cases: ... Mission critical flows that service departmental or enterprise-wide scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Why it matters, ownership independence",
+      "type": "behaviour",
+      "claim": "Service principal ownership separates flow ownership from the individual owner's departure or role change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "This approach insulates the flow ownership from the lifecycle of the owner and prevents issues when: ... The owner of the flow leaves the organization or their role changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Why it matters, ownership independence",
+      "type": "behaviour",
+      "claim": "Microsoft identifies loss of the individual owner's premium licence as a reason to use service principal ownership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "The flow owner premium license is unassigned and their flow uses premium capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Why it matters, workload identity risks",
+      "type": "behaviour",
+      "claim": "Workload identities cannot perform multifactor authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "Can't perform multifactor authentication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Why it matters, workload identity risks",
+      "type": "behaviour",
+      "claim": "Workload identities often lack a formal lifecycle process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "Often have no formal lifecycle process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Why it matters, workload identity risks",
+      "type": "behaviour",
+      "claim": "Microsoft describes workload identities as needing to store credentials or secrets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "Need to store their credentials or secrets somewhere.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Why it matters, workload identity risks",
+      "type": "behaviour",
+      "claim": "Microsoft attributes a higher compromise risk to those workload-identity differences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "These differences make workload identities harder to manage and put them at higher risk for compromise.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing, Power Platform application users",
+      "type": "licensing",
+      "claim": "Power Platform application users can be created unlicensed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
+      "quote": "You can create an unlicensed application user in your environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing, Power Platform application users",
+      "type": "licensing",
+      "claim": "A licence cannot be assigned directly to the service principal application user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "A service principal application user is a non-interactive user, so you can't assign a license to the service principal itself.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing, service principal-owned flow request limits",
+      "type": "licensing",
+      "claim": "Service principal-owned flows are subject to non-licensed user request limits without qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "Instant flows, such as button flows and flows triggered from a canvas app, use the invoking user's action limits unless the flow uses assigned capacity, even when a service principal owns the flow.",
+      "severity": "blocker",
+      "fix": "Add immediately after the request-limit statement: 'Instant flows use the invoking user's action limits unless the flow uses assigned capacity, even when a service principal owns the flow.' This exception is on the cited support page."
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing, premium automated or scheduled flows",
+      "type": "licensing",
+      "claim": "Premium automated or scheduled service principal-owned flows need one of the listed licensing options regardless of application context.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "Outside the Dynamics 365 app context, automated and scheduled flows owned by a service principal that use premium features need one of the following:",
+      "severity": "blocker",
+      "fix": "Qualify the licensing sentence with 'Outside the Dynamics 365 app context'. Add: 'Flows used exclusively within the context of a Dynamics 365 application are exempt from the Power Automate Process or per-flow licence requirement.' Both statements are explicit on the cited support page."
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing, Process or per-flow option",
+      "type": "licensing",
+      "claim": "Assigning a Power Automate Process or Power Automate per-flow licence to the flow is one documented premium licensing option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "A Power Automate Process or Power Automate per-flow license assigned to the flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing, flow-group option",
+      "type": "licensing",
+      "claim": "Membership in a Process-licensed flow group is a licensing option for premium service principal-owned flows without a solution-aware qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "For a solution-aware flow, membership in a flow group that has a Process license assigned.",
+      "severity": "blocker",
+      "fix": "Replace 'a flow group with a Process licence' with 'for a solution-aware flow, membership in a flow group with a Process licence'."
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing, designated co-owner option",
+      "type": "licensing",
+      "claim": "A designated co-owner whose licence covers the flow's premium features is another documented licensing option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "A designated co-owner whose license covers every premium feature the flow uses. The flow runs under that user's Power Automate entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risks and limits, Conditional Access gaps",
+      "type": "applicability",
+      "claim": "Workload-identity Conditional Access does not cover Microsoft and third-party SaaS applications, including multitenant apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "Microsoft and third-party SaaS applications, including multitenant apps, are not covered by these policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Risks and limits, Conditional Access gaps",
+      "type": "applicability",
+      "claim": "Managed identities are not covered by these Conditional Access policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "Managed identities aren't covered by policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Risks and limits, Conditional Access gaps",
+      "type": "applicability",
+      "claim": "Assigning a Conditional Access policy to a group containing a service principal does not enforce it for that principal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "Conditional Access policies assigned to a group that contains a service principal are not enforced for that service principal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Risks and limits, Conditional Access gaps",
+      "type": "applicability",
+      "claim": "The service principal must be assigned directly to a Conditional Access policy as a workload identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "To enforce a Conditional Access policy for a service principal, it must be assigned directly to the policy as a workload identity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Risks and limits, Conditional Access gaps",
+      "type": "behaviour",
+      "claim": "Block access is the only grant option for workload-identity Conditional Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "Under Grant, Block access is the only available option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Risks and limits, Two switches",
+      "type": "behaviour",
+      "claim": "Reactivating an app registration does not restore tenant-local sign-in when accountEnabled remains false.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "This doesn't enable tenant-local sign-in if a service principal's accountEnabled remains false, and it doesn't override Microsoft disablement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risks and limits, Two switches",
+      "type": "behaviour",
+      "claim": "Restoring tenant-local sign-in does not override app registration deactivation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+      "quote": "Enabling tenant-local sign-in doesn't override app registration deactivation or Microsoft disablement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Risks and limits, Two switches",
+      "type": "behaviour",
+      "claim": "Both app registration deactivation and tenant-local sign-in disablement can show Deactivated in the enterprise application's Activation status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "disabling sign-in on the tenant-local service principal (accountEnabled=false) is sufficient for its Activation status to show Deactivated, even when the app registration isn't deactivated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Risks and limits, Owners can undo a deactivation; What to check",
+      "type": "role",
+      "claim": "Retained application owners can reactivate a deactivated app registration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "To prevent others from reactivating the app, remove all other owners.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Risks and limits, Owners can undo a deactivation",
+      "type": "role",
+      "claim": "Removing all application owners leaves reactivation to users with at least Cloud Application Administrator or the custom disablement action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "This ensures only users with at least the Cloud Application Administrator role or a custom role with the microsoft.directory/applications/disablement/update action can reactivate the application.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Risks and limits, Deleting",
+      "type": "behaviour",
+      "claim": "Deleting an application object also deletes its home-tenant service principal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "deleting an application object will also delete its home tenant service principal object.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Risks and limits, Deleting",
+      "type": "behaviour",
+      "claim": "Restoring the application through the app registrations UI does not restore its service principal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+      "quote": "restoring that application object through the app registrations UI won't restore its corresponding service principal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Risks and limits, Environment security groups",
+      "type": "applicability",
+      "claim": "Application users can run in security-group-secured environments without membership in the security group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
+      "quote": "All your application users can run in any environments that are secured with a security group without being a member of the security group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Risks and limits, Fabric read-only admin API access",
+      "type": "applicability",
+      "claim": "Allowed service principals receive read-only access to all information exposed through the relevant admin APIs, current and future.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/service-admin-portal-admin-api-settings",
+      "quote": "you're giving the service principal read-only access to all the information available through admin APIs (current and future).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Risks and limits, Fabric read-only admin API access",
+      "type": "behaviour",
+      "claim": "Information available through Fabric read-only admin APIs includes user names and emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/admin/service-admin-portal-admin-api-settings",
+      "quote": "For example, user names and emails, semantic model, and report detailed metadata.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Risks and limits, Flow ownership",
+      "type": "behaviour",
+      "claim": "A non-solution flow needs its connections shared with its service principal application user to run successfully.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/service-principal-support",
+      "quote": "The flow connections need to be shared with the service principal application user in order for them to successfully run the flow if it's a non-solution flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Governance controls, Roles, deactivation",
+      "type": "role",
+      "claim": "Deactivation accepts Cloud Application Administrator, Application Administrator or a custom role with microsoft.directory/applications/disablement/update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Cloud Application Administrator ... Application Administrator ... OR a custom role with the following action: ... microsoft.directory/applications/disablement/update",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Governance controls, Roles, Conditional Access",
+      "type": "role",
+      "claim": "The documented portal procedure for workload-identity Conditional Access requires at least Conditional Access Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a Conditional Access Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Governance controls, Roles, addAppUser",
+      "type": "role",
+      "claim": "The addAppUser endpoint accepts Power Platform administrators or a Power Platform service principal application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-dataverseapplicationuser",
+      "quote": "Callers of this endpoint must either be Power Platform administrators or a Power Platform Service Principal application.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance controls, Roles, Fabric API",
+      "type": "role",
+      "claim": "The Fabric tenant-setting update API accepts a Fabric administrator or a service principal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
+      "quote": "The caller must be a Fabric administrator or authenticate using a service principal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance controls, How they interact",
+      "type": "behaviour",
+      "claim": "Because Entra controls act on token issuance, they stop the app in every service.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Existing access tokens remain valid until their configured lifetime expires",
+      "severity": "blocker",
+      "fix": "Replace 'The Entra controls act on token issuance, so they stop the app in every service' with 'The Entra controls restrict token issuance within their configured scope; app registration deactivation does not invalidate existing access tokens'. Keep the separate description of the service-local Power Platform and Fabric controls."
+    },
+    {
+      "n": 86,
+      "where": "Governance controls, Watching, deactivation",
+      "type": "behaviour",
+      "claim": "App registration deactivation generates an Entra audit event named Update application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Whenever an application is deactivated or reactivated, there will be a Microsoft Entra audit log event with: ... Activity (activityDisplayName): \"Update application\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Governance controls, Watching, reactivation",
+      "type": "behaviour",
+      "claim": "App registration reactivation generates an Entra audit event named Update application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Whenever an application is deactivated or reactivated, there will be a Microsoft Entra audit log event with: ... Activity (activityDisplayName): \"Update application\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Governance controls, Watching, audit logs",
+      "type": "admin-path",
+      "claim": "These deactivation and reactivation events are available at Monitoring & health > Audit logs in the Entra admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "In the Microsoft Entra admin center, you can find these events under Monitoring & health > Audit logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Governance controls, Watching, service principal sign-ins",
+      "type": "admin-path",
+      "claim": "Service principal sign-ins are at Entra ID > Monitoring & health > Sign-in logs > Service principal sign-ins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "Browse to Entra ID > Monitoring & health > Sign-in logs > Service principal sign-ins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Governance controls, Watching, Conditional Access evaluation",
+      "type": "behaviour",
+      "claim": "The service principal sign-in logs expose Conditional Access evaluation information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+      "quote": "Select a log entry and choose the Conditional Access tab to view evaluation information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "What to check, Deactivated applications tab",
+      "type": "admin-path",
+      "claim": "The App registrations page has a Deactivated applications tab for reviewing disabled app registrations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+      "quote": "Browse to App registrations. ... Select the Deactivated applications tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "What to check, Remove other owners; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist's instruction to remove application owners is represented by a controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "What to check: \"Remove other owners from any app registration you deactivate\". The table covers sign-in, deactivation, Conditional Access, application users, flow ownership and Fabric API settings, but not application-owner management.",
+      "severity": "minor",
+      "fix": "The application-owner removal step has no corresponding control row. Do not add a row during correction; remove 'Remove other owners from any app registration you deactivate, and' from that checklist bullet and capitalize 'Review'. Retain the already-supported owner-removal guidance in Risks and limits."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-29T05:16:45.130Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 7,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 6,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/service-principal-support",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/create-dataverseapplicationuser",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/fabric/admin/service-admin-portal-admin-api-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a service principal can get tokens in this tenant (disable sign-in)",
+        "docs": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "Enterprise apps",
+          "All applications",
+          "application",
+          "Properties",
+          "Enabled for users to sign-in?"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether a service principal can get tokens in this tenant (disable sign-in)",
+        "docs": "https://learn.microsoft.com/entra/identity/enterprise-apps/disable-user-sign-in-portal",
+        "reachable": true,
+        "token": "Update-MgServicePrincipal",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether an app registration can get new tokens in any tenant (deactivation)",
+        "docs": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+        "reachable": true,
+        "segments": [
+          "App registrations",
+          "Deactivate"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether an app registration can get new tokens in any tenant (deactivation)",
+        "docs": "https://learn.microsoft.com/entra/identity/enterprise-apps/deactivate-app-registration",
+        "reachable": true,
+        "token": "/beta/applications",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which service principals are blocked by location or risk (Conditional Access for workload identities)",
+        "docs": "https://learn.microsoft.com/entra/identity/conditional-access/workload-identity",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "Conditional Access",
+          "Policies",
+          "New policy",
+          "Assignments",
+          "Users or workload identities",
+          "What does this policy apply to?",
+          "Workload identities"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which service principals are blocked by location or risk (Conditional Access for workload identities)",
+        "docs": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/identity/conditionalAccess",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which Entra app registrations exist as application users in an environment, and their security roles",
+        "docs": "https://learn.microsoft.com/power-platform/admin/manage-application-users",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Users + permissions",
+          "Application users",
+          "+ New app user",
+          "+ Add an app"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which Entra app registrations exist as application users in an environment, and their security roles",
+        "docs": "https://learn.microsoft.com/power-platform/admin/create-dataverseapplicationuser",
+        "reachable": true,
+        "token": "api.bap.microsoft.com/providers/Microsoft.BusinessAppPlatform/scopes/admin/environments/{environmentIdGuid}/addAppUser",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether a flow is owned by a service principal application user",
+        "docs": "https://learn.microsoft.com/power-automate/service-principal-support",
+        "reachable": true,
+        "segments": [
+          "Details",
+          "Edit",
+          "Owner"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Which service principals can call Fabric read-only admin APIs",
+        "docs": "https://learn.microsoft.com/fabric/admin/service-admin-portal-admin-api-settings",
+        "reachable": true,
+        "segments": [
+          "OneLake catalog",
+          "Govern",
+          "Configurations",
+          "Tenant settings",
+          "Service principals can access read-only admin APIs"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "api",
+        "governs": "Which service principals can call Fabric read-only admin APIs",
+        "docs": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
+        "reachable": true,
+        "token": "api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update",
+        "found": true
+      },
+      {
+        "index": 6,
+        "side": "ui",
+        "governs": "Which service principals can call Fabric admin APIs used for updates",
+        "docs": "https://learn.microsoft.com/fabric/admin/service-admin-portal-admin-api-settings",
+        "reachable": true,
+        "segments": [
+          "OneLake catalog",
+          "Govern",
+          "Configurations",
+          "Tenant settings",
+          "Service principals can access admin APIs used for updates"
+        ],
+        "missing": []
+      },
+      {
+        "index": 6,
+        "side": "api",
+        "governs": "Which service principals can call Fabric admin APIs used for updates",
+        "docs": "https://learn.microsoft.com/rest/api/fabric/admin/tenants/update-tenant-setting",
+        "reachable": true,
+        "token": "api.fabric.microsoft.com/v1/admin/tenantsettings/{tenantSettingName}/update",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

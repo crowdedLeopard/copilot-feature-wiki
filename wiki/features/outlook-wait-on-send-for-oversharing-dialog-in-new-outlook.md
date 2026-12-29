@@ -67,15 +67,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 58
+  claims: 64
+  confirmed: 63
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -180,10 +182,10 @@ cost: Low. Learn documents the oversharing dialog in new Outlook for E5 users; f
 impact: Medium. Once enabled, new Outlook users who send mail that DLP evaluates see a toast while it is checked, and with the default timeout cannot send until evaluation completes.
 -->
 
-<!-- verifier-findings (2026-12-21, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; What's changing; Governance controls / behaviour: DLPWaitOnSendTimeout accepts values from 0 to 10,000 seconds. | Found: Feature guide: Integer: range 0–10,000 seconds. Cmdlet reference: A valid value is an integer from 0 to 9999. The default value is 9999. | Fix: Qualify the timeout range and the recommendations to use 9999 or more, in the row note and prose: 'Microsoft's documentation differs: the new Outlook guide lists 0 to 10,000 seconds and a no-override threshold of 9999 or more; the Set-OrganizationConfig reference lists 0 to 9999 seconds. Use 9999 where evaluation must complete.' Retain https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook and https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig. | Source: https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook
-- [supported, minor] controls[1].ui; Governance controls / admin-path: The printed Microsoft Purview portal route reaches the Policy tips section for configuring a pre-send dialog. | Found: Select Full directory under Admin units. Set the User notifications toggle to On. Select Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only). | Fix: Replace controls[1].ui.path and the rendered route with 'Data loss prevention > Policies > + Create policy > Categories > Custom > Regulations > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only)'. Add to its note: 'Set User notifications to On.' The existing path omits the scope selection and stops at the correct section rather than the final option. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The simulation-mode control named in the governance checklist has no controls-table row. | Found: Checklist: Run the DLP policy in test mode with Show policy tips while in simulation mode. Controls table: only the organization wait-on-send parameters and the rule dialog-display setting. | Fix: Remove the Before rollout bullet 'Run the DLP policy in test mode with Show policy tips while in simulation mode to see who would meet the dialog.' It names a separate control without a table row; do not add a row during correction.
+- [supported, minor] controls[0].note; What's changing; Governance guidance; Governance controls / behaviour: DLPWaitOnSendTimeout accepts values from 0 to 10,000 seconds. | Found: Feature guide: Integer: range 0–10,000 seconds. Cmdlet reference: A valid value is an integer from 0 to 9999. The default value is 9999. | Fix: Qualify the timeout range in controls[0].note and the prose: 'Microsoft's documentation differs: the new Outlook guide lists 0 to 10,000 seconds and a no-override threshold of 9999 or more; the Set-OrganizationConfig reference lists 0 to 9999 seconds. Use 9999 where evaluation must complete.' Replace recommendations to configure '9999 or more' with '9999'. Retain https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook and https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig. | Source: https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook
+- [supported, minor] controls[1].ui; Governance controls / admin-path: The printed Microsoft Purview portal route reaches Policy tips for configuring the pre-send dialog. | Found: Select Full directory under Admin units. Set the User notifications toggle to On. Select Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only). | Fix: Replace controls[1].ui.path and the rendered route with 'Data loss prevention > Policies > + Create policy > Categories > Custom > Regulations > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only)'. Add to controls[1].note: 'Set User notifications to On.' The printed steps are correct; the omitted administrative scope selection and final option complete the route. | Source: https://learn.microsoft.com/purview/dlp-osp-get-started
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist's simulation-mode control is represented in the controls table. | Found: Checklist: Run the DLP policy in test mode with Show policy tips while in simulation mode. Controls table: only the organization wait-on-send parameters and the rule dialog-display setting. | Fix: Remove the Before rollout bullet 'Run the DLP policy in test mode with Show policy tips while in simulation mode to see who would meet the dialog.' It names a separate control without a table row; do not add a row during correction.
 -->

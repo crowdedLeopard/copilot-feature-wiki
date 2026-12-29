@@ -86,15 +86,17 @@ changes:
     note: "Corrected the statement that Microsoft Learn has no page for this feature: the December 15, 2026 Copilot release notes describe it. Added that Microsoft Copilot is available with Microsoft 365 E7 or as an add-on."
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-21"
+  date: "2026-12-29"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -83,17 +83,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
   - date: "2026-12-21"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+  - date: "2026-12-29"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-21"
+  status: "verified-with-gaps"
+  date: "2026-12-29"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
+  claims: 54
   confirmed: 53
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "fa78bb8107eb4840db33773296e64c13"
 ---
@@ -193,4 +195,10 @@ The Behavior matrix on the Learn page decides the outcome: $false is off for all
 risk: Medium. The chat lets users request updates to their plans, and Microsoft has not stated whether it is on by default; a PowerShell switch exists but there is no chat-only setting and no documented admin centre page.
 cost: Medium. Learn names a Microsoft Copilot licence as the requirement for Planner Agent in Planner; no separate price or meter for the chat is published on the pages read.
 impact: Medium. Planner users who hold a Microsoft Copilot licence notice it in the plans they work in; people without that licence are not named as users of it.
+-->
+
+<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks the reader to review audit events, but the controls table has no audit-monitoring row. | Found: Review the Planner Premium audit log activities page for the events available, and check them against the chat activity you expect. The table contains only the Planner tenant switch, security-group restriction and Teams app block. | Fix: Remove the After rollout checklist bullet beginning 'Review the Planner Premium audit log activities page'. Retain the existing auditing caveat in Risk assessment and the audit-events open question; do not add an unverified control row.
 -->

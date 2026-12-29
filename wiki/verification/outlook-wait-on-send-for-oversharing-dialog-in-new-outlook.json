@@ -3,7 +3,7 @@
   "roadmapId": 498920,
   "title": "Outlook: wait on send for the DLP oversharing dialog in new Outlook for Windows",
   "status": "verified-with-gaps",
-  "date": "2026-12-21",
+  "date": "2026-12-29",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 59,
-    "confirmed": 58,
+    "claims": 64,
+    "confirmed": 63,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing's default, licensing and configuration commands are supported. Minor corrections should acknowledge conflicting Microsoft timeout ranges, complete the dialog-setting route and remove the simulation-mode checklist step that has no controls-table row.",
+  "summary": "The briefing passes: Microsoft supports the opt-in default, E5 licensing and both PowerShell controls. Minor corrections should acknowledge conflicting timeout ranges in Microsoft's documentation, complete the portal route and remove the simulation-mode checklist step that has no controls-table row.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "This roadmap item adds wait on send for oversharing in new Outlook for Windows.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "New Outlook for Windows will now support Wait on Send for Oversharing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap describes letting administrators block sending while DLP evaluation of labeled or sensitive content is incomplete.",
+      "claim": "Roadmap item 498920 describes allowing administrators to block sending when DLP evaluation has not completed.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature allows admins to block sending of emails in case DLP policy evaluation is not completed for labeled or sensitive content.",
@@ -47,18 +36,18 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is December CY2025.",
@@ -69,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -80,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
@@ -91,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop as the platform.",
+      "claim": "Desktop is the platform listed for this roadmap item.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\n    \"Desktop\"\n  ]",
@@ -102,10 +91,21 @@
       "fix": null
     },
     {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "claim": "The roadmap lists GCC.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\"\n  ]",
@@ -125,18 +125,51 @@
     },
     {
       "n": 10,
-      "where": "controls[0].api; What's changing; Scope; Governance guidance; Governance controls",
-      "type": "command",
-      "claim": "Set-OrganizationConfig -DLPWaitOnSendEnabled $true -DLPWaitOnSendTimeout <seconds> enables and configures wait on send in Exchange Online.",
+      "where": "title; summary; What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "New Outlook for Windows supports wait on send to evaluate mail for DLP before sending it.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
-      "quote": "[-DLPWaitOnSendEnabled <Boolean>]\n     [-DLPWaitOnSendTimeout <Int16>]\nThe value of this parameter is meaningful only when the value of the DLPWaitOnSendEnabled parameter is $true.",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "New Outlook now supports DLP Wait‑to‑Send through centrally managed Exchange Online mailbox settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: defaultState; summary; Why it matters; Risk assessment; rationale: risk",
+      "where": "controls[0].api; What's changing; Scope; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "Set-OrganizationConfig -DLPWaitOnSendEnabled $true -DLPWaitOnSendTimeout <seconds> enables wait on send and sets its timeout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
+      "quote": "$true: Mail sent from Outlook for Windows to Exchange is evaluated by DLP.\nTo set the timeout value, use the DLPWaitOnSendTimeout parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].scope; What's changing; Governance controls",
+      "type": "applicability",
+      "claim": "The wait-on-send control is an organization-level Exchange Online setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
+      "quote": "Use the Set-OrganizationConfig cmdlet to configure various settings of an Exchange organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].ui; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no admin-centre UI for the new Outlook wait-on-send setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook DLPWaitOnSendEnabled admin center settings user group scope'; opened the new Outlook DLP reference and Set-OrganizationConfig. The feature guide says the experience is controlled solely through the Exchange parameters; no UI route was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; summary; controls[0].note; Why it matters; rationale: risk",
       "type": "default",
       "claim": "Wait on send is admin-opt-in because DLPWaitOnSendEnabled defaults to false.",
       "status": "supported",
@@ -146,29 +179,18 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "controls[0].scope; What's changing",
-      "type": "applicability",
-      "claim": "The wait-on-send parameters are centrally managed organization-level settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
-      "quote": "Use the Set-OrganizationConfig cmdlet to configure various settings of an Exchange organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[0].note; What's changing; Governance controls",
+      "n": 15,
+      "where": "controls[0].note; What's changing; Governance guidance; Governance controls",
       "type": "behaviour",
       "claim": "DLPWaitOnSendTimeout accepts values from 0 to 10,000 seconds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
       "quote": "Feature guide: Integer: range 0–10,000 seconds. Cmdlet reference: A valid value is an integer from 0 to 9999. The default value is 9999.",
       "severity": "minor",
-      "fix": "Qualify the timeout range and the recommendations to use 9999 or more, in the row note and prose: 'Microsoft's documentation differs: the new Outlook guide lists 0 to 10,000 seconds and a no-override threshold of 9999 or more; the Set-OrganizationConfig reference lists 0 to 9999 seconds. Use 9999 where evaluation must complete.' Retain https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook and https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig."
+      "fix": "Qualify the timeout range in controls[0].note and the prose: 'Microsoft's documentation differs: the new Outlook guide lists 0 to 10,000 seconds and a no-override threshold of 9999 or more; the Set-OrganizationConfig reference lists 0 to 9999 seconds. Use 9999 where evaluation must complete.' Replace recommendations to configure '9999 or more' with '9999'. Retain https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook and https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig."
     },
     {
-      "n": 14,
+      "n": 16,
       "where": "controls[0].note; What's changing; Why it matters; rationale: impact",
       "type": "default",
       "claim": "DLPWaitOnSendTimeout defaults to 9999 seconds.",
@@ -179,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "controls[0].governs; What's changing; Why it matters; Risk assessment",
+      "n": 17,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "The timeout determines when users can override incomplete evaluation and send.",
+      "claim": "A lower timeout determines when users can override an unfinished evaluation and send anyway.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
       "quote": "A value from 1 to 9998 means Outlook waits for the specified number of seconds before it allows the user to override and send the message without completing DLP evaluation.",
@@ -190,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Evaluation does not stop when the configured timeout expires.",
@@ -201,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 19,
       "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "A timeout of zero immediately exposes Send Anyway in the message infobar.",
+      "claim": "At timeout 0, Send Anyway appears immediately in the message infobar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
       "quote": "When DLPWaitOnSendTimeout = 0, user will immediately see “Send Anyway” in the infobar of mail.",
@@ -212,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 20,
       "where": "controls[0].note; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
       "type": "behaviour",
-      "claim": "The feature guide says values of 9999 or more prevent sending before evaluation completes.",
+      "claim": "The new Outlook guide says a timeout of 9999 or more prevents sending before DLP evaluation completes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
       "quote": "When DLPWaitOnSendTimeout >= 9999, user will never be allowed to send the email without DLP evaluation getting completed.",
@@ -223,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "What's changing; Risk assessment; Governance guidance; rationale: impact",
       "type": "behaviour",
-      "claim": "A toast tells users that their email has not been sent and its content is being evaluated.",
+      "claim": "During evaluation a toast briefly tells users the email has not been sent and its content is being evaluated.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
       "quote": "During evaluation, a toast briefly notifies the user that Outlook hasn't sent the email yet and is evaluating the content.",
@@ -234,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The toast dismisses automatically while evaluation continues in the background.",
+      "claim": "The toast dismisses itself while evaluation continues in the background.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
       "quote": "The toast gets autodismissed while evaluation continues in the background.",
@@ -245,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Users can continue using new Outlook while mail is being evaluated.",
+      "claim": "Users can continue working in new Outlook while mail is being evaluated.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
       "quote": "The new experience allows for multi-tasking and doesn't block the user to use New Outlook even when mail is in evaluation.",
@@ -256,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "What's changing; Governance controls",
       "type": "applicability",
-      "claim": "The oversharing dialog is enabled in a DLP rule rather than by the wait-on-send switch alone.",
+      "claim": "The oversharing dialog is enabled in a DLP rule for users sharing labelled or sensitive email.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
       "quote": "When enabled in a DLP rule, this feature displays popups for warning, override, or block actions to end users who are sharing labeled or sensitive emails in Outlook desktop.",
@@ -267,32 +289,43 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "The oversharing dialog supports warning, override and block actions.",
+      "claim": "A DLP rule can display a warning oversharing pop-up.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
-      "quote": "this feature displays popups for warning, override, or block actions",
+      "quote": "When enabled in a DLP rule, this feature displays popups for warning, override, or block actions",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing",
+      "n": 26,
+      "where": "What's changing; Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "Oversharing dialogs apply to users sharing labeled or sensitive emails.",
+      "claim": "DLP rules can allow an override that requires user justification.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
-      "quote": "to end users who are sharing labeled or sensitive emails in Outlook desktop.",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "\"WithJustification\" enables justification radio buttons, \"WithoutJustification\" disables them.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
+      "where": "What's changing; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "A DLP rule can display a blocking oversharing pop-up.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "When enabled in a DLP rule, this feature displays popups for warning, override, or block actions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The default oversharing dialog uses the policy tip's default or custom text.",
+      "claim": "The default oversharing dialog uses the default or custom policy-tip text.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
       "quote": "This dialog uses the exact same text as the policy tip (default or custom)",
@@ -300,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 29,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The oversharing dialog can be customized.",
@@ -311,7 +344,18 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 30,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Leaving DLPWaitOnSendEnabled false does not enable this pre-send DLP evaluation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
+      "quote": "$false: Mail sent from Outlook for Windows to Exchange isn't evaluated by DLP. This value is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Offline DLP evaluation is unavailable in new Outlook.",
@@ -322,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 32,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Encrypted attachments cannot be scanned for content by these attachment conditions.",
@@ -333,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Attached .msg and .eml messages cannot be scanned for content by these attachment conditions.",
+      "claim": "Attached .msg messages cannot be scanned for content by these attachment conditions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
       "quote": "Conditions related to attachments are supported, except for messages (.msg) and emails (.eml), and encrypted attachments, which can't be scanned for content.",
@@ -344,10 +388,21 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Attached .eml messages cannot be scanned for content by these attachment conditions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "Conditions related to attachments are supported, except for messages (.msg) and emails (.eml), and encrypted attachments, which can't be scanned for content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Matching DLP block rules block the message regardless of the Policy tips configuration.",
+      "claim": "Messages meeting DLP block rules are blocked regardless of the Policy tips configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
       "quote": "If the block rules defined in the DLP policy are met, the message will be blocked regardless of how Policy tips is configured.",
@@ -355,21 +410,21 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 36,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Wait on send adds evaluation to a send initiated by the user.",
+      "claim": "The user still initiates sending; wait on send holds the message for evaluation.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature allows admins to block sending of emails in case DLP policy evaluation is not completed for labeled or sensitive content.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
+      "quote": "The value 9999 means the user can't send the message unless the DLP evaluation is complete.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 37,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "For the comparable Outlook for Microsoft 365 registry setting, Microsoft says evaluation time varies with internet speed, content length and policy count.",
+      "claim": "For the comparable Outlook for Microsoft 365 setting, evaluation duration can vary with internet speed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
       "quote": "The duration for completing the evaluation can vary depending on factors such as internet speed, content length, and the number of policies defined.",
@@ -377,21 +432,32 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "front matter: licensing.model; rationale: cost",
-      "type": "licensing",
-      "claim": "The oversharing capability is included for users holding the documented E5 entitlement.",
+      "n": 38,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "For the comparable Outlook for Microsoft 365 setting, evaluation duration can vary with content length.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
-      "quote": "The oversharing dialog is available in DLP for new Outlook for E5 users.",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "The duration for completing the evaluation can vary depending on factors such as internet speed, content length, and the number of policies defined.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 39,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "For the comparable Outlook for Microsoft 365 setting, evaluation duration can vary with the number of policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "The duration for completing the evaluation can vary depending on factors such as internet speed, content length, and the number of policies defined.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "The new Outlook reference documents the oversharing dialog for E5 users.",
+      "claim": "The new Outlook reference states the oversharing dialog is available for E5 users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
       "quote": "The oversharing dialog is available in DLP for new Outlook for E5 users.",
@@ -399,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 41,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The oversharing pop-ups guide requires a Microsoft 365 E5 subscription.",
+      "claim": "The oversharing pop-ups guide states that oversharing pop-ups require a Microsoft 365 E5 subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
       "quote": "Oversharing pop-ups require a Microsoft 365 E5 subscription, along with a version of Outlook that supports oversharing pop-ups.",
@@ -410,21 +476,32 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Cost and licensing",
+      "n": 42,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "E3 and equivalent licenses support built-in or custom sensitive information type conditions.",
+      "claim": "The included licensing model refers to the documented E5 entitlement rather than a separately licensed wait-on-send product.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
-      "quote": "E3 and equivalent licenses | - Content contains Microsoft built-in or custom sensitive information types",
+      "quote": "The oversharing dialog is available in DLP for new Outlook for E5 users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The new Outlook wait-on-send section names no separate licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Purview DLP wait on send oversharing pricing meter separate charge subscription'; read the new Outlook DLP reference, oversharing pop-ups guide and Purview service description. The wait-on-send section names only the Exchange parameters, not a separate licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "E3 and equivalent licenses support the Content is shared from Microsoft 365 condition.",
+      "claim": "E3 and equivalent licences support built-in or custom sensitive-information-type conditions in new Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
       "quote": "E3 and equivalent licenses | - Content contains Microsoft built-in or custom sensitive information types- Content is shared from Microsoft 365",
@@ -432,10 +509,21 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 45,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Sensitivity label conditions are listed under E5 and equivalent licenses.",
+      "claim": "E3 and equivalent licences support the content-is-shared-from-Microsoft-365 condition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "E3 and equivalent licenses | - Content contains Microsoft built-in or custom sensitive information types- Content is shared from Microsoft 365",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Sensitivity-label conditions are listed under E5 and equivalent licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
       "quote": "E5 and equivalent licenses | - Content contains built-in or custom sensitive information types- Content is shared- Content contains sensitivity labels (works for email and Office and PDF file types)",
@@ -443,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 47,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Sender conditions are listed under E5 and equivalent licenses.",
+      "claim": "Sender conditions are listed under E5 and equivalent licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
       "quote": "Sender is- Sender is member of (Only Distribution lists, Azure-based Dynamic Distribution groups, and email-enabled Security groups are supported)- Sender domain is",
@@ -454,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 48,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Recipient conditions are listed under E5 and equivalent licenses.",
+      "claim": "Recipient conditions are listed under E5 and equivalent licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
       "quote": "Recipient is- Recipient is a member of (Only Distribution lists, Azure-based Dynamic Distribution groups, and email-enabled Security groups are supported)- Recipient domain is",
@@ -465,29 +553,18 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 49,
+      "where": "Cost and licensing: Meter; front matter: cost; rationale: cost",
       "type": "absence",
-      "claim": "The new Outlook wait-on-send section names no separate license.",
+      "claim": "No meter or separate charge for wait on send was found in Microsoft's documentation at the time of this check.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook DLP wait on send pricing license meter additional charge; opened learn.microsoft.com/purview/dlp-policy-reference-new-outlook and /purview/dlp-osp-get-started. The wait-on-send section lists parameters, defaults and behavior, not a separate license.",
+      "quote": "Searched: 'Microsoft Purview DLP wait on send oversharing pricing meter separate charge subscription'; opened the new Outlook DLP reference, oversharing pop-ups guide and Purview service description, including its pricing, meter and oversharing references. No wait-on-send charge was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "Microsoft documents no meter or separate charge for wait on send at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook DLP wait on send pricing license meter additional charge; \"new Outlook\" \"wait\" \"DLP\" \"billing\". Opened the new Outlook policy-tip reference and oversharing get-started guide; neither publishes a wait-on-send meter or separate charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
+      "n": 50,
       "where": "Scope: Prerequisite",
       "type": "applicability",
       "claim": "Connected experiences must be enabled for the documented new Outlook DLP conditions to work.",
@@ -498,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 51,
       "where": "Scope: Configuration",
       "type": "role",
-      "claim": "Running Set-OrganizationConfig requires assigned permissions.",
+      "claim": "Permissions must be assigned before Set-OrganizationConfig can be run.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
       "quote": "You need to be assigned permissions before you can run this cmdlet.",
@@ -509,54 +586,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[1].note; Scope: Configuration",
+      "n": 52,
+      "where": "Scope: Configuration; controls[1].note",
       "type": "role",
-      "claim": "Compliance administrator is a documented role group for creating and deploying the DLP policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-      "quote": "The account you use to create and deploy policies must be a member of one of the following role groups\n- Compliance administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Scope: Configuration",
-      "type": "role",
-      "claim": "Compliance data administrator is a documented role group for creating and deploying the DLP policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-      "quote": "The account you use to create and deploy policies must be a member of one of the following role groups\n- Compliance administrator\n- Compliance data administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Scope: Configuration",
-      "type": "role",
-      "claim": "Information Protection is a documented role group for creating and deploying the DLP policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-      "quote": "The account you use to create and deploy policies must be a member of one of the following role groups\n- Compliance administrator\n- Compliance data administrator\n- Information Protection",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Scope: Configuration",
-      "type": "role",
-      "claim": "Information Protection Admin is a documented role group for creating and deploying the DLP policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-      "quote": "The account you use to create and deploy policies must be a member of one of the following role groups\n- Compliance administrator\n- Compliance data administrator\n- Information Protection\n- Information Protection Admin",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Scope: Configuration",
-      "type": "role",
-      "claim": "Security administrator is a documented role group for creating and deploying the DLP policies.",
+      "claim": "The guide permits policy creation and deployment by members of the five role groups listed in the briefing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
       "quote": "The account you use to create and deploy policies must be a member of one of the following role groups\n- Compliance administrator\n- Compliance data administrator\n- Information Protection\n- Information Protection Admin\n- Security administrator",
@@ -564,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 53,
       "where": "Scope: Not covered",
       "type": "applicability",
-      "claim": "The comparable Outlook for Microsoft 365 wait-on-send control uses the dlpwaitonsendtimeout registry key.",
+      "claim": "Classic Outlook for Microsoft 365 uses the dlpwaitonsendtimeout registry key for the comparable feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
       "quote": "Optionally, you can set the dlpwaitonsendtimeout Regkey (Value in dword) on all the devices where you want to implement \"wait on send\" for oversharing pop-ups.",
@@ -575,32 +608,54 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 54,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Specify wait time to evaluate sensitive content is the classic Outlook registry-policy control, not the new Outlook Exchange-parameter control.",
+      "claim": "Specify wait time to evaluate sensitive content is the classic Outlook Group Policy setting, not the new Outlook configuration.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
-      "quote": "The wait-to-send experience is controlled solely through the following Exchange mailbox parameters:",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "You can set this RegKey via group policy, Specify wait time to evaluate sensitive content, script, or other mechanism for configuring registry keys.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 55,
+      "where": "Scope: Not covered",
+      "type": "record",
+      "claim": "Wait-on-send support for Outlook for Mac has its own roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 569719,\n  \"title\": \"Outlook: Purview DLP Wait-on-Send Support for Mac\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Not covered",
+      "type": "record",
+      "claim": "Wait-on-send support for Outlook mobile apps has its own roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 569718,\n  \"title\": \"Outlook: Purview DLP Wait-on-Send Support for Outlook mobile apps\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "controls[1].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The printed Microsoft Purview portal route reaches the Policy tips section for configuring a pre-send dialog.",
+      "claim": "The printed Microsoft Purview portal route reaches Policy tips for configuring the pre-send dialog.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
       "quote": "Select Full directory under Admin units.\nSet the User notifications toggle to On.\nSelect Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only).",
       "severity": "minor",
-      "fix": "Replace controls[1].ui.path and the rendered route with 'Data loss prevention > Policies > + Create policy > Categories > Custom > Regulations > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only)'. Add to its note: 'Set User notifications to On.' The existing path omits the scope selection and stops at the correct section rather than the final option."
+      "fix": "Replace controls[1].ui.path and the rendered route with 'Data loss prevention > Policies > + Create policy > Categories > Custom > Regulations > Custom > Admin units > Full directory > Exchange email > Define policy settings > Create or customize advanced DLP rules > Create rule > User notifications > Policy tips > Show the policy tip as a dialog for the end user before send (available for Exchange workload only)'. Add to controls[1].note: 'Set User notifications to On.' The printed steps are correct; the omitted administrative scope selection and final option complete the route."
     },
     {
-      "n": 53,
+      "n": 58,
       "where": "controls[1].api; Governance controls",
       "type": "command",
-      "claim": "Set-DlpComplianceRule -Identity <Rule_name> -NotifyPolicyTipDisplayOption Dialog configures a rule to display its policy tip as a dialog.",
+      "claim": "Set-DlpComplianceRule -Identity <Rule_name> -NotifyPolicyTipDisplayOption Dialog configures an existing rule to display its policy tip as a dialog.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
       "quote": "Set-DlpComplianceRule -Identity \"<Rule_name>\" `-NotifyPolicyTipCustomDialog $content `-NotifyPolicyTipDisplayOption Dialog",
@@ -608,21 +663,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].ui; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no admin-center UI for the new Outlook wait-on-send parameters.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook DLP wait on send DLPWaitOnSendEnabled admin center user group scope configuration; \"DLPWaitOnSendEnabled\" \"admin center\". Opened the new Outlook reference and Set-OrganizationConfig; the feature guide says control is solely through Exchange parameters.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
+      "n": 59,
       "where": "controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "The pre-send dialog Policy tips option is available for the Exchange workload.",
+      "claim": "The pre-send dialog option is available for the Exchange workload only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
       "quote": "Show the policy tip as a dialog for the end user before send (available for Exchange workload only)",
@@ -630,10 +674,32 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 60,
+      "where": "What's changing; Governance controls",
+      "type": "applicability",
+      "claim": "The new Outlook wait-to-send experience is controlled solely through the two Exchange parameters in row 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
+      "quote": "The wait‑to‑send experience is controlled solely through the following Exchange mailbox parameters:\n- DLPWaitOnSendEnabled\n- DLPWaitOnSendTimeout",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope: Users; Governance guidance: Before rollout; controls[1].scope",
+      "type": "applicability",
+      "claim": "The DLP policy for an oversharing dialog is scoped to the Exchange location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
+      "quote": "To enable these pop-ups, first scope your policy to the Exchange location and then select the Show policy tip as a dialog for the user before send option in the policy tip when you create a data loss prevention (DLP) rule for that policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
       "where": "Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "DLP policy test mode has a Show policy tips while in simulation mode option.",
+      "type": "admin-path",
+      "claim": "The guide documents testing the DLP policy with Show policy tips while in simulation mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
       "quote": "On the Policy mode page, select Run the policy in test mode and check the box for the Show policy tips while in simulation mode option.",
@@ -641,41 +707,30 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Open questions: scoping",
+      "n": 63,
+      "where": "Open questions: user or group scope",
       "type": "absence",
-      "claim": "Learn documents only Set-OrganizationConfig parameters for configuring wait on send, leaving user or group scoping unanswered.",
+      "claim": "Learn documents organization-level parameters rather than a user- or group-scoping setting for wait on send.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook DLP wait on send DLPWaitOnSendEnabled admin center user group scope configuration. Opened the new Outlook reference and Set-OrganizationConfig. The documented controls are organization parameters; DLP policy scoping is distinct from scoping those parameters.",
+      "quote": "Searched: 'new Outlook DLPWaitOnSendEnabled admin center settings user group scope'; read the new Outlook wait-on-send section and Set-OrganizationConfig parameter descriptions. No user- or group-scoped wait-on-send control was found; DLP policy scoping is a different control.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 64,
       "where": "Governance guidance: Before rollout; Governance controls",
       "type": "consistency",
-      "claim": "The simulation-mode control named in the governance checklist has no controls-table row.",
+      "claim": "The governance checklist's simulation-mode control is represented in the controls table.",
       "status": "contradicted",
       "source": "page",
       "quote": "Checklist: Run the DLP policy in test mode with Show policy tips while in simulation mode. Controls table: only the organization wait-on-send parameters and the rule dialog-display setting.",
       "severity": "minor",
       "fix": "Remove the Before rollout bullet 'Run the DLP policy in test mode with Show policy tips while in simulation mode to see who would meet the dialog.' It names a separate control without a table row; do not add a row during correction."
-    },
-    {
-      "n": 59,
-      "where": "Why it matters; Scope: Users; Governance guidance",
-      "type": "applicability",
-      "claim": "The pre-send oversharing checks use Exchange-location DLP policies and the actions configured in their rules.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-osp-get-started",
-      "quote": "To enable these pop-ups, first scope your policy to the Exchange location and then select the Show policy tip as a dialog for the user before send option in the policy tip when you create a data loss prevention (DLP) rule for that policy.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-21T09:07:45.271Z",
+    "at": "2026-12-29T05:16:46.306Z",
     "summary": {
       "links": 4,
       "unreachable": 0,
@@ -755,6 +810,12 @@
   "history": [
     {
       "date": "2026-12-07",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-21",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

@@ -3665,3 +3665,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-29 lint: 1971 briefings ok, 0 errors (0 quarantined), 29 warnings, 2356 notes; 2082 checked, 0 awaiting correction, 15 held
 - 2026-12-29 index: 1950 briefings, 21 archived, 111 concepts indexed
 - 2026-12-29 digest: 2026-w53 written (133 updated briefings)
+- 2026-12-29 message-center: 806 posts read (federated credential (GitHub Actions OIDC)), 550 in scope and published, 0 new, 0 changed, 233 outside the topics, 23 withheld by the tenant screen (12 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 5 guid); 805 in the ledger, 25 with an act-by date ahead (3s)
+- 2026-12-29 ingest: 2423 roadmap items fetched, 1868 in scope, 0 new, 0 changed, 11 queued for compile (copilot-studio 5, power-platform 2, governance 2, m365-copilot 0, modern-work 2; 0 review due; 0 refresh after a Message Center post), 268 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 95 briefed item(s) missing from the feed (1s)
+- 2026-12-29 source watch: 800 of 4662 Microsoft pages cited by 2061 live pages re-read in 159s (1596 read earlier today), 11 read for the first time, 0 changed, 2266 not reached (SOURCE_WATCH_LIMIT)
+- 2026-12-29 compile: 3 briefings written, 2 concept pages written, 0 rejected by schema, 0 not reached, 5 attempted (copilot, claude-opus-5.5, 563 AI credits)
+- 2026-12-29 verify: 29 checked (12 verified, 14 verified with gaps, 3 held, 0 not reached, 1 live page(s) held on re-check (check-expired 1; blockers: consistency 1)) on copilot gpt-6.1-sol; 15 page(s) held in total
+- 2026-12-29 spend: 1,994 AI credits this run (563 writing, 1,431 checking); 8,729 of 15,000 today over 3 runs; next run starts when this one finishes
+- 2026-12-29 lint: 1973 briefings ok, 0 errors (0 quarantined), 29 warnings, 2330 notes; 2084 checked, 0 awaiting correction, 15 held
+- 2026-12-29 index: 1952 briefings, 21 archived, 111 concepts indexed
+- 2026-12-29 digest: 2026-w53 written (136 updated briefings)
