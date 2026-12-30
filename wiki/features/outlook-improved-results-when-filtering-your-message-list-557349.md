@@ -67,15 +67,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -167,8 +169,8 @@ cost: Low. The feature is part of Outlook for iOS and Android, which the app's F
 impact: Low. iOS users notice it only when they apply a filter in the message list and more results may be available; the roadmap describes it as an option they tap.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Change & support; Scope; Governance guidance / record: Microsoft lists the same title separately for Android as roadmap item 557350. | Found: "id": 557350, "title": "Outlook: Improved results when filtering your message list" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=557350 to sources as the roadmap source for the separate Android listing.
+- [supported, minor] What's changing; Risk assessment: Change & support; Scope; Governance guidance / record: Microsoft lists the same title separately for Android as roadmap item 557350. | Found: "id": 557350; "title": "Outlook: Improved results when filtering your message list"; "platforms": ["Android"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=557350 to sources as the roadmap source for the separate Android listing.
 -->

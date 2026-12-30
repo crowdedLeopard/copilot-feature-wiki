@@ -74,15 +74,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-23"
+  status: "verified-with-gaps"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -172,4 +174,10 @@ General app configuration is offered for enrolled devices through any UEM (unifi
 risk: Low. The roadmap describes a change to how users pick a font in the compose screen, with no new data access, identity or automated action.
 cost: None. Font search is part of Outlook for iOS under the app's existing licensing; Microsoft publishes no separate charge for it.
 impact: Low. Only Outlook for iOS users who change the font of a message notice it, and the change is to how a font is found, not to what is sent.
+-->
+
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The Intune route is Apps > Configuration > Create > Managed apps > Select public apps > app > Settings > General configuration settings. | Found: Choose the Apps > Configuration > Create > Managed apps. ... Choose either Select public apps or Select custom apps ... Settings page ... General configuration settings | Fix: Keep the path. Add this note: 'The Intune article documents Apps > Configuration > Create > Managed apps; the Exchange deployment article still gives Apps > App configuration policies > Add > Managed apps.' The differing route is at https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune#deploying-configuration-scenarios-with-microsoft-intune-for-unenrolled-devices. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-managed-apps
 -->

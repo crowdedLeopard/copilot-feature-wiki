@@ -3,7 +3,7 @@
   "roadmapId": 496655,
   "title": "Copilot Dashboard: satisfaction rate from users' thumbs up and thumbs down on Microsoft 365 Copilot",
   "status": "verified-with-gaps",
-  "date": "2026-12-23",
+  "date": "2026-12-30",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,18 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 65,
-    "confirmed": 65,
+    "claims": 67,
+    "confirmed": 67,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: Microsoft Learn supports the satisfaction calculation, display thresholds, licensing and documented controls, and the release details match the roadmap. One minor correction should acknowledge that Microsoft's settings article and feature access management table name different roles for the web app policy.",
+  "summary": "The briefing passes: the roadmap facts, satisfaction metric, licensing and governance controls are supported. One clarification remains: the dashboard settings article permits AI Administrators to manage the web app, while the feature access management table lists Global admin; the briefing should acknowledge both.",
   "claims": [
     {
       "n": 1,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Viva and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Viva\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap item is Launched.",
@@ -36,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -47,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is March CY2026.",
@@ -58,24 +69,13 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are Microsoft Viva and Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Viva\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platforms are Teams and Surface Devices, and Web.",
+      "claim": "The roadmap lists Teams and Surface Devices.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Teams and Surface Devices\", \"Web\"]",
@@ -103,6 +103,17 @@
     },
     {
       "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-03-27T22:15:31.",
@@ -113,54 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; title; summary; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "The Satisfaction rate card reports the aggregate percentage of thumbs up reactions out of thumbs up and thumbs down reactions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "The **Satisfaction rate** card shows the percentage and count of positive reactions (thumbs up) out of all reactions (thumbs up and thumbs down) that users have provided for Copilot responses across Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
-      "where": "What's changing; Risk assessment; rationale: risk",
+      "where": "title; summary; What's changing; Risk assessment; rationale: impact",
       "type": "behaviour",
-      "claim": "The card also reports the count of positive reactions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "The **Satisfaction rate** card shows the percentage and count of positive reactions (thumbs up) out of all reactions (thumbs up and thumbs down)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Scope; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The reactions being reported are users' reactions to Copilot responses across Microsoft 365 apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "that users have provided for Copilot responses across Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The satisfaction calculation uses a rolling 28-day period.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "It's calculated over a rolling 28-day period.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The card is at the top of the Impact page alongside Copilot actions taken and Copilot assisted hours.",
+      "claim": "The Copilot Dashboard in Viva Insights contains a Satisfaction rate card for Microsoft 365 Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
       "quote": "At the top of the page, graphs illustrate tallies for **Copilot actions taken**, **Copilot assisted hours**, and **Satisfaction rate** over the previous six months.",
@@ -168,10 +135,76 @@
       "fix": null
     },
     {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Satisfaction rate shows the percentage of positive thumbs up reactions out of all thumbs up and thumbs down reactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "The **Satisfaction rate** card shows the percentage and count of positive reactions (thumbs up) out of all reactions (thumbs up and thumbs down)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The card also shows the count of positive reactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "The **Satisfaction rate** card shows the percentage and count of positive reactions (thumbs up) out of all reactions (thumbs up and thumbs down)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Risk assessment; Scope: Who is measured",
+      "type": "behaviour",
+      "claim": "The reactions are user feedback on Copilot responses across Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "that users have provided for Copilot responses across Microsoft 365 apps. This provides a signal of how users feel about Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 14,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Satisfaction rate is calculated over a rolling 28-day period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "It's calculated over a rolling 28-day period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The Satisfaction rate card appears at the top of the Impact page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "At the top of the page, graphs illustrate tallies for **Copilot actions taken**, **Copilot assisted hours**, and **Satisfaction rate** over the previous six months.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Impact page provides satisfaction trends over the previous six months.",
+      "claim": "The Impact page places Satisfaction rate alongside Copilot actions taken and Copilot assisted hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "At the top of the page, graphs illustrate tallies for **Copilot actions taken**, **Copilot assisted hours**, and **Satisfaction rate** over the previous six months.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Impact page provides a Satisfaction rate trend over the previous six months.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
       "quote": "Under the totals for **Copilot actions taken**, **Copilot assisted hours**, **Copilot assisted value**, and **Satisfaction rate**, a graph shows the change in these metrics over the previous six months, aggregated weekly.",
@@ -179,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Viewers can select Satisfaction rate under Metric.",
@@ -190,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing",
+      "n": 19,
+      "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "View by supports breakdowns by groups, organization, job function or license type.",
+      "claim": "View by provides a group breakdown of the Impact metrics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
       "quote": "**View by groups, organization, job function, or license type**: Select **View by** to drill down into different groups.",
@@ -201,10 +234,43 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Why it matters; Governance guidance; rationale: risk",
+      "n": 20,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Displaying satisfaction requires at least 30 feedback responses within the rolling 28-day window.",
+      "claim": "View by provides an organization breakdown.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "**View by groups, organization, job function, or license type**: Select **View by** to drill down into different groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "View by provides a job function breakdown.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "**View by groups, organization, job function, or license type**: Select **View by** to drill down into different groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "View by provides a license type breakdown.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "**View by groups, organization, job function, or license type**: Select **View by** to drill down into different groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Why it matters; Governance guidance: At rollout; rationale: risk",
+      "type": "behaviour",
+      "claim": "Displaying satisfaction rate requires at least 30 feedback responses in the rolling 28-day window.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
       "quote": "The satisfaction rate only shows when there are at least 30 feedback responses from at least five unique users within the rolling 28-day period.",
@@ -212,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Why it matters; Governance guidance; rationale: risk",
+      "n": 24,
+      "where": "What's changing; Why it matters; Governance guidance: At rollout; rationale: risk",
       "type": "behaviour",
-      "claim": "Displaying satisfaction also requires feedback from at least five unique users within that window.",
+      "claim": "Those responses must come from at least five unique users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
       "quote": "The satisfaction rate only shows when there are at least 30 feedback responses from at least five unique users within the rolling 28-day period.",
@@ -223,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 25,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Below the feedback threshold, the card indicates that there is not enough feedback.",
+      "claim": "Below the feedback threshold, the card indicates there is not enough feedback.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
       "quote": "When this threshold is not met, the card indicates there's not enough feedback to display it.",
@@ -234,10 +300,21 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: defaultState; What's changing; Why it matters",
+      "n": 26,
+      "where": "controls[2]; What's changing; Governance controls: first bullet",
+      "type": "absence",
+      "claim": "Microsoft documents no separate UI or API switch to enable or hide only the Satisfaction rate card as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Dashboard Satisfaction rate disable hide card feature access management'. Read copilot-dashboard, manage-settings-copilot-dashboard and viva/feature-access-management, including the feature table; no Satisfaction rate switch is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: defaultState; What's changing; Why it matters; summary",
       "type": "default",
-      "claim": "The card is on as part of the existing dashboard for its viewers, subject to the documented display thresholds.",
+      "claim": "The card is available to existing dashboard viewers without a separate administrator enablement step.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
       "quote": "At the top of the page, graphs illustrate tallies for **Copilot actions taken**, **Copilot assisted hours**, and **Satisfaction rate** over the previous six months.",
@@ -245,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 28,
       "where": "What's changing",
       "type": "default",
       "claim": "The Viva Insights web app is on by default.",
@@ -256,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Risk assessment: Security & identity; rationale: impact",
+      "n": 29,
+      "where": "What's changing; Risk assessment: Security & identity; Scope; rationale: impact",
       "type": "default",
-      "claim": "Eligible users, including qualifying leaders, are automatically enabled for dashboard access by default.",
+      "claim": "Eligible users, including qualifying leaders, receive dashboard access automatically based on organizational identification criteria.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "**Default state**: Enabled, meaning that eligible users will be auto-enabled for access to the dashboard based on the identification criteria.",
@@ -267,21 +344,32 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Scope: Who sees it; Risk assessment: Security & identity",
+      "n": 30,
+      "where": "Why it matters; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Automatic user access is based on organizational data and an administrator can change it.",
+      "claim": "Microsoft recommends interpreting satisfaction rate alongside usage data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "User-level access to the dashboard is determined automatically based on organizational data and can be modified by a Microsoft 365 admin.",
+      "quote": "This metric is most valuable when viewed alongside usage data.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Risk assessment: Data exposure; controls[1]; rationale: risk",
+      "n": 31,
+      "where": "Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft identifies high usage combined with low satisfaction as a candidate for targeted enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "A group with high usage and low satisfaction might mean there are employees who are actively trying to use Copilot but struggling, and thus a candidate for targeted enablement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; controls[1].governs; rationale: risk",
       "type": "applicability",
-      "claim": "The minimum group size privacy control suppresses group-level Impact metrics, including satisfaction, for smaller groups.",
+      "claim": "The minimum group size suppresses Impact metric breakdowns for smaller groups, including Satisfaction rate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
       "quote": "To protect individual privacy, metrics aren't shown for groups that are smaller than the minimum group size.",
@@ -289,8 +377,8 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Risk assessment: Data exposure; controls[1].note",
+      "n": 33,
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance controls table",
       "type": "default",
       "claim": "The default minimum group size is 10 employees.",
       "status": "supported",
@@ -300,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Risk assessment: Data exposure; controls[1].note",
+      "n": 34,
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance controls table",
       "type": "behaviour",
-      "claim": "The configured minimum group size must be at least five.",
+      "claim": "Minimum group size must be at least five.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "Enter your preferred minimum group size, which must be at least five, then select **Save**.",
@@ -311,32 +399,43 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 35,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Individual access is managed in Microsoft 365 admin center at Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > Add.",
+      "claim": "Dashboard access is managed in Microsoft 365 admin center at Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > Add.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Under **Microsoft Copilot Dashboard**, select **Manage access settings for Microsoft Copilot Dashboard**.",
+      "quote": "Under **Microsoft Copilot Dashboard**, select **Manage access settings for Microsoft Copilot Dashboard**.\n\n**To enable access for new individual users:**\n\n1. At the top, select **Users**. Search for the people you'd like to add, and select them from the list.\n2. At the bottom, select **Add**.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 36,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId \"Viva Insights web app\" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables the web app tenant-wide.",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId \"Viva Insights web app\" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables the Viva Insights web app for the tenant.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
-      "quote": "Add-VivaModuleFeaturePolicy\n    -FeatureId <String>\n    -IsFeatureEnabled <Boolean>\n    -ModuleId <String>\n    -Name <String>\n    [-Confirm]\n    [-Everyone]",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "**Example: Turn off the Viva Insights web app for all users in your tenant**\n\n```powershell\nModuleId : VivaInsights\nFeatureId : Viva Insights web app\nName : DisableFeatureForAll\nIsFeatureEnabled : false\nEveryone\n```",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[0].note; Governance controls",
+      "n": 37,
+      "where": "controls[0].note; Scope: Roles; Governance controls table",
+      "type": "role",
+      "claim": "An AI Administrator can manage access to the Viva Insights web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level",
+      "severity": "minor",
+      "fix": "Add to controls[0].note and the rendered table note: 'The dashboard settings article names AI Administrator for this control; the feature access management table lists Global admin for Viva Insights web app (https://learn.microsoft.com/viva/feature-access-management).'"
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; Governance controls table; Governance controls: first bullet",
       "type": "applicability",
-      "claim": "Turning off the Viva Insights web app control disables the whole app, including the Copilot Dashboard and its satisfaction card.",
+      "claim": "Disabling the web app feature policy disables the entire app, including the Copilot Dashboard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "Turning this control off disables the entire app, which includes the Microsoft Copilot Dashboard, Copilot Analytics reports, and advanced analysis and admin tools.",
@@ -344,40 +443,7 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[0].note; Governance controls table",
-      "type": "applicability",
-      "claim": "The web app feature access policy supports tenant, group and user scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level using the **Viva Insights web app** feature access management control",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].note; Scope: Roles",
-      "type": "role",
-      "claim": "The settings article names AI Administrator for managing individual dashboard access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "## Manage access to the Viva Insights web app for individual users and groups\n\n*Applies to: AI Administrator*",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].note; Governance controls table",
-      "type": "role",
-      "claim": "An AI Administrator can manage the Viva Insights web app feature access control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level",
-      "severity": "minor",
-      "fix": "Add to controls[0].note: 'The dashboard settings article names AI Administrator for this control; the feature access management table lists Global admin for Viva Insights web app (https://learn.microsoft.com/viva/feature-access-management).'"
-    },
-    {
-      "n": 33,
+      "n": 39,
       "where": "controls[0].note; Governance controls table",
       "type": "behaviour",
       "claim": "Access changes take effect within 24 hours.",
@@ -388,7 +454,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 40,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
       "claim": "Minimum group size is managed in Microsoft 365 admin center at Settings > Microsoft Viva > Microsoft Viva Insights > Copilot Dashboard in Microsoft 365 > Manage minimum group size.",
@@ -399,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[1].note; Scope: Roles",
+      "n": 41,
+      "where": "controls[1].note; Scope: Roles; Governance controls table",
       "type": "role",
-      "claim": "The minimum group size settings section names AI Administrator and Viva Insights Administrator.",
+      "claim": "The minimum group size section applies to AI Administrator and Viva Insights Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "## Set minimum group size for the Copilot Dashboard and Agent Dashboard\n\n*Applies to: AI Administrator and Viva Insights Administrator*",
@@ -410,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[1].note; Governance controls",
+      "n": 42,
+      "where": "controls[1].note; Governance controls table; Governance controls: last bullet",
       "type": "applicability",
-      "claim": "The minimum group size admin center path in the table applies to tenants without a Viva Insights license.",
+      "claim": "The Microsoft 365 admin center minimum group size route is for tenants without a Viva Insights license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "If your tenant does *not* have a Viva Insights license, use these steps to set the minimum group size:",
@@ -421,54 +487,21 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 43,
       "where": "controls[1].api; Governance controls table",
       "type": "absence",
-      "claim": "An API or PowerShell operation for setting the dashboard minimum group size is not yet documented.",
+      "claim": "No API or PowerShell operation is documented for setting the Copilot Dashboard minimum group size.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot Dashboard\" \"minimum group size\" \"PowerShell\" \"API\"; \"Viva Insights\" \"minimum group size\" \"Graph\". Opened dashboard settings, Customize Viva Insights privacy settings, feature access management and Add-VivaModuleFeaturePolicy; no setting operation found.",
+      "quote": "Searched: 'Copilot Dashboard minimum group size PowerShell API set minimum group size'. Read manage-settings-copilot-dashboard and advanced/setup-maint/privacy-settings; both document UI configuration, with no minimum-group-size automation operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[2]; What's changing; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft documents no separate switch to enable or hide only the Satisfaction rate card at the time of writing in December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Dashboard\" \"Satisfaction rate\" \"disable\" \"policy\". Opened Copilot Dashboard, dashboard settings and the complete feature access management table; found web app and Copilot Assisted Value controls, but no Satisfaction rate control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Governance controls; controls[2].note",
-      "type": "behaviour",
-      "claim": "The Viva feature access management list includes separate entries for Copilot Assisted Value and Viva Insights web app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "|  | [Copilot Assisted Value](https://go.microsoft.com/fwlink/?linkid=2281051) | No | Global admin | Viva Insights |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "n": 44,
+      "where": "front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing model is included with the Copilot Dashboard rather than a separate satisfaction-card add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "Included: - Readiness page<br>- Adoption and Impact page with tenant-level and group-level metrics and HR filters",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
-      "type": "licensing",
-      "claim": "Dashboard availability requires a Microsoft 365 or Office 365 business or enterprise subscription and an active Exchange Online account.",
+      "claim": "The dashboard is included for customers with a Microsoft 365 or Office 365 business or enterprise subscription and an active Exchange Online account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
       "quote": "The Microsoft Copilot Dashboard in Viva Insights is available to customers with a Microsoft 365 or Office 365 business or enterprise subscription and an active Exchange Online account",
@@ -476,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 45,
       "where": "Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
       "claim": "Dashboard viewers do not need a paid Viva Insights license or a Microsoft Copilot license.",
@@ -487,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 46,
       "where": "front matter: licensing.notes; Cost and licensing: Data processing",
       "type": "licensing",
       "claim": "Starting data processing requires 50 assigned Viva Insights licenses or one assigned Copilot license including the Viva Insights service plan.",
@@ -498,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 47,
       "where": "Cost and licensing: Data processing",
       "type": "behaviour",
-      "claim": "Dashboard data processing can take up to seven days after license assignment.",
+      "claim": "Data processing can take up to seven days to start following license assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
       "quote": "Data processing takes up to seven days following license assignment, unless you're exporting day-level metrics, which provide more recent data.",
@@ -509,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 48,
       "where": "Cost and licensing: Feature tiers",
       "type": "licensing",
-      "claim": "The tier with 1 to 49 assigned Copilot licenses includes the Adoption and Impact page.",
+      "claim": "The 1-to-49 Copilot license tier includes the Adoption and Impact page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
       "quote": "| Between 1 and 49 | N/A | Included: - Readiness page<br>- Adoption and Impact page with tenant-level and group-level metrics and HR filters",
@@ -520,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 49,
       "where": "Cost and licensing: Feature tiers",
       "type": "licensing",
-      "claim": "The 1-to-49 Copilot license tier does not include week-level and month-level trendlines.",
+      "claim": "Week-level and month-level trendlines are excluded from the 1-to-49 Copilot license tier.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
       "quote": "Not included:<br>- Agent-related insights including Agent Dashboard<br>- Benchmarks<br>- Intelligent summaries<br>- Pulse and Glint survey data-based sentiment metrics<br>- Week-level and month-level trendlines",
@@ -531,32 +564,21 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 50,
       "where": "Cost and licensing: Feature tiers",
       "type": "licensing",
-      "claim": "Tenants with at least 50 assigned Copilot licenses get all features in the availability table.",
+      "claim": "At least 50 Copilot licenses or at least 50 assigned Viva Insights licenses provide all dashboard features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "| 50 or more | N/A | All features included:",
+      "quote": "| N/A | Yes (at least 50) | All features included:\n| 50 or more | N/A | All features included:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Cost and licensing: Feature tiers",
-      "type": "licensing",
-      "claim": "Tenants with at least 50 assigned Viva Insights licenses get all features in the availability table.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "| N/A | Yes (at least 50) | All features included:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
+      "n": 51,
       "where": "Scope: Who is measured",
       "type": "behaviour",
-      "claim": "The documented analyzed dashboard population includes all employees with an assigned Copilot license.",
+      "claim": "The dashboard's analyzed population includes all employees with an assigned Copilot license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
       "quote": "The analyzed population in the dashboard includes all employees who have an assigned Copilot license.",
@@ -564,18 +586,18 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Scope: Who sees it; summary; Risk assessment: Security & identity; rationale: impact",
-      "type": "applicability",
-      "claim": "Dashboard access in the Viva Insights web app is the access boundary for the card contained in that dashboard.",
+      "n": 52,
+      "where": "Scope: Who sees it; Risk assessment: Security & identity; rationale: impact",
+      "type": "behaviour",
+      "claim": "A Microsoft 365 administrator can modify automatically determined dashboard access in the Viva Insights web app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "If you have access to the Copilot Dashboard, you can find it in the Viva Insights web app. On the left, select **Copilot Dashboard**.",
+      "quote": "User-level access to the dashboard is determined automatically based on organizational data and can be modified by a Microsoft 365 admin.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 53,
       "where": "Scope: Roles",
       "type": "role",
       "claim": "Microsoft 365 Global Administrators can manage all the dashboard settings described.",
@@ -586,7 +608,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 54,
       "where": "Scope: Data timing",
       "type": "behaviour",
       "claim": "The dashboard refreshes daily.",
@@ -597,46 +619,24 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Scope: Data timing",
-      "type": "behaviour",
-      "claim": "The dashboard's usage and impact reporting covers the previous 28 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "Data in the dashboard for the readiness, adoption, and impact pages represents data over the previous 28 days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Scope: Data timing",
-      "type": "behaviour",
-      "claim": "The dashboard data can lag the current date by up to six days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "There's up to a six-day data delay from the current date.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 55,
-      "where": "Why it matters; Governance guidance: At rollout",
+      "where": "Scope: Data timing",
       "type": "behaviour",
-      "claim": "Microsoft recommends interpreting satisfaction alongside usage.",
+      "claim": "The dashboard usage reporting period is the previous 28 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "This metric is most valuable when viewed alongside usage data.",
+      "quote": "The dashboard refreshes daily, but always shows data for the previous 28-day-period, with a delay of up to six days.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Why it matters; Governance guidance: After rollout",
+      "where": "Scope: Data timing",
       "type": "behaviour",
-      "claim": "Microsoft identifies high usage with low satisfaction as a possible candidate for targeted enablement.",
+      "claim": "Dashboard data can be delayed by up to six days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "A group with high usage and low satisfaction might mean there are employees who are actively trying to use Copilot but struggling, and thus a candidate for targeted enablement.",
+      "quote": "The dashboard refreshes daily, but always shows data for the previous 28-day-period, with a delay of up to six days.",
       "severity": null,
       "fix": null
     },
@@ -653,42 +653,42 @@
     },
     {
       "n": 58,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "Dashboard auto-enablement can be disabled through the PowerShell feature access policy with FeatureId AutoCxoIdentification.",
+      "where": "Governance controls: auto-enablement bullet",
+      "type": "applicability",
+      "claim": "Automatic dashboard enablement can be disabled for the tenant through PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "ModuleId : VivaInsights\n     FeatureId : AutoCxoIdentification\n     Name : DisableFeatureForAll\n     IsFeatureEnabled : false\n     Everyone",
+      "quote": "Admins can disable the dashboard auto-enablement control for their entire tenant using PowerShell cmdlets. Disabling the control prevents any user from getting auto-enabled for access to the dashboard.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The auto-enablement policy operates at tenant scope.",
+      "where": "Governance controls: auto-enablement bullet",
+      "type": "command",
+      "claim": "The dashboard auto-enablement policy uses FeatureId AutoCxoIdentification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "This control supports tenant-level policies only, not user or group-level policies.",
+      "quote": "**Example: Turn off dashboard auto-enablement for your tenant**\n\n```powershell\n ModuleId : VivaInsights\n FeatureId : AutoCxoIdentification\n Name : DisableFeatureForAll\n IsFeatureEnabled : false\n Everyone\n```",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "Governance controls",
+      "where": "Governance controls: exclusion list bullet",
       "type": "applicability",
-      "claim": "A unified exclusion list can exclude named employees from dashboard aggregates.",
+      "claim": "The unified exclusion list can hide named employees from dashboard aggregates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "The user exclusion list allows admins to specify which employees' data should not be shown in the dashboard or other Viva Insights reports.",
+      "quote": "The user exclusion list allows admins to specify which employees' data should not be shown in the dashboard or other Viva Insights reports. You can exclude employees individually using a .csv file",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The exclusion list policy must be turned on to use an exclusion list.",
+      "where": "Governance controls: exclusion list bullet",
+      "type": "default",
+      "claim": "Using the exclusion list requires turning on its policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "To use an exclusion list, you must turn on the policy.",
@@ -697,9 +697,9 @@
     },
     {
       "n": 62,
-      "where": "Governance controls",
+      "where": "Governance controls: exclusion list bullet",
       "type": "behaviour",
-      "claim": "Exclusion list changes take up to three days to apply.",
+      "claim": "Exclusion list changes can take up to three days to apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "After you remove users with an exclusion list, it will take up to three days for the changes to take effect.",
@@ -708,9 +708,9 @@
     },
     {
       "n": 63,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Tenants with a Viva Insights license use Viva Insights privacy settings as a Viva Insights Administrator to change minimum group size.",
+      "where": "Governance controls: last bullet",
+      "type": "admin-path",
+      "claim": "Tenants with a Viva Insights license set minimum group size through Viva Insights privacy settings as a Viva Insights Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "Or, if your tenant has a Viva Insights license and you're a Viva Insights Administrator, [use these steps to change the minimum group size](../setup-maint/privacy-settings).",
@@ -721,7 +721,7 @@
       "n": 64,
       "where": "Open questions: feedback policy",
       "type": "behaviour",
-      "claim": "Allow users to submit feedback to Microsoft is a documented policy restricting feedback entry points; its effect on the satisfaction card is left as a question.",
+      "claim": "Microsoft documents an Allow users to submit feedback to Microsoft policy controlling feedback entry points.",
       "status": "supported",
       "source": "https://learn.microsoft.com/privacy/microsoft-365/feedback/feedback-manage",
       "quote": "| Allow users to submit feedback to Microsoft | Controls feedback entry points across applications. |",
@@ -730,18 +730,40 @@
     },
     {
       "n": 65,
-      "where": "front matter: cost; rationale: cost; Cost and licensing",
+      "where": "Governance controls: first bullet; Open questions: separate policy",
+      "type": "behaviour",
+      "claim": "Viva feature access management lists a separate Copilot Assisted Value control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "|  | [Copilot Assisted Value](https://go.microsoft.com/fwlink/?linkid=2281051) | No | Global admin | Viva Insights |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "The none cost rating describes an included dashboard enhancement under the existing subscription and data-processing prerequisites.",
+      "claim": "The feature's direct cost is covered by the dashboard licensing already described, supporting the none cost rating.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "Users don't need a paid Viva Insights license or a Microsoft Copilot license.",
+      "quote": "The Microsoft Copilot Dashboard in Viva Insights is available to customers with a Microsoft 365 or Office 365 business or enterprise subscription and an active Exchange Online account",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[0].note; Governance controls table",
+      "type": "applicability",
+      "claim": "The Viva Insights web app feature policy supports tenant, group and user scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-23T08:27:05.144Z",
+    "at": "2026-12-30T20:43:56.823Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -846,6 +868,12 @@
       "date": "2026-12-23",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-23",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

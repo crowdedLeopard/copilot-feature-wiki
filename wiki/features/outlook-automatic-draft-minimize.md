@@ -60,15 +60,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 40
+  claims: 44
+  confirmed: 43
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -155,8 +157,8 @@ cost: Low. No separate licence is documented for this feature at the time of wri
 impact: Medium. Everyone who writes email in Outlook for iOS or Android sees closing a draft behave differently and a new button in the message list; desktop and web Outlook are not part of this roadmap item.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: A medium impact rating fits this automatic change to draft-closing behaviour. | Found: impact: "medium"; defaultState: "on"; "Everyone who writes email in Outlook for iOS or Android sees closing a draft behave differently". The assessment scale defines high impact as "most users, or a change to default behaviour". | Fix: Set impact to high. Replace the impact rationale with: "High. Automatic minimising changes the default behaviour when Outlook for iOS or Android users close a draft; desktop and web Outlook are not part of this roadmap item."
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: A medium impact rating fits the automatic change to how users close drafts. | Found: impact: "medium"; defaultState: "on"; "Everyone who writes email in Outlook for iOS or Android sees closing a draft behave differently". The assessment scale defines high impact as "most users, or a change to default behaviour". | Fix: Set impact to high. Replace the impact rationale with: "High. Automatic minimising changes the default behaviour when Outlook for iOS or Android users close a draft; desktop and web Outlook are not part of this roadmap item."
 -->

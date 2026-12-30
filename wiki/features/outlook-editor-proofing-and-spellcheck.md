@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,9 +190,9 @@ cost: Low. Outlook on the web comes with the Exchange Online and Microsoft 365 p
 impact: High. Every GCC High and DoD user who writes email in Outlook on the web sees underlined suggestions while composing.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: Connected experiences use cloud-based functionality. | Found: Connected experiences that use cloud-based functionality to provide enhanced Office features to you and your users. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/privacy/overview-privacy-controls to sources for the existing description of connected experiences as cloud services. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/overview-privacy-controls
-- [supported, minor] rationale: impact / behaviour: Every GCC High and DoD user composing email in Outlook on the web sees underlined suggestions. | Found: Editor provides real-time suggestions in the message body ... Turn specific Editor suggestion types on or off in Outlook on the web or Outlook.com ... Select the buttons on or off per your preferences. | Fix: Replace the impact rationale with: 'High. The roadmap describes automatic spelling and grammar checking while people compose email in Outlook on the web in GCC High and DoD.' This states default impact without implying that users cannot turn suggestion types off. | Source: https://support.microsoft.com/topic/620b24fc-9cc5-4a2f-a26b-9ff4e02cc193
+- [supported, minor] What's changing: cloud services / behaviour: Connected experiences use cloud-based functionality. | Found: Connected experiences that use cloud-based functionality to provide enhanced Office features to you and your users. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/privacy/overview-privacy-controls to sources for the existing description of connected experiences as cloud services. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/overview-privacy-controls
+- [supported, minor] rationale: impact / behaviour: Every GCC High and DoD user who writes email in Outlook on the web sees underlined suggestions while composing. | Found: Editor provides real-time suggestions in the message body (underlined in red) and in the Editor window. ... Turn specific Editor suggestion types on or off in Outlook on the web or Outlook.com | Fix: Replace the impact rationale with: 'High. The roadmap describes automatic spelling and grammar checking while people compose email in Outlook on the web in GCC High and DoD.' This describes default impact without implying users cannot turn suggestion types off. | Source: https://support.microsoft.com/topic/620b24fc-9cc5-4a2f-a26b-9ff4e02cc193
 -->

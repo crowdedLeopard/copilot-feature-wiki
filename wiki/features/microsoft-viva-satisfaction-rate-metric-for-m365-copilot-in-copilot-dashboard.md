@@ -84,15 +84,17 @@ changes:
     note: "Corrected the risk assessment: the card's figures are described as Learn gives them, and unsupported no-change statements on identity and actions were removed; added the cmdlet reference to sources."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,8 +190,8 @@ cost: None. Microsoft Learn states the Copilot Dashboard is available with a Mic
 impact: Low. Only people with Copilot Dashboard access, such as leaders enabled automatically and those an admin adds, see the new card.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls table / role: An AI Administrator can manage the Viva Insights web app feature access control. | Found: The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level | Fix: Add to controls[0].note: 'The dashboard settings article names AI Administrator for this control; the feature access management table lists Global admin for Viva Insights web app (https://learn.microsoft.com/viva/feature-access-management).' | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] controls[0].note; Scope: Roles; Governance controls table / role: An AI Administrator can manage access to the Viva Insights web app. | Found: The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level | Fix: Add to controls[0].note and the rendered table note: 'The dashboard settings article names AI Administrator for this control; the feature access management table lists Global admin for Viva Insights web app (https://learn.microsoft.com/viva/feature-access-management).' | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

@@ -91,18 +91,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-23"
+  status: "held"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 52
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "e019e7317a8747dbe532e8e060d0ed9b"
 ---
 
@@ -193,4 +195,12 @@ Microsoft Learn documents no setting that switches the new People Hub on or off,
 risk: Low. The roadmap describes a redesign of the existing contacts page, and no source describes new data access.
 cost: Low. Outlook on the web comes with Exchange Online, which is included in Microsoft 365 Business and enterprise subscriptions; the only cost the sources show is helpdesk and communication time.
 impact: Medium. Users who open People in Outlook on the web to find or manage contacts see a new layout with duplicates linked; mail and calendar are not part of this change.
+-->
+
+<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing, second paragraph / absence: Microsoft Learn does not describe the People Hub in Outlook on the web at the time of writing. | Found: Also, the People Hub in Outlook on the web now requires a search criteria to display any users. Users automatically get a corresponding message when they navigate to view an address list. | Fix: Replace the first sentence of the second paragraph with: "The web redesign's multi-column contacts layout, duplicate linking and profile enrichment described here are taken from the roadmap item." This removes the blanket documentation-absence claim without adding an unrelated address-list change. | Source: https://learn.microsoft.com/exchange/address-books/address-lists/address-lists#view-address-lists-in-outlook-and-outlook-on-the-web
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].ui / admin-path: The mailbox-policy assignment path is Recipients > Mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy. | Found: In the Details flyout that opens, select Manage email apps settings under Email apps & mobile devices section. ... In the Manage settings for email apps flyout that opens ... Outlook web app mailbox policy box. | Fix: Include the omitted page/flyout headings in controls[2].ui.path and its rendered table path: "Recipients > Mailboxes > Manage mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy". The cited assignment page supplies this route; no selectable intermediate step is wrong or missing. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy
 -->

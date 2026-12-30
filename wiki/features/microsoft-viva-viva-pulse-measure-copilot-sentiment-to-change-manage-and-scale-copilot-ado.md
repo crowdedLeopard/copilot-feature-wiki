@@ -144,15 +144,17 @@ changes:
     note: "Corrected What's changing: the archived Microsoft 365 Copilot release notes already list Viva Pulse templates for Copilot readiness, adoption and impact (December 17, 2024); the page no longer says Learn does not describe them."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 106 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 103 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 106
-  confirmed: 106
+  claims: 103
+  confirmed: 103
   unconfirmed: 0
   contradicted: 0
   attempts: 0

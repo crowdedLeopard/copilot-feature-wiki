@@ -105,15 +105,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 62
+  confirmed: 61
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -213,8 +215,8 @@ cost: Low. Intune-managed accounts already need an Intune licence; Microsoft pub
 impact: Medium. Noticed by government mobile users who hold more than one managed account, such as staff working across organisations or handling several mailboxes.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on its own. | Found: Searched: Outlook multiple managed accounts automatic actions. Read roadmap and complete Intune MMA behaviour and FAQ sections; they describe account addition and policy enforcement but do not state that the feature takes no action on its own. | Fix: Replace 'No change: the feature adds accounts to a mail client and takes no action on its own.' with 'The roadmap describes users adding and using additional managed government accounts in Outlook.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on its own. | Found: Searched: Outlook multiple managed accounts automatic actions tenant switch Graph enable disable. Read the roadmap and complete Intune MMA page; neither states that the feature takes no action on its own. | Fix: Replace 'No change: the feature adds accounts to a mail client and takes no action on its own.' with 'The roadmap describes users adding and using additional managed government accounts in Outlook.'
 -->

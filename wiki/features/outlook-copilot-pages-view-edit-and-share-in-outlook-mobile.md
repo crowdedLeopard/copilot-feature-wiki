@@ -99,15 +99,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 77
+  claims: 82
+  confirmed: 80
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -207,10 +209,10 @@ cost: Low. Copilot Pages need a OneDrive licence and an active OneDrive site, an
 impact: Medium. Outlook for iOS users who work with Copilot Pages get another place to open and share them. Users on other Outlook clients are not affected by this item.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api and note; Governance controls table and prose / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Pages policy using applyOnce and a microsoft.copilot.copilotpagesnotebooks baseline resource. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors An active `applyOnce` monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Append to controls[0].note and the rendered table note: "The baseline resource's properties.value is the string '0' to disable or '1' to enable." The deciding property is documented at https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type; keep the method and path unchanged. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The sensitivity-label test in the governance checklist has a corresponding controls-table row. | Found: Checklist: "Test how a page carrying a sensitivity label ... behave". The table contains the Pages Cloud Policy, the Outlook Loop Cloud Policy and the missing Outlook mobile app configuration key, but no sensitivity-label row. | Fix: Remove "a page carrying a sensitivity label, and " from the At rollout test bullet. If its DLP-test clause is also removed, remove the entire bullet. Do not add a control row.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The DLP-rule test in the governance checklist has a corresponding controls-table row. | Found: Checklist: "Test how ... a page that trips a DLP rule, behave when opened and shared from Outlook for iOS." The controls table has no DLP row. | Fix: Remove the DLP-test clause from the At rollout test bullet. If its sensitivity-label test is also removed, remove the entire bullet. Do not add a control row.
+- [supported, minor] controls[0].api; controls[0].note; Governance controls table and prose / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Pages policy through an applyOnce baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors An active `applyOnce` monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. | Fix: Keep the method and path. Append to controls[0].note and the rendered table note: "The baseline resource's properties.value is the string '0' to disable or '1' to enable." This property is documented at https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The governance checklist's sensitivity-label test is represented in the controls table as required by the standard. | Found: Checklist: "Test how a page carrying a sensitivity label ... behave". The table contains the Pages policy, Outlook Loop policy and missing mobile app-configuration key, but no sensitivity-label control. | Fix: Remove "a page carrying a sensitivity label, and " from the At rollout test bullet. If the DLP-test clause is also removed, remove the entire bullet. Do not add a control row.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The governance checklist's DLP-rule test is represented in the controls table as required by the standard. | Found: Checklist: "a page that trips a DLP rule". The table contains the Pages policy, Outlook Loop policy and missing mobile app-configuration key, but no DLP control. | Fix: Remove the DLP-test clause from the At rollout test bullet. If the sensitivity-label clause is also removed, remove the entire bullet. Do not add a control row.
 -->
