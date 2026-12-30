@@ -116,15 +116,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -228,9 +230,10 @@ cost: Low. The option sits inside Endpoint Privilege Management, which Microsoft
 impact: Low. Only users of the specific apps an administrator moves to this elevation type notice, through a credential prompt and the app keeping their own profile and settings.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The Intune planning guide says Microsoft 365 E5 includes Endpoint Privilege Management. | Found: Microsoft 365 E5 and E7 include everything in E3, plus Endpoint Privilege Management, Microsoft Cloud PKI, and Enterprise Application Management. | Fix: Keep the planning-guide attribution. Add to the licensing notes, Licence paragraph and cost rationale: 'The service release 2606 notice describes commercial E3/E5 inclusion as a gradual rollout; for Government plans, equivalent packaging is planned, subject to compliance and regulatory requirements.' Cite https://learn.microsoft.com/intune/whats-new/#week-of-june-29,-2026-service-release-2606, which states those qualifications. | Source: https://learn.microsoft.com/intune/fundamentals/planning-guide
 - [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /v1.0/deviceManagement/roleAssignments creates an administrative role assignment. | Found: POST https://graph.microsoft.com/v1.0/deviceManagement/roleAssignments ... members | String collection | Indicates the list of role member security group Entra IDs. | Fix: Keep the call unchanged. Append to controls[1].note and the matching rendered note: 'The request body's members property lists the role-member security group Entra IDs.' | Source: https://learn.microsoft.com/graph/api/intune-rbac-deviceandappmanagementroleassignment-create?view=graph-rest-1.0
 - [supported, minor] Governance guidance: Before rollout, role-review bullet / admin-path: Tenant administration > Roles is the entry area for reviewing EPM administrative assignments. | Found: go to Tenant administration > Roles > All roles. ... Select the role you want to assign and then select Assignments > + Assign. | Fix: Replace 'through Tenant administration > Roles' with 'through Tenant administration > Roles > All roles > role > Assignments'. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role
 -->
