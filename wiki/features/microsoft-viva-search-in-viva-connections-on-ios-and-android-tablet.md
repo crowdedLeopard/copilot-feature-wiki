@@ -90,15 +90,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,9 +197,14 @@ cost: None. Microsoft's Viva service description lists Viva Connections desktop,
 impact: Medium. People who open Viva Connections on an iOS or Android tablet see the new search entry point and layout; the roadmap item names tablets only.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: compact tablet and mobile experience / behaviour: Tablet and mobile users have a compact Dashboard, News and Resources experience. | Found: The SharePoint app in Teams on your phone or tablet includes the same three key elements as the desktop version: Dashboard, News, and Resources. | Fix: Replace the sentence attributing a compact experience to the Learn overview with: 'Microsoft Support describes Dashboard, News and Resources on phone or tablet, with a tab for each and a more compact layout.' The supporting page is https://support.microsoft.com/office/viva-connections-on-the-go-753e0607-0bfd-4712-ad7e-18490dd565a2. The current Learn overview does not contain the quoted phrase. | Source: https://support.microsoft.com/office/viva-connections-on-the-go-753e0607-0bfd-4712-ad7e-18490dd565a2
-- [supported, minor] Scope: Roles; Governance guidance: Before rollout / role: A SharePoint administrator can manage home sites and Connections experiences. | Found: A SharePoint Administrator can create and manage Connections experiences. | Fix: Add https://learn.microsoft.com/viva/microsoft-viva-admin-roles to sources and replace the Roles bullet with: 'SharePoint admin permissions are required to access the SharePoint admin center; the Viva admin roles page says a SharePoint Administrator can create and manage Connections experiences, and a Teams Administrator or higher role is required to pin the app in the Teams admin center.' The current cited setup URL now opens the home-site planning guide. | Source: https://learn.microsoft.com/viva/microsoft-viva-admin-roles#admin-and-management-roles-for-each-app
+- [supported, minor] What's changing: compact tablet and mobile experience / behaviour: Phone and tablet users have a more compact Dashboard, News and Resources experience. | Found: Each element has its own tab at the top of the app for viewing and scrolling through content in a more compact layout. | Fix: Replace the sentence attributing a compact experience to the Learn overview with: 'Microsoft Support describes Dashboard, News and Resources on phone or tablet in a more compact layout.' Cite https://support.microsoft.com/viva/connections/viva-connections-on-mobile-devices, which was readable in this run; the current Learn overview does not contain the quoted phrase. | Source: https://support.microsoft.com/viva/connections/viva-connections-on-mobile-devices
+- [supported, minor] What's changing: tabs for mobile content / behaviour: Dashboard, News and Resources each have a tab for viewing and scrolling through content on phones and tablets. | Found: Each element has its own tab at the top of the app for viewing and scrolling through content in a more compact layout. | Fix: Attribute the tabs to Microsoft Support rather than the Learn overview: 'Each element has its own tab for viewing and scrolling through content.' Cite https://support.microsoft.com/viva/connections/viva-connections-on-mobile-devices. | Source: https://support.microsoft.com/viva/connections/viva-connections-on-mobile-devices
+- [supported, minor] Scope: Roles; Governance guidance: Before rollout / role: A SharePoint administrator can manage home sites and Connections experiences. | Found: A SharePoint Administrator can create and manage Connections experiences. | Fix: Add https://learn.microsoft.com/viva/microsoft-viva-admin-roles to sources and replace the SharePoint role attribution with: 'The Viva admin roles page says a SharePoint Administrator can create and manage Connections experiences; the home-site updates page requires the SharePoint admin role to create and designate home sites.' The latter is already cited at https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements. | Source: https://learn.microsoft.com/viva/microsoft-viva-admin-roles
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Users start mobile and tablet search by selecting the search icon in the upper-right. | Found: To search within the SharePoint app in Teams and across the Teams mobile app, select the search icon in the upper-right of your device. | Fix: Use the readable current Microsoft Support URL https://support.microsoft.com/viva/connections/viva-connections-on-mobile-devices for the existing mobile search citations and add it to sources. The older cited URL could not be retrieved by the available tools; this alternate official page supplies the passage. | Source: https://support.microsoft.com/viva/connections/viva-connections-on-mobile-devices
+- [supported, minor] Why it matters; Risk assessment: Data exposure and Autonomy & actions / behaviour: The mobile search procedure asks the user to enter a query. | Found: Enter your search information in the search bar. | Fix: Cite https://support.microsoft.com/viva/connections/viva-connections-on-mobile-devices for the existing sentence about entering a search query. | Source: https://support.microsoft.com/viva/connections/viva-connections-on-mobile-devices
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: The mobile search guide says results come from across Microsoft 365 apps. | Found: Results from across your Microsoft 365 apps appear below the search bar. | Fix: Cite https://support.microsoft.com/viva/connections/viva-connections-on-mobile-devices for the existing sentence about results from across Microsoft 365 apps. | Source: https://support.microsoft.com/viva/connections/viva-connections-on-mobile-devices
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: The search results can be filtered by All, People, Group Chats, Files and Teams. | Found: You can filter results by All, People, Group Chats, Files, and Teams. | Fix: Cite https://support.microsoft.com/viva/connections/viva-connections-on-mobile-devices for the existing list of search filters. | Source: https://support.microsoft.com/viva/connections/viva-connections-on-mobile-devices
 -->

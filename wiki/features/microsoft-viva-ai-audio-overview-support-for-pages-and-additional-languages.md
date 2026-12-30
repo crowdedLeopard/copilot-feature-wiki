@@ -99,15 +99,17 @@ changes:
     note: "Corrected: no longer implies Restricted Content Discovery is documented to remove the audio summary; noted Copilot in SharePoint's public preview label; renamed Viva Connections to the SharePoint app in Teams."
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -208,8 +210,8 @@ cost: Low. Copilot in SharePoint, which the page audio summary depends on, needs
 impact: Medium. Microsoft 365 Copilot users who read SharePoint news and pages see a new audio option, and corporate communicators' posts can be heard as AI summaries.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: row 1 / admin-path: Restricted Content Discovery is reached in the SharePoint admin center through Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand **Sites** and select **Active sites**. Select the site you want to configure. Open the **Settings** tab, and then turn **Restrict content from Microsoft Copilot** on. | Fix: Keep the path. Add to row 1's note: "Microsoft's readiness guide calls the same setting 'Restrict content discovery > On'." Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing, which uses that label after Sites > Active sites > site > Settings. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[0].ui; Governance controls: row 1 / admin-path: Restricted Content Discovery is reached through SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand **Sites** and select **Active sites**. Select the site you want to configure. Open the **Settings** tab, and then turn **Restrict content from Microsoft Copilot** on. | Fix: Keep the path. Add to row 1's note: "Microsoft's readiness guide calls the same setting 'Restrict content discovery > On'." The already cited https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing gives Sites > Active sites > site > Settings > Restrict content discovery > On. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

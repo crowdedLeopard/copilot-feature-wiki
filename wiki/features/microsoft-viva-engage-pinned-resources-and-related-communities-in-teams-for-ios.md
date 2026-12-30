@@ -103,15 +103,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -204,8 +206,9 @@ cost: None. Communities are part of the Viva Engage Core service plan, which Mic
 impact: Low. Only people who open Engage communities in Teams on iOS notice an extra part of the community page; community admins may get questions about what is pinned.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/groups/{groupId}/owners/$ref adds a community admin through the community's associated Microsoft 365 group. | Found: Add a community admin | POST /groups/{groupId}/owners/$ref ... The Viva Engage API in Microsoft Graph is only supported for Viva Engage networks in native mode. You can't use this API to manage legacy or external Viva Engage networks. | Fix: Append to controls[1].note and the rendered note: 'Microsoft documents this Viva Engage API use case for networks in native mode, not legacy or external networks.' Keep POST /v1.0/groups/{groupId}/owners/$ref. The cited overview states this qualification. | Source: https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The communities toggle is under Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Viva Engage > communities in Teams in the Teams admin center. | Found: select Settings & policies. ... Select Global (Org-wide default) settings. ... select Messaging. ... On the Messaging settings page, find the Viva Engage section. ... To enable communities in Teams, switch on the toggle. | Fix: In Governance guidance > Before rollout, complete the parenthetical path as 'Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Viva Engage > communities in Teams'. Keep controls[0].ui unchanged; the pre-check's missing-word warning is not a path error. | Source: https://learn.microsoft.com/microsoftteams/teams-viva-experiences
+- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/groups/{groupId}/owners/$ref adds a community admin through the community's associated Microsoft 365 group. | Found: Add a community admin | POST /groups/{groupId}/owners/$ref ... The Viva Engage API in Microsoft Graph is only supported for Viva Engage networks in native mode. You can't use this API to manage legacy or external Viva Engage networks. | Fix: Append to controls[1].note and its rendered note: 'Microsoft documents this Viva Engage API use case for networks in native mode, not legacy or external networks.' Keep POST /v1.0/groups/{groupId}/owners/$ref; the cited overview documents the operation, and https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0 confirms its v1.0 form. | Source: https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0
 -->

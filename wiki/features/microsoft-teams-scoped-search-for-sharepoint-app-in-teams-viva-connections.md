@@ -70,7 +70,7 @@ controls:
     note: "Makes the whole app unavailable, not only its search; the PowerShell call assigns availability to Noone rather than asserting a blocked state. Teams Administrator role."
 confidence: "medium"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-30"
 roadmapModified: "2026-06-29T23:02:39"
 changes:
   - date: "2026-12-06"
@@ -91,24 +91,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-30"
+    note: "Removed the unsupported statement about the previous search scope, narrowed the SharePoint admin role to creating or designating home sites, and gave the full app availability path in the first checklist step."
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-30"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 49
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "b721b8492aac700f45ec3834653d8871"
+  claims: 54
+  confirmed: 54
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "c9d899586433d4d8d8cef3e6720c67cd"
 ---
 
 ## What's changing
 
-When a user selects the Teams search icon while they are inside the SharePoint app in Teams (the app formerly called Viva Connections), the results are scoped to SharePoint global search instead of general Teams search. The roadmap item lists the change for Teams on Android and iOS.
+When a user selects the Teams search icon while they are inside the SharePoint app in Teams (the app formerly called Viva Connections), the results are scoped to SharePoint global search. The roadmap item lists the change for Teams on Android and iOS.
 
 Microsoft's notice MC1332816 describes the behaviour: SharePoint search suggestions appear directly in Teams, pressing Enter opens the SharePoint search results page in SharePoint, existing SharePoint permissions and search security trimming are respected, and no changes are required to existing admin configurations or policies. The notice states that the feature is enabled by default. Microsoft Learn does not describe this search behaviour yet, so what follows about how it works is the roadmap's and the notice's description.
 
@@ -148,14 +152,14 @@ Because results come from SharePoint search with security trimming, the feature 
 - **Who:** users of the SharePoint app in Teams (Viva Connections). MC1332816 says users of the app across all clouds are affected.
 - **Platforms:** Android and iOS, as the roadmap item lists them.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, per the roadmap item.
-- **Prerequisites:** a SharePoint app in Teams experience must exist; Learn lists the SharePoint Administrator role to manage home sites and Viva Connections experiences.
+- **Prerequisites:** a SharePoint app in Teams experience must exist; Learn requires SharePoint admin permissions to create or designate home sites in the SharePoint admin center.
 - **Roles for the controls:** the Teams admin center needs the Teams Administrator role, per the Teams app management page.
 - **Rollout:** completion targets in MC1332816 run from mid-July 2026 (Worldwide) to end of October 2026 (DoD).
 
 ## Governance guidance
 
 ### Before rollout
-- Confirm in the Teams admin center (Teams apps > Manage apps) whether the SharePoint app is allowed and for whom, so you know which users get the new search behaviour.
+- Confirm whether the SharePoint app is allowed in Teams admin center > Teams apps > Manage apps, then check its users at Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to.
 - Brief the helpdesk that search from inside the SharePoint app on Teams mobile now returns SharePoint results and that Enter opens SharePoint search, using the app name your users see.
 - Update internal mobile guides that tell users to search Teams chats or people from inside the intranet app.
 
@@ -179,7 +183,7 @@ Because results come from SharePoint search with security trimming, the feature 
 </tbody>
 </table>
 
-Microsoft Learn documents no setting for the scoped search itself at the time of writing (December 2026). The app-level control affects more than search: blocking the SharePoint app in the Teams admin center removes the whole intranet app for users, not just the search behaviour, so treat it as a last resort. Managing apps in the Teams admin center needs the Teams Administrator role; managing SharePoint app experiences needs SharePoint administrator permissions. What search returns is governed by SharePoint site permissions, which MC1332816 says are respected.
+Microsoft Learn documents no setting for the scoped search itself at the time of writing (December 2026). The app-level control affects more than search: blocking the SharePoint app in the Teams admin center removes the whole intranet app for users, not just the search behaviour, so treat it as a last resort. Managing apps in the Teams admin center needs the Teams Administrator role; accessing the SharePoint admin center to create or designate home sites needs SharePoint admin permissions. What search returns is governed by SharePoint site permissions, which MC1332816 says are respected.
 
 ## Open questions
 
@@ -191,14 +195,4 @@ Microsoft Learn documents no setting for the scoped search itself at the time of
 risk: Low. Microsoft's notice MC1332816 says existing SharePoint permissions and search security trimming are respected, so users find only content they can already open.
 cost: Low. The SharePoint app in Teams uses the documented Enterprise, Frontline or Academic entitlement, with Viva licensing for multiple experiences. No licence or meter specific to scoped search is published; the known preparation costs are communication and helpdesk time.
 impact: Medium. Users who search from inside the SharePoint app on Teams for Android and iOS notice different results and a jump to SharePoint search; other Teams search is not described as changing.
--->
-
-<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first paragraph / behaviour: Before this change, the same search entry point returned general Teams search results. | Found: Searched: '"Viva Connections" "search" "Teams search"'; read the roadmap, MC1332816, app overview and mobile support article. Support describes broad results but does not date that behaviour relative to this rollout. | Fix: Remove 'instead of general Teams search' from the first paragraph of What's changing; the sources establish the new scope without establishing the previous scope for this rollout.
-- [contradicted, blocker] Governance controls: closing paragraph; Scope: Prerequisites / role: Managing SharePoint app experiences requires SharePoint administrator permissions. | Found: You must be a home site owner to access the configuration flow. Configuration changes apply to all users associated with your home site. | Fix: Narrow the requirement to the admin-center task. In Governance controls replace 'managing SharePoint app experiences needs SharePoint administrator permissions' with 'accessing the SharePoint admin center to create or designate home sites needs SharePoint admin permissions'. In Scope replace 'Learn lists the SharePoint Administrator role to manage home sites and Viva Connections experiences' with 'Learn requires SharePoint admin permissions to create or designate home sites in the SharePoint admin center'. These narrower requirements are documented at https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements; do not imply that all experience configuration requires that role. | Source: https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact / record: Selecting the Teams search icon inside the SharePoint app scopes results to SharePoint global search. | Found: When users select the Search icon in Teams while inside the SharePoint app (Viva Connections), search results are scoped to SharePoint global search. | Fix: Add this qualification after the notice's behaviour description: 'Microsoft's mobile support article still describes results across Microsoft 365 apps, whereas MC1332816 describes SharePoint-scoped results.' Cite https://support.microsoft.com/viva/connections/viva-connections-on-mobile-devices, whose Search within the Teams mobile app section says results from across Microsoft 365 apps appear and lists People, Group Chats, Files and Teams filters.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Teams apps > Manage apps is the starting page for checking whether the app is allowed and for whom. | Found: Go to the Manage apps page. 2. Search for the required app and select the app name to open its app details page. 3. Select the Users and groups tab. | Fix: Replace the first Before rollout bullet with: 'Confirm whether the SharePoint app is allowed in Teams admin center > Teams apps > Manage apps, then check its users at Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to.' The already-cited app-centric-management page documents this continuation; leave the app-level controls row unchanged. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
 -->

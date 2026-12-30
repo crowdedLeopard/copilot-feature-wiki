@@ -86,15 +86,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -189,8 +191,9 @@ cost: Low. Microsoft says users can upload their own backgrounds without a Teams
 impact: Medium. Only users on the new VDI optimisation notice, because the older WebRTC-based optimisation does not support user-uploaded backgrounds.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Users / availability: Mac is supported only on Azure Virtual Desktop/Windows 365 and Citrix. | Found: Mac is only supported on AVD/W365 and Citrix. / Mac is now rolled out 100% to General Availability for AVD/W365 and Citrix environments, and public preview for Omnissa. | Fix: The cited page disagrees with itself: its feature-list introduction supports the sentence, but its Mac endpoints section and system requirements now include Omnissa preview. Replace the clause with: 'Mac support is generally available on Azure Virtual Desktop/Windows 365 and Citrix; Omnissa Mac is in public preview.' Cite https://learn.microsoft.com/microsoftteams/vdi-2#mac-endpoints. | Source: https://learn.microsoft.com/microsoftteams/vdi-2
+- [supported, minor] front matter: licensing.model / licensing: User-uploaded meeting backgrounds are included in the existing Teams entitlement. | Found: | Use standard and custom meeting backgrounds at the user level | ![](/en-us/office/media/icons/success-teams.png) | ![](/en-us/office/media/icons/success-teams.png) | | Fix: Keep licensing.model as included. Add 'User-level standard and custom meeting backgrounds are included with a Teams licence' to licensing.notes and cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams#how-does-teams-premium-compare-to-teams. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams
+- [supported, minor] Scope: Users / availability: Mac is supported only on Azure Virtual Desktop/Windows 365 and Citrix. | Found: Mac is only supported on AVD/W365 and Citrix. / Mac is now rolled out 100% to General Availability for AVD/W365 and Citrix environments, and public preview for Omnissa. | Fix: Replace the Mac clause with 'Mac support is generally available on Azure Virtual Desktop/Windows 365 and Citrix; Omnissa Mac is in public preview.' Cite https://learn.microsoft.com/microsoftteams/vdi-2#mac-endpoints and note that the same page's feature-list introduction still lists only AVD/W365 and Citrix. | Source: https://learn.microsoft.com/microsoftteams/vdi-2
 -->

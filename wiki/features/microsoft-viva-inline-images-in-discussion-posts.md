@@ -96,15 +96,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
+  claims: 58
+  confirmed: 57
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -200,11 +202,11 @@ cost: Low. Discussions are part of Viva Engage, which Microsoft lists as availab
 impact: Medium. People who write and read discussion posts in Viva Engage on the web will see images within post text; community managers and moderators notice first.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on its own in the inline-image feature. | Found: Searched: "Viva Engage" "inline images" discussion automatic autonomous actions identity permissions; "inline images" "Engage". Read roadmap, conversation settings and file storage. User insertion is described, but no source excludes all autonomous processing. | Fix: Replace the Autonomy & actions bullet with: 'The roadmap describes users inserting images within the body of a post.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on its own in the inline-image feature. | Found: Searched: "Viva Engage" "inline images" storage virus identity autonomous; "Viva Engage" "inline images". Read roadmap, conversation settings and file storage. User insertion is stated, but no source excludes all autonomous processing. | Fix: Replace the Autonomy & actions bullet with: 'The roadmap describes users inserting images within the body of a post.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; Open questions / behaviour: Community post attachments are normally stored in the community's SharePoint library. | Found: Community posts store attachment files in the document library that backs up the community. | Fix: Keep the statement and add: 'Microsoft's data-residency page instead says Viva Engage files are saved in Viva Engage cloud storage and only some files for Microsoft 365 connected groups are stored in SharePoint; the documentation is inconsistent.' Cite https://learn.microsoft.com/viva/engage/manage-security-and-compliance/data-residency. The changed Microsoft 365 Groups FAQ now agrees with the file-storage overview and needs no discrepancy note. | Source: https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/file-storage
-- [supported, minor] controls[2].ui; Governance controls: third row / admin-path: Report conversations is reached in the Viva Engage admin center through Setup and configuration > Tenant settings > Conversation settings > Edit > Report conversations. | Found: In the Setup & Configuration tab, select Tenant settings. In the Tenant settings page, under Conversation settings, select Edit. In the Conversation settings page, enable the Report conversations toggle. | Fix: Keep the documented path. Add: 'The Purview communication-compliance instructions give a different route, Settings > Report Conversations, for their reporting workflow.' Cite https://learn.microsoft.com/purview/communication-compliance-policies#user-reported-messages-policy. | Source: https://learn.microsoft.com/viva/engage/report-conversation-overview
+- [supported, minor] controls[2].ui; Governance controls: third row / admin-path: Report conversations is in the Viva Engage admin center at Setup and configuration > Tenant settings > Conversation settings > Edit > Report conversations. | Found: In the Setup & Configuration tab, select Tenant settings. In the Tenant settings page, under Conversation settings, select Edit. In the Conversation settings page, enable the Report conversations toggle. | Fix: Keep the documented path. Add: 'The Purview communication-compliance instructions instead give Settings > Report Conversations for their reporting workflow.' Cite https://learn.microsoft.com/purview/communication-compliance-policies#user-reported-messages-policy, which says: 'On the Settings page, select Report Conversations.' | Source: https://learn.microsoft.com/viva/engage/report-conversation-overview
+- [supported, minor] Risk assessment: Data exposure; Open questions / behaviour: Community post attachments are normally stored in the community's SharePoint document library. | Found: Community posts store attachment files in the document library that backs up the community. | Fix: Keep the qualified storage statement. Add: 'Microsoft's data-residency page instead says Viva Engage files are saved in Viva Engage cloud storage and only some files for Microsoft 365 connected groups are stored in SharePoint; the documentation is inconsistent.' Cite https://learn.microsoft.com/viva/engage/manage-security-and-compliance/data-residency. | Source: https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/file-storage
 -->

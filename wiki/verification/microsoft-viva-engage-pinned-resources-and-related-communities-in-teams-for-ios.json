@@ -3,7 +3,7 @@
   "roadmapId": 559107,
   "title": "Viva Engage: pinned resources and related communities in Teams for iOS",
   "status": "verified-with-gaps",
-  "date": "2026-12-22",
+  "date": "2026-12-30",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,30 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 49,
-    "confirmed": 49,
+    "claims": 52,
+    "confirmed": 52,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 2
   },
-  "summary": "The briefing passes: its roadmap facts, admin paths, licensing and All Company restrictions agree with the sources checked. The Graph automation note should specify that Microsoft documents this Viva Engage use case for native-mode networks, not legacy or external networks.",
+  "summary": "The briefing passes: its roadmap facts, licensing, controls and documented limitations are supported. Two minor clarifications remain: complete the checklist's navigation path and state the native-mode qualification for the community administration API.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products",
-      "type": "record",
-      "claim": "This is a Microsoft Viva Engage feature.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"title\": \"Microsoft Viva: [Engage] Pinned resources & related communities in Teams for iOS\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk, impact",
+      "where": "summary; What's changing; Why it matters; Risk assessment; Scope; rationale: risk",
       "type": "record",
       "claim": "The roadmap describes displaying a community's pinned resources in Teams for iOS.",
       "status": "supported",
@@ -47,8 +36,8 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "record",
       "claim": "The roadmap describes displaying a community's related communities in Teams for iOS.",
       "status": "supported",
@@ -58,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -69,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -80,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is June CY2026.",
@@ -91,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap record supplies no preview date.",
@@ -102,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -113,13 +102,24 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists iOS only, not Android.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The item belongs to Microsoft Viva and concerns Engage.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Viva: [Engage] Pinned resources & related communities in Teams for iOS\", \"products\": [\"Microsoft Viva\"]",
       "severity": null,
       "fix": null
     },
@@ -136,7 +136,7 @@
     },
     {
       "n": 11,
-      "where": "What's changing; Risk assessment; rationale: risk",
+      "where": "What's changing; Risk assessment: Change & support; rationale: risk",
       "type": "behaviour",
       "claim": "Pinned links and files already appear on the right panel of an Engage community.",
       "status": "supported",
@@ -149,7 +149,7 @@
       "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The pinned links and files module is available where the community admin has enabled it.",
+      "claim": "That community module is available when the community admin has enabled it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/file-storage",
       "quote": "This module is only available if the community admin has enabled this feature.",
@@ -158,9 +158,9 @@
     },
     {
       "n": 13,
-      "where": "What's changing; controls[1].note; Governance controls",
+      "where": "What's changing; controls[1].note; Governance guidance: After rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Adding related groups is an existing per-community setting.",
+      "claim": "Adding related groups is a per-community setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/azure-ad-b2b-guests-viva-engage",
       "quote": "A guest can't be a community admin, nor can they change community settings like these: ... Adding related groups",
@@ -169,20 +169,31 @@
     },
     {
       "n": 14,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet specifically describe this pinned-resources and related-communities item for Teams iOS.",
+      "where": "controls[1].note; Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Adding pinned files or links is a per-community setting.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Engage\" \"pinned resources\" \"Teams\" \"iOS\". Opened teams-viva-experiences, setup and file-storage; results describe the surrounding experience, not this iOS item.",
+      "source": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/azure-ad-b2b-guests-viva-engage",
+      "quote": "A guest can't be a community admin, nor can they change community settings like these: ... Adding pinned files or links (they can view the pinned files and links)",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn has not specifically documented this pinned-resources and related-communities view in Teams for iOS.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"pinned\" \"iOS\" \"Teams\"; Viva Engage pinned resources related communities Teams iOS setting license charge meter PowerShell Graph. Opened Manage Viva Engage experiences in Microsoft Teams, Viva Engage setup requirements and Viva Engage file storage overview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "front matter: defaultState; What's changing; Why it matters",
       "type": "default",
-      "claim": "The communities experience is on by default, so eligible Teams iOS users encounter the launched display capability without a new admin enablement step.",
+      "claim": "The communities experience containing this view is enabled by default across the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
       "quote": "Viva Engage experiences in Teams include communities and storylines. Both are enabled by default across your organization, and each has its own setting so it can be disabled independently in Teams.",
@@ -190,85 +201,52 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The communities toggle is at Teams admin center > Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Viva Engage > communities in Teams.",
+      "n": 17,
+      "where": "controls[0].governs; What's changing; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "The tenant-level communities setting controls the whole communities experience in Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
-      "quote": "Select Global (Org-wide default) settings. ... select Messaging. ... On the Messaging settings page, find the Viva Engage section. ... To enable communities in Teams, switch on the toggle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[0].api; Governance controls table",
-      "type": "absence",
-      "claim": "No effective automation operation for the communities-in-Teams setting is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"Communities\" \"Set-CsTeamsMessagingConfiguration\". Opened Set-CsTeamsMessagingConfiguration and teams-viva-experiences; Communities explicitly has no effect yet.",
+      "quote": "Both are enabled by default across your organization, and each has its own setting so it can be disabled independently in Teams.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "controls[0].note; Governance controls; Open questions",
-      "type": "command",
-      "claim": "The MicrosoftTeams Set-CsTeamsMessagingConfiguration reference says its Communities parameter has no effect yet.",
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The communities toggle is under Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Viva Engage > communities in Teams in the Teams admin center.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-      "quote": "-Communities ... This setting enables/disables Viva Engage Communities integration across the whole tenant. ... This feature has not been fully released yet, so the setting will have no effect.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "select Settings & policies. ... Select Global (Org-wide default) settings. ... select Messaging. ... On the Messaging settings page, find the Viva Engage section. ... To enable communities in Teams, switch on the toggle.",
+      "severity": "minor",
+      "fix": "In Governance guidance > Before rollout, complete the parenthetical path as 'Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Viva Engage > communities in Teams'. Keep controls[0].ui unchanged; the pre-check's missing-word warning is not a path error."
     },
     {
       "n": 19,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "A community admin is assigned through community > Settings > Manage Members and Admins > user > Make Admin.",
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "No effective automation equivalent for the communities-in-Teams switch is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-      "quote": "On the community page, select Settings icon > Manage Members and Admins. Choose a user and select either Make Admin or Revoke Admin.",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"Communities\" \"Set-CsTeamsMessagingConfiguration\". Opened Manage Viva Engage experiences in Microsoft Teams and Set-CsTeamsMessagingConfiguration; the Communities parameter is documented but explicitly has no effect.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/groups/{groupId}/owners/$ref adds a community admin through the community's associated Microsoft 365 group.",
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "The Set-CsTeamsMessagingConfiguration reference says its Communities parameter has no effect yet.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
-      "quote": "Add a community admin | POST /groups/{groupId}/owners/$ref ... The Viva Engage API in Microsoft Graph is only supported for Viva Engage networks in native mode. You can't use this API to manage legacy or external Viva Engage networks.",
-      "severity": "minor",
-      "fix": "Append to controls[1].note and the rendered note: 'Microsoft documents this Viva Engage API use case for networks in native mode, not legacy or external networks.' Keep POST /v1.0/groups/{groupId}/owners/$ref. The cited overview states this qualification."
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "This feature has not been fully released yet, so the setting will have no effect.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 21,
-      "where": "controls[1].note; Governance controls",
-      "type": "role",
-      "claim": "Adding a user as an owner of a community's associated Microsoft 365 group makes that user a community admin.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
-      "quote": "When a user is added as a group owner, they automatically become an admin of the associated community.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The v1.0 add-owner operation identifies the user through @odata.id in its request body.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
-      "quote": "In the request body, supply a JSON representation with the @odata.id of a user or servicePrincipal object to be added",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[1].note; Scope: Roles; Governance controls; Governance guidance: After rollout",
+      "where": "controls[1].governs; Scope: Roles; Governance guidance: After rollout",
       "type": "role",
       "claim": "Community admins manage settings in their own communities.",
       "status": "supported",
@@ -278,21 +256,65 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "controls[2].ui and .api; controls[2].note; Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no separate UI or API switch that hides pinned resources and related communities in Teams for iOS alone.",
+      "n": 22,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "A community admin is assigned at community > Settings > Manage Members and Admins > user > Make Admin.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage pinned resources related communities Teams iOS enable disable settings API pricing; \"Viva Engage\" \"related communities\" disable Graph PowerShell. Opened teams-viva-experiences, Set-CsTeamsMessagingConfiguration and the Graph community reference.",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "On the community page, select Settings icon > Manage Members and Admins. Choose a user and select either Make Admin or Revoke Admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/groups/{groupId}/owners/$ref adds a community admin through the community's associated Microsoft 365 group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+      "quote": "Add a community admin | POST /groups/{groupId}/owners/$ref ... The Viva Engage API in Microsoft Graph is only supported for Viva Engage networks in native mode. You can't use this API to manage legacy or external Viva Engage networks.",
+      "severity": "minor",
+      "fix": "Append to controls[1].note and its rendered note: 'Microsoft documents this Viva Engage API use case for networks in native mode, not legacy or external networks.' Keep POST /v1.0/groups/{groupId}/owners/$ref; the cited overview documents the operation, and https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0 confirms its v1.0 form."
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "Adding a user as an owner of a community's Microsoft 365 group automatically makes them an admin of that community.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+      "quote": "When a user is added as a group owner, they automatically become an admin of the associated community.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The add-owner request body identifies the user through @odata.id.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
+      "quote": "In the request body, supply a JSON representation with the @odata.id of a user or servicePrincipal object to be added",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].ui and controls[2].api; controls[2].note; Governance controls",
+      "type": "absence",
+      "claim": "No separate tenant UI or automation switch is documented for hiding just pinned resources and related communities in Teams for iOS.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage pinned resources related communities Teams iOS disable hide Microsoft Graph community properties PowerShell. Opened teams-viva-experiences, Set-CsTeamsMessagingConfiguration, the Graph engagement API overview and community resource reference; no separate tenant switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Guests in a community can view its pinned files and links.",
+      "claim": "Guests in an Engage community can view its pinned files and links.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/azure-ad-b2b-guests-viva-engage",
       "quote": "Adding pinned files or links (they can view the pinned files and links)",
@@ -300,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "Risk assessment: Data exposure",
       "type": "role",
-      "claim": "Guests cannot add pinned files or links.",
+      "claim": "Guests cannot add pinned files or links to a community.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/azure-ad-b2b-guests-viva-engage",
       "quote": "A guest can't be a community admin, nor can they change community settings like these: ... Adding pinned files or links (they can view the pinned files and links)",
@@ -311,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
       "claim": "Viva Engage content in Teams supports Engage security and compliance standards.",
@@ -322,19 +344,30 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: licensing.notes; Risk assessment; Cost and licensing",
-      "type": "licensing",
-      "claim": "Teams users need a Microsoft 365 licence to access Engage features in Teams.",
+      "n": 30,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No security or identity change specific to this display feature is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
-      "quote": "To access Engage features, Teams users must have the following: A Microsoft 365 license",
+      "source": null,
+      "quote": "Searched: Viva Engage pinned resources related communities Teams iOS security identity changes. Read the roadmap and teams-viva-experiences; search excerpts covered Viva security, identity enforcement and Engage security/compliance, but described no security or identity change for this view.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "front matter: licensing.notes; Risk assessment; Cost and licensing; rationale: cost",
+      "n": 31,
+      "where": "front matter: licensing.notes; Risk assessment: Security & identity; Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams users need a Microsoft 365 licence to access Engage features in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "To access Engage features, Teams users must have the following: ... A Microsoft 365 license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Risk assessment: Security & identity; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Teams users also need a Microsoft Teams licence.",
       "status": "supported",
@@ -344,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "front matter: licensing.notes; Risk assessment; Cost and licensing",
+      "n": 33,
+      "where": "front matter: licensing.notes; Risk assessment: Security & identity; Cost and licensing",
       "type": "licensing",
-      "claim": "Teams users need access to Viva Engage with or without Viva Engage licence enforcement.",
+      "claim": "Teams users need access to Viva Engage, with or without Viva Engage licence enforcement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
       "quote": "Access to Viva Engage either with or without Viva Engage license enforcement.",
@@ -355,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.model and notes; summary; Cost and licensing; rationale: cost",
+      "n": 34,
+      "where": "front matter: licensing.model and licensing.notes; summary; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Communities are included in the Viva Engage Core service plan that comes with Microsoft 365.",
+      "claim": "The included licensing model rests on the Viva Engage Core service plan coming with Microsoft 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/setup",
       "quote": "Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365",
@@ -366,10 +399,21 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Communities are a core experience enabled by the Viva Engage Core service plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Cost and licensing: Premium",
       "type": "licensing",
-      "claim": "The setup page names Microsoft Viva Suite or Microsoft Viva Employee Communications and Communities as plans for premium experiences.",
+      "claim": "Premium Viva Engage experiences are available through Microsoft Viva Suite or Microsoft Viva Employee Communications and Communities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/setup",
       "quote": "Your organization can use premium Viva Engage experiences if your tenant owns either of these plans: Microsoft Viva Suite; Microsoft Viva Employee Communications and Communities",
@@ -377,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 37,
       "where": "Cost and licensing: Premium",
       "type": "licensing",
-      "claim": "The setup page lists analytics as an example of a premium experience.",
+      "claim": "Analytics is listed among premium Viva Engage experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/setup",
       "quote": "Engage premium experiences Examples: Leadership corner, AMAs (Ask Me Anything), storyline announcements, delegation, analytics, and campaigns",
@@ -388,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 38,
       "where": "Cost and licensing: Premium",
       "type": "licensing",
-      "claim": "The setup page lists campaigns as an example of a premium experience.",
+      "claim": "Campaigns are listed among premium Viva Engage experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/setup",
       "quote": "Engage premium experiences Examples: Leadership corner, AMAs (Ask Me Anything), storyline announcements, delegation, analytics, and campaigns",
@@ -399,32 +443,43 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 39,
       "where": "Cost and licensing: Premium",
       "type": "absence",
       "claim": "The setup page lists no premium requirement for pinned resources or related communities.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Engage\" \"pinned resources\" licensing price meter. Opened viva/engage/setup, including its Core and Premium service-plan table; neither pinned resources nor related communities is listed as requiring premium.",
+      "quote": "Searched: \"Viva Engage\" \"pinned resources\" licensing pricing meter. Opened Viva Engage setup requirements and Manage Viva Engage experiences in Microsoft Teams; neither names a premium requirement for pinned resources or related communities.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 40,
       "where": "Cost and licensing: Meter",
       "type": "absence",
-      "claim": "Microsoft documents no charge or meter specifically for this item at the time of writing.",
+      "claim": "Microsoft has not documented a charge specific to this item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Engage\" \"pinned resources\" licensing price meter. Opened setup and teams-viva-experiences; no item-specific price or meter was stated.",
+      "quote": "Searched: \"Viva Engage\" \"pinned resources\" licensing pricing meter. Opened Viva Engage setup requirements and teams-viva-experiences; read service-description search excerpts. No item-specific charge was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 41,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft has not documented a meter specific to this item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"pinned resources\" licensing pricing meter. Opened Viva Engage setup requirements and teams-viva-experiences; read service-description search excerpts. No meter for displaying pinned resources or related communities was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "The cost rating is none because this display of existing community content is included in the product licences already required.",
+      "claim": "The cost rating of none refers to inclusion in existing Microsoft 365 licensing, with the Teams licence requirement retained.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/setup",
       "quote": "Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365",
@@ -432,7 +487,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 43,
       "where": "Scope: Clouds",
       "type": "availability",
       "claim": "Engage experiences in Teams are unavailable for educational tenants.",
@@ -443,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 44,
       "where": "Scope: Clouds",
       "type": "availability",
-      "claim": "Engage experiences in Teams are unavailable for tenants that do not support the Engage app, such as special clouds, GCC and GCC-H.",
+      "claim": "Engage experiences in Teams are unavailable for tenants that do not support the Engage app, including the cited special clouds, GCC and GCC-H.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
       "quote": "or for tenants that don't support the Engage app, such as special clouds, GCC, and GCC-H.",
@@ -454,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 45,
       "where": "Scope: Exclusions",
       "type": "availability",
-      "claim": "Engage experiences in Teams are unusable for organisations that configure and use segmentation in their network.",
+      "claim": "Engage experiences in Teams cannot be used by organisations that configure and use network segmentation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
       "quote": "Engage experiences in Teams aren't usable for organizations that configure and use segmentation in their network.",
@@ -465,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 46,
       "where": "Scope: Exclusions",
       "type": "availability",
       "claim": "Members of spoke tenants cannot see multi-tenant organisation communities in Teams.",
@@ -476,7 +531,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 47,
       "where": "Scope: Roles; Governance controls",
       "type": "role",
       "claim": "Only network admins can add, delete and reposition pinned resources in All Company.",
@@ -487,7 +542,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 48,
       "where": "Scope: Roles",
       "type": "behaviour",
       "claim": "The Related communities setting is unavailable in All Company.",
@@ -498,74 +553,52 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 49,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The Microsoft Graph community resource documents no property for pinned resources or related communities.",
+      "claim": "The Microsoft Graph community resource reference documents no pinned-resources property.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Engage\" \"related communities\" disable Graph PowerShell. Opened graph/api/resources/community?view=graph-rest-1.0 and checked all properties, relationships and JSON: no pinned-resources or related-communities property is documented.",
+      "quote": "Searched: Viva Engage pinned resources related communities Teams iOS disable hide Microsoft Graph community properties PowerShell. Opened the v1.0 community resource reference and read its Properties, Relationships and JSON representation; no pinned-resources property is listed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 50,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The Microsoft Graph community resource reference documents no related-communities property.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage pinned resources related communities Teams iOS disable hide Microsoft Graph community properties PowerShell. Opened the v1.0 community resource reference and read its Properties, Relationships and JSON representation; no related-communities property is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The Teams Learn page lists community campaigns among unsupported right-rail features.",
+      "claim": "The Teams Learn page lists right-rail community campaigns and events as unsupported while also listing joining and engaging with community events as supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
-      "quote": "Several right rail features, such as community campaigns and events, aren't currently supported.",
+      "quote": "Several right rail features, such as community campaigns and events, aren't currently supported. ... Join and engage with events in communities: ask questions, upvote, view live, or rewatch events.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The Teams Learn page lists events among unsupported right-rail features.",
+      "n": 52,
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "The roadmap description names no administrator step for this display capability.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
-      "quote": "Several right rail features, such as community campaigns and events, aren't currently supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The same Teams page also lists joining and engaging with community events as supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
-      "quote": "Join and engage with events in communities: ask questions, upvote, view live, or rewatch events.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[0].governs; What's changing; Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "The communities-in-Teams setting controls the communities experience as a whole, independently of storylines.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
-      "quote": "Viva Engage experiences in Teams include communities and storylines. Both are enabled by default across your organization, and each has its own setting so it can be disabled independently in Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[1].note; Governance controls; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Adding pinned files or links is a per-community setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/azure-ad-b2b-guests-viva-engage",
-      "quote": "A guest can't be a community admin, nor can they change community settings like these: ... Adding pinned files or links (they can view the pinned files and links)",
+      "source": "roadmap record",
+      "quote": "Users will be able to see a community's pinned resources and related communities in Teams for iOS.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-22T10:01:14.292Z",
+    "at": "2026-12-30T03:00:03.226Z",
     "summary": {
       "links": 11,
       "unreachable": 0,
@@ -698,6 +731,12 @@
     },
     {
       "date": "2026-12-16",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-22",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

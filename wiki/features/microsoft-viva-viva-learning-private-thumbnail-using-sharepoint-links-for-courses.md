@@ -97,15 +97,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,9 +199,9 @@ cost: Low. The SuccessFactors integration already needs a Viva Learning or Viva 
 impact: Low. Only tenants that run the SAP SuccessFactors integration are affected, and learners notice a course image rather than a change in behaviour.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: Viva Learning Admin > Manage Providers > Add Provider > SAP SuccessFactors leads into integration setup. | Found: Go to the Admin tab in Viva Learning and select Manage Providers. Select Add Provider. Select SAP SuccessFactors from the Provider list and select Next. | Fix: The route correctly starts setup but stops before its configuration pages. Extend controls[0].ui.path and the rendered route to 'Admin > Manage Providers > Add Provider > SAP SuccessFactors > SuccessFactors API Configuration > Create PGP Keys > Configure SuccessFactors', as documented at https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source. | Source: https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source
-- [supported, minor] controls[1].api; Governance controls: second table row / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments {"@odata.type":"#microsoft.graph.unifiedRoleAssignment","principalId":"<Object ID of user or group>","roleDefinitionId":"<ID of role definition>","directoryScopeId":"/"} | Fix: Keep the call unchanged. Append to controls[1].note and the rendered note: 'The request body sets principalId to the assignee object ID, roleDefinitionId to the Knowledge Administrator role definition ID, and directoryScopeId to "/" for tenant scope.' These properties are documented at https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
+- [supported, minor] controls[0].ui / admin-path: Viva Learning Admin > Manage Providers > Add Provider > SAP SuccessFactors leads into integration configuration. | Found: Go to the Admin tab in Viva Learning and select Manage Providers. Select Add Provider. Select SAP SuccessFactors from the Provider list and select Next. | Fix: Extend controls[0].ui.path and the first rendered table route to 'Admin > Manage Providers > Add Provider > SAP SuccessFactors > SuccessFactors API Configuration > Create PGP Keys > Configure SuccessFactors'. The cited page documents these remaining configuration pages before Save. | Source: https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source
+- [supported, minor] controls[1].api / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role at tenant scope. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments { "@odata.type": "#microsoft.graph.unifiedRoleAssignment", "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" } | Fix: Keep the call unchanged. Append to controls[1].note and the corresponding rendered note: 'The request body sets principalId to the assignee object ID, roleDefinitionId to the Knowledge Administrator role definition ID, and directoryScopeId to "/" for tenant scope.' The cited guidance documents these properties. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
 -->

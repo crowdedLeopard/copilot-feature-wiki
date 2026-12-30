@@ -43,6 +43,9 @@ sources:
   - title: "Troubleshoot download failures"
     url: "https://learn.microsoft.com/troubleshoot/microsoft-edge/development/download-failures"
     kind: "learn"
+  - title: "User data and privacy in Microsoft Edge"
+    url: "https://learn.microsoft.com/legal/microsoft-edge/privacy#downloads"
+    kind: "learn"
 videos: []
 related: ["microsoft-edge-intune-mam-protected-downloads","group-policy","microsoft-edge-user-education-for-clearing-browsing-data-on-exit-with-policy-control"]
 controls:
@@ -93,19 +96,23 @@ changes:
     note: "New briefing on the planned Edge downloads changes, with the existing download policies that still apply and the missing pop-up policy."
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 50 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-30"
+    note: "Corrected the first pre-rollout step, which wrongly said users with the PromptForDownloadLocation policy enabled would see the direct Save As dialog first; added the Edge privacy page as a source for the Downloads menu."
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-30"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
-  unconfirmed: 1
+  claims: 51
+  confirmed: 51
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "b3fc8b1671cde575290865026929a7a6"
+  attempts: 0
+  hash: "5323a198dc8523754e8d7a197cd1e179"
 ---
 
 ## What's changing
@@ -156,7 +163,7 @@ The indirect cost is admin and support time: updating download instructions, scr
 ## Governance guidance
 
 ### Before rollout
-- Check whether the **Ask where to save downloaded files** policy (PromptForDownloadLocation) is enabled for any users, since they will be the first to see the direct Save As dialog.
+- Check whether the **Ask where to save downloaded files** policy (PromptForDownloadLocation) is enabled for any users.
 - Update user guides and helpdesk scripts that show the Open, Save as or Save prompt.
 - Test Undo in the downloads list on a device where **Enable deleting browser and download history** (AllowDeletingBrowserHistory) is disabled, if your organisation sets it, to see how the two interact.
 
@@ -199,12 +206,4 @@ On macOS, the same policies are set with the preference key names given on each 
 risk: Low. The changes alter how the download prompts and Downloads menu look and behave, and the roadmap item states that existing download policies continue to apply.
 cost: Low. The only cost the sources show is time to update user guidance and helpdesk scripts; Microsoft has not published licensing specific to this change.
 impact: Medium. Users who are asked where to save each download get a changed flow, and anyone who downloads files may see the new completion pop-up; Microsoft has not stated its default.
--->
-
-<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance guidance: Before rollout, first bullet / availability: Users for whom PromptForDownloadLocation is enabled will be the first to see the direct Save As dialog. | Found: Searched: 'Microsoft Edge release notes completion pop-up direct Save As Undo downloads January 2027 default rollout version'; read roadmap and PromptForDownloadLocation; searched Beta/Stable notes. No source states these users receive the feature before other users. | Fix: Replace the first Before rollout bullet with: 'Check whether the Ask where to save downloaded files policy (PromptForDownloadLocation) is enabled for any users.' The policy documents save-location prompting, not priority in this feature's rollout.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / behaviour: The Downloads menu shows previous downloads. | Found: To view the history of your previous downloads: ... Settings and more ... > Downloads ... In the Downloads popup, optionally select More options ... > Open downloads page. | Fix: Add https://learn.microsoft.com/legal/microsoft-edge/privacy#downloads to sources for the statement that the Downloads menu lists finished files. | Source: https://learn.microsoft.com/legal/microsoft-edge/privacy#downloads
 -->

@@ -98,19 +98,23 @@ changes:
     note: "Roadmap target moved from March to February CY2027, and the record now lists the Weekly release channel and version 2612.2; Learn pages re-checked, controls unchanged."
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 53 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 8
+  - date: "2026-12-30"
+    note: "Corrected: removed the unsupported statement that the target moved from March CY2027; the roadmap record gives a target of February CY2027 and no earlier target."
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+version: 9
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-30"
-  version: 8
+  version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
-  unconfirmed: 1
+  claims: 54
+  confirmed: 54
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "3b82185d5ee52db0cf074232f8fefe34"
+  attempts: 0
+  hash: "344ceeab01062b0ba760d16fffe646e5"
 ---
 
 ## What's changing
@@ -121,7 +125,7 @@ The roadmap item also says the integration brings Maker Studio generative page a
 
 Learn's generative pages article already documents the GitHub connection as a preview: makers can connect a GitHub account to access additional advanced AI models in the designer, and using these models consumes GitHub AI Credits. The maker reviews the **Connect GitHub account** dialog and selects **Proceed** to connect. The same article describes in-browser authoring as available in the United States, Great Britain, Australia and Singapore, while Microsoft's separate responsible-AI FAQ for generative pages still says they are only available in US environments.
 
-The roadmap lists the item as In development, with a preview target of December CY2026 and a target of February CY2027 (moved from March CY2027), release phases General Availability and Preview, the Weekly release channel and version 2612.2. Worldwide (Standard Multi-Tenant) is the only cloud listed.
+The roadmap lists the item as In development, with a preview target of December CY2026 and a target of February CY2027, release phases General Availability and Preview, the Weekly release channel and version 2612.2. Worldwide (Standard Multi-Tenant) is the only cloud listed.
 
 ## Why it matters
 
@@ -210,10 +214,4 @@ The tenant settings API reference lists no property for that setting at the time
 risk: Medium. Learn says prompts and application context are sent to GitHub under GitHub's terms when a maker connects an account, and no admin switch for generative pages is documented.
 cost: Variable. Learn says using the GitHub-connected models consumes GitHub AI Credits and GitHub bills the connected account; a credit rate for generative page requests is not yet published.
 impact: Low. Makers building generative pages in model-driven apps notice the model choice; end users of published pages see no change in how pages are published.
--->
-
-<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What's changing; changes: 2026-12-30 / date: The roadmap target moved from March CY2027 to February CY2027. | Found: Searched: '"576285" "March"'; read the supplied roadmap record and generative pages Learn article. The record gives February CY2027 but no previous target, and the search returned no supporting Microsoft history. | Fix: Remove '(moved from March CY2027)' from What's changing. In the 2026-12-30 change note, replace 'Roadmap target moved from March to February CY2027' with 'Roadmap target is February CY2027'. The supplied record establishes only the current target.
 -->

@@ -101,10 +101,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -202,9 +204,9 @@ cost: Medium. Microsoft Copilot is an add-on licence, or comes with Microsoft 36
 impact: Medium. People who work with files in OneDrive on the web would notice it; the roadmap lists Web as the only platform and does not say which users get it.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: first paragraph / licensing: The licensing page lists OneDrive for work or school Plan 1 and Plan 2 as eligible prerequisite plans. | Found: Search excerpt: OneDrive for work or school Plan 2OneDrive for work or school Plan 1. Direct fetch: You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. | Fix: Replace 'and lists OneDrive for work or school Plan 1 and Plan 2 among the eligible prerequisite plans' with '. The page also says: "You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The Copilot experiences available to each user depend on the Microsoft 365 apps and services license."' Keep the existing licensing-page citation. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Microsoft 365 admin center > Users > Active users is the starting page for checking individual user licence assignment. | Found: go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section | Fix: In Governance guidance > Before rollout, replace the parenthetical path with 'Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses'. The existing controls[1].ui path is already correct. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [supported, minor] Cost and licensing: first paragraph / licensing: The licensing page lists OneDrive for work or school Plan 1 and Plan 2 as eligible prerequisite plans. | Found: Search excerpt: OneDrive for work or school Plan 2OneDrive for work or school Plan 1. Direct page: You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. | Fix: Replace 'and lists OneDrive for work or school Plan 1 and Plan 2 among the eligible prerequisite plans' with '. The page also says: "You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The Copilot experiences available to each user depend on the Microsoft 365 apps and services license."' Keep the citation to https://learn.microsoft.com/copilot/plan/copilot-license-options. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Microsoft 365 admin center > Users > Active users is the starting page for checking individual users' Copilot licence assignments. | Found: go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section | Fix: Replace the parenthetical path in the first Before rollout bullet with 'Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses'. Keep controls[1].ui unchanged. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->
