@@ -99,15 +99,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -213,8 +215,8 @@ cost: Low. Microsoft's Copilot requirements page says a Microsoft Copilot licenc
 impact: Medium. Mobile Copilot Chat users are the audience for a different way into it, and it can now draw on the message, event or contact they have open.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Licensed users get Graph-grounded answers, with overshared content potentially reflected in mobile answers. | Found: Users with M365 Copilot licenses will also benefit from Copilot’s ability to  draw on Microsoft 365 Graph to provide richer, more personalized responses. | Fix: Qualify the generalised licensed-user wording in Why it matters and Risk assessment with: 'The roadmap describes Graph grounding for Microsoft 365 Copilot licensees; Microsoft's current overview says that when Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview, which states: 'When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ.' Retain the roadmap attribution elsewhere.
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Licensed users get Graph-grounded answers, with overshared content potentially reflected in mobile answers. | Found: Users with M365 Copilot licenses will also benefit from Copilot’s ability to  draw on Microsoft 365 Graph to provide richer, more personalized responses. | Fix: Qualify the licensed-user statements in Why it matters and Risk assessment with: 'The roadmap describes Graph grounding for Microsoft 365 Copilot licensees; Microsoft's current overview says that when Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview. Retain the roadmap attribution elsewhere.
 -->

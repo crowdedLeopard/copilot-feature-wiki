@@ -101,18 +101,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-22"
+  status: "held"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 57
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "2d2a82c3a007684ed57b8f56e0bbcf90"
 ---
 
@@ -203,4 +205,10 @@ The connected-experiences setting is a general control, not a switch for this fe
 risk: Low. The roadmap describes Copilot helping a user write an email in Outlook, which Microsoft already lists as a Copilot feature in Outlook; it describes no new data source, connector or sending on the user's behalf.
 cost: Low. Microsoft lists email drafting in Outlook among the Microsoft 365 Copilot (Basic) in-app features and documents no meter for it; the licence tier for this conversational version is not yet published. The known cost is admin and communication time.
 impact: Medium. Outlook for Mac users in Worldwide tenants who use Copilot notice a new way of composing mail; Windows, web and government-cloud users are not covered by this item.
+-->
+
+<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: final paragraph / record: The separate government-cloud web item has a November CY2026 target. | Found: 573280: "targetDate": "January CY2026", "modified": "2026-12-23T00:13:49" | Fix: Remove 'with a November CY2026 target' from the sentence about item 573280. Its current raw/roadmap/items/573280.json record instead says January CY2026; omitting the neighbouring item's date is the smallest correction.
 -->

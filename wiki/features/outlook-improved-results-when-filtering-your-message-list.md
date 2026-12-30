@@ -67,15 +67,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 43 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 45 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 46 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 43
+  claims: 46
+  confirmed: 44
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -167,9 +169,9 @@ cost: Low. The feature sits inside Outlook for iOS and Android, which is covered
 impact: Low. Android users notice it when they apply a filter in the message list and more results may exist; the roadmap describes it as an option they tap.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: local-filter explanation; Why it matters: first paragraph / behaviour: Existing Android message-list filters, including unread, show only synced messages and can therefore miss older mail. | Found: Searched: "Outlook" "Android" "filter" "synced" "older"; Outlook Android filtered message list search older unsynced messages. Read FAQ sync limits and release notes; neither establishes the existing Android filter-result boundary. | Fix: Remove 'A filter applied to that local set can miss older mail.' Replace the sentence beginning 'A user who filters for, say, unread mail on Android today' with 'The roadmap describes a search option that includes older messages not currently synced to the device.'
-- [unsupported, major] Why it matters: first sentence / behaviour: The change does not alter what mailbox data users can reach. | Found: Searched: Outlook Android filtered message list search older unsynced messages filter admin disable app configuration PowerShell licensing cache results. Read roadmap, FAQ and securing Outlook; none explicitly establishes unchanged data access for this feature. | Fix: Replace 'This changes how filtered views behave for mobile users, not what they can reach.' with 'This adds a search option to filtered message lists for mobile users.'
+- [unsupported, major] What's changing: local-filter explanation; Why it matters: first paragraph / behaviour: Existing Android message-list filters, including unread, show only synced messages and can therefore miss older mail. | Found: Searched: Outlook Android filtered message list search older unsynced messages filter default disable licensing cache results. Read FAQ sync limits, release notes and search excerpts; none establishes the result boundary of existing Android message-list filters. | Fix: Remove 'A filter applied to that local set can miss older mail.' Replace the sentence beginning 'A user who filters for, say, unread mail on Android today' with 'The roadmap describes a search option that includes older messages not currently synced to the device.'
+- [unsupported, major] Why it matters: first sentence / behaviour: The change does not alter what mailbox data users can reach. | Found: Searched: Outlook Android filtered message list search older unsynced messages filter default disable licensing cache results. Read roadmap, FAQ and securing Outlook; none explicitly establishes unchanged mailbox-data access for this feature. | Fix: Replace 'This changes how filtered views behave for mobile users, not what they can reach.' with 'This adds a search option to filtered message lists for mobile users.'
 -->

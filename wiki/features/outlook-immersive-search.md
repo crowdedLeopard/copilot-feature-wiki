@@ -107,15 +107,17 @@ changes:
     note: "Corrected the Microsoft 365 Copilot (Premium) grounding statement: it applies when Work IQ is on. Reworded the DLP row note and the first controls note to state each control's documented reach."
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -218,8 +220,9 @@ cost: Low. The only cost the sources show is admin and help desk time. Which Cop
 impact: Medium. Users who search in Outlook will see a new Copilot entry point after their search; who sees it depends on a licence tier Microsoft has not published.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Risk assessment: Change & support; Governance guidance / applicability: Blocking Copilot through Integrated Apps blocks it in the Copilot app, Teams, Outlook and web, including licensed users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Add to the blocking-control note: 'The Copilot-specific Manage Copilot Chat page says blocking also covers Teams and the web; the general cross-application apps page says its block affects only Outlook and the Microsoft Copilot application and leaves Teams settings unchanged.' Both pages are already cited. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
+- [supported, minor] controls[1].note; Risk assessment: Change & support; Governance guidance: At rollout / applicability: Blocking Copilot through Integrated Apps blocks it in the Copilot app, Teams, Outlook and the web for all users, including licensed users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Add to the blocking-control note: 'The Copilot-specific Manage Copilot Chat page says blocking also covers Teams and the web; the general cross-application apps page says its block affects only Outlook and the Microsoft Copilot application and leaves Teams settings unchanged.' Both pages are already cited: https://learn.microsoft.com/copilot/manage/manage-copilot-chat and https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
+- [supported, minor] controls[3].ui; Governance controls / admin-path: The printed Purview route reaches the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location through the Custom policy template. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the existing location route and append the documented rule choices so it reaches the control: 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. The current note already explains the rule condition and action; this is an early-ending path, not an incorrect route. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

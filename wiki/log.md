@@ -3753,3 +3753,11 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-30 lint: 1976 briefings ok, 0 errors (0 quarantined), 26 warnings, 2355 notes; 2089 checked, 0 awaiting correction, 12 held
 - 2026-12-30 index: 1955 briefings, 21 archived, 113 concepts indexed
 - 2026-12-30 digest: 2026-w53 written (112 updated briefings)
+- 2026-12-30 message-center: 805 posts read (federated credential (GitHub Actions OIDC)), 549 in scope and published, 0 new, 0 changed, 233 outside the topics, 23 withheld by the tenant screen (12 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 5 guid); 807 in the ledger, 26 with an act-by date ahead (3s)
+- 2026-12-30 ingest: 2426 roadmap items fetched, 1870 in scope, 0 new, 0 changed, 8 queued for compile (copilot-studio 4, power-platform 2, governance 2, m365-copilot 0, modern-work 0; 0 review due; 0 refresh after a Message Center post), 268 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 95 briefed item(s) missing from the feed (1s)
+- 2026-12-30 source watch: 800 of 4682 Microsoft pages cited by 2068 live pages re-read in 186s (1600 read earlier today), 6 read for the first time, 0 changed, 2282 not reached (SOURCE_WATCH_LIMIT)
+- 2026-12-30 verify: 24 checked (9 verified, 12 verified with gaps, 1 held, 2 not reached, 1 live page(s) held on re-check (check-expired 1; blockers: record 1)) on copilot gpt-6.1-sol; 13 page(s) held in total
+- 2026-12-30 spend: 1,157 AI credits this run (0 writing, 1,157 checking); 4,823 of 15,000 today over 3 runs; next run not started: the writer did not run in this run
+- 2026-12-30 lint: 1975 briefings ok, 0 errors (0 quarantined), 27 warnings, 2334 notes; 2088 checked, 0 awaiting correction, 13 held
+- 2026-12-30 index: 1954 briefings, 21 archived, 113 concepts indexed
+- 2026-12-30 digest: 2026-w53 written (112 updated briefings)
