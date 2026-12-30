@@ -84,14 +84,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 105 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 105
-  confirmed: 104
+  claims: 113
+  confirmed: 112
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -171,10 +173,11 @@ WebRTC optimisation is switched in the VDI vendor's tools (Citrix Studio, the VM
 - When does town hall attendee optimisation leave public preview, and will it need its own setting?
 - Does Microsoft intend any licence requirement for the optimisation beyond the Teams licence a user already has?
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: supported Mac devices / availability: Mac endpoints are supported on Azure Virtual Desktop and Windows 365 without a preview qualification. | Found: Mac is now rolled out 100% to General Availability for AVD/W365 and Citrix environments, and public preview for Omnissa. | Fix: After the supported-devices sentence add: 'Microsoft's Teams VDI page describes Mac support for Azure Virtual Desktop and Windows 365 as generally available; its Azure Virtual Desktop supported-features page still labels macOS media optimisation as preview.' The latter page is https://learn.microsoft.com/azure/virtual-desktop/teams-supported-features and states 'New Teams media optimization on macOS is currently in preview.' | Source: https://learn.microsoft.com/microsoftteams/vdi-2
-- [supported, minor] What it is: Endpoint Privilege Management example; sources / applicability: Endpoint Privilege Management supports single-session Azure Virtual Desktop VMs. | Found: Endpoint Privilege Management is supported with the following virtual devices: - Azure Virtual Desktop single-session virtual machines (VMs), added in January 2026. | Fix: Add the Microsoft pages relied on but absent from sources: https://learn.microsoft.com/intune/epm/frequently-asked-questions ; https://learn.microsoft.com/ecdn/technical-documentation/vdi ; https://learn.microsoft.com/azure/virtual-desktop/teams-on-avd ; https://learn.microsoft.com/microsoftteams/user-access ; https://learn.microsoft.com/azure/virtual-desktop/teams-supported-features . This is the aggregated missing-sources finding. | Source: https://learn.microsoft.com/intune/epm/frequently-asked-questions
+- [supported, minor] What it is: supported devices / availability: Mac endpoints are supported on Azure Virtual Desktop and Windows 365 without a preview qualification. | Found: Mac is now rolled out 100% to General Availability for AVD/W365 and Citrix environments, and public preview for Omnissa. | Fix: After the supported-devices sentence add: 'Microsoft's Teams VDI page describes Mac support for Azure Virtual Desktop and Windows 365 as generally available; its Azure Virtual Desktop supported-features page still labels new Teams media optimisation on macOS as preview.' Cite https://learn.microsoft.com/azure/virtual-desktop/teams-supported-features, which states 'New Teams media optimization on macOS is currently in preview.' | Source: https://learn.microsoft.com/microsoftteams/vdi-2
+- [supported, minor] Risks and limits: Town halls / behaviour: Outside the town hall optimisation preview, eCDN traffic is carried on the virtual machines. | Found: Therefore, Microsoft eCDN and Peer-to-Peer (P2P) traffic are carried out on the virtual machines themselves, since there's no offloading possible. | Fix: After the Town halls bullet add: 'The eCDN VDI page still states that town hall P2P traffic stays between VMs regardless of Teams optimisation, whereas the Teams VDI page documents a Windows town hall optimisation preview supporting first-party and third-party eCDNs.' Cite https://learn.microsoft.com/ecdn/technical-documentation/vdi, which says 'regardless of whether or not Microsoft Teams is VDI-optimized ... P2P for the TLE or Town Hall streams will be between VMs.' | Source: https://learn.microsoft.com/microsoftteams/vdi-2
+- [supported, minor] What it is; sources; Open questions: underlying Teams licence / licensing: The page relies on Microsoft's general Teams licence requirement and additional Microsoft sources not listed in sources. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Add the Microsoft pages relied on but absent from sources: https://learn.microsoft.com/intune/epm/frequently-asked-questions ; https://learn.microsoft.com/ecdn/technical-documentation/vdi ; https://learn.microsoft.com/azure/virtual-desktop/teams-on-avd ; https://learn.microsoft.com/azure/virtual-desktop/teams-supported-features ; https://learn.microsoft.com/microsoftteams/user-access . This is the aggregated missing-sources finding. | Source: https://learn.microsoft.com/microsoftteams/user-access
 - [contradicted, minor] What to check: endpoint-connectivity bullet / consistency: Every control that What to check asks the reader to check has a controls-table row. | Found: What to check: 'Confirm endpoint connectivity to Microsoft 365 endpoint IDs 11, 12, 47, 69, 127 and 184'. The five controls rows cover VDI policy settings, policy assignment and the dashboard, not endpoint network access. | Fix: Remove the final What to check bullet beginning 'Confirm endpoint connectivity'. The connectivity requirement is already described in Risks and limits; do not add a control row.
 -->

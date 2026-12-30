@@ -78,15 +78,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 35 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 39
+  claims: 38
+  confirmed: 38
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -178,8 +180,8 @@ cost: Low. The only cost the sources show is administrator time to choose and re
 impact: Low. Message trace is an administrator and support tool run from the Exchange admin center or PowerShell, so mainly Exchange administrators and service desk staff would notice.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table; Scope / admin-path: The Exchange admin center search route is Mail flow > Message trace > Start a trace > New message trace > Search. | Found: go to Mail flow > Message trace. ... Start a trace. ... In the New message trace flyout that opens ... Report type ... Select Search to start the message trace. | Fix: Set controls[1].ui.path and the rendered route to 'Mail flow > Message trace > Start a trace > New message trace > Report type > Search'. The cited page places Search in the Report type section; the omitted section heading is not a wrong navigation choice. | Source: https://learn.microsoft.com/exchange/monitoring/trace-an-email-message/message-trace-modern-eac
+- [supported, minor] controls[1].ui; Governance controls table; Scope / admin-path: The EAC search route is Mail flow > Message trace > Start a trace > New message trace > Search. | Found: go to Mail flow > Message trace. ... Start a trace. ... In the New message trace flyout that opens ... Report type ... Select Search to start the message trace. | Fix: Set controls[1].ui.path and the rendered route to 'Mail flow > Message trace > Start a trace > New message trace > Report type > Search'. The omitted Report type section heading is not a missing navigation choice. | Source: https://learn.microsoft.com/exchange/monitoring/trace-an-email-message/message-trace-modern-eac
 -->

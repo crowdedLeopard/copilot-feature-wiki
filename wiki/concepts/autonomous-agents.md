@@ -114,14 +114,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 87
+  confirmed: 87
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -204,9 +206,10 @@ The trigger overview states no separate autonomous-agent-specific licence; gener
 - Which audit events, if any, record a trigger-started run in the unified audit log?
 - How do Managed Environment sharing controls map to **Can use** for shared autonomous agents in the Microsoft Copilot harness preview?
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].governs; summary; Why it matters; What to check / applicability: Blocking the Microsoft Copilot Studio connector through a data policy prevents makers from adding event triggers. | Found: To prevent agent makers from adding event triggers to their agents or running automated evaluations by using an authenticated account, configure a data policy that blocks the Microsoft Copilot Studio connector. | Fix: Keep the control, but add: 'The Copilot Studio data-policy page documents blocking this connector for event triggers; the general connector-classification page lists Microsoft Copilot Studio among connectors that cannot be blocked.' Cite https://learn.microsoft.com/power-platform/admin/dlp-connector-classification#list-of-connectors-that-you-can't-block alongside the existing source. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention
-- [supported, minor] controls[0].note; Governance controls: Roles / role: Configuring a data policy requires a tenant admin or the Environment Admin role. | Found: Be a tenant admin or have the Environment Admin role. | Fix: Add to controls[0].note and the Roles paragraph: 'The general data-policy management documentation specifies the System Administrator role instead of Environment Admin for environments with a Dataverse database.' Cite https://learn.microsoft.com/power-platform/admin/prevent-data-loss, whose Environment-level policies section gives that qualification. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention
+- [supported, minor] controls[0].governs; summary; Why it matters; What to check / applicability: Blocking the Microsoft Copilot Studio connector through a data policy prevents makers from adding event triggers. | Found: To prevent agent makers from adding event triggers to their agents or running automated evaluations by using an authenticated account, configure a data policy that blocks the Microsoft Copilot Studio connector. | Fix: Keep the control, but add: 'The Copilot Studio data-policy page documents blocking this connector for event triggers; the general connector-classification page lists Microsoft Copilot Studio among connectors that cannot be blocked by data policies.' Cite https://learn.microsoft.com/power-platform/admin/dlp-connector-classification#list-of-connectors-that-you-cant-block alongside the existing source. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention
+- [supported, minor] controls[0].ui / admin-path: The cited Copilot Studio page gives the Power Platform admin center route Security > Data and privacy > Data policy > New Policy > Add an environment > Available > environment > Add to policy > Assign connectors > Microsoft Copilot Studio > three dots next to the connector > Block. | Found: Select the three dots (⋮) next to the connector, and then: ... To prevent agent makers from using the features associated with the connector, select Block. | Fix: Keep the route supported by the Copilot Studio page, including its three-dots step. Add: 'The general Manage data policies walkthrough documents a different wizard order: Assign connectors, Custom connectors, Scope, then environment selection.' Cite https://learn.microsoft.com/power-platform/admin/prevent-data-loss#walkthrough-create-a-data-policy alongside the existing route documentation. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention
+- [supported, minor] controls[0].note; Governance controls: Roles / role: The Copilot Studio data-policy page requires a tenant admin or Environment Admin to configure a data policy. | Found: Be a tenant admin or have the Environment Admin role. | Fix: Add to controls[0].note and the Roles paragraph: 'The general data-policy management documentation specifies the System Administrator role instead of Environment Admin for environments with a Dataverse database.' Cite https://learn.microsoft.com/power-platform/admin/prevent-data-loss#environment-level-policies alongside the existing source. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention
 -->

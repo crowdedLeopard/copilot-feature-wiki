@@ -93,18 +93,20 @@ changes:
     note: "Corrected: the prerequisites in the licensing notes, Cost and licensing, Security & identity and Scope now add that AI video creation is turned off by default and must also be enabled by an IT administrator."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 78 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-23"
+  status: "held"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 78
-  confirmed: 78
-  unconfirmed: 0
+  confirmed: 77
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "fbbd8b490d90beac00162109d8b8a939"
 ---
 
@@ -197,4 +199,10 @@ Both rows govern the Clipchamp video creation service as a whole through Copilot
 risk: Low. The roadmap describes a change to how generated drafts look; Microsoft documents no new data source, permission or action for it.
 cost: Variable. Microsoft Learn lists Clipchamp: Copilot video creation among services billed in Copilot Credits; no credit rate for it, or for the new layouts, is given on that page.
 impact: Low. Only people who create videos with Copilot in Clipchamp notice, and they see differently styled drafts.
+-->
+
+<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] front matter: defaultState; Why it matters / default: The new layouts and text animations reach existing video creators without administrator action. | Found: Searched: "557560" "layouts"; "Clipchamp" "text animations" "default"; "Clipchamp" "new layout" "automatically". Read roadmap, How to create video with Copilot, and How to enable or disable features in Clipchamp. | Fix: Set defaultState to "unknown". Replace the second sentence of Why it matters with: "The roadmap says users will find updated layouts and text animations on Copilot-generated video projects; it does not state whether this change requires administrator action." The documented opt-in for AI video creation is a prerequisite for the surrounding service, not evidence of the layouts' rollout default.
 -->

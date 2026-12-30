@@ -92,14 +92,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -183,8 +185,9 @@ With Purview auditing on, changes to Cloud Policy configurations and their setti
 - Do uploaded Copilot Chat files count towards the user's OneDrive quota?
 - Will Purview DLP scan the contents of files uploaded into Copilot prompts?
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: opening paragraph / behaviour: Users can upload a file from their device without first storing it in SharePoint or OneDrive. | Found: Upload images and files to open your device's file app and select files to upload to Copilot Chat. | Fix: Add https://support.microsoft.com/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts to sources; it documents uploading directly from the device separately from attaching OneDrive files. | Source: https://support.microsoft.com/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts
+- [supported, minor] What it is: opening paragraph / behaviour: Users can upload files directly from their device without first placing them in SharePoint or OneDrive. | Found: Upload images and files to open your device's file app and select files to upload to Copilot Chat. You can upload multiple images and files to Copilot Chat from your device. | Fix: Add https://support.microsoft.com/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts to sources. It documents device uploads separately from attaching OneDrive files. | Source: https://support.microsoft.com/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts
+- [supported, minor] Risks and limits: Silent truncation / behaviour: The documented Copilot Studio file-input implementation limits individual files to 15 MB. | Found: This article describes features used in agents or agent flows powered by the standard harness. Individual file size: 15 MB | Fix: Carry the controls[1] standard-harness qualification into the prose: add 'The Copilot Studio settings and limits described here apply to agents powered by the standard harness.' at the start of 'Copilot Studio agents'. Do not generalize the 15 MB limit to the Microsoft Copilot harness: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/attachments-overview gives that harness a 16 MiB limit. | Source: https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis
 -->

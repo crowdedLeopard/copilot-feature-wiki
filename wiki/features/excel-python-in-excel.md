@@ -125,15 +125,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-23"
+  status: "verified-with-gaps"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -227,4 +229,11 @@ Microsoft also documents a Windows user registry setting, PythonFunctionWarnings
 risk: Medium. Workbook data is sent to the Microsoft Cloud for Python to run on it, and the documented controls are the connected-experience privacy settings and a label setting, which also switch off other Office features.
 cost: Medium. Standard compute and automatic recalculation are included with qualifying Microsoft 365 subscriptions; full premium compute and manual or partial recalculation require the Python in Excel add-on. GCC High-specific qualifying SKUs and add-on availability are not stated on the availability page.
 impact: Medium. Analysts and other users who write Python formulas notice it; Excel users who never type a Python formula see no change to their work.
+-->
+
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Python formulas execute as workbook formulas are entered or recalculated, rather than as an autonomous agent. | Found: When a dependent value of a Python cell changes, all Python formulas are recalculated sequentially. | Fix: Add https://support.microsoft.com/en-us/office/get-started-with-python-in-excel-a33fbcbe-065b-41d3-82cf-23d05397f53d to sources for the formula execution and recalculation description. | Source: https://support.microsoft.com/en-us/office/get-started-with-python-in-excel-a33fbcbe-065b-41d3-82cf-23d05397f53d
+- [supported, minor] Governance controls: closing paragraph / behaviour: Cloud Policy settings take precedence over Group Policy on Windows. | Found: Also, policy settings implemented by using Cloud Policy take precedence over policy settings implemented by using Group Policy on Windows Server, and taking precedence over preference settings or locally applied policy settings. | Fix: Replace the precedence sentence with: 'The Cloud Policy overview says Cloud Policy takes precedence over Group Policy; Microsoft's sensitive and regulated customer guidance instead says Group Policy takes precedence for Win32 Office apps. Keep both policy configurations aligned.' Cite https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy and https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig#connected-experiences. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

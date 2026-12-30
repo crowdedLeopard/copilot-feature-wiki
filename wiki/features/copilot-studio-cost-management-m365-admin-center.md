@@ -132,15 +132,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 107 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 105 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 110 statements not yet confirmed"
 version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 105
-  confirmed: 104
+  claims: 110
+  confirmed: 109
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -249,12 +251,12 @@ cost: Variable. The governed usage is metered in Copilot Credits, billed through
 impact: Low. Administrators and finance or licensing readers configure and read the policies; nothing reaches end users unless an administrator creates a policy.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The control does not make agents act. | Found: Searched: Copilot Studio Microsoft 365 cost management resource spending policy limit reached stops agent data access autonomous actions separate license price rollout tenants. Read feature, setup and overview pages; none explicitly states this negative behavior claim. | Fix: Remove the sentence 'The control does not make agents act.' Retain the documented spending-policy description.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The control does not make agents act. | Found: Searched: Copilot Studio Microsoft 365 cost management resource spending policy limit reached agent stops data access rollout tenants license price. Read feature, setup and overview pages; none explicitly states this negative behavior assurance. | Fix: Remove 'The control does not make agents act.' Retain the documented description of spending policies.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Who it covers / applicability: Resource collection coverage includes apps deployed in the selected environments. | Found: All supported usage in the environments that you select, including apps and workflows deployed in those environments. | Fix: Qualify the apps statement with: 'This covers building apps in Copilot Studio, not running them: the apps licensing page says runtime events do not count towards a per-environment spending policy.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/apps/licensing-credits, which states 'The environment-based billing policy for Copilot Studio doesn't cover credits needed to run the app.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs
-- [supported, minor] controls[0].ui; Governance controls; Governance guidance: At rollout / admin-path: Resource-policy creation follows Microsoft 365 admin center > Copilot > Cost Management > Configuration > Add spending policy > Resources > Specific environments. | Found: go to **Copilot > Cost Management**. ... Select **Configuration**, and then select **Add spending policy**. ... select **Resources** as its scope. ... **Specific environments**: Choose Specific environments | Fix: Keep the creation path, which the page's numbered procedure supports. Add to controls[0].note: 'The same page's Select agents or environments section instead describes Resources > Resource collection > Specific environments.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs
-- [supported, minor] controls[3].ui; Governance controls / admin-path: Billing-plan creation follows Licensing > Pay-as-you-go plans > New billing plan > Azure subscription > Power Platform products > Select environments > Region > environment in Power Platform admin center. | Found: Select **Azure subscription**. ... From the **Azure subscription** dropdown list, select the Azure subscription you'd like to bill. ... From the **Resource group** dropdown list, specify a resource group with that subscription. | Fix: Keep the navigation path. Add to controls[3].note: 'On the Azure subscription pane, also select the Azure subscription to bill and its Resource group before selecting Power Platform products.' These are fields filled in on the pane, not a different navigation route. | Source: https://learn.microsoft.com/power-platform/admin/pay-as-you-go-set-up
+- [supported, minor] What's changing: second paragraph; Scope: Who it covers / applicability: Resource collection coverage includes apps deployed in the chosen environments. | Found: All supported usage in the environments that you select, including apps and workflows deployed in those environments. | Fix: Qualify the apps statement: 'For apps, this covers building in Copilot Studio, not runtime: the environment-based billing policy does not cover credits needed to run the app.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/apps/licensing-credits, which explicitly distinguishes build coverage from runtime. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs
+- [supported, minor] controls[0].ui; Governance controls; Governance guidance: At rollout / admin-path: Policy creation follows Microsoft 365 admin center > Copilot > Cost Management > Configuration > Add spending policy > Resources > Specific environments. | Found: Select **Configuration**, and then select **Add spending policy**. | Fix: Keep the path supported by the numbered creation procedure. Add to controls[0].note: 'The same page's Select agents or environments section instead describes Resources > Resource collection > Specific environments.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs
+- [supported, minor] controls[3].ui; Governance controls / admin-path: Billing-plan creation follows Licensing > Pay-as-you-go plans > New billing plan > Azure subscription > Power Platform products > Select environments > Region > environment in Power Platform admin center. | Found: From the **Resource group** dropdown list, specify a resource group with that subscription. | Fix: Keep the navigation path. Add to controls[3].note: 'On the Azure subscription pane, also choose the Azure subscription to bill and its Resource group before selecting Power Platform products.' These are fields filled in on the pane, not a different navigation route. | Source: https://learn.microsoft.com/power-platform/admin/pay-as-you-go-set-up
 -->

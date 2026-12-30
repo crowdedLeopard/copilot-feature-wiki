@@ -144,18 +144,20 @@ changes:
     note: "Corrected the Teams pinning path to include Edit on the setup policy; extended the configuration flow paths to Custom layout; noted the Learn page saying Announcements is home-site only; removed the audience and order checklist steps."
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 93 statements contradicted, 4 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-22"
+  status: "held"
+  date: "2026-12-30"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
-  unconfirmed: 0
+  claims: 93
+  confirmed: 89
+  unconfirmed: 4
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "a528c75889e9730edc5d9d5cfb932a79"
 ---
 
@@ -256,4 +258,13 @@ The What's new for SharePoint home sites page says Microsoft removed the extra V
 risk: Low. The updates add web parts and move home site setup into the SharePoint admin center; site permissions still decide who can open a home site, and audiences do not grant access.
 cost: Low. Microsoft removed the extra Viva licence requirement for Announcements; a second home site still needs a Viva Suite or Viva Communications and Communities licence for every user in the tenant.
 impact: Medium. Users of noncustomised Viva Connections experiences see SharePoint branding in Teams desktop and mobile, and home site authors get new web parts and a new configuration flow.
+-->
+
+<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Governance controls: Each home site's audience; Why it matters / admin-path: Each home site's audience is set in the SharePoint admin center. | Found: Searched: SharePoint home sites improvements manage audiences order SharePoint admin center; SharePoint home sites audience order admin center Home sites manage multiple. Opened home-sites-improvements and set-up-admin-center; the former documents creation, not audience management. | Fix: Remove the assertion that audience assignment is set in the SharePoint admin center, including the audience part of 'Each home site's audience and the order of home sites are also set in the SharePoint admin center.' Keep the separately supported explanation that audiences select the default experience without granting access.
+- [unsupported, blocker] Governance controls: order of home sites; Why it matters / admin-path: The order of home sites is set in the SharePoint admin center. | Found: Searched: SharePoint home site manage audiences order SharePoint admin center; SharePoint home sites audience order admin center Home sites manage multiple. Read home-sites-improvements and set-up-admin-center search excerpts; ordering is shown in Microsoft 365 admin center guidance, not the new sur | Fix: Remove the assertion that ordering is set in the SharePoint admin center, including the order part of 'Each home site's audience and the order of home sites are also set in the SharePoint admin center.' Retain the separately supported explanation that ranking selects the default experience for overlapping audiences.
+- [unsupported, blocker] Why it matters; Governance controls / behaviour: Audience changes can take up to 24 hours to reach users. | Found: Searched: Viva Connections audience modifications propagate 24 hours visitors; Viva Connections designate audiences 24. Read set-up-admin-center excerpts: the 24-hour statement answers a question about status or rank order, not audience changes. | Fix: In both occurrences, replace 'audience changes can take up to 24 hours to reach users' with 'Microsoft says changes to an experience's status or rank order might take up to 24 hours to fully propagate', citing https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center#setting-a-home-site-after-setting-up-a-standalone-connections-experience.
+- [unsupported, major] Open questions: retirement; Message center post MC1457839 / behaviour: Message Center post MC1457839 is a source to watch for retirement of Viva Connections experience management in the Microsoft 365 admin center. | Found: Searched: SharePoint Viva Connections MC1457839 Microsoft 365 admin center retirement; MC1457839. Read home-sites-improvements and set-up-admin-center. No supplied Message Center post or retrieved Microsoft passage substantiates this notice reference. | Fix: Remove 'Watch Message center post MC1457839.' from the final open question; no supplied or retrieved Microsoft source confirms that notice reference.
 -->

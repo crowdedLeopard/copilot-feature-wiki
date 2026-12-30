@@ -115,15 +115,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 78
+  claims: 89
+  confirmed: 88
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -232,8 +234,8 @@ cost: Medium. The migrated environment consumes Power Platform capacity, and a s
 impact: Medium. Environment administrators and developers change from Lifecycle Services to Power Platform admin center and Azure Pipelines, and users of a migrated environment notice the downtime window.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's Full-schema prerequisite check has no corresponding control in the controls table. | Found: The linked Power Platform environment must have Dynamics 365 apps enabled (Full schema) ... Controls table: Starting the migration; Finance and operations storage capacity; Whether a Power Platform environment is linked. | Fix: The Before rollout step that checks Dynamics 365 apps enabled (Full schema), including moving a Standard-schema integration, is not represented by the table's migration-start, capacity-report or linkage-status rows.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's Full-schema prerequisite check has no corresponding control in the controls table. | Found: The linked Power Platform environment must have Dynamics 365 apps enabled (Full schema) ... Controls: Starting the migration; Finance and operations storage capacity; Whether a Power Platform environment is linked. | Fix: The Before rollout step that checks Dynamics 365 apps enabled (Full schema), including moving a Standard-schema integration, is not represented by the table's migration-start, capacity-report or linkage-status rows.
 -->
