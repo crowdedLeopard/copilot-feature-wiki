@@ -118,15 +118,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -235,8 +237,8 @@ cost: Low. The only cost the sources show is admin time and user communication. 
 impact: Medium. Meeting organisers and participants who use Planner get the option by default; meetings with no plan selected keep creating a new plan, so only users who link meetings see a difference.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api; controls[2].note; Governance controls: Loop row / command: The Loop policy reference documents Set-SPOTenant -IsCollabMeetingNotesFluidEnabled $false as a collaborative-meeting-notes creation control. | Found: Collaborative meeting notes | IsCollabMeetingNotesFluidEnabled (boolean) | This property controls the collaborative meeting notes creation and integration in Microsoft Teams. | Fix: Add to the Loop row's note: "The same Learn page's creation-path table maps private meetings (Teams In Meeting experience and Teams Classic Calendar) to IsLoopEnabled instead; its general meeting-notes table names IsCollabMeetingNotesFluidEnabled." Source: https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration#creation-path-view-of-the-admin-policy-settings. This reports the documentation's conflicting mappings without adding another control row. | Source: https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration
+- [supported, minor] controls[2].api; controls[2].note; Governance controls: Loop row / command: Set-SPOTenant -IsCollabMeetingNotesFluidEnabled $false controls collaborative meeting notes creation in Teams. | Found: Collaborative meeting notes | IsCollabMeetingNotesFluidEnabled (boolean) | This property controls the collaborative meeting notes creation and integration in Microsoft Teams. | Fix: Add to controls[2].note and the rendered Loop row: "The same Learn page's creation-path table maps private meetings (Teams In Meeting experience and Teams Classic Calendar) to IsLoopEnabled instead; its general meeting-notes table names IsCollabMeetingNotesFluidEnabled." See https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration#creation-path-view-of-the-admin-policy-settings. | Source: https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration
 -->

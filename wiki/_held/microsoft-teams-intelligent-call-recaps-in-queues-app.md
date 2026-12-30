@@ -117,18 +117,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-23"
+  status: "held"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 85
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "a84b2bc7bac65fb248284c651bc640c8"
 ---
 
@@ -232,8 +234,11 @@ cost: Medium. Queues app users need Teams Phone and a Teams Premium licence per 
 impact: Medium. The change concerns recorded call queue calls viewed in the Queues app; Microsoft has not documented which roles can see a recap.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].api; Governance controls: app availability row / absence: Microsoft has not documented automation for controlling the Queues app's availability in the organisation. | Found: This cmdlet allows administrators to modify app state, availability and installation status by adding or removing users and groups or changing assignment type. | Fix: Replace controls[2].api null with kind "powershell", call "Update-M365TeamsApp -Id <QueuesAppId> -AppAssignmentType Noone", and docs "https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp?view=teams-ps"; make the same replacement in the rendered table. Add to the row note: "In tenants using app-centric management, this command sets the specified app's availability to No one; it does not change the org-wide Microsoft apps switch." Cite https://learn.microsoft.com/microsoftteams/app-centric-management, which documents per-app access management and links this cmdlet for changing availability. | Source: https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp?view=teams-ps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Clouds and platforms / availability: The Queues management page lists desktop, Mac, VDI, touch Teams phones, iOS and Android support for the app. | Found: The Queues app is currently supported on Teams desktop, Mac, and Virtualized Desktop Infrastructure (VDI) clients, Teams phones (touch devices only), and iOS and Android mobile clients. | Fix: After the Queues app platform sentence, add: "Microsoft's Teams Premium overview platform table lists Mobile as No for the Queues app, conflicting with the management page." Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#platform-support-for-queues-app; its Windows, Mac, Mobile and Web entries are Yes, Yes, No and No. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
+- [supported, minor] Scope: Clouds and platforms / availability: The Queues management page lists iOS support for the app. | Found: and iOS and Android mobile clients. It's not supported on web clients. | Fix: After the Queues app platform sentence, add: "The Teams Premium overview's Queues app platform table lists Mobile as No, conflicting with the management page's iOS and Android support statement." Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#platform-support-for-queues-app, whose Windows, Mac, Mobile and Web entries are Yes, Yes, No and No. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
+- [supported, minor] controls[2].note; Governance controls: prose / applicability: The Queues management page says turning off the org-wide Microsoft apps setting also turns off Insights and Tasks. | Found: You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks. | Fix: Qualify the org-wide-switch note and matching prose with: "For tenants using app-centric management, Microsoft says org-wide app defaults do not apply to apps whose availability was individually saved as Specific users and groups, Everyone or No one, or to blocked apps." Cite https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability alongside the Queues management page. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
 -->

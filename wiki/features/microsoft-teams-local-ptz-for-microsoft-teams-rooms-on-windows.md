@@ -70,15 +70,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 69 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 63 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 67
+  claims: 63
+  confirmed: 61
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -176,12 +178,14 @@ cost: Low. The feature ships in the Teams Rooms on Windows app; the only costs s
 impact: Medium. People who use meeting rooms with an eligible camera see new controls in Camera settings; rooms with unsupported cameras, Enhanced framing on or Multiple camera view on see no change.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
 - [unsupported, major] Risk assessment: Data exposure / behaviour: No new data source is involved in local PTZ. | Found: Searched: "local PTZ" "data source"; "local PTZ" "account" "permission" "sign-in" "data source". Read camera-controls and xml-config-file; neither states a no-new-data-source guarantee. | Fix: Remove the clause '; no new data source is involved' from the Data exposure bullet. Retain the description of adjusting the room's camera feed.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; summary; controls[0].note; What's changing; Why it matters; Governance controls / default: The local PTZ room control is enabled by default on Teams Rooms on Windows. | Found: The local PTZ room control is enabled by default on **Teams Rooms on Windows**. | Fix: Keep defaultState on, but add: 'The camera controls and XML configuration pages say local PTZ is enabled by default; the portal settings reference instead lists Local camera PTZ control as Disabled by default.' Cite https://learn.microsoft.com/microsoftteams/rooms/device-settings-available, whose Windows Peripherals table states that conflicting default. | Source: https://learn.microsoft.com/microsoftteams/rooms/camera-controls
-- [supported, minor] Scope: Who configures it / role: Teams Rooms Pro Management administrators with the applicable permissions can configure device settings per room. | Found: In the Microsoft Teams Rooms Pro Management portal, you can configure settings for Microsoft Teams devices (Teams Rooms on Windows, Teams Rooms on Android, Teams Panels and Teams Phones), provided you have the necessary role-based access control permissions for Rooms Management. | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings as a citation for the portal administration statement in 'Who configures it'. | Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells users to select Reset, but the controls table contains no Reset row. | Found: Ask users to select **Reset** at the end of a meeting, because ending the meeting does not reset the camera. / The table's only control is: Whether local pan, tilt and zoom controls are offered on a room's console. | Fix: Remove the At rollout bullet 'Ask users to select Reset at the end of a meeting, because ending the meeting does not reset the camera.' Retain the supported Reset behavior elsewhere; no new control row is required.
+- [supported, minor] front matter: defaultState; summary; controls[0].note; What's changing; Why it matters; Governance controls / default: The local PTZ room control is enabled by default on Teams Rooms on Windows. | Found: The local PTZ room control is enabled by default on **Teams Rooms on Windows**. | Fix: Keep defaultState on, but add: 'The camera controls and XML configuration pages say local PTZ is enabled by default; the portal settings reference instead lists Local camera PTZ control as Disabled by default.' Cite https://learn.microsoft.com/microsoftteams/rooms/device-settings-available for the conflicting default. | Source: https://learn.microsoft.com/microsoftteams/rooms/camera-controls
+- [supported, minor] Risk assessment: Data exposure / behaviour: Remote meeting participants can already see the room's camera view. | Found: These settings turn off Cloud IntelliFrame and switch back to standard view of the room. All online attendees would then see the standard view of the room. | Fix: Add https://learn.microsoft.com/microsoftteams/devices/cloud-intelliframe as a citation for remote participants seeing the room's standard camera view. | Source: https://learn.microsoft.com/microsoftteams/devices/cloud-intelliframe
+- [supported, minor] Scope: Who configures it / role: Administrators with the applicable Rooms Management permissions can configure device settings through Teams Rooms Pro Management. | Found: provided you have the necessary role-based access control permissions for Rooms Management. | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings as a citation for the portal administration statement in 'Who configures it'. | Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings
+- [supported, minor] controls[0].ui; Governance controls; Governance guidance: Before rollout / admin-path: The portal route is Teams Rooms Pro Management portal > Rooms > room > Device settings > Peripherals > Local PTZ controls. | Found: Open [Teams Rooms Pro Management](/en-us/microsoftteams/rooms/rooms-pro-management). 2. Select the room. 3. Navigate to **Device settings**. 4. Select the **Peripherals tab.** 5. Enable or disable Local PTZ controls. | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings for the Rooms navigation, and add this note: 'The camera controls page calls the room tab Device settings; the general portal settings guide instead calls it Settings.' Keep the route supported by the cited camera controls page. | Source: https://learn.microsoft.com/microsoftteams/rooms/camera-controls
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instructs users to select Reset, but the controls table has no Reset row. | Found: Ask users to select **Reset** at the end of a meeting, because ending the meeting does not reset the camera. / The table's only control is: Whether local pan, tilt and zoom controls are offered on a room's console. | Fix: Remove the At rollout bullet 'Ask users to select Reset at the end of a meeting, because ending the meeting does not reset the camera.' Retain the supported Reset behaviour elsewhere; no new control row is required.
 -->

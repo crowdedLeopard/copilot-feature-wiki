@@ -60,15 +60,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 31 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 30 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 34 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 30
-  confirmed: 29
+  claims: 34
+  confirmed: 33
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -160,11 +162,11 @@ cost: Low. The roadmap item names no separate licence or charge; the known cost 
 impact: Medium. Every desktop user who shares a photo in a conversation is affected, but mainly teams that rely on location or device details in received photos will notice.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support, first bullet / behaviour: Processes that use location or camera details lose them without warning. | Found: Searched: '"Teams" "EXIF" "warning"'. Read roadmap and Manage messaging policies in Teams. Neither says removal occurs without a warning; the roadmap's 'without your knowledge' describes disclosure of sensitive metadata, not removal notifications. | Fix: Remove 'without warning' from the first Change & support bullet.
+- [unsupported, major] Risk assessment: Change & support, first bullet / behaviour: Processes that use location or camera details lose them without warning. | Found: Searched: '"Teams" "EXIF" "warning"'; read the roadmap and Manage messaging policies in Teams. Neither states whether removal produces a warning. The roadmap's 'without your knowledge' refers to metadata disclosure, not notification of removal. | Fix: Remove 'without warning' from the first Change & support bullet.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: EXIF definition; Why it matters: photo metadata / behaviour: A camera or phone can write hidden photographic metadata into an image. | Found: Windows Camera pipeline uses the Windows WIC JPEG encoder to consume EXIF metadata obtained from MF\_CAPTURE\_METADATA\_EXIF and muxes this with image pixel data into a JPEG file | Fix: Replace '(the hidden metadata a camera or phone writes into a photo)' with '(the hidden photo metadata that the roadmap says can include photo location and device details)'. This removes dependence on an uncited camera reference. | Source: https://learn.microsoft.com/windows-hardware/drivers/stream/mf-capture-metadata
-- [supported, minor] Governance guidance: Before rollout, Targeted Release test / availability: A desktop client in Targeted Release can be used to test updates before broader release. | Found: Existing Targeted release enrollments remain in effect until retirement. Microsoft 365 feature updates that currently use Targeted release will transition to Frontier, Standard release, and Deferred release. | Fix: Replace 'Test on a desktop client in the Targeted Release ring: share a photo with known location data in a chat and inspect the copy the recipient downloads.' with 'Test on a desktop client: share a photo with known location data in a chat and inspect the copy the recipient downloads.' This avoids relying on an uncited, retiring release option whose commercial enrollment changes are already frozen. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
+- [supported, minor] What's changing: EXIF definition; Why it matters: photo metadata / behaviour: A camera or phone can write hidden EXIF metadata into a photo. | Found: Windows Camera pipeline uses the Windows WIC JPEG encoder to consume EXIF metadata obtained from MF\_CAPTURE\_METADATA\_EXIF and muxes this with image pixel data into a JPEG file | Fix: Replace '(the hidden metadata a camera or phone writes into a photo)' with '(the hidden photo metadata that the roadmap says can include photo location and device details)'. This keeps the definition within the cited roadmap evidence. | Source: https://learn.microsoft.com/windows-hardware/drivers/stream/mf-capture-metadata
+- [supported, minor] Governance guidance: Before rollout, Targeted Release test / availability: Targeted Release can provide an early opportunity to test Microsoft Teams updates before broader release. | Found: By opting-in to **Targeted release**, you and your users can be the first to see the latest updates and help shape the product by providing early feedback. | Fix: Replace 'Test on a desktop client in the Targeted Release ring: share a photo with known location data in a chat and inspect the copy the recipient downloads.' with 'Test on a desktop client: share a photo with known location data in a chat and inspect the copy the recipient downloads.' This avoids dependence on an uncited release option whose commercial enrollment is frozen and whose retirement is imminent. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
 -->

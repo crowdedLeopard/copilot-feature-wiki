@@ -98,15 +98,17 @@ changes:
     note: "Corrected: removed the open question on whose OneDrive holds the notes; notes are now described as editable by participants with access, excluding external attendees; aligned the risk rationale with the calendar-dependent controls; removed the storage review step."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -205,8 +207,8 @@ cost: Low. Loop's requirements page asks only for a OneDrive or SharePoint licen
 impact: Medium. People who start instant meetings with Meet now from the calendar get a Notes option they did not have there before; administrators see no new setting.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].scope, note; Why it matters; Governance controls; rationale: risk / applicability: IsCollabMeetingNotesFluidEnabled applies tenant-wide and cannot be configured per user. | Found: This property controls the collaborative meeting notes creation and integration in Microsoft Teams. It applies to the entire tenant and can't be configured at the user level. | Fix: After the discussion of tenant-wide SharePoint properties, add: "Separate Teams guidance says shared meeting notes can be turned off for people and groups using meeting policies in the Teams admin center (https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings#options-for-meetings-without-chat)." Keep the verified scope of the SharePoint property unchanged. | Source: https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration
+- [supported, minor] controls[0].scope, note; Why it matters; Governance controls; rationale: risk / applicability: The SharePoint IsCollabMeetingNotesFluidEnabled property applies tenant-wide and cannot be configured per user. | Found: This property controls the collaborative meeting notes creation and integration in Microsoft Teams. It applies to the entire tenant and can't be configured at the user level. | Fix: Keep the scope of the SharePoint property unchanged. After the tenant-wide SharePoint properties paragraph, add: "Separate Teams guidance says shared meeting notes can be turned off for people and groups using meeting policies in the Teams admin center (https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings#options-for-meetings-without-chat)." | Source: https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration
 -->

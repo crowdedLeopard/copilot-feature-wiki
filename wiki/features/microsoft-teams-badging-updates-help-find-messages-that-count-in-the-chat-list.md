@@ -57,15 +57,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 32 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 42 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 45
+  confirmed: 44
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -157,8 +159,8 @@ cost: Low. The indicators sit in Teams chat, which the Teams service description
 impact: High. The roadmap item lists the change for Teams on desktop, Mac, Android and iOS, so most people who use Teams chat will see the new purple indicators in their chat list.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There is no change to autonomy or actions. | Found: Searched: Teams chat list purple indicators badge 559612 default turn off badging mentions followed threads; "Teams" "badging" "chat". Read the roadmap and Learn search excerpts; the visual update is described, but unchanged autonomy is not stated. | Fix: Replace the bullet with: "The roadmap item describes indicators; it does not describe actions Teams takes on the user's behalf."
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There is no change to autonomy or actions. | Found: Searched: Microsoft Teams chat list badging updates purple indicators autonomous actions unchanged autonomy; "Teams" "badging" "chat". Read roadmap and messaging and notification guidance; they describe visual indicators, not an assurance of unchanged autonomy. | Fix: Replace the bullet with: "The roadmap item describes indicators; it does not describe actions Teams takes on the user's behalf."
 -->

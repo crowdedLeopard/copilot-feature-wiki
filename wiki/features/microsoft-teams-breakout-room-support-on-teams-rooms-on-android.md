@@ -100,10 +100,12 @@ changes:
     note: "Corrected: the risk rationale now says devices are moved by meeting organisers, without 'only'; the status text now matches the roadmap record (Launched)."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
 version: 7
 verification:
   status: "verified"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
