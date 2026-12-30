@@ -107,15 +107,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
+  claims: 47
+  confirmed: 46
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -214,10 +216,10 @@ cost: Low. It sits inside Insider Risk Management's existing licensing, and Micr
 impact: Low. Only members of the Insider Risk Management and Insider Risk Management Investigators role groups, who create cases, see the new option.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing; controls[0].note; Governance controls table; Open questions / behaviour: Microsoft Learn marks Create case with content download on as preview. | Found: Searched: "Create case with content download on" "preview". Read activities, Create a case for an alert: the option and surrounding instructions carry no preview label. | Fix: Remove '; Microsoft Learn marks that option as preview' from What's changing, remove ', marked preview on Learn' from controls[0].note and the rendered table, and remove the Open questions bullet asking when the option will lose its preview label.
+- [unsupported, major] What's changing; controls[0].note; Governance controls table; Open questions / behaviour: Microsoft Learn marks Create case with content download on as preview. | Found: Searched: "Create case with content download on" "preview". Opened activities and read Create a case for an alert; neither the option nor its surrounding instructions has a preview label. | Fix: Remove '; Microsoft Learn marks that option as preview' from What's changing, remove ', marked preview on Learn' from controls[0].note and the rendered table, and remove the Open questions bullet asking when the option will lose its preview label.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: Creating cases without content is an included option within Insider Risk Management licensing. | Found: | Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management| ... | Insider Risk Management | Included | | Fix: Keep licensing.model as included. Add 'Supported plans include Microsoft 365 E5/A5/G5.' to licensing.notes and the Licence paragraph, and cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: Creating cases without content is an included option within Insider Risk Management licensing. | Found: | Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management | | --- | --- | | Insider Risk Management | Included | | Fix: Keep licensing.model as included. Add 'Supported plans include Microsoft 365 E5/A5/G5.' to licensing.notes and the Licence paragraph, and cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
 -->

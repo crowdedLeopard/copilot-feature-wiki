@@ -90,16 +90,18 @@ changes:
     note: "Corrected the docs link for the Allow web search in Copilot path to the web search controls page, and removed the simulation-mode and DLP-alert checklist steps that had no control row."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 83 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
-  unconfirmed: 0
+  claims: 83
+  confirmed: 82
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "bdc5265c1e860ec5863b664d40b9287c"
@@ -203,8 +205,10 @@ cost: Low. Microsoft publishes no meter for this coverage; the known cost is adm
 impact: Medium. Security and compliance admins review the shared policies, and Cowork users whose prompts match a rule get no response or lose web search for that prompt.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Data exposure, first bullet / behaviour: Titles of labelled files can still be displayed after DLP excludes their content. | Found: Searched: "Copilot" "DLP" "titles" "citations"; "Copilot" "DLP" "citations" "file names". Read location Learn page and returned excerpts. They confirm citation presence, not the title fields displayed for DLP-excluded files. | Fix: Remove the clause ', so titles of labelled files can still show'. Retain the supported statement that identified items still appear in response citations.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: The Apps admin center route goes through Customization > Policy Management > Policy configurations > Create > Configure Settings > Allow web search in Copilot. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web. | Fix: Include the omitted scope-selection page: 'Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow web search in Copilot'. Keep the existing docs link: it documents the final control, while the already-cited Cloud Policy overview documents the route. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] controls[1].ui; Governance controls, row 2 / admin-path: The Apps admin center route is Customization > Policy Management > Policy configurations > Create > Configure Settings > Allow web search in Copilot. | Found: Under **Customization**, select **Policy Management**. ... On the **Policy configurations** page, select **Create**. ... On the **Choose the scope** page ... On the **Configure Settings** page, select the policies | Fix: Use 'Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow web search in Copilot' in controls[1].ui.path and the rendered table. Keep the existing docs link: it states the final setting, while the cited Cloud Policy overview supplies the route. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

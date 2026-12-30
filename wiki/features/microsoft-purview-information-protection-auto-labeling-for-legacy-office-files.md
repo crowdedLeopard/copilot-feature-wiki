@@ -149,15 +149,17 @@ changes:
     note: "Corrected after verification: removed the open question on whether a policy can include or exclude individual legacy formats."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
 version: 9
 verification:
   status: "verified"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0

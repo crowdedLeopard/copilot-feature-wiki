@@ -77,15 +77,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 51
+  confirmed: 50
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -179,8 +181,8 @@ cost: None. The roadmap item and the Teams Rooms release notes place ad-hoc room
 impact: Medium. People who use Pro-licensed Teams Rooms on Android rooms see a new Reserve button, and facilities teams should check how walk-in reservations appear.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist directs readers to inventory licensing with License Type, but the controls table contains no licensing-inventory row. | Found: List the rooms that run Teams Rooms on Android under a Teams Rooms Pro licence, using the License Type column [...] The table contains only Whether the Reserve button for ad-hoc room reservation appears on a Teams Rooms on Android console. | Fix: Remove the first Before rollout bullet directing readers to inventory room licensing using the License Type column; retain the supported description of that column in Scope.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The licensing-inventory step in the checklist has no corresponding control row in the table. | Found: List the rooms that run Teams Rooms on Android under a Teams Rooms Pro licence, using the License Type column in the Pro Management portal Rooms view. The table contains only the Reserve-button control. | Fix: Remove the first Before rollout bullet directing readers to inventory room licensing using the License Type column; retain the supported description of that column in Scope.
 -->

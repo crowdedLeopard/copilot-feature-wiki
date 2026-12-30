@@ -106,15 +106,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 75 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 75 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 69 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 73
+  claims: 69
+  confirmed: 67
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -209,9 +211,9 @@ cost: Low. Insider Risk Management is included in the licences the Microsoft Pur
 impact: Low. Only Insider Risk Management analysts and investigators see the change; end users notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Only Insider Risk Management analysts and investigators see the change. | Found: Searched: Insider Risk Management viewing AI interaction messages anonymized users enable setting default role permissions. Read roadmap, permissions, activities and returned DSPM permissions excerpt; none establishes the exclusive audience of this message view. | Fix: Replace 'Only Insider Risk Management analysts and investigators see the change' with 'The roadmap describes this as an investigation capability for analysts.'
-- [unsupported, minor] rationale: impact / behaviour: End users notice nothing from this change. | Found: Searched: "Insider Risk Management" "end users" "messages"; "Insider Risk Management" "AI" "end users". Read roadmap, privacy, activities, permissions and returned policy-template excerpts; no statement rules out all end-user-visible effects. | Fix: Remove 'end users notice nothing' from the impact rationale.
+- [unsupported, minor] rationale: impact / behaviour: Only Insider Risk Management analysts and investigators see the change. | Found: Searched: "Insider Risk Management" "AI" "anonymized" messages viewing enable setting roles; "Insider Risk Management" "anonymized" "messages" "Investigators". Read roadmap, permissions, privacy and activities; no exclusive audience stated. | Fix: Replace 'Only Insider Risk Management analysts and investigators see the change' with 'The roadmap describes this as an investigation capability for analysts.'
+- [unsupported, minor] rationale: impact / behaviour: End users notice nothing from this change. | Found: Searched: "Insider Risk Management" "AI" "end users"; read roadmap, privacy, activities and returned policy-template and overview excerpts. No source establishes that this change has no end-user-visible effects. | Fix: Remove 'end users notice nothing' from the impact rationale.
 -->
