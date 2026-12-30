@@ -125,15 +125,17 @@ changes:
     note: "Corrected licensing: accounts must also have a SharePoint or OneDrive licence (service plan) to create notebooks, now in the licensing notes, Licence paragraph and Scope; notebook policy UI scope now reads All users or a selected group."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 89 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-23"
+  status: "verified-with-gaps"
+  date: "2026-12-30"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 89
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -235,4 +237,10 @@ If nobody acts, users who can use Copilot Notebooks can use this: the notebook p
 risk: Medium. Users can lift chosen emails into notebooks they can share inside the organisation, and Microsoft has not documented what recipients get of an email reference.
 cost: Low. Microsoft's requirements page ties Copilot Notebooks to the Microsoft Copilot or Copilot Chat licence; nothing specific to email references is published, so the known cost is admin time for testing and communication.
 impact: Medium. Notebook users who choose to add emails notice it, as do the colleagues they share those notebooks with.
+-->
+
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].ui / admin-path: The Purview route through Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the DLP policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. 3. Select the Custom template, then Custom policy. 4. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend controls[2].ui.path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The cited page documents this condition; retain the note naming the Prevent Copilot and Cowork from processing content action. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

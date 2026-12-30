@@ -72,7 +72,7 @@ controls:
     note: "Not documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-30"
 roadmapModified: "2026-06-02T23:00:40"
 changes:
   - date: "2026-12-04"
@@ -89,19 +89,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-30"
+    note: "Corrected Why it matters: removed the statement that whether data leaves the tenant is not a question for service owners; it now says only that service owners should decide what users may capture."
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "4481e1f48c169db6b1c2c33d60c7eac0"
+  contradicted: 0
+  attempts: 0
+  hash: "5513f8085abce132ad472337ce155f9b"
 ---
 
 ## What's changing
@@ -114,7 +118,7 @@ The roadmap item is **Launched** for general availability on desktop, with a tar
 
 ## Why it matters
 
-The button removes the step of saving or pasting a screenshot, so expect more prompts that carry images of whatever is on screen: other applications, other people's messages, dashboards and documents. For work accounts these prompts stay within Copilot Chat, which Microsoft covers by its enterprise data protection commitment. The practical question for a service owner is what users may capture, not whether data leaves the tenant.
+The button removes the step of saving or pasting a screenshot, so expect more prompts that carry images of whatever is on screen: other applications, other people's messages, dashboards and documents. For work accounts these prompts stay within Copilot Chat, which Microsoft covers by its enterprise data protection commitment. Service owners should decide what users may capture.
 
 If nobody acts, the button is available to Copilot Chat users on Windows and each user decides when to use it. Microsoft documents no setting that removes the button on its own, so the levers are user guidance and the controls that apply to Copilot Chat as a whole.
 
@@ -190,10 +194,4 @@ Microsoft documents no admin setting for the screenshot button itself at the tim
 risk: Low. Users could already attach screenshots by hand; the button makes it quicker, and the prompts stay inside Copilot Chat under enterprise data protection for work accounts.
 cost: None. Microsoft lists the feature under Copilot Chat, which Microsoft states is available at no additional cost to users with an eligible Microsoft 365 subscription.
 impact: Medium. Copilot Chat users on Windows see a new capture button; nothing changes for users who do not select it.
--->
-
-<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: first paragraph / behaviour: The practical question is what users may capture, not whether data leaves the tenant. | Found: Additional terms from uploaded files or content actively viewed in Edge may also be sent to the Bing search service to ground responses if Copilot Chat needs them to understand the user's prompt. | Fix: Replace 'The practical question for a service owner is what users may capture, not whether data leaves the tenant.' with 'Service owners should decide what users may capture.' Enterprise data protection does not justify dismissing all outbound-data questions: Microsoft distinguishes protected prompts from generated search queries sent to Bing. | Source: https://learn.microsoft.com/copilot/plan/privacy-and-protections
 -->

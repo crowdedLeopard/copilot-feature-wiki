@@ -76,16 +76,18 @@ changes:
     note: "New briefing: planned clear-on-exit user messages in Edge, the ClearBrowsingDataOnExitEducationEnabled policy named on the roadmap, and the existing policies that decide what is deleted."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 43 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-23"
+  status: "verified-with-gaps"
+  date: "2026-12-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
-  unconfirmed: 0
+  claims: 43
+  confirmed: 42
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "49ad3a963d0d7466d5659eba74a04196"
@@ -176,4 +178,10 @@ The new ClearBrowsingDataOnExitEducationEnabled policy is named on the roadmap i
 risk: Low. The roadmap item describes user messages only, and states that the new policy does not change what ClearBrowsingDataOnExit deletes.
 cost: Low. The only cost the sources show is admin time to set the new policy and brief users; Microsoft has not published licensing for it.
 impact: Medium. Users in organisations that enforce clear browsing data on exit will see a warning on closing Edge and notices when saving passwords; other tenants see nothing.
+-->
+
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [unsupported, minor] rationale: impact / default: Tenants other than those enforcing clear browsing data on exit will see nothing from the change. | Found: Searched: "ClearBrowsingDataOnExitEducationEnabled" warning notices organizations not configured clear browsing data on exit; read roadmap and https://learn.microsoft.com/deployedge/microsoft-edge-policies. They do not explicitly exclude every other configuration. | Fix: Replace 'other tenants see nothing' in the impact rationale with 'the roadmap does not describe other tenants as affected', matching the narrower statement already used in Why it matters.
 -->

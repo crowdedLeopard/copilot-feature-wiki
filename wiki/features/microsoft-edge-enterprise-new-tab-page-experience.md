@@ -115,10 +115,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-23"
+  status: "verified-with-gaps"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -219,4 +221,10 @@ Microsoft Learn documents no policy or admin setting that turns the modern Enter
 risk: Low. Microsoft describes only a redesign of the new tab page and documents no new data access; existing new tab page policies such as NewTabPageContentEnabled and NewTabPageLocation remain in the Edge policy reference.
 cost: Low. The only cost the sources show is admin time to check policies and brief the service desk; licensing requirements specific to the new experience are not yet published.
 impact: High. A redesign of the Enterprise new tab page is noticeable to users who use that browser surface; organisations that replace it through NewTabPageLocation may not expose it.
+-->
+
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[3].ui; Governance controls / admin-path: Microsoft 365 admin center exposes Settings > Org settings > Services > News > Microsoft Edge new tab page > Allow Microsoft 365 content on the new tab page. | Found: go to **Settings** > **Org settings** > **Services** > News. In the **News** panel, click **Microsoft Edge new tab page**. Select **Allow Microsoft 365 content on the new tab page**. | Fix: Keep the cited path. Add to controls[3].note: "The Enterprise new tab page article labels this checkbox 'Show Microsoft 365 content on the Microsoft Edge new tab page'; the News article cited here calls it 'Allow Microsoft 365 content on the new tab page'." The differing label is at https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-ntp#how-to-make-work-feed-the-default-tab. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/manage-industry-news
 -->

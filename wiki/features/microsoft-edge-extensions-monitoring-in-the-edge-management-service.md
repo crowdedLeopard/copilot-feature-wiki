@@ -147,15 +147,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 86
+  claims: 80
+  confirmed: 79
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -260,7 +262,7 @@ cost: Low. No licence or meter specific to extensions monitoring is published; t
 impact: Low. Edge administrators see the new page; users notice only if administrators let them request blocked extensions or block extensions they already use.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: The checklist asks administrators to check DiagnosticData, but the controls table has no row for that separate browser policy. | Found: Check Group Policy and MDM for existing DiagnosticData and ExtensionSettings values on Windows devices. | Row 4: Optional diagnostic data and URL data sent by version monitoring | this is not the DiagnosticData browser policy. | Fix: Replace the Before rollout bullet with: "Check Group Policy and MDM for existing ExtensionSettings values on Windows devices."

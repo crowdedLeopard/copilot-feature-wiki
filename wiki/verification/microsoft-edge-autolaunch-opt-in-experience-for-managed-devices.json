@@ -3,7 +3,7 @@
   "roadmapId": 571307,
   "title": "Microsoft Edge: opt-in for launching Edge when Windows starts on managed devices",
   "status": "verified-with-gaps",
-  "date": "2026-12-23",
+  "date": "2026-12-30",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,30 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 40,
-    "confirmed": 40,
+    "claims": 42,
+    "confirmed": 42,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The policy controls, default behaviour and roadmap facts are supported. Add the archived release notes for the version 158 entry and the configuration-and-experimentation documentation for the explanation of staggered feature availability.",
+  "summary": "The policy behaviours, Group Policy route and registry value are supported, and the briefing accurately distinguishes the roadmap target from the controlled rollout. Two supporting references should be added: the archived release notes and Microsoft's explanation of controlled feature rollouts.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
+      "where": "front matter: products; title; Scope",
+      "type": "record",
+      "claim": "This feature belongs to Microsoft Edge.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Edge\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope",
       "type": "record",
       "claim": "Microsoft plans an opt-in experience for users on managed devices to choose whether Edge launches when Windows starts.",
       "status": "supported",
@@ -36,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap names LaunchEdgeOnWindowsStartupEnabled as the administrative policy with opt-in, opt-out and user-choice configurations.",
+      "claim": "The roadmap names LaunchEdgeOnWindowsStartupEnabled with opt-in, opt-out and user-choice configurations.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Administrators can also manage this behavior through the LaunchEdgeOnWindowsStartupEnabled policy with opt-in, opt-out, and user-choice configurations.",
@@ -47,18 +58,18 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: status; What's changing; Governance guidance; Open questions",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap target is December CY2026.",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -80,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -91,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: platforms; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -102,21 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: products; Scope",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Edge.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Edge\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -125,9 +125,20 @@
     },
     {
       "n": 10,
+      "where": "front matter: defaultState; Why it matters; controls[0].note; rationales",
+      "type": "default",
+      "claim": "With the policy unconfigured, automatic launch is user-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/launchedgeonwindowsstartupenabled",
+      "quote": "If you don't configure this policy, Microsoft Edge won't launch automatically when Windows starts by default. Users are periodically shown an opt-in banner to turn it on, and can enable or disable automatic launch anytime from settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "summary; What's changing; Why it matters; Risk assessment; Governance controls",
       "type": "behaviour",
-      "claim": "Enabling the policy makes Edge launch visibly automatically when Windows starts on devices to which it applies.",
+      "claim": "Enabling the policy makes Edge launch visibly automatically when Windows starts on devices receiving it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/launchedgeonwindowsstartupenabled",
       "quote": "If you enable this policy, Microsoft Edge will launch visibly automatically when Windows starts.",
@@ -135,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "summary; What's changing; Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "Disabling the policy prevents Edge from launching visibly automatically when Windows starts.",
+      "claim": "Disabling the policy prevents visible automatic launch when Windows starts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/launchedgeonwindowsstartupenabled",
       "quote": "If you disable this policy, Microsoft Edge will never launch visibly automatically when Windows starts.",
@@ -146,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Why it matters; rationale: risk and impact",
+      "n": 13,
+      "where": "What's changing; Why it matters; rationale: risk; rationale: impact",
       "type": "default",
-      "claim": "With the policy unconfigured, Edge does not launch automatically when Windows starts by default.",
+      "claim": "When the policy is unconfigured, Edge does not automatically launch at Windows startup by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/launchedgeonwindowsstartupenabled",
       "quote": "If you don't configure this policy, Microsoft Edge won't launch automatically when Windows starts by default.",
@@ -157,32 +168,32 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "summary; What's changing; Why it matters; Governance guidance; rationale: impact",
+      "n": 14,
+      "where": "summary; What's changing; Why it matters; Governance guidance; Governance controls; rationales",
       "type": "behaviour",
       "claim": "Users are periodically shown an opt-in banner when the policy is unconfigured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/launchedgeonwindowsstartupenabled",
-      "quote": "Users are periodically shown an opt-in banner to turn it on, and can enable or disable automatic launch anytime from settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Governance guidance; Governance controls; controls[0].note",
-      "type": "behaviour",
-      "claim": "When the policy is unconfigured, users can enable or disable automatic launch at any time from settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/launchedgeonwindowsstartupenabled",
-      "quote": "Users are periodically shown an opt-in banner to turn it on, and can enable or disable automatic launch anytime from settings.",
+      "quote": "Users are periodically shown an opt-in banner to turn it on",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Users can enable or disable automatic launch anytime in settings while the policy is unconfigured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/launchedgeonwindowsstartupenabled",
+      "quote": "If you don't configure this policy, Microsoft Edge won't launch automatically when Windows starts by default. Users are periodically shown an opt-in banner to turn it on, and can enable or disable automatic launch anytime from settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "controls[0].note; What's changing; Risk assessment; Scope; Governance guidance",
       "type": "availability",
-      "claim": "The policy supports Windows from Edge version 153; earlier Edge versions are outside its documented support.",
+      "claim": "The policy supports Windows from Edge version 153, not earlier Edge builds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/launchedgeonwindowsstartupenabled",
       "quote": "Supported versions\n- Windows: ≥ 153",
@@ -190,8 +201,8 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Risk assessment; Scope",
+      "n": 17,
+      "where": "What's changing; Risk assessment; Scope; controls[0].note",
       "type": "availability",
       "claim": "The policy is not supported on macOS.",
       "status": "supported",
@@ -201,8 +212,8 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Risk assessment; Scope",
+      "n": 18,
+      "where": "What's changing; Risk assessment; Scope; controls[0].note",
       "type": "availability",
       "claim": "The policy is not supported on Android.",
       "status": "supported",
@@ -212,8 +223,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Risk assessment; Scope",
+      "n": 19,
+      "where": "What's changing; Risk assessment; Scope; controls[0].note",
       "type": "availability",
       "claim": "The policy is not supported on iOS.",
       "status": "supported",
@@ -223,8 +234,8 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "controls[0].note; Risk assessment; Governance controls",
+      "n": 20,
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
       "type": "behaviour",
       "claim": "The policy can be mandatory.",
       "status": "supported",
@@ -234,8 +245,8 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "controls[0].note; Risk assessment; Governance controls",
+      "n": 21,
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
       "type": "behaviour",
       "claim": "The policy cannot be recommended.",
       "status": "supported",
@@ -245,21 +256,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Mandatory Edge policies override user preferences and prevent users from changing the policy settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
-      "quote": "Mandatory policies override user preferences and prevent the user from changing the policy settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 22,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The policy does not support dynamic policy refresh.",
+      "claim": "The policy does not support dynamic refresh.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/launchedgeonwindowsstartupenabled",
       "quote": "Dynamic Policy Refresh: No - Requires browser restart",
@@ -268,9 +268,9 @@
     },
     {
       "n": 23,
-      "where": "controls[0].note; Risk assessment; Scope; Governance guidance",
+      "where": "controls[0].note; Risk assessment; Scope; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "A browser restart is required for the policy to take effect.",
+      "claim": "Applying a policy change requires a browser restart.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/launchedgeonwindowsstartupenabled",
       "quote": "Dynamic Policy Refresh: No - Requires browser restart",
@@ -303,73 +303,40 @@
       "n": 26,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The Group Policy route is Computer Configuration > Policies > Administrative Templates > Microsoft Edge > Launch Microsoft Edge on Windows startup.",
+      "claim": "The Group Policy Editor route is Computer Configuration > Policies > Administrative Templates > Microsoft Edge > Launch Microsoft Edge on Windows startup.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
-      "quote": "To configure a mandatory policy, open the Group Policy Editor and go to (Computer Configuration or User Configuration) > Policies > Administrative Templates > Microsoft Edge.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/launchedgeonwindowsstartupenabled",
+      "quote": "GP name: Launch Microsoft Edge on Windows startup\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[0].api; Governance guidance; Governance controls",
+      "where": "controls[0].api; Governance controls table; Governance guidance: At rollout",
       "type": "command",
-      "claim": "The policy registry setting is SOFTWARE\\Policies\\Microsoft\\Edge, value LaunchEdgeOnWindowsStartupEnabled, type REG_DWORD.",
+      "claim": "The registry representation is SOFTWARE\\Policies\\Microsoft\\Edge, value LaunchEdgeOnWindowsStartupEnabled, type REG_DWORD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/launchedgeonwindowsstartupenabled",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nPath (Recommended): N/A\nValue name: LaunchEdgeOnWindowsStartupEnabled\nValue type: REG\\_DWORD",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: LaunchEdgeOnWindowsStartupEnabled\nValue type: REG_DWORD",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "front matter: defaultState; rationale: risk and impact",
-      "type": "default",
-      "claim": "The default state is user-opt-in: without an administrator configuring the policy, users choose whether to enable automatic launch.",
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Mandatory Edge policies override user preferences and prevent users from changing the policy settings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/launchedgeonwindowsstartupenabled",
-      "quote": "If you don't configure this policy, Microsoft Edge won't launch automatically when Windows starts by default. Users are periodically shown an opt-in banner to turn it on, and can enable or disable automatic launch anytime from settings.",
+      "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
+      "quote": "Mandatory policies override user preferences and prevent the user from changing the policy settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a licence requirement for this autolaunch feature, so its licensing model is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: LaunchEdgeOnWindowsStartupEnabled license price; Edge for Business FAQ license requirements. Read the policy, Edge for Business, and Edge frequently asked questions pages; none names a licence covering this feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has not published a price for this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: LaunchEdgeOnWindowsStartupEnabled license price; Edge autolaunch pricing meter. Read the policy, Edge for Business and Edge FAQ pages and the roadmap record; no autolaunch price was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a meter for this feature; the stated indirect costs are the wiki's assessment.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge LaunchEdgeOnWindowsStartupEnabled autolaunch license pricing meter. Read the policy, Edge for Business and Edge FAQ pages and roadmap record; no meter for autolaunch was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing: Stable release notes / version 156 / date",
-      "type": "date",
-      "claim": "The Stable release notes list the feature in version 156 dated 22 October 2026.",
+      "where": "What's changing: Stable release notes",
+      "type": "availability",
+      "claim": "The Stable release notes list the autolaunch opt-in feature under version 156.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
       "quote": "Version 156.0.4314.42: October 22, 2026 (Stable) - Main Release\nAutolaunch opt-in experience for managed devices",
@@ -377,32 +344,54 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "What's changing: Stable release notes / version 158 / date",
+      "n": 30,
+      "where": "What's changing: version 156 date",
       "type": "date",
-      "claim": "The Stable release notes list the feature in version 158 dated 19 November 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 158.0.4370.33: November 19, 2026 (Stable) - Main Release\nAutolaunch opt-in experience for managed devices",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel to sources with the title 'Archived release notes for Microsoft Edge Stable Channel'; that page contains the version 158 entry."
-    },
-    {
-      "n": 34,
-      "where": "What's changing; Why it matters; Risk assessment; Scope",
-      "type": "behaviour",
-      "claim": "The release notes describe this feature as a controlled rollout and tell users who do not see it to check back.",
+      "claim": "The version 156 Stable main release is dated 22 October 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
-      "quote": "Note: This is a controlled feature rollout. If you don't see this change, check back as we continue the rollout.",
+      "quote": "Version 156.0.4314.42: October 22, 2026 (Stable) - Main Release",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 31,
+      "where": "What's changing: Stable release notes",
+      "type": "availability",
+      "claim": "The Stable release notes also list the autolaunch opt-in feature under version 158.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Version 158.0.4370.33: November 19, 2026 (Stable) - Main Release\nAutolaunch opt-in experience for managed devices",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel to sources with the title 'Archived release notes for Microsoft Edge Stable Channel'; it contains the version 158 entry."
+    },
+    {
+      "n": 32,
+      "where": "What's changing: version 158 date",
+      "type": "date",
+      "claim": "The version 158 Stable main release is dated 19 November 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Version 158.0.4370.33: November 19, 2026 (Stable) - Main Release",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; Open questions",
+      "type": "behaviour",
+      "claim": "The autolaunch feature is marked as a controlled feature rollout in the release notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
+      "quote": "Autolaunch opt-in experience for managed devices\nNote: This is a controlled feature rollout. If you don't see this change, check back as we continue the rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Users on the same Edge version may not receive the banner on the same day because feature availability is controlled separately.",
+      "claim": "Users on the same Edge version may not receive the feature on the same day because rollout is controlled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/edge-configuration-and-experiments",
       "quote": "Controlled Feature Rollout (CFR) is a procedure for slowly increasing the size of the user group that receives a feature. By distributing a new feature to a randomly selected subset of the user population",
@@ -410,21 +399,54 @@
       "fix": "Add https://learn.microsoft.com/deployedge/edge-configuration-and-experiments to sources with the title 'Microsoft Edge configurations and experimentation' to support the explanation of staggered feature availability."
     },
     {
-      "n": 36,
+      "n": 35,
       "where": "Why it matters; Scope; Open questions",
       "type": "absence",
-      "claim": "No fixed date is documented for when the controlled feature rollout reaches any particular tenant or all tenants.",
+      "claim": "No fixed rollout date for an individual tenant is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Edge autolaunch opt-in banner frequency; Edge controlled feature rollout same version users. Read current Stable notes, archived version 158 notes, the policy and the configurations excerpt; none states a tenant-specific or completion date.",
+      "quote": "Searched: 'Autolaunch opt-in rollout complete'; opened Stable release notes, archived Stable release notes (version 158), and the policy reference. The entries describe a controlled rollout without an individual tenant date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "No licence covering this feature is published, so the licensing model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge for Business license free'; 'Autolaunch opt-in license price meter'. Opened the policy reference and Microsoft Edge for Business overview; checked the roadmap. No feature entitlement or general required browser licence was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no meter for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge autolaunch managed devices LaunchEdgeOnWindowsStartupEnabled licensing price meter'; 'Autolaunch opt-in license price meter'. Opened the policy reference and Edge for Business overview; neither they nor the roadmap names a meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has published no price for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Autolaunch opt-in license price meter'; 'Microsoft Edge for Business license free'. Opened the policy reference and Edge for Business overview, and checked the roadmap; no price for autolaunch was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The cited description and policy page describe a launch setting rather than a new data-access capability.",
+      "claim": "The roadmap and policy reference describe a launch setting rather than a new data-access capability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/launchedgeonwindowsstartupenabled",
       "quote": "Setting the policy lets you control whether Microsoft Edge automatically launches visibly when Windows starts.",
@@ -432,10 +454,21 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 40,
+      "where": "Governance controls: closing paragraph",
+      "type": "absence",
+      "claim": "The policy page documents no separate admin-centre switch for this item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'LaunchEdgeOnWindowsStartupEnabled Microsoft Edge management service admin center configure policy'. Read the full policy page and Windows configuration guide. They document the named policy, not a separate feature switch in an admin centre.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "For the unconfigured policy, its page describes the opt-in banner and user settings as the sources of the automatic-launch decision.",
+      "claim": "For the unconfigured policy, the policy page describes only a user's banner opt-in and settings choice as auto-launch decisions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/launchedgeonwindowsstartupenabled",
       "quote": "If you don't configure this policy, Microsoft Edge won't launch automatically when Windows starts by default. Users are periodically shown an opt-in banner to turn it on, and can enable or disable automatic launch anytime from settings.",
@@ -443,30 +476,19 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Governance controls: closing paragraphs",
-      "type": "absence",
-      "claim": "The policy page documents this policy through Group Policy and registry settings, not a separate feature-specific admin-centre switch.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: LaunchEdgeOnWindowsStartupEnabled Microsoft Edge management service admin center configure policy. Read the entire policy page and configuration search excerpts: the feature-specific page gives Group Policy and registry settings, not a separate switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
+      "n": 42,
       "where": "Open questions: banner frequency",
       "type": "absence",
-      "claim": "The policy page says the banner is shown periodically without specifying a frequency.",
+      "claim": "The policy page gives no banner frequency beyond 'periodically'.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge LaunchEdgeOnWindowsStartupEnabled autolaunch opt-in banner frequency. Read the entire policy page and release-note passages; the policy says 'periodically' and gives no interval.",
+      "quote": "Searched: 'LaunchEdgeOnWindowsStartupEnabled banner frequency'. Read the entire policy reference; it says 'Users are periodically shown an opt-in banner to turn it on' and gives no interval.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-23T03:35:05.418Z",
+    "at": "2026-12-30T09:07:13.059Z",
     "summary": {
       "links": 4,
       "unreachable": 0,
@@ -579,6 +601,12 @@
     },
     {
       "date": "2026-12-19",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-23",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"
