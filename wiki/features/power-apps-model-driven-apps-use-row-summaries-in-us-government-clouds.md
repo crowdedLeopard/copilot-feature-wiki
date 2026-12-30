@@ -49,6 +49,12 @@ sources:
   - title: "Environment Management Settings - List Environment Management Settings"
     url: "https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/list-environment-management-settings"
     kind: "docs"
+  - title: "Tutorial: Create, update, and list Environment Management Settings"
+    url: "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-environmentmanagement-settings"
+    kind: "learn"
+  - title: "Data Grid modern control in canvas apps"
+    url: "https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-data-grid"
+    kind: "learn"
   - title: "Whether row summaries are available in an environment (Power Platform admin center)"
     url: "https://learn.microsoft.com/power-apps/user/record-summaries#admin-control"
     kind: "learn"
@@ -68,7 +74,7 @@ controls:
       kind: "power-platform-api"
       call: "PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01"
       docs: "https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings"
-    note: "The request body sets powerApps_EnableFormInsights, the shared AI insight cards setting. Covers main forms and view pages."
+    note: "Power Platform API (preview). The request body sets powerApps_EnableFormInsights, the shared AI insight cards setting. Covers main forms and view pages."
   - governs: "Summary prompt and whether a table shows its custom row summary"
     scope: "maker"
     ui:
@@ -79,8 +85,8 @@ controls:
     note: "Maker-side; applies to all main forms and views for the table. Hides only custom summaries from this experience, not Microsoft-provided or other-app summaries."
 confidence: "medium"
 created: "2026-11-14"
-updated: "2026-12-12"
-roadmapModified: "2026-12-11T23:02:19"
+updated: "2026-12-30"
+roadmapModified: "2026-12-29T23:57:56"
 changes:
   - date: "2026-11-14"
     note: "New briefing from roadmap item 576279 with Learn admin control details."
@@ -114,28 +120,32 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
-version: 7
+  - date: "2026-12-30"
+    note: "Corrected after the check: added the FAQ's per-form wording and both pages' formula-column limits, marked the settings API as preview, gave the full admin path, removed two credit checklist items, and set the release channel to Weekly (2701.2)."
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+version: 8
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-23"
-  version: 7
+  status: "verified"
+  date: "2026-12-30"
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 69
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "ac29d6aafa33d72b2b249569cd2ea7d7"
+  hash: "3c0396374e8d9c0d1ee2ca185b88e826"
 ---
 
 ## What's changing
 
 Microsoft plans to bring row summaries, AI-generated overviews of a record in a model-driven app, to GCC and GCC High. The roadmap item says this brings the row summary experience available to commercial customers to supported government environments while meeting their applicable compliance and data-boundary requirements, and that admins and makers enable and configure row summaries for users.
 
-In the commercial service, Microsoft Learn describes summaries in an **Insights** bar at the top of main forms and through an inline **Summary** action on view pages, which opens the summary in a pop-up. Users can copy a summary, rate it with thumbs up or down and, on forms, refresh it. Makers write a prompt per table naming the columns to include; once applied, the summary covers all main forms and views for that table. Microsoft Learn does not yet describe the government release separately, so what follows about GCC and GCC High rests on the roadmap item and the commercial documentation.
+In the commercial service, Microsoft Learn describes summaries in an **Insights** bar at the top of main forms and through an inline **Summary** action on view pages, which opens the summary in a pop-up. Users can copy a summary, rate it with thumbs up or down and, on forms, refresh it. Makers write a prompt per table naming the columns to include; once applied, the summary covers all main forms and views for that table. The FAQ instead describes makers configuring and hiding summaries per form; the configuration page describes table-wide scope. Microsoft Learn does not yet describe the government release separately, so what follows about GCC and GCC High rests on the roadmap item and the commercial documentation.
 
-The roadmap item is In development, with general availability targeted for January CY2027. Its availability table lists the release channel as Not applicable.
+The roadmap item is In development, with general availability targeted for January CY2027. Its availability table lists the release channel as Weekly and the version as 2701.2.
 
 ## Why it matters
 
@@ -158,7 +168,7 @@ Microsoft has not stated what happens on arrival in GCC and GCC High. For the co
 - The FAQ describes the feature as reading the data on the current record and generating a short, natural-language summary, and advises reviewing the record's fields before making important decisions.
 
 **Change & support**
-- The FAQ lists limits: no calculations, no relative dates, formula columns not included, no metadata such as who created the record. Expect support questions when a summary omits or misstates a value.
+- The FAQ lists limits: no calculations, no relative dates, the FAQ says formula columns are not included, while the configuration page says formula and calculated column values might not be reflected accurately, no metadata such as who created the record. Expect support questions when a summary omits or misstates a value.
 - Row summaries aren't available for Case, Lead and Opportunity, which have their own Dynamics 365 summaries with separate controls.
 
 ## Cost and licensing
@@ -183,9 +193,8 @@ Microsoft has not stated what happens on arrival in GCC and GCC High. For the co
 
 ### Before rollout
 - Decide with your compliance lead whether the roadmap's statement on compliance and data-boundary requirements is enough for your authorisation, or whether you need Microsoft documentation for GCC and GCC High first.
-- Check the Row summaries setting for each GCC or GCC High environment in Power Platform admin center > Copilot > Settings > Power Apps > Summary, and set it to off where summaries are not yet approved.
+- Check the Row summaries setting for each GCC or GCC High environment in Power Platform admin center > Copilot > Settings > Power Apps > Summary > Row summaries > environment > Edit setting, and set it to off where summaries are not yet approved.
 - List the tables that hold sensitive columns and agree which may carry a summary.
-- Confirm whether each target environment has AI Builder credits or Copilot Credits available, since summary prompts run on AI Builder.
 
 ### At rollout
 - Turn on Row summaries for one pilot environment (Copilot > Settings > Power Apps > Summary > Row summaries > environment > Edit setting).
@@ -194,7 +203,6 @@ Microsoft has not stated what happens on arrival in GCC and GCC High. For the co
 - Move approved summaries between environments in a solution as AI Skill Config rows rather than re-creating them.
 
 ### After rollout
-- Monitor AI Builder credit and Copilot Credit consumption for the pilot environment each month.
 - Turn off **Show row summary** for any table whose summary shows more than intended.
 - Revisit prompts when columns or security roles change.
 
@@ -205,7 +213,7 @@ Microsoft has not stated what happens on arrival in GCC and GCC High. For the co
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether row summaries are available in an environment</strong><br><small>Environment</small><br><small class="controls__note">The request body sets powerApps_EnableFormInsights, the shared AI insight cards setting. Covers main forms and view pages.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Power Apps › Summary › Row summaries › environment › Edit setting <a href="https://learn.microsoft.com/power-apps/user/record-summaries#admin-control" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether row summaries are available in an environment</strong><br><small>Environment</small><br><small class="controls__note">Power Platform API (preview). The request body sets powerApps_EnableFormInsights, the shared AI insight cards setting. Covers main forms and view pages.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Power Apps › Summary › Row summaries › environment › Edit setting <a href="https://learn.microsoft.com/power-apps/user/record-summaries#admin-control" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Summary prompt and whether a table shows its custom row summary</strong><br><small>Maker</small><br><small class="controls__note">Maker-side; applies to all main forms and views for the table. Hides only custom summaries from this experience, not Microsoft-provided or other-app summaries.</small></td><td data-label="Admin UI"><strong>Power Apps (maker)</strong><br>Tables › table › Customizations › Row summary › Show row summary <a href="https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -226,15 +234,4 @@ Microsoft calls the Copilot settings location the primary environment-level cont
 risk: Medium. Summaries send record data to a generative AI model in regulated clouds, and commercial documentation lists the environment setting as On by default, so maker prompts decide what is exposed.
 cost: Variable. Row summaries rely on AI Builder, which in Power Apps consumes AI Builder credits or Copilot Credits; users also need a Power Apps premium or Dynamics 365 enterprise or premium licence.
 impact: Medium. Users of model-driven apps see summaries on main forms and views of the tables makers configure.
--->
-
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters; controls[1].note; rationale: impact / behaviour: Applying a table's summary applies it to all main forms and views for that table. | Found: When you configure the row summary, it applies to all views and main forms for the table. | Fix: After the table-wide scope sentence in What's changing, add: 'The FAQ instead describes makers configuring and hiding summaries per form; the configuration page describes table-wide scope.' Both https://learn.microsoft.com/power-apps/maker/common/faq-record-summaries and https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary are already cited. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary
-- [supported, minor] Risk assessment: Change & support / behaviour: The FAQ says formula columns are not included in summaries. | Found: Columns calculated by using a formula aren't included in the summary. | Fix: Replace 'formula columns not included' with 'the FAQ says formula columns are not included, while the configuration page says formula and calculated column values might not be reflected accurately'. Both https://learn.microsoft.com/power-apps/maker/common/faq-record-summaries and https://learn.microsoft.com/power-apps/maker/data-platform/configure-form-row-summary are already cited. | Source: https://learn.microsoft.com/power-apps/maker/common/faq-record-summaries
-- [supported, minor] controls[0].api; Governance controls table / command: The update operation is PATCH /environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01. | Found: Update fields on the environment management setting. PATCH https://api.powerplatform.com/environmentmanagement/environments/{environmentId}/settings?api-version=2024-10-01 | Fix: Keep the call unchanged; the pre-check did not recognize the documented URL. Add 'Power Platform API (preview).' to controls[0].note and the rendered note, and cite https://learn.microsoft.com/power-platform/admin/programmability-tutorial-environmentmanagement-settings, which explicitly describes the API as preview. | Source: https://learn.microsoft.com/rest/api/power-platform/environmentmanagement/environment-management-settings/update-environment-management-settings
-- [supported, minor] controls[0].note; Governance controls table / command: The request-body property powerApps_EnableFormInsights represents the shared AI insight cards setting. | Found: The canvas grid also checks the shared AI insight cards (EnableFormInsights) setting and whether AI prompts are enabled. | Fix: Keep the property name and add https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-data-grid to sources. It links EnableFormInsights to AI insight cards; the already-cited 2024-10-01 List Environment Management Settings reference lists powerApps_EnableFormInsights as a boolean. | Source: https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-data-grid
-- [supported, minor] Governance guidance: Before rollout / admin-path: The pre-rollout instruction reaches the Row summaries control through Copilot > Settings > Power Apps > Summary. | Found: Under Power Apps, locate Row summaries in the Summary section. Select the environment, and then select Edit setting. | Fix: Replace the path in that bullet with 'Power Platform admin center > Copilot > Settings > Power Apps > Summary > Row summaries > environment > Edit setting'. The printed path reaches the correct section but stops before the setting and edit action. | Source: https://learn.microsoft.com/power-apps/user/record-summaries#admin-control
-- [contradicted, minor] Governance guidance: Before rollout, After rollout; Governance controls / consistency: The checklist's credit-availability and credit-consumption checks have corresponding rows in the controls table. | Found: Confirm whether each target environment has AI Builder credits or Copilot Credits available ... Monitor AI Builder credit and Copilot Credit consumption ... The table covers only environment availability and maker summary configuration. | Fix: Remove the Before rollout bullet 'Confirm whether each target environment has AI Builder credits or Copilot Credits available, since summary prompts run on AI Builder' and the After rollout bullet 'Monitor AI Builder credit and Copilot Credit consumption for the pilot environment each month'. These checklist controls have no table rows; do not add rows in this correction.
 -->

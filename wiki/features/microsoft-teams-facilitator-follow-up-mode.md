@@ -103,15 +103,17 @@ changes:
     note: "Roadmap record now targets April CY2027 for both preview and release, matching MC1574663's revised rollout; text updated to the new dates."
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 74
+  claims: 86
+  confirmed: 85
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -220,9 +222,9 @@ cost: Low. Learn says Facilitator is included with a Microsoft Copilot licence, 
 impact: Medium. Copilot-licensed users in meetings where Facilitator is enabled notice the change, and everyone in those meeting chats sees Facilitator's replies.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Governance guidance: After rollout / record: The final checklist describes General Availability in late April 2027 as a settled milestone. | Found: General Availability (Worldwide): We will begin rolling out mid-April 2027 (previously late January) and expect to complete by late April 2027 (previously late January). | Fix: Replace the final checklist bullet with: 'Recheck the Facilitator setup page on Learn for a follow-up mode setting after General Availability rollout, which MC1574663 currently expects to complete by late April 2027.'
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: Impact is medium even though the verified change alters default conversational behaviour without administrator action. | Found: impact: "medium"; defaultState: "on". 'If nobody acts, follow-up mode reaches those users during the rollout.' The assessment scale assigns high to 'a change to default behaviour'. | Fix: Set impact to 'high' and replace the impact rationale with: 'High. This changes default conversational behaviour for Copilot-licensed users in meetings where Facilitator is enabled, and everyone in those meeting chats sees Facilitator's replies.'
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: Impact is medium despite the verified change to default conversational behaviour. | Found: impact: "medium"; defaultState: "on". 'If nobody acts, follow-up mode reaches those users during the rollout.' The assessment scale assigns high to 'a change to default behaviour'. | Fix: Set impact to 'high' and replace the impact rationale with: 'High. This changes default conversational behaviour for Copilot-licensed users in meetings where Facilitator is enabled, and everyone in those meeting chats sees Facilitator's replies.'
 -->

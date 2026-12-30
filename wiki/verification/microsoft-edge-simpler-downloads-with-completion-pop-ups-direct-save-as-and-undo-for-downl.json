@@ -1,0 +1,703 @@
+{
+  "slug": "microsoft-edge-simpler-downloads-with-completion-pop-ups-direct-save-as-and-undo-for-downl",
+  "roadmapId": 582961,
+  "title": "Microsoft Edge: download completion pop-up, direct Save As dialog and Undo for removed downloads",
+  "status": "held",
+  "date": "2026-12-30",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-30",
+    "reasons": [
+      "1 blocking finding (claim 50)"
+    ]
+  },
+  "counts": {
+    "claims": 50,
+    "confirmed": 49,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The roadmap facts and existing Edge policy paths and registry settings check out. The rollout checklist nevertheless says users with the save-location policy enabled will see the change first; Microsoft has not documented that rollout priority. Remove that assertion rather than treating an existing policy as evidence of deployment order.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Microsoft plans to update the downloads experience in Edge on Windows and macOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge is updating the downloads experience on Windows and macOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; Scope",
+      "type": "record",
+      "claim": "When Ask where to save each file before downloading is on, Edge will open the system Save As dialog directly.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When \"Ask where to save each file before downloading\" is turned on, Edge will open the system Save As dialog directly",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Why it matters; Risk assessment",
+      "type": "record",
+      "claim": "The direct Save As dialog replaces an intermediate choice between Open, Save as and Save.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "instead of first asking users whether to ‘Open', 'Save as', or 'Save’.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Edge can already show a pop-up when a download starts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Today, Edge can show a pop-up when a download starts, but it doesn’t show one when downloads finish.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "The update adds a pop-up that briefly opens the Downloads menu when downloads finish.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This update adds a pop-up that briefly opens the Downloads menu when downloads finish.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The existing download-start pop-up remains available.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The existing start pop-up remains available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; controls[1].note; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Users can turn the start and completion pop-ups on or off independently in Settings > Downloads.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In Settings > Downloads, users can turn either pop-up on or off independently.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Users will be able to undo removing an item from the downloads list.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now ‘undo' removing an item from the downloads list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Risk assessment; controls[3].note; rationale: risk",
+      "type": "record",
+      "claim": "Existing download policies continue to apply.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Existing download policies continue to apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the completion pop-up is on or off by default.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge release notes completion pop-up direct Save As Undo downloads January 2027 default rollout version'; read roadmap; searched Edge Beta and Stable release notes for download, pop-up, Save As and Undo. No completion-pop-up default found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this specific three-part downloads change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge downloads completion pop-up direct Save As Undo 582961 policy default licensing'; read policy references and searched Beta/Stable release notes for download, Save As and Undo. No feature-specific Learn description found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that users must opt in to these three changes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge release notes completion pop-up direct Save As Undo downloads January 2027 default rollout version'; read roadmap and searched Beta/Stable release notes. No opt-in requirement for these changes found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap description names no new data that Edge reads or sends.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge is updating the downloads experience on Windows and macOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes a changed prompt, a completion pop-up and Undo, rather than a new autonomous file operation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Edge will open the system Save As dialog directly ... This update adds a pop-up that briefly opens the Downloads menu ... Users can now ‘undo' removing an item from the downloads list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Group Policy exposes Ask where to save downloaded files under Administrative Templates > Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/promptfordownloadlocation",
+      "quote": "GP name: Ask where to save downloaded files\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "PromptForDownloadLocation is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/promptfordownloadlocation",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: PromptForDownloadLocation\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note",
+      "type": "availability",
+      "claim": "PromptForDownloadLocation is an existing policy supported on Windows and macOS 77 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/promptfordownloadlocation",
+      "quote": "Supported versions\n- Windows: ≥ 77\n- macOS: ≥ 77",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].governs; Governance controls",
+      "type": "behaviour",
+      "claim": "Enabling PromptForDownloadLocation asks users where to save each file before downloading it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/promptfordownloadlocation",
+      "quote": "If you enable this policy, the user is asked where to save each file before downloading",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "When PromptForDownloadLocation is not configured, files are saved automatically to the default location without asking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/promptfordownloadlocation",
+      "quote": "if you don't configure it, files are saved automatically to the default location, without asking the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Users can change the save-location prompting setting when PromptForDownloadLocation is not configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/promptfordownloadlocation",
+      "quote": "If you don't configure this policy, the user can change this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly described how PromptForDownloadLocation triggers the new direct Save As dialog.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge PromptForDownloadLocation direct Save As dialog AllowDeletingBrowserHistory Undo downloads list' and '\"PromptForDownloadLocation\" \"Save As\"'; read PromptForDownloadLocation and roadmap. Neither explicitly connects the policy to the new dialog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Group Policy exposes Enable deleting browser and download history under Administrative Templates > Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowdeletingbrowserhistory",
+      "quote": "GP name: Enable deleting browser and download history\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "AllowDeletingBrowserHistory is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowdeletingbrowserhistory",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: AllowDeletingBrowserHistory\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].governs; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling AllowDeletingBrowserHistory prevents users from deleting browsing and download history through the browser setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowdeletingbrowserhistory",
+      "quote": "Enables deleting browser history and download history and prevents users from changing this setting. ... If you disable this policy, users can't delete browsing and download history.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling AllowDeletingBrowserHistory disables history sync.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowdeletingbrowserhistory",
+      "quote": "Disabling this policy disables history sync and open tab sync.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling AllowDeletingBrowserHistory disables open tab sync.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowdeletingbrowserhistory",
+      "quote": "Disabling this policy disables history sync and open tab sync.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented the specific interaction between downloads-list removal or its new Undo action and AllowDeletingBrowserHistory.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge PromptForDownloadLocation direct Save As dialog AllowDeletingBrowserHistory Undo downloads list' and '\"AllowDeletingBrowserHistory\" \"remove\" \"downloads\"'; read policy and roadmap, searched Beta/Stable notes. No specific removal/Undo interaction stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Group Policy exposes Allow download restrictions under Administrative Templates > Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/downloadrestrictions",
+      "quote": "GP name: Allow download restrictions\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "DownloadRestrictions is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/downloadrestrictions",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: DownloadRestrictions\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[3].governs; Risk assessment",
+      "type": "behaviour",
+      "claim": "DownloadRestrictions configures types of downloads that Edge blocks without letting users override the decision.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/downloadrestrictions",
+      "quote": "Configures the type of downloads that Microsoft Edge completely blocks, without letting users override the security decision.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "DownloadRestrictions can block downloads according to SmartScreen warnings and dangerous file types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/downloadrestrictions",
+      "quote": "Set 'BlockDangerousDownloads' to allow all downloads except for those that carry Microsoft Defender SmartScreen warnings of known dangerous downloads or that have dangerous file type extensions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls: macOS",
+      "type": "command",
+      "claim": "On macOS, PromptForDownloadLocation is configured using its documented preference key.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/promptfordownloadlocation",
+      "quote": "Mac information and settings\n- Preference Key name: PromptForDownloadLocation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls: macOS",
+      "type": "command",
+      "claim": "On macOS, AllowDeletingBrowserHistory is configured using its documented preference key.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowdeletingbrowserhistory",
+      "quote": "Mac information and settings\n- Preference Key name: AllowDeletingBrowserHistory",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls: macOS",
+      "type": "command",
+      "claim": "On macOS, DownloadRestrictions is configured using its documented preference key.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/downloadrestrictions",
+      "quote": "Mac information and settings\n- Preference Key name: DownloadRestrictions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1]; Risk assessment; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "No admin UI or policy automation for the download-start and completion pop-ups is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge download start completion pop-up show downloads menu automatically policy'; searched full Edge policy index for download, popup, pop-up, flyout, Undo and Save As. Results cover toolbar pinning and website popups, not these download pop-ups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a licensing entitlement specific to this downloads change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge for Business licensing browser free no additional cost download features' and '\"Microsoft Edge\" \"license\" \"free\" browser'; read Edge for Business and enterprise FAQ. No applicable feature licence or product-plan requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The cited Microsoft Edge for Business page names no licence requirement for this downloads change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-for-business",
+      "quote": "Microsoft Edge for Business is enabled by logging into the browser using your Microsoft Entra ID (formerly Azure Active Directory) account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap record does not mention a licence requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge is updating the downloads experience on Windows and macOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap record describes no meter for this change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge is updating the downloads experience on Windows and macOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Rollout; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published which Edge version contains this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge release notes completion pop-up direct Save As Undo downloads January 2027 default rollout version'; read roadmap and searched Beta/Stable release notes for download, Save As, Undo and 582961. No version assigned to this change found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Rollout; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published rollout mechanics or platform sequencing for this specific change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge release notes completion pop-up direct Save As Undo downloads January 2027 default rollout version'; read roadmap, searched Beta/Stable notes. General Edge schedules do not establish this feature's rollout mechanics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Open questions",
+      "type": "admin-path",
+      "claim": "Microsoft's troubleshooting page lists Ask me what to do with each download at edge://settings/downloads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoft-edge/development/download-failures",
+      "quote": "Go to edge://settings/downloads.\nTurn off Ask me what to do with each download to determine whether the prompt behavior causes the failure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The Downloads menu shows previous downloads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/legal/microsoft-edge/privacy#downloads",
+      "quote": "To view the history of your previous downloads: ... Settings and more ... > Downloads ... In the Downloads popup, optionally select More options ... > Open downloads page.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/legal/microsoft-edge/privacy#downloads to sources for the statement that the Downloads menu lists finished files."
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: Before rollout, first bullet",
+      "type": "availability",
+      "claim": "Users for whom PromptForDownloadLocation is enabled will be the first to see the direct Save As dialog.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge release notes completion pop-up direct Save As Undo downloads January 2027 default rollout version'; read roadmap and PromptForDownloadLocation; searched Beta/Stable notes. No source states these users receive the feature before other users.",
+      "severity": "blocker",
+      "fix": "Replace the first Before rollout bullet with: 'Check whether the Ask where to save downloaded files policy (PromptForDownloadLocation) is enabled for any users.' The policy documents save-location prompting, not priority in this feature's rollout."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-30T01:50:57.553Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582961",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/promptfordownloadlocation",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowdeletingbrowserhistory",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/downloadrestrictions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-for-business",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/microsoft-edge/development/download-failures",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users are asked where to save each file before downloading",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/promptfordownloadlocation",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Ask where to save downloaded files"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users are asked where to save each file before downloading",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/promptfordownloadlocation",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can delete browsing and download history",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowdeletingbrowserhistory",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Enable deleting browser and download history"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can delete browsing and download history",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/allowdeletingbrowserhistory",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which downloads Edge blocks without letting users override",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/downloadrestrictions",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Allow download restrictions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which downloads Edge blocks without letting users override",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/downloadrestrictions",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -118,15 +118,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -230,8 +232,8 @@ cost: Low. Microsoft's Teams AI overview lists the Copilot Chat app among featur
 impact: High. Copilot Chat is pinned by default in Microsoft 365 apps and now appears where most users spend their day: Teams chats, channels, calls and meetings.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].governs; Governance guidance; Governance controls / applicability: The Copilot Chat usage report shows use in Teams by users without a Microsoft Copilot licence. | Found: The report currently supports only users without a Microsoft Copilot license who interact with Copilot Chat in Teams, Outlook, m365.cloud.microsoft/chat, Microsoft Copilot (app), Microsoft Edge, Word, Excel, PowerPoint, and OneNote. | Fix: Keep the control and path. Add to its note: 'The usage report page says it currently supports only users without a Microsoft Copilot licence; the Copilot overview describes the report as applying to all licences.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview alongside the report source. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage
+- [supported, minor] controls[2].governs; Governance guidance; Governance controls / applicability: The Copilot Chat usage report supports monitoring Teams use by users without a Microsoft Copilot licence. | Found: The report currently supports only users without a Microsoft Copilot license who interact with Copilot Chat in Teams, Outlook, m365.cloud.microsoft/chat, Microsoft Copilot (app), Microsoft Edge, Word, Excel, PowerPoint, and OneNote. | Fix: Keep the control and path. Add to its note: 'The usage report page says it currently supports only users without a Microsoft Copilot licence; the Copilot overview describes the report as applying to all licences.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview, whose usage-report section says 'applies to all licenses'. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage
 -->

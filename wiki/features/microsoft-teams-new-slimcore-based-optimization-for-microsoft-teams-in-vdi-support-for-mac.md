@@ -84,10 +84,12 @@ changes:
     note: "Corrected: Scope now says Learn documents Mac support for Omnissa in public preview (Horizon Client 2609.1); removed an unsupported autonomy statement; clarified the Settings > About path."
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -194,8 +196,8 @@ cost: Low. The Teams service description makes all supported plans eligible for 
 impact: Medium. Users who open Teams in a Citrix, Azure Virtual Desktop or Windows 365 desktop from a Mac notice a different media stack, new features and some unsupported ones.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control the governance checklist tells readers to configure or check is represented in the controls table. | Found: Checklist: "allow the Mac endpoints UDP and TCP access", "Deploy the Citrix plugin", "Watch the VDI optimisation failure errors". The table contains only VDI2Optimization, VDI policy assignment and DisableCallsAndMeetings. | Fix: The network allow-list, Citrix plugin-deployment and optimisation-monitoring checklist steps have no corresponding controls-table rows. Keep those existing instructions as operational guidance outside the governance checklist; retain the policy-setting and policy-assignment checklist steps. Do not add rows.
+- [contradicted, minor] Governance guidance; Governance controls / consistency: Every control the governance checklist tells readers to configure or check is represented in the controls table. | Found: Checklist: "allow the Mac endpoints UDP and TCP access", "Deploy the Citrix plugin", "Watch the VDI optimisation failure errors". The table contains only VDI2Optimization, VDI policy assignment and DisableCallsAndMeetings. | Fix: The network allow-list, Citrix plugin-deployment and optimisation-monitoring checklist instructions have no corresponding controls-table rows. Keep those existing instructions as operational guidance outside the governance checklist; retain the policy-setting and policy-assignment checklist steps. Do not add rows.
 -->

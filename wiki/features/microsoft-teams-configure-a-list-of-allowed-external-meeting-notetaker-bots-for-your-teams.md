@@ -113,15 +113,17 @@ changes:
     note: "Corrected after verification: Learn documents an empty allowlist by default for new meeting policies; the summary, risk rationale and open question now say only that rollout behaviour for existing policies is not stated."
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
 version: 10
 verification:
   status: "verified"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 10
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0

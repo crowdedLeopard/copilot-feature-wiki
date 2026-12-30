@@ -2,27 +2,33 @@
   "slug": "microsoft-teams-scoped-search-for-sharepoint-app-in-teams-viva-connections",
   "roadmapId": 562015,
   "title": "Microsoft Teams: search inside the SharePoint app (Viva Connections) is scoped to SharePoint",
-  "status": "verified-with-gaps",
-  "date": "2026-12-22",
+  "status": "held",
+  "date": "2026-12-30",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 46,
-    "confirmed": 45,
-    "unconfirmed": 1,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 1,
-    "minor": 1
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-30",
+    "reasons": [
+      "1 blocking finding (claim 45)"
+    ]
   },
-  "summary": "The briefing passes: its rollout facts, default state, licensing prerequisites and app controls are supported. The claim that search previously returned general Teams results remains unconfirmed, and the checklist's user-availability path stops early.",
+  "counts": {
+    "claims": 51,
+    "confirmed": 49,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "The rollout, default state, licensing background and app controls are supported. The blanket requirement for SharePoint administrator permissions to manage the experience is too broad: Microsoft documents configuration by home site owners. The claimed previous search scope also lacks dated evidence, and Microsoft's mobile support article still describes broader search results.",
   "claims": [
     {
       "n": 1,
@@ -37,40 +43,18 @@
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Why it matters; Risk assessment; guidance; rationale: impact",
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "Selecting the Teams search icon while inside the SharePoint app scopes results to SharePoint global search.",
+      "claim": "Selecting the Teams search icon inside the SharePoint app scopes results to SharePoint global search.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "users accessing search through the Teams search icon while within the SharePoint app in Teams (Viva Connections) will be able to receive search result scoped to SharePoint global search.",
-      "severity": null,
-      "fix": null
+      "source": "Message Center post MC1332816",
+      "quote": "When users select the Search icon in Teams while inside the SharePoint app (Viva Connections), search results are scoped to SharePoint global search.",
+      "severity": "minor",
+      "fix": "Add this qualification after the notice's behaviour description: 'Microsoft's mobile support article still describes results across Microsoft 365 apps, whereas MC1332816 describes SharePoint-scoped results.' Cite https://support.microsoft.com/viva/connections/viva-connections-on-mobile-devices, whose Search within the Teams mobile app section says results from across Microsoft 365 apps appear and lists People, Group Chats, Files and Teams filters."
     },
     {
       "n": 3,
-      "where": "What's changing: first paragraph",
-      "type": "behaviour",
-      "claim": "Search from inside the SharePoint app previously returned general Teams search results.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: '\"Viva Connections\" \"search\" \"Teams search\"' and '\"SharePoint\" \"Teams\" \"scoped\" \"search\"'; read the app overview, setup page, roadmap and supplied notice. None states the previous result scope.",
-      "severity": "major",
-      "fix": "Remove 'instead of general Teams search' from the first paragraph of What's changing."
-    },
-    {
-      "n": 4,
-      "where": "What's changing: second paragraph",
-      "type": "record",
-      "claim": "SharePoint search suggestions appear directly in Teams.",
-      "status": "supported",
-      "source": "Message Center post MC1332816",
-      "quote": "SharePoint search suggestions will appear directly in Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "summary; What's changing; Why it matters; Risk assessment; guidance; rationale: impact",
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
       "claim": "Pressing Enter opens the SharePoint search results page in SharePoint.",
       "status": "supported",
@@ -80,62 +64,18 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing; Why it matters; Risk assessment; Governance controls; rationale: risk",
-      "type": "record",
-      "claim": "The search respects existing SharePoint permissions.",
-      "status": "supported",
-      "source": "Message Center post MC1332816",
-      "quote": "Existing SharePoint permissions and search security trimming are respected.",
-      "severity": null,
-      "fix": null
+      "n": 4,
+      "where": "What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "Before this change, the same search entry point returned general Teams search results.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Viva Connections\" \"search\" \"Teams search\"'; read the roadmap, MC1332816, app overview and mobile support article. Support describes broad results but does not date that behaviour relative to this rollout.",
+      "severity": "major",
+      "fix": "Remove 'instead of general Teams search' from the first paragraph of What's changing; the sources establish the new scope without establishing the previous scope for this rollout."
     },
     {
-      "n": 7,
-      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "Existing SharePoint search security trimming is respected.",
-      "status": "supported",
-      "source": "Message Center post MC1332816",
-      "quote": "Existing SharePoint permissions and search security trimming are respected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing; Risk assessment; controls[0].note; Governance controls",
-      "type": "record",
-      "claim": "No changes are required to existing admin configurations.",
-      "status": "supported",
-      "source": "Message Center post MC1332816",
-      "quote": "No changes are required to existing admin configurations or policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing; Risk assessment",
-      "type": "record",
-      "claim": "No changes are required to existing policies.",
-      "status": "supported",
-      "source": "Message Center post MC1332816",
-      "quote": "No changes are required to existing admin configurations or policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; controls[0].note",
-      "type": "default",
-      "claim": "Scoped search is enabled by default, consistent with defaultState on.",
-      "status": "supported",
-      "source": "Message Center post MC1332816",
-      "quote": "The feature is enabled by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
+      "n": 5,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -146,10 +86,21 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -157,32 +108,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: targetDate, previewDate; What's changing",
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "The roadmap target is June CY2026, with no preview date specified.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"June CY2026\", \"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: platforms; summary; What's changing; Scope; Open questions; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap lists Android and iOS.",
+      "claim": "The roadmap lists Android.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"iOS\"]",
@@ -190,7 +119,95 @@
       "fix": null
     },
     {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap associates this change with Microsoft Teams and SharePoint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\", \"SharePoint\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 16,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 29 June 2026 at 23:02:39.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-29T23:02:39\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "What's changing: rollout paragraph",
       "type": "record",
       "claim": "MC1332816 was last updated on 22 September 2026.",
@@ -201,21 +218,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing: rollout paragraph",
-      "type": "record",
-      "claim": "The notice gives end of June 2026 as the Worldwide rollout start.",
-      "status": "supported",
-      "source": "Message Center post MC1332816",
-      "quote": "General Availability (Worldwide): We will begin rolling out end of June 2026 (previously mid-June)",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 18,
-      "where": "What's changing; Scope: Rollout",
+      "where": "What's changing: rollout paragraph; Scope: Rollout",
       "type": "record",
-      "claim": "The notice targets Worldwide rollout completion by mid-July 2026.",
+      "claim": "The notice targets Worldwide rollout from end of June 2026 through mid-July 2026.",
       "status": "supported",
       "source": "Message Center post MC1332816",
       "quote": "General Availability (Worldwide): We will begin rolling out end of June 2026 (previously mid-June) and expect to complete by mid-July 2026.",
@@ -226,18 +232,7 @@
       "n": 19,
       "where": "What's changing: rollout paragraph",
       "type": "record",
-      "claim": "The notice gives end of June 2026 as the GCC and GCC High rollout start.",
-      "status": "supported",
-      "source": "Message Center post MC1332816",
-      "quote": "General Availability (GCC, GCC High): We will begin rolling out in end of June 2026 (previously mid-June)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing: rollout paragraph",
-      "type": "record",
-      "claim": "The notice targets GCC and GCC High rollout completion by mid-August 2026.",
+      "claim": "The notice targets GCC and GCC High rollout from end of June 2026 through mid-August 2026.",
       "status": "supported",
       "source": "Message Center post MC1332816",
       "quote": "General Availability (GCC, GCC High): We will begin rolling out in end of June 2026 (previously mid-June) and expect to complete by mid-August 2026.",
@@ -245,21 +240,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing: rollout paragraph",
+      "n": 20,
+      "where": "What's changing: rollout paragraph; Scope: Rollout",
       "type": "record",
-      "claim": "The notice gives end of June 2026 as the DoD rollout start.",
-      "status": "supported",
-      "source": "Message Center post MC1332816",
-      "quote": "General Availability (DoD): We will begin rolling out in end of June 2026 (previously mid-June)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "The notice targets DoD rollout completion by end of October 2026.",
+      "claim": "The notice targets DoD rollout from end of June 2026 through end of October 2026.",
       "status": "supported",
       "source": "Message Center post MC1332816",
       "quote": "General Availability (DoD): We will begin rolling out in end of June 2026 (previously mid-June) and expect to complete by end of October 2026 (previously mid-September).",
@@ -267,7 +251,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 21,
       "where": "What's changing: rollout paragraph",
       "type": "record",
       "claim": "The supplied notice sets no act-by date.",
@@ -278,10 +262,76 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "summary; What's changing; controls[0].note",
+      "n": 22,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; controls[0].note",
+      "type": "default",
+      "claim": "Scoped search is enabled by default without an administrator opting in.",
+      "status": "supported",
+      "source": "Message Center post MC1332816",
+      "quote": "The feature is enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing: second paragraph",
       "type": "record",
-      "claim": "The notice requires no administrator action.",
+      "claim": "SharePoint search suggestions appear directly in Teams.",
+      "status": "supported",
+      "source": "Message Center post MC1332816",
+      "quote": "SharePoint search suggestions will appear directly in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "record",
+      "claim": "The new results respect users' existing SharePoint permissions.",
+      "status": "supported",
+      "source": "Message Center post MC1332816",
+      "quote": "Existing SharePoint permissions and search security trimming are respected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The new results respect existing SharePoint search security trimming.",
+      "status": "supported",
+      "source": "Message Center post MC1332816",
+      "quote": "Existing SharePoint permissions and search security trimming are respected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Risk assessment: Security & identity; controls[0].note",
+      "type": "record",
+      "claim": "No changes are required to existing administrator configurations.",
+      "status": "supported",
+      "source": "Message Center post MC1332816",
+      "quote": "No changes are required to existing admin configurations or policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "No changes are required to existing policies.",
+      "status": "supported",
+      "source": "Message Center post MC1332816",
+      "quote": "No changes are required to existing admin configurations or policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "summary",
+      "type": "record",
+      "claim": "Microsoft requires no administrator action for this rollout.",
       "status": "supported",
       "source": "Message Center post MC1332816",
       "quote": "No action is required from administrators.",
@@ -289,10 +339,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 29,
       "where": "Scope: Who",
       "type": "record",
-      "claim": "The notice says users of the SharePoint app in Teams across all clouds are affected.",
+      "claim": "The notice identifies users of the SharePoint app in Teams across all clouds as affected.",
       "status": "supported",
       "source": "Message Center post MC1332816",
       "quote": "Who is affected: Users of the SharePoint app in Teams (Viva Connections) across all clouds",
@@ -300,32 +350,32 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 30,
       "where": "What's changing: second paragraph",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this Teams-icon scoped-search behaviour.",
+      "claim": "Learn does not yet describe the specific mobile search behaviour announced for this roadmap item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"SharePoint\" \"Teams\" \"scoped\" \"search\"' and '\"Viva Connections\" \"search\" \"Teams search\"'; opened the app overview, setup and home-site updates pages. No passage describes the Teams-icon behaviour.",
+      "quote": "Searched: '\"Viva Connections\" \"search\" \"scoped\" Teams mobile'; read app overview, home-sites improvements and government release notes. The latter describes older scoped Connections search, not this mobile rollout's suggestions and Enter behaviour.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[0].ui; controls[0].api; Risk assessment; Governance controls",
+      "n": 31,
+      "where": "controls[0]; Risk assessment: Change & support; Governance controls",
       "type": "absence",
-      "claim": "No tenant or user switch for scoped search itself is documented in the admin UI or API.",
+      "claim": "No UI or API tenant/user switch for this particular scoped-search behaviour is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Viva Connections\" \"scoped search\" \"disable\"' and 'SharePoint app Teams scoped search Viva Connections disable setting licensing'; read overview/setup, app management and Set-SPOTenant search/Connections parameters. No feature switch found.",
+      "quote": "Searched: '\"SharePoint\" \"Teams\" \"scoped search\" disable admin setting', '\"Set-SPOTenant\" \"Viva Connections\" search', '\"scoped search\" \"Viva Connections\" PowerShell Graph disable'; read app configuration and searched Set-SPOTenant for relevant parameters.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 32,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Existing customized app names keep working as configured.",
+      "claim": "Existing customized app names keep working after the rename.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
       "quote": "Existing Viva Connections configurations, including customized app names and logos, keep working as configured.",
@@ -333,10 +383,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 33,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Existing customized app logos keep working as configured.",
+      "claim": "Existing customized app logos keep working after the rename.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
       "quote": "Existing Viva Connections configurations, including customized app names and logos, keep working as configured.",
@@ -344,10 +394,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 34,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Noncustomized experiences are rebranded from Viva Connections to SharePoint.",
+      "claim": "Noncustomized experiences are rebranded from Viva Connections to SharePoint on Teams desktop and mobile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
       "quote": "The Teams desktop and mobile branding change from the default Viva Connections to SharePoint for noncustomized experiences.",
@@ -355,10 +405,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
-      "claim": "An Enterprise (E), Frontline (F), or Academic (A) licence type is required to create a Connections experience.",
+      "claim": "An Enterprise, Frontline or Academic licence type is required to create a Connections experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "You must have an Enterprise (E), Frontline (F), or Academic (A) license type to create a Connections experience.",
@@ -366,10 +416,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 36,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Users with a Microsoft 365 E, F or A subscription are limited to creating and using one experience.",
+      "claim": "Users with a Microsoft 365 E, F or A subscription are limited to creating and using one experience under that entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
       "quote": "Users with a Microsoft 365 subscription (E, F, or A license) are limited to creating and using one experience.",
@@ -377,7 +427,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 37,
       "where": "Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
       "claim": "Creating or using two or more experiences requires every user in the tenant to have Microsoft Viva Suite or Viva Communications and Communities licensing.",
@@ -388,21 +438,21 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 38,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
       "claim": "The documented multiple-experience limit is 50.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "Organizations are limited to creating a maximum of 50 Viva Connections experiences overall per tenant.",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview",
+      "quote": "If you want to create or use two or more experiences (up to 50)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 39,
       "where": "front matter: licensing.model; Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model refers to the app's existing Microsoft 365 entitlement, with Viva licensing for multiple experiences.",
+      "claim": "The licensing model is included in the documented entitlement for the existing app experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview",
       "quote": "Users with a Microsoft 365 subscription (E, F, or A license) are limited to creating and using one SharePoint app in Teams experience.",
@@ -410,54 +460,76 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 40,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "A licence requirement specific to scoped search has not been published.",
+      "claim": "Microsoft has published no licence requirement specific to scoped search.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"SharePoint app\" \"scoped search\" license price' and 'SharePoint app Teams scoped search Viva Connections disable setting licensing'; read setup and overview licensing requirements and the supplied notice. No scoped-search licence found.",
+      "quote": "Searched: '\"SharePoint app\" \"search\" pricing license scoped', '\"SharePoint app\" \"licensing\" \"search\"'; read app overview, setup prerequisites and Viva service-description search excerpts. Found product entitlements, not a scoped-search licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No charge specific to scoped search is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"SharePoint app\" \"scoped search\" license price'; read setup and overview licensing sections and search results including the Viva service description. No scoped-search charge found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
+      "n": 41,
       "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "No meter specific to scoped search is published.",
+      "claim": "No meter specific to this scoped-search feature is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"SharePoint app\" \"scoped search\" license price'; read setup and overview licensing sections and search results including the Viva service description. No scoped-search meter found.",
+      "quote": "Searched: '\"scoped search\" \"SharePoint\" license charge meter', '\"SharePoint app\" \"scoped search\" setting license meter Teams'; read app overview and setup prerequisites. Returned billing-meter passages concern SharePoint Embedded, not this app feature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Scope: Prerequisites; Governance controls",
-      "type": "role",
-      "claim": "Managing home sites and Viva Connections experiences requires SharePoint administrator permissions.",
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter and Indirect costs",
+      "type": "absence",
+      "claim": "No charge specific to this feature is published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
-      "quote": "SharePoint administrator permissions to manage home sites and Viva Connection experiences.",
+      "source": null,
+      "quote": "Searched: '\"scoped search\" \"SharePoint\" license charge meter', '\"SharePoint app\" \"search\" pricing license scoped'; read app overview and setup prerequisites. No feature-specific price found; the briefing does not claim that Microsoft guarantees zero charge.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Scope: Roles for the controls; controls[1].note; Governance controls",
+      "n": 43,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Users need an established SharePoint app in Teams experience to use search from inside that app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "users accessing search through the Teams search icon while within the SharePoint app in Teams (Viva Connections)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Prerequisites",
       "type": "role",
-      "claim": "The documented role for using the Teams admin center is Teams Administrator.",
+      "claim": "Microsoft documents the SharePoint admin role for creating and designating home sites in the SharePoint admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements",
+      "quote": "Use the following step-by-step instructions to help set up your SharePoint home site. You must be assigned the role of SharePoint admin to accomplish these steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls: closing paragraph; Scope: Prerequisites",
+      "type": "role",
+      "claim": "Managing SharePoint app experiences requires SharePoint administrator permissions.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config",
+      "quote": "You must be a home site owner to access the configuration flow. Configuration changes apply to all users associated with your home site.",
+      "severity": "blocker",
+      "fix": "Narrow the requirement to the admin-center task. In Governance controls replace 'managing SharePoint app experiences needs SharePoint administrator permissions' with 'accessing the SharePoint admin center to create or designate home sites needs SharePoint admin permissions'. In Scope replace 'Learn lists the SharePoint Administrator role to manage home sites and Viva Connections experiences' with 'Learn requires SharePoint admin permissions to create or designate home sites in the SharePoint admin center'. These narrower requirements are documented at https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements; do not imply that all experience configuration requires that role."
+    },
+    {
+      "n": 46,
+      "where": "controls[1].note; Scope: Roles for the controls; Governance controls",
+      "type": "role",
+      "claim": "Teams Administrator is the documented role for using the Teams admin center for app governance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
@@ -465,74 +537,63 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 47,
       "where": "controls[1].ui; Governance controls: app-level row",
       "type": "admin-path",
-      "claim": "The app-level Allow or Block control is in Teams admin center > Teams apps > Manage apps > app > Allow or Block.",
+      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls the app's organization-level status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps.\n2. Select the app on the Manage apps page and select Allow or Block option.",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. 2. Select the app on the Manage apps page and select Allow or Block option.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 48,
       "where": "controls[1].api; Governance controls: app-level row",
       "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Noone sets the identified app's availability to no one.",
+      "claim": "MicrosoftTeams PowerShell supports Update-M365TeamsApp -Id <app id> -AppAssignmentType Noone to change app availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp\n    -Id <String>\n    [-IsBlocked <Boolean>]\n    -AppAssignmentType <String>\n\n-AppAssignmentType\nApp availability type.\n\nEveryone\nUsersandGroups\nNoone",
+      "quote": "Update-M365TeamsApp ... -Id <String> ... -AppAssignmentType <String> ... -AppAssignmentType: App availability type. ... Noone ... -Id: Application ID of Microsoft Teams app.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[1].note; Governance controls: app-level row",
-      "type": "behaviour",
-      "claim": "Assigning availability to no one makes the app unavailable without asserting that its blocked-state property is set.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "After migration, your blocked apps continue to remain unavailable to users. The statuses of such apps show as `unblocked` now, but the apps are assigned to `No one` in the `Available to` column on the Manage apps page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[1].note; Governance controls: concluding paragraph",
+      "n": 49,
+      "where": "controls[1].note; Governance controls: closing paragraph",
       "type": "applicability",
-      "claim": "Blocking app access affects the whole app rather than just its scoped-search behaviour.",
+      "claim": "Blocking app availability affects the whole app rather than only its search feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "App status: It applies at an app-level as allow or block and controls if it's available to any user or not.",
+      "quote": "`No one` | Not available to any user | Same as a blocked app.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 50,
+      "where": "controls[1].note; Governance controls: app-level row",
+      "type": "command",
+      "claim": "The printed PowerShell call sets availability to Noone rather than explicitly changing the blocked-state property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "-AppAssignmentType: App availability type. Parameter sets: (Everyone UsersandGroups Noone). -IsBlocked: The state of the app in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "Governance guidance: Before rollout, first bullet",
       "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps is where to begin checking whether the app is allowed and for whom.",
+      "claim": "Teams apps > Manage apps is the starting page for checking whether the app is allowed and for whom.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "Go to the Manage apps page.\n2. Search for the required app and select the app name to open its app details page.\n3. Select the Users and groups tab.",
+      "quote": "Go to the Manage apps page. 2. Search for the required app and select the app name to open its app details page. 3. Select the Users and groups tab.",
       "severity": "minor",
-      "fix": "Replace the first Before rollout bullet with: 'Confirm whether the SharePoint app is allowed in Teams admin center > Teams apps > Manage apps, then check its users at Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to.' Keep the app-level controls row unchanged."
-    },
-    {
-      "n": 46,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The described operation is a user-initiated search query followed by opening SharePoint search on Enter.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "users accessing search through the Teams search icon while within the SharePoint app in Teams (Viva Connections) will be able to receive search result scoped to SharePoint global search. Hitting enter on the search query will then open the SharePoint search page.",
-      "severity": null,
-      "fix": null
+      "fix": "Replace the first Before rollout bullet with: 'Confirm whether the SharePoint app is allowed in Teams admin center > Teams apps > Manage apps, then check its users at Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to.' The already-cited app-centric-management page documents this continuation; leave the app-level controls row unchanged."
     }
   ],
   "precheck": {
-    "at": "2026-12-22T10:01:17.192Z",
+    "at": "2026-12-30T01:51:14.308Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -636,6 +697,12 @@
     },
     {
       "date": "2026-12-21",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-22",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

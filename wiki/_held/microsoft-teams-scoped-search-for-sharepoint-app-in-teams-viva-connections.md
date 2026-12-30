@@ -89,18 +89,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-22"
+  status: "held"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
+  claims: 51
+  confirmed: 49
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "b721b8492aac700f45ec3834653d8871"
 ---
 
@@ -191,10 +193,12 @@ cost: Low. The SharePoint app in Teams uses the documented Enterprise, Frontline
 impact: Medium. Users who search from inside the SharePoint app on Teams for Android and iOS notice different results and a jump to SharePoint search; other Teams search is not described as changing.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first paragraph / behaviour: Search from inside the SharePoint app previously returned general Teams search results. | Found: Searched: '"Viva Connections" "search" "Teams search"' and '"SharePoint" "Teams" "scoped" "search"'; read the app overview, setup page, roadmap and supplied notice. None states the previous result scope. | Fix: Remove 'instead of general Teams search' from the first paragraph of What's changing.
+- [unsupported, major] What's changing: first paragraph / behaviour: Before this change, the same search entry point returned general Teams search results. | Found: Searched: '"Viva Connections" "search" "Teams search"'; read the roadmap, MC1332816, app overview and mobile support article. Support describes broad results but does not date that behaviour relative to this rollout. | Fix: Remove 'instead of general Teams search' from the first paragraph of What's changing; the sources establish the new scope without establishing the previous scope for this rollout.
+- [contradicted, blocker] Governance controls: closing paragraph; Scope: Prerequisites / role: Managing SharePoint app experiences requires SharePoint administrator permissions. | Found: You must be a home site owner to access the configuration flow. Configuration changes apply to all users associated with your home site. | Fix: Narrow the requirement to the admin-center task. In Governance controls replace 'managing SharePoint app experiences needs SharePoint administrator permissions' with 'accessing the SharePoint admin center to create or designate home sites needs SharePoint admin permissions'. In Scope replace 'Learn lists the SharePoint Administrator role to manage home sites and Viva Connections experiences' with 'Learn requires SharePoint admin permissions to create or designate home sites in the SharePoint admin center'. These narrower requirements are documented at https://learn.microsoft.com/sharepoint/homesites/home-sites-improvements; do not imply that all experience configuration requires that role. | Source: https://learn.microsoft.com/viva/connections/sharepoint-teams-app-config
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Teams admin center > Teams apps > Manage apps is where to begin checking whether the app is allowed and for whom. | Found: Go to the Manage apps page. 2. Search for the required app and select the app name to open its app details page. 3. Select the Users and groups tab. | Fix: Replace the first Before rollout bullet with: 'Confirm whether the SharePoint app is allowed in Teams admin center > Teams apps > Manage apps, then check its users at Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to.' Keep the app-level controls row unchanged. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
+- [supported, minor] summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact / record: Selecting the Teams search icon inside the SharePoint app scopes results to SharePoint global search. | Found: When users select the Search icon in Teams while inside the SharePoint app (Viva Connections), search results are scoped to SharePoint global search. | Fix: Add this qualification after the notice's behaviour description: 'Microsoft's mobile support article still describes results across Microsoft 365 apps, whereas MC1332816 describes SharePoint-scoped results.' Cite https://support.microsoft.com/viva/connections/viva-connections-on-mobile-devices, whose Search within the Teams mobile app section says results from across Microsoft 365 apps appear and lists People, Group Chats, Files and Teams filters.
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Teams apps > Manage apps is the starting page for checking whether the app is allowed and for whom. | Found: Go to the Manage apps page. 2. Search for the required app and select the app name to open its app details page. 3. Select the Users and groups tab. | Fix: Replace the first Before rollout bullet with: 'Confirm whether the SharePoint app is allowed in Teams admin center > Teams apps > Manage apps, then check its users at Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to.' The already-cited app-centric-management page documents this continuation; leave the app-level controls row unchanged. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
 -->

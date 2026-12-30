@@ -90,15 +90,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 44
+  confirmed: 44
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,9 +197,9 @@ cost: Low. The conditions sit inside DLP for SharePoint Online and OneDrive, whi
 impact: Low. Compliance administrators who write DLP rules notice the new conditions; users notice only if a rule using them blocks or notifies.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Risk assessment: Autonomy & actions / behaviour: Quarantine is an example of a configured DLP action for SharePoint and OneDrive. | Found: The features described in this article are in preview. ... DLP file quarantine for SharePoint and OneDrive is only available for E5 licenses. | Fix: Replace 'such as restricting access or quarantine' with 'such as restricting access'. This removes an unqualified example of an action documented as preview and E5-only. | Source: https://learn.microsoft.com/purview/dlp-spo-odb-quarantine-get-started
-- [supported, minor] controls[0].ui; Governance controls; Governance guidance: At rollout; Scope: Platform / admin-path: The printed Microsoft Purview portal custom-policy route reaches Add condition in an advanced DLP rule. | Found: Accept the **Full directory** default under **Admin units**. ... On the **Define policy settings** page, make sure the **Create or customize advanced DLP rules** option is selected. ... Under **Conditions**, select **Add condition** | Fix: Set controls[0].ui.path and the rendered route to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Custom > Custom policy > Admin units > Full directory > SharePoint sites > Define policy settings > Create or customize advanced DLP rules > Create rule > Conditions > Add condition'. The cited guide includes the omitted heading and accepted default. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-quarantine
+- [supported, minor] controls[0].ui; Governance controls; Governance guidance: At rollout; Scope: Platform / admin-path: The printed Microsoft Purview portal custom-policy route reaches Add condition in an advanced DLP rule. | Found: Accept the **Full directory** default under **Admin units**. ... On the **Define policy settings** page, make sure the **Create or customize advanced DLP rules** option is selected. ... Under **Conditions**, select **Add condition** | Fix: Set controls[0].ui.path and the rendered route to 'Data loss prevention > Policies > Create policy > Enterprise applications & devices > Custom > Custom policy > Admin units > Full directory > SharePoint sites > Define policy settings > Create or customize advanced DLP rules > Create rule > Conditions > Add condition'. The omitted administrative-scope step accepts a default rather than choosing a different wizard route. | Source: https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-quarantine
 -->

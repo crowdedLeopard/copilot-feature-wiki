@@ -91,15 +91,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 69
+  confirmed: 68
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -198,9 +200,9 @@ cost: Low. The Teams service description makes the desktop client available on a
 impact: Medium. Teams users on Amazon WorkSpaces with the WorkSpaces Client for Windows notice the change in calls and meetings; other users are not affected.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / Platforms / availability: Microsoft's page lists Mac as supported only on Azure Virtual Desktop/Windows 365 and Citrix. | Found: Mac is only supported on AVD/W365 and Citrix. ... Mac is now rolled out 100% to General Availability for AVD/W365 and Citrix environments, and public preview for Omnissa. | Fix: The feature table supports the comparison, but the same page's Mac endpoints section now also documents Omnissa public preview. Remove the broader comparison: end the What's changing sentence at 'The page lists Windows endpoints as supported for Amazon.' In Scope / Platforms, retain only 'Desktop.' This does not change the stated Amazon scope. | Source: https://learn.microsoft.com/microsoftteams/vdi-2
-- [contradicted, minor] Governance guidance; Governance controls / checklist coverage / consistency: Every control the governance checklist asks readers to set or check has a corresponding controls-table row. | Found: Checklist: 'Allow ID 11 and 12'; 'AppLocker or App Control for Business rules'; 'Check the VDI Status Indicator'; 'Watch for' TAC/CQD sessions. Table: VDI eligibility, policy assignment, non-optimized calls and non-admin package installation. | Fix: The VM-network allow rules, AppLocker/App Control for Business exceptions, VDI Status Indicator and Teams admin center/CQD monitoring checks have no corresponding controls-table rows. Do not add rows in this correction; leave the verified checklist advice unchanged.
+- [supported, minor] What's changing; Scope / Platforms / availability: Microsoft's page lists Mac support only for Azure Virtual Desktop/Windows 365 and Citrix. | Found: Mac is only supported on AVD/W365 and Citrix. ... Mac is now rolled out 100% to General Availability for AVD/W365 and Citrix environments, and public preview for Omnissa. | Fix: Remove the broader comparison, which conflicts with the same page's Mac endpoints section documenting Omnissa public preview. End the What's changing sentence at 'The page lists Windows endpoints as supported for Amazon.' In Scope / Platforms, retain only 'Desktop.' | Source: https://learn.microsoft.com/microsoftteams/vdi-2
+- [contradicted, minor] Governance guidance; Governance controls / checklist coverage / consistency: Every control that the governance checklist asks readers to set or check has a corresponding controls-table row. | Found: Checklist: 'Allow ID 11 and 12'; 'AppLocker or App Control for Business rules'; 'Check the VDI Status Indicator'; 'Watch for' TAC/CQD sessions. Table: VDI eligibility, policy assignment, non-optimised calls and non-admin package installation. | Fix: The VM-network allow rules, AppLocker/App Control for Business exceptions, VDI Status Indicator and Teams admin center/CQD monitoring checks have no corresponding controls-table rows. Do not add rows in this correction; leave the supported checklist advice unchanged.
 -->
