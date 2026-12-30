@@ -109,15 +109,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -215,8 +217,8 @@ cost: Low. Teams comes with qualifying Microsoft 365 offerings or a standalone S
 impact: Low. Signers who use Sign Language Mode, their interpreters and the people in their meetings notice it; other meetings are not described as changing.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note; Governance controls: live captions default / default: Live captions defaults to Not enabled, but users can enable, represented by DisabledUserOverride. | Found: | Not enabled, but users can enable | DisabledUserOverride | **This value is the default setting.** Live captions are off by default, but users with this assigned policy can turn on live captions during meetings or events. | | Fix: Add to the live-captions note: 'The captions reference calls this option "Not enabled, but users can enable"; the accessibility guide and settings and policies reference call it "Off, but organizers and co-organizers can turn them on" (https://learn.microsoft.com/microsoftteams/accessibility-guide-admin and https://learn.microsoft.com/microsoftteams/settings-policies-reference). The policy values here follow the captions reference.' | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
+- [supported, minor] controls[3].note; Governance controls: Live captions default / default: Live captions defaults to Not enabled, but users can enable, represented by DisabledUserOverride. | Found: | Not enabled, but users can enable | DisabledUserOverride | **This value is the default setting.** Live captions are off by default, but users with this assigned policy can turn on live captions during meetings or events. | | Fix: Append to controls[3].note and the matching table note: 'The captions reference uses "Not enabled, but users can enable"; the accessibility guide and settings and policies reference use "Off, but organizers and co-organizers can turn them on". The policy values here follow the captions reference.' The other wording is at https://learn.microsoft.com/microsoftteams/accessibility-guide-admin and https://learn.microsoft.com/microsoftteams/settings-policies-reference; both are already cited. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
 -->

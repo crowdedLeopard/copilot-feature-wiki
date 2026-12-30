@@ -90,15 +90,17 @@ changes:
     note: "Corrected: added the Teams events licensing overview's Advanced event features listing, the Plan for Teams events 3 Mbps estimate for 1080p, the cmdlet's preview label and the eCDN FAQ source."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,9 +197,9 @@ cost: Low. Silent Test Town halls need at least one Teams Premium licence in the
 impact: Low. Only Teams admins see the option. Users on targeted subnets run tests in the background, which Microsoft says brings no notifications, sounds or visible changes.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing / record: Admins can choose 720p or 1080p when scheduling a Teams Town Hall silent test. | Found: IT administrators can now select 720p or 1080p (4 Mbps) when scheduling a Microsoft Teams Town Hall silent test through the Teams Admin Center (TAC). | Fix: Retain the roadmap's January CY2027 target and add: "Microsoft's notice MC1603751 says Worldwide General Availability will begin rolling out in mid January 2027 and is expected to complete by late January 2027. No action is required." Add source kind "message-center", title "MC1603751", URL https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1603751.
-- [supported, minor] Governance controls / behaviour: HLS is expanded as HTTPS Live Streaming. | Found: 1080p resolution is supported for both Ultra-Low Latency (ULL) streaming and HTTPS Live Streaming (HLS). | Fix: Replace "HLS (HTTPS Live Streaming)" with "HLS". The cited 1080p page uses HTTPS, but the already-cited https://learn.microsoft.com/ecdn/troubleshooting/faq instead says "HLS-based (HTTP Live Streaming)". | Source: https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution
+- [supported, minor] title; summary; What's changing; Governance guidance / record: Admins can choose 720p or 1080p when scheduling a Teams Town Hall silent test. | Found: IT administrators can now select 720p or 1080p (4 Mbps) when scheduling a Microsoft Teams Town Hall silent test through the Teams Admin Center (TAC). | Fix: Retain the roadmap's January CY2027 target and add: "Microsoft's notice MC1603751 says Worldwide General Availability will begin rolling out in mid January 2027 and is expected to complete by late January 2027. No action is required." Add source kind "message-center", title "MC1603751", URL https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1603751.
+- [supported, minor] Governance controls: closing paragraph / behaviour: HLS is expanded as HTTPS Live Streaming. | Found: 1080p resolution is supported for both Ultra-Low Latency (ULL) streaming and HTTPS Live Streaming (HLS). | Fix: Replace "HLS (HTTPS Live Streaming)" with "HLS". The cited 1080p page uses HTTPS, but the already-cited https://learn.microsoft.com/ecdn/troubleshooting/faq says "HLS-based (HTTP Live Streaming)". | Source: https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution
 -->

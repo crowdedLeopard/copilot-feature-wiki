@@ -90,18 +90,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 41 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-23"
+  status: "held"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 38
+  claims: 41
+  confirmed: 40
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "03c20b0f09fbfa21f12e58883c642d2f"
 ---
 
@@ -200,8 +202,10 @@ cost: Low. The Teams Rooms release notes make it a Teams Rooms Pro feature and n
 impact: Low. Only people in Pro-licensed Teams Rooms on Windows rooms who join meetings where the organiser has turned on language interpretation notice the change.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The cost rating is low even though its rationale includes purchasing Pro licences for Basic rooms that need listening mode. | Found: cost: "low" ... cost: Low. The Teams Rooms release notes make it a Teams Rooms Pro feature and name no separate charge, so the cost is admin time, plus Pro licences for any Basic rooms that need it. | Fix: Set cost to "medium". Replace the cost rationale with: "Medium. Human interpreter listening mode requires Teams Rooms Pro; upgrading Basic rooms that need it adds licence costs as well as admin time." The standard defines low as indirect cost only, which excludes the licence purchases this rationale includes.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: distinction from Interpreter agent / behaviour: The human interpretation feature is separate from the AI-based Interpreter agent. | Found: Interpreter performs real-time speech-to-speech (STS) translation using Azure Cognitive Services, supporting multi-speaker, mixed-language conversations in Teams meetings. | Fix: Add https://learn.microsoft.com/microsoftteams/interpreter-agent-teams to sources for the description of the separate AI-based Interpreter agent. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] What's changing: distinction from Interpreter agent / behaviour: Human language interpretation is separate from the AI-based Interpreter agent. | Found: Interpreter performs real-time speech-to-speech (STS) translation using Azure Cognitive Services, supporting multi-speaker, mixed-language conversations in Teams meetings. | Fix: Add https://learn.microsoft.com/microsoftteams/interpreter-agent-teams to sources for the description of the separate AI-based Interpreter agent. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
 -->

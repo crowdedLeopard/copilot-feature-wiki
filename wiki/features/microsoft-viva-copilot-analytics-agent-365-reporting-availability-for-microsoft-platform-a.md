@@ -91,15 +91,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 86
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,9 +197,9 @@ cost: Low. The roadmap says no Agent 365 licence is needed for the view, and Lea
 impact: Medium. Leaders, delegates and analysts who have Agent Dashboard access notice it; Learn limits automatic access to a defined set of senior leaders, administrators and delegates rather than all users.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Cost and licensing / licensing: The Agent Dashboard page lists no additional Agent 365 licence for the view outside its stated regional exception. | Found: Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view. | Fix: After the regional exception in Cost and licensing, add: 'Microsoft's Agent 365 observability documentation separately says third-party agent data collection starts only when a customer begins an Agent 365 trial or purchases a valid Agent 365 licence and accepts the Agent 365 Terms of Use.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/data-residency-protection-compliance#how-data-flows-into-agent-365-observability. This qualifies the dashboard page's broader licensing wording without changing the Microsoft-platform roadmap scope. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-- [supported, minor] controls[1].note; Scope; Governance controls / role: The cited settings page authorises the AI Administrator to manage Viva Insights web app access. | Found: The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level | Fix: In Governance controls, after the role statement add: 'The specific dashboard settings page lists AI Administrator, but Microsoft's general feature-access table lists Global admin for the Viva Insights web app control.' Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management, whose Viva Insights web app row gives Global admin under Who can manage access. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] What's changing; Why it matters; Cost and licensing; rationale: cost / licensing: Outside its regional exception, the Agent Dashboard page lists no additional Agent 365 licence for the view. | Found: Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view. | Fix: After the regional exception in Cost and licensing, add: 'Microsoft's observability documentation separately says third-party agent data collection starts when a customer begins an Agent 365 trial or purchases a valid Agent 365 licence and accepts the Agent 365 Terms of Use.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/data-residency-protection-compliance#how-data-flows-into-agent-365-observability. This qualifies the broader dashboard wording without changing the roadmap's Microsoft-platform scope. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
+- [supported, minor] controls[1].note; Scope; Governance controls / role: The cited settings page authorises the AI Administrator to manage Viva Insights web app access. | Found: The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level | Fix: After the administrator-role statement in Governance controls, add: 'The specific dashboard settings page lists AI Administrator, but Microsoft's general feature-access table lists Global admin for the Viva Insights web app control.' Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management, whose Viva Insights web app row lists Global admin under Who can manage access. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

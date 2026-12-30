@@ -117,15 +117,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-23"
+  status: "verified-with-gaps"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -225,4 +227,10 @@ The [Publish reports page](https://learn.microsoft.com/viva/insights/advanced/an
 risk: Medium. Report data can now reach any individual or security group an analyst picks, on by default, but a feature access policy turns the expansion off and publishing is audited.
 cost: Low. Publishing sits inside Viva Insights advanced analysis licensing the tenant already holds; the cost is admin time to set policies and answer recipients.
 impact: Medium. Insights Analysts and the leaders and groups they publish to notice; most users see nothing unless a report is sent to them.
+-->
+
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: Before rollout, role inventory bullet / admin-path: Microsoft 365 admin center > Settings > Viva > Viva Insights > Add-on Plan is the route given for listing Insights Analyst role holders. | Found: To find out which roles are assigned for Viva Insights, in the Microsoft 365 admin center go to the Settings tab and select Viva, then Viva Insights. Under Add-on Plan, select which role you want to verify. | Fix: Complete the checklist's parenthetical path as 'Microsoft 365 admin center > Settings > Viva > Viva Insights > Add-on Plan > Insights Analyst'. The existing route reaches the correct page but stops before selecting the role to review. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles
 -->

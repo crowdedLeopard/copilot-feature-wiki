@@ -126,10 +126,12 @@ changes:
     note: "Corrected the non-public agents visibility control: added its Microsoft 365 admin center path under Feature access management, documented on the Agent 365 Business Analytics access page, and removed the open question that said only PowerShell was documented."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
 version: 7
 verification:
   status: "verified"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"

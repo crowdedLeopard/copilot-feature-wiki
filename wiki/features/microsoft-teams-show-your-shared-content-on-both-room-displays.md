@@ -103,10 +103,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 6
 verification:
-  status: "verified"
-  date: "2026-12-23"
+  status: "verified-with-gaps"
+  date: "2026-12-30"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -210,4 +212,10 @@ The settings the roadmap says admins will get are not yet documented. The Teams 
 risk: Low. The roadmap describes content appearing on the room's own two displays, started and stopped from the room controls; it names no new data access, identity change or default that alters existing rooms.
 cost: Low. Microsoft lists dual screen support as a Teams Rooms Pro feature, so the rooms in scope already need that licence; no feature-specific charge is published, and the known cost is admin time to check profiles and brief presenters.
 impact: Low. The change concerns HDMI presentations in Teams Rooms on Android rooms with two displays; the roadmap describes making presentations easier to see from anywhere in the room.
+-->
+
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Why it matters / behaviour: The home screen page says Windows dual-screen rooms share HDMI content onto both front-of-room displays by default. | Found: If dual screens are connected to your **Teams Rooms on Windows** device, by default, HDMI content is shared onto both front-of-room displays. | Fix: After the Windows-default sentence add: 'However, the Windows tab of https://learn.microsoft.com/microsoftteams/rooms/device-settings-available lists Allow content duplication as disabled by default for showing content on both screens outside a meeting; Microsoft's pages therefore differ on that default.' | Source: https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh
 -->

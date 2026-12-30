@@ -91,15 +91,17 @@ changes:
     note: "Corrected: Microsoft Learn's December 15, 2026 release notes now describe the emails, so the default state is on; removed the unsupported organisational-data upload claim and checklist step."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 63
+  confirmed: 62
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -188,11 +190,11 @@ cost: Low. The Copilot Dashboard comes with a Microsoft 365 or Office 365 busine
 impact: Medium. The roadmap item targets leaders, a specific group; most employees will not notice, but leaders receiving unexpected Microsoft emails will.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The dashboard page says the dashboard is available to Microsoft 365 or Office 365 business or enterprise subscribers. | Found: The Microsoft Copilot Dashboard in Viva Insights is available to customers with a Microsoft 365 or Office 365 business or enterprise subscription and an active Exchange Online account | Fix: After the subscription requirement, add: 'Microsoft's environment requirements page separately says at least 50 assigned Viva Insights licenses are required to access the Copilot Dashboard, a threshold it allows to be met through combined Copilot and Viva Insights licenses; this differs from the dashboard page.' Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements#manager-leader-and-advanced-analysis. Retain the dashboard page's attributed requirement rather than silently choosing between the pages. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
-- [supported, minor] Scope: Roles / role: The dashboard settings page names AI Administrator as the role for the web app control. | Found: ## Enable or disable the Viva Insights web app Applies to: AI Administrator | Fix: Keep the attribution to the dashboard settings page, but add: 'The feature access management table instead lists Global admin for Viva Insights web app.' Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [supported, minor] Scope: Roles / role: The dashboard settings page names AI Administrator as the role for the auto-enablement control. | Found: ## Turn off Viva Insights web app auto-enablement with PowerShell Applies to: AI Administrator | Fix: Keep the attribution to the dashboard settings page, but add: 'The feature access management table instead lists Global admin for Copilot Dashboard Auto Enablement.' Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management. This can share a sentence with the equivalent web app role caveat. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks the reader to review VFAM change logs, but this audit control has no controls-table row. | Found: Checklist: 'Review the Viva Feature Access Management change logs in Microsoft Purview after changing any access policy.' The controls table lists only email sending, web app access and senior-leader auto-enablement. | Fix: Remove the checklist bullet 'Review the Viva Feature Access Management change logs in Microsoft Purview after changing any access policy.' It names a control with no table row; this correction does not require adding a row.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The dashboard page says the dashboard is available with a Microsoft 365 or Office 365 business or enterprise subscription. | Found: The Microsoft Copilot Dashboard in Viva Insights is available to customers with a Microsoft 365 or Office 365 business or enterprise subscription and an active Exchange Online account | Fix: Retain the attributed dashboard requirement, but add: 'Microsoft's environment requirements page separately says at least 50 assigned Viva Insights licenses are required to access the Copilot Dashboard, allowing a combination of Copilot and Viva Insights licenses; this differs from the dashboard page.' Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements#manager-leader-and-advanced-analysis. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
+- [supported, minor] Scope: Roles / role: The dashboard settings page names AI Administrator for the web app access control. | Found: Enable or disable the Viva Insights web app Applies to: AI Administrator | Fix: Retain the attribution, but add: 'The feature access management table instead lists Global admin for Viva Insights web app.' Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] Scope: Roles / role: The dashboard settings page names AI Administrator for the auto-enablement control. | Found: Turn off Viva Insights web app auto-enablement with PowerShell Applies to: AI Administrator | Fix: Retain the attribution, but add: 'The feature access management table instead lists Global admin for Copilot Dashboard Auto Enablement.' Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management. This may share a sentence with the web app role caveat. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance checklist asks readers to review VFAM change logs, but this audit control has no controls-table row. | Found: Checklist: 'Review the Viva Feature Access Management change logs in Microsoft Purview after changing any access policy.' The table contains only email sending, web app access and automatic dashboard access. | Fix: Remove the checklist bullet 'Review the Viva Feature Access Management change logs in Microsoft Purview after changing any access policy.' This corrects the checklist/table mismatch without adding a control row.
 -->
