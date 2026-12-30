@@ -88,17 +88,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-25"
+  status: "verified-with-gaps"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "194931a71958395fa762747af805ec31"
 ---
@@ -189,4 +191,10 @@ Nothing in Learn at the time of writing (November 2026) describes a control spec
 risk: Low. The change adds a way to present a OneDrive file inside an option organisers already choose to use; Microsoft's notice asks for no admin action and Learn documents no admin policy for that option.
 cost: Low. The only cost the sources show is admin time and communication; Learn lists Manage what attendees see under Advanced event features licences, and no separate price or meter for OneDrive video is published.
 impact: Medium. Event organisers and producers who use Manage what attendees see will notice it; attendees see the playback, and other users are not affected.
+-->
+
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: The checklist asks administrators to check licences and service-plan enablement, but neither check is represented in the controls table. | Found: Confirm which organisers hold an Advanced event features licence and have the Microsoft Teams Events service plan enabled. ... Default and lock of Manage what attendees see in a custom meeting template ... Admin policy for organisers using Manage what attendees see in events | Fix: Remove the Before rollout bullet 'Confirm which organisers hold an Advanced event features licence and have the Microsoft Teams Events service plan enabled.' It names licence and service-plan checks with no corresponding controls-table row; retain the prerequisites in Cost and licensing.
 -->

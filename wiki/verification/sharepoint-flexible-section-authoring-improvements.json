@@ -3,7 +3,7 @@
   "roadmapId": 567889,
   "title": "SharePoint: Flexible Section layout guides, persistent gridlines and one-click conversion",
   "status": "verified",
-  "date": "2026-12-22",
+  "date": "2026-12-30",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 50,
-    "confirmed": 50,
+    "claims": 51,
+    "confirmed": 51,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: the authoring changes, licensing context and modern page creation controls are supported by Microsoft's documentation. It correctly distinguishes the roadmap's In development status from the blog's shipping announcement and distinguishes page creation controls from controls over Flexible Sections.",
+  "summary": "The briefing passes: the authoring changes, licensing context and page-creation controls are supported. It correctly distinguishes the roadmap's In development status from Microsoft's shipping announcement and limits undocumented controls and licensing details to explicit documentation gaps.",
   "claims": [
     {
       "n": 1,
+      "where": "front matter: products; title; What's changing",
+      "type": "record",
+      "claim": "This roadmap item concerns SharePoint Flexible Section authoring improvements.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"SharePoint: Flexible Section Authoring Improvements\", \"products\": [\"SharePoint\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap lists the feature as In development.",
+      "claim": "The roadmap record lists the feature as In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -36,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is August CY2026.",
@@ -47,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "General Availability is a listed release phase.",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "Targeted Release is a listed release phase.",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the cloud listed in the roadmap.",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -91,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Web is the only platform listed in the roadmap.",
+      "claim": "Web is the only platform listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -102,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-07-20T22:37:15.",
@@ -113,8 +124,206 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Cost and licensing",
+      "n": 10,
+      "where": "front matter: defaultState; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "default",
+      "claim": "The tools are user-opt-in authoring capabilities rather than capabilities requiring a documented administrator enablement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"Flexible Sections\" \"disable\"; SharePoint Flexible Sections Set-SPOTenant disable tenant site setting permissions license. Opened the cited SharePoint blog, Allow users to create modern pages, Graph Update settings and Set-SPOTenant; no feature-specific admin switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included within the existing SharePoint entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "the following table lists the major features available across all plans (Small Business, Enterprise, Education, GCC, GCC-High, and DOD Plans) that include SharePoint, and all SharePoint standalone plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description includes Pages and Web parts in its common SharePoint feature table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "[Pages](https://support.office.com/article/b3d46deb-27a6-4b1e-87b8-df851e503dec) ... [Web parts](https://support.office.com/article/336e8e92-3e2d-4298-ae01-d404bbe751e0)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a separate licence requirement specific to these authoring improvements.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"Flexible Sections\" license pricing meter. Opened the cited SharePoint service description and feature blog; searched Learn results. No separate licence requirement for the layout guides, grid toggle or conversion was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not documented a meter specific to these authoring improvements.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"Flexible Sections\" license pricing meter. Opened the SharePoint service description and feature blog; Learn results describe unrelated document-processing and SharePoint Embedded meters, not these authoring tools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].ui; controls[0].api; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No tenant or site administrator switch, including a Set-SPOTenant parameter, is documented for Flexible Sections or these tools.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"Flexible Sections\" \"disable\"; SharePoint Flexible Sections Set-SPOTenant disable tenant site setting permissions license. Opened Set-SPOTenant and searched its full text for flexible, gridline, layoutguide and section; also read Pages settings and Graph Update settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The page creation control is at SharePoint admin center > Settings > Pages > Allow users to create new modern pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "Go to Settings in the SharePoint admin center ... Select Pages. ... Select or clear Allow users to create new modern pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /v1.0/admin/sharepoint/settings updates the tenant's SharePoint settings, including modern page creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/admin/sharepoint/settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The request-body property that controls modern page creation is isSitePagesCreationEnabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0",
+      "quote": "| isSitePagesCreationEnabled | Boolean | Indicates whether creating new modern pages is allowed on SharePoint sites. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].note; Scope: Admin role; Governance controls",
+      "type": "role",
+      "claim": "Changing the organisation-level page creation setting requires at least SharePoint Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "If you have at least a SharePoint Administrator role or more in Microsoft 365, you can allow or prevent users from creating modern pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].scope; Governance controls table",
+      "type": "applicability",
+      "claim": "The page creation setting shown in the controls table has organisation-wide scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "You can do this at the organization level by changing settings in the SharePoint admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].governs; Governance controls table",
+      "type": "applicability",
+      "claim": "The control governs creating modern pages from Site Pages, Site contents and the Settings menu.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "Preventing users from creating modern pages hides the following options: ... On the Site Pages and Site contents pages > New > Page. ... Settings > Add a page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Users can still add pages from other modern pages when this page creation option is disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "Users can still add pages from other modern pages, either from the New menu or from modern webparts (such as News).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The listed Pages setting governs page creation rather than which section types an author can use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "you can allow or prevent users from creating modern pages. You can do this at the organization level by changing settings in the SharePoint admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "Preventing modern page creation hides New > Page on Site Pages and Site contents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "Preventing users from creating modern pages hides the following options: ... On the Site Pages and Site contents pages > New > Page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "Preventing modern page creation hides Settings > Add a page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "Preventing users from creating modern pages hides the following options: ... Settings > Add a page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "The SharePoint admin center Pages settings also cover commenting on modern pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "You can also select to allow or prevent commenting on modern pages. If you allow commenting, it can be turned on or off at the page level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Page editing remains permission-controlled, and Microsoft advises setting Members to Read in Site Pages library permissions to prevent page creation or modification on a site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "If you want to prevent members from creating or modifying any SharePoint pages on a site, go to Site Pages, select Settings > Library settings > Permissions for this document library, and then set the Members group to Read.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing: opening; Cost and licensing",
       "type": "behaviour",
       "claim": "Flexible Sections are SharePoint page sections without a strict column structure.",
       "status": "supported",
@@ -124,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 29,
       "where": "What's changing: opening and Column layout guides",
       "type": "behaviour",
-      "claim": "Authors can resize web parts in Flexible Sections.",
+      "claim": "Authors can resize web parts in Flexible Sections, including after the new guides are introduced.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
       "quote": "And you keep full flexibility: resize, reposition, or overlap any web part whenever your design calls for it.",
@@ -135,10 +344,21 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 30,
       "where": "What's changing: opening and Column layout guides",
       "type": "behaviour",
-      "claim": "Authors can move web parts in Flexible Sections.",
+      "claim": "Authors can move or reposition web parts freely within a Flexible Section.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
+      "quote": "resizing, moving, and overlapping web parts freely within a section.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing: opening and Column layout guides",
+      "type": "behaviour",
+      "claim": "Authors can overlap web parts in a Flexible Section.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
       "quote": "And you keep full flexibility: resize, reposition, or overlap any web part whenever your design calls for it.",
@@ -146,21 +366,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing: opening and Column layout guides",
+      "n": 32,
+      "where": "What's changing: Column layout guides; summary; Why it matters; rationale: impact",
       "type": "behaviour",
-      "claim": "Authors can overlap web parts in Flexible Sections.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
-      "quote": "And you keep full flexibility: resize, reposition, or overlap any web part whenever your design calls for it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "title; summary; What's changing: Column layout guides; Why it matters; Risk assessment",
-      "type": "behaviour",
-      "claim": "Flexible Sections show new visual layout guides that mirror standard section column structures.",
+      "claim": "Flexible Sections now show visual layout guides that mirror standard section column structures.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
       "quote": "Flexible Sections now show visual layout guides that mirror the familiar column structures you already know from standard sections.",
@@ -168,7 +377,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 33,
       "where": "What's changing: Column layout guides; Risk assessment: Autonomy & actions and Change & support",
       "type": "behaviour",
       "claim": "A web part added to the canvas automatically matches the layout guide's column width.",
@@ -179,8 +388,8 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing: Persistent grid layout guides; Governance guidance",
+      "n": 34,
+      "where": "What's changing: Persistent grid layout guides; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "The grid layout guides toggle is in the page command bar.",
       "status": "supported",
@@ -190,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "title; summary; What's changing: Persistent grid layout guides; Risk assessment: Autonomy & actions",
+      "n": 35,
+      "where": "What's changing: Persistent grid layout guides; title; summary",
       "type": "behaviour",
-      "claim": "Authors can use the toggle to keep gridlines and layout guides visible throughout authoring.",
+      "claim": "Authors can use the toggle to keep gridlines visible throughout authoring.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
       "quote": "A new grid layout guides toggle in the page command bar lets you keep gridlines and layout guides visible the entire time you're authoring.",
@@ -201,10 +410,21 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 36,
       "where": "What's changing: Persistent grid layout guides",
       "type": "behaviour",
-      "claim": "Persistent grid layout guides are a page-level setting.",
+      "claim": "The same toggle keeps layout guides visible throughout authoring.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
+      "quote": "Flip the toggle on, and the guides stay put as a page-level setting, making it far easier to align content and plan your layout with intention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing: Persistent grid layout guides",
+      "type": "behaviour",
+      "claim": "Persistent guide visibility is a page-level setting.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
       "quote": "Flip the toggle on, and the guides stay put as a page-level setting",
@@ -212,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "title; summary; What's changing: Convert to Flexible Section; Why it matters; Risk assessment",
+      "n": 38,
+      "where": "What's changing: Convert to Flexible Section; Why it matters; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Page authors can choose to convert an existing standard section into a Flexible Section with a single click.",
+      "claim": "Authors can convert an existing standard section to a Flexible Section.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
       "quote": "You can now convert a standard section into a Flexible Section in a single click, directly from the section property pane.",
@@ -223,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing: Convert to Flexible Section; Governance guidance",
+      "n": 39,
+      "where": "title; summary; What's changing: Convert to Flexible Section",
       "type": "behaviour",
-      "claim": "The section conversion option is in the section property pane.",
+      "claim": "Standard section conversion takes a single click.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
       "quote": "You can now convert a standard section into a Flexible Section in a single click, directly from the section property pane.",
@@ -234,7 +454,18 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 40,
+      "where": "What's changing: Convert to Flexible Section; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The conversion option is in the section property pane.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
+      "quote": "You can now convert a standard section into a Flexible Section in a single click, directly from the section property pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "What's changing: Convert to Flexible Section; rationale: risk",
       "type": "behaviour",
       "claim": "Microsoft describes conversion as non-destructive.",
@@ -245,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 42,
       "where": "What's changing: Convert to Flexible Section; Scope: Sections covered",
       "type": "behaviour",
-      "claim": "Conversion preserves existing 1, 2 or 3 column structures and a 1/3 to 2/3 split.",
+      "claim": "Conversion preserves existing structures of one, two or three columns or a one-third/two-thirds split.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
       "quote": "Your existing column structure (whether it's 1, 2, 3 columns, or a 1/3–2/3 split) is preserved",
@@ -256,76 +487,32 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 43,
       "where": "What's changing: Convert to Flexible Section; Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Conversion preserves every web part's placement.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
-      "quote": "Your existing column structure (whether it's 1, 2, 3 columns, or a 1/3–2/3 split) is preserved, along with the placement and stacking order of every web part.",
+      "quote": "is preserved, along with the placement and stacking order of every web part.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 44,
       "where": "What's changing: Convert to Flexible Section; Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Conversion preserves every web part's stacking order.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
-      "quote": "Your existing column structure (whether it's 1, 2, 3 columns, or a 1/3–2/3 split) is preserved, along with the placement and stacking order of every web part.",
+      "quote": "is preserved, along with the placement and stacking order of every web part.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Open questions",
-      "type": "date",
-      "claim": "The cited Microsoft SharePoint blog post is dated 1 September 2026.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
-      "quote": "Sep 01, 2026",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Governance guidance; Open questions",
-      "type": "availability",
-      "claim": "The blog announces that these improvements are shipping, unlike the roadmap's In development status.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
-      "quote": "Today we're shipping a set of usability improvements designed to make flexible sections more predictable, easier to control, and faster to author",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Why it matters: opening",
-      "type": "record",
-      "claim": "The roadmap describes consistency across desktop, mobile and email as an aim of the authoring improvements.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "These improvements help authors create richer page designs with greater confidence and consistency across desktop, mobile, and email experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Why it matters: opening",
+      "n": 45,
+      "where": "Why it matters: opening paragraph",
       "type": "behaviour",
-      "claim": "The blog describes predictable reflow across mobile, email and canvas resizing as an aim of the layout guides.",
-      "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
-      "quote": "These guides give your page an underlying sense of structure, so content reflows cleanly and predictably across email, mobile, and canvas resize.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Why it matters: opening",
-      "type": "behaviour",
-      "claim": "Conversion avoids rebuilding the existing page content.",
+      "claim": "Authors no longer need to rebuild page content to convert a standard section.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
       "quote": "There's no need to rebuild your page content; you get the flexibility of flexible sections while keeping the layout you already built.",
@@ -333,250 +520,74 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing: opening",
-      "type": "absence",
-      "claim": "Microsoft Learn does not describe these particular authoring improvements at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint \"layout guides\"; \"SharePoint\" \"flexible sections\" disable; \"SharePoint\" \"flexible sections\" license. Read results, the SharePoint blog, modern page creation guidance and SharePoint service description; no Learn feature article found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "front matter: defaultState; Why it matters; Risk assessment: Autonomy & actions",
-      "type": "default",
-      "claim": "The tools are author-chosen page-editor capabilities, classified as user-opt-in rather than requiring admin enablement.",
+      "n": 46,
+      "where": "What's changing: opening and closing paragraphs; Open questions",
+      "type": "date",
+      "claim": "Microsoft's SharePoint blog dated 1 September 2026 says these improvements are shipping.",
       "status": "supported",
       "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
-      "quote": "Flip the toggle on, and the guides stay put as a page-level setting",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0]; summary; Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "No tenant-wide admin UI or automation switch specifically for Flexible Sections or these tools is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint\" \"flexible sections\" disable. Read feature blog, modern page creation guidance and Graph settings; searched full Set-SPOTenant reference for flexib, grid and section. No feature-specific tenant UI or automation switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Governance controls: opening; Open questions",
-      "type": "absence",
-      "claim": "No site setting specifically to enable or disable Flexible Sections or these authoring tools is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint Flexible Sections new permissions identity admin site switch Set-SPOSite; \"SharePoint\" \"flexible sections\" disable. Read blog and modern page guidance; searched full Set-SPOSite reference for flexib, grid and section: no matching control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft describes no new permission or identity for these authoring improvements.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint Flexible Sections new permissions identity admin site switch Set-SPOSite; SharePoint \"flexible sections\" licensing price meter disable permissions guides. Read roadmap, feature blog and modern page creation guidance; no new feature permission or identity described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Permissions on the site's pages determine who can edit pages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-      "quote": "If you want to prevent members from creating or modifying any SharePoint pages on a site, go to Site Pages",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether a converted Flexible Section can be converted back to a standard section.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint \"flexible sections\" \"convert\" \"back\"; SharePoint Flexible Sections admin disable tenant site Set-SPOTenant grid layout guides conversion reverse licensing meter. Read the feature blog's complete conversion section; no reverse conversion procedure found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: licensing.model and notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Included is the licensing model for this new option within SharePoint pages, under a licence that includes SharePoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Pages are listed among the features available across plans that include SharePoint and SharePoint standalone plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-      "quote": "the following table lists the major features available across all plans (Small Business, Enterprise, Education, GCC, GCC-High, and DOD Plans) that include SharePoint, and all SharePoint standalone plans. ... Page approval and Pages",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Web parts are also listed in the service description's cross-plan features table.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-      "quote": "[Web parts](https://support.office.com/article/336e8e92-3e2d-4298-ae01-d404bbe751e0)^11^",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has not published a separate licence specific to these improvements.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint\" \"flexible sections\" license; SharePoint \"flexible sections\" licensing price meter disable permissions guides. Read feature blog and SharePoint service description; results gave general product licensing, not a feature-specific licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No separate meter for these authoring improvements is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint Flexible Sections pricing billing meter. Read feature blog and service description; search excerpts for Billing meters describe SharePoint Embedded, not SharePoint page layout authoring. No meter specific to these improvements found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The page creation setting is at SharePoint admin center > Settings > Pages > Allow users to create new modern pages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-      "quote": "Go to Settings in the SharePoint admin center ... Select Pages. ... Select or clear Allow users to create new modern pages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "PATCH /v1.0/admin/sharepoint/settings updates tenant-level SharePoint settings, including modern page creation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0",
-      "quote": "PATCH https://graph.microsoft.com/v1.0/admin/sharepoint/settings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The Graph request body sets isSitePagesCreationEnabled to control modern page creation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0",
-      "quote": "| isSitePagesCreationEnabled | Boolean | Indicates whether creating new modern pages is allowed on SharePoint sites. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[1].note; Scope: Admin role; Governance controls",
-      "type": "role",
-      "claim": "At least SharePoint Administrator is required to change the organisation-level page creation setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-      "quote": "If you have at least a SharePoint Administrator role or more in Microsoft 365, you can allow or prevent users from creating modern pages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[1].governs; Governance controls",
-      "type": "behaviour",
-      "claim": "Preventing modern page creation hides New > Page on Site Pages and Site contents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-      "quote": "Preventing users from creating modern pages hides the following options: ... On the Site Pages and Site contents pages > New > Page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[1].governs; Governance controls",
-      "type": "behaviour",
-      "claim": "Preventing modern page creation hides Settings > Add a page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-      "quote": "Preventing users from creating modern pages hides the following options: ... Settings ... > Add a page.",
+      "quote": "Sep 01, 2026 ... Today we're shipping a set of usability improvements designed to make flexible sections more predictable, easier to control, and faster to author",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Users can still add pages from other modern pages when that page creation setting is disabled.",
+      "where": "Why it matters: opening paragraph; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The improvements concern layout-authoring usability and aim for greater consistency across desktop, mobile and email experiences.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-      "quote": "Users can still add pages from other modern pages, either from the New menu or from modern webparts (such as News).",
+      "source": "roadmap record",
+      "quote": "These improvements help authors create richer page designs with greater confidence and consistency across desktop, mobile, and email experiences.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The modern page creation setting governs page creation rather than the section types authors use.",
+      "where": "What's changing: opening paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn has no product documentation describing these specific authoring improvements at the time of this check.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0",
-      "quote": "isSitePagesCreationEnabled ... Indicates whether creating new modern pages is allowed on SharePoint sites.",
+      "source": null,
+      "quote": "Searched: SharePoint Flexible Sections layout guides gridlines convert standard sections administrator disable licensing reverse conversion. Read Learn results for grid design, layout transformation, web part layouts and authoring walkthroughs; none describes these specific improvements.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Pages settings also allow or prevent commenting on modern pages.",
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new permission or identity associated with these layout-authoring improvements.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-      "quote": "You can also select to allow or prevent commenting on modern pages. If you allow commenting, it can be turned on or off at the page level.",
+      "source": null,
+      "quote": "Searched: \"SharePoint\" \"Flexible Sections\" \"new permissions\"; SharePoint \"Flexible Sections\" convert back standard sections permissions. Read the feature blog, Allow users to create modern pages and Learn search excerpts; no new feature-specific permission or identity was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "Governance controls: final sentence",
-      "type": "admin-path",
-      "claim": "Microsoft advises setting the Members group to Read in Site Pages library permissions to prevent members creating or modifying pages.",
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether a converted Flexible Section can be converted back to a standard section.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-      "quote": "If you want to prevent members from creating or modifying any SharePoint pages on a site, go to Site Pages, select Settings ... > Library settings > Permissions for this document library, and then set the Members group to Read.",
+      "source": null,
+      "quote": "Searched: \"SharePoint\" \"Flexible Sections\" \"convert back\"; SharePoint \"Flexible Sections\" convert back standard sections permissions. Opened the cited feature blog and read Learn results; no reverse-conversion documentation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Change & support; Why it matters",
+      "type": "behaviour",
+      "claim": "Existing Flexible Section authors receive new guide visibility and width-matching behaviour in the editor.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/spblog/sharepoint-flexible-sections-just-got-more-predictable-and-easier-to-use/4548566",
+      "quote": "Flexible Sections now show visual layout guides ... When you add a web part to the canvas, it automatically matches the layout guide's column width",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-22T01:49:53.635Z",
+    "at": "2026-12-30T05:43:48.220Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -661,6 +672,12 @@
       "date": "2026-12-21",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-22",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -124,15 +124,17 @@ changes:
     note: "Corrected the home site control: its path is now Settings > SharePoint apps > Home sites > + Add > Use an existing communication site, linked to What's new for SharePoint home sites; the site creation path now ends at Allow."
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0

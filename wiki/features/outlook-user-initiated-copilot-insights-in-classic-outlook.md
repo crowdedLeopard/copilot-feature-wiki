@@ -101,15 +101,17 @@ changes:
     note: "Corrected: licensing model set to Not yet published, since no Microsoft page names the tier that covers Explain This; reworded the risk rationale so it no longer says Copilot processes only the selected text."
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0

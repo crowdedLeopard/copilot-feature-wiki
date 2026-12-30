@@ -82,15 +82,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 63 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 57 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-27"
+  date: "2026-12-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 61
+  claims: 57
+  confirmed: 55
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -199,13 +201,13 @@ cost: Medium. Learn says organisers must have a Teams Premium licence to use def
 impact: Medium. Organisers assigned the policy see defaults applied to new meetings and may find options locked or hidden; attendees get any settings the template enforces.
 -->
 
-<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no actions on its own. | Found: Searched: 'Teams default meeting templates takes no actions on its own automatically applies settings unlicensed organizer Teams Premium default'; opened custom-meeting-templates-set-default and custom-meeting-templates-overview. Neither states this unrestricted negative. | Fix: Replace the bullet with: 'The feature automatically applies the configured meeting options when an organiser schedules a meeting.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no actions on its own. | Found: Searched: Teams default meeting templates "takes no actions" automatically settings policy global users assigned create edit template. Opened custom-meeting-templates-set-default and custom-meeting-templates-overview; neither states this unrestricted negative. | Fix: Replace the bullet with: 'The feature automatically applies the configured meeting options when an organiser schedules a meeting.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: closing paragraph / applicability: The Global (Org-wide default) policy applies to users without another applicable assigned policy. | Found: If a user isn't directly assigned a policy or isn't a member of any groups that are assigned a policy, the user gets the global (Org-wide default) policy for that policy type. | Fix: Add https://learn.microsoft.com/microsoftteams/policy-assignment-overview to sources for the Global policy fallback statement. | Source: https://learn.microsoft.com/microsoftteams/policy-assignment-overview
-- [supported, minor] Governance guidance: Before rollout; Cost and licensing / behaviour: Admins can create custom meeting templates in the Teams admin center with editable, locked or hidden options. | Found: Use this procedure to create a custom meeting template in the Teams admin center. ... To prevent the meeting organizer from changing an option, select the option and then select lock. ... To prevent the meeting organizer from seeing an option, select the option and then select Hide. | Fix: Add https://learn.microsoft.com/microsoftteams/create-custom-meeting-template to sources for creating custom meeting templates. | Source: https://learn.microsoft.com/microsoftteams/create-custom-meeting-template
-- [supported, minor] Governance guidance: After rollout / behaviour: Admins can adjust the options of an existing custom meeting template. | Found: If you change the options of an existing template, the changes affect new meetings scheduled using that template, as well as any meetings that are already scheduled with that template. | Fix: Add https://learn.microsoft.com/microsoftteams/create-custom-meeting-template to sources for adjusting custom meeting template options. | Source: https://learn.microsoft.com/microsoftteams/create-custom-meeting-template
-- [contradicted, minor] Governance guidance; Governance controls / consistency: The governance checklist names controls that have no corresponding table rows. | Found: Checklist: 'Create the custom template', 'publish any sensitivity label', 'Check the Copilot setting', 'Assign the policy', 'adjust the template'. Table: 'Which custom meeting template is the default for users in a policy'; 'Which meeting templates users in a policy can see'. | Fix: Remove the checklist steps for creating or adjusting template options, publishing sensitivity labels, checking the Copilot meeting policy and assigning policies: these controls have no corresponding table row. Do not add rows.
+- [supported, minor] Governance guidance: Before rollout; Cost and licensing / behaviour: Admins can create custom meeting templates in the Teams admin center with options left editable, locked or hidden. | Found: Use this procedure to create a custom meeting template in the Teams admin center. ... To prevent the meeting organizer from changing an option, select the option and then select lock. ... To prevent the meeting organizer from seeing an option, select the option and then select Hide. | Fix: Add https://learn.microsoft.com/microsoftteams/create-custom-meeting-template to sources for the existing statement about creating custom meeting templates. | Source: https://learn.microsoft.com/microsoftteams/create-custom-meeting-template
+- [supported, minor] Governance guidance: After rollout / behaviour: Admins can adjust the meeting options of an existing custom template. | Found: If you change the options of an existing template, the changes affect new meetings scheduled using that template, as well as any meetings that are already scheduled with that template. | Fix: Add https://learn.microsoft.com/microsoftteams/create-custom-meeting-template to sources for the existing statement about adjusting custom template options. | Source: https://learn.microsoft.com/microsoftteams/create-custom-meeting-template
+- [supported, minor] Governance controls: closing paragraph / applicability: The Global (Org-wide default) policy applies to users without another applicable assigned policy. | Found: If a user isn't directly assigned a policy or isn't a member of any groups that are assigned a policy, the user gets the global (Org-wide default) policy for that policy type. | Fix: Add https://learn.microsoft.com/microsoftteams/policy-assignment-overview to sources for the existing statement about Global policy fallback. | Source: https://learn.microsoft.com/microsoftteams/policy-assignment-overview
+- [contradicted, minor] Governance guidance; Governance controls / consistency: The governance checklist names controls that have no corresponding controls-table rows. | Found: Checklist: 'Create the custom template', 'publish any sensitivity label', 'Check the Copilot setting', 'Assign the policy', 'adjust the template'. Table: 'Which custom meeting template is the default for users in a policy'; 'Which meeting templates users in a policy can see'. | Fix: Remove the checklist steps for creating or adjusting template options, publishing sensitivity labels, checking the Copilot meeting policy and assigning policies, because these controls have no corresponding table row. Do not add rows.
 -->

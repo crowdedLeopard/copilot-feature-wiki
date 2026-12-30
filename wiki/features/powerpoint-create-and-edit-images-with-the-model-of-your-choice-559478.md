@@ -95,10 +95,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -205,8 +207,8 @@ cost: Low. Copilot in PowerPoint comes with Microsoft 365 Copilot (Basic) and th
 impact: Low. Only PowerPoint desktop users who use Copilot to make images see the new choice, and each user decides whether to change the model.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits an optional image-model choice whose use is user-opt-in. | Found: action: "prepare"; defaultState: "user-opt-in"; "each user decides whether to change the model." The standard assigns review to an optional capability that changes nothing until a user chooses it. | Fix: Set action to "review": the documented change is an optional image-model choice, not a replacement of existing behaviour.
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this optional image-model choice. | Found: action: "prepare"; defaultState: "user-opt-in"; "each user decides whether to change the model." The standard assigns review to an optional capability that changes nothing until a user chooses it. | Fix: Set action to "review": this is an optional image-model choice, not a required change to existing behaviour.
 -->

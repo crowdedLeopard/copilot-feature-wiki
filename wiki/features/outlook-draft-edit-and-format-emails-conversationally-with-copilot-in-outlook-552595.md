@@ -76,7 +76,7 @@ controls:
     note: "The Copilot settings page and the Outlook for Mac preferences reference list no such setting at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-12-17"
+updated: "2026-12-30"
 roadmapModified: "2026-05-06T23:15:10"
 changes:
   - date: "2026-11-28"
@@ -103,19 +103,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-30"
+    note: "Corrected after the independent check: removed the outdated November CY2026 target date given for the government-cloud web item 573280."
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-30"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "2d2a82c3a007684ed57b8f56e0bbcf90"
+  contradicted: 0
+  attempts: 0
+  hash: "3a96c02aa4317b44946ce7b55aef124c"
 ---
 
 ## What's changing
@@ -124,7 +128,7 @@ Copilot in Outlook for Mac becomes a conversational writing partner: the roadmap
 
 Microsoft Learn has no page for this feature at the time of writing (November 2026), so what follows about its behaviour is the roadmap's description. The roadmap does not say where the conversation takes place, whether Copilot changes the draft itself or proposes changes for the user to accept, or what it reads beyond the email being written. Microsoft's release notes of August 11, 2026 describe a neighbouring Outlook item (roadmap 559418, coaching in chat) in which "Users have the option to choose which suggestions are applied, and Copilot updates your email in place"; that is a different roadmap item, and Microsoft has not said this one works the same way.
 
-This item (552595) covers Outlook on **Mac** in **Worldwide (Standard Multi-Tenant)**. Its status is Rolling out, the release phases are General Availability and Preview, the preview date was February CY2026 and the target was May CY2026. Microsoft lists the same feature under a second roadmap item, 573280, for Outlook on the web in GCC, GCC High and DoD, which is In development with a November CY2026 target; see [/features/outlook-draft-edit-and-format-emails-conversationally-with-copilot-in-outlook/](/features/outlook-draft-edit-and-format-emails-conversationally-with-copilot-in-outlook/).
+This item (552595) covers Outlook on **Mac** in **Worldwide (Standard Multi-Tenant)**. Its status is Rolling out, the release phases are General Availability and Preview, the preview date was February CY2026 and the target was May CY2026. Microsoft lists the same feature under a second roadmap item, 573280, for Outlook on the web in GCC, GCC High and DoD, which is In development; see [/features/outlook-draft-edit-and-format-emails-conversationally-with-copilot-in-outlook/](/features/outlook-draft-edit-and-format-emails-conversationally-with-copilot-in-outlook/).
 
 ## Why it matters
 
@@ -205,10 +209,4 @@ The connected-experiences setting is a general control, not a switch for this fe
 risk: Low. The roadmap describes Copilot helping a user write an email in Outlook, which Microsoft already lists as a Copilot feature in Outlook; it describes no new data source, connector or sending on the user's behalf.
 cost: Low. Microsoft lists email drafting in Outlook among the Microsoft 365 Copilot (Basic) in-app features and documents no meter for it; the licence tier for this conversational version is not yet published. The known cost is admin and communication time.
 impact: Medium. Outlook for Mac users in Worldwide tenants who use Copilot notice a new way of composing mail; Windows, web and government-cloud users are not covered by this item.
--->
-
-<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: final paragraph / record: The separate government-cloud web item has a November CY2026 target. | Found: 573280: "targetDate": "January CY2026", "modified": "2026-12-23T00:13:49" | Fix: Remove 'with a November CY2026 target' from the sentence about item 573280. Its current raw/roadmap/items/573280.json record instead says January CY2026; omitting the neighbouring item's date is the smallest correction.
 -->

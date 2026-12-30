@@ -83,15 +83,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
   - date: "2026-12-22"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-22"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 51
+  confirmed: 50
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -186,8 +188,8 @@ cost: Low. The only cost the sources show is admin and communication time; no me
 impact: Medium. Users of the PowerPoint agent on the web would notice it; the roadmap gives no sign that other apps or users are affected.
 -->
 
-<!-- verifier-findings (2026-12-22, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Notifications can reach users outside the PowerPoint tab. | Found: Searched: '"PowerPoint agent" "notifications"'; also searched notification delivery surfaces and unattended permissions; read roadmap, agents and release notes. Leaving PowerPoint is an aim, but no outside-tab delivery surface is specified. | Fix: Replace the sentence with: 'It matters to a service owner mainly because the roadmap aims to let users leave PowerPoint while awaiting a notification, and Microsoft has not yet said where that notification appears or what it contains.'
+- [unsupported, major] Why it matters / notification delivery / behaviour: Notifications can reach users outside the PowerPoint tab. | Found: Searched: '"PowerPoint agent" "offline" notification devices attention permissions' and '"PowerPoint" "Async Notifications"'; read roadmap, agents and release notes. The aim to let users leave PowerPoint does not specify an outside-tab delivery mechanism. | Fix: Replace the sentence with: 'It matters to a service owner mainly because the roadmap aims to let users leave PowerPoint while awaiting a notification, and Microsoft has not yet said where that notification appears or what it contains.'
 -->
