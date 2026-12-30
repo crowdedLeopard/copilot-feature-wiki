@@ -31,9 +31,6 @@ sources:
   - title: "Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes"
     kind: "learn"
-  - title: "Setup - Automatic Recording template for Call Queue"
-    url: "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic"
-    kind: "learn"
   - title: "Reference - Voice applications prerequisites and licensing"
     url: "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing"
     kind: "learn"
@@ -43,12 +40,18 @@ sources:
   - title: "Microsoft Teams Premium licensing"
     url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams"
     kind: "learn"
+  - title: "Use app centric management to manage access to apps"
+    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 569017"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=569017"
     kind: "roadmap"
   - title: "Microsoft 365 Roadmap item 578871"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=578871"
     kind: "roadmap"
+  - title: "Whether call queue calls are recorded and transcribed (Teams admin center)"
+    url: "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic"
+    kind: "learn"
   - title: "Whether call queue calls are recorded and transcribed (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate"
     kind: "learn"
@@ -57,6 +60,9 @@ sources:
     kind: "learn"
   - title: "Which users hold the Teams Phone and Teams Premium licences the Queues app requires (PowerShell)"
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
+    kind: "learn"
+  - title: "Whether the Queues app is available in the organisation (PowerShell)"
+    url: "https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp"
     kind: "learn"
 videos: []
 related: ["microsoft-teams-intelligent-call-recap-for-call-queue-calls-on-mobile","microsoft-teams-automatic-recording-and-transcription-for-teams-call-queues","microsoft-teams-shared-call-history-in-the-queues-app-on-mobile","microsoft-teams-copilot-in-the-queues-app-on-mobile","teams-intelligent-recap-without-saving-transcript"]
@@ -89,8 +95,11 @@ controls:
       surface: "Teams admin center"
       path: "Teams apps > Manage apps > Actions > Org-wide app settings > Microsoft apps"
       docs: "https://learn.microsoft.com/microsoftteams/manage-queues-app"
-    api: null
-    note: "Turning off the Queues app this way also turns off other Microsoft apps like Insights and Tasks. Existing control for the whole app, not for the Recap tab."
+    api:
+      kind: "powershell"
+      call: "Update-M365TeamsApp -Id <QueuesAppId> -AppAssignmentType Noone"
+      docs: "https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp"
+    note: "UI: turning off the Queues app this way also turns off Insights and Tasks. PowerShell: sets the app's availability; under app-centric management, No one means not available to any user. Whole app, not the Recap tab."
   - governs: "A separate switch for the Recap tab on call queue calls"
     scope: "tenant"
     ui: null
@@ -98,7 +107,7 @@ controls:
     note: "Microsoft Learn documents no such switch at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-30"
 roadmapModified: "2026-09-01T23:00:02"
 changes:
   - date: "2026-11-23"
@@ -119,19 +128,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-30"
+    note: "Corrected the Queues app availability row: its PowerShell side now gives Update-M365TeamsApp with -AppAssignmentType Noone, in place of Not yet documented."
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 84
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "a84b2bc7bac65fb248284c651bc640c8"
+  contradicted: 0
+  attempts: 0
+  hash: "13be420e86900f69a52833dec326859b"
 ---
 
 ## What's changing
@@ -210,7 +223,7 @@ The intelligent recap admin page asks for a Teams Premium licence or a Microsoft
 <tbody>
 <tr><td data-label="Control"><strong>Whether call queue calls are recorded and transcribed</strong><br><small class="controls__note">Template is assigned to a call queue on its Templates tab. Transcription is the next toggle in the same template. Learn does not say the template governs the Recap tab itself.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Templates and resources › Templates › Automatic Recording › Add › Call recording <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-CsAutoRecordingTemplate -RecordingEnabled $true -TranscriptionEnabled $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users hold the Teams Phone and Teams Premium licences the Queues app requires</strong><br><small>User</small><br><small class="controls__note">Role required: at least License Administrator or User Administrator. Existing licence control for the Queues app; which licence covers Recap on queue calls is not published.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether the Queues app is available in the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Turning off the Queues app this way also turns off other Microsoft apps like Insights and Tasks. Existing control for the whole app, not for the Recap tab.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Actions › Org-wide app settings › Microsoft apps <a href="https://learn.microsoft.com/microsoftteams/manage-queues-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether the Queues app is available in the organisation</strong><br><small>Tenant</small><br><small class="controls__note">UI: turning off the Queues app this way also turns off Insights and Tasks. PowerShell: sets the app's availability; under app-centric management, No one means not available to any user. Whole app, not the Recap tab.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Actions › Org-wide app settings › Microsoft apps <a href="https://learn.microsoft.com/microsoftteams/manage-queues-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;QueuesAppId&gt; -AppAssignmentType Noone</code> <a href="https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>A separate switch for the Recap tab on call queue calls</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such switch at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -232,13 +245,4 @@ Learn documents Teams calling policies as controlling Copilot in one-to-one and 
 risk: Medium. The Recap tab adds AI-generated summaries and follow-up actions on recorded customer calls; who can see a recap is not documented, and no separate Recap switch is documented.
 cost: Medium. Queues app users need Teams Phone and a Teams Premium licence per Learn; no price or meter specific to the Recap tab is published.
 impact: Medium. The change concerns recorded call queue calls viewed in the Queues app; Microsoft has not documented which roles can see a recap.
--->
-
-<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api; Governance controls: app availability row / absence: Microsoft has not documented automation for controlling the Queues app's availability in the organisation. | Found: This cmdlet allows administrators to modify app state, availability and installation status by adding or removing users and groups or changing assignment type. | Fix: Replace controls[2].api null with kind "powershell", call "Update-M365TeamsApp -Id <QueuesAppId> -AppAssignmentType Noone", and docs "https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp?view=teams-ps"; make the same replacement in the rendered table. Add to the row note: "In tenants using app-centric management, this command sets the specified app's availability to No one; it does not change the org-wide Microsoft apps switch." Cite https://learn.microsoft.com/microsoftteams/app-centric-management, which documents per-app access management and links this cmdlet for changing availability. | Source: https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp?view=teams-ps
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Clouds and platforms / availability: The Queues management page lists iOS support for the app. | Found: and iOS and Android mobile clients. It's not supported on web clients. | Fix: After the Queues app platform sentence, add: "The Teams Premium overview's Queues app platform table lists Mobile as No, conflicting with the management page's iOS and Android support statement." Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#platform-support-for-queues-app, whose Windows, Mac, Mobile and Web entries are Yes, Yes, No and No. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
-- [supported, minor] controls[2].note; Governance controls: prose / applicability: The Queues management page says turning off the org-wide Microsoft apps setting also turns off Insights and Tasks. | Found: You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks. | Fix: Qualify the org-wide-switch note and matching prose with: "For tenants using app-centric management, Microsoft says org-wide app defaults do not apply to apps whose availability was individually saved as Specific users and groups, Everyone or No one, or to blocked apps." Cite https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability alongside the Queues management page. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
 -->

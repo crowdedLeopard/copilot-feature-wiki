@@ -81,15 +81,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 42
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,11 +190,11 @@ cost: Low. The feature comes with the Teams licence users already hold and no se
 impact: Low. Only event producers and broadcast staff who use NDI in Teams notice, through higher-quality feeds and more network traffic on their machines.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters; Risk assessment: Change & support; Governance guidance / record: The increase no longer requires pinning or spotlighting particular users for prioritisation. | Found: without the need to pin or spotlight select users for prioritization. | Fix: After the roadmap description, add: "Microsoft's existing NDI support guidance still recommends pinning a video stream and trying two or three NDI-out streams per computer for stability; the roadmap describes the newer automatic increase to up to eight streams." Cite and add to sources https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3. Its Technical limitations section says to first "pin" a video stream and to try limiting NDI-out video streams to two or three on any single computer.
+- [supported, minor] What's changing; Why it matters; Risk assessment: Change & support; Governance guidance / record: Producers no longer need to pin or spotlight particular participants to prioritise their NDI feeds. | Found: without the need to pin or spotlight select users for prioritization. | Fix: After the roadmap description, add: "Microsoft's existing NDI support guidance still recommends pinning a video stream and trying two or three NDI-out streams per computer for stability; the roadmap describes the newer automatic increase to up to eight streams." Cite and add to sources https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3. Its Technical limitations section says to first "pin" a video stream and to try limiting NDI-out video streams to two or three on any single computer.
 - [supported, minor] What's changing: NDI definition; Why it matters / behaviour: Teams can send each participant's audio and video to NDI production software and hardware. | Found: Individual users: Each user will have a stream available over NDI®. The incoming audio for a meeting is mixed together and will be the same for all individual user streams. | Fix: Replace "lets Teams send each participant's audio and video to production software and hardware such as mixers" with "lets Teams send individual participants' video streams, each with the same mixed incoming meeting audio, to production software and hardware such as mixers". Add https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3 to sources. | Source: https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3
-- [supported, minor] controls[0].note; What's changing; Scope: Who; Governance controls / behaviour: Users allowed broadcast production must also enable Production capabilities in their client. | Found: Users with an enabled Broadcast production with NDI and SDI hardware policy must turn on Production capabilities from Settings > App Permissions in their specific client. | Fix: After the client prerequisite in What's changing, add: "The Learn admin page calls the client setting Production capabilities; Microsoft's linked NDI support instructions call the NDI toggle Production tools." Cite https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3, which says "After installing, turn on the Production tools toggle." | Source: https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings
-- [supported, minor] Scope: Configured by / role: Teams administrators can configure meeting policies through the Teams admin center and associated PowerShell controls. | Found: Teams Administrator | Manage the Teams service, and manage and create Microsoft 365 Groups. | Everything in the Microsoft Teams admin center and associated PowerShell controls, including: - Manage meetings, including meeting policies, configurations, and conference bridges. | Fix: Add https://learn.microsoft.com/microsoftteams/using-admin-roles to sources for the Teams administrator role statement. | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
+- [supported, minor] controls[0].note; What's changing; Scope: Who; Governance controls / behaviour: Policy-enabled users must also turn on Production capabilities in their Teams client. | Found: Users with an enabled Broadcast production with NDI and SDI hardware policy must turn on Production capabilities from Settings > App Permissions in their specific client. | Fix: After the client prerequisite in What's changing, add: "The Learn admin page calls the client setting Production capabilities; Microsoft's linked NDI support instructions call the NDI toggle Production tools." Cite https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3, which says "After installing, turn on the Production tools toggle", and add it to sources. | Source: https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings
+- [supported, minor] Scope: Configured by / role: Teams administrators can configure meeting policies through the Teams admin center and associated PowerShell controls. | Found: Teams Administrator ... Everything in the Microsoft Teams admin center and associated PowerShell controls, including: ... Manage meetings, including meeting policies, configurations, and conference bridges. | Fix: Add https://learn.microsoft.com/microsoftteams/using-admin-roles to sources for the Teams administrator role statement. | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
 -->

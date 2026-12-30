@@ -129,15 +129,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-23"
+  status: "verified-with-gaps"
+  date: "2026-12-30"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -235,4 +237,10 @@ Microsoft Learn documents no setting that turns the translation button on or off
 risk: Low. The roadmap describes users changing the language of a recap they already have, and intelligent recap itself stays under the existing licence and meeting policy controls.
 cost: Low. Known indirect costs are communication and help-desk time for users already licensed for intelligent recap. Microsoft has not published a price or licence rule specific to the translation button.
 impact: Low. Users who hold a Teams Premium or Microsoft Copilot licence and attend meetings with live translated transcription are the ones who notice the option.
+-->
+
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Data exposure / admin-path: Users can share a recap with specified external attendees from Recap > Share > Share via Outlook. | Found: To share the recap via Outlook with specified external attendees, after the meeting, in the Recap tab, users can select Share > Share via Outlook. | Fix: Remove the sentence beginning 'Users can already share a recap'. Although the cited Learn page supports it, https://support.microsoft.com/office/c2e3a0fe-504f-4b2c-bf85-504938f110ef instead labels the action 'Share > Share to email', limits initiation to meeting organizers, co-organizers and presenters, and lists sharing restrictions. Removing this ancillary sentence avoids presenting only one version of conflicting guidance. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
 -->

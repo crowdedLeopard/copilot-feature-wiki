@@ -3,7 +3,7 @@
   "roadmapId": 567469,
   "title": "Microsoft Teams: light mode and other display modes for PowerPoint Live presenters",
   "status": "verified",
-  "date": "2026-12-23",
+  "date": "2026-12-30",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 52,
-    "confirmed": 52,
+    "claims": 53,
+    "confirmed": 53,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately distinguishes the roadmap target from Microsoft's later rollout window. The existing PowerPoint Live policy, its PowerShell command and the licensing description are supported; no presenter display-mode administration control was found.",
+  "summary": "The briefing correctly distinguishes the roadmap target from Microsoft's revised rollout schedule. The existing PowerPoint Live policy, its administration path and PowerShell command, and the licensing description are supported. No separate administrator control for presenter display modes was found.",
   "claims": [
     {
       "n": 1,
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The roadmap describes the choice as based on presenters' preferences and system settings.",
+      "claim": "The roadmap describes the mode choice as based on presenters' preferences and system settings.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "giving presenters the option to present in light, dark, classic, or high contrast mode based on their preferences and system settings.",
@@ -125,7 +125,7 @@
     },
     {
       "n": 10,
-      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "where": "front matter: platforms; What's changing; Why it matters; Scope; Open questions",
       "type": "record",
       "claim": "Desktop, Mac and Web are the only platforms listed in the roadmap record.",
       "status": "supported",
@@ -147,7 +147,29 @@
     },
     {
       "n": 12,
-      "where": "What's changing",
+      "where": "What's changing: opening sentence",
+      "type": "behaviour",
+      "claim": "PowerPoint Live presents a PowerPoint file directly in the Teams meeting rather than as a screen share.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/present-from-powerpoint-live-in-microsoft-teams-28b20e74-7165-499c-9bd4-0ad975d448ad",
+      "quote": "If you're already in a Teams meeting, select Share content and then under the PowerPoint Live section, choose the PowerPoint file you're wanting to present.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: Microsoft Learn documentation gap",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the new presenter display-mode feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" \"light\" \"presenters\"' and '\"PowerPoint Live\" \"display modes\" admin setting'; opened the PowerPoint Live support article, content-sharing policy and sensitive-meeting presentation guidance. No new presenter-mode documentation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: notice revision",
       "type": "record",
       "claim": "MC1462473 was last updated on 30 November 2026.",
       "status": "supported",
@@ -157,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 15,
       "where": "What's changing: Targeted Release window",
       "type": "record",
       "claim": "The notice gives early September 2026 as the beginning of Targeted Release.",
@@ -168,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 16,
       "where": "What's changing: Targeted Release window",
       "type": "record",
       "claim": "The notice expects Targeted Release to complete by late October 2026.",
@@ -179,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 17,
       "where": "What's changing: Targeted Release window",
       "type": "record",
       "claim": "The notice identifies early September as the previous Targeted Release completion expectation.",
@@ -190,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 18,
       "where": "What's changing: General Availability window",
       "type": "record",
       "claim": "The notice gives early September 2026 as the beginning of General Availability.",
@@ -201,21 +223,21 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing: General Availability window",
+      "n": 19,
+      "where": "What's changing: General Availability window; Scope: Rollout",
       "type": "record",
       "claim": "The notice expects General Availability to complete by late January 2027.",
       "status": "supported",
       "source": "Message Center post MC1462473",
-      "quote": "expected to complete by late January 2027 (previously late November 2026)",
+      "quote": "General Availability (Worldwide, GCC, GCC High, DoD): Beginning in early September 2026 and expected to complete by late January 2027 (previously late November 2026)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 20,
       "where": "What's changing: General Availability window",
       "type": "record",
-      "claim": "The previous General Availability completion expectation was late November 2026.",
+      "claim": "The notice identifies late November 2026 as the previous General Availability completion expectation.",
       "status": "supported",
       "source": "Message Center post MC1462473",
       "quote": "expected to complete by late January 2027 (previously late November 2026)",
@@ -223,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "What's changing: General Availability window",
       "type": "record",
       "claim": "The notice's General Availability window covers Worldwide, GCC, GCC High and DoD.",
@@ -234,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing",
+      "n": 22,
+      "where": "What's changing: final sentence",
       "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
+      "claim": "The notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1462473",
       "quote": "Act by: none",
@@ -245,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "Governance guidance: After rollout",
       "type": "record",
-      "claim": "Microsoft's end date for the notice is 1 March 2027.",
+      "claim": "Microsoft's end date for MC1462473 is 1 March 2027.",
       "status": "supported",
       "source": "Message Center post MC1462473",
       "quote": "Microsoft's end date 2027-03-01",
@@ -256,32 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "summary; What's changing; Scope: Roles",
-      "type": "record",
-      "claim": "Microsoft says no admin action is required.",
-      "status": "supported",
-      "source": "Message Center post MC1462473",
-      "quote": "No admin action is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Why it matters; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "Microsoft recommends considering informing regular Teams meeting presenters about the new modes.",
-      "status": "supported",
-      "source": "Message Center post MC1462473",
-      "quote": "Consider informing users who regularly present in Teams meetings about the new display mode options.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 24,
-      "where": "What's changing; Why it matters; Risk assessment; rationale",
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "The change does not alter presentation content.",
+      "claim": "The display-mode change does not alter presentation content.",
       "status": "supported",
       "source": "Message Center post MC1462473",
       "quote": "This change enhances the presenting experience and does not alter presentation content or attendee viewing experiences.",
@@ -290,9 +290,9 @@
     },
     {
       "n": 25,
-      "where": "What's changing; Why it matters; Scope; Governance guidance; rationale",
+      "where": "What's changing; Why it matters; Scope; Governance guidance; rationales",
       "type": "record",
-      "claim": "The change does not alter attendee viewing experiences.",
+      "claim": "The presenter's display-mode choice does not change attendees' viewing experiences.",
       "status": "supported",
       "source": "Message Center post MC1462473",
       "quote": "This change enhances the presenting experience and does not alter presentation content or attendee viewing experiences.",
@@ -301,17 +301,28 @@
     },
     {
       "n": 26,
-      "where": "Why it matters",
+      "where": "summary; What's changing; Scope: Roles",
       "type": "record",
-      "claim": "Microsoft describes the modes as supporting presenters' preferences, accessibility needs and working environments.",
+      "claim": "Microsoft says no administrator action or configuration is required for this feature.",
       "status": "supported",
       "source": "Message Center post MC1462473",
-      "quote": "This enhancement provides greater flexibility, accessibility, and personalization, allowing presenters to use the display mode that best matches their preferences and working environment.",
+      "quote": "No admin action is required.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The display-mode option reaches presenters during rollout without administrator action, matching defaultState on.",
+      "status": "supported",
+      "source": "Message Center post MC1462473",
+      "quote": "Presenters will be able to select from the following display modes when using PowerPoint Live: Light mode- Dark mode- Classic mode- High contrast mode\nNo admin action is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "Scope: Users; rationale: impact",
       "type": "record",
       "claim": "The affected users are presenters sharing PowerPoint content using PowerPoint Live in Teams.",
@@ -322,128 +333,62 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "default",
-      "claim": "The mode option reaches its intended presenters through rollout without administrator enablement.",
+      "n": 29,
+      "where": "Why it matters; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "The display modes let presenters choose an appearance suited to their preferences, accessibility needs and working environment.",
       "status": "supported",
       "source": "Message Center post MC1462473",
-      "quote": "Presenters will be able to select from the following display modes when using PowerPoint Live:\n\n- Light mode- Dark mode- Classic mode- High contrast mode\n\nNo admin action is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "PowerPoint Live presents a PowerPoint file within the Teams meeting rather than requiring a screen share of the presentation.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/present-from-powerpoint-live-in-microsoft-teams-28b20e74-7165-499c-9bd4-0ad975d448ad",
-      "quote": "select Share content and then under the PowerPoint Live section, choose the PowerPoint file you're wanting to present.",
+      "quote": "This enhancement provides greater flexibility, accessibility, and personalization, allowing presenters to use the display mode that best matches their preferences and working environment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What's changing: documentation caveat",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the new presenter display-mode feature.",
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Microsoft recommends considering a communication to users who regularly present in Teams meetings.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint Live\" \"light mode\"; PowerPoint Live light dark classic high contrast presenter display mode admin policy theme automatic. Opened content-sharing policy, presentation-experience and PowerPoint Live support pages; none describes the new presenter modes.",
+      "source": "Message Center post MC1462473",
+      "quote": "Consider informing users who regularly present in Teams meetings about the new display mode options.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not specified whether the presenter mode is automatically selected from the Teams or operating-system theme.",
+      "where": "controls[0].ui; Governance controls: first table row",
+      "type": "admin-path",
+      "claim": "The PowerPoint Live policy is at Teams admin center > Meetings > Meeting policies > policy > Content sharing > PowerPoint Live.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Live presenter mode automatically system theme permissions autonomous. Opened PowerPoint Live support and content-sharing policy pages; read the roadmap and MC1462473. They do not specify automatic theme selection.",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies.\nSelect the policy that you want to edit.\nGo to the Content sharing section.\nThese settings are described in the Screen sharing mode, PowerPoint Live, Whiteboard, Live share, and Shared notes sections",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft's description introduces no new permission requirement for the display modes.",
+      "where": "controls[0].api; Governance controls: first table row",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell supports Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowPowerPointSharing $false to prohibit PowerPoint sharing.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Live presenter mode automatically system theme permissions autonomous. Read MC1462473 and the roadmap description; opened PowerPoint Live support and content-sharing documentation. No new display-mode permission requirement is described.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Module: MicrosoftTeams PowerShell module\nSet-CsTeamsMeetingPolicy -Identity SalesMeetingPolicy -AllowTranscription $True\n-AllowPowerPointSharing\nDetermines whether Powerpoint sharing is allowed in a user's meetings. Set this to TRUE to allow. Set this to FALSE to prohibit.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft's description introduces no new sign-in behaviour for the display modes.",
+      "where": "controls[0].scope and note; Scope: Policy; Governance controls",
+      "type": "applicability",
+      "claim": "The PowerPoint Live meeting policy setting is a per-user policy.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Live presenter mode automatically system theme permissions autonomous. Read MC1462473 and the roadmap; opened PowerPoint Live support. No new sign-in behaviour is described for this display-mode change.",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "PowerPoint Live\nThis is a per-user policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft's description introduces no new sharing behaviour for the display modes.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint Live\" \"display mode\" admin policy PowerShell. Read MC1462473 and opened PowerPoint Live support and content-sharing policies. The display-mode description specifies no new sharing behaviour.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "Microsoft's notice identifies no autonomous actions for this change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Live presenter mode automatically system theme permissions autonomous. Read the supplied MC1462473 in full: it describes presenters selecting modes and identifies no autonomous actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Teams admin center > Meetings > Meeting policies > policy > Content sharing > PowerPoint Live reaches the existing sharing setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "go to Meetings > Meeting policies.\n2. Select the policy that you want to edit.\n3. Go to the Content sharing section.\n4. Select the settings you want to use. These settings are described in the Screen sharing mode, PowerPoint Live, Whiteboard, Live share, and Shared notes sections",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "MicrosoftTeams Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowPowerPointSharing $false disables PowerPoint sharing for that policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Module: MicrosoftTeams PowerShell module\n-AllowPowerPointSharing\nDetermines whether Powerpoint sharing is allowed in a user's meetings. Set this to TRUE to allow. Set this to FALSE to prohibit.\n-Identity\nSpecify the name of the policy being created.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[0].scope; Scope: Policy; Governance controls",
-      "type": "applicability",
-      "claim": "The PowerPoint Live meeting policy setting is per user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "PowerPoint Live\n\nThis is a per-user policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
       "where": "controls[0].governs; Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
       "claim": "The existing PowerPoint Live setting controls whether a user can share PowerPoint presentations in a meeting.",
@@ -454,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 35,
       "where": "controls[0].note; Scope: Policy; Governance controls",
       "type": "applicability",
       "claim": "External participants, including anonymous, guest and external access users, inherit the meeting organiser's policy.",
@@ -465,21 +410,21 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 36,
       "where": "Scope: Policy; Governance guidance: Before rollout; Governance controls",
       "type": "behaviour",
-      "claim": "A user whose PowerPoint Live policy is off cannot share PowerPoint presentations in meetings.",
+      "claim": "A user whose PowerPoint Live policy is off cannot share PowerPoint presentations, even when organising the meeting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "Amanda | Location1MeetingPolicy | Off\n\nAmanda can't share PowerPoint presentations in meetings even if she's the meeting organizer.",
+      "quote": "| Amanda | Location1MeetingPolicy | Off |\nAmanda can't share PowerPoint presentations in meetings even if she's the meeting organizer.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 37,
       "where": "Scope: Policy",
       "type": "behaviour",
-      "claim": "A user whose PowerPoint Live policy is off can still view PowerPoint presentations shared by others.",
+      "claim": "A user whose PowerPoint Live policy is off can still view presentations shared by others.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
       "quote": "Amanda can view the PowerPoint presentations shared by others in the meeting, even though she can't share PowerPoint presentations.",
@@ -487,19 +432,30 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[1]; controls[0].note; Risk assessment: Change & support; Open questions",
+      "n": 38,
+      "where": "controls[1].ui and api; controls[0].note; Risk assessment; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No admin UI or API is documented to choose or restrict the presenter display mode; the existing sharing policy is not a mode selector.",
+      "claim": "Microsoft documents no separate administrator UI or automation to choose or restrict presenter display modes.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"PowerPoint Live\" \"display mode\" admin policy PowerShell; Set-CsTeamsMeetingPolicy PowerPoint Live presenter light display mode theme setting. Opened content-sharing policy and searched Set-CsTeamsMeetingPolicy for light, theme and contrast; no mode control found.",
+      "quote": "Searched: '\"PowerPoint Live\" \"display modes\" admin setting' and '\"PowerPoint Live\" \"display mode\" policy PowerShell Set-CsTeamsMeetingPolicy'; opened content-sharing policy and cmdlet reference, searched reference for light, theme, contrast and DisplayMode; no mode control found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Governance controls: closing paragraph",
+      "n": 39,
+      "where": "Governance controls: paragraph after table",
+      "type": "applicability",
+      "claim": "PowerPoint Live can be managed through administrator policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+      "quote": "PowerPoint Live, Whiteboard, and Shared notes can be managed through admin policies",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls: paragraph after table",
       "type": "applicability",
       "claim": "PowerPoint Live cannot be managed through meeting templates.",
       "status": "supported",
@@ -509,8 +465,8 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Governance controls: closing paragraph",
+      "n": 41,
+      "where": "Governance controls: paragraph after table",
       "type": "applicability",
       "claim": "PowerPoint Live cannot be managed through sensitivity labels.",
       "status": "supported",
@@ -520,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Governance controls: closing paragraph",
+      "n": 42,
+      "where": "Governance controls: paragraph after table",
       "type": "applicability",
-      "claim": "The meeting organiser cannot configure the PowerPoint Live sharing policy.",
+      "claim": "The meeting organiser cannot manage the PowerPoint Live policy setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
       "quote": "PowerPoint Live, Whiteboard, and Shared notes can be managed through admin policies, but not through templates or sensitivity labels, nor by the meeting organizer.",
@@ -531,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Governance controls: closing paragraph",
+      "n": 43,
+      "where": "Governance controls: paragraph after table",
       "type": "applicability",
-      "claim": "PowerPoint Live admin policies apply to users or groups rather than specific meetings.",
+      "claim": "The PowerPoint Live policy can be applied to users or groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
       "quote": "As such, you can only apply them to users or groups, but not to specific meetings.",
@@ -542,63 +498,118 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "n": 44,
+      "where": "Governance controls: paragraph after table",
+      "type": "applicability",
+      "claim": "The PowerPoint Live policy cannot be applied to specific meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+      "quote": "As such, you can only apply them to users or groups, but not to specific meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "Included is the licensing model for this new display option inside the already licensed Teams PowerPoint presenting feature.",
+      "claim": "The licensing model is included: the new display option sits inside PowerPoint sharing covered by Teams plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education\nScreen sharing PowerPoint Audio/Video Desktop | Yes | Yes | Yes | Yes | Yes | Yes",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Screen sharing PowerPoint Audio/Video Desktop | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams service description lists PowerPoint sharing as available in every plan category shown: Business, Enterprise, GCC, GCC High, DoD and Education.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Screen sharing PowerPoint Audio/Video Desktop | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence specific to these display modes, and none is mentioned in the supplied roadmap record or notice.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'PowerPoint Live light mode license licensing price meter Teams'; read the roadmap record, MC1462473, Teams service description and PowerPoint Live support article; searched Teams Premium licensing for PowerPoint, PPT, light mode and display mode. No mode-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft documents no meter for the presenter display-mode feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'PowerPoint Live light mode license licensing price meter Teams'; opened Teams service description, Teams Premium licensing and PowerPoint Live support article; read MC1462473 and roadmap record. No presenter display-mode meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft publishes no licence specific to these display modes.",
+      "claim": "Microsoft describes no new permission associated with the presenter display-mode change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PowerPoint Live light mode license pricing meter Teams; \"PowerPoint Live\" \"light\" licensing meter pricing. Opened Teams service description and PowerPoint Live support; read roadmap and MC1462473. No display-mode-specific licence was stated.",
+      "quote": "Searched: '\"PowerPoint Live\" \"light mode\" permissions sign-in sharing autonomous'; read MC1462473, the roadmap record, PowerPoint Live support article and content-sharing policy. No new display-mode permission described.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "Cost and licensing: Licence",
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Neither the roadmap item nor MC1462473 mentions a licence for the display modes.",
+      "claim": "Microsoft describes no new sign-in behaviour associated with the presenter display-mode change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PowerPoint Live light mode license pricing meter Teams. Read the supplied roadmap record and MC1462473 in full; neither mentions a licence for the presenter display modes.",
+      "quote": "Searched: '\"PowerPoint Live\" \"light mode\" permissions sign-in sharing autonomous'; read MC1462473, the roadmap record, PowerPoint Live support article and content-sharing policy. No new display-mode sign-in behaviour described.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Cost and licensing: Meter; rationale: cost",
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft documents no meter for the presenter display modes.",
+      "claim": "Microsoft describes no new sharing behaviour associated with the presenter display-mode change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PowerPoint Live light mode license pricing meter Teams; \"PowerPoint Live\" \"light\" licensing meter pricing. Opened Teams service description and PowerPoint Live support; read roadmap and MC1462473. No meter for the display modes was found.",
+      "quote": "Searched: '\"PowerPoint Live\" \"light mode\" permissions sign-in sharing autonomous'; read MC1462473, the roadmap record, PowerPoint Live support article and content-sharing policy. No new display-mode sharing behaviour described.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The Teams service description lists Screen sharing PowerPoint Audio/Video Desktop as available in Teams Business and Enterprise plans, GCC, GCC High, DoD and Education.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft's notice identifies no autonomous actions for this change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education\nScreen sharing PowerPoint Audio/Video Desktop | Yes | Yes | Yes | Yes | Yes | Yes",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" \"light mode\" permissions sign-in sharing autonomous'; read MC1462473 in full and opened the PowerPoint Live support article. The notice describes presenter selection and identifies no autonomous actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described whether the presenter display mode is picked up automatically from Teams or operating-system theme settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"PowerPoint Live\" \"theme\" automatic system settings' and 'PowerPoint Live presenter light dark classic high contrast display mode Teams admin policy theme system settings'; read roadmap, MC1462473 and PowerPoint Live support article. Automatic theme selection not specified.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-23T19:40:39.172Z",
+    "at": "2026-12-30T15:42:00.939Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -693,6 +704,12 @@
     },
     {
       "date": "2026-12-13",
+      "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-23",
       "status": "verified",
       "version": 3,
       "model": "gpt-6.1-sol"

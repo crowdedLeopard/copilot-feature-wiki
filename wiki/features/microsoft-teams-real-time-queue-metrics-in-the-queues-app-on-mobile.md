@@ -96,10 +96,12 @@ changes:
     note: "Status moved to Launched; clarified that the org-wide Microsoft apps switch does not override individually saved app assignments in app-centric management, and added that page as a source."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

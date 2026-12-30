@@ -80,15 +80,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 37 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 37 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 36
+  claims: 38
+  confirmed: 37
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -180,10 +182,10 @@ cost: Low. The known indirect cost is support and communication time for Mac use
 impact: Low. Only Mac users notice, and only those who choose to use the new experience, according to the roadmap item.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing, second paragraph / absence: Microsoft Learn does not describe the feature, so the briefing presents its behaviour as known only from the roadmap. | Found: Searched: site:learn.microsoft.com/microsoftteams native macOS sharing experience screen sharing picker. Read content sharing policies and Teams for Mac prerequisites; neither describes the native option. Microsoft's cited Support article does describe it and its opt-in setting. | Fix: Replace the first sentence of this paragraph with 'Microsoft Support also describes the native macOS sharing experience as opt-in and documents its Use macOS content sharing setting.' Cite https://support.microsoft.com/en-us/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8.
-- [supported, minor] Risk assessment: Change & support, second bullet / absence: Microsoft Learn documents no setting that turns the macOS sharing experience on or off for users. | Found: Searched: "Teams" "Use macOS content sharing" "policy"; site:learn.microsoft.com/microsoftteams native macOS sharing experience screen sharing picker. Read content sharing policies and Mac prerequisites; user opt-in is documented on Microsoft Support instead of Learn. | Fix: Replace this bullet with 'Microsoft Learn documents no admin setting specific to this experience at the time of writing (November 2026); users opt in through Use macOS content sharing, and the general Screen sharing mode policy applies.' Cite https://support.microsoft.com/en-us/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every control the governance checklist asks readers to address appears in the controls table. | Found: Remind Mac users that Teams needs the macOS screen recording permission and a Teams restart after granting it. Controls: Whether a user can share a desktop or window in Teams meetings (Screen sharing mode); Tenant or policy switch for the native macOS sharing experience. | Fix: Remove the At rollout bullet 'Remind Mac users that Teams needs the macOS screen recording permission and a Teams restart after granting it.' This checklist control has no table row; retain the permission guidance in Scope without adding a row.
+- [supported, minor] What's changing, second paragraph / absence: Microsoft Learn does not describe the feature, so its behaviour is presented as known from the roadmap. | Found: Searched: site:learn.microsoft.com/microsoftteams "native macOS" "sharing". Read content sharing policies and Teams for Mac prerequisites; neither describes the option. The cited Microsoft Support article does describe the native option and opt-in setting. | Fix: Replace the first sentence of this paragraph with 'Microsoft Support also describes the native macOS sharing experience as opt-in and documents its Use macOS content sharing setting.' Cite https://support.microsoft.com/en-us/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8.
+- [supported, minor] Risk assessment: Change & support, second bullet / absence: Microsoft Learn documents no setting that turns the macOS sharing experience on or off for users. | Found: Searched: "Teams" "Use macOS content sharing"; site:learn.microsoft.com/microsoftteams "native macOS" "sharing". Read content sharing policies and Mac prerequisites. The cited Support article, rather than Learn, documents the user opt-in setting. | Fix: Replace this bullet with 'Microsoft Learn documents no admin setting specific to this experience at the time of writing (November 2026); users opt in through Use macOS content sharing, and the general Screen sharing mode policy applies.' Cite https://support.microsoft.com/en-us/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every control the governance checklist asks readers to address appears in the controls table. | Found: Checklist: 'Remind Mac users that Teams needs the macOS screen recording permission and a Teams restart after granting it.' Table: Screen sharing mode; Tenant or policy switch for the native macOS sharing experience. No screen-recording permission row appears. | Fix: Remove the At rollout bullet 'Remind Mac users that Teams needs the macOS screen recording permission and a Teams restart after granting it.' Retain the permission guidance in Scope; do not add a controls-table row.
 -->

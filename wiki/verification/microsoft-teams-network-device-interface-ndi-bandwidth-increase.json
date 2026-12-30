@@ -3,7 +3,7 @@
   "roadmapId": 529854,
   "title": "Microsoft Teams: more bandwidth for NDI feeds in meetings, webinars and town halls",
   "status": "verified-with-gaps",
-  "date": "2026-12-23",
+  "date": "2026-12-30",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 42,
-    "confirmed": 42,
+    "claims": 41,
+    "confirmed": 41,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The roadmap facts, automatic default, licensing model and both documented policy controls are supported. Minor corrections should acknowledge Microsoft's older pinning and stream-count guidance, clarify that individual NDI video streams share mixed meeting audio, note the differing client setting labels, and cite the administrator-role reference.",
+  "summary": "The roadmap facts, policy controls, automatic default and licensing model are supported. Minor corrections should distinguish mixed meeting audio from individual video streams, acknowledge Microsoft's older pinning guidance and differing client-setting labels, and cite the administrator-role reference.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products",
+      "where": "title; summary; What's changing; Scope: Who",
       "type": "record",
-      "claim": "This is a Microsoft Teams NDI bandwidth increase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Microsoft Teams: Network Device Interface (NDI) bandwidth increase",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "title; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "The bandwidth increase concerns NDI used with meetings, webinars and town halls.",
+      "claim": "The change increases NDI bandwidth in Teams meetings, webinars and town halls.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Teams will soon increase the bandwidth when Network Device Interface (NDI) is used with Teams meetings, webinars, or town halls.",
@@ -47,21 +36,21 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "Bandwidth increases automatically when an NDI feed is subscribed within the meeting.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When an NDI feed is subscribed within the meeting, the bandwidth will automatically increase",
+      "quote": "When an NDI feed is subscribed within the meeting, the bandwidth will automatically increase without the need to pin or spotlight select users for prioritization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "What's changing; Why it matters; Risk assessment: Change & support; Governance guidance",
       "type": "record",
-      "claim": "The increase no longer requires pinning or spotlighting particular users for prioritisation.",
+      "claim": "Producers no longer need to pin or spotlight particular participants to prioritise their NDI feeds.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "without the need to pin or spotlight select users for prioritization.",
@@ -69,10 +58,21 @@
       "fix": "After the roadmap description, add: \"Microsoft's existing NDI support guidance still recommends pinning a video stream and trying two or three NDI-out streams per computer for stability; the roadmap describes the newer automatic increase to up to eight streams.\" Cite and add to sources https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3. Its Technical limitations section says to first \"pin\" a video stream and to try limiting NDI-out video streams to two or three on any single computer."
     },
     {
+      "n": 4,
+      "where": "summary; What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "Customers can experience up to eight distinct NDI streams, depending on network conditions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers can experience up to 8 distinct 1080p NDI streams based on network conditions.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 5,
       "where": "summary; What's changing; Why it matters; Governance guidance",
       "type": "record",
-      "claim": "Customers can experience up to eight distinct 1080p NDI streams.",
+      "claim": "The advertised NDI streams can reach 1080p, depending on network conditions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Customers can experience up to 8 distinct 1080p NDI streams based on network conditions.",
@@ -81,17 +81,6 @@
     },
     {
       "n": 6,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The achievable number and quality of those streams depend on network conditions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Customers can experience up to 8 distinct 1080p NDI streams based on network conditions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: status; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -102,18 +91,7 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "The release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 7,
       "where": "front matter: targetDate; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap target is January CY2026.",
@@ -124,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -135,7 +113,18 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -146,32 +135,21 @@
       "fix": null
     },
     {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Mac\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 12,
-      "where": "front matter: platforms; What's changing; Scope: Platforms",
-      "type": "record",
-      "claim": "Desktop is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Desktop\", \"Mac\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: platforms; What's changing; Scope: Platforms",
-      "type": "record",
-      "claim": "Mac is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Desktop\", \"Mac\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-02-24T00:15:57.",
+      "claim": "The roadmap record was modified at 2026-02-24T00:15:57.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-02-24T00:15:57\"",
@@ -179,19 +157,19 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: defaultState; Why it matters; Risk assessment: Autonomy & actions",
+      "n": 13,
+      "where": "front matter: defaultState; summary; Why it matters; Risk assessment: Autonomy & actions",
       "type": "default",
-      "claim": "The increase is on automatically for existing NDI users without further administrator action.",
+      "claim": "The bandwidth increase is on automatically for existing NDI use without further administrator action.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When an NDI feed is subscribed within the meeting, the bandwidth will automatically increase without the need to pin or spotlight select users for prioritization.",
+      "quote": "When an NDI feed is subscribed within the meeting, the bandwidth will automatically increase",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "summary; What's changing",
+      "n": 14,
+      "where": "title; summary; What's changing",
       "type": "behaviour",
       "claim": "NDI stands for Network Device Interface.",
       "status": "supported",
@@ -201,29 +179,18 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing",
+      "n": 15,
+      "where": "What's changing: NDI definition; Why it matters",
       "type": "behaviour",
-      "claim": "NDI is an industry standard for broadcast production connecting media devices such as mixers.",
+      "claim": "NDI is a broadcast-production standard connecting media devices such as cameras and mixers over a local network or on the same machine.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
-      "quote": "This technology is a widely adopted industry standard for producing live content for streams, with significant awareness and adoption in the professional broadcast world.",
+      "quote": "NDI® technology enables connectivity over a local intranet, including on a local machine. This technology is a widely adopted industry standard for producing live content for streams",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "NDI connects production devices over a local network or on the same machine.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
-      "quote": "NDI® technology enables connectivity over a local intranet, including on a local machine.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 16,
       "where": "What's changing: NDI definition; Why it matters",
       "type": "behaviour",
       "claim": "Teams can send each participant's audio and video to NDI production software and hardware.",
@@ -234,30 +201,19 @@
       "fix": "Replace \"lets Teams send each participant's audio and video to production software and hardware such as mixers\" with \"lets Teams send individual participants' video streams, each with the same mixed incoming meeting audio, to production software and hardware such as mixers\". Add https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3 to sources."
     },
     {
-      "n": 20,
-      "where": "controls[0].ui; Governance controls: first row",
-      "type": "admin-path",
-      "claim": "The Teams admin center path is Meetings > Meeting policies > policy > Audio & video > Broadcast production with NDI and SDI hardware.",
+      "n": 17,
+      "where": "summary; What's changing; Why it matters; Risk assessment: Data exposure; Scope; rationale: risk",
+      "type": "applicability",
+      "claim": "NDI production requires the user's broadcast production meeting policy to be enabled, so tenants that never enabled it do not receive this change in NDI use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
-      "quote": "go to Meetings > Meeting policies.\n2. Select an existing policy or create a new one.\n3. Go to the Audio & video section.\n4. Turn the Broadcast production with NDI and SDI hardware toggle On.",
+      "quote": "To turn on NDI® and SDI broadcast features for a user, you can use the Teams admin center or PowerShell.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "controls[0].api; Governance controls: first row",
-      "type": "command",
-      "claim": "MicrosoftTeams PowerShell supports Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowNDIStreaming $false to disable NDI production.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "### -AllowNDIStreaming\nThis parameter enables the use of NDI technology to capture and deliver broadcast-quality audio and video over your network.\nType: | Boolean\n### -Identity\nSpecify the name of the policy being created.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].note; What's changing; rationale: risk",
+      "n": 18,
+      "where": "controls[0].note; What's changing; Governance controls; rationale: risk",
       "type": "default",
       "claim": "Broadcast production with NDI and SDI hardware is Off by default.",
       "status": "supported",
@@ -267,10 +223,21 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 19,
+      "where": "controls[0].note; What's changing; Scope: Who; Governance controls",
+      "type": "behaviour",
+      "claim": "Policy-enabled users must also turn on Production capabilities in their Teams client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
+      "quote": "Users with an enabled Broadcast production with NDI and SDI hardware policy must turn on Production capabilities from Settings > App Permissions in their specific client.",
+      "severity": "minor",
+      "fix": "After the client prerequisite in What's changing, add: \"The Learn admin page calls the client setting Production capabilities; Microsoft's linked NDI support instructions call the NDI toggle Production tools.\" Cite https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3, which says \"After installing, turn on the Production tools toggle\", and add it to sources."
+    },
+    {
+      "n": 20,
       "where": "controls[0].note; Risk assessment: Data exposure; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "Microsoft advises against enabling broadcast production globally for security.",
+      "type": "behaviour",
+      "claim": "Microsoft advises against enabling broadcast production as a global policy setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
       "quote": "For the most secure solution, don't turn on this policy as a global setting.",
@@ -278,21 +245,32 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "controls[0].note; What's changing; Scope: Who; Governance controls",
-      "type": "behaviour",
-      "claim": "Users allowed broadcast production must also enable Production capabilities in their client.",
+      "n": 21,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "The broadcast-production path is Teams admin center > Meetings > Meeting policies > policy > Audio & video > Broadcast production with NDI and SDI hardware.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
-      "quote": "Users with an enabled Broadcast production with NDI and SDI hardware policy must turn on Production capabilities from Settings > App Permissions in their specific client.",
-      "severity": "minor",
-      "fix": "After the client prerequisite in What's changing, add: \"The Learn admin page calls the client setting Production capabilities; Microsoft's linked NDI support instructions call the NDI toggle Production tools.\" Cite https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3, which says \"After installing, turn on the Production tools toggle.\""
+      "quote": "go to Meetings > Meeting policies. ... Select an existing policy or create a new one. ... Go to the Audio & video section. ... Turn the Broadcast production with NDI and SDI hardware toggle On.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 25,
-      "where": "summary; controls[0].governs; What's changing; Why it matters; Scope; rationale: risk and impact",
+      "n": 22,
+      "where": "controls[0].api; Governance controls: first row",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowNDIStreaming $false controls NDI production through the MicrosoftTeams module.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Set-CsTeamsMeetingPolicy ... [[-Identity] <XdsIdentity>] ... [-AllowNDIStreaming <Boolean>] ... This parameter enables the use of NDI technology to capture and deliver broadcast-quality audio and video over your network.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].scope; Governance controls; Governance guidance",
       "type": "applicability",
-      "claim": "NDI use is gated by each user's broadcast production meeting policy, so tenants that have not enabled it are unaffected.",
+      "claim": "Broadcast production is controlled through a meeting policy for the user rather than requiring a global enablement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings",
       "quote": "To turn on NDI® and SDI broadcast features for a user, you can use the Teams admin center or PowerShell.",
@@ -300,30 +278,30 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 24,
       "where": "controls[1].ui; Governance controls: second row",
       "type": "admin-path",
-      "claim": "Media bit rate (Kbps) is under Teams admin center > Meetings > Meeting policies > policy > Audio & video.",
+      "claim": "The media bit-rate path is Teams admin center > Meetings > Meeting policies > policy > Audio & video > Media bit rate (Kbps).",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video",
-      "quote": "go to Meetings > Meeting policies.\n2. Select an existing policy or create a new one.\n3. Go to the Audio & video section\n## Media bit rate (Kbps)",
+      "quote": "go to Meetings > Meeting policies. ... Select an existing policy or create a new one. ... Go to the Audio & video section ... Media bit rate (Kbps)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 25,
       "where": "controls[1].api; Governance controls: second row",
       "type": "command",
-      "claim": "MicrosoftTeams PowerShell supports Set-CsTeamsMeetingPolicy -Identity <policy name> -MediaBitRateKb <UInt32> to set the media bitrate.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -MediaBitRateKb <UInt32> sets the media bit rate through the MicrosoftTeams module.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "### -MediaBitRateKb\nDetermines the media bit rate for audio/video/app sharing transmissions in meetings.\nType: | UInt32",
+      "quote": "Set-CsTeamsMeetingPolicy ... [[-Identity] <XdsIdentity>] ... [-MediaBitRateKb <UInt32>] ... Determines the media bit rate for audio/video/app sharing transmissions in meetings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "controls[1].governs; Governance controls: closing paragraph",
+      "n": 26,
+      "where": "controls[1].governs; controls[1].scope; Governance controls",
       "type": "applicability",
       "claim": "Media bit rate is a per-user policy for audio, video and video-based app-sharing transmissions in calls and meetings.",
       "status": "supported",
@@ -333,8 +311,8 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[1].note; Governance controls: closing paragraph",
+      "n": 27,
+      "where": "controls[1].note; Governance controls",
       "type": "applicability",
       "claim": "The Media bit rate policy does not affect the Teams web client.",
       "status": "supported",
@@ -344,43 +322,43 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 28,
       "where": "controls[1].note; Why it matters; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn does not explicitly say whether the media bitrate policy limits these NDI feeds.",
+      "claim": "Microsoft Learn does not explicitly explain whether the Media bit rate setting limits the increased NDI feeds.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams NDI bandwidth increase 529854 disable switch bandwidth MediaBitRateKb; \"Teams\" \"NDI\" \"MediaBitRateKb\". Read meeting-policies-audio-and-video, use-ndi-in-meetings, Set-CsTeamsMeetingPolicy and NDI support; no explicit NDI bitrate-policy interaction.",
+      "quote": "Searched: 'Teams NDI bandwidth increase 529854 disable switch AllowNDIStreaming MediaBitRateKb' and '\"NDI\" \"MediaBitRateKb\"'; read use-ndi-in-meetings, meeting-policies-audio-and-video and Set-CsTeamsMeetingPolicy. No explanation of their interaction with the increase was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].ui; controls[2].api; What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "No separate admin UI or API switch is documented for disabling the bandwidth increase while retaining NDI.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"NDI\" bandwidth disable Teams PowerShell switch'; read use-ndi-in-meetings, settings-policies-reference and Set-CsTeamsMeetingPolicy, including all NDI and bit-rate matches. Only the general NDI enablement and media bit-rate controls were found, not a separate increase switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].note; Governance controls: third row",
+      "type": "applicability",
+      "claim": "Disabling the broadcast-production policy removes the user's NDI production capability rather than just the bandwidth increase.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "-AllowNDIStreaming ... This parameter enables the use of NDI technology to capture and deliver broadcast-quality audio and video over your network. ... Type: | Boolean",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "controls[2].ui; controls[2].api; What's changing; Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Microsoft documents no separate admin UI or API switch to disable the bandwidth increase while retaining NDI.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams NDI bandwidth increase 529854 disable switch bandwidth MediaBitRateKb; \"Teams\" \"NDI\" \"bandwidth increase\". Read use-ndi-in-meetings, settings-policies-reference, meeting-policies-audio-and-video and searched Set-CsTeamsMeetingPolicy for NDI/bandwidth; no separate switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[2].note; Risk assessment: Autonomy & actions",
-      "type": "applicability",
-      "claim": "Disabling the existing broadcast production policy disables NDI itself rather than just the increase.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3",
-      "quote": "To start using NDI®, your admin will need to enable the broadcast production policy. Once the policy is turned on, NDI® will be available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost",
+      "where": "front matter: licensing.model; rationale: cost",
       "type": "licensing",
-      "claim": "The included model uses the existing Teams entitlement, licensed through qualifying Microsoft 365 offerings or a standalone Teams SKU.",
+      "claim": "The licensing model is included within the Teams product licence, with nothing specific to this bandwidth option published.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
@@ -388,79 +366,101 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 32,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "absence",
-      "claim": "The NDI admin page lists policy and client prerequisites without naming a broadcast production licence.",
+      "type": "licensing",
+      "claim": "Microsoft Teams can be licensed through qualifying Microsoft 365 offerings or as a standalone SKU.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"NDI\" \"license\" \"price\"; site:learn.microsoft.com/microsoftteams \"NDI\" \"meter\" \"license\". Read the complete use-ndi-in-meetings page: its prerequisites concern the broadcast policy and client production capabilities, not a licence.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "The NDI admin page names no broadcast-production licence prerequisite.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"NDI\" \"license\" Teams broadcast production'; read the entire use-ndi-in-meetings page. Its prerequisites are the broadcast-production policy and client Production capabilities; it names no licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "absence",
       "claim": "No licence specific to the NDI bandwidth increase is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams NDI bandwidth increase licensing price meter client version 1080p bandwidth; \"Teams\" \"NDI\" \"license\" \"price\". Read Teams service description and NDI admin/support pages; searched Teams licensing results; no bandwidth-increase-specific licence.",
+      "quote": "Searched: 'Teams NDI bandwidth increase license pricing meter 1080p' and '\"NDI\" \"license\" Teams broadcast production'; read use-ndi-in-meetings and the Teams service description. No increase-specific licence was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 35,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "absence",
       "claim": "No price specific to the NDI bandwidth increase is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"NDI\" \"license\" \"price\"; Teams NDI bandwidth increase licensing price meter client version 1080p bandwidth. Read Teams service description, NDI admin/support pages and Teams interoperability pricing excerpts; no price for this increase.",
+      "quote": "Searched: 'Teams NDI bandwidth increase license pricing meter 1080p'; read use-ndi-in-meetings and the Teams service description. Neither gives a price for the increase, and the search found none.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No Microsoft meter is documented for this change as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams NDI bandwidth increase license pricing meter 1080p'; read use-ndi-in-meetings and the Teams service description. No meter for the NDI bandwidth increase was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Cost and licensing: Meter",
+      "where": "Cost and licensing: Not yet published; Open questions",
       "type": "absence",
-      "claim": "Microsoft documents no meter for this bandwidth change as of December 2026.",
+      "claim": "Microsoft has not published the bandwidth per NDI feed after this increase.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com/microsoftteams \"NDI\" \"meter\" \"license\"; Teams NDI bandwidth increase licensing price meter client version 1080p bandwidth. Read Teams service description and NDI admin/support pages; results name no meter for the increase.",
+      "quote": "Searched: 'Teams NDI bandwidth increase feed bandwidth Mbps client version'; read use-ndi-in-meetings and the linked NDI Support page, plus prepare-network search excerpts. General meeting/event bitrates do not specify a post-increase NDI-feed bitrate.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Cost and licensing: Not yet published; Open questions",
+      "where": "Scope: Rollout; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not published the per-feed bandwidth after this NDI increase.",
+      "claim": "No specific Teams client version is published for the bandwidth increase.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams NDI bandwidth increase licensing price meter client version 1080p bandwidth; \"Teams\" \"NDI\" \"bandwidth increase\". Read NDI admin/support and prepare-network excerpts; generic meeting/event bitrates do not specify this NDI per-feed bandwidth.",
+      "quote": "Searched: 'Teams NDI bandwidth increase feed bandwidth Mbps client version'; read the roadmap record, use-ndi-in-meetings and the linked NDI Support page. None identifies a client version carrying this increase.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Scope: Rollout; Open questions",
+      "where": "What's changing: roadmap attribution",
       "type": "absence",
-      "claim": "No Teams client version carrying this bandwidth increase is published.",
+      "claim": "Microsoft Learn does not yet describe the specific automatic NDI bandwidth increase.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com/microsoftteams \"NDI\" \"version\" \"bandwidth\"; Teams NDI bandwidth increase licensing price meter client version 1080p bandwidth. Read roadmap, NDI admin/support pages and Teams admin release-note excerpts; no version for this increase.",
+      "quote": "Searched: '\"NDI\" \"bandwidth increase\"' and 'Microsoft Teams Network Device Interface NDI automatic bandwidth eight 1080p streams version pricing'; read use-ndi-in-meetings, settings-policies-reference and Use NDI for custom layouts. No description of the specific increase was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "What's changing",
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Learn does not yet describe the specific automatic NDI bandwidth change, so its behaviour is attributed to the roadmap.",
+      "claim": "The supplied roadmap describes no new identity, permission or sign-in behaviour.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"NDI\" \"bandwidth increase\"; Teams NDI bandwidth increase 529854 disable switch bandwidth MediaBitRateKb. Read use-ndi-in-meetings, policy references and NDI support; results describe existing NDI or generic bandwidth, not this automatic increase.",
+      "quote": "Searched: the entire supplied roadmap description for identity, permission and sign-in changes. It describes increased bandwidth on NDI subscription, no pinning or spotlighting for prioritisation, and up to eight 1080p streams; it describes no identity change.",
       "severity": null,
       "fix": null
     },
@@ -471,24 +471,13 @@
       "claim": "Teams administrators can configure meeting policies through the Teams admin center and associated PowerShell controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "Teams Administrator | Manage the Teams service, and manage and create Microsoft 365 Groups. | Everything in the Microsoft Teams admin center and associated PowerShell controls, including:\n- Manage meetings, including meeting policies, configurations, and conference bridges.",
+      "quote": "Teams Administrator ... Everything in the Microsoft Teams admin center and associated PowerShell controls, including: ... Manage meetings, including meeting policies, configurations, and conference bridges.",
       "severity": "minor",
       "fix": "Add https://learn.microsoft.com/microsoftteams/using-admin-roles to sources for the Teams administrator role statement."
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap describes no new identity, permission or sign-in behaviour.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When an NDI feed is subscribed within the meeting, the bandwidth will automatically increase without the need to pin or spotlight select users for prioritization.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-23T09:36:16.795Z",
+    "at": "2026-12-30T15:41:58.967Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -583,6 +572,12 @@
   "history": [
     {
       "date": "2026-12-12",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-23",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"
