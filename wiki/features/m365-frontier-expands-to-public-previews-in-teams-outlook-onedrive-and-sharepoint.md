@@ -91,15 +91,17 @@ changes:
     note: "Corrected after the independent check: the government-cloud sentence now says Standard and Deferred release are supported there and Frontier is not; removed the unsupported claim that the old release screen retires; cited the Targeted release retirement page for the legacy path."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0

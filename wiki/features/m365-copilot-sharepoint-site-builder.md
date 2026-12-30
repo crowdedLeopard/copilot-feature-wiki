@@ -99,15 +99,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 96
+  claims: 88
+  confirmed: 87
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -221,8 +223,8 @@ cost: Variable. Learn lists creating entire sites and solutions as advanced work
 impact: Medium. The preview page requires a Copilot licence, permission to create sites and tenant preview enablement using All Sites or Exclude Selected Sites; the Get started page lists creating entire sites under capabilities requiring Copilot Credits.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks readers to check automatic service coverage, but the controls table covers spending-policy limits and billing method rather than that option. | Found: check whether Allow new agents and services as they become available is on for existing policies ... Copilot Credits limits and billing method for the spending policy covering advanced work in SharePoint | Fix: The automatic-service-coverage checklist step has no corresponding table control. Replace the first At rollout bullet with: "Create or review the spending policy in the Microsoft 365 admin center." Keep the documented automatic-coverage explanation in Cost and licensing.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks readers to check automatic service coverage, but the controls table documents spending-policy limits and billing method rather than that setting. | Found: check whether Allow new agents and services as they become available is on for existing policies. ... Copilot Credits limits and billing method for the spending policy covering advanced work in SharePoint | Fix: Replace the first At rollout bullet with: "Create or review the spending policy in the Microsoft 365 admin center." Keep the documented automatic-service-coverage explanation in Cost and licensing; do not add a control row.
 -->

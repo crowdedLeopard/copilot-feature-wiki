@@ -86,15 +86,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 57 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 57 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 60 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 55
+  claims: 60
+  confirmed: 58
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -192,12 +194,12 @@ cost: Low. Microsoft says Copilot memory is available to Copilot Chat users with
 impact: Medium. People who use Copilot voice chat notice spoken answers that reflect their saved memories and chat history details; admins and other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: No new data source is added. | Found: Searched: Microsoft 365 Copilot voice chat memory "data source" "voice". Read roadmap, memory management, Enhanced personalization overview, Windows guidance and voice FAQ; existing memories are described, but no source states that no new data source is added. | Fix: Delete 'No new data source is added.' Keep the preceding sourced description of the user's memories.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A voice chat reads memory but does not change it. | Found: Searched: Copilot voice memory pricing license automatic save edit memories; Copilot voice memory edit date. Read roadmap, memory management, Windows guidance and voice FAQ; they prohibit user modification, not every possible automatic memory change. | Fix: Delete ', so a voice chat reads memory but does not change it'. Keep 'The roadmap item states users cannot modify or edit memories from voice chat yet'.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: No new data source is added. | Found: Searched: "voice" "memory" "data source" Copilot; Microsoft 365 Copilot voice chat memory new data source edit memories release date. Read roadmap, memory management, Enhanced personalization overview, Windows guidance and voice FAQ; none states this. | Fix: Delete 'No new data source is added.' Keep the preceding sourced description of the user's memories.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A voice chat reads memory but does not change it. | Found: Searched: "voice chat" "memories" "automatically"; Copilot voice memory pricing license meter edit memories automatic save. Read roadmap, voice FAQ, memory management and user personalization guidance; user editing is barred, but automatic changes are not ruled out. | Fix: Delete ', so a voice chat reads memory but does not change it'. Keep 'The roadmap item states users cannot modify or edit memories from voice chat yet'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model, licensing.notes; Cost and licensing; Scope; rationale: cost / licensing: Memory is included for Copilot Chat users with and without a Microsoft Copilot licence. | Found: Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot license. | Fix: Keep the memory entitlement and included model, but qualify the licensing explanation with: 'Memory availability does not establish access to voice: Microsoft's voice FAQ currently says voice features require a Microsoft Copilot licence.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64, which states 'Voice features aren't currently available for users without a Microsoft Copilot license'. | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
+- [supported, minor] front matter: licensing.model, licensing.notes; Cost and licensing; Scope; rationale: cost / licensing: Memory is included for Copilot Chat users with and without a Microsoft Copilot licence. | Found: Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot license. | Fix: Keep the memory entitlement and included model, but add: 'Memory availability does not establish access to voice: Microsoft's voice FAQ currently says voice features require a Microsoft Copilot licence.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64, which states 'Voice features aren't currently available for users without a Microsoft Copilot license'. | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
 - [supported, minor] Risk assessment: Change & support / behaviour: No audio from voice chats is stored. | Found: No user or Copilot audio is stored. | Fix: Replace 'and no audio is stored' with 'and Microsoft's voice FAQ says conversation audio is temporarily stored when feedback is turned on and deleted after 48 hours; otherwise no user or Copilot audio is stored'. Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64, which states 'If feedback is turned on, conversation audio is temporarily stored' and 'After 48 hours, this audio data is deleted.' | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
 -->

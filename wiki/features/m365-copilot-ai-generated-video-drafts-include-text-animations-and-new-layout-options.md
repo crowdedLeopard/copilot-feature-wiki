@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "variable"
 impact: "low"
-defaultState: "on"
+defaultState: "unknown"
 action: "none"
 licensing:
   model: "mixed"
@@ -70,7 +70,7 @@ controls:
     note: "Beta API. The request body sets periodLimit or perUserLimit. Users who hit the limit lose access until credits reset on the first of the month."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-12-23"
+updated: "2026-12-30"
 roadmapModified: "2026-09-08T22:57:21"
 changes:
   - date: "2026-11-30"
@@ -95,19 +95,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 78 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-30"
+    note: "Corrected: the default state is now Not stated, and Why it matters no longer says the new layouts reach users without administrator action, since the roadmap does not say whether administrator action is needed."
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-30"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
+  claims: 77
   confirmed: 77
-  unconfirmed: 1
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "fbbd8b490d90beac00162109d8b8a939"
+  attempts: 0
+  hash: "9a18254766ba452379f2ac17fa3f511c"
 ---
 
 ## What's changing
@@ -120,7 +124,7 @@ The roadmap record lists the item as Launched, with a target of May CY2026, in G
 
 ## Why it matters
 
-The roadmap describes a change to the appearance of generated video drafts. Going by the roadmap wording, users who can already create videos with Copilot get the new layouts and text animations in their drafts without an administrator doing anything. Teams that check generated videos against a house style before publishing should expect drafts to look different from the ones they are used to.
+The roadmap describes a change to the appearance of generated video drafts. The roadmap says users will find updated layouts and text animations on Copilot-generated video projects; it does not state whether this change requires administrator action. Teams that check generated videos against a house style before publishing should expect drafts to look different from the ones they are used to.
 
 The point for a service owner is the service around the change. Microsoft Learn lists Clipchamp: Copilot video creation among the services managed by usage-based billing in Copilot Credits, so the spending policies that cover it decide who can use it and how much they can spend. Microsoft has not stated whether the new layouts and animations change how many credits a draft uses.
 
@@ -199,10 +203,4 @@ Both rows govern the Clipchamp video creation service as a whole through Copilot
 risk: Low. The roadmap describes a change to how generated drafts look; Microsoft documents no new data source, permission or action for it.
 cost: Variable. Microsoft Learn lists Clipchamp: Copilot video creation among services billed in Copilot Credits; no credit rate for it, or for the new layouts, is given on that page.
 impact: Low. Only people who create videos with Copilot in Clipchamp notice, and they see differently styled drafts.
--->
-
-<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters / default: The new layouts and text animations reach existing video creators without administrator action. | Found: Searched: "557560" "layouts"; "Clipchamp" "text animations" "default"; "Clipchamp" "new layout" "automatically". Read roadmap, How to create video with Copilot, and How to enable or disable features in Clipchamp. | Fix: Set defaultState to "unknown". Replace the second sentence of Why it matters with: "The roadmap says users will find updated layouts and text animations on Copilot-generated video projects; it does not state whether this change requires administrator action." The documented opt-in for AI video creation is a prerequisite for the surrounding service, not evidence of the layouts' rollout default.
 -->

@@ -90,15 +90,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 54
+  confirmed: 53
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -194,8 +196,8 @@ cost: Low. Recording is part of Clipchamp Standard, which the service descriptio
 impact: Medium. People who record screen, camera or narration in the Clipchamp editor on the web will see a changed recorder; other Clipchamp users are not named as affected.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every control the governance checklist asks administrators to review is represented in the controls table. | Found: Review OneDrive and SharePoint storage use if narration and re-recording increase project sizes. / The controls table lists Clipchamp service-plan access, sensitivity-label support and the absent recorder switch, but no storage-usage monitoring control. | Fix: Remove the After rollout bullet 'Review OneDrive and SharePoint storage use if narration and re-recording increase project sizes.' It asks for a control review with no corresponding table row.
+- [contradicted, minor] Governance guidance: After rollout / consistency: Every control the governance checklist asks readers to review has a corresponding controls-table row. | Found: Review OneDrive and SharePoint storage use if narration and re-recording increase project sizes. / The table covers Clipchamp service-plan access, sensitivity-label support and the absent recorder switch, but not storage-usage monitoring. | Fix: Remove the After rollout bullet 'Review OneDrive and SharePoint storage use if narration and re-recording increase project sizes.' It asks for a control review without a corresponding table row.
 -->

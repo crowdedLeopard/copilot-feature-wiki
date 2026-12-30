@@ -87,18 +87,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-23"
+  status: "held"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 48
+  confirmed: 47
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "4481e1f48c169db6b1c2c33d60c7eac0"
 ---
 
@@ -188,4 +190,10 @@ Microsoft documents no admin setting for the screenshot button itself at the tim
 risk: Low. Users could already attach screenshots by hand; the button makes it quicker, and the prompts stay inside Copilot Chat under enterprise data protection for work accounts.
 cost: None. Microsoft lists the feature under Copilot Chat, which Microsoft states is available at no additional cost to users with an eligible Microsoft 365 subscription.
 impact: Medium. Copilot Chat users on Windows see a new capture button; nothing changes for users who do not select it.
+-->
+
+<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters: first paragraph / behaviour: The practical question is what users may capture, not whether data leaves the tenant. | Found: Additional terms from uploaded files or content actively viewed in Edge may also be sent to the Bing search service to ground responses if Copilot Chat needs them to understand the user's prompt. | Fix: Replace 'The practical question for a service owner is what users may capture, not whether data leaves the tenant.' with 'Service owners should decide what users may capture.' Enterprise data protection does not justify dismissing all outbound-data questions: Microsoft distinguishes protected prompts from generated search queries sent to Bing. | Source: https://learn.microsoft.com/copilot/plan/privacy-and-protections
 -->

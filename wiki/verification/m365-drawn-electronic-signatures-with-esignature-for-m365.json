@@ -3,7 +3,7 @@
   "roadmapId": 548670,
   "title": "eSignature for Microsoft 365: signers can draw their signature as well as type it",
   "status": "verified",
-  "date": "2026-12-23",
+  "date": "2026-12-30",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 56,
-    "confirmed": 56,
+    "claims": 55,
+    "confirmed": 55,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: the roadmap and Microsoft documentation support the signing behaviour, service controls and request-based pricing. Targeted searches found no documented control restricting signers to typing or drawing.",
+  "summary": "The briefing passes: the roadmap record and Microsoft Learn support the signing experience, service controls, audit search and request-based pricing. Targeted searches found no documented control restricting typed versus drawn signatures, no automation for the service settings panel and no separate published charge for drawing.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; rationale: risk",
+      "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "Signers can draw electronic signatures on PDFs using a stylus, touch or mouse.",
+      "claim": "Drawing on PDFs with a stylus, touch or mouse is an addition to the existing typed electronic signature option.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Signers will be able to add their electronic signature to PDFs using a stylus, touch, or mouse, in addition to the existing typed signature option.",
@@ -37,28 +37,17 @@
     },
     {
       "n": 2,
-      "where": "title; What's changing",
-      "type": "record",
-      "claim": "Drawing is an addition to an existing typed signature option.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "in addition to the existing typed signature option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is March CY2026.",
@@ -69,13 +58,24 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
       "severity": null,
       "fix": null
     },
@@ -86,37 +86,26 @@
       "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: products; What's changing",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap products are Microsoft 365, SharePoint and Word.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"products\": [\n    \"Microsoft 365\",\n    \"SharePoint\",\n    \"Word\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: products; What's changing",
-      "type": "record",
-      "claim": "The products listed are Microsoft 365, SharePoint and Word.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft 365\", \"SharePoint\", \"Word\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -124,10 +113,21 @@
       "fix": null
     },
     {
+      "n": 9,
+      "where": "What's changing; Why it matters; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "The current signing guide offers each signer the choice to type or draw their name on the signing screen.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-review-sign-requests",
+      "quote": "To add your signature, type or draw your name.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 10,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "A signer can choose a different ink colour before drawing.",
+      "claim": "A signer can choose a different ink colour before drawing their signature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-review-sign-requests",
       "quote": "If you want to choose a different ink color for your drawn signature, simply select the color and draw your signature.",
@@ -149,7 +149,7 @@
       "n": 12,
       "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "Signing takes place in a document viewer that opens in a new browser tab.",
+      "claim": "Signing takes place in a document viewer that opens in a new browser tab after consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-review-sign-requests",
       "quote": "Once you accept the eSignature terms and conditions, the document viewer opens in a new browser tab.",
@@ -171,7 +171,7 @@
       "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Recipients of Word requests receive a link to sign by email.",
+      "claim": "Recipients of Word-originated requests receive an email link to sign the PDF copy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-create-request-word",
       "quote": "You'll receive a mail confirmation when the request was sent and recipients receive a link in mail to sign a PDF copy of the Word document.",
@@ -180,9 +180,9 @@
     },
     {
       "n": 15,
-      "where": "front matter: defaultState; Why it matters; Risk assessment; rationale: impact",
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "The signature method is user-opt-in: each signer chooses whether to type or draw.",
+      "claim": "Drawing is user-opt-in within the existing enabled signing service, with the method offered to signers without a separate administrator setup step.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-review-sign-requests",
       "quote": "To add your signature, type or draw your name.",
@@ -191,28 +191,6 @@
     },
     {
       "n": 16,
-      "where": "controls[2]; summary; Why it matters; Risk assessment; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no tenant UI or API control restricting signers to typed or drawn signatures.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: eSignature drawn typed signature restrict admin setting PowerShell Microsoft Graph signature method; \"eSignature\" \"drawn\" \"restrict\". Read signing and setup guides; searched Set-SPOTenant and Set-SPOSite references for eSignature/signature. No method restriction documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Why it matters; Governance guidance: At rollout; rationale: impact",
-      "type": "default",
-      "claim": "Signers using an already enabled eSignature service are offered drawing without an additional administrator action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-review-sign-requests",
-      "quote": "To add your signature, type or draw your name. If you want to choose a different font style for your typed signature, select Change font and choose the font you want to use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
       "where": "Why it matters; Scope; Governance guidance: Before rollout",
       "type": "default",
       "claim": "The eSignature service itself requires administrator setup before people can use it.",
@@ -223,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 17,
       "where": "Why it matters; Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The service uses simple electronic signatures under applicable law, including eIDAS, rather than a different legal signature class for drawing.",
+      "claim": "The service uses simple electronic signatures under applicable law, including the eIDAS Regulation, rather than a different signature class for drawing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-overview",
       "quote": "The eSignature service uses simple electronic signatures as defined under applicable law including, but not limited, to the Regulation (EU) No 910/2014 (the eIDAS Regulation).",
@@ -234,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 18,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "eSignature creates a sharing link for signers to access the document.",
@@ -245,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 19,
       "where": "Risk assessment: Data exposure; Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "External signers access SharePoint as guests through Microsoft Entra ID.",
@@ -256,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 20,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "Conditional Access can prevent an external signer from accessing or signing the document.",
+      "claim": "Conditional Access can prevent an external recipient from accessing or signing an eSignature document.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
       "quote": "Depending on the admin setup, external signers might not be able to access and read the document for signing. In some other cases, they might be able to access the document for signing, but the signing operation is unsuccessful.",
@@ -267,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 21,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "An audit trail is appended to the signed PDF after all recipients have signed, including when a signer draws.",
+      "claim": "After all recipients sign, an audit trail is appended to the signed PDF, including requests using drawn signatures.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-review-sign-requests",
       "quote": "After all recipients sign the document, the signatures are added and an audit trail is appended to the signed PDF.",
@@ -278,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 22,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "The completed signed document is digitally signed with a Microsoft certificate.",
@@ -289,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 23,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Signing requires the recipient to enter their input and submit it rather than happening autonomously.",
+      "claim": "The signature is supplied by the signer, who then submits to complete their signing process rather than having drawing sign autonomously.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-review-sign-requests",
       "quote": "When you have entered all of the required input, select Submit to complete the signing process.",
@@ -300,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 24,
       "where": "front matter: licensing.model; Cost and licensing",
       "type": "licensing",
-      "claim": "eSignature is licensed through consumption-based pay-as-you-go billing.",
+      "claim": "eSignature has a consumption-based, pay-as-you-go licensing model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
       "quote": "This is a pay-as-you-go service that is set up in the Microsoft 365 admin center.",
@@ -311,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 25,
       "where": "front matter: licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
       "claim": "An Azure subscription must be linked to pay-as-you-go billing before eSignature can be used.",
@@ -322,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 26,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "The published eSignature price is USD $2.00 per request.",
+      "claim": "The eSignature meter is priced at USD $2.00 per request.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
       "quote": "| eSignature | The number of electronic signature requests created. Up to 10 recipients can be included in each request. | $2.00/request |",
@@ -333,7 +311,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 27,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "The eSignature meter counts electronic signature requests created.",
@@ -344,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 28,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "cost",
       "claim": "Each request can include up to 10 recipients.",
@@ -355,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 29,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "Charges appear in the Azure subscription specified when pay-as-you-go billing was set up.",
@@ -366,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 30,
       "where": "Cost and licensing: Signers",
       "type": "licensing",
       "claim": "A recipient does not need a SharePoint licence to sign.",
@@ -377,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 31,
       "where": "Cost and licensing: Signers",
       "type": "behaviour",
       "claim": "A recipient does not need a Microsoft account to sign.",
@@ -388,32 +366,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "front matter: licensing.notes; Cost and licensing: This feature",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence specific to drawn signatures.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: eSignature drawn signature pricing license charge per request. Opened Overview of eSignature, Set up eSignature, signing guide and pay-as-you-go pricing; they document service billing and signer requirements, not a drawn-signature licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing: This feature",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate charge for drawing a signature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: eSignature drawn signature pricing license charge per request. Opened pay-as-you-go pricing, Overview of eSignature and signing guide; pricing counts requests created and names no separate drawing charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
+      "n": 32,
       "where": "Cost and licensing: This feature; rationale: cost",
       "type": "cost",
-      "claim": "The published billing unit is request creation rather than the recipient's choice between typing and drawing.",
+      "claim": "The published meter bills request creation, not the choice of typed or drawn input.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
       "quote": "| eSignature | The number of electronic signature requests created. Up to 10 recipients can be included in each request. | $2.00/request |",
@@ -421,10 +377,32 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing: This feature",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence for drawn signatures.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: eSignature drawn signatures licensing separate charge price ink signature reuse saved; \"eSignature\" \"drawn\" \"price\". Opened Overview of eSignature, Set up eSignature, the signing guide and pay-as-you-go pricing; no drawing-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing: This feature",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge for drawn signatures.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"eSignature\" \"drawn\" \"price\"; eSignature drawn signatures licensing separate charge price ink signature reuse saved. Opened pay-as-you-go pricing, Overview of eSignature and the signing guide; no separate drawing charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Scope: Who sees it; rationale: impact",
       "type": "availability",
-      "claim": "Requests can be sent to recipients inside and outside the organisation.",
+      "claim": "The eSignature service sends requests to people both inside and outside the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-overview",
       "quote": "With eSignature, you can quickly and securely send documents for signature to people both inside and outside of your organization.",
@@ -432,21 +410,21 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 36,
       "where": "Scope: Who sees it",
       "type": "behaviour",
-      "claim": "Requests using Adobe Acrobat Sign or Docusign use those providers to facilitate signing.",
+      "claim": "Adobe Acrobat Sign and Docusign requests use those providers to facilitate the signing process.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-overview",
-      "quote": "The providers facilitate the signing process and send out all relevant notifications.",
+      "quote": "The eSignature platform is integrated with electronic signature providers Adobe Acrobat Sign and Docusign eSignature. ... The providers facilitate the signing process and send out all relevant notifications.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 37,
       "where": "Scope: Where",
-      "type": "availability",
-      "claim": "The service supports requests from PDFs stored in enabled SharePoint libraries.",
+      "type": "behaviour",
+      "claim": "PDF requests can originate from documents in an eSignature-enabled SharePoint library.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
       "quote": "The eSignature service lets a requester start a signature request from a PDF document that is saved in a SharePoint library on which eSignature is enabled.",
@@ -454,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 38,
       "where": "Scope: Clouds",
       "type": "availability",
-      "claim": "Learn describes service availability as worldwide excluding Indonesia.",
+      "claim": "Learn says the eSignature service is available worldwide excluding Indonesia.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-overview",
       "quote": "The eSignature service is available worldwide (excluding Indonesia) via the Microsoft 365 public cloud.",
@@ -465,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 39,
       "where": "Scope: Clouds",
       "type": "availability",
       "claim": "For multi-geo tenants, the service is available only in the home geo.",
@@ -476,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[0].note; Scope: Prerequisite; Governance controls",
+      "n": 40,
+      "where": "Scope: Prerequisite; controls[0].note; Governance controls",
       "type": "role",
-      "claim": "A SharePoint Administrator or Global Administrator can set up eSignature in the Microsoft 365 admin center.",
+      "claim": "A SharePoint Administrator or Global Administrator can configure eSignature in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
       "quote": "You must be a SharePoint Administrator or Global Administrator to be able to access the Microsoft 365 admin center and set up eSignature.",
@@ -487,32 +465,32 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "n": 41,
+      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "The service switch is at Microsoft 365 admin center > Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > eSignature > Let people in your organization use eSignature.",
+      "claim": "The tenant switch is at Microsoft 365 admin center > Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > eSignature > Let people in your organization use eSignature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
-      "quote": "Under Document & image services, select eSignature.\n5. On the eSignature panel, select Let people in your organization use eSignature.",
+      "quote": "Settings > Org settings ... Pay-as-you-go services ... Settings ... Under Document & image services, select eSignature. ... On the eSignature panel, select Let people in your organization use eSignature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 42,
       "where": "controls[0].api; Governance controls",
       "type": "absence",
-      "claim": "No PowerShell or Microsoft Graph equivalent for the eSignature service enablement setting is documented.",
+      "claim": "No PowerShell or Microsoft Graph equivalent for the eSignature tenant service switch is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: eSignature enable disable sites Set-SPOTenant PowerShell Microsoft Graph API settings; \"eSignature\" \"Microsoft Graph\" settings sites. Read setup; searched full Set-SPOTenant/Set-SPOSite references for eSignature/signature, with no matches.",
+      "quote": "Searched: eSignature enable disable selected sites PowerShell Set-SPOTenant Microsoft Graph API configuration; \"eSignature\" \"Microsoft Graph\" settings. Opened Set up eSignature; searched Set-SPOTenant for eSignature, e-signature and signature: no matches.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
+      "n": 43,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "Site selection is at Microsoft 365 admin center > Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > eSignature > Where can eSignature be used? > All sites or Selected sites (up to 100).",
+      "claim": "Site scope is at Microsoft 365 admin center > Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > eSignature > Where can eSignature be used? > All sites or Selected sites (up to 100).",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
       "quote": "On the eSignature panel, in the Where can eSignature be used? section, select All sites or Selected sites (up to 100).",
@@ -520,21 +498,21 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 44,
       "where": "controls[1].api; Governance controls",
       "type": "absence",
-      "claim": "No automation equivalent for the eSignature panel's allowed-site selection is documented.",
+      "claim": "No PowerShell or Microsoft Graph equivalent for the eSignature selected-sites setting is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: eSignature enable disable sites Set-SPOTenant PowerShell Microsoft Graph API settings; \"eSignature\" \"PowerShell\" sites enable disable. Read setup and searched full Set-SPOSite/Set-SPOTenant references for eSignature/signature; no matching setting.",
+      "quote": "Searched: eSignature enable disable selected sites PowerShell Set-SPOTenant Microsoft Graph API configuration; \"eSignature\" \"PowerShell\" enable sites; \"eSignature\" \"Microsoft Graph\" settings. Read setup; searched Set-SPOTenant for signature/eSignature: no matches.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 45,
       "where": "controls[1].note; Governance controls table",
       "type": "behaviour",
-      "claim": "Selected sites can be picked or supplied in a CSV listing no more than 100 sites.",
+      "claim": "The selected-sites control accepts up to 100 sites, chosen directly or uploaded in a CSV.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
       "quote": "Follow the instructions to either select the sites or upload a CSV listing a maximum of 100 sites.",
@@ -542,54 +520,54 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[0].note; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "Service enablement and allowed-site settings govern eSignature generally, rather than selecting between typed and drawn signing.",
+      "n": 46,
+      "where": "controls[2]; summary; Why it matters; Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no administrator UI or automation setting to restrict signers to typed or drawn signatures.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
-      "quote": "To specify the sites where users can use eSignature, follow these steps.",
+      "source": null,
+      "quote": "Searched: \"eSignature\" \"draw\" \"setting\"; eSignature typed drawn signature administrator restrict disable drawing signature method saved reuse license pricing. Opened the signing guide and Set up eSignature; searched Set-SPOTenant for signature: no method restriction.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 47,
       "where": "controls[3].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The Microsoft Purview portal's Audit > Search page is the UI for searching audit records.",
+      "claim": "The audit search interface is Microsoft Purview portal > Audit > Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "Select the Audit solution card. If the Audit solution card isn't displayed, select View all solutions and then select Audit from the Core section.\n3. On the Search page, configure the following search criteria as applicable:",
+      "quote": "Sign in to the Microsoft Purview portal. ... Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 48,
       "where": "controls[3].api; Governance controls table",
       "type": "command",
       "claim": "Search-UnifiedAuditLog -StartDate <date> -EndDate <date> -Operations <operation names> searches the unified audit log by date range and operation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchange/search-unifiedauditlog",
-      "quote": "The Operations parameter filters the log entries by operation. The available values for this parameter depend on the RecordType value.",
+      "quote": "Search-UnifiedAuditLog\n    -EndDate <ExDateTime>\n    -StartDate <ExDateTime> ... [-Operations <String[]>] ... The Operations parameter filters the log entries by operation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 49,
       "where": "controls[3].note; Governance controls",
       "type": "role",
-      "claim": "Audit searches require Audit Logs or View-Only Audit Logs roles.",
+      "claim": "Searching audit logs requires Audit Logs or View-Only Audit Logs permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log.",
+      "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log. ... To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 50,
       "where": "controls[3].note; Governance controls table",
       "type": "command",
-      "claim": "Search-UnifiedAuditLog is run in Exchange Online PowerShell.",
+      "claim": "Search-UnifiedAuditLog runs in Exchange Online PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "You have to run this cmdlet in Exchange Online PowerShell.",
@@ -597,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 51,
       "where": "controls[3].note; Governance guidance: After rollout",
       "type": "applicability",
-      "claim": "eSignature activities can be found in the Purview audit log by searching for eSignature* in Activities - operation names.",
+      "claim": "eSignature activity is logged in Purview Audit and can be found with eSignature* in Activities - operation names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-overview",
       "quote": "The eSignature service enables logging of eSignature activities in the Purview Audit log. Activities can be viewed by opening the audit log and searching for eSignature* in the Activities - operation names field.",
@@ -608,7 +586,7 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 52,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "The overview lists Document was signed by the recipient as a logged activity.",
@@ -619,30 +597,41 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 53,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The overview names no separate audit activity for the signature method.",
+      "claim": "The overview's list of logged activities names no separate activity for the signature method.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"eSignature\" \"typed\" \"audit\"; eSignature drawn signatures automatic available signers saved reuse audit typed drawn. Read Overview of eSignature's complete activity list and Audit log activities search excerpt: neither names a typed/drawn-method activity.",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-overview",
+      "quote": "Request was created; Request was sent; Request was canceled; Request was declined; Request was completed; Link to the signed document has expired; Document was viewed by recipient; Document was signed by the recipient; Document was downloaded by recipient",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Open questions",
+      "n": 54,
+      "where": "controls[0].note; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "The tenant and site controls govern the eSignature service, rather than selecting between the typed and drawn inputs offered within it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/esignature-setup",
+      "quote": "On the eSignature panel, clear the Let people in your organization use eSignature check box. ... To specify the sites where users can use eSignature, follow these steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Open questions: reuse",
       "type": "absence",
-      "claim": "The signing guide does not say whether drawn signatures are reused in later requests or captured afresh.",
+      "claim": "The signing guide does not state whether drawn signatures are saved for reuse in later requests.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: eSignature drawn signatures automatic available signers saved reuse audit typed drawn. Read Review and sign a signature request in eSignature in full; it documents typing, drawing and prepopulated initials, but not drawn-signature reuse across requests.",
+      "quote": "Searched: eSignature drawn signatures licensing separate charge price ink signature reuse saved; eSignature typed drawn signature administrator restrict disable drawing signature method saved reuse license pricing. Read the full signing guide; later-request signature reuse is not described.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-23T03:35:15.589Z",
+    "at": "2026-12-30T07:58:26.544Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -763,6 +752,12 @@
     },
     {
       "date": "2026-12-11",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-23",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

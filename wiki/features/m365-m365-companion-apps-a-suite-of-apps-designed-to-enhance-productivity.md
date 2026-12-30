@@ -85,15 +85,17 @@ changes:
     note: "Corrected: removed the claim that the apps act only when opened (the overview recommends them as start-up apps), dropped the open question on locally stored data, and completed three admin and user paths."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -186,10 +188,10 @@ cost: Low. Microsoft provided the apps at no extra cost with eligible Microsoft 
 impact: Medium. The apps were installed automatically on Windows 11 devices with Microsoft 365 Apps, so users who adopted them lose them from the taskbar and need to move to Outlook, Teams and File Explorer.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; Why it matters; Risk assessment; rationale: risk / behaviour: Microsoft no longer provides updates or fixes, including security fixes, for the companion apps. | Found: Microsoft no longer provides updates and fixes, including security fixes, for the companion apps. | Fix: After the no-further-updates statement, add: 'The overview still describes frequent updates and bug fixes, whereas the retirement page explicitly says Microsoft no longer provides them.' The differing overview text is at https://learn.microsoft.com/microsoft-365-apps/companions/overview#updates-and-support. | Source: https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement
-- [supported, minor] Scope: Unmanaged devices; Governance guidance: At rollout / admin-path: Users uninstall through Windows Settings > Apps > Installed apps > Microsoft 365 companions > Uninstall. | Found: To uninstall, go to Windows Settings > Apps > Installed apps, search for Microsoft 365 companions, and select the … menu next to it. Select Uninstall, and then confirm. | Fix: In Scope and At rollout, use 'Windows Settings > Apps > Installed apps > Microsoft 365 companions > ... menu > Uninstall'. The omitted more-options menu is documented at https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement. | Source: https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement
-- [supported, minor] Governance guidance: After rollout / admin-path: Device status for the uninstall script is reached through Intune Devices > Scripts and remediations > Platform scripts. | Found: Monitor the run status of the script by going to Devices > Scripts and remediations > Platform scripts. Select the platform script you created, such as "Uninstall Microsoft 365 Companion apps," and then review Device status. | Fix: Replace the monitoring instruction with 'Review Microsoft Intune admin center > Devices > Scripts and remediations > Platform scripts > uninstall platform script > Device status until no reporting device still has the apps.' This supplies the omitted target-selection step documented at https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement. | Source: https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement
+- [supported, minor] summary; Why it matters; Risk assessment: Security & identity; rationale: risk / behaviour: Microsoft no longer provides updates or fixes, including security fixes, for the companion apps. | Found: Microsoft no longer provides updates and fixes, including security fixes, for the companion apps. | Fix: After the no-further-updates statement, add: 'The overview still describes frequent updates and bug fixes, whereas the retirement page explicitly says Microsoft no longer provides them.' The differing overview text is at https://learn.microsoft.com/microsoft-365-apps/companions/overview#updates-and-support. | Source: https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement
+- [supported, minor] Governance guidance: After rollout / admin-path: Device status for the uninstall script is reviewed under Intune Devices > Scripts and remediations > Platform scripts. | Found: Monitor the run status of the script by going to Devices > Scripts and remediations > Platform scripts. Select the platform script you created, such as "Uninstall Microsoft 365 Companion apps," and then review Device status. | Fix: Replace the monitoring instruction with 'Review Microsoft Intune admin center > Devices > Scripts and remediations > Platform scripts > uninstall platform script > Device status until no reporting device still has the apps.' | Source: https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement
+- [supported, minor] Scope: Unmanaged devices; Governance guidance: At rollout / admin-path: Users uninstall through Windows Settings > Apps > Installed apps > Microsoft 365 companions > Uninstall. | Found: To uninstall, go to Windows Settings > Apps > Installed apps, search for Microsoft 365 companions, and select the … menu next to it. Select Uninstall, and then confirm. | Fix: In Scope and At rollout, use 'Windows Settings > Apps > Installed apps > Microsoft 365 companions > ... menu > Uninstall'. | Source: https://learn.microsoft.com/microsoft-365-apps/companions/companion-app-retirement
 -->

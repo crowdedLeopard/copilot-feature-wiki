@@ -89,15 +89,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-30"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,9 +197,9 @@ cost: Low. Copilot Notebooks need a Microsoft Copilot licence (the requirements 
 impact: Low. The roadmap describes users creating notebooks from recommendations on the web. Microsoft has not documented where recommendations appear or whether anything is prepared before selection.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: New notebooks are stored in the user-owned SharePoint Embedded container shared with Loop My workspace. | Found: Copilot Pages create `.page` files and Copilot Notebooks create `.pod` files, both stored in the same user-owned SharePoint Embedded container used by Loop My workspace. | Fix: Replace the unqualified storage assertion with: 'The requirements and admin policies pages describe notebooks as stored in the user-owned SharePoint Embedded container shared with Loop My workspace. However, the storage page says Pages and Notebooks now live in OneDrive for Business, with SharePoint Embedded retained for those created before November 2025; Microsoft has not reconciled these descriptions.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. Remove the prediction of more content in those containers. In the Information Barriers bullet, replace 'which is where notebooks are stored' with 'which the compliance summary describes as notebook storage, although the storage page describes newer notebooks as OneDrive files'. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
-- [supported, minor] Cost and licensing: Indirect costs; rationale: cost / cost: Copilot Notebook storage counts toward the organisation's overall SharePoint quota. | Found: Storage counts toward your organization's overall SharePoint quota. | Fix: Replace the unqualified storage-cost statement and its rationale repetition with: 'The admin policies page says notebook storage counts toward the organisation's SharePoint quota, but the storage page says newer notebooks count against the user's OneDrive storage limit, with SharePoint quota applying to notebooks created before November 2025. Confirm which storage model applies before forecasting capacity.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage alongside the existing source. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: New notebooks are stored in the user-owned SharePoint Embedded container shared with Loop My workspace. | Found: Copilot Pages create `.page` files and Copilot Notebooks create `.pod` files, both stored in the same user-owned SharePoint Embedded container used by Loop My workspace. | Fix: Replace the unqualified storage statement with: 'The requirements and admin policies pages describe notebooks as stored in the user-owned SharePoint Embedded container shared with Loop My workspace. However, the storage page says Pages and Notebooks now live in OneDrive for Business, with SharePoint Embedded retained for those created before November 2025; Microsoft has not reconciled these descriptions.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage, which states 'Pages and Notebooks are stored in OneDrive for Business' and 'created before November 2025 continue to be stored in the user-owned SharePoint Embedded container'. Remove the prediction of more content in those containers. In the Information Barriers bullet, replace 'which is where notebooks are stored' with 'which the compliance summary describes as notebook storage, although the storage page describes newer notebooks as OneDrive files'. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements
+- [supported, minor] Cost and licensing: Indirect costs; rationale: cost / cost: Copilot Notebook storage counts toward the organisation's overall SharePoint quota. | Found: Storage counts toward your organization's overall SharePoint quota. | Fix: Replace the unqualified capacity statement and its rationale repetition with: 'The admin policies page says notebook storage counts toward the organisation's SharePoint quota, but the storage page says newer notebooks count against the user's OneDrive storage limit, with SharePoint quota applying to notebooks created before November 2025. Confirm which storage model applies before forecasting capacity.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage alongside the existing source. That page states 'Counts against user's OneDrive storage limit' for current notebooks and 'All legacy Copilot Pages and legacy Copilot Notebooks count against your organization's SharePoint storage quota.' | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
 -->

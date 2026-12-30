@@ -49,14 +49,14 @@ sources:
   - title: "Supported resources for remediation and applyOnce (preview)"
     url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
     kind: "learn"
+  - title: "Overview of Cloud Policy service for Microsoft 365"
+    url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+    kind: "learn"
   - title: "Which users hold the Microsoft 365 Copilot licence that meeting preparation requires (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
   - title: "Which users hold the Microsoft 365 Copilot licence that meeting preparation requires (PowerShell)"
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    kind: "learn"
-  - title: "Whether Copilot features are available in Outlook on iOS and Android (connected experiences that analyze content) (Microsoft 365 Apps admin center)"
-    url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     kind: "learn"
   - title: "Whether Copilot features are available in Outlook on iOS and Android (connected experiences that analyze content) (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
@@ -80,7 +80,7 @@ controls:
     ui:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+      docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences"
     api:
       kind: "graph"
       call: "POST /beta/admin/configurationManagement/configurationMonitors"
@@ -110,19 +110,23 @@ changes:
     note: "Corrected the connected-experiences row: added the preview Graph applyOnce call, which covers tenant-level policies only; completed the Cloud Policy path; removed the policy-priority checklist step."
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 53 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-30"
+    note: "Corrected the connected-experiences row: its admin path now links to the iOS privacy controls page, which lists the analyze-content Cloud Policy setting."
+  - date: "2026-12-30"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-30"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
-  unconfirmed: 1
+  claims: 60
+  confirmed: 60
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "97886386174e1858f31b579e8b1dd3fb"
+  attempts: 0
+  hash: "3e63e16da9dea5adcd8165480f4180ef"
 ---
 
 ## What's changing
@@ -190,7 +194,7 @@ Microsoft has not stated what happens on arrival, and no source says behaviour c
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot licence that meeting preparation requires</strong><br><small>User</small><br><small class="controls__note">Governs Copilot meeting preparation as a whole, not the Outlook mobile entry point alone. Needs at least License Administrator or User Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot features are available in Outlook on iOS and Android (connected experiences that analyze content)</strong><br><small>User</small><br><small class="controls__note">Also turns off Copilot in Excel, OneNote, PowerPoint and Word. Office Apps Administrator recommended. API: preview, applyOnce mode, tenant-level policy only, not group-targeted policies; see notes below.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot features are available in Outlook on iOS and Android (connected experiences that analyze content)</strong><br><small>User</small><br><small class="controls__note">Also turns off Copilot in Excel, OneNote, PowerPoint and Word. Office Apps Administrator recommended. API: preview, applyOnce mode, tenant-level policy only, not group-targeted policies; see notes below.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant or user switch for meeting preparation in Outlook mobile alone</strong><br><small>Tenant</small><br><small class="controls__note">Neither the Copilot settings page nor the Outlook for iOS and Android app configuration keys document such a switch at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -216,10 +220,8 @@ cost: Low. The roadmap item says the feature requires a Microsoft 365 Copilot li
 impact: Medium. Noticed by users with a Microsoft 365 Copilot licence who use Outlook on iOS or Android, a specific group rather than most users.
 -->
 
-<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[1].ui; Governance controls table / admin-path: The UI documentation link supplies the Cloud Policy route through Configure Settings to Allow the use of connected experiences in Office that analyze content. | Found: Searched: overview-cloud-policy for the full setting label; read its creation steps and ios-privacy-preferences. The route and label are verified across those pages, but the row's linked overview does not document the named setting itself. | Fix: Keep the existing path. Change controls[1].ui.docs and the matching table Learn link to https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences, which explicitly lists 'Allow the use of connected experiences in Office that analyze content' as a Cloud Policy setting. Retain overview-cloud-policy in sources for the route into Configure Settings.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; controls[1].note; Governance controls table and preview automation paragraph / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the connected-experiences setting once using the documented baseline. | Found: Create a new [configurationMonitor] ... applies a desired-state baseline once in `applyOnce` mode. POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Append to controls[1].note and the corresponding table note: 'Request body: mode=applyOnce, status=active; baseline.resources uses resourceType microsoft.copilot.allowofficeexperiencesanalyzingcontent, resourceVersion 1, and properties.value "0" to disable or "1" to enable the setting.' The prose already supplies these details, but the row note should identify the deciding request-body property. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[1].api; controls[1].note; Governance controls table and prose / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the connected-experiences setting with the qualified applyOnce configuration explained below the table. | Found: Create a new configurationMonitor object ... applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Append to controls[1].note: 'Request body: baseline.resources[].properties.value sets the control ("0" to disable; "1" to enable), with resourceType microsoft.copilot.allowofficeexperiencesanalyzingcontent and resourceVersion 1.' These properties are already explained in the prose; name them directly in the row note too. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 523204,
   "title": "Microsoft 365 Copilot: voice chats answer using the user's existing memories",
   "status": "verified-with-gaps",
-  "date": "2026-12-23",
+  "date": "2026-12-30",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 57,
-    "confirmed": 55,
+    "claims": 60,
+    "confirmed": 58,
     "unconfirmed": 2,
     "contradicted": 0,
     "blocker": 0,
     "major": 2,
     "minor": 2
   },
-  "summary": "Pass with two descriptive gaps: the sources do not establish that voice chats never change memory or that the change adds no data source. The audio statement follows the cited Windows guidance, but Microsoft's voice FAQ qualifies it for feedback; the licensing explanation should also distinguish memory availability from licensed access to voice.",
+  "summary": "Pass with two unsupported descriptions: Microsoft does not establish that this change adds no data source or that voice conversations can never change memory automatically. The documented control, default and roadmap details check out; the licensing explanation should distinguish memory entitlement from voice access, and the audio statement needs the feedback-storage qualification.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: title, products; Scope",
-      "type": "record",
-      "claim": "This feature concerns Microsoft Copilot in Microsoft 365.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"title\": \"Microsoft Copilot (Microsoft 365): Voice chats can reference Memory\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "title; summary; What's changing; Why it matters; Scope; rationale: impact",
       "type": "record",
-      "claim": "Copilot can answer in voice chat using existing memories stored in the user's personalization settings.",
+      "claim": "Copilot voice chats can answer using the user's existing memories.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "While users are in M365 Copilot voice chat, Copilot can respond using existing memories already stored in user personalization settings.",
@@ -47,10 +36,21 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "What's changing; Risk assessment: Autonomy & actions; Scope; rationale: risk",
       "type": "record",
-      "claim": "Users cannot add to or edit memories from voice chat yet.",
+      "claim": "Users cannot add to or edit their memories from voice chats yet.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users cannot modify/edit their memories from voice chats yet due to privacy considerations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap attributes the restriction on editing memories from voice chats to privacy considerations.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users cannot modify/edit their memories from voice chats yet due to privacy considerations.",
@@ -59,20 +59,9 @@
     },
     {
       "n": 4,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap attributes the restriction on editing memories in voice chat to privacy considerations.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users cannot modify/edit their memories from voice chats yet due to privacy considerations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "What's changing; Risk assessment: Data exposure; Governance guidance; rationale: risk",
       "type": "record",
-      "claim": "All memories usable in voice responses are visible and manageable by users in their Personalization settings.",
+      "claim": "All memories usable in voice chat are visible and manageable by users in their Personalization settings.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "All memories that can be used for Copilot responses in voice chat are visible and manageable by users in their Personalization settings.",
@@ -80,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap record lists the feature as Rolling out.",
+      "claim": "The roadmap record still lists the feature as Rolling out.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
@@ -91,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The general availability target is January CY2026.",
+      "claim": "The general availability target is January CY2026, which has passed as of the run date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2026\"",
@@ -102,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The preview date is November CY2025.",
+      "claim": "The roadmap preview date is November CY2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"November CY2025\"",
@@ -113,10 +102,21 @@
       "fix": null
     },
     {
+      "n": 8,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -127,7 +127,7 @@
       "n": 10,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Android, Desktop, iOS, Mac and Web.",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
@@ -136,31 +136,20 @@
     },
     {
       "n": 11,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The record lists General Availability and Preview release phases.",
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no dedicated page for memory in voice chat specifically.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot voice chat memory new data source edit memories release date. Read memory management, Windows guidance and voice FAQ; the FAQ covers voice memory, but no dedicated Learn page was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The January CY2026 target has passed while the supplied record still says Rolling out.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Rolling out\", \"targetDate\": \"January CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Governance guidance: After rollout",
+      "where": "What's changing; Governance guidance: After rollout; Open questions",
       "type": "behaviour",
-      "claim": "The memory management documentation marks Copilot personalization and memory as preview and subject to change.",
+      "claim": "The cited Copilot memory management page marks personalization and memory as preview and subject to change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Copilot personalization and memory are in preview and subject to change.",
@@ -168,10 +157,21 @@
       "fix": null
     },
     {
+      "n": 13,
+      "where": "What's changing; Governance guidance: At rollout; rationale: impact",
+      "type": "behaviour",
+      "claim": "Copilot memories include saved memories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "Memories, which include saved memories, details inferred from chat history and custom instructions",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 14,
       "where": "What's changing; Governance guidance: At rollout; rationale: impact",
       "type": "behaviour",
-      "claim": "Copilot memory includes saved memories.",
+      "claim": "Copilot memories include details inferred from chat history.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Memories, which include saved memories, details inferred from chat history and custom instructions",
@@ -180,9 +180,9 @@
     },
     {
       "n": 15,
-      "where": "What's changing; Governance guidance: At rollout; rationale: impact",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Copilot memory includes details inferred from chat history.",
+      "claim": "Copilot memories include custom instructions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Memories, which include saved memories, details inferred from chat history and custom instructions",
@@ -191,17 +191,6 @@
     },
     {
       "n": 16,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Copilot memory includes custom instructions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
-      "quote": "Memories, which include saved memories, details inferred from chat history and custom instructions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Memories are stored in a hidden folder in the user's Exchange mailbox.",
@@ -212,21 +201,32 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "front matter: defaultState; summary; controls[0].note; What's changing; Why it matters; Scope",
-      "type": "default",
-      "claim": "Memory is on by default through Enhanced personalization.",
+      "n": 17,
+      "where": "summary; controls[0]; What's changing; Why it matters; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Enhanced personalization governs whether users can use Copilot memory, including the memories available to voice chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
-      "quote": "Enhanced personalization is the control that allows Copilot memory to be used by end-users. By default, Enhanced personalization is turned on.",
+      "quote": "Enhanced personalization is the control that allows Copilot memory to be used by end-users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; summary; controls[0].note; What's changing; Scope",
+      "type": "default",
+      "claim": "Enhanced personalization is on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "By default, Enhanced personalization is turned on.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "summary; What's changing; Why it matters",
+      "where": "What's changing; Why it matters",
       "type": "default",
-      "claim": "No admin action is required to turn on Copilot memory.",
+      "claim": "No administrator action is required to turn on Copilot memory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "No action is required to turn on Copilot memory; you only need to turn off Copilot memory for end-users or the tenant if desired.",
@@ -242,27 +242,27 @@
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Copilot memory is available to Copilot Chat users with and without a Microsoft Copilot license.",
       "severity": "minor",
-      "fix": "Keep the memory entitlement and included model, but qualify the licensing explanation with: 'Memory availability does not establish access to voice: Microsoft's voice FAQ currently says voice features require a Microsoft Copilot licence.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64, which states 'Voice features aren't currently available for users without a Microsoft Copilot license'."
+      "fix": "Keep the memory entitlement and included model, but add: 'Memory availability does not establish access to voice: Microsoft's voice FAQ currently says voice features require a Microsoft Copilot licence.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64, which states 'Voice features aren't currently available for users without a Microsoft Copilot license'."
     },
     {
       "n": 21,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not published a licence specific to using memory in voice chat.",
+      "claim": "A licence specific to using memory in voice chat is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot voice memory pricing license automatic save edit memories. Read memory management, Copilot overview and voice FAQ; the FAQ requires a Copilot licence for voice, but names no separate memory-in-voice licence.",
+      "quote": "Searched: Copilot voice memory pricing license meter edit memories automatic save. Read memory management, Copilot licensing overview and voice FAQ; general memory and voice entitlements are stated, but no separate voice-memory licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft has not published a price specific to using memory in voice chat.",
+      "claim": "A price specific to using memory in voice chat is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot voice memory pricing license automatic save edit memories. Read memory management, Copilot overview and voice FAQ; none publishes a separate price for memory in voice chat.",
+      "quote": "Searched: Copilot voice memory pricing license meter edit memories automatic save. Read memory management, Copilot licensing overview and voice FAQ; no price specific to memory in voice chat was found.",
       "severity": null,
       "fix": null
     },
@@ -270,40 +270,29 @@
       "n": 23,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not published a meter specific to using memory in voice chat.",
+      "claim": "A meter specific to using memory in voice chat is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot voice memory pricing license automatic save edit memories. Read memory management, Copilot overview and voice FAQ; none names a meter specific to using memories in voice chat.",
+      "quote": "Searched: Copilot voice memory pricing license meter edit memories automatic save. Read memory management, Copilot licensing overview and voice FAQ; no meter specific to memory in voice chat was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "controls[0].ui; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "An admin UI for configuring Enhanced personalization is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"enhanced personalization\" \"admin center\" memory control. Read memory management, Enhanced personalization overview, Graph resource and update references, and Configure Microsoft Copilot settings; found Graph configuration but no admin UI path.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
       "where": "controls[0].api; Governance guidance: At rollout; Governance controls",
       "type": "command",
       "claim": "PATCH /beta/copilot/settings/people/enhancedpersonalization updates the Enhanced personalization setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "Update the properties of an enhancedPersonalizationSetting object. ... PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization",
+      "quote": "Update the properties of an enhancedPersonalizationSetting object.\nPATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 25,
       "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "The request body property isEnabledInOrganization controls organization-wide enablement.",
+      "claim": "The update request body uses isEnabledInOrganization to enable or disable the organization-level control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
       "quote": "isEnabledInOrganization | Boolean | If true, enables the enhanced personalization control and therefore related features",
@@ -311,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[0].note; Governance guidance: Before rollout; Governance controls; rationale: risk",
+      "n": 26,
+      "where": "controls[0].note; Governance guidance; Governance controls",
       "type": "command",
-      "claim": "disabledForGroup accepts a Microsoft Entra group ID and disables the control for that group's users.",
+      "claim": "disabledForGroup accepts the ID of a Microsoft Entra group whose members have the control disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
       "quote": "disabledForGroup | String | The ID of a Microsoft Entra group to which the value is used to disable the control for populated users. Optional.",
@@ -322,10 +311,21 @@
       "fix": null
     },
     {
+      "n": 27,
+      "where": "controls[0].note; Scope: Configuration role; Governance guidance: At rollout",
+      "type": "role",
+      "claim": "For delegated work or school access, People Administrator is the least privileged supported role for the Graph update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
+      "quote": "For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 28,
       "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The printed Graph operation is a beta API.",
+      "type": "command",
+      "claim": "The documented Graph operation used by the briefing is a beta API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
       "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
@@ -334,28 +334,50 @@
     },
     {
       "n": 29,
-      "where": "controls[0].note; Scope: Configuration role; Governance guidance: At rollout",
-      "type": "role",
-      "claim": "People Administrator is the least privileged supported role for the update using delegated work or school access.",
+      "where": "controls[0].ui; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "An administrator UI for Enhanced personalization is not yet documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta",
-      "quote": "For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation.",
+      "source": null,
+      "quote": "Searched: \"enhanced personalization\" \"admin center\" memory setting. Read memory management, Enhanced personalization overview, Graph references and Configure Microsoft Copilot settings in the Microsoft 365 admin center; no admin UI route was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "controls[1].ui, controls[1].api; Risk assessment: Change & support; Governance controls",
+      "where": "controls[1].ui and controls[1].api; Risk assessment: Change & support; Governance controls",
       "type": "absence",
-      "claim": "Microsoft documents no feature-specific admin toggle to disable voice chat.",
+      "claim": "Microsoft documents no feature-specific administrator toggle for voice chat.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot voice chat disable admin toggle memory separate setting PowerShell Graph. Read Windows Copilot guidance, voice FAQ and Copilot admin settings; Windows guidance and FAQ explicitly say no feature-specific admin toggle exists.",
+      "quote": "Searched: Copilot voice chat memory disable admin toggle API separate control. Read Windows guidance, Copilot admin-center settings and voice FAQ; the FAQ states there is no feature-specific toggle for admins to turn off voice features.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
+      "where": "controls[2].ui and controls[2].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Administrator controls for enforcing retention rules specifically on Copilot memory are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot memory retention policies admin controls restrict information API. Read memory management, Enhanced personalization overview, Graph resource and eDiscovery guidance; memory management states there are no admin controls to enforce memory retention rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].ui and controls[3].api; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "Administrators have no documented control to restrict the types of information added to Copilot memory.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot memory retention policies admin controls restrict information API. Read memory management, Enhanced personalization overview and Graph resource; memory management states admins can't restrict what type of information is added.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "controls[2].note; Why it matters; Risk assessment: Change & support; Governance guidance",
       "type": "applicability",
       "claim": "Purview retention policies do not apply to Copilot memory.",
@@ -366,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 34,
       "where": "controls[2].note; Risk assessment: Change & support",
       "type": "applicability",
       "claim": "Purview retention labels do not apply to Copilot memory.",
@@ -377,19 +399,8 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[2].ui, controls[2].api; Governance guidance: After rollout",
-      "type": "absence",
-      "claim": "Admin controls for enforcing memory retention rules are not documented on either UI or API surfaces.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot memory\" retention restrict information admin PowerShell Graph controls voice disable. Read memory management and Purview AI eDiscovery guidance; memory management explicitly says there are no admin controls to enforce memory retention rules.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[2].note; Cost and licensing; Governance guidance: At rollout",
+      "n": 35,
+      "where": "controls[2].note; Cost and licensing; Governance guidance; Governance controls",
       "type": "behaviour",
       "claim": "Saved memories remain until the user explicitly deletes them in Settings > Personalization.",
       "status": "supported",
@@ -399,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 36,
       "where": "Why it matters; Risk assessment: Change & support; Governance guidance; Open questions",
       "type": "behaviour",
-      "claim": "Memory and personalization actions generate no Purview audit log entries.",
+      "claim": "Memory and personalization actions generate no Purview audit entries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Memory and personalization actions don't generate audit log entries in Purview.",
@@ -410,62 +421,62 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[3].ui, controls[3].api, controls[3].note; Why it matters",
-      "type": "absence",
-      "claim": "There is no documented admin control to restrict the types of information added to Copilot memory.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot memory\" retention restrict information admin PowerShell Graph controls voice disable. Read memory management and Enhanced personalization guidance; memory management explicitly says admins can't restrict what type of information is added.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 37,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Generated personal memory is not shared with other users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
-      "quote": "Only data accessible to the user is processed. Generated memory remains confidential and is not shared with other users, ensuring user privacy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "No new data source is added.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot voice chat memory \"data source\" \"voice\". Read roadmap, memory management, Enhanced personalization overview, Windows guidance and voice FAQ; existing memories are described, but no source states that no new data source is added.",
+      "quote": "Searched: \"voice\" \"memory\" \"data source\" Copilot; Microsoft 365 Copilot voice chat memory new data source edit memories release date. Read roadmap, memory management, Enhanced personalization overview, Windows guidance and voice FAQ; none states this.",
       "severity": "major",
       "fix": "Delete 'No new data source is added.' Keep the preceding sourced description of the user's memories."
     },
     {
+      "n": 38,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "No tenant-level setting is documented that disables memory in voice chat separately from memory in other chats.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot voice chat memory disable admin toggle API separate control. Read memory management, Enhanced personalization overview, Graph update/resource, Windows guidance, admin-center settings and voice FAQ; no voice-only memory setting was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Memory belongs to the individual user and is not shared with other users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/control-enhanced-personalization-privacy",
+      "quote": "Generated memory remains confidential and is not shared with other users, ensuring user privacy. The data is used solely to make the individual user's tools more efficient and personalized to them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "A voice chat reads memory but does not change it.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Copilot voice memory pricing license automatic save edit memories; Copilot voice memory edit date. Read roadmap, memory management, Windows guidance and voice FAQ; they prohibit user modification, not every possible automatic memory change.",
+      "quote": "Searched: \"voice chat\" \"memories\" \"automatically\"; Copilot voice memory pricing license meter edit memories automatic save. Read roadmap, voice FAQ, memory management and user personalization guidance; user editing is barred, but automatic changes are not ruled out.",
       "severity": "major",
       "fix": "Delete ', so a voice chat reads memory but does not change it'. Keep 'The roadmap item states users cannot modify or edit memories from voice chat yet'."
     },
     {
-      "n": 40,
+      "n": 41,
       "where": "Risk assessment: Autonomy & actions; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not published when or whether the voice-chat memory-editing restriction will change.",
+      "claim": "Microsoft has not published when or whether users will be able to edit memories from voice chat.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot\" \"voice\" \"memory\" \"edit\" date. Read roadmap, voice FAQ, memory management and Windows voice guidance; roadmap and FAQ say 'yet' but give no commitment or date for editing memories by voice.",
+      "quote": "Searched: Microsoft 365 Copilot voice chat memory new data source edit memories release date. Read roadmap, memory management and voice FAQ; roadmap and FAQ say users cannot modify or edit memories from voice chats yet, without a future date or commitment.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 42,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Voice chat text transcripts are stored and managed like regular Copilot conversations.",
@@ -476,7 +487,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 43,
       "where": "Risk assessment: Change & support",
       "type": "applicability",
       "claim": "Existing retention policies apply to voice transcript content.",
@@ -487,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 44,
       "where": "Risk assessment: Change & support",
       "type": "applicability",
       "claim": "Existing eDiscovery policies apply to voice transcript content.",
@@ -498,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 45,
       "where": "Risk assessment: Change & support",
       "type": "applicability",
       "claim": "Existing audit policies apply to voice transcript content.",
@@ -509,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 46,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "No audio from voice chats is stored.",
@@ -520,24 +531,13 @@
       "fix": "Replace 'and no audio is stored' with 'and Microsoft's voice FAQ says conversation audio is temporarily stored when feedback is turned on and deleted after 48 hours; otherwise no user or Copilot audio is stored'. Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64, which states 'If feedback is turned on, conversation audio is temporarily stored' and 'After 48 hours, this audio data is deleted.'"
     },
     {
-      "n": 46,
-      "where": "controls[0].governs; summary; Why it matters; Risk assessment: Change & support; Governance controls",
-      "type": "applicability",
-      "claim": "Enhanced personalization governs Copilot memory generally, including its use in voice, rather than only voice chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
-      "quote": "Enhanced personalization is the control that allows Copilot memory to be used by end-users.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 47,
-      "where": "Scope: Prerequisite",
-      "type": "behaviour",
-      "claim": "Users with Enhanced personalization disabled see Custom instructions, Saved memories and Chat history turned off in Settings > Personalization.",
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling Enhanced personalization affects Copilot memory generally, including typed chats, rather than only voice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
-      "quote": "End-users that have the Enhanced personalization control turned off see the user-level controls for Custom instructions, Saved memories, and Chat history in Settings > Personalization as turned off.",
+      "quote": "If the Enhanced personalization control is turned off at the admin-level, or if the Saved memories control is turned off at the end-user level, Copilot is stopped from applying saved memories to the chat",
       "severity": null,
       "fix": null
     },
@@ -545,7 +545,40 @@
       "n": 48,
       "where": "Scope: Prerequisite",
       "type": "behaviour",
-      "claim": "Users cannot turn those settings on while Enhanced personalization is disabled.",
+      "claim": "Users with Enhanced personalization disabled see Custom instructions turned off in Settings > Personalization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "End-users that have the Enhanced personalization control turned off see the user-level controls for Custom instructions, Saved memories, and Chat history in Settings > Personalization as turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Prerequisite",
+      "type": "behaviour",
+      "claim": "Users with Enhanced personalization disabled see Saved memories turned off in Settings > Personalization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "End-users that have the Enhanced personalization control turned off see the user-level controls for Custom instructions, Saved memories, and Chat history in Settings > Personalization as turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Prerequisite",
+      "type": "behaviour",
+      "claim": "Users with Enhanced personalization disabled see Chat history turned off in Settings > Personalization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "End-users that have the Enhanced personalization control turned off see the user-level controls for Custom instructions, Saved memories, and Chat history in Settings > Personalization as turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Prerequisite",
+      "type": "behaviour",
+      "claim": "Users cannot turn those personalization settings on while Enhanced personalization is disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "They can't turn on these settings.",
@@ -553,40 +586,29 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Governance controls",
+      "n": 52,
+      "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Turning off Enhanced personalization stops Copilot applying saved memories to chats.",
+      "claim": "Administrators can read the Enhanced personalization setting with Microsoft Graph.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
-      "quote": "If the Enhanced personalization control is turned off at the admin-level, or if the Saved memories control is turned off at the end-user level, Copilot is stopped from applying saved memories to the chat, but doesn't remove saved memories.",
+      "source": "https://learn.microsoft.com/graph/api/resources/enhancedpersonalizationsetting?view=graph-rest-beta",
+      "quote": "Get | enhancedPersonalizationSetting | Read the properties and relationships of an enhancedPersonalizationSetting object.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Turning off Enhanced personalization does not remove saved memories.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
-      "quote": "Copilot is stopped from applying saved memories to the chat, but doesn't remove saved memories.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
+      "n": 53,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Turning off Enhanced personalization stops Copilot applying custom instructions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
-      "quote": "If the Enhanced personalization control is turned off at the admin-level, or if the Custom instruction control is turned off at the end-user level, Copilot is stopped from applying custom instructions, but doesn't remove those custom instructions.",
+      "quote": "If the Enhanced personalization control is turned off at the admin-level, or if the Custom instruction control is turned off at the end-user level, Copilot is stopped from applying custom instructions",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 54,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Turning off Enhanced personalization does not remove custom instructions.",
@@ -597,10 +619,32 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 55,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Turning off Enhanced personalization causes chat history details to be deleted after 30 days.",
+      "claim": "Turning off Enhanced personalization stops Copilot applying saved memories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "If the Enhanced personalization control is turned off at the admin-level, or if the Saved memories control is turned off at the end-user level, Copilot is stopped from applying saved memories to the chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off Enhanced personalization does not remove saved memories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "Copilot is stopped from applying saved memories to the chat, but doesn't remove saved memories.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "When Enhanced personalization is turned off, details inferred from chat history are deleted after 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "If the Enhanced personalization control is turned off at the admin-level, or if the Chat history control is turned off at the end-user level, then all details from chat history are deleted after 30 days.",
@@ -608,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 58,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Admins can search users' memory using Microsoft Purview eDiscovery or Content Search.",
+      "type": "applicability",
+      "claim": "Administrators can search users' memory with Microsoft Purview eDiscovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Admins can search their users' memory in Microsoft Copilot via Microsoft Purview eDiscovery or Content Search.",
@@ -619,41 +663,30 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 59,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Administrators can search users' memory with Content Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
+      "quote": "Admins can search their users' memory in Microsoft Copilot via Microsoft Purview eDiscovery or Content Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Custom instructions are not yet discoverable in those solutions.",
+      "claim": "Custom instructions are not yet discoverable in Purview eDiscovery or Content Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-personalization-memory",
       "quote": "Custom instructions aren't yet discoverable in these solutions.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Risk assessment: Data exposure; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft documents no tenant setting to disable memory in spoken responses separately from memory in typed chats.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Copilot voice chat disable admin toggle memory separate setting PowerShell Graph. Read memory management, Enhanced personalization overview and Graph references, Copilot admin settings, Windows guidance and voice FAQ; no voice-only memory switch is documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn has no dedicated page for memory in voice chat.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Copilot voice chat memory data source voice; Copilot voice memory edit date. Read memory management, Windows voice guidance and relevant release-note search excerpts; found the specific description in the roadmap and Support voice FAQ, not a dedicated Learn page.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-23T03:35:13.512Z",
+    "at": "2026-12-30T07:58:24.903Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -733,6 +766,12 @@
     },
     {
       "date": "2026-12-11",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-23",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

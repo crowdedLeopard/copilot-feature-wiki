@@ -3,7 +3,7 @@
   "roadmapId": 581722,
   "title": "Microsoft Clipchamp: new inline recorder in the video editor, with voiceover recording over the timeline",
   "status": "verified-with-gaps",
-  "date": "2026-12-23",
+  "date": "2026-12-30",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 47,
-    "confirmed": 46,
+    "claims": 54,
+    "confirmed": 53,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: its roadmap facts, licensing statements and documented controls are supported. One minor correction is needed because the checklist asks administrators to review storage usage without a corresponding control in the table.",
+  "summary": "The briefing passes: its roadmap facts, licensing statements and documented controls are supported. One minor correction remains: the checklist asks administrators to review storage usage, but the controls table has no storage-monitoring row.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; summary; title",
+      "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "Microsoft plans an inline recorder that captures the screen within the Clipchamp editor.",
+      "claim": "Microsoft plans an inline screen recorder inside the Clipchamp editor.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The new inline recorder makes it easy to capture your screen, camera, or audio while staying connected to the editing workflow.",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "What's changing; summary",
+      "where": "summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "The planned inline recorder captures the camera within the editor.",
+      "claim": "The planned inline recorder captures the camera inside the editor.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The new inline recorder makes it easy to capture your screen, camera, or audio while staying connected to the editing workflow.",
@@ -48,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "What's changing; summary",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The planned inline recorder captures audio within the editor.",
+      "claim": "The planned inline recorder captures audio inside the editor.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The new inline recorder makes it easy to capture your screen, camera, or audio while staying connected to the editing workflow.",
@@ -59,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "What's changing; summary; title; Why it matters",
+      "where": "title; summary; What's changing; Why it matters; rationale: impact",
       "type": "record",
-      "claim": "Users will be able to play timeline videos and other content while recording narration.",
+      "claim": "Users will be able to record narration while videos and other timeline content play.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "With the new voiceover recording feature, you can now play videos and other content on your timeline while recording narration",
@@ -70,9 +70,9 @@
     },
     {
       "n": 5,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The roadmap places some camera effects in post-recording editor functions or the homepage camera experience.",
+      "claim": "The roadmap places some camera effects in post-recording editor functions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Some camera effects are available through post-recording editor functions or through the camera experience on the Clipchamp homepage to keep recording focused and reliable.",
@@ -81,9 +81,20 @@
     },
     {
       "n": 6,
-      "where": "What's changing; Risk assessment: Change & support",
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The roadmap does not identify which camera effects are affected.",
+      "claim": "The roadmap also places some camera effects in the camera experience on the Clipchamp homepage.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Some camera effects are available through post-recording editor functions or through the camera experience on the Clipchamp homepage to keep recording focused and reliable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not name which camera effects are affected.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Some camera effects are available through post-recording editor functions or through the camera experience on the Clipchamp homepage",
@@ -91,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "What's changing; Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "Existing screen and webcam recording is documented on the Clipchamp homepage, player header menu and editor.",
+      "claim": "Existing screen and webcam recording is available from the Clipchamp homepage, player header and editor recorder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/clipchamp/features-clipchamp",
       "quote": "via the Screen recording and Camera recording buttons at the top of the Clipchamp homepage, in the header menu of the Clipchamp video player page, or the recorder in the Clipchamp video editor.",
@@ -102,8 +113,8 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: status; What's changing; Scope",
+      "n": 9,
+      "where": "front matter: status; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
@@ -113,19 +124,8 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: targetDate; summary; What's changing; Scope; Governance guidance",
-      "type": "record",
-      "claim": "January CY2027 is the roadmap target, rather than a committed release date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The release phase is General Availability.",
       "status": "supported",
@@ -136,7 +136,29 @@
     },
     {
       "n": 11,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: targetDate; summary; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "January CY2027 is the roadmap target, not a committed release date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope: Platforms; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
@@ -146,21 +168,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
+      "n": 14,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record supplies no preview date.",
+      "claim": "The roadmap provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -168,29 +179,40 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this new inline recorder specifically.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Clipchamp inline recorder voiceover recording admin disable setting rollout 581722. Opened Clipchamp features, service description and FAQ; results describe existing recording, not the new inline recorder.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
-      "where": "front matter: defaultState; What's changing; Why it matters; Scope; Open questions",
-      "type": "default",
-      "claim": "Microsoft has not stated the new recorder's arrival behaviour, including whether users can choose the previous recorder.",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated the new recorder's arrival default or whether users can retain the current recorder.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Clipchamp inline recorder voiceover recording admin disable setting rollout 581722; Clipchamp new inline recorder voiceover licensing price meter default rollout. Read record, Clipchamp features, service description and FAQ; no arrival default or rollout mechanics stated.",
+      "quote": "Searched: Clipchamp inline recorder voiceover recording admin disable setting default rollout January 2027; opened learn.microsoft.com/clipchamp/features-clipchamp, /clipchamp/faq and the service description; read the roadmap. No arrival default or old-recorder choice stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this new inline recorder.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com Clipchamp \"inline\" \"voiceover\"; opened learn.microsoft.com/clipchamp/features-clipchamp and the Clipchamp service description. Results describe existing recording and automatic voiceovers, not this planned recorder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "Rollout mechanics are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Clipchamp inline recorder voiceover recording admin disable setting default rollout January 2027; read the roadmap and opened learn.microsoft.com/clipchamp/features-clipchamp. Neither gives rollout mechanics for this recorder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Clipchamp video projects are stored on OneDrive or SharePoint.",
@@ -201,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "Why it matters; Cost and licensing; rationale: cost",
+      "n": 19,
+      "where": "Why it matters; Cost and licensing: Indirect costs; rationale: cost",
       "type": "cost",
-      "claim": "Videos consume existing OneDrive and SharePoint storage quota.",
+      "claim": "Videos consume the existing OneDrive and SharePoint storage quota.",
       "status": "supported",
       "source": "https://learn.microsoft.com/clipchamp/faq",
       "quote": "Videos consume the existing file storage quota from OneDrive and SharePoint.",
@@ -212,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 20,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Existing Microsoft 365 file-sharing controls apply to these videos.",
+      "claim": "Existing OneDrive and SharePoint sharing controls govern video content stored there.",
       "status": "supported",
       "source": "https://learn.microsoft.com/clipchamp/features-clipchamp",
       "quote": "Advanced sharing options for your video, the same as for any other file on Microsoft 365",
@@ -223,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Retention policies and labels apply to stored video files.",
+      "claim": "Existing retention policies and labels apply to stored video files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/clipchamp/video-purview",
       "quote": "Retention policies and Retention Labels are currently supported for video files, as with any other file stored in SharePoint.",
@@ -234,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "controls[1].note; Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
-      "claim": "EnableSensitivityLabelForVideoFiles controls applying or changing labels on Clipchamp projects.",
+      "claim": "EnableSensitivityLabelForVideoFiles controls sensitivity-label behaviour on Clipchamp projects.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
       "quote": "EnableSensitivityLabelForVideoFiles controls whether Clipchamp applies or changes project labels and whether MP4 exports inherit the project's label.",
@@ -245,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "controls[1].note; Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "The same setting controls whether new MP4 exports inherit a Clipchamp project's label.",
+      "type": "behaviour",
+      "claim": "EnableSensitivityLabelForVideoFiles controls whether MP4 exports inherit the project's sensitivity label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
       "quote": "EnableSensitivityLabelForVideoFiles controls whether Clipchamp applies or changes project labels and whether MP4 exports inherit the project's label.",
@@ -256,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "controls[1].note; Risk assessment: Data exposure",
       "type": "default",
       "claim": "Sensitivity-label support for MP4 files is not enabled by default.",
@@ -267,32 +289,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The service description lists live webcam blur, green screen and custom backgrounds.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
-      "quote": "Capture: Live Webcam Backgrounds - blur, green screen, live ink, custom backgrounds | Yes | Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap description names no new data destination or change to project storage.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The new inline recorder makes it easy to capture your screen, camera, or audio while staying connected to the editing workflow.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 25,
-      "where": "Risk assessment: Security & identity; rationale: risk",
+      "where": "Risk assessment: Data exposure; Security & identity; rationale: risk",
       "type": "record",
-      "claim": "The roadmap description specifies no new sign-in, permission or connection.",
+      "claim": "The roadmap describes no new data destination, sign-in, permission or connection.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Introducing an updated recording experience that feels like a natural part of the Clipchamp editor.",
@@ -303,29 +303,139 @@
       "n": 26,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap description mentions no automated action.",
+      "claim": "The roadmap mentions no automated action.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "With the new voiceover recording feature, you can now play videos and other content on your timeline while recording narration",
+      "quote": "you can now play videos and other content on your timeline while recording narration",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[0]; Risk assessment: Change & support; Governance controls",
-      "type": "applicability",
-      "claim": "Disabling the Microsoft Clipchamp service plan removes access to the editor and its built-in recorder, not just this recording feature.",
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The service description lists live webcam blur, green screen and custom backgrounds.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell",
-      "quote": "When a Microsoft 365 account is assigned a license from a licensing plan, Microsoft 365 services are made available to the user from that license. However, you can control the Microsoft 365 services that the user can access.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Capture: Live Webcam Backgrounds - blur, green screen, live ink, custom backgrounds | Yes | Yes",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
+      "where": "controls[2]; summary; Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "No separate admin UI or automation switch for the inline recorder, voiceovers or retaining the old recorder is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Clipchamp recorder voiceover disable PowerShell Graph policy service plan; Clipchamp inline recorder voiceover recording admin disable setting default rollout January 2027. Opened Clipchamp features, FAQ, service description and Microsoft 365 service-disable PowerShell guide; no such switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].governs; Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling the Microsoft Clipchamp service plan removes access to the editor and its built-in recorder, rather than only voiceovers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell",
+      "quote": "you can control the Microsoft 365 services that the user can access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Clipchamp Standard is included with the eight Microsoft 365 and Office 365 plans listed in the briefing.",
+      "claim": "The included licensing model is justified by recording being part of Clipchamp Standard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; rationale: cost",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with Microsoft 365 E3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; rationale: cost",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with Microsoft 365 E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; rationale: cost",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with Microsoft 365 Business Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; rationale: cost",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with Microsoft 365 Business Standard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; rationale: cost",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with Office 365 E3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; rationale: cost",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with Office 365 E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3, Office 365 E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; rationale: cost",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with Office 365 Business Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3, Office 365 E5, Office 365 Business Premium",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; rationale: cost",
+      "type": "licensing",
+      "claim": "Clipchamp Standard is included with Office 365 Business Standard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
       "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard, Office 365 E3, Office 365 E5, Office 365 Business Premium, and Office 365 Business Standard.",
@@ -333,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 39,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Recording webcam, screen or both is listed for Standard and Premium.",
+      "claim": "Webcam, screen and combined recording is listed for Standard and Premium.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
       "quote": "Capture: Record webcam, screen, or combination | Yes | Yes",
@@ -344,8 +454,8 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Cost and licensing",
+      "n": 40,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
       "claim": "A Premium add-on is available.",
       "status": "supported",
@@ -355,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Cost and licensing",
+      "n": 41,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Clipchamp Standard is available as a stand-alone subscription.",
+      "claim": "A stand-alone Standard subscription is available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
       "quote": "Both standard and premium are also available as stand-alone subscriptions.",
@@ -366,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Cost and licensing",
+      "n": 42,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Clipchamp Premium is available as a stand-alone subscription.",
+      "claim": "A stand-alone Premium subscription is available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
       "quote": "Both standard and premium are also available as stand-alone subscriptions.",
@@ -377,43 +487,21 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "front matter: licensing.notes",
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter",
       "type": "absence",
-      "claim": "No licensing requirement specific to the new recorder is published.",
+      "claim": "No licensing rule, price or meter specific to this planned recorder or recorded voiceover is published in the service description.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Clipchamp new inline recorder voiceover licensing price meter default rollout. Opened Clipchamp service description and features; product-level plans and recording entitlements are published, but no separate entitlement for this recorder.",
+      "quote": "Searched: site:learn.microsoft.com Clipchamp \"inline\" \"voiceover\"; Clipchamp recorder voiceover disable PowerShell Graph policy service plan. Opened the full Clipchamp service description: general plans and capture entitlements, but no new-recorder licence, price or meter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "The service description publishes no price or meter specific to this recorder or voiceover recording.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Clipchamp new inline recorder voiceover licensing price meter default rollout. Read the full Microsoft Clipchamp service description, including Available plans and Feature availability; no recorder-specific price or meter appears.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[0].note; Scope: Roles",
-      "type": "role",
-      "claim": "The admin-centre licence operation requires at least License Administrator or User Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "You must be at least a License or User Administrator to assign licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
+      "n": 44,
       "where": "Scope: Platforms",
       "type": "availability",
-      "claim": "The service description identifies Microsoft Edge and Google Chrome as supported access browsers for the web-based tool.",
+      "claim": "The service description calls Clipchamp web-based and accessible from Microsoft Edge and Google Chrome.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
       "quote": "As a web-based tool, Clipchamp is accessible from the Microsoft Edge and Google Chrome browsers.",
@@ -421,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "n": 45,
+      "where": "controls[0].ui; Governance controls: first row; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Billing > Licenses > user or group > apps and services is the documented route to change service access.",
+      "claim": "Microsoft 365 admin center > Billing > Licenses > user or group > apps and services is a documented access-control path.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "go to the Billing > Licenses page.\n2. On the Licenses page, select the row for a specific user or group you want to change.\n3. In the details pane, select or deselect the apps and services",
@@ -432,32 +520,21 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[0].api; Governance controls table",
+      "n": 46,
+      "where": "controls[0].api; controls[0].note; Governance controls: first row",
       "type": "command",
-      "claim": "Set-MgUserLicense -UserId \"<UPN>\" -AddLicenses $addLicenses -RemoveLicenses @() changes disabled service plans.",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses and empty RemoveLicenses configures disabled service plans through SkuId and DisabledPlans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell",
-      "quote": "Set-MgUserLicense -UserId \"belinda@litwareinc.com\" -AddLicenses $addLicenses -RemoveLicenses @()",
+      "quote": "SkuId = $e5Sku.SkuId\n        DisabledPlans = $disabledPlans\n    }\n)\n\nSet-MgUserLicense -UserId \"belinda@litwareinc.com\" -AddLicenses $addLicenses -RemoveLicenses @()",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "The addLicenses value carries SkuId and DisabledPlans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell",
-      "quote": "$addLicenses = @(\n    @{\n        SkuId = $e5Sku.SkuId\n        DisabledPlans = $disabledPlans\n    }\n)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
+      "n": 47,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "DisabledPlans overwrites the user's existing disabled plans, which must be merged to preserve their state.",
+      "claim": "DisabledPlans overwrites the user's existing value, requiring existing disabled plans to be merged first.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell",
       "quote": "The DisabledPlans property of the -AddLicenses parameter in Set-MgUserLicense will overwrite the user's existing DisabledPlans value.",
@@ -465,10 +542,21 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[1].ui; Governance controls table",
+      "n": 48,
+      "where": "controls[0].note; Scope: Roles",
+      "type": "role",
+      "claim": "License management in the Microsoft 365 admin center requires at least License Administrator or User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].ui; Governance controls: second row",
       "type": "admin-path",
-      "claim": "MP4 label support can be enabled in Microsoft Purview portal > Settings > Information Protection > MP4 video file support.",
+      "claim": "Microsoft Purview portal > Settings > Information Protection > MP4 video file support enables the documented support.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
       "quote": "1. Sign in to the Microsoft Purview portal.\n2. Go to Settings > Information Protection > MP4 video file support.\n3. Enable MP4 video file support.",
@@ -476,21 +564,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[1].api; Governance controls table",
+      "n": 50,
+      "where": "controls[1].api; Governance controls: second row",
       "type": "command",
-      "claim": "Set-SPOTenant -EnableSensitivityLabelForVideoFiles $true enables MP4 sensitivity-label support.",
+      "claim": "Set-SPOTenant -EnableSensitivityLabelForVideoFiles $true enables video-label support through SharePoint Online PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
-      "quote": "Use the Set-SPOTenant cmdlet with the EnableSensitivityLabelForVideoFiles parameter:\nSet-SPOTenant -EnableSensitivityLabelForVideoFiles $true",
+      "quote": "Option 2: SharePoint Online PowerShell\n\nUse the Set-SPOTenant cmdlet with the EnableSensitivityLabelForVideoFiles parameter:\n\n Set-SPOTenant -EnableSensitivityLabelForVideoFiles $true",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 51,
       "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Multi-Geo requires connecting to each geo-location and running the setting command separately.",
+      "type": "applicability",
+      "claim": "In Multi-Geo, administrators must connect to each geo-location and run the setting command separately.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
       "quote": "For Microsoft 365 Multi-Geo, you must connect to each of your geo-locations and run the command separately.",
@@ -498,32 +586,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[1].scope; Governance controls",
-      "type": "applicability",
-      "claim": "The label-support setting covers the tenant or connected geo-location and is not restricted to Clipchamp-originated MP4 files.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
-      "quote": "The setting applies across the tenant, or the connected geo-location in a Multi-Geo organization; review its effect before changing it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[2].ui and api; summary; Risk assessment: Change & support; Governance controls",
-      "type": "absence",
-      "claim": "No separate admin UI or API switch is documented for the inline editor recorder, retaining the current recorder or voiceover recording.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Clipchamp inline recorder voiceover recording admin disable setting rollout 581722; Clipchamp disable recording voiceover admin policy Graph PowerShell service plan. Read features, service description and service-disable PowerShell guidance; no separate switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 52,
       "where": "Governance guidance: Before rollout",
       "type": "command",
-      "claim": "Get-SPOTenant exposes the tenant's EnableSensitivityLabelForVideoFiles value.",
+      "claim": "Get-SPOTenant can be used to check EnableSensitivityLabelForVideoFiles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
       "quote": "Get-SPOTenant | Select-Object EnableSensitivityLabelForVideoFiles",
@@ -531,19 +597,30 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Governance guidance: After rollout; Governance controls",
+      "n": 53,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The sensitivity-label setting is tenant-wide or per connected geo-location, and is not restricted to Clipchamp-originated MP4 files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "The setting applies across the tenant, or the connected geo-location in a Multi-Geo organization; review its effect before changing it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: After rollout",
       "type": "consistency",
-      "claim": "Every control the governance checklist asks administrators to review is represented in the controls table.",
+      "claim": "Every control the governance checklist asks readers to review has a corresponding controls-table row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Review OneDrive and SharePoint storage use if narration and re-recording increase project sizes. / The controls table lists Clipchamp service-plan access, sensitivity-label support and the absent recorder switch, but no storage-usage monitoring control.",
+      "quote": "Review OneDrive and SharePoint storage use if narration and re-recording increase project sizes. / The table covers Clipchamp service-plan access, sensitivity-label support and the absent recorder switch, but not storage-usage monitoring.",
       "severity": "minor",
-      "fix": "Remove the After rollout bullet 'Review OneDrive and SharePoint storage use if narration and re-recording increase project sizes.' It asks for a control review with no corresponding table row."
+      "fix": "Remove the After rollout bullet 'Review OneDrive and SharePoint storage use if narration and re-recording increase project sizes.' It asks for a control review without a corresponding table row."
     }
   ],
   "precheck": {
-    "at": "2026-12-23T08:27:13.763Z",
+    "at": "2026-12-30T07:58:27.876Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -653,6 +730,12 @@
     {
       "date": "2026-12-12",
       "status": "verified",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-23",
+      "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"
     }
