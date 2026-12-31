@@ -95,15 +95,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 63 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 63 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-30"
+  date: "2026-12-31"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 61
+  claims: 67
+  confirmed: 65
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -210,12 +212,12 @@ cost: Low. Shared call history needs the Queues app, which Microsoft Learn says 
 impact: Medium. Call queue representatives and supervisors who use the Queues app notice it, and only in queues where an admin has assigned a template.
 -->
 
-<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Shared call history has no automated actions. | Found: Searched: "shared call history" "automated actions"; "shared call history" "automatically". Opened planning, template setup and View call history in the Queues app; none states this blanket exclusion. | Fix: Remove "No automated actions." Retain the documented statements about viewing and updating call-log status and representatives calling customers back.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Shared call history has no automated actions. | Found: Searched: "shared call history" "automated actions"; "shared call history" "automatically". Opened Shared Call History planning, template setup and View call history in the Queues app; none states this blanket exclusion. | Fix: Remove "No automated actions." Retain the documented statements about viewing and updating call-log status and representatives calling customers back.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: instead of only their own; Why it matters: today's behaviour / default: Without shared history enabled, the default personal history shows only the user's own calls. | Found: Personal call history (default) Personal call history shows only your own calls. | Fix: Cite https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams for the personal-history default and add that URL to sources. | Source: https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams
+- [supported, minor] What's changing: instead of only their own; Why it matters: today's behaviour / default: Personal call history is the default and shows only the user's own calls. | Found: Personal call history (default) Personal call history shows only your own calls. | Fix: Cite https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams for the personal-history default and add that URL to sources. | Source: https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams
 - [supported, minor] Risk assessment: Autonomy & actions; Governance guidance: At rollout / behaviour: Users can update call-log status. | Found: You can update call status to track your progress: - Missed calls start as Unresolved. - Update the status to In progress when you are working on a follow-up. - Change the status to Resolved when the issue is handled. | Fix: Cite https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams for status updates and add that URL to sources. | Source: https://support.microsoft.com/en-us/teams/calling/view-call-history-in-the-queues-app-in-microsoft-teams
 - [supported, minor] controls[1].note; Risk assessment: Change & support; Scope; Governance guidance; Open questions / applicability: Shared call history is unavailable when a Teams channel is used for queue membership. | Found: Shared call history is not availble when using a Teams channel for queue membership - `-ChannelId` and `-ChannelUserObjectId` are set. | Fix: Add: "Microsoft's supported configurations table lists Shared Call History as supported for channel-based call queues, whereas the Set-CsCallQueue reference says it is unavailable; the documentation disagrees." Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queues and add that URL to sources. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps
 - [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks administrators to check conference mode and channel-based membership, but neither setting has its own controls row. | Found: confirm each has conference mode on and does not use a Teams channel for membership. | Controls: Who sees a call queue's missed calls and its answered and outbound calls in shared call history; Which call queues use a Shared Call History template | Fix: The prerequisite checks have no controls rows. Remove "and confirm each has conference mode on and does not use a Teams channel for membership" from the first Before rollout bullet; retain the separately documented prerequisites.

@@ -3,7 +3,7 @@
   "roadmapId": 531760,
   "title": "Microsoft Defender for Office 365: user reporting of Teams messages for Plan 1 tenants",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2026-12-31",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 69,
-    "confirmed": 68,
+    "claims": 70,
+    "confirmed": 69,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 2
   },
-  "summary": "The briefing passes: Microsoft documentation supports the Plan 1 entitlement, reporting settings, commands and qualified defaults. It does not establish that every report generates a separate alert; the page should also acknowledge the differing Teams licensing documentation and preserve the precise wording about surrounding messages.",
+  "summary": "The licensing, defaults, administrative paths and PowerShell controls are supported by Microsoft's documentation. The claim that every report produces a separate alert is not established; Microsoft documents default alerts but also describes alert aggregation. Two minor qualifications concern conflicting licensing documentation and the wording of contextual message sharing.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: roadmapId",
-      "type": "record",
-      "claim": "The briefing concerns roadmap item 531760.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 531760",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap products are Microsoft Defender for Office 365 and Microsoft Teams.",
+      "claim": "The roadmap item concerns Microsoft Defender for Office 365 and Microsoft Teams.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Defender for Office 365\", \"Microsoft Teams\"]",
@@ -47,7 +36,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap item is Launched.",
@@ -58,7 +47,29 @@
       "fix": null
     },
     {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -80,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: platforms; Scope",
       "type": "record",
       "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
@@ -91,48 +102,37 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap target date is February CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"February CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-03-06T23:00:47.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-03-06T23:00:47\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: licensing.model and notes; title; summary; Cost and licensing; Scope; rationale: cost",
+      "where": "front matter: licensing.model and notes; title; summary; Cost and licensing; Scope",
       "type": "licensing",
       "claim": "Teams user reporting is included for organisations with Defender for Office 365 Plan 1 or Plan 2, or Microsoft Defender XDR.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "In organizations with Microsoft Defender for Office 365 Plan 1 or Plan 2, or Microsoft Defender XDR, admins can decide whether users can report messages, calls, meetings, or meeting participants in Microsoft Teams.",
       "severity": "minor",
-      "fix": "Add to Cost and licensing: 'The separately cited Teams end-user reporting page still names Plan 2 or Microsoft Defender XDR, whereas the Defender user reporting page explicitly includes Plan 1.' The differing source is https://learn.microsoft.com/microsoftteams/end-user-reporting-security."
+      "fix": "Add to Cost and licensing: 'The separately cited Teams end-user reporting page still names Plan 2 or Microsoft Defender XDR, whereas the Defender user reporting page explicitly includes Plan 1.' The differing page is https://learn.microsoft.com/microsoftteams/end-user-reporting-security."
+    },
+    {
+      "n": 9,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Defender overview's Plan 1 versus Plan 2 cheat sheet lists user-reported Teams items under Plan 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-about",
+      "quote": "Defender for Office 365 Plan 1 ... - [User-reported Teams items](submissions-teams)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Plan 2 includes everything in Plan 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-about",
+      "quote": "Everything in Defender for Office 365 Plan 1  --- plus ---",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 11,
@@ -141,7 +141,7 @@
       "claim": "Microsoft's What's new page records the expansion of Teams user reporting to Plan 1 in February 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/defender-for-office-365-whats-new",
-      "quote": "## February 2026\n\n- **Expanding User reporting in Teams to Defender for Office 365 Plan 1**",
+      "quote": "## February 2026\n\n- **Expanding User reporting in Teams to Defender for Office 365 Plan 1**:",
       "severity": null,
       "fix": null
     },
@@ -149,10 +149,10 @@
       "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Users can report external and internal Teams messages.",
+      "claim": "Users can report external Teams messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/defender-for-office-365-whats-new",
-      "quote": "Users can report external and intra-org [Microsoft Teams messages](submissions-teams)",
+      "quote": "Users can report external and intra-org [Microsoft Teams messages](submissions-teams) from chats, standard, shared, and private channels, meeting conversations",
       "severity": null,
       "fix": null
     },
@@ -160,10 +160,10 @@
       "n": 13,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Users can report messages from Teams chats.",
+      "claim": "Users can report internal Teams messages.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "Users can report Teams messages from chats, channels, and meeting conversations as malicious or non-malicious.",
+      "source": "https://learn.microsoft.com/defender-office-365/defender-for-office-365-whats-new",
+      "quote": "Users can report external and intra-org [Microsoft Teams messages](submissions-teams)",
       "severity": null,
       "fix": null
     },
@@ -171,18 +171,7 @@
       "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Reporting supports messages from standard, shared and private channels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/defender-for-office-365-whats-new",
-      "quote": "from chats, standard, shared, and private channels, meeting conversations",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Users can report messages from meeting conversations.",
+      "claim": "Reporting covers messages in chats.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "Users can report Teams messages from chats, channels, and meeting conversations as malicious or non-malicious.",
@@ -190,10 +179,21 @@
       "fix": null
     },
     {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Reporting covers standard, shared and private channel messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/defender-for-office-365-whats-new",
+      "quote": "from chats, standard, shared, and private channels, meeting conversations",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Messages can be reported as malicious or as not a security risk.",
+      "claim": "Reporting covers messages in meeting conversations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "Users can report Teams messages from chats, channels, and meeting conversations as malicious or non-malicious.",
@@ -202,20 +202,42 @@
     },
     {
       "n": 17,
-      "where": "What's changing; Governance controls",
-      "type": "applicability",
-      "claim": "Teams reporting and Defender monitoring are separate settings that must both be enabled for reports to show correctly.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can report Teams messages as malicious or as not a security concern.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "If user reporting of messages, calls, or meetings is turned on in the Teams admin center, it also needs to be turned on in the Defender portal for user reported items to show up correctly on the **User reported** tab on the **Submissions** page.",
+      "quote": "Users can report Teams messages from chats, channels, and meeting conversations as malicious or non-malicious.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The Teams path is Settings & policies > Global (Org-wide) default settings > Messaging > Messaging > Report a security concern.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "On the selected tab (**Global (Org-wide) default settings** or **Custom policies for users & groups**), go to the **Messaging** section and select **Messaging**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMessagingPolicy -Identity <policy name> -AllowSecurityEndUserReporting $false disables security reporting for that messaging policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+      "quote": "### -AllowSecurityEndUserReporting\n\nThis setting determines if users can report any security concern posted in message to their admin. Possible values: True, False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "front matter: defaultState; controls[0].note; What's changing; Why it matters",
       "type": "default",
-      "claim": "Teams message reporting is on by default, with the separately stated Defender monitoring qualification for existing tenants.",
+      "claim": "The Teams Report a security concern setting is on by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
       "quote": "**In the Teams admin center**: 'On' by default and controls whether users are able to report messages and user from Teams.",
@@ -223,29 +245,51 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Governance controls; rationale: impact",
-      "type": "applicability",
-      "claim": "Report a security concern determines whether users can report messages in Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-      "quote": "When this setting is turned off, users can't report messages or users within Teams, so the corresponding setting in the Microsoft Defender portal is irrelevant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; controls[1].governs; Why it matters; Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "Monitor reported items in Microsoft Teams governs visibility on the User reported tab of Submissions.",
+      "n": 21,
+      "where": "controls[0].note; Scope",
+      "type": "role",
+      "claim": "Global Administrator or Teams Administrator can configure Teams user reporting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "it also needs to be turned on in the Defender portal for user reported items to show up correctly on the **User reported** tab on the **Submissions** page.",
+      "quote": "To view or configure user reporting in the Teams admin center, you need to be a member of the **Global Administrator**^\\*^ or **Teams Administrator** roles.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Global tab applies to all users and Custom policies for users & groups can scope reporting to specific users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "select either the **Global (Org-wide) default settings** tab for all users or **Custom policies for users & groups** for specific users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Defender path is Settings > Email & collaboration > Teams user reported settings > Microsoft Teams > Monitor reported items in Microsoft Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "On the **Teams user reported settings** page, go to the **Microsoft Teams** section for the **Monitor reported items in Microsoft Teams** setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].api; Open questions",
+      "type": "absence",
+      "claim": "No separate PowerShell control for Monitor reported items in Microsoft Teams is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Monitor reported items in Microsoft Teams\" PowerShell Set-ReportSubmissionPolicy parameter; read submissions-teams and searched the full Set-ReportSubmissionPolicy reference for Monitor, Teams and ReportChatMessage. Only the destination parameters were documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "controls[1].note; What's changing",
       "type": "default",
       "claim": "Monitor reported items in Microsoft Teams is on by default for new tenants.",
@@ -256,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "summary; controls[1].note; What's changing; Governance guidance: At rollout",
+      "n": 26,
+      "where": "summary; controls[1].note; What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "default",
-      "claim": "Existing tenants need to enable Defender's monitoring setting.",
+      "claim": "Existing tenants need to enable the Defender setting for reports to show correctly on Submissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "The **Monitor reported items in Microsoft Teams** setting is turned on by default for new tenants; existing tenants need to enable it.",
@@ -267,10 +311,87 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Governance guidance: Before rollout",
+      "n": 27,
+      "where": "controls[1].note; Scope",
+      "type": "role",
+      "claim": "Organization Management or Security Administrator role groups can modify the Defender setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "To modify the **Monitor reported items in Microsoft Teams** setting in the Defender portal, you need to be a member of the **Organization Management** or **Security Administrator** role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "Reported items can be sent to Microsoft, a reporting mailbox, or both.",
+      "claim": "Both Teams reporting and Defender monitoring must be enabled for reports to show correctly on Submissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "If user reporting of messages, calls, or meetings is turned on in the Teams admin center, it also needs to be turned on in the Defender portal for user reported items to show up correctly on the **User reported** tab on the **Submissions** page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off Teams reporting prevents users reporting those items and makes the corresponding Defender setting irrelevant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "When the applicable setting is turned off, users can't report those items within Teams, so the corresponding setting in the Microsoft Defender portal is irrelevant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Microsoft submission destinations are configured under Defender Settings > Email & collaboration > Teams user reported settings > Reported item destinations > Send the reported items to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "What happens to a user reported Teams item depends on the settings in the **Reported item destinations** section on the **Teams user reported settings** page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -ReportChatMessageEnabled $false stops user-reported Teams items being sent to Microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "The ReportChatMessageEnabled parameter specifies whether user reported messages and calls from Teams are sent to Microsoft for analysis. Valid values are:\n\n- $true: User reported Teams items are sent to Microsoft.\n- $false: User reported Teams items aren't sent to Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Mailbox destinations are configured under Defender Settings > Email & collaboration > Teams user reported settings > Reported item destinations > Send the reported items to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "**Send the reported items to** > **Microsoft and my reporting mailbox**: The default user reporting mailbox is the Exchange Online mailbox of the global admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -ReportChatMessageToCustomizedAddressEnabled $true enables delivery to the configured reporting mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "The ReportChatMessageToCustomizedAddressEnabled parameter specifies whether user reported messages and calls from Teams are sent to the reporting mailbox specified by the ReportChatMessageAddresses parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Reports can go to Microsoft, a reporting mailbox, or both.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
       "quote": "reported items go to the specified reporting mailbox, to Microsoft, or both.",
@@ -278,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 35,
       "where": "controls[2].note; What's changing; Why it matters; rationale: risk",
       "type": "default",
       "claim": "Microsoft and my reporting mailbox is the default destination.",
@@ -289,19 +410,19 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[3].note; What's changing; Why it matters; Risk assessment: Data exposure",
+      "n": 36,
+      "where": "controls[3].note; What's changing; Why it matters; Risk assessment",
       "type": "default",
       "claim": "The default reporting mailbox is the global admin's Exchange Online mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "The default user reporting mailbox is the Exchange Online mailbox of the global admin. The value for older Microsoft 365 organizations is unchanged.",
+      "quote": "The default user reporting mailbox is the Exchange Online mailbox of the global admin.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "controls[3].note; What's changing; Why it matters; Risk assessment: Data exposure",
+      "n": 37,
+      "where": "controls[3].note; What's changing; Why it matters; Risk assessment",
       "type": "default",
       "claim": "Older Microsoft 365 organisations retain their existing reporting mailbox value.",
       "status": "supported",
@@ -311,10 +432,43 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 38,
+      "where": "controls[2].note; Governance guidance",
+      "type": "command",
+      "claim": "Teams reporting destinations can be configured through Exchange Online PowerShell using Set-ReportSubmissionPolicy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "To view or configure user reporting in Teams by using PowerShell, connect to [Exchange Online PowerShell](/en-us/powershell/exchange/connect-to-exchange-online-powershell).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[3].note; Risk assessment",
+      "type": "command",
+      "claim": "The -ReportChatMessageAddresses parameter on Set-ReportSubmissionPolicy sets the Teams reporting mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "The ReportChatMessageAddresses parameter specifies the reporting mailbox in Exchange Online that receives user reported messages and calls from Teams. Specify one Exchange Online mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "The reporting mailbox parameter accepts one Exchange Online mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
+      "quote": "Specify one Exchange Online mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Senders are not notified that their messages were reported.",
+      "claim": "Senders are not notified that their message was reported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "Message senders aren't notified their messages were reported.",
@@ -322,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "n": 42,
+      "where": "Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Reporting an item to Microsoft copies its message content for analysis.",
+      "claim": "Reporting a message to Microsoft copies its message content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "When a user reports a Teams item to Microsoft, the following data associated with the item is copied and included in ongoing algorithm reviews, as applicable:\n\n    - Message content.",
@@ -333,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 43,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Reports to Microsoft copy headers.",
+      "claim": "The data copied to Microsoft includes headers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "- Message content.\n    - Headers.\n    - Attachments.\n    - Routing metadata.",
@@ -344,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 44,
+      "where": "Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "Reports to Microsoft copy attachments.",
+      "claim": "The data copied to Microsoft includes attachments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "- Message content.\n    - Headers.\n    - Attachments.\n    - Routing metadata.",
@@ -355,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "n": 45,
+      "where": "Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "Reports to Microsoft copy routing metadata.",
+      "claim": "The data copied to Microsoft includes routing metadata.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "- Message content.\n    - Headers.\n    - Attachments.\n    - Routing metadata.",
@@ -366,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 46,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
       "claim": "Reports may include up to fifteen messages before and after the reported message, shortened to fifteen surrounding messages in Risk assessment.",
@@ -374,13 +528,13 @@
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "Specifically, up to fifteen messages before and after the reported message might also be shared for analysis.",
       "severity": "minor",
-      "fix": "In Risk assessment: Data exposure, replace 'up to fifteen surrounding messages may be shared' with 'up to fifteen messages before and after the reported message might also be shared for analysis'."
+      "fix": "In Risk assessment: Data exposure, replace 'up to fifteen surrounding messages may be shared' with 'up to fifteen messages before and after the reported message might also be shared for analysis', matching https://learn.microsoft.com/defender-office-365/submissions-teams."
     },
     {
-      "n": 33,
-      "where": "Why it matters; Governance guidance: Before rollout; rationale: risk",
+      "n": 47,
+      "where": "Why it matters; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Microsoft stores submitted content in data centres in the USA.",
+      "claim": "Submitted content is stored in data centres in the USA.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "Submitted content is stored in secured, compliance-audited data centers located in the USA and is deleted as soon as it's no longer required.",
@@ -388,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 48,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft personnel might read submitted messages and files.",
+      "claim": "Microsoft personnel might read submitted content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "Microsoft personnel might read submitted messages and files and review submitted call, meeting, and participant metadata",
@@ -399,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
-      "type": "applicability",
-      "claim": "My reporting mailbox only prevents automatic submission of reported items to Microsoft for analysis.",
+      "n": 49,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Selecting My reporting mailbox only prevents automatic submission of reported items to Microsoft for analysis.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "If you select **Send the reported items to** > **My reporting mailbox only**, reported items don't go to Microsoft for analysis unless an admin manually submits the item",
@@ -410,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
+      "n": 50,
+      "where": "Risk assessment: Data exposure; Governance guidance",
       "type": "behaviour",
-      "claim": "Admins can manually submit mailbox-only reported items to Microsoft from the User reported tab on Submissions.",
+      "claim": "Admins can manually submit mailbox-only reports to Microsoft from the User reported tab.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "unless an admin manually submits the item from the **User reported** tab on the **Submissions** page at https://security.microsoft.com/reportsubmission?viewid=user.",
@@ -421,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 51,
       "where": "Risk assessment: Security & identity; Scope",
       "type": "availability",
-      "claim": "User reporting requires users to have an online Teams mailbox.",
+      "claim": "Reporting requires users to have an online Teams mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "User reporting in Teams is supported only for users with an online Teams mailbox.",
@@ -432,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[3].note; Risk assessment: Security & identity; Scope; Cost and licensing",
+      "n": 52,
+      "where": "controls[3].note; Risk assessment; Scope; Cost and licensing",
       "type": "availability",
-      "claim": "The reporting mailbox must be an Exchange Online mailbox.",
+      "claim": "The reporting mailbox must be in Exchange Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "The reporting mailbox configured in **Teams user reported settings** must also be an Exchange Online mailbox.",
@@ -443,7 +597,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 53,
       "where": "Risk assessment: Security & identity",
       "type": "availability",
       "claim": "On-premises mailboxes are unsupported for both reporting users and the reporting mailbox.",
@@ -454,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 54,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Shared-channel reports go to the organisation that owns the channel, including when that is another tenant.",
+      "claim": "Shared-channel reports go to the organisation that owns the channel, including when a reporter belongs to another tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "For shared channel user reports, the report goes to the organization that owns/created the channel.",
@@ -465,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 55,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Reporting does not remove or block the reported message; it remains visible to users.",
+      "claim": "Reporting does not remove or block the message; reported items remain visible to users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "Reported items remain visible to users.",
@@ -476,29 +630,29 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Autonomy & actions; Governance controls; Governance guidance: After rollout",
-      "type": "default",
-      "claim": "The four Teams reporting alert policies generate alerts by default, including the two named message-report policies.",
+      "n": 56,
+      "where": "Risk assessment: Autonomy & actions; Governance controls; Governance guidance",
+      "type": "behaviour",
+      "claim": "Four Teams reporting alert policies generate alerts by default, including the message security-risk and not-security-risk policies named in Governance controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "The alert policies named **Teams message reported by user as a security risk**, **Teams message reported by user as a not security risk**, **Teams call reported by user as a security risk**, and **Teams call reported by user as a not security risk** generate alerts by default.",
+      "quote": "The alert policies named **Teams message reported by user as a security risk**, **Teams message reported by user as a not security risk**, ... generate alerts by default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 57,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The Teams alert policies raise an alert for each report by default.",
+      "claim": "The Teams reporting policies raise an alert for each report by default.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Teams user reported messages \"each report\" alerts default aggregation. Read submissions-teams and defender-xdr/alert-policies: default alert generation is stated, but one alert per report is not; the alert reference describes aggregation.",
+      "quote": "Searched: \"Teams\" \"each report\" \"alert\" \"user reported\". Read submissions-teams and defender-xdr/alert-policies: default alerts are documented, but not one separate alert per report; alert-policies describes aggregation and says its behavior depends on alert type and workload.",
       "severity": "major",
       "fix": "Replace 'the four Teams alert policies raise alerts for each report by default' with 'the Teams reporting alert policies generate alerts by default', as documented at https://learn.microsoft.com/defender-office-365/submissions-teams."
     },
     {
-      "n": 44,
+      "n": 58,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Users can report the same item multiple times.",
@@ -509,29 +663,7 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[0].note; Scope",
-      "type": "role",
-      "claim": "Global Administrator or Teams Administrator can configure reporting in the Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "To view or configure user reporting in the Teams admin center, you need to be a member of the **Global Administrator**^\\*^ or **Teams Administrator** roles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[1].note; Scope",
-      "type": "role",
-      "claim": "Organization Management or Security Administrator role groups can modify Defender's monitoring setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "To modify the **Monitor reported items in Microsoft Teams** setting in the Defender portal, you need to be a member of the **Organization Management** or **Security Administrator** role groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
+      "n": 59,
       "where": "Scope: Clients",
       "type": "availability",
       "claim": "The Teams desktop client supports reporting.",
@@ -542,7 +674,7 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 60,
       "where": "Scope: Clients",
       "type": "availability",
       "claim": "The Teams web app supports reporting.",
@@ -553,32 +685,32 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 61,
       "where": "Scope: Clients",
       "type": "availability",
-      "claim": "The Teams iOS/iPadOS app supports message reporting from version 7.15.",
+      "claim": "The iOS/iPadOS app supports message reporting from version 7.15.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "- The Microsoft Teams app for iOS/iPadOS: Version 7.15 or later (messages only).",
+      "quote": "The Microsoft Teams app for iOS/iPadOS: Version 7.15 or later (messages only).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 62,
       "where": "Scope: Clients",
       "type": "availability",
-      "claim": "The Teams Android app supports message reporting from version 1416/1.0.0.2025153104.",
+      "claim": "The Android app supports message reporting from version 1416/1.0.0.2025153104.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "- The Microsoft Teams app for Android: Version 1416/1.0.0.2025153104 or later (messages only).",
+      "quote": "The Microsoft Teams app for Android: Version 1416/1.0.0.2025153104 or later (messages only).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 63,
       "where": "Scope: Clouds",
       "type": "availability",
-      "claim": "User reporting of Teams messages is unsupported in Microsoft 365 GCC, GCC High and DoD.",
+      "claim": "Teams user reporting is unsupported in Microsoft 365 GCC, GCC High and DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "User reporting of calls, meetings, and messages in Teams is not supported in U.S. Government organizations (Microsoft 365 GCC, GCC High, and DoD).",
@@ -586,120 +718,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Teams admin center > Settings & policies > Global (Org-wide) default settings > Messaging > Messaging > Report a security concern is the tenant-wide reporting path.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "On the selected tab (**Global (Org-wide) default settings** or **Custom policies for users & groups**), go to the **Messaging** section and select **Messaging**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "MicrosoftTeams PowerShell Set-CsTeamsMessagingPolicy -Identity <policy name> -AllowSecurityEndUserReporting $false disables security-concern reporting for that policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
-      "quote": "### -AllowSecurityEndUserReporting\n\nThis setting determines if users can report any security concern posted in message to their admin. Possible values: True, False",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Defender portal > Settings > Email & collaboration > Teams user reported settings > Microsoft Teams > Monitor reported items in Microsoft Teams is the monitoring path.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "On the **Teams user reported settings** page, go to the **Microsoft Teams** section for the **Monitor reported items in Microsoft Teams** setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[1].api; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented an automation operation for Monitor reported items in Microsoft Teams distinct from reporting-destination parameters.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Monitor reported items in Microsoft Teams\" PowerShell Set-ReportSubmissionPolicy parameter. Read submissions-teams and searched Set-ReportSubmissionPolicy reference parameters; results document the UI and destination parameters, not an operation for this monitoring toggle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[2].ui; Governance controls; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Defender portal > Settings > Email & collaboration > Teams user reported settings > Reported item destinations > Send the reported items to controls sending reports to Microsoft.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "What happens to a user reported Teams item depends on the settings in the **Reported item destinations** section on the **Teams user reported settings** page at https://security.microsoft.com/securitysettings/teamsUserSubmission:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[2].api; Governance controls",
-      "type": "command",
-      "claim": "Exchange Online PowerShell Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -ReportChatMessageEnabled $false disables sending user-reported Teams items to Microsoft.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
-      "quote": "The ReportChatMessageEnabled parameter specifies whether user reported messages and calls from Teams are sent to Microsoft for analysis. Valid values are:\n\n- $true: User reported Teams items are sent to Microsoft.\n- $false: User reported Teams items aren't sent to Microsoft.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[3].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Defender portal > Settings > Email & collaboration > Teams user reported settings > Reported item destinations > Send the reported items to controls reporting-mailbox delivery.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "**Send the reported items to** > **Microsoft and my reporting mailbox**: The default user reporting mailbox is the Exchange Online mailbox of the global admin. The value for older Microsoft 365 organizations is unchanged.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[3].api; Governance controls",
-      "type": "command",
-      "claim": "Set-ReportSubmissionPolicy -Identity DefaultReportSubmissionPolicy -ReportChatMessageToCustomizedAddressEnabled $true enables delivery of reported Teams items to the configured reporting mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
-      "quote": "The ReportChatMessageToCustomizedAddressEnabled parameter specifies whether user reported messages and calls from Teams are sent to the reporting mailbox specified by the ReportChatMessageAddresses parameter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[3].note; Risk assessment: Data exposure; Governance controls",
-      "type": "command",
-      "claim": "The ReportChatMessageAddresses parameter sets the reporting mailbox and accepts one Exchange Online mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
-      "quote": "The ReportChatMessageAddresses parameter specifies the reporting mailbox in Exchange Online that receives user reported messages and calls from Teams. Specify one Exchange Online mailbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[0].note; Governance controls; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "Global (Org-wide) default settings applies to all users, while Custom policies for users & groups allows specific-user policy configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-      "quote": "On the **Settings & policies** page, select either the **Global (Org-wide) default settings** tab for all users or **Custom policies for users & groups** for specific users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
+      "n": 64,
       "where": "Governance controls",
       "type": "admin-path",
-      "claim": "Report incorrect security detections is a separate toggle in Messaging settings > Messaging safety in the Teams admin center.",
+      "claim": "The separate Report incorrect security detections toggle is under Messaging settings > Messaging safety in the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "On the **Messaging settings** page, go to the **Messaging safety** section, find the **Report incorrect security detections** toggle",
@@ -707,32 +729,10 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Governance controls",
-      "type": "date",
-      "claim": "Microsoft's September 2026 What's new entry records separating Teams user reporting settings from email settings and references MC1478463.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/defender-for-office-365-whats-new",
-      "quote": "## September 2026\n\n- **Separating Teams user reporting settings from email settings**",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The separate Teams reporting settings page permits different destinations for Teams and Outlook reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/defender-for-office-365-whats-new",
-      "quote": "This separation lets you configure different reporting destinations for Teams and Outlook user reports. For more information, see [MC1478463](https://admin.cloud.microsoft/?ref=MessageCenter/:/messages/MC1478463).",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 65,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Report incorrect security detections controls users reporting flagged messages as not a security concern.",
+      "claim": "Report incorrect security detections controls whether users can report flagged messages as not a security concern.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
       "quote": "The setting controls whether users are able to report incorrect detections on messages flagged as security risks from Teams.",
@@ -741,58 +741,69 @@
     },
     {
       "n": 66,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Defender for Office 365 Plan 2 includes everything in Plan 1.",
+      "where": "Governance controls",
+      "type": "date",
+      "claim": "In September 2026 Microsoft moved Teams user reporting settings to a separate page, associated with MC1478463.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/mdo-about",
-      "quote": "Everything in Defender for Office 365 Plan 1  --- plus ---",
+      "source": "https://learn.microsoft.com/defender-office-365/defender-for-office-365-whats-new",
+      "quote": "## September 2026 ... **Separating Teams user reporting settings from email settings** ... For more information, see [MC1478463](https://admin.cloud.microsoft/?ref=MessageCenter/:/messages/MC1478463).",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The Defender overview Plan 1 versus Plan 2 cheat sheet lists user-reported Teams items under Plan 1.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The separate Teams settings allow different reporting destinations for Teams and Outlook.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/mdo-about",
-      "quote": "- [Tenant Allow/Block List for Teams](tenant-allow-block-list-teams-domains-configure)<br>- [User-reported Teams items](submissions-teams)",
+      "source": "https://learn.microsoft.com/defender-office-365/defender-for-office-365-whats-new",
+      "quote": "This separation lets you configure different reporting destinations for Teams and Outlook user reports.",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "Open questions",
-      "type": "licensing",
-      "claim": "The Teams support page lists messages, calls, meetings and meeting participants as reportable Teams items under Plan 1.",
+      "where": "Governance guidance: At rollout; rationale: impact",
+      "type": "behaviour",
+      "claim": "Users report messages through the Report this message option in Teams.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
-      "quote": "**Report Teams items**: Users can report Teams messages, calls, meetings, or meeting participants as malicious or not malicious.",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "In the Microsoft Teams client, hover over the malicious message without selecting it, then select ![](media/defender-portal-icon-more-actions.png)**More options** > **Report this message**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "Open questions",
-      "type": "record",
-      "claim": "The roadmap description names end-user reporting of Teams messages.",
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Reported Teams items can be reviewed on the User reported tab of the Defender Submissions page.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Security admins with Defender for Office 365 Plan 1 can avail the benefits of end user reporting of Teams Messages",
+      "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
+      "quote": "Information about user reported items in Teams is available on the **User reported** tab on the **Submissions** page at https://security.microsoft.com/reportsubmission?viewid=user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Open questions: calls, meetings and meeting participants",
+      "type": "licensing",
+      "claim": "The Teams support page lists reporting of messages, calls, meetings and meeting participants among Plan 1 capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
+      "quote": "**Report Teams items**: Users can report Teams messages, calls, meetings, or meeting participants as malicious or not malicious.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T12:41:01.539Z",
+    "at": "2026-12-31T09:35:49.008Z",
     "summary": {
       "links": 9,
-      "unreachable": 8,
+      "unreachable": 0,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 4,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -803,43 +814,43 @@
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/mdo-support-teams-about",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/mdo-about",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/defender-for-office-365-whats-new",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/defender-xdr/alert-policies",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -848,7 +859,7 @@
         "side": "ui",
         "governs": "Whether users can report Teams messages as a security concern",
         "docs": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings & policies",
           "Global  default settings",
@@ -857,11 +868,7 @@
           "Report a security concern"
         ],
         "missing": [
-          "Settings & policies",
-          "Global  default settings",
-          "Messaging",
-          "Messaging",
-          "Report a security concern"
+          "Global  default settings"
         ]
       },
       {
@@ -869,16 +876,16 @@
         "side": "api",
         "governs": "Whether users can report Teams messages as a security concern",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMessagingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether user reported Teams items show on the Submissions page",
         "docs": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Email & collaboration",
@@ -886,20 +893,14 @@
           "Microsoft Teams",
           "Monitor reported items in Microsoft Teams"
         ],
-        "missing": [
-          "Settings",
-          "Email & collaboration",
-          "Teams user reported settings",
-          "Microsoft Teams",
-          "Monitor reported items in Microsoft Teams"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether user reported Teams items are sent to Microsoft for analysis",
         "docs": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Email & collaboration",
@@ -907,29 +908,23 @@
           "Reported item destinations",
           "Send the reported items to"
         ],
-        "missing": [
-          "Settings",
-          "Email & collaboration",
-          "Teams user reported settings",
-          "Reported item destinations",
-          "Send the reported items to"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether user reported Teams items are sent to Microsoft for analysis",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-ReportSubmissionPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Whether user reported Teams items go to a reporting mailbox, and which one",
         "docs": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Email & collaboration",
@@ -937,22 +932,16 @@
           "Reported item destinations",
           "Send the reported items to"
         ],
-        "missing": [
-          "Settings",
-          "Email & collaboration",
-          "Teams user reported settings",
-          "Reported item destinations",
-          "Send the reported items to"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Whether user reported Teams items go to a reporting mailbox, and which one",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-ReportSubmissionPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -972,6 +961,12 @@
     },
     {
       "date": "2026-12-17",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

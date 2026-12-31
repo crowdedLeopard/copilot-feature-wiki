@@ -82,10 +82,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -186,8 +188,8 @@ cost: Low. Teams meetings come with the Teams licence; the cost is developer and
 impact: Medium. Most users simply click the link; the people who notice are those who copy and share links, and the owners of apps and scripts that read Teams join links.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the governance checklist tells readers to check has a corresponding controls-table row. | Found: Check mail-flow, web-filter and link-scanning rules written for the long `teams.microsoft.com/l/meetup-join/` pattern and confirm the short format passes them. Table rows: Which format Teams uses for meeting join links; Footer text added to Teams meeting invitations. | Fix: Remove the Before rollout bullet beginning 'Check mail-flow, web-filter and link-scanning rules'; those checklist controls have no corresponding controls-table row. Do not add control rows.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the governance checklist tells readers to check has a corresponding controls-table row. | Found: Checklist: 'Check mail-flow, web-filter and link-scanning rules'. Table rows: 'Which format Teams uses for meeting join links (short or long)' and 'Footer text added to Teams meeting invitations'. | Fix: Remove the Before rollout bullet beginning 'Check mail-flow, web-filter and link-scanning rules'; those checklist controls have no corresponding controls-table row. Do not add control rows.
 -->

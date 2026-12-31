@@ -70,18 +70,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
   - date: "2026-12-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-28"
+  status: "held"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 52
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "3bfeec5d812306e05fea6e0864ae4dde"
 ---
 
@@ -175,8 +177,10 @@ cost: Low. The only cost shown is the time to brief communicators. The Viva Enga
 impact: Medium. Communicators and content creators who use conversation analytics see the new metrics; employees are measured but Microsoft names no change to what they see.
 -->
 
-<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: analytics refresh paragraph / behaviour: Most analytics data refreshes every 24 hours. | Found: Most analytics data refreshes every 2 hours. Conversation and community analytics update in near real time. | Fix: Replace 'while most analytics data refreshes every 24 hours' with 'while most analytics data refreshes every 2 hours', as stated at https://learn.microsoft.com/viva/engage/analytics. | Source: https://learn.microsoft.com/viva/engage/analytics
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: opening paragraph / behaviour: Conversation analytics is a per-post view of engagement with a Viva Engage conversation. | Found: Go to any conversation in Viva Engage, select More, and choose View analytics. You can also select the Seen by count that appears on all threads. | Fix: Add https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895, titled 'Track engagement in Viva Engage with analytics', to sources for the per-conversation view description. | Source: https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895
+- [supported, minor] What's changing: opening paragraph / behaviour: Conversation analytics is a per-post view of engagement with a conversation or announcement. | Found: Go to any conversation in Viva Engage, select More, and choose View analytics. You can also select the Seen by count that appears on all threads. | Fix: Add https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895, titled 'Track engagement in Viva Engage with analytics', to sources for the per-conversation description. | Source: https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895
 -->

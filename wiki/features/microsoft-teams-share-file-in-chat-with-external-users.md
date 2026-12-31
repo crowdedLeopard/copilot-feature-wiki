@@ -106,15 +106,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2026-12-31"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -221,10 +223,11 @@ cost: Low. Chat is part of the Teams business and enterprise plans and no separa
 impact: Low. Nobody sees the attach option in external chats until an admin enables the files policy; after that, users who chat with other organisations notice it.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; Scope / behaviour: The external-chat sharing experience supports Loop components. | Found: When enabled, users can share files and Loop components securely with external people while honoring Microsoft 365, SharePoint/OneDrive, and Entra ID policies. | Fix: After the first external-chat scope sentence in What's changing, add: 'The feature-specific Teams page documents this external-sharing experience; the general Loop overview still says Loop components are disabled in most federated environments.' Cite https://learn.microsoft.com/microsoft-365/loop/loop-components-teams, which states 'Loop components are disabled in most federated environments.' | Source: https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats
-- [supported, minor] Risk assessment: Security & identity / behaviour: Recipients can remove their own guest presence at https://myapps.microsoft.com/. | Found: External recipients can remove their guest presence at any time by navigating to https://myapps.microsoft.com/ . | Fix: Replace the removal clause with: 'The Teams feature page says recipients can remove their guest presence at https://myapps.microsoft.com/; the Entra configuration page says External user leave settings can prevent users leaving without admin assistance.' Cite https://learn.microsoft.com/entra/external-id/external-collaboration-settings-configure, which states 'Users can't leave your organization themselves' for No. | Source: https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats
-- [supported, minor] Cost and licensing: Indirect costs; rationale: cost / cost: Files in the sender's OneDrive consume the OneDrive storage already managed for that user. | Found: When a user's OneDrive usage exceeds their licensed quota, their OneDrive enters a read-only state. In this state, users can't edit existing files or add new files in their OneDrive, but they can download or delete existing content. | Fix: Add https://learn.microsoft.com/sharepoint/site-storage-overquota-enforcement-faq to sources for the statement that files in the sender's OneDrive consume that user's storage. | Source: https://learn.microsoft.com/sharepoint/site-storage-overquota-enforcement-faq
+- [supported, minor] title; summary; What's changing; Scope / behaviour: The external-chat sharing experience supports Loop components. | Found: When enabled, users can share files and Loop components securely with external people while honoring Microsoft 365, SharePoint/OneDrive, and Entra ID policies. | Fix: After the first paragraph's scope sentence in What's changing, add: 'The feature-specific Teams page documents this external-sharing experience; the general Loop overview still says Loop components are disabled in most federated environments.' Cite https://learn.microsoft.com/microsoft-365/loop/loop-components-teams, which states 'Loop components are disabled in most federated environments.' | Source: https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats
+- [supported, minor] Risk assessment: Security & identity / behaviour: Recipients can remove their guest presence at https://myapps.microsoft.com/. | Found: External recipients can remove their guest presence at any time by navigating to https://myapps.microsoft.com/ . | Fix: Replace the removal clause with: 'The Teams feature page says recipients can remove their guest presence at https://myapps.microsoft.com/; the Entra configuration page says External user leave settings can prevent users leaving without admin assistance.' Cite https://learn.microsoft.com/entra/external-id/external-collaboration-settings-configure, which states 'Users can't leave your organization themselves' when that setting is No. | Source: https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats
+- [supported, minor] Cost and licensing: Indirect costs; rationale: cost / cost: Files stored in senders' OneDrive consume their managed OneDrive storage. | Found: When a user's OneDrive usage exceeds their licensed quota, their OneDrive enters a read-only state. In this state, users can't edit existing files or add new files in their OneDrive, but they can download or delete existing content. | Fix: Add https://learn.microsoft.com/sharepoint/site-storage-overquota-enforcement-faq to sources for the statement that files in the sender's OneDrive consume that user's storage. | Source: https://learn.microsoft.com/sharepoint/site-storage-overquota-enforcement-faq
+- [supported, minor] controls[2].ui; rendered controls table; Governance guidance: Before rollout / admin-path: OneDrive external sharing is controlled in SharePoint admin center > Policies > Sharing > External sharing. | Found: In the SharePoint admin center, expand Policies, and then select Sharing. Under External sharing, set your sharing level for SharePoint and OneDrive. | Fix: Keep controls[2].ui unchanged. In the Before rollout checklist, expand '(Policies > Sharing)' to '(Policies > Sharing > External sharing)' so the shortened prose route also reaches the documented control. | Source: https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off
 -->

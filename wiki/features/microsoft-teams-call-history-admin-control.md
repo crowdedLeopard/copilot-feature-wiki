@@ -77,15 +77,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 32 statements confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 35 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 41 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 35
-  confirmed: 34
+  claims: 41
+  confirmed: 40
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -177,8 +179,8 @@ cost: Low. The only cost the sources show is admin time to find and decide on th
 impact: Low. The roadmap describes an administrator control for iPhone call logs; Microsoft has not stated its default or whether existing behaviour changes.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The control takes no action of its own. | Found: Searched: Teams iPhone call logs admin control 503106 policy CallKit default licensing; Teams iPhone call history admin; Teams call log control default. Read roadmap, settings-policies-reference, teams-calling-policy and teams-admin; no description establishes absence of autonomous action. | Fix: Replace the bullet with: "The roadmap describes a control over whether Teams meetings and calls appear in users' iPhone call logs."
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The control takes no action of its own. | Found: Searched: "Teams" "iPhone" "call logs"; "Teams" "CallKit" policy call history; "Teams" "call history" "admin control". Read roadmap and cited Learn pages; none establishes the absence of autonomous actions. | Fix: Remove '; it takes no action of its own' from the Autonomy & actions bullet, ending the preceding clause with a full stop.
 -->
