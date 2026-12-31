@@ -170,15 +170,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-30"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 88
+  claims: 88
+  confirmed: 87
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -286,9 +288,8 @@ cost: Medium. Every Queues app user needs a Teams Premium licence, a per-user Te
 impact: Medium. Call queue agents and leads notice it: the app reaches users who hold both Teams Premium and Teams Phone, are voice enabled and belong to a call queue.
 -->
 
-<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Admin prerequisite / role: For a queue using an automatic recording template, the administrator changing authorized users must also administer the template's SharePoint site. | Found: To assign an automatic recording template to a call queue or manage its authorized users list, the Teams administrator must also be a SharePoint site administrator for the site used by the template. | Fix: Add https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic to sources and cite it for the Scope admin prerequisite; it documents which SharePoint site the administrator must administer. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: Every control the governance checklist asks the reader to check appears in the controls table. | Found: The first Before rollout bullet asks administrators to check users "also hold Teams Phone and are voice enabled". The table covers license assignment, authorized users, policy permissions and Microsoft apps, but contains no voice-enablement control. | Fix: In the first Before rollout bullet, remove "and are voice enabled" from the checklist instruction. Leave the voice-enabled prerequisite elsewhere unchanged.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: Every control the governance checklist asks administrators to check appears in the controls table. | Found: The first Before rollout bullet asks administrators to check users "also hold Teams Phone and are voice enabled". The table covers licensing, authorized users, policy permissions and Microsoft apps, but has no voice-enablement control. | Fix: Remove "and are voice enabled" from the first Before rollout checklist bullet. Keep the documented voice-enabled prerequisite elsewhere unchanged.
 -->

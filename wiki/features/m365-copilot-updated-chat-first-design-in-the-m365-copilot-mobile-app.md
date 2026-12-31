@@ -18,13 +18,16 @@ defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "Copilot Chat is available to users with an eligible Microsoft 365 subscription, and work account features in the Microsoft Copilot app depend on the licences assigned to the user. Microsoft publishes nothing licence-specific to this redesign."
+  notes: "Copilot Chat (Basic) is included with eligible Microsoft 365 licences, and work account features in the Microsoft Copilot app depend on the licences assigned to the user. Microsoft publishes nothing licence-specific to this redesign."
 audiences: ["m365-admin","change-adoption","service-owner"]
 tags: ["microsoft-copilot-app","copilot-chat","mobile","ios","android","user-experience","m365-copilot","gcc","gcc-high","dod"]
 sources:
   - title: "Microsoft 365 Roadmap item 559310"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=559310"
     kind: "roadmap"
+  - title: "Microsoft Copilot overview"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
+    kind: "learn"
   - title: "Manage Collaboration Experiences in Microsoft 365 (Office) for iOS and Android With Microsoft Intune"
     url: "https://learn.microsoft.com/intune/app-management/configuration/configure-microsoft-365-mobile"
     kind: "learn"
@@ -80,19 +83,23 @@ changes:
     note: "Corrected Why it matters: it no longer says Microsoft has not stated how Copilot features are staged within a tenant, only that it has not said whether the design reaches every user automatically."
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 38 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-31"
+    note: "Corrected the help desk checklist item to say Microsoft has not documented a setting to keep the old design, cited the Copilot overview for Copilot Chat's inclusion with eligible licences, and added the Integrated Apps article's Teams qualification."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-31"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 37
-  unconfirmed: 1
+  claims: 42
+  confirmed: 42
+  unconfirmed: 0
   contradicted: 0
-  attempts: 3
-  hash: "3e525edf90fe90d6a921e5fdd27ecdd3"
+  attempts: 0
+  hash: "ed8c5f5f1a807d87df86d0342239f4cb"
 ---
 
 ## What's changing
@@ -125,7 +132,7 @@ Microsoft Learn documents no setting to keep the previous design. Copilot is the
 
 ## Cost and licensing
 
-Copilot Chat "is available to users with an eligible Microsoft 365 subscription", and users who also hold a Microsoft Copilot licence get the full app experience ([Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements); [Get started with the Microsoft Copilot app](https://learn.microsoft.com/copilot/plan/copilot-app-overview)). The redesign is part of that app; Microsoft publishes no separate licence, price or meter for it.
+Copilot Chat (Basic) is "the standalone baseline experience included with eligible Microsoft 365 licenses" ([Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview)), and users who also hold a Microsoft Copilot licence get the full app experience ([Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements); [Get started with the Microsoft Copilot app](https://learn.microsoft.com/copilot/plan/copilot-app-overview)). The redesign is part of that app; Microsoft publishes no separate licence, price or meter for it.
 
 Indirect costs are help desk time and updating user guides and screenshots for the mobile app.
 
@@ -140,7 +147,7 @@ Indirect costs are help desk time and updating user guides and screenshots for t
 ## Governance guidance
 
 ### Before rollout
-- Tell the help desk that the Copilot mobile app's layout and navigation are changing, and that no admin setting keeps the old design.
+- Tell the help desk that the Copilot mobile app's layout and navigation are changing, and that Microsoft has not documented an admin setting to keep the old design.
 - Flag mobile screenshots and step-by-step guides for Copilot Chat that will need replacing.
 - Ask a Targeted Release user on iOS and one on Android to report when the new design appears.
 
@@ -166,7 +173,7 @@ Indirect costs are help desk time and updating user guides and screenshots for t
 
 Microsoft Learn documents no setting, app configuration key or API that keeps the previous mobile design or delays the new one at the time of writing (December 2026). The Intune app configuration keys documented for the app cover Sticky Notes, add-ins, Teams apps, offline caching and the Feed, not the layout.
 
-The levers Microsoft documents act on Copilot as a whole. Microsoft's [Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat) page says blocking the Copilot app in Integrated Apps "blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users", and the [Intune guidance for the mobile app](https://learn.microsoft.com/intune/app-management/configuration/configure-microsoft-365-mobile) suggests blocking the Microsoft Copilot mobile app to restrict Copilot on mobile only. Either removes Copilot for the users affected, which is out of proportion to a design change. The Integrated Apps controls are available to Global Administrators.
+The levers Microsoft documents act on Copilot as a whole. Microsoft's [Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat) page says blocking the Copilot app in Integrated Apps "blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users". Microsoft's [Integrated Apps article](https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app) gives different guidance for Teams: it says "Teams continues to honor the current setting for Teams Apps made in the Teams admin center". The [Intune guidance for the mobile app](https://learn.microsoft.com/intune/app-management/configuration/configure-microsoft-365-mobile) suggests blocking the Microsoft Copilot mobile app to restrict Copilot on mobile only. Either removes Copilot for the users affected, which is out of proportion to a design change. The Integrated Apps controls are available to Global Administrators.
 
 ## Open questions
 
@@ -180,13 +187,4 @@ The levers Microsoft documents act on Copilot as a whole. Microsoft's [Manage Co
 risk: Low. Microsoft describes an interface change only (design language and navigation for starting and managing chats); no new data access or action is documented.
 cost: Low. Copilot Chat in the app comes with an eligible Microsoft 365 subscription; the only cost the sources show is help desk and communications time for a changed layout.
 impact: Medium. The roadmap describes a layout change for the mobile app on iOS and Android; desktop and web users are not covered by this roadmap item.
--->
-
-<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance guidance: Before rollout, first bullet / absence: No admin setting keeps the old design. | Found: Searched: Copilot mobile 559310 chat first design keep previous delay opt out Intune Graph app configuration; site:learn.microsoft.com/copilot "mobile" "previous design". Read Intune configuration and Copilot settings; neither states that no such setting exists. | Fix: Replace the first Before rollout bullet with: 'Tell the help desk that the Copilot mobile app's layout and navigation are changing, and that Microsoft has not documented an admin setting to keep the old design.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: The included licensing model rests on Copilot Chat being included with eligible Microsoft 365 subscriptions. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources and cite it for the eligible-subscription inclusion statement. The cited requirements page now says that a Microsoft Copilot license is not required for Copilot Chat but does not state the quoted eligible-subscription wording. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [supported, minor] Governance controls; controls[0].note / applicability: Manage Copilot Chat says an Integrated Apps block removes Copilot across the Copilot app, Teams, Outlook and the web for all users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: After the quoted blocking statement, add: 'Microsoft's Integrated Apps article gives different guidance for Teams: it says Teams continues to honor the settings made in the Teams admin center.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app for that qualification. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 -->

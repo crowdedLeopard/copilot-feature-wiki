@@ -134,15 +134,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -248,9 +250,9 @@ cost: None. Microsoft's Planner admin page for Teams says users with a Microsoft
 impact: Medium. Owners and members of shared and private channels notice the new tab option; it is not a change for every Teams user.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: separate government-cloud roadmap item / record: GCC, GCC High and DoD are covered by a separate roadmap item. | Found: "id": 581866; "title": "Planner: Tab support for shared and private channels in Microsoft Teams in GCC, GCC-H and DoD"; "status": "Cancelled"; "description": "We are not releasing this feature at this time. | Fix: Replace the sentence with: 'A separate roadmap item covers GCC, GCC High and DoD, but it is now Cancelled and says, "We are not releasing this feature at this time."' Keep the existing related-page link and cite https://www.microsoft.com/microsoft-365/roadmap?id=581866.
-- [supported, minor] Risk assessment: Data exposure; Governance guidance: After rollout; Open questions: eDiscovery / applicability: Non-group plans lack current eDiscovery support, so compliance coverage for channel plans is narrower than for group plans. | Found: eDiscovery content search and legal hold. ... Unsupported: Personal (roster) plans, plans in Loop components, premium plans (formerly projects), Shared and Private channel Plans (LWG backed Plans). | Fix: Cite https://learn.microsoft.com/planner/planner-in-purview and replace the eDiscovery open question with: 'Microsoft explicitly lists shared and private channel plans as unsupported for Purview eDiscovery content search and legal hold.' The existing risk statement is correct; this removes unnecessary uncertainty rather than changing its conclusion. | Source: https://learn.microsoft.com/planner/planner-in-purview
+- [supported, minor] What's changing: government-cloud roadmap item / record: A separate roadmap item covers GCC, GCC High and DoD. | Found: "id": 581866; "status": "Cancelled"; "clouds": ["GCC", "GCC High", "DoD"]; "description": "We are not releasing this feature at this time. | Fix: Replace the sentence with: 'A separate roadmap item covers GCC, GCC High and DoD, but it is now Cancelled and says, "We are not releasing this feature at this time."' Keep the related-page link and cite https://www.microsoft.com/microsoft-365/roadmap?id=581866.
+- [supported, minor] Risk assessment: Data exposure; Governance guidance: After rollout; Open questions / applicability: Non-group plans lack current eDiscovery support, making coverage narrower than for group plans. | Found: Unsupported: Personal (roster) plans, plans in Loop components, premium plans (formerly projects), Shared and Private channel Plans (LWG backed Plans). | Fix: Cite https://learn.microsoft.com/planner/planner-in-purview and replace the eDiscovery open question with: 'Microsoft explicitly lists shared and private channel plans as unsupported for Purview eDiscovery content search and legal hold.' Keep the existing risk statement. | Source: https://learn.microsoft.com/planner/planner-in-purview
 -->

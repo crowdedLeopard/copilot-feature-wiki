@@ -106,10 +106,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-30"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -215,7 +217,7 @@ cost: Low. Leader identification already sits with the Viva Engage Communities a
 impact: Low. Engage admins and corporate communicators notice the change in how the leader list is kept; leaders and their audiences see no change unless the group adds or removes leaders.
 -->
 
-<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: The leadership page says administrators identifying leaders need the Viva Engage Communities and Communication service plan. | Found: Verified admins, Network admins, Engage admins, and corporate communications managers with a license to the Viva Engage Communities and Communication service plan can identify leaders. | Fix: Keep the attribution, but append to licensing.notes and the Licence paragraph: "Microsoft's administrator-roles page says a Viva Engage licence is not required for admins to configure core or premium features, and other Viva Engage admin roles can administer premium features without an assigned premium licence; this differs from the leadership page's administrator licensing statement." Cite https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions, which states "A Viva Engage license isn't required for an admin to configure Viva Engage (core or premium)" and "Other Viva Engage admin roles can also administer premium features without an assigned premium license." | Source: https://learn.microsoft.com/viva/engage/leadership-identification

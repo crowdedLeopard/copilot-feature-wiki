@@ -58,15 +58,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 40 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2026-12-31"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
+  claims: 48
+  confirmed: 47
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -158,8 +160,8 @@ cost: Low. Catch up sits in the Teams mobile app, which the Teams service descri
 impact: Medium. Teams users on iOS and Android notice it; desktop and web users are not named in the roadmap item.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence / behaviour: Catch up changes how mobile users read and clear messages, not what they can reach. | Found: Searched: 'Teams Catch up conversations mobile default availability permissions data access'; read roadmap, Teams client, service description and messaging policies. None establishes that users' data access remains unchanged. | Fix: Replace the first sentence with: 'For a service owner, the roadmap describes a new way for mobile users to review and triage directed and followed conversations; it does not describe changes to what they can reach.'
+- [unsupported, major] Why it matters: first sentence / behaviour: Catch up changes how mobile users read and clear messages, not what they can reach. | Found: Searched: 'Teams Catch up conversations mobile permissions data access read follow swipe actions Activity'; read roadmap, Teams client, service description and messaging policies. None establishes that users' data access remains unchanged. | Fix: Replace the first sentence with: 'For a service owner, the roadmap describes a new way for mobile users to review and triage directed and followed conversations; it does not describe changes to what they can reach.'
 -->

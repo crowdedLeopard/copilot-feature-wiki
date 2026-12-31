@@ -123,14 +123,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 96
+  claims: 100
+  confirmed: 99
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -212,9 +214,11 @@ Channels are part of Microsoft Teams, which can be licensed as part of qualifyin
 - Is there an admin report that lists every shared channel with external participants across the tenant?
 - When will the Next Generation channel settings in `CsTeamsChannelsPolicy` take effect, and how will they relate to the current creation settings?
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: channel type is fixed; Risks and limits: type / behaviour: A channel's membership type cannot be changed after creation. | Found: You cannot update the membershipType value for an existing channel. | Fix: Add https://learn.microsoft.com/graph/api/channel-patch?view=graph-rest-1.0 to sources for channel-type immutability and https://learn.microsoft.com/microsoft-copilot-studio/guidance/channels for the separate meaning of Copilot Studio publishing channels. These are the two supporting Microsoft pages relied on but not cited. | Source: https://learn.microsoft.com/graph/api/channel-patch?view=graph-rest-1.0
-- [contradicted, minor] What to check: second owner; Governance controls table / consistency: The shared channel ownership control named in What to check has a corresponding controls-table row. | Found: Ask owners of shared channels to add a second owner from your organisation, so a departure does not leave the channel ownerless. The table covers channel creation, external invitations, external participation and B2B direct connect, not channel ownership. | Fix: Remove the What to check bullet beginning 'Ask owners of shared channels to add a second owner'. Keep the Ownerless shared channels explanation in Risks and limits; do not add a control row.
+- [supported, minor] What it is: type is fixed; Risks and limits: The type cannot be changed later / behaviour: A channel's membership type cannot be changed after creation. | Found: You cannot update the `membershipType` value for an existing channel. | Fix: Add https://learn.microsoft.com/graph/api/channel-patch?view=graph-rest-1.0 to sources for membership-type immutability and https://learn.microsoft.com/microsoft-copilot-studio/guidance/channels for the separate meaning of Copilot Studio publishing channels. These are the supporting Microsoft pages relied on but not cited. | Source: https://learn.microsoft.com/graph/api/channel-patch?view=graph-rest-1.0
+- [supported, minor] Cost and licensing: GCC High / availability: The Teams service description lists shared channels as unavailable in GCC High. | Found: | Channels - Shared | Yes | Yes | Yes | No | No | Yes^4^ | | Fix: Replace the cloud-availability sentence with: 'The Teams service description lists shared channels as unavailable in GCC High and DoD, while the app-development documentation says tab apps in shared channels are available in those environments.' Cite both the service description and https://learn.microsoft.com/microsoftteams/platform/build-apps-for-shared-private-channels, whose note states: 'Tab apps in shared channels are available in Government Community Cloud (GCC), GCC High, Department of Defense (DoD), and Teams operated by 21Vianet environments.' | Source: https://learn.microsoft.com/office365/servicedescriptions/teams-service-description
+- [supported, minor] controls[4].note; Governance controls: Security Administrator / role: Microsoft's Entra portal instructions require at least Security Administrator to configure B2B direct connect cross-tenant settings. | Found: To configure cross-tenant access settings in the Microsoft Entra admin center, you need an account with at least the Security Administrator role. Teams administrators can read cross-tenant access settings, but they can't update these settings. | Fix: Replace 'At least Security Administrator.' in controls[4].note and the rendered row with 'The Entra portal guide requires at least Security Administrator; the Graph update reference also lists Teams Administrator, excluding identity synchronization settings.' Both statements are documented at https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect and https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationpartner-update?view=graph-rest-1.0. | Source: https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect
+- [contradicted, minor] What to check: second owner; Governance controls table / consistency: The ownership control the checklist tells readers to set has a corresponding controls-table row. | Found: Ask owners of shared channels to add a second owner from your organisation, so a departure does not leave the channel ownerless. The table covers creation, external invitations, external participation and B2B direct connect, but not ownership. | Fix: Remove the What to check bullet beginning 'Ask owners of shared channels to add a second owner'. Keep the Ownerless shared channels explanation in Risks and limits; do not add a control row.
 -->

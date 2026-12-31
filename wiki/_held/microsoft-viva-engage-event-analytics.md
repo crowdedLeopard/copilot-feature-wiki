@@ -72,18 +72,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 52 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-28"
+  status: "held"
+  date: "2026-12-31"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
-  unconfirmed: 0
+  claims: 52
+  confirmed: 50
+  unconfirmed: 2
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "042358572632b5041be8713ae34c1e21"
 ---
 
@@ -172,8 +174,14 @@ cost: Low. Engage analytics sit partly in Viva Engage Premium (Viva Suite or Emp
 impact: Medium. Event organisers and communications teams who run Engage events are the people likely to notice; no source says other users see a change.
 -->
 
-<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] What's changing: earlier live events / behaviour: The earlier live event dashboard covers top conversations. | Found: Searched: Viva Engage live event insights analytics dashboard reach top conversations organizers producers only. Opened leadership-connection (Viva overview redirect), Organize a live event in Viva Engage, and Track engagement in Viva Engage with analytics; no live-event top-conversations passage. | Fix: Remove 'and top conversations' from the earlier-live-events sentence. The replacement sentence may say only that Live Events Insights contains Reach and Engagement sections, citing https://support.microsoft.com/en-us/office/schedule-and-produce-a-live-event-in-viva-engage-d891bff6-eda2-493f-8b0d-d87932e7937d.
+- [unsupported, blocker] What's changing: earlier live events / role: Earlier live event insights are available only to event organizers and producers. | Found: Searched: Viva Engage live events insights organizers producers dashboard top conversations reach. Opened leadership-connection (Viva overview redirect), Organize a Microsoft Teams live event in Viva Engage, and Organize a live event in Viva Engage; access is stated without 'only'. | Fix: Replace 'insights are only available to event organizers and producers' with 'Microsoft Support says organizers and producers have access to data for live events.' Cite https://support.microsoft.com/en-us/office/schedule-and-produce-a-live-event-in-viva-engage-d891bff6-eda2-493f-8b0d-d87932e7937d; do not infer an exclusive access list.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table and prose; Governance guidance: At rollout / admin-path: Viva Engage admin center > Setup & Configuration > Analytics and AI leads to existing analytics settings including benchmarks. | Found: On the **Setup & Configuration** tab, select **Analytics and AI**. To enable benchmarks for Network analytics, go to **Network Analytics** and turn on **Benchmarks**. | Fix: Keep the cited route and append to the existing row note: 'For network benchmarks, continue to Network Analytics > Benchmarks; for audience benchmarks, continue to Audience Analytics > Benchmarks. The analytics overview gives Setup & configuration > Manage analytics, while the benchmarking guide gives Setup & Configuration > Analytics and AI.' Both https://learn.microsoft.com/viva/engage/analytics and https://learn.microsoft.com/viva/engage/benchmarking are already cited. | Source: https://learn.microsoft.com/viva/engage/benchmarking
+- [supported, minor] What's changing: earlier live events / behaviour: Earlier Viva Engage live event insights report reach. | Found: **Live Events Insights** contains two sections: Reach and Engagement. | Fix: Replace the leadership connection citation, which redirects to the general Viva overview, with https://support.microsoft.com/en-us/office/schedule-and-produce-a-live-event-in-viva-engage-d891bff6-eda2-493f-8b0d-d87932e7937d. Use: 'For earlier Viva Engage live events, Microsoft Support documents Reach and Engagement sections in Live Events Insights.' | Source: https://support.microsoft.com/en-us/office/schedule-and-produce-a-live-event-in-viva-engage-d891bff6-eda2-493f-8b0d-d87932e7937d
+- [supported, minor] What's changing: earlier live events / behaviour: Earlier Viva Engage live event insights report engagement during the event. | Found: The organizer insights dashboard is updated in real-time, before, during and after the event. **Live Events Insights** contains two sections: Reach and Engagement. | Fix: Use the replacement earlier-live-events sentence and Microsoft Support citation specified for the reach claim, rather than attributing this to the redirected leadership connection guide. | Source: https://support.microsoft.com/en-us/office/schedule-and-produce-a-live-event-in-viva-engage-d891bff6-eda2-493f-8b0d-d87932e7937d
+- [supported, minor] Scope: Users / role: Organizers and producers have access to earlier live event insights. | Found: Organizers and producers have access to data for live events. | Fix: Cite https://support.microsoft.com/en-us/office/schedule-and-produce-a-live-event-in-viva-engage-d891bff6-eda2-493f-8b0d-d87932e7937d for this historical access statement, replacing the leadership connection attribution in What's changing. | Source: https://support.microsoft.com/en-us/office/schedule-and-produce-a-live-event-in-viva-engage-d891bff6-eda2-493f-8b0d-d87932e7937d
+- [supported, minor] controls[1].ui; Governance controls table and prose; Governance guidance: At rollout / admin-path: Viva Engage admin center > Setup & Configuration > Analytics and AI leads to existing analytics settings including benchmarks. | Found: On the **Setup & Configuration** tab, select **Analytics and AI**. - To enable benchmarks for Network analytics, go to **Network Analytics** and turn on **Benchmarks**. | Fix: Keep the cited route and append to the existing row note: 'For network benchmarks, continue to Network Analytics > Benchmarks; for audience benchmarks, continue to Audience Analytics > Benchmarks. The analytics overview gives Setup & configuration > Manage analytics, while the benchmarking guide gives Setup & Configuration > Analytics and AI.' Both https://learn.microsoft.com/viva/engage/analytics and https://learn.microsoft.com/viva/engage/benchmarking are already cited. | Source: https://learn.microsoft.com/viva/engage/benchmarking
 -->

@@ -157,15 +157,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
   - date: "2026-12-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 97 statements confirmed"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-28"
+  status: "verified"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 96
+  claims: 97
+  confirmed: 97
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -268,11 +270,4 @@ App availability uses app centric management; if your tenant still shows app per
 risk: Medium. An app added to a shared channel can be used by participants from other organisations and gets channel permissions there. Existing app availability, shared channel policies and cross-tenant access cover it, but no setting specific to apps in shared channels is documented.
 cost: Low. The Teams service description lists Teams Apps and shared channels in Teams Business and Enterprise plans; the known cost is admin time to review apps and cross-tenant settings. Paid third-party apps are a matter for their developers.
 impact: Medium. Shared channel owners, members and external participants see apps in the channels where an owner adds them; people outside shared channels see no change.
--->
-
-<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; rendered table; Governance guidance / admin-path: Shared channel creation is controlled in Teams admin center > Teams > Teams policies > policy > Edit > Create shared channels. | Found: expand Teams, and then select Teams policies. Select the policy for which you want to enable shared channels, and then select Edit. To allow team owners to create shared channels, turn Create shared channels on. | Fix: Keep the cited path. Add this sentence in Governance controls: 'In the new Teams admin center experience, Teams policies are under Settings & policies > Custom Policies for users and groups > Teams.' Cite https://learn.microsoft.com/microsoftteams/teams-policies, which documents this alternative navigation. | Source: https://learn.microsoft.com/microsoft-365/solutions/collaborate-teams-direct-connect
-- [supported, minor] controls[4].ui; rendered table; Governance guidance / admin-path: External invitations are controlled in Teams admin center > Teams > Teams policies > policy > Edit > Invite external users to shared channels. | Found: expand Teams, and then select Teams policies. Select the policy for which you want to enable shared channels, and then select Edit. To allow team owners to share shared channels with people outside the organization, turn Invite external users to shared channels on. | Fix: Keep the cited path. The same single sentence requested for controls[3].ui covers this row: 'In the new Teams admin center experience, Teams policies are under Settings & policies > Custom Policies for users and groups > Teams.' Cite https://learn.microsoft.com/microsoftteams/teams-policies. | Source: https://learn.microsoft.com/microsoft-365/solutions/collaborate-teams-direct-connect
 -->

@@ -78,15 +78,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-30"
+  status: "verified-with-gaps"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -179,4 +181,10 @@ Engage network admins use the **Analytics and AI** page for community analytics 
 risk: Low. The roadmap describes an update to existing Engage analytics with no new data source or action; which per-person metrics are added and who sees them is not yet published.
 cost: Low. The licence tier for this update's new metrics is not yet published; Engage needs Viva Engage Premium for all analytics features, and the known cost is admin and communication time.
 impact: Medium. People who read Engage analytics, such as community admins, network admins and corporate communicators, will notice a redesigned view with more metrics.
+-->
+
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance controls: paragraph after table / admin-path: Microsoft also documents Setup & configuration > Manage analytics, attributed here to the same Learn page. | Found: Select the Setup & configuration tab, and select Manage analytics. | Fix: Replace 'the same Learn page also reaches analytics settings as' with 'the analytics overview also documents the route', linking 'analytics overview' to https://learn.microsoft.com/viva/engage/analytics. The filtering article now gives Analytics and AI, not Manage analytics. | Source: https://learn.microsoft.com/viva/engage/analytics
 -->
