@@ -103,15 +103,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-29"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -207,8 +209,9 @@ cost: Low. Copilot Chat needs an eligible Microsoft 365 licence, and Microsoft s
 impact: Medium. iPhone users of the Microsoft Copilot app who open Office files see the new preview with chat; other platforms are not part of this item.
 -->
 
-<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost / licensing: Copilot Chat is included with eligible Microsoft 365 licences, supporting the included licensing model. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources. In licensing.notes and Cost and licensing, replace the attribution that the requirements page specifies an eligible subscription or base licence with: "Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences." Keep the Entra ID requirement, the no-Copilot-add-on statement and the feature-specific licensing uncertainty. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost / licensing: Copilot Chat is included with eligible Microsoft 365 licences, although the briefing attributes this to the requirements page. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources. In licensing.notes and Cost and licensing, replace the attribution that the requirements page specifies an eligible subscription or base licence with: "Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences." Keep the Entra ID requirement, no-Copilot-add-on statement and feature-specific licensing uncertainty. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] controls[2].ui; Governance controls: third row / admin-path: The Purview route through Data Loss Prevention > Policies > Create policy > Custom > Custom policy reaches the Copilot location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The existing path stops at the policy location rather than the label restriction. In controls[2].ui.path and the matching table cell, extend it to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. The cited page documents the sensitivity-label condition and this action under Supported conditions and actions. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

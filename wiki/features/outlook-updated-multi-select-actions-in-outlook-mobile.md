@@ -44,7 +44,7 @@ controls:
     note: "Not among the published Outlook for iOS and Android app configuration keys at the time of writing (December 2026); the layout is each user's choice."
 confidence: "low"
 created: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-31"
 roadmapModified: "2026-02-13T00:15:26"
 changes:
   - date: "2026-12-12"
@@ -55,19 +55,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 43 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-31"
+    note: "Corrected: removed the unsupported list of actions (delete, move, archive, mark) on an iOS multi-email selection from Why it matters and the governance checklist."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 41 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-31"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
+  claims: 41
   confirmed: 40
-  unconfirmed: 3
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "a9664e9c1f3f8b01eefd222c005eaeb5"
+  attempts: 0
+  hash: "fdd80a786ecec2507a87664f61e1bd3c"
 ---
 
 ## What's changing
@@ -80,7 +84,7 @@ The roadmap item lists the change as **Launched**, General Availability, with a 
 
 ## Why it matters
 
-This is a change to something users touch every day: selecting a batch of emails to delete, move, archive or mark. Microsoft has not stated whether every iOS user gets the updated toolbar automatically, but the roadmap describes it as an update to the existing toolbar, so expect users to notice that the actions they use on a selection have moved, and expect some of them to rearrange the toolbar so that it differs from colleagues' and from your guides.
+This changes the toolbar users see when selecting several emails at once. Microsoft has not stated whether every iOS user gets the updated toolbar automatically, but the roadmap describes it as an update to the existing toolbar, so expect users to notice that the actions they use on a selection have moved, and expect some of them to rearrange the toolbar so that it differs from colleagues' and from your guides.
 
 The roadmap item describes no change to what data Outlook reaches or who can act on a mailbox. The practical exposure is support load: screenshots in training material go out of date, and service desk staff cannot assume where a user's bulk-action buttons sit.
 
@@ -119,7 +123,7 @@ The roadmap item describes no change to what data Outlook reaches or who can act
 
 ### Before rollout
 - Confirm with your mobile team which Outlook for iOS build your managed devices run, since the roadmap lists the change as launched.
-- Update the Outlook for iOS sections of user guides that show bulk delete, move or archive, and remove screenshots of a fixed toolbar order.
+- Update the Outlook for iOS sections of user guides that show multi-email selection, and remove screenshots of a fixed toolbar order.
 - Brief the service desk that each iOS user can now reorder the actions shown when several emails are selected.
 
 ### At rollout
@@ -157,10 +161,10 @@ cost: Low. The toolbar comes with the Outlook for iOS app under the subscription
 impact: Medium. Outlook for iOS users who select several emails at once see a changed toolbar; Android, desktop and web users are not named in the roadmap item.
 -->
 
-<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: opening sentence; Governance guidance: Before rollout / behaviour: The existing Outlook for iOS batch-selection experience lets users move the selected emails. | Found: Searched: 'Outlook iOS select multiple messages delete move archive mark read'; 'Outlook iOS "multiple messages" "move"'. Read FAQ and release-note selection passages; results about desktop MAPI or individual-message moves do not establish this iOS batch action. | Fix: Replace the opening sentence of Why it matters with 'This changes the toolbar users see when selecting several emails at once.' In Governance guidance, replace 'bulk delete, move or archive' with 'multi-email selection'.
-- [unsupported, major] Why it matters: opening sentence; Governance guidance: Before rollout / behaviour: The existing Outlook for iOS batch-selection experience lets users archive the selected emails. | Found: Searched: 'Outlook iOS "multiple" "archive"'; 'Outlook iOS "select multiple" "move" "archive" "mark" -site:learn.microsoft.com/answers'. Read FAQ and release notes; general mobile archiving documentation does not establish an archive action on a multi-email selection. | Fix: Replace the opening sentence of Why it matters with 'This changes the toolbar users see when selecting several emails at once.' In Governance guidance, replace 'bulk delete, move or archive' with 'multi-email selection'.
-- [unsupported, major] Why it matters: opening sentence / behaviour: The existing Outlook for iOS batch-selection experience lets users mark the selected emails. | Found: Searched: 'Outlook iOS "multiple" "mark as read"'; 'Outlook iOS select multiple messages delete move archive mark read'. Read FAQ and release notes; desktop marking instructions and an Android single-message fix do not establish marking an iOS batch. | Fix: Replace the opening sentence of Why it matters with 'This changes the toolbar users see when selecting several emails at once.'
+- [unsupported, major] Risk: Autonomy & actions / behaviour: A user can move Delete to a more prominent position on the multi-select toolbar. | Found: Searched: Outlook iOS multi-select toolbar customize Delete rearrange actions. Read roadmap and Outlook mobile release notes: general action customisation and Delete's visibility are documented, but Delete's individual repositioning is not. | Fix: Replace the first sentence under Autonomy & actions with 'Rearranging actions on a multi-email selection may increase the risk of mistakes.' Keep the following sentence about the undocumented admin setting.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing: second paragraph; Open questions / absence: Microsoft has not published which actions the toolbar carries. | Found: Searched: Outlook iOS multi-select toolbar customize Delete rearrange actions. Opened Outlook mobile release notes: 13 November 2026 identifies Delete on multi-message selections, but no complete toolbar action inventory was found. | Fix: Replace 'which actions the toolbar carries' with 'a complete list of the actions the toolbar carries'. The cited release notes already identify Delete on multi-message selections; the unfilled gap is the complete list.
 -->

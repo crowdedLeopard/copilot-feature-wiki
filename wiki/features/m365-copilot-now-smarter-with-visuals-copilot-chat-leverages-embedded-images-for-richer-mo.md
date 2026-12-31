@@ -103,15 +103,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-29"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -218,9 +220,9 @@ cost: Low. The roadmap record names no charge, and Microsoft Learn's overview sa
 impact: Medium. People who ask Copilot Chat about documents that contain charts, diagrams or screenshots will notice different, fuller answers; administrators see no new setting.
 -->
 
-<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; What's changing: product name / behaviour: Learn now calls the product Microsoft Copilot Chat, although the briefing retains the older product name. | Found: Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat. | Fix: Change the title to 'Microsoft Copilot Chat: answers draw on images embedded in Word, PowerPoint and PDF files'. Replace 'this page keeps the roadmap's name' with 'The roadmap uses the earlier product name'. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-- [supported, minor] Governance guidance: Before rollout; Governance controls: app-wide scope / applicability: Manage Copilot Chat says the Integrated Apps block blocks Copilot in the app, Teams, Outlook and Copilot Chat on the web for all users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: After the sentence listing blocked hosts, add: 'The Integrated Apps reference gives a different scope: it says the app is blocked only in the Microsoft Copilot application and Outlook, while Teams continues to honor its Teams admin center setting (https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app).' | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
+- [supported, minor] title; What's changing: product name / behaviour: Learn now calls the product Microsoft Copilot Chat, although the briefing title retains Microsoft 365 Copilot Chat. | Found: Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat. | Fix: Change the title to 'Microsoft Copilot Chat: answers draw on images embedded in Word, PowerPoint and PDF files'. Replace 'this page keeps the roadmap's name' with 'The roadmap uses the earlier product name'. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+- [supported, minor] Governance guidance: Before rollout; Governance controls: blocked hosts / applicability: Manage Copilot Chat says the block covers the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web for all users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: After the sentence listing blocked hosts, add: 'The Integrated Apps reference gives a different scope: it says the app is blocked only in the Microsoft Copilot application and Outlook, while Teams continues to honor its Teams admin center setting (https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app).' | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 -->

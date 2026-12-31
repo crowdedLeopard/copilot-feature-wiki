@@ -1,6 +1,6 @@
 # Lint report
 
-Generated 2026-12-31T03:37:12.932Z. 1974 briefings, 113 concepts, 0 quarantined.
+Generated 2026-12-31T04:44:13.947Z. 1974 briefings, 113 concepts, 0 quarantined.
 Independent check: 629 verified, 1458 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 14 held and not published.
 
 ## Errors (0)
@@ -14,11 +14,11 @@ Independent check: 629 verified, 1458 verified with gaps, 0 awaiting correction 
 - _held/m365-admin-center-cross-tenant-orchestrated-migration.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 25, 53, 59, 70)
 - _held/microsoft-copilot-studio-conversational-configuration-of-connectors-in-copilot-studio.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 28, 70)
 - _held/microsoft-purview-integration-with-entra-gsa-internet-access-to-enable-sensitive-file-filt.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 68, 73)
-- _held/outlook-updated-multi-select-actions-in-outlook-mobile.md: held (failed since 2026-12-31, 1 attempt): 3 major findings
+- _held/outlook-immersive-search.md: held (failed since 2026-12-31, 1 attempt): 2 blocking findings (claims 24, 30)
 - _held/planner-support-for-microsoft-information-protection-mip-content-sensitivity-labels.md: held (parked since 2026-12-03, 5 attempts): 3 blocking findings (claims 25, 45, 54)
 - _held/power-apps-manage-model-driven-app-ai-features-from-consolidated-settings.md: held (parked since 2026-11-18, 6 attempts): 8 blocking findings (claims 24, 26, 27, 28, 29, 80, 81, 82)
 - _held/retention.md: held (parked since 2026-11-18, 4 attempts): 4 blocking findings (claims 71, 73, 77, 115)
-- _held/sharepoint-updated-document-library-user-experience.md: held (failed since 2026-12-31, 1 attempt): 1 blocking finding (claim 51)
+- _held/sharepoint-updated-document-library-user-experience.md: held (failed since 2026-12-31, 2 attempts): 1 blocking finding (claim 33)
 - _held/table-permissions.md: held (parked since 2026-12-01, 4 attempts): 1 blocking finding (claim 90)
 - features/m365-copilot-copilot-in-sharepoint.md: status drift. Briefing says cancelled, roadmap says launched (queued for refresh)
 - concepts/app-management.md: body link to missing concepts/facilitator
@@ -35,7 +35,7 @@ Independent check: 629 verified, 1458 verified with gaps, 0 awaiting correction 
 - concepts/sensitivity-labels.md: body link to missing concepts/retention
 - concepts/version-history.md: body link to missing concepts/retention
 
-## Info (2314)
+## Info (2315)
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: control "Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes" has neither an admin UI nor an API documented
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: low confidence, roadmap text only
 - features/access-design-access-forms-and-reports-without-22-inch-size-constraints.md: control "Whether designers can build forms and reports wider than 22 inches" has neither an admin UI nor an API documented
@@ -1257,8 +1257,6 @@ Independent check: 629 verified, 1458 verified with gaps, 0 awaiting correction 
 - features/outlook-grid-keyboard-navigation-in-calendar-month-view-via-arrow-keys-in-new-outlook-for.md: control "Admin switch to turn arrow-key navigation in the calendar Month view on or off" has neither an admin UI nor an API documented
 - features/outlook-hide-declined-meetings-in-outlook-mobile.md: control "Admin setting that shows or hides declined events in Outlook for iOS and Android" has neither an admin UI nor an API documented
 - features/outlook-ics-preview-experience.md: control "Whether users can import or preview events from .ics files" has neither an admin UI nor an API documented
-- features/outlook-immersive-search.md: control "Whether the Copilot entry point after an Outlook search is shown, as a setting of its own" has neither an admin UI nor an API documented
-- features/outlook-immersive-search.md: low confidence, roadmap text only
 - features/outlook-improved-pdf-preview-on-ios.md: control "Whether the Outlook for iOS PDF previewer is available to users" has neither an admin UI nor an API documented
 - features/outlook-improved-pdf-preview-on-ios.md: low confidence, roadmap text only
 - features/outlook-improved-results-when-filtering-your-message-list-557349.md: control "Switch to turn the filtered search option on or off in Outlook for iOS" has neither an admin UI nor an API documented
@@ -1361,6 +1359,8 @@ Independent check: 629 verified, 1458 verified with gaps, 0 awaiting correction 
 - features/outlook-triage-your-inbox-on-the-go-with-copilot-voice-for-outlook-mobile.md: control "Tenant or group switch to turn off Copilot voice, including in Outlook mobile" has neither an admin UI nor an API documented
 - features/outlook-upcoming-visual-improvements-and-a-more-consistent-outlook-experience.md: control "Switch to turn off or defer the visual updates in classic Outlook" has neither an admin UI nor an API documented
 - features/outlook-updated-compose-actions-in-outlook-mobile.md: control "Organisation-wide setting to fix, lock or reset the compose toolbar layout in Outlook mobile" has neither an admin UI nor an API documented
+- features/outlook-updated-multi-select-actions-in-outlook-mobile.md: control "Admin setting that fixes or presets the actions on the multi-email selection toolbar" has neither an admin UI nor an API documented
+- features/outlook-updated-multi-select-actions-in-outlook-mobile.md: low confidence, roadmap text only
 - features/outlook-upgraded-video-and-audio-player-for-ios.md: control "Tenant-wide switch for the upgraded video and audio player in Outlook for iOS" has neither an admin UI nor an API documented
 - features/outlook-upgraded-video-and-audio-player-for-ios.md: low confidence, roadmap text only
 - features/outlook-user-initiated-copilot-insights-in-classic-outlook.md: control "Tenant or policy switch for Explain This in classic Outlook alone" has neither an admin UI nor an API documented
@@ -2184,6 +2184,7 @@ Independent check: 629 verified, 1458 verified with gaps, 0 awaiting correction 
 - features/outlook-create-delete-rename-and-move-folders.md: orphan (no inbound related links)
 - features/outlook-draft-emails-using-saved-email-snippets-with-quick-parts-for-outlook-for-windows-a.md: orphan (no inbound related links)
 - features/outlook-editor-proofing-and-spellcheck.md: orphan (no inbound related links)
+- features/outlook-enhanced-search-experience-in-win32.md: orphan (no inbound related links)
 - features/outlook-expand-to-full-event-details-on-ipad.md: orphan (no inbound related links)
 - features/outlook-expanded-conditions-for-conditional-formatting-in-the-new-outlook-for-web-and-wind.md: orphan (no inbound related links)
 - features/outlook-filter-out-declined-meetings-in-outlook-mobile.md: orphan (no inbound related links)
@@ -2191,7 +2192,6 @@ Independent check: 629 verified, 1458 verified with gaps, 0 awaiting correction 
 - features/outlook-font-search-in-outlook-for-ios.md: orphan (no inbound related links)
 - features/outlook-global-address-list-redesign.md: orphan (no inbound related links)
 - features/outlook-ics-preview-experience.md: orphan (no inbound related links)
-- features/outlook-immersive-search.md: orphan (no inbound related links)
 - features/outlook-import-calendars-and-contacts-from-pst-file-to-mailbox-in-new-outlook-for-windows.md: orphan (no inbound related links)
 - features/outlook-import-emails-from-pst-file-to-mailbox-in-new-outlook-for-windows-485739.md: orphan (no inbound related links)
 - features/outlook-improved-results-when-filtering-your-message-list-557349.md: orphan (no inbound related links)
@@ -2235,6 +2235,7 @@ Independent check: 629 verified, 1458 verified with gaps, 0 awaiting correction 
 - features/outlook-status-bar-in-outlook-for-windows-and-web.md: orphan (no inbound related links)
 - features/outlook-support-for-storing-s-mime-certificates-in-contacts-in-new-outlook.md: orphan (no inbound related links)
 - features/outlook-updated-compose-actions-in-outlook-mobile.md: orphan (no inbound related links)
+- features/outlook-updated-multi-select-actions-in-outlook-mobile.md: orphan (no inbound related links)
 - features/outlook-upgraded-video-and-audio-player-for-ios.md: orphan (no inbound related links)
 - features/outlook-variable-number-of-message-preview-lines.md: orphan (no inbound related links)
 - features/outlook-wait-on-send-for-oversharing-dialog-in-new-outlook.md: orphan (no inbound related links)

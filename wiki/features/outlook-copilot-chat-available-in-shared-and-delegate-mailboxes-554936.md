@@ -131,15 +131,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-30"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -238,8 +240,8 @@ cost: Low. Copilot Chat needs no Microsoft Copilot licence for eligible users; o
 impact: Medium. Shared mailbox members and delegates who use new Outlook on the web notice it: service desks, assistants and team inboxes.
 -->
 
-<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Licence; front matter: licensing.notes / behaviour: Microsoft 365 Copilot (Premium) uses both web and organizational data through Microsoft Graph. | Found: **Microsoft 365 Copilot (Premium)** uses **both** web and organizational data via Microsoft Graph and Work IQ; When Work IQ is **off**, Copilot responses aren't grounded in Microsoft Graph and Work IQ. | Fix: Add after the Premium grounding sentence: 'When Work IQ is off, Copilot responses are not grounded in Microsoft Graph or Work IQ.' The overview supports the license distinction but qualifies grounding by configuration: https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] Cost and licensing: Licence; front matter: licensing.notes / behaviour: Microsoft 365 Copilot Premium uses both web and organisational data through Microsoft Graph. | Found: **Microsoft 365 Copilot (Premium)** uses **both** web and organizational data via [Microsoft Graph] ... When Work IQ is **off**, Copilot responses aren't grounded in Microsoft Graph and Work IQ. | Fix: After the Premium grounding sentence in Cost and licensing, add: 'When Work IQ is off, Copilot responses are not grounded in Microsoft Graph or Work IQ.' This qualification is documented at https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

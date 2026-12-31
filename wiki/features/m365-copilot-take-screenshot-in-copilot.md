@@ -93,10 +93,12 @@ changes:
     note: "Corrected Why it matters: removed the statement that whether data leaves the tenant is not a question for service owners; it now says only that service owners should decide what users may capture."
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-30"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

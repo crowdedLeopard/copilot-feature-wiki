@@ -3,7 +3,7 @@
   "roadmapId": 573220,
   "title": "Microsoft Copilot (Microsoft 365): scheduling meetings from Copilot Chat in GCC, GCC High and DoD",
   "status": "verified-with-gaps",
-  "date": "2026-12-29",
+  "date": "2026-12-31",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 63,
-    "confirmed": 63,
+    "claims": 66,
+    "confirmed": 66,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing passes: its roadmap facts and administrative paths are supported, and its government-cloud uncertainties remain appropriately qualified. Minor corrections should acknowledge conflicting licensing guidance and add sources for the worldwide roadmap item and room-mailbox behaviour.",
+  "summary": "The briefing passes: its roadmap facts and both Integrated Apps paths match the sources checked, including the updated controls page. Minor corrections should acknowledge conflicting general licensing descriptions and cite the sources supporting the worldwide item and room-mailbox explanation.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products",
+      "where": "front matter: title, products, roadmapId; What's changing",
       "type": "record",
-      "claim": "This roadmap item concerns Microsoft Copilot (Microsoft 365).",
+      "claim": "Roadmap item 573220 is Scheduling with Copilot for Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "\"id\": 573220, \"title\": \"Microsoft Copilot (Microsoft 365): Scheduling with Copilot\"",
       "severity": null,
       "fix": null
     },
@@ -39,18 +39,18 @@
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft plans to let users schedule appointments directly from chat.",
+      "claim": "Microsoft plans to let users create appointments directly from chat.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Users can now schedule appointments and meetings directly from chat.",
+      "quote": "Users can now schedule appointments and meetings directly from chat. Simply ask Copilot to create an appointment",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; rationale: impact",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Users can ask Copilot to schedule meetings with colleagues.",
+      "claim": "Microsoft plans to let users ask Copilot in chat to schedule meetings with colleagues.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Simply ask Copilot to create an appointment or schedule a meeting with colleagues",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "summary; What's changing; Why it matters; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The planned scheduling capability finds available times.",
+      "claim": "The roadmap says Copilot will find available meeting times.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "it will find available times",
@@ -72,18 +72,18 @@
       "n": 5,
       "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "record",
-      "claim": "The planned capability books rooms in response to a user's scheduling request.",
+      "claim": "The roadmap says Copilot will book rooms from chat.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Simply ask Copilot to create an appointment or schedule a meeting with colleagues, and it will find available times, book rooms, draft agendas, and send invites",
+      "quote": "book rooms, draft agendas, and send invites—all within the chat experience.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "summary; What's changing; Why it matters; Risk assessment: Data exposure",
+      "where": "summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "The planned capability drafts agendas.",
+      "claim": "The roadmap says Copilot will draft agendas.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "draft agendas",
@@ -92,9 +92,9 @@
     },
     {
       "n": 7,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationales",
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: risk, impact",
       "type": "record",
-      "claim": "The planned capability sends invitations within the chat experience.",
+      "claim": "The roadmap says Copilot will send invitations within chat.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "send invites—all within the chat experience.",
@@ -103,6 +103,17 @@
     },
     {
       "n": 8,
+      "where": "title; summary; front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "This roadmap item covers GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The listed platforms are Android, Desktop, iOS, Teams and Surface Devices, and Web.",
@@ -113,30 +124,19 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "title; summary; front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "This item lists GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "front matter: status; What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The record's status remains In development.",
+      "claim": "The roadmap status remains In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The release phase is General Availability.",
       "status": "supported",
@@ -147,7 +147,7 @@
     },
     {
       "n": 12,
-      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "where": "front matter: targetDate; What's changing; Scope: Rollout; Open questions",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
       "status": "supported",
@@ -160,7 +160,7 @@
       "n": 13,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record supplies no preview date.",
+      "claim": "The record gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -171,7 +171,7 @@
       "n": 14,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The record was last modified on 9 October 2026.",
+      "claim": "The roadmap record was last modified on 9 October 2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-10-09T22:04:35\"",
@@ -182,27 +182,27 @@
       "n": 15,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The October CY2026 target has passed as of the run date without a newer target in the supplied record.",
+      "claim": "The October CY2026 target has passed while the supplied record still says In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"October CY2026\", \"status\": \"In development\"",
+      "quote": "\"status\": \"In development\", \"targetDate\": \"October CY2026\", \"modified\": \"2026-10-09T22:04:35\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Scope",
+      "where": "What's changing; Scope: Clouds",
       "type": "record",
       "claim": "Microsoft lists the same scheduling feature separately as roadmap item 532735.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"id\": 532735, \"title\": \"Microsoft Copilot (Microsoft 365): Scheduling with Copilot\"",
       "severity": "minor",
-      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=532735 to sources with kind roadmap for the worldwide item's identity, cloud, status and target."
+      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=532735 to sources with kind roadmap to support the worldwide item's identity, cloud, status and target."
     },
     {
       "n": 17,
-      "where": "What's changing; Scope",
+      "where": "What's changing; Scope: Clouds",
       "type": "record",
       "claim": "Roadmap item 532735 covers the worldwide cloud.",
       "status": "supported",
@@ -226,7 +226,7 @@
       "n": 19,
       "where": "What's changing",
       "type": "record",
-      "claim": "Roadmap item 532735 carries a December CY2025 target.",
+      "claim": "Roadmap item 532735 has a December CY2025 target.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"id\": 532735; \"targetDate\": \"December CY2025\"",
@@ -235,7 +235,7 @@
     },
     {
       "n": 20,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "availability",
       "claim": "The service description says Schedule with Copilot in Outlook is not yet available in GCC, GCCH or DOD.",
       "status": "supported",
@@ -248,26 +248,37 @@
       "n": 21,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn has no dedicated page describing this government-cloud roadmap item.",
+      "claim": "Microsoft Learn has no dedicated page for this government-cloud roadmap item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"573220\" scheduling Copilot default license calendar agenda confirmation admin settings; \"Scheduling with Copilot\" \"GCC\" license default calendar agendas. Read service description, government overview and release notes; no dedicated page for this item.",
+      "quote": "Searched: \"573220\"; \"Copilot\" \"scheduling\" \"GCC\" \"license\". Opened the Copilot service description, government overview, requirements and release notes; no dedicated page for this item was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
       "where": "What's changing; Cost and licensing",
-      "type": "behaviour",
-      "claim": "The August 25, 2026 release note describes scheduling with Copilot chat in classic Outlook for Windows under roadmap item 542185.",
+      "type": "date",
+      "claim": "The related classic Outlook scheduling release note is dated August 25, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "August 25, 2026\nScheduling with Copilot chat in classic Outlook for Windows [Windows]\nRoadmap ID: 542185",
+      "quote": "## August 25, 2026\nUpdates released between August 11, 2026, and August 25, 2026.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
+      "where": "What's changing; Cost and licensing",
+      "type": "behaviour",
+      "claim": "That release note describes scheduling with Copilot chat in classic Outlook for Windows under roadmap item 542185.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Scheduling with Copilot chat in classic Outlook for Windows [Windows]\nRoadmap ID: 542185",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The classic Outlook release note says Copilot sends invites automatically.",
@@ -278,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 25,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The same classic Outlook release note ends its instructions with the user reviewing and sending the meeting invite.",
+      "claim": "The same release note ends its instructions with the user reviewing and sending the meeting invite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "4. Review and send the meeting invite.",
@@ -289,21 +300,21 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 26,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions",
       "type": "default",
       "claim": "Microsoft has not stated this item's default state when it reaches the government clouds.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Scheduling with Copilot\" \"default\"; \"573220\" scheduling Copilot default license calendar agenda confirmation admin settings. Read roadmap, service description, requirements, Manage Copilot Chat and release notes; none states this item's arrival default.",
+      "quote": "Searched: \"Scheduling with Copilot\" \"default\"; \"Copilot\" \"schedule\" \"confirmation\" \"GCC\". Read item 573220, the service description, requirements, Manage Copilot Chat and Configure Microsoft Copilot settings; no default for this item was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft's government overview says Copilot operates entirely within the customer's US government cloud tenant.",
+      "claim": "The government overview says Copilot operates entirely within the customer's US government cloud tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/gov-overview",
       "quote": "Microsoft Copilot is available in GCC, GCC High, and DoD, and operates entirely within the customer's U.S. government cloud tenant.",
@@ -311,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 28,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "The government overview says prompts, responses and generated content stay in the government cloud.",
@@ -322,7 +333,18 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 29,
+      "where": "Why it matters; rationale: impact",
+      "type": "record",
+      "claim": "The planned meeting invitations affect the colleagues being invited.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "schedule a meeting with colleagues, and it will find available times, book rooms, draft agendas, and send invites",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "Why it matters; Governance guidance: Before rollout; rationale: impact",
       "type": "behaviour",
       "claim": "Room mailboxes receive meeting requests as part of reserving rooms.",
@@ -333,51 +355,73 @@
       "fix": "Add https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes to sources with kind learn to support the room-mailbox premise."
     },
     {
-      "n": 29,
+      "n": 31,
       "where": "Risk assessment: Data exposure; Governance guidance: At rollout; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not described which calendar details this item reads or shows in chat.",
+      "claim": "Microsoft has not described which colleagues' calendar details this item reads or shows in chat.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Scheduling with Copilot\" \"calendar\" \"agendas\" \"confirmation\"; \"573220\" scheduling Copilot default license calendar agenda confirmation admin settings. Read roadmap, requirements, service description and release notes; no item-specific calendar-detail description.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Microsoft has not said which content this item's agenda drafting draws on.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Scheduling with Copilot\" \"calendar\" \"agendas\" \"confirmation\"; \"Scheduling with Copilot\" \"GCC\" license default calendar agendas. Read roadmap, service description and release notes; email-to-meeting and Cowork results describe other capabilities.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft has not described the account used to book rooms and send invitations for this item.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"scheduling\" \"identity\" \"GCC\". Read roadmap, requirements, government overview, service description and release notes; Cowork identity results do not establish this item's execution identity.",
+      "quote": "Searched: \"Copilot\" \"schedule\" \"calendar details\" \"agenda\"; Microsoft Copilot scheduling meetings government calendar details agenda sources sending identity. Read the record, requirements and scheduling release note; no government-item calendar-detail specification was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether this item asks users to confirm before booking rooms or sending invitations.",
+      "where": "Risk assessment: Data exposure; Scope: Users; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "An Exchange Online mailbox is required for experiences using email, calendar, meeting or other mailbox data.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Scheduling with Copilot\" \"calendar\" \"agendas\" \"confirmation\"; \"Copilot\" \"scheduling\" \"identity\" \"GCC\". Read roadmap and release notes: review/send is stated for 542185; Cowork approval rules concern a different capability.",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "An Exchange Online mailbox is required for experiences that use email, calendar, meeting, or other mailbox data.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not said which content this item draws on to draft agendas.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot scheduling meetings government calendar details agenda sources sending identity. Read item 573220 and the scheduling release note; results about email-thread scheduling and Cowork did not specify agenda sources for this item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not described which account books rooms and sends invitations for this item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot scheduling meetings government calendar details agenda sources sending identity. Read the record, requirements, government overview and scheduling release note; no sending or booking account for this item was specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "Whether this item asks users to confirm before booking or sending is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"schedule\" \"confirmation\" \"GCC\". Read item 573220, the service description and scheduling release note; confirmation text concerned Cowork or classic Outlook, not this item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.model, licensing.notes; summary; Cost and licensing; Scope; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "The licence tier for scheduling in chat under this government-cloud item has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"scheduling\" \"GCC\" \"license\"; \"573220\". Read requirements, Copilot overview, service description and release notes; the explicit scheduling licence concerns classic Outlook item 542185, not this government-cloud item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "The requirements page says users need a Microsoft Copilot licence for Microsoft Copilot.",
@@ -388,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 38,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "The requirements page says Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription.",
@@ -396,10 +440,10 @@
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription.",
       "severity": "minor",
-      "fix": "After this requirements-page statement in Cost and licensing, add: \"The Microsoft Copilot service description instead describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites.\" Link the sentence to https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and retain the requirements-page attribution."
+      "fix": "After this requirements-page statement in Cost and licensing, add: \"The Microsoft Copilot service description instead describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites.\" Link that sentence to https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and retain the requirements-page attribution."
     },
     {
-      "n": 35,
+      "n": 39,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Users need licences for the Microsoft 365 apps and services where they plan to use Copilot.",
@@ -410,7 +454,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 40,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "The requirements page says a Microsoft Copilot licence is not required for Copilot Chat.",
@@ -421,32 +465,21 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 41,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The overview describes Copilot Chat (Basic) as included with eligible Microsoft 365 licences.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps",
       "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "front matter: licensing.model; summary; Cost and licensing; Scope; Open questions; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing tier covering scheduling in chat under this government-cloud item has not been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"scheduling\" \"GCC\" \"license\"; \"573220\" scheduling Copilot default license calendar agenda confirmation admin settings. Read requirements, license options, overview, service description and release notes; no tier assigned to this item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
+      "n": 42,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The classic Outlook scheduling release note for item 542185 requires a Microsoft 365 Copilot licence.",
+      "claim": "The classic Outlook scheduling release note requires a Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "This feature requires a Microsoft 365 Copilot license and is rolling out in phases.",
@@ -454,10 +487,32 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 43,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "Roadmap item 573220 does not specify which licence tier scheduling belongs to.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now schedule appointments and meetings directly from chat. Simply ask Copilot to create an appointment or schedule a meeting with colleagues, and it will find available times, book rooms, draft agendas, and send invites—all within the chat experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The service description does not assign the government scheduling scenario to a licence tier.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"scheduling\" \"GCC\" \"license\". Read the complete Microsoft Copilot service description and its availability footnotes; its scheduling note states government-cloud unavailability without assigning that scenario to a licence tier.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Scope: Platforms",
       "type": "availability",
-      "claim": "The service description says the Microsoft Copilot Mac desktop app is unavailable for GCC, GCCH and DoD.",
+      "claim": "The service description says the Microsoft Copilot Mac desktop app is unavailable in GCC, GCCH and DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "The Microsoft Copilot app isn't available as a Mac desktop app for GCC/GCCH/DoD cloud environments.",
@@ -465,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 46,
       "where": "Scope: Platforms",
       "type": "availability",
       "claim": "The service description lists Copilot in the Edge sidebar as unavailable in GCC, GCCH and DoD.",
@@ -476,7 +531,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 47,
       "where": "Scope: Platforms",
       "type": "availability",
       "claim": "The service description lists Copilot in Teams as not currently available in GCCH.",
@@ -487,7 +542,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 48,
       "where": "Scope: Users",
       "type": "behaviour",
       "claim": "The requirements page requires a work or school account in Microsoft Entra ID.",
@@ -498,21 +553,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Data exposure; Scope: Users; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "An Exchange Online mailbox is required for experiences using email, calendar, meeting or other mailbox data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "An Exchange Online mailbox is required for experiences that use email, calendar, meeting, or other mailbox data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
+      "n": 49,
       "where": "controls[1].note; controls[2].note; Scope: Roles; Governance controls",
       "type": "role",
-      "claim": "According to the Integrated Apps page, its documented controls are available only to Global Admins.",
+      "claim": "The Integrated Apps page says its controls are available only to Global Admins.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
@@ -520,21 +564,21 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 50,
       "where": "controls[0]; Why it matters; Governance controls; rationale: risk",
       "type": "absence",
-      "claim": "No scheduling-only tenant setting is documented on the admin UI or automation surface.",
+      "claim": "No scheduling-only tenant setting or automation is documented for this item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"scheduling with Copilot\" \"disable\"; Copilot scheduling disable setting Exchange PowerShell Graph Integrated Apps block app user availability API. Read Configure Copilot settings, Manage Copilot Chat, Integrated Apps and package-block reference; no scheduling-only switch.",
+      "quote": "Searched: \"Copilot\" \"scheduling\" \"tenant\" \"switch\"; \"Copilot\" \"scheduling\" \"Graph\" \"policy\". Read Configure Microsoft Copilot settings, Manage Copilot Chat and the package-block reference; no scheduling-only UI or API was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[1].ui",
+      "n": 51,
+      "where": "controls[1].ui; Governance controls: tenant block row",
       "type": "admin-path",
-      "claim": "The app-block control is at Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app.",
+      "claim": "The block path is Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "Select Settings, and then select Integrated Apps.\nSelect the Available Apps list.\nSelect an app from the Available Apps list to open the overview pane.\nSelect Block app.",
@@ -542,21 +586,21 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[1].api",
+      "n": 52,
+      "where": "controls[1].api; Governance controls: tenant block row",
       "type": "absence",
-      "claim": "No API equivalent is documented for blocking the Copilot app through this Integrated Apps control in the item's scope.",
+      "claim": "No equivalent API for blocking the Copilot app in these government-cloud environments is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot\" \"Integrated Apps\" \"Graph\" \"availability\" block; Copilot scheduling disable setting Exchange PowerShell Graph Integrated Apps block app user availability API. Read Integrated Apps, Manage Copilot Chat, package-block and Disable-App; none documents this equivalent.",
+      "quote": "Searched: Copilot Integrated Apps availability block users Microsoft Graph API PowerShell; Microsoft Graph integrated apps block app availability specific users groups Copilot government. Read Integrated Apps, Manage Copilot Chat and package-block; no government-cloud equivalent was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[1].governs; controls[1].note; Governance controls",
+      "n": 53,
+      "where": "controls[1].governs, controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "Blocking the Copilot app blocks Copilot Chat for all users in the Microsoft Copilot app and Outlook, rather than scheduling alone.",
+      "claim": "Blocking the Copilot app governs Copilot Chat as a whole in the Copilot app and Outlook rather than scheduling alone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
       "quote": "If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide across the Microsoft Copilot app, Outlook, and the web, including for users assigned a Microsoft 365 Copilot license.",
@@ -564,32 +608,32 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[2].ui",
+      "n": 54,
+      "where": "controls[2].ui; Governance controls: user availability row",
       "type": "admin-path",
-      "claim": "User availability is set at Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install.",
+      "claim": "User availability is set in Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "Select Settings, then select Integrated Apps.\nSelect the Available Apps list.\nNext, select the app you want to edit.\nScroll down and select Edit Users or select the Users tab in the overview pane.\nSpecific users/group in the organization can install",
+      "quote": "Select Settings, then select Integrated Apps.\nSelect the Available Apps list.\nNext, select the app you want to edit.\nselect the Users tab in the overview pane.\nSpecific users/group in the organization can install",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[2].api",
+      "n": 55,
+      "where": "controls[2].api; Governance controls: user availability row",
       "type": "absence",
-      "claim": "No API equivalent is documented for this Copilot app self-install availability setting.",
+      "claim": "No equivalent automation for this Copilot app self-install availability setting is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot app\" \"Specific users\" \"API\"; site:learn.microsoft.com/graph \"Copilot\" \"app\" \"availability\" \"block\". Read Integrated Apps, Manage Copilot Chat, package-block and Copilot APIs overview; no equivalent setting operation.",
+      "quote": "Searched: \"Copilot\" \"Integrated Apps\" \"API\" \"availability\"; Microsoft Graph integrated apps block app availability specific users groups Copilot government. Read Integrated Apps, Manage Copilot Chat and package-block; no operation setting this Copilot app availability was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[2].governs; Governance guidance: Before rollout",
+      "n": 56,
+      "where": "controls[2].governs, controls[2].note; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "The Specific users/group availability option restricts which users can self-install and use the app.",
+      "claim": "The availability control determines which selected users can self-install and use the whole Copilot app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "Specific users/group in the organization can install means that only the users selected by you are able to install the app on their own from the store and use it in the client. Unselected users are not able to do so.",
@@ -597,21 +641,21 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[2].note",
-      "type": "applicability",
+      "n": 57,
+      "where": "controls[2].note; Governance controls: user availability row",
+      "type": "behaviour",
       "claim": "The app availability setting does not affect admin-deployed apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "The availability setting of an app doesn't impact any admin deployed apps. The availability setting only allows you to control which end users can install and use these apps on their own.",
+      "quote": "The availability setting of an app doesn't impact any admin deployed apps.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].note; controls[2].note; Governance controls",
+      "n": 58,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "The Integrated Apps Copilot app settings apply to both Microsoft Copilot and Copilot Chat as whole apps.",
+      "claim": "The Integrated Apps Copilot settings apply to both Microsoft Copilot and Copilot Chat apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "On the Integrated Apps page, the CoPilot app settings apply to both Microsoft Copilot and the Copilot Chat apps. Any changes made to this app from the integrated apps portal apply to both.",
@@ -619,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[1].note; Governance controls",
+      "n": 59,
+      "where": "controls[1].note; Governance controls: source disagreement",
       "type": "applicability",
-      "claim": "Manage Copilot Chat says the Integrated Apps block includes Teams as well as the Copilot app, Outlook and the web.",
+      "claim": "Manage Copilot Chat describes the Integrated Apps block as covering the Copilot app, Teams, Outlook and Copilot Chat on the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
       "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
@@ -630,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[1].note; Governance controls",
+      "n": 60,
+      "where": "controls[1].note; Governance controls: source disagreement",
       "type": "applicability",
-      "claim": "The Integrated Apps page instead says blocking affects only the Copilot application and Outlook, with Teams continuing to honour its own admin-center setting.",
+      "claim": "The Integrated Apps page instead limits the block to the Copilot application and Outlook and says Teams honours its Teams admin center setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "The app is only be blocked in the Microsoft Copilot application and Outlook. Teams continues to honor the current setting for Teams Apps made in the Teams admin center",
@@ -641,7 +685,7 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 61,
       "where": "Governance controls",
       "type": "applicability",
       "claim": "Manage Copilot Chat says Copilot Chat in Teams is managed through the Copilot app in the Teams admin center.",
@@ -652,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 62,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Manage Copilot Chat advises government customers not to deploy the Copilot app to unlicensed users if they want to prevent those users' access.",
+      "claim": "Manage Copilot Chat advises not deploying the Copilot app to unlicensed users, including US government customers, to prevent access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
       "quote": "To prevent access to the Copilot app for unlicensed users, including US government customers, don't deploy the Copilot app to these users.",
@@ -663,21 +707,21 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "The cited Microsoft Graph package-block API is a beta API.",
+      "n": 63,
+      "where": "Governance controls: package-block discussion",
+      "type": "behaviour",
+      "claim": "The cited Microsoft Graph package-block API is beta.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Governance controls",
+      "n": 64,
+      "where": "Governance controls: package-block discussion",
       "type": "availability",
-      "claim": "The package-block reference lists availability in the global service but not US Government L4.",
+      "claim": "The package-block reference lists the global service only, not US Government L4 or US Government L5 (DOD).",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| ✅ | ❌ | ❌ | ❌ |",
@@ -685,21 +729,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Governance controls",
-      "type": "availability",
-      "claim": "The package-block reference lists no support in US Government L5 (DOD).",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| ✅ | ❌ | ❌ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Governance controls",
+      "n": 65,
+      "where": "Governance controls: package-block discussion",
       "type": "licensing",
-      "claim": "The package-block API requires a Microsoft Agent 365 licence.",
+      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
@@ -707,19 +740,19 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Governance controls",
+      "n": 66,
+      "where": "Governance controls: package-block discussion",
       "type": "absence",
-      "claim": "The package-block API page does not say it applies to the Copilot app.",
+      "claim": "The package-block reference does not say it applies to the Copilot app.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot\" \"Integrated Apps\" \"Graph\" \"availability\" block; site:learn.microsoft.com/graph \"Copilot\" \"app\" \"availability\" \"block\". Read the entire copilotPackage: block reference: it describes blocking packages, not the Copilot app.",
+      "quote": "Searched: \"Copilot\" \"Integrated Apps\" \"API\" \"availability\". Read the complete copilotPackage: block reference; it describes blocking a Copilot package without identifying the Microsoft Copilot app as an applicable package.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-29T19:41:49.775Z",
+    "at": "2026-12-31T04:04:45.579Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -842,6 +875,12 @@
     },
     {
       "date": "2026-12-22",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-29",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

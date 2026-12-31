@@ -83,17 +83,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 58 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 60 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 59 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-30"
+  date: "2026-12-31"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
+  claims: 59
   confirmed: 57
   unconfirmed: 2
-  contradicted: 1
+  contradicted: 0
   attempts: 0
   hash: "b487e47cec21d91567ed73e13637ba2c"
 ---
@@ -190,14 +192,13 @@ cost: Low. Org Explorer is available to all Microsoft 365 enterprise customers a
 impact: Medium. Executives, their assistants and colleagues who look them up notice it, wherever an assistant has been entered by the user or ingested from HR data.
 -->
 
-<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: opening sentence / behaviour: The assistant relationship was previously mostly held in HR systems or people's heads. | Found: Searched: 'Teams assistant Organization previously' and 'Assistant profile card previously Teams'. Read the roadmap, Assistant support article, People relationships, Org Explorer and Graph precedence; none states this historical distribution. | Fix: Replace the opening sentence of Why it matters with: 'This makes an assistant relationship easier to find in Teams.'
-- [unsupported, major] Why it matters: opening sentence / behaviour: Every Teams user opens the surface receiving assistant information. | Found: Searched: 'Assistant profile card previously Teams' and 'Teams assistant Organization previously'. Read Org Explorer, People relationships and the Assistant support article; they describe availability, not universal usage. | Fix: Replace the opening sentence of Why it matters with: 'This makes an assistant relationship easier to find in Teams.'
+- [unsupported, major] Why it matters: opening sentence / behaviour: Before this change the assistant relationship was mostly held in HR systems or in people's heads. | Found: Searched: Teams Assistant Organization previously; Teams Organization profile card Assistant all users use previously HR systems. Read the roadmap, Assistant support article, People relationships, Org Explorer and Graph precedence; none states this historical distribution. | Fix: Replace the opening sentence of Why it matters with: 'This makes an assistant relationship easier to find in Teams.'
+- [unsupported, major] Why it matters: opening sentence / behaviour: Every Teams user opens the surface receiving assistant information. | Found: Searched: Teams Organization profile card Assistant all users use previously HR systems. Read the Assistant support article, People relationships and Introducing Org Explorer; they describe availability and functionality, not universal usage. | Fix: Replace the opening sentence of Why it matters with: 'This makes an assistant relationship easier to find in Teams.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Scope: Who configures it; rendered controls table / role: SharePoint admin permissions provide access to the SharePoint admin center used to manage profile properties. | Found: Users assigned the SharePoint Administrator role have access to the SharePoint admin center | Fix: Add https://learn.microsoft.com/sharepoint/sharepoint-admin-role to sources for the SharePoint admin permissions statement. | Source: https://learn.microsoft.com/sharepoint/sharepoint-admin-role
-- [supported, minor] controls[1].ui; rendered controls table; Governance guidance: At rollout / admin-path: Data precedence is configured at Microsoft 365 admin center > Microsoft 365 Organizational Data Service > Settings > Data prioritization > Edit data prioritization. | Found: On the left, select Settings. ... Under Data prioritization, select Edit data prioritization. ... Use the arrows in the table to re-order the list of connectors based on how you'd like to prioritize the data. | Fix: Append 'Use the arrows in the table to re-order connectors.' to controls[1].note and the corresponding rendered table note. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence
-- [supported, minor] Governance controls: Org Explorer visibility bullet / applicability: The Org Explorer article describes whole-organisation app visibility management in the Microsoft 365 admin center, rather than a control of the Assistant profile property. | Found: Admins can manage visibility of Org Explorer for their entire organization in the Microsoft Admin Center. | Fix: Remove the Org Explorer visibility bullet. Its linked controls page, https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365, says Microsoft 365 admin center changes affect Outlook and the Microsoft Copilot application, while Teams requires the Teams admin center. | Source: https://learn.microsoft.com/viva/people-in-viva/introducing-org-explorer
-- [contradicted, minor] front matter: action / consistency: The review action rating fits a change to existing Teams displays for which the briefing recommends communication and privacy decisions. | Found: action: "review"; "Teams now shows a person's assistant in the Organization view of the profile card and in Org Explorer"; "Tell executives and assistants that the field is informational" | Fix: Set action to 'prepare': the visibility change arrives on existing Teams surfaces and calls for communication or a privacy decision; review is reserved for an optional capability or control that changes nothing until chosen.
+- [supported, minor] controls[0].note; Scope: Who configures it; rendered controls table / role: SharePoint admin permissions provide access to the SharePoint admin center used to configure profile properties. | Found: Users assigned the SharePoint Administrator role have access to the SharePoint admin center | Fix: Add https://learn.microsoft.com/sharepoint/sharepoint-admin-role to sources for the SharePoint admin permissions statement. | Source: https://learn.microsoft.com/sharepoint/sharepoint-admin-role
+- [supported, minor] controls[1].ui; rendered controls table; Governance guidance: At rollout / admin-path: Data precedence is configured in Microsoft 365 admin center > Microsoft 365 Organizational Data Service > Settings > Data prioritization > Edit data prioritization. | Found: On the left, select Settings. ... Under Data prioritization, select Edit data prioritization. ... Use the arrows in the table to re-order the list of connectors based on how you'd like to prioritize the data. | Fix: Append 'Use the arrows in the table to re-order connectors.' to controls[1].note and the corresponding rendered table note. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence
+- [supported, minor] Governance controls: Org Explorer visibility bullet / applicability: The Org Explorer article describes whole-organization app visibility management in Microsoft 365 admin center rather than management of the Assistant profile property. | Found: Admins can manage visibility of Org Explorer for their entire organization in the Microsoft Admin Center. | Fix: Remove the Org Explorer visibility bullet. Its linked page, https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365, says Microsoft 365 admin center integrated-app changes affect Outlook and the Microsoft Copilot application; managing how apps show in Teams requires the Teams admin center. | Source: https://learn.microsoft.com/viva/people-in-viva/introducing-org-explorer
 -->

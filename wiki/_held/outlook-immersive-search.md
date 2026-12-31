@@ -109,18 +109,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-30"
+  status: "held"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 69
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "69f403ecec4328a5ccc8883140457de9"
 ---
 
@@ -220,9 +222,12 @@ cost: Low. The only cost the sources show is admin and help desk time. Which Cop
 impact: Medium. Users who search in Outlook will see a new Copilot entry point after their search; who sees it depends on a licence tier Microsoft has not published.
 -->
 
-<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].api; Governance controls / absence: Automation for the app's blocked state is not documented. | Found: This cmdlet updates app state and app available values for the Microsoft Teams app. ... -IsBlocked ... The state of the app in the tenant. | Fix: Replace this null side with powershell call 'Update-M365TeamsApp -Id <TeamsAppId> -IsBlocked <$true | $false>', docs https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp?view=teams-ps. Qualify its reach: 'Teams app-state changes synchronize with Integrated Apps after migration to unified agent and app management.' Cite https://learn.microsoft.com/microsoftteams/uam-tac-mac. Keep the Boolean as a placeholder: the reference's examples inconsistently describe $true as unblocking, so do not prescribe a literal value. | Source: https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp?view=teams-ps
+- [contradicted, blocker] controls[2].api; Governance controls / absence: Automation for assigning app availability to users or groups is not documented. | Found: This cmdlet allows administrators to modify app state, availability and installation status by adding or removing users and groups or changing assignment type or installation status. | Fix: Replace this null side with powershell call 'Update-M365TeamsApp -Id <TeamsAppId> -AppAssignmentType UsersAndGroups -OperationType Add -Groups <groupIds>', docs https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp?view=teams-ps. Add the qualification: 'Teams app-availability changes synchronize with Integrated Apps after migration to unified agent and app management.' Cite https://learn.microsoft.com/microsoftteams/uam-tac-mac, which documents synchronization of availability and user assignments across the two admin centers. | Source: https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp?view=teams-ps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Risk assessment: Change & support; Governance guidance: At rollout / applicability: Blocking Copilot through Integrated Apps blocks it in the Copilot app, Teams, Outlook and the web for all users, including licensed users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Add to the blocking-control note: 'The Copilot-specific Manage Copilot Chat page says blocking also covers Teams and the web; the general cross-application apps page says its block affects only Outlook and the Microsoft Copilot application and leaves Teams settings unchanged.' Both pages are already cited: https://learn.microsoft.com/copilot/manage/manage-copilot-chat and https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
-- [supported, minor] controls[3].ui; Governance controls / admin-path: The printed Purview route reaches the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location through the Custom policy template. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the existing location route and append the documented rule choices so it reaches the control: 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. The current note already explains the rule condition and action; this is an early-ending path, not an incorrect route. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[1].note; Risk assessment: Change & support; Governance guidance: At rollout / applicability: Blocking Copilot through Integrated Apps blocks the Copilot app, Teams, Outlook and the web for all users, including licensed users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Add this qualification to the blocking-control note and qualify the repeated prose: 'Manage Copilot Chat describes blocking across these hosts, but the general cross-application apps page says blocking affects only Outlook and the Microsoft Copilot application and leaves Teams settings unchanged.' Both pages are already cited: https://learn.microsoft.com/copilot/manage/manage-copilot-chat and https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
+- [supported, minor] controls[3].ui; Governance controls / admin-path: The printed Purview route through Data Loss Prevention, Policies and the Custom policy template reaches the Microsoft Copilot, Copilot Chat, and Copilot Cowork location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend the existing route to the documented condition and action: 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. The current route stops early at the correct policy location; its note already names the condition and action. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->
