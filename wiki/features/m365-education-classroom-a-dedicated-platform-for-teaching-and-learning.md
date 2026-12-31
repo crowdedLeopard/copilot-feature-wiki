@@ -76,15 +76,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-24"
+  status: "verified-with-gaps"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -186,4 +188,10 @@ Teach and the Study and Learn Agent depend on Copilot Chat. Microsoft's [Manage 
 risk: Medium. Classroom puts AI tools such as Teach and Learning Activities in front of educators and students, and Microsoft Learn documents no switch for Classroom itself yet; the controls that exist govern its parts.
 cost: Low. Microsoft says Classroom comes at no additional cost in current A1/A3/A5/A7 and is included in Microsoft 365 Education A2 to A7; the cost is admin, training and communication time.
 impact: Medium. Educators and students in institutions that adopt Classroom notice it; Microsoft has not stated whether it appears for them without an admin choosing it.
+-->
+
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Security & identity; Governance controls / applicability: The Education FAQ says institutions must enable Copilot Chat for students before they can use the Study and Learn Agent. | Found: Institutions must enable Copilot Chat for students before they can access experiences such as the Study and Learn Agent. | Fix: After the FAQ attribution, add: 'Separate Learn deployment guidance says Copilot Chat is available by default to adult learners, including higher education students, while K-12 students aged 13 to 17 require administrator configuration.' Cite https://learn.microsoft.com/microsoft-365/education/guide/1-reference/enable-copilot-chat-for-learners, which states those defaults. | Source: https://learn.microsoft.com/training/educator-center/instructor-materials/microsoft-365-education-frequently-asked-questions
 -->

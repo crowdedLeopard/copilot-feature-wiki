@@ -3955,3 +3955,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-31 lint: 1974 briefings ok, 0 errors (0 quarantined), 28 warnings, 2251 notes; 2087 checked, 0 awaiting correction, 14 held
 - 2026-12-31 index: 1953 briefings, 21 archived, 113 concepts indexed
 - 2026-12-31 digest: 2026-w53 written (118 updated briefings)
+- 2026-12-31 message-center: 716 posts read (federated credential (GitHub Actions OIDC)), 460 in scope and published, 0 new, 0 changed, 231 outside the topics, 25 withheld by the tenant screen (12 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 7 guid); 807 in the ledger, 26 with an act-by date ahead (4s)
+- 2026-12-31 ingest: 2426 roadmap items fetched, 1870 in scope, 0 new, 0 changed, 10 queued for compile (copilot-studio 4, power-platform 2, governance 2, m365-copilot 1, modern-work 1; 0 review due; 0 refresh after a Message Center post), 268 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 95 briefed item(s) missing from the feed (2s)
+- 2026-12-31 source watch: 1 of 4683 Microsoft pages cited by 2066 live pages re-read in 1s (4682 read earlier today), 1 read for the first time, 0 changed
+- 2026-12-31 compile: 2 briefings written, 0 rejected by schema, 0 not reached, 2 attempted (copilot, claude-opus-5.5, 184 AI credits)
+- 2026-12-31 verify: 26 checked (6 verified, 19 verified with gaps, 1 held, 0 not reached, 1 live page(s) held on re-check (check-expired 1; blockers: absence 1)) on copilot gpt-6.1-sol; 13 page(s) held in total
+- 2026-12-31 spend: 1,577 AI credits this run (184 writing, 1,393 checking); 20,145 of 15,000 today over 13 runs; next run not started: today's budget of 15,000 AI credits is spent (COMPILE_DAILY_CREDITS)
+- 2026-12-31 lint: 1975 briefings ok, 0 errors (0 quarantined), 27 warnings, 2222 notes; 2088 checked, 0 awaiting correction, 13 held
+- 2026-12-31 index: 1954 briefings, 21 archived, 113 concepts indexed
+- 2026-12-31 digest: 2026-w53 written (120 updated briefings)

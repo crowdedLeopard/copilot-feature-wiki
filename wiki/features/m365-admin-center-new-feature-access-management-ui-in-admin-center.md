@@ -116,19 +116,23 @@ changes:
     note: "Corrected: the open question on soft disable now gives Microsoft's documented People Skills Access setting 'Off, allow users to opt in'; reworded the impact rationale."
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 78 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-31"
+    note: "Corrected: change timings now include Microsoft's statement that People Skills changes can take up to 72 hours to propagate across all experiences."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-31"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 77
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "487815333c429185c807120afe8b0cd2"
+  contradicted: 0
+  attempts: 0
+  hash: "3a5c629ed03f5bfba6c214c3d9f16b20"
 ---
 
 ## What's changing
@@ -160,7 +164,7 @@ Existing policies persist, according to the roadmap; Microsoft has not explicitl
 
 **Change & support**
 - Custom policies for users or groups take precedence over the org-wide setting, so a group policy can still allow a feature that the organisation-wide policy turns off. Admins used to reading only the tenant-wide policy may misjudge who has access.
-- Changes take effect within 24 hours, and up to 48 hours for Copilot in Viva Engage. Changing the Access setting to On or Off on a policy that let users opt out resets users' opt-out preferences. Multiple changes to access settings within 24 hours may prevent the preference from resetting.
+- Changes take effect within 24 hours, and up to 48 hours for Copilot in Viva Engage. For [People Skills](https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls), Feature access management changes take up to 24 hours, and end-to-end changes can take up to 72 hours to propagate across all experiences. Changing the Access setting to On or Off on a policy that let users opt out resets users' opt-out preferences. Multiple changes to access settings within 24 hours may prevent the preference from resetting.
 - In PowerShell, the user and group values in an update overwrite the existing ones. Admins moving between the page and scripts should check the policy after each change.
 
 ## Cost and licensing
@@ -188,7 +192,7 @@ The indirect cost is admin time: inventorying existing policies, agreeing who ch
 - Confirm that any People Skills policies appear on the page, given that two Learn pages disagree on whether the admin centre supports them.
 
 ### After rollout
-- Wait 24 hours (48 for Copilot in Viva Engage) before judging whether a change took effect, and avoid a second change to the same feature inside that window so users' opt-out preferences reset as expected.
+- Wait 24 hours for most features, up to 48 hours for Copilot in Viva Engage, and up to 72 hours for People Skills changes to propagate across experiences before judging whether a change took effect, and avoid a second change to the same feature inside that window so users' opt-out preferences reset as expected.
 
 ## Governance controls
 
@@ -219,8 +223,8 @@ cost: Low. The only cost the sources show is admin time; Learn names a supported
 impact: Low. This change adds an administrative interface; users notice when an admin changes a policy that applies to them.
 -->
 
-<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support; Governance guidance: After rollout / behaviour: Changes take effect within 24 hours, with Copilot in Viva Engage the only stated longer wait before judging whether a change took effect. | Found: Changes in Feature access management take up to 24 hours to complete, and end-to-end changes may take up to 72 hours to fully propagate across all experiences. | Fix: Qualify the Risk assessment timing sentence with: 'For People Skills, Feature access management changes take up to 24 hours, and end-to-end changes can take up to 72 hours to propagate across all experiences.' In Governance guidance, replace 'Wait 24 hours (48 for Copilot in Viva Engage) before judging whether a change took effect' with 'Wait 24 hours for most features, up to 48 hours for Copilot in Viva Engage, and up to 72 hours for People Skills changes to propagate across experiences before judging whether a change took effect'. Cite https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Governance guidance: At rollout / admin-path: The feature access page is reached through Settings > Viva > Settings > Manage feature access in the Microsoft 365 admin center. | Found: From the Microsoft 365 admin center, select Viva from the settings menu. Select the Settings tab and select Manage feature access. | Fix: After the navigation sentence, add: 'Microsoft's Agent 365 Business Analytics guidance gives different navigation labels: Settings > Viva > Feature access management (https://learn.microsoft.com/microsoft-agent-365/business-analytics/manage/access#vfam-controls).' Keep the path supported by the cited Viva page. | Source: https://learn.microsoft.com/viva/control-access-admin-center
 -->

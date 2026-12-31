@@ -98,10 +98,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -214,8 +216,8 @@ cost: Low. The Learn page names a paid Microsoft 365 Copilot licence as the requ
 impact: Medium. Learn says users with a paid Microsoft 365 Copilot licence see the agents in the Copilot app when Anthropic models are enabled; the roadmap also says users without that licence can use it.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: The agents create Word, Excel and PowerPoint files from users' requests. | Found: Word, Excel, and PowerPoint Agents in Microsoft Copilot let users create Office documents simply by describing what they need in chat. | Fix: Add https://learn.microsoft.com/copilot/manage/faq-wordexcelppt-agents to sources to support creation from user requests in chat. | Source: https://learn.microsoft.com/copilot/manage/faq-wordexcelppt-agents
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Learn describes these agents as creating Word, Excel and PowerPoint files from user requests. | Found: Word, Excel, and PowerPoint Agents in Microsoft Copilot let users create Office documents simply by describing what they need in chat. | Fix: Add https://learn.microsoft.com/copilot/manage/faq-wordexcelppt-agents to sources to support creation from user requests in chat. | Source: https://learn.microsoft.com/copilot/manage/faq-wordexcelppt-agents
 -->

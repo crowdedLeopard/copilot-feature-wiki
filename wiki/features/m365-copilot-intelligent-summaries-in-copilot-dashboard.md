@@ -86,15 +86,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-31"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -186,9 +188,9 @@ cost: Low. Learn ties intelligent summaries to tenants with 50 or more Copilot o
 impact: Low. Microsoft's notice names admins who use the Copilot Dashboard as the people affected and says there is no user workflow impact.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: dashboard base availability / licensing: The dashboard page says the dashboard is available to customers with a Microsoft 365 or Office 365 business or enterprise subscription. | Found: The Microsoft Copilot Dashboard in Viva Insights is available to customers with a Microsoft 365 or Office 365 business or enterprise subscription and an active Exchange Online account | Fix: Keep the dashboard-page attribution. Append: 'Microsoft's Environment requirements for Viva Insights page separately says at least 50 assigned Viva Insights licences are required to access advanced analysis and the Microsoft Copilot Dashboard, a threshold it says can combine Copilot and Viva Insights licences; the two pages differ on base dashboard eligibility.' Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements, which states 'At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard.' | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
+- [supported, minor] Cost and licensing: base dashboard availability / licensing: The dashboard page says the dashboard is available to business or enterprise Microsoft 365 or Office 365 customers with an active Exchange Online account. | Found: The Microsoft Copilot Dashboard in Viva Insights is available to customers with a Microsoft 365 or Office 365 business or enterprise subscription and an active Exchange Online account | Fix: Keep the dashboard-page attribution. Append: 'Microsoft's Environment requirements for Viva Insights page separately says at least 50 assigned Viva Insights licences are required to access advanced analysis and the Microsoft Copilot Dashboard, and says this threshold can combine Copilot and Viva Insights licences; the pages differ on base dashboard eligibility.' Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements, which states 'At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard.' | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
 - [supported, minor] Governance controls: individual user and group access path / admin-path: Individual access is managed through Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users or Groups. | Found: Under **Microsoft Copilot Dashboard**, select **Manage access settings for Microsoft Copilot Dashboard**. ... select **Users**. ... select **Add**. ... select **Groups**. ... **Remove selected users** or **Remove selected groups**. | Fix: Keep the route and append: 'To grant access, select the users or groups and choose Add. To revoke access, select existing users or groups and choose Remove selected users or Remove selected groups.' The printed route reaches the correct access list but stops before its action buttons. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

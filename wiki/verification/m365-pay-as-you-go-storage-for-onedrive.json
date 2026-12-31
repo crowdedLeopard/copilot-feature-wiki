@@ -2,8 +2,8 @@
   "slug": "m365-pay-as-you-go-storage-for-onedrive",
   "roadmapId": 562352,
   "title": "OneDrive: pay-as-you-go storage beyond licensed quotas",
-  "status": "verified",
-  "date": "2026-12-24",
+  "status": "verified-with-gaps",
+  "date": "2026-12-31",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 79,
-    "confirmed": 79,
+    "claims": 77,
+    "confirmed": 77,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The briefing passes: its billing setup, storage controls, prerequisites and published rates are supported by Microsoft documentation. The roadmap and Message Center rollout details match, and targeted searches found no documentation contradicting the stated automation or spending-limit gaps.",
+  "summary": "The opt-in setup, published prices, governance controls and rollout details are supported. The PowerShell row needs a minor clarification because Microsoft's command reference and its per-user storage guide use different wording for the warning-level parameter.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap feature concerns OneDrive.",
+      "claim": "The roadmap describes a consumption-based meter for additional OneDrive storage and control over which accounts can exceed licensed limits.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"title\": \"Microsoft 365: Pay-as-you-go storage for OneDrive\", \"products\": [\"OneDrive\"]",
+      "quote": "New pay-as-you-go, consumption-based meter for additional OneDrive storage. Control which OneDrive accounts can grow beyond their licensed storage limits and give selected users more space as needed.",
       "severity": null,
       "fix": null
     },
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -48,6 +48,17 @@
     },
     {
       "n": 3,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap General Availability target is November CY2026.",
@@ -58,24 +69,13 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is July CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"July CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap was modified at 2026-12-15T00:07:57.",
+      "claim": "The roadmap record was modified on 2026-12-15T00:07:57.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-12-15T00:07:57\"",
@@ -114,130 +114,9 @@
     },
     {
       "n": 9,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes a consumption-based meter that lets selected OneDrive accounts exceed licensed storage limits.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "New pay-as-you-go, consumption-based meter for additional OneDrive storage. Control which OneDrive accounts can grow beyond their licensed storage limits and give selected users more space as needed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1477185 was published on 2026-09-22.",
-      "status": "supported",
-      "source": "Message Center post MC1477185",
-      "quote": "Published 2026-09-22; last updated 2026-10-06; Microsoft's end date 2027-01-01",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1477185 was updated on 2026-10-06.",
-      "status": "supported",
-      "source": "Message Center post MC1477185",
-      "quote": "Updated October 6, 2026: We are no longer releasing to gov clouds at this time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1477185 says public preview is available to all commercial tenants.",
-      "status": "supported",
-      "source": "Message Center post MC1477185",
-      "quote": "Public Preview (Worldwide): The public preview of this feature is available now to all commercial tenants.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Scope: Platform and rollout",
-      "type": "record",
-      "claim": "MC1477185 says General Availability rollout begins in early November 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1477185",
-      "quote": "General Availability (Worldwide): Rollout begins in early November 2026 and is expected to complete by early December 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1477185 expects General Availability rollout to complete by early December 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1477185",
-      "quote": "General Availability (Worldwide): Rollout begins in early November 2026 and is expected to complete by early December 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "MC1477185 says Microsoft is no longer releasing to government clouds at this time.",
-      "status": "supported",
-      "source": "Message Center post MC1477185",
-      "quote": "We are no longer releasing to gov clouds at this time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "MC1477185 says government-cloud release will be communicated in a separate Message Center post.",
-      "status": "supported",
-      "source": "Message Center post MC1477185",
-      "quote": "We will communicate via a separate Message center post at a later date once we are ready to proceed with gov cloud release.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1477185 sets no act-by date.",
-      "status": "supported",
-      "source": "Message Center post MC1477185",
-      "quote": "Act by: none",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Why it matters",
-      "type": "record",
-      "claim": "MC1477185 says no action is required if the organisation does not want pay-as-you-go storage.",
-      "status": "supported",
-      "source": "Message Center post MC1477185",
-      "quote": "No action is required if you do not wish to use pay-as-you-go storage for your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "MC1477185 recommends identifying OneDrive accounts approaching or exceeding licensed quotas.",
-      "status": "supported",
-      "source": "Message Center post MC1477185",
-      "quote": "We recommend that you: - Identify OneDrive accounts approaching or exceeding their licensed storage quotas.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "summary; What's changing; Why it matters",
+      "where": "summary; What's changing",
       "type": "behaviour",
-      "claim": "Microsoft 365 OneDrive Storage provides additional OneDrive storage above licensed quotas without buying storage packs.",
+      "claim": "Microsoft 365 OneDrive Storage is the named pay-as-you-go service for storage above an account's licensed quota.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
       "quote": "Microsoft 365 OneDrive Storage is a pay-as-you-go service that provides flexible billing to add storage to your OneDrive accounts. Use and pay for more storage above the account's licensed quota.",
@@ -245,10 +124,21 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "front matter: defaultState; summary; Why it matters; Autonomy & actions; rationale: risk, impact",
+      "n": 10,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "The feature is admin-opt-in: an administrator must configure billing and raise user limits before users consume additional metered storage.",
+      "claim": "The feature is admin-opt-in: nothing changes unless an administrator sets up pay-as-you-go storage.",
+      "status": "supported",
+      "source": "Message Center post MC1477185",
+      "quote": "No action is required if you do not wish to use pay-as-you-go storage for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is consumption-based.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
       "quote": "After you set up pay-as-you-go billing, you can change the user's OneDrive storage limit to allow up to 25,600 GB. You pay only for storage the user actually uses above their licensed quota.",
@@ -256,41 +146,19 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "front matter: licensing.model; Cost and licensing",
-      "type": "licensing",
-      "claim": "The licensing model is consumption-based.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
-      "quote": "OneDrive | Microsoft 365 OneDrive Storage | Pay as you go for storage each account uses above its licensed quota.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: cost; rationale: cost",
+      "n": 12,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "The variable cost rating describes a metered OneDrive storage service.",
+      "claim": "Only actual storage consumption above each account's licensed entitlement is metered.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
-      "quote": "Microsoft 365 OneDrive Storage | The number of gigabytes (GB) of data that exceeds each account's licensed storage entitlement. | $0.20/GB/month (shows on invoice as $0.00667/GB/day)",
+      "quote": "The number of gigabytes (GB) of data that exceeds each account's licensed storage entitlement.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "licensing.notes; What's changing; Why it matters; Cost and licensing: Meter; rationale: cost",
-      "type": "cost",
-      "claim": "Only actual storage usage above each account's licensed entitlement is billed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
-      "quote": "You pay only for storage the user actually uses above their licensed quota.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "The published list price is $0.20 USD per GB per month.",
       "status": "supported",
@@ -300,32 +168,32 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "licensing.notes; Cost and licensing: Licence",
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Setup requires an Azure subscription.",
+      "claim": "Setting up billing requires an Azure subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
-      "quote": "You must have an Azure subscription in the same tenant as Microsoft 365.",
+      "quote": "You must have an Azure subscription in the same tenant as Microsoft 365. If you don't have an Azure subscription, you can create one during the billing policy setup process.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "licensing.notes; Cost and licensing: Licence",
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Setup requires an Azure resource group.",
+      "claim": "Setting up billing requires an Azure resource group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
-      "quote": "You must have an Azure resource group in that subscription.",
+      "quote": "You must have an Azure resource group in that subscription. If you don't have an Azure resource group, you can create one during the billing policy setup process.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "licensing.notes; Cost and licensing: Licence",
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The tenant must have at least one SharePoint licence or a licence that includes SharePoint.",
+      "claim": "The tenant needs at least one SharePoint licence or a licence including SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
       "quote": "The tenant must have at least one SharePoint license, or a license that includes SharePoint.",
@@ -333,98 +201,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Why it matters; rationale: risk",
-      "type": "behaviour",
-      "claim": "The service is enabled by connecting a billing policy in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
-      "quote": "Find the billing policy that you want to connect to, and then select the Connection status toggle to set it to Connected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing; Scope: Users; Autonomy & actions; Governance guidance; rationale: impact",
-      "type": "behaviour",
-      "claim": "An administrator raises individual users' OneDrive storage limits above licensed quotas after enabling the service.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/change-user-storage",
-      "quote": "If your tenant has Microsoft 365 OneDrive Storage enabled, you can set a user's OneDrive storage limit higher than the storage included with their license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The maximum user storage limit is 25,600 GB.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
-      "quote": "After you set up pay-as-you-go billing, you can change the user's OneDrive storage limit to allow up to 25,600 GB.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Disconnecting the service while accounts exceed their licensed quotas resumes quota enforcement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
-      "quote": "If you disconnect while OneDrive accounts are over their licensed quota, enforcement of the quota resumes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Why it matters; Governance guidance: Before rollout",
-      "type": "licensing",
-      "claim": "OneDrive Extra Storage capacity packs are a separate option for increasing a user's storage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
-      "quote": "OneDrive Extra Storage is sold as capacity packs in 100-GB, 500-GB, and 1-TB through 6-TB sizes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "The cited billing setup documentation does not discuss changes to content-access permissions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft 365 OneDrive Storage\" \"permissions\" \"access\". Read Add storage and Billing node setup in full; their OneDrive billing steps describe no content-permission changes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The billing setup Region selection determines where tenant ID and usage data are stored.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
-      "quote": "From the Region drop-down list, select a region. This selection determines where the tenant ID and usage data are stored.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Security & identity; Cost and licensing; Scope: Roles; Governance guidance",
+      "n": 17,
+      "where": "Risk assessment: Security & identity; Scope: Roles",
       "type": "role",
-      "claim": "Setup requires Owner or Contributor rights on the Azure subscription and resource group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
-      "quote": "You must have Owner or Contributor rights to the Azure subscription and resource group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Security & identity; Scope: Roles; controls[0].note",
-      "type": "role",
-      "claim": "The Billing node prerequisites list SharePoint Administrator, Billing Administrator, AI Administrator or Global Administrator.",
+      "claim": "The Billing node prerequisites permit SharePoint Administrator, Billing Administrator, AI Administrator or Global Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
       "quote": "You must have one of the following roles to complete the tasks in this article: SharePoint Administrator; Billing Administrator; AI Administrator; Global Administrator",
@@ -432,21 +212,131 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Change & support; Cost and licensing: Cap; controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Budgets apply at billing policy level rather than to individual users or sites.",
+      "n": 18,
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Setup requires Owner or Contributor rights on the Azure subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
-      "quote": "You can only set budgets at the billing policy level, not for individual users, agents, or sites.",
+      "quote": "You must have Owner or Contributor rights to the Azure subscription and resource group.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Why it matters; Change & support; Cost and licensing: Cap; controls[2].note; rationale: risk",
+      "n": 19,
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Setup requires Owner or Contributor rights on the Azure resource group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "You must have Owner or Contributor rights to the Azure subscription and resource group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope: Roles",
       "type": "behaviour",
-      "claim": "Reaching 100% of a budget does not stop service or billing; budgets alert rather than block spending.",
+      "claim": "OneDrive Storage setup uses the shared Billing node billing-policy process and its prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
+      "quote": "Review the prerequisites for pay-as-you-go billing in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Scope: Users; rationale: impact",
+      "type": "applicability",
+      "claim": "With OneDrive Storage enabled, an administrator can raise an individual user's storage limit above the licence entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/change-user-storage",
+      "quote": "If your tenant has Microsoft 365 OneDrive Storage enabled, you can set a user's OneDrive storage limit higher than the storage included with their license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The documented maximum storage limit is 25,600 GB per user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
+      "quote": "After you set up pay-as-you-go billing, you can change the user's OneDrive storage limit to allow up to 25,600 GB.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Disconnecting OneDrive Storage while accounts exceed their licensed quotas resumes quota enforcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
+      "quote": "If you disconnect while OneDrive accounts are over their licensed quota, enforcement of the quota resumes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "OneDrive Extra Storage capacity packs are a separate option for increasing a licensed user's storage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
+      "quote": "OneDrive Extra Storage is sold as capacity packs in 100-GB, 500-GB, and 1-TB through 6-TB sizes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Region selected during billing setup determines where the tenant ID is stored.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "From the Region drop-down list, select a region. This selection determines where the tenant ID and usage data are stored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Region selected during billing setup determines where usage data is stored.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "From the Region drop-down list, select a region. This selection determines where the tenant ID and usage data are stored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The cited setup documentation does not discuss changes to content-access permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 OneDrive Storage billing content access permissions Azure subscription resource group prerequisites'; read the Billing node setup article and the OneDrive Storage section of Add more SharePoint and OneDrive storage. Neither describes a content-permission change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support; controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Budgets apply only at billing-policy level, not to individual users or sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "You can only set budgets at the billing policy level, not for individual users, agents, or sites. This policy means any limits or alerts apply to all services and users under the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Risk assessment; Cost and licensing; controls[2].note; rationale: risk",
+      "type": "cost",
+      "claim": "Reaching 100% of a budget does not stop the service or billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
       "quote": "Reaching 100% of your budget doesn't stop the service or billing.",
@@ -454,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 30,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft says disconnecting the payment method is the only way to stop billing.",
+      "claim": "The billing documentation says disconnecting the payment method is the way to stop billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
       "quote": "The only way to stop billing is to disconnect the payment method.",
@@ -465,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 31,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Budget alert notifications can take up to 24 hours to arrive.",
+      "claim": "Budget alert delivery can take up to 24 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
       "quote": "It can take up to 24 hours for recipients to receive budget alert notifications.",
@@ -476,32 +366,43 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Cost and licensing: Licence",
-      "type": "absence",
-      "claim": "The OneDrive storage prerequisites do not list a separate OneDrive licence for the pay-as-you-go service.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OneDrive Storage pay as you go storage billing quota. Read Add storage's prerequisites and their linked Billing node prerequisites: SharePoint licence, Azure subscription/resource group and roles; no separate OneDrive-service licence listed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
+      "n": 32,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "The pricing page shows the invoice rate as $0.00667 per GB per day.",
+      "claim": "The OneDrive Storage meter shows $0.00667 per GB per day on the invoice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
-      "quote": "Microsoft 365 OneDrive Storage | The number of gigabytes (GB) of data that exceeds each account's licensed storage entitlement. | $0.20/GB/month (shows on invoice as $0.00667/GB/day)",
+      "quote": "$0.20/GB/month (shows on invoice as $0.00667/GB/day)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 33,
+      "where": "Governance guidance: Before rollout; rationale: cost",
+      "type": "cost",
+      "claim": "The pay-as-you-go charges are billed through the configured Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "When you use pay-as-you-go services, you're billed using service meters in the Azure subscription that you specified when you set up pay-as-you-go billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Meter; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not separately stated whether the published price changes at General Availability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 OneDrive Storage general availability preview billing price $0.20 July 2026'; opened Add more SharePoint and OneDrive storage and Pay-as-you-go pricing for document processing. They publish $0.20/GB/month but no separate GA price change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Cost and licensing: Meter",
       "type": "date",
-      "claim": "The OneDrive Learn page describes the service as entering public preview in July 2026.",
+      "claim": "The OneDrive Learn page still describes the service as entering public preview in July 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
       "quote": "Microsoft 365 OneDrive Storage enters public preview in July 2026 and will be available to all commercial customers.",
@@ -509,21 +410,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Cost and licensing: Meter; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the published price changes at General Availability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"OneDrive Storage\" \"General Availability\" \"price\" preview. Read Add storage, pay-as-you-go pricing and MC1477185; none announces a price change at General Availability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 36,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "An organisation's Azure consumption discount applies to pay-as-you-go storage.",
+      "claim": "An organization's Azure consumption discount applies to pay-as-you-go storage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
       "quote": "If your organization has an Azure consumption discount, it applies to the two pay-as-you-go options, not to storage packs.",
@@ -531,18 +421,29 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "The labelled list-price example of 500 GB above entitlement for a month costs $100.",
+      "n": 37,
+      "where": "Cost and licensing: Cap",
+      "type": "behaviour",
+      "claim": "A billing-policy budget supports up to four additional alert thresholds.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
-      "quote": "Pricing: All four options have a list price of $0.20 USD per GB per month.",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "You can add up to four more thresholds (1-99%).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 38,
+      "where": "Cost and licensing: Cap",
+      "type": "behaviour",
+      "claim": "The additional alert thresholds can be between 1% and 99%.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "You can add up to four more thresholds (1-99%).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Cost and licensing: Cap",
       "type": "default",
       "claim": "The default budget alert threshold is 100%.",
@@ -553,43 +454,21 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Cost and licensing: Cap",
-      "type": "behaviour",
-      "claim": "Administrators can add up to four additional budget alert thresholds.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
-      "quote": "You can add up to four more thresholds (1-99%).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing: Cap; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Additional budget alert thresholds can be between 1% and 99%.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
-      "quote": "You can add up to four more thresholds (1-99%).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing: Cap; Governance guidance: After rollout; controls[2].note",
+      "n": 40,
+      "where": "Cost and licensing: Cap; controls[2].note; Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "Spending is available on the billing policy's Budget tab.",
+      "claim": "Spending for the policy is available through the Budget tab's Spending option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
-      "quote": "On the Billing policies tab, select a billing policy. In the billing policy side panel, select the Budget tab. The Spending option displays data for the current month",
+      "quote": "In the billing policy side panel, select the Budget tab. The Spending option displays data for the current month and includes a chart that displays data for the last six months.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 41,
       "where": "Cost and licensing: Cap",
       "type": "behaviour",
-      "claim": "Consumption data can take up to four hours to appear in the spending graph.",
+      "claim": "Consumption data can take up to four hours to appear in the Spending graph.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
       "quote": "Consumption data can take up to four hours to appear in the graph.",
@@ -597,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 42,
       "where": "Cost and licensing: Cap",
       "type": "behaviour",
-      "claim": "Pay-as-you-go spending can also be monitored in Microsoft Cost Management for Azure.",
+      "claim": "Pay-as-you-go usage and costs can also be monitored in Microsoft Cost Management for Azure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
       "quote": "You can also monitor your pay-as-you-go usage and costs in Microsoft Cost Management for Azure. Ensure you have at least read access to the billing resource group.",
@@ -608,21 +487,21 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 43,
       "where": "Cost and licensing: Not yet published",
       "type": "absence",
-      "claim": "Microsoft has not published a per-account or per-site spending limit for this service.",
+      "claim": "No per-account or per-site spending limit is published for this service.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"OneDrive Storage\" \"spending limit\" \"user\". Read Billing node setup, Budget and Add storage. Budgets are policy-level only; no OneDrive per-account/site monetary cap found. The spendingPolicy API governs Copilot Credits, not this storage meter.",
+      "quote": "Searched: '\"Microsoft 365 OneDrive Storage\" \"per-user\" \"spending\" \"limit\"'; read the Billing node and budget articles. Budgets are policy-only. Opened spendingPolicy: its per-user limits govern Copilot Credits, not OneDrive Storage.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 44,
       "where": "Scope: Clouds",
       "type": "availability",
-      "claim": "The OneDrive storage Learn page says the product is not currently available to education customers.",
+      "claim": "The OneDrive Storage Learn page says education customers are not currently supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
       "quote": "This product isn't currently available to education, GCC, or Microsoft 365 operated by 21Vianet in China customers.",
@@ -630,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 45,
       "where": "Scope: Clouds",
       "type": "availability",
-      "claim": "The OneDrive storage Learn page says the product is not currently available to GCC customers.",
+      "claim": "The OneDrive Storage Learn page says GCC customers are not currently supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
       "quote": "This product isn't currently available to education, GCC, or Microsoft 365 operated by 21Vianet in China customers.",
@@ -641,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 46,
       "where": "Scope: Clouds",
       "type": "availability",
-      "claim": "The OneDrive storage Learn page excludes Microsoft 365 operated by 21Vianet in China customers.",
+      "claim": "The OneDrive Storage Learn page excludes Microsoft 365 operated by 21Vianet in China customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
       "quote": "This product isn't currently available to education, GCC, or Microsoft 365 operated by 21Vianet in China customers.",
@@ -652,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 47,
       "where": "Scope: Users",
       "type": "behaviour",
-      "claim": "The billing policy automatically applies All users for non-Copilot services rather than allowing group selection.",
+      "claim": "The All users billing-policy option is automatic for non-Copilot services, so OneDrive Storage billing policies are not group-scoped.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
       "quote": "Choosing users only applies to Microsoft Copilot pay-as-you-go services. For all other services, the All users option is automatically applied.",
@@ -663,10 +542,131 @@
       "fix": null
     },
     {
+      "n": 48,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The connection path is Microsoft 365 admin center > Billing > Pay-as-you-go > Services > Connect a policy > policy > Connection status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "For the service that you want to connect, in the Billing policy column, select Connect a policy. In the side panel, find the billing policy that you want to connect to, and then select the Connection status toggle to set it to Connected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No API is documented for creating or connecting this service's billing policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 OneDrive Storage billing policy connect disconnect API Microsoft Graph SharePoint PowerShell'; opened Billing node setup, spendingPolicy and New-SPOAppBillingPolicy. The API results govern Copilot Credits or application billing, not this service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].note",
+      "type": "behaviour",
+      "claim": "The service is disconnected by turning off its Connection status toggle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "In the Connection status column, select the Connected toggle to turn it off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The per-user path is Microsoft 365 admin center > Users > Active users > user > OneDrive > Storage used > Edit > Maximum storage for this user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/change-user-storage",
+      "quote": "In the left pane, expand Users and select Active users. Select the user whose storage you want to change. Go to the OneDrive tab. Under Storage used, select Edit. Choose the Maximum storage for this user option and set the storage limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <OneDrive site URL> -StorageQuota <MB> -StorageQuotaWarningLevel <MB> changes the user's storage quota through SharePoint Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/change-user-storage",
+      "quote": "Set-SPOSite -Identity $OneDriveSite -StorageQuota $OneDriveStorageQuota -StorageQuotaWarningLevel $OneDriveStorageQuotaWarningLevel",
+      "severity": "minor",
+      "fix": "Keep the call from the cited per-user guide. Add to its note: 'The per-user storage guide uses -StorageQuotaWarningLevel; the Set-SPOSite reference's OneDrive-specific valid-parameter list instead says StorageWarningLevel.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps, which contains that differing list."
+    },
+    {
+      "n": 53,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Budget alerts are under Microsoft 365 admin center > Billing > Pay-as-you-go > policy > Budget > Settings > Send email alerts > Add more.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "To configure your budget and alert preferences, select Settings. Under Send email alerts, search for and select the names of email-enabled groups that you want to receive budget alerts. To set more alerts, select Add more and enter a new value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No API is documented for configuring this service's billing-policy budgets and alerts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 OneDrive Storage billing policy budget create API Graph PowerShell per user spending limit' and '\"OneDrive Storage\" \"budget\" \"API\"'; read Billing node setup, the budget article and spendingPolicy. The latter governs Copilot Credits, not this service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The existing default-storage control is SharePoint admin center > Settings > Storage limit > Default storage limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/onedrive/set-default-storage-space",
+      "quote": "Go to Settings in the new SharePoint admin center. Select the OneDrive Storage limit setting. In the Default storage limit box, enter the default storage amount (in GB), and then select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[3].api; Governance controls; Open questions",
+      "type": "command",
+      "claim": "Set-SPOTenant -OneDriveStorageQuota <quota> sets the existing tenant default storage space.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/onedrive/set-default-storage-space",
+      "quote": "Set-SPOTenant -OneDriveStorageQuota <quota>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The default-storage article says values above a user's licence maximum are rounded down to that maximum.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/onedrive/set-default-storage-space",
+      "quote": "if you specify a value greater than that allowed by a given user's license, that user's storage space is rounded down to the maximum value allowed by their license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[3].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether the tenant default can exceed licence entitlements when OneDrive Storage is enabled.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 OneDrive Storage Set-SPOTenant OneDriveStorageQuota licensed quota pay as you go default'; read the default-storage and per-user storage articles and Add more SharePoint and OneDrive storage. No PAYG default exception is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 59,
       "where": "Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "User storage usage can be checked at Microsoft 365 admin center > Users > Active users > user > OneDrive > Storage used.",
+      "claim": "Users > Active users > user > OneDrive > Storage used in the Microsoft 365 admin center exposes a user's storage usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/onedrive/set-default-storage-space",
       "quote": "In the left pane, select Users, and then select Active users. Select the user. Select the OneDrive tab. Next to \"Storage used,\" look at the max value (for example, 3 GB of 1024 GB).",
@@ -677,7 +677,7 @@
       "n": 60,
       "where": "Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "A billing policy is created at Microsoft 365 admin center > Billing > Pay-as-you-go > Billing policies > Add a billing policy.",
+      "claim": "The billing-policy creation entry point is Billing > Pay-as-you-go > Billing policies > Add a billing policy in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
       "quote": "Sign in to the Microsoft 365 admin center, and then go to Billing > Pay-as-you-go. On the Billing policies tab, select Add a billing policy.",
@@ -687,8 +687,8 @@
     {
       "n": 61,
       "where": "Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The OneDrive instructions tell administrators to select Microsoft 365 OneDrive Storage during Step 4 of billing policy setup.",
+      "type": "behaviour",
+      "claim": "The storage setup article instructs selecting Microsoft 365 OneDrive Storage at Step 4 of billing-policy setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
       "quote": "When you reach \"Step 4. Review and create the billing policy,\" select the Microsoft 365 OneDrive Storage service.",
@@ -699,7 +699,18 @@
       "n": 62,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Lowering a storage limit below the user's current usage can affect that user's OneDrive.",
+      "claim": "An existing user's OneDrive storage can be reset to the tenant default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/onedrive/set-default-storage-space",
+      "quote": "To reset an existing user's OneDrive to the new default storage space, run the following command: Set-SPOSite -Identity <user's OneDrive URL> -StorageQuotaReset",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Lowering a storage limit below usage can affect the user's access to their OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/onedrive/set-default-storage-space",
       "quote": "If you decrease the storage limit and a user is over the new limit, their OneDrive will become read-only.",
@@ -707,164 +718,32 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[0].ui; Governance controls: first row",
-      "type": "admin-path",
-      "claim": "Billing > Pay-as-you-go > Services > Connect a policy > policy > Connection status connects the service's billing policy.",
+      "n": 64,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises reviewing billing and usage after disconnecting a service to ensure charges end.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
-      "quote": "select the Services tab. For the service that you want to connect, in the Billing policy column, select Connect a policy. In the side panel, find the billing policy that you want to connect to, and then select the Connection status toggle to set it to Connected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[0].api; Governance controls: first row",
-      "type": "absence",
-      "claim": "No API for connecting or disconnecting this OneDrive storage billing service is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 OneDrive Storage connect disconnect billing policy automation PowerShell Graph REST API. Read Billing node setup and Add storage; results document UI connection, not a OneDrive billing API. Backup APIs cover a different service.",
+      "quote": "After you disconnect the service, review your billing and usage to ensure no further charges are applied.",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "controls[1].ui; Governance controls: second row",
-      "type": "admin-path",
-      "claim": "Users > Active users > user > OneDrive > Storage used > Edit > Maximum storage for this user sets the user's limit.",
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The per-user storage limit is the only documented account-level switch for exceeding licensed storage under this service.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/change-user-storage",
-      "quote": "expand Users and select Active users. Select the user whose storage you want to change. Go to the OneDrive tab. Under Storage used, select Edit. Choose the Maximum storage for this user option and set the storage limit.",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 OneDrive Storage Set-SPOTenant OneDriveStorageQuota licensed quota pay as you go default'; read the OneDrive Storage, per-user storage and default-storage articles. Billing setup applies All users; the documented account selection is the individual storage limit.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "controls[1].api; Governance controls: second row; Governance guidance: At rollout",
-      "type": "command",
-      "claim": "Set-SPOSite -Identity <OneDrive site URL> -StorageQuota <MB> -StorageQuotaWarningLevel <MB> sets a user's storage quota.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/change-user-storage",
-      "quote": "Set-SPOSite -Identity $OneDriveSite -StorageQuota $OneDriveStorageQuota -StorageQuotaWarningLevel $OneDriveStorageQuotaWarningLevel",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[1].note; Governance controls: second row",
-      "type": "applicability",
-      "claim": "The documented per-user storage control allows above-licence limits when Microsoft 365 OneDrive Storage is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/change-user-storage",
-      "quote": "If your tenant has Microsoft 365 OneDrive Storage enabled, you can set a user's OneDrive storage limit higher than the storage included with their license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[2].ui; Governance controls: third row",
+      "where": "Governance controls",
       "type": "admin-path",
-      "claim": "Billing > Pay-as-you-go > policy > Budget > Settings > Send email alerts > Add more configures budget alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
-      "quote": "To configure your budget and alert preferences, select Settings. ... Under Send email alerts ... To set more alerts, select Add more and enter a new value.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[2].api; Governance controls: third row; closing prose",
-      "type": "absence",
-      "claim": "No API for creating or configuring this service's billing policy budgets and alerts is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 billing policy budget create API Graph PowerShell OneDrive pay as you go. Read Billing node setup, Budget and spendingPolicy reference; the latter governs Copilot Credits. No API for this OneDrive service's budgets found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[3].ui; Governance controls: fourth row",
-      "type": "admin-path",
-      "claim": "SharePoint admin center > Settings > Storage limit > Default storage limit sets the OneDrive default limit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/onedrive/set-default-storage-space",
-      "quote": "Go to Settings in the new SharePoint admin center ... Select the OneDrive Storage limit setting. ... In the Default storage limit box, enter the default storage amount (in GB)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "controls[3].api; Governance controls: fourth row; closing prose",
-      "type": "command",
-      "claim": "Set-SPOTenant -OneDriveStorageQuota <quota> sets the default OneDrive storage quota.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/onedrive/set-default-storage-space",
-      "quote": "Set-SPOTenant -OneDriveStorageQuota <quota>\nWhere <quota> is the value in megabytes for the storage space.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "controls[3].governs, scope; Governance controls: fourth row",
-      "type": "applicability",
-      "claim": "The existing default-storage control is tenant-scoped rather than a user-specific override.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/onedrive/set-default-storage-space",
-      "quote": "This storage space setting applies to all new and existing users who are licensed for a qualifying plan and for whom you haven't set specific storage limits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[3].note; Governance controls: closing prose",
-      "type": "behaviour",
-      "claim": "The default-storage documentation says values above a user's licensed allowance are rounded down to the licence maximum.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/onedrive/set-default-storage-space",
-      "quote": "if you specify a value greater than that allowed by a given user's license, that user's storage space is rounded down to the maximum value allowed by their license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "controls[3].note; Governance controls: closing prose; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether enabling OneDrive Storage changes the default-storage control's licence rounding behaviour.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"OneDriveStorageQuota\" \"pay-as-you-go\"; Microsoft 365 OneDrive Storage tenant default OneDriveStorageQuota licensed quota pay as you go. Read Default storage, Change user storage and Add storage; none explains a PAYG exception for the tenant default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Governance controls: closing prose",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no API for creating billing policies for this OneDrive storage service.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft 365 OneDrive Storage\" \"API\" \"billing\"; Microsoft 365 billing policy budget create API Graph PowerShell OneDrive pay as you go. Read Billing node setup and spendingPolicy reference; the latter is Copilot Credits only, not OneDrive storage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Governance controls: closing prose",
-      "type": "absence",
-      "claim": "The per-user storage limit is the only documented account-selection switch for exceeding licensed OneDrive storage under this service.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 OneDrive Storage tenant default OneDriveStorageQuota licensed quota pay as you go. Read Add storage, Change user storage, Default storage and Billing node setup: only per-user limits permit selected accounts to exceed licences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Governance controls: final paragraph",
-      "type": "admin-path",
-      "claim": "The separate budget page gives Copilot > Billing & usage, whereas the Billing node page gives Billing > Pay-as-you-go.",
+      "claim": "The separate budget article gives Copilot > Billing & usage, whereas the Billing node article used for this service gives Billing > Pay-as-you-go.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-budget",
       "quote": "Go to Copilot > Billing & usage.",
@@ -872,37 +751,136 @@
       "fix": null
     },
     {
-      "n": 78,
-      "where": "controls[0].note; Governance controls: first row; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Disconnecting the service uses its Connection status toggle.",
+      "n": 67,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1477185 was published on 2026-09-22.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
-      "quote": "Select the service that you want to disconnect. In the side panel, select the Billing policies tab. In the Connection status column, select the Connected toggle to turn it off.",
+      "source": "Message Center post MC1477185",
+      "quote": "Published 2026-09-22; last updated 2026-10-06",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
-      "where": "rationale: cost; Governance guidance: Before rollout",
+      "n": 68,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1477185 was updated on 2026-10-06.",
+      "status": "supported",
+      "source": "Message Center post MC1477185",
+      "quote": "Updated October 6, 2026: We are no longer releasing to gov clouds at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1477185 says the public preview is available to all commercial tenants.",
+      "status": "supported",
+      "source": "Message Center post MC1477185",
+      "quote": "Public Preview (Worldwide): The public preview of this feature is available now to all commercial tenants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "What's changing; Scope: Platform and rollout",
+      "type": "record",
+      "claim": "MC1477185 says Worldwide General Availability rollout begins in early November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1477185",
+      "quote": "General Availability (Worldwide): Rollout begins in early November 2026 and is expected to complete by early December 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1477185 expects General Availability rollout to complete by early December 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1477185",
+      "quote": "General Availability (Worldwide): Rollout begins in early November 2026 and is expected to complete by early December 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "MC1477185 says government cloud release is paused.",
+      "status": "supported",
+      "source": "Message Center post MC1477185",
+      "quote": "We are no longer releasing to gov clouds at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "Microsoft says a separate Message Center post will announce government cloud release later.",
+      "status": "supported",
+      "source": "Message Center post MC1477185",
+      "quote": "We will communicate via a separate Message center post at a later date once we are ready to proceed with gov cloud release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied Message Center post sets no act-by date.",
+      "status": "supported",
+      "source": "Message Center post MC1477185",
+      "quote": "Act by: none",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "MC1477185 recommends identifying OneDrive accounts approaching or exceeding licensed quotas.",
+      "status": "supported",
+      "source": "Message Center post MC1477185",
+      "quote": "We recommend that you: Identify OneDrive accounts approaching or exceeding their licensed storage quotas.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "Pay-as-you-go service charges are billed through the configured Azure subscription.",
+      "claim": "The cost rating is variable because OneDrive Storage has a usage-based meter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
-      "quote": "When you use pay-as-you-go services, you're billed using service meters in the Azure subscription that you specified when you set up pay-as-you-go billing.",
+      "quote": "The number of gigabytes (GB) of data that exceeds each account's licensed storage entitlement. $0.20/GB/month (shows on invoice as $0.00667/GB/day)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "The OneDrive Storage setup prerequisites list no separate OneDrive licence requirement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 OneDrive Storage billing content access permissions Azure subscription resource group prerequisites'; read OneDrive Storage's linked Billing node prerequisites. They require a SharePoint licence or a licence including SharePoint, but name no separate OneDrive licence.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-24T12:43:57.128Z",
+    "at": "2026-12-31T20:51:53.659Z",
     "summary": {
       "links": 8,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 4,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -913,18 +891,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/commerce/add-storage-space",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-budget",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
@@ -933,13 +911,13 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/change-user-storage",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/onedrive/set-default-storage-space",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1477185",
@@ -953,7 +931,7 @@
         "side": "ui",
         "governs": "Whether pay-as-you-go OneDrive storage is connected and billed",
         "docs": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Billing",
           "Pay-as-you-go",
@@ -961,20 +939,14 @@
           "Connect a policy",
           "Connection status"
         ],
-        "missing": [
-          "Billing",
-          "Pay-as-you-go",
-          "Services",
-          "Connect a policy",
-          "Connection status"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which users may exceed their licensed OneDrive quota",
         "docs": "https://learn.microsoft.com/sharepoint/change-user-storage",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Users",
           "Active users",
@@ -983,30 +955,23 @@
           "Edit",
           "Maximum storage for this user"
         ],
-        "missing": [
-          "Users",
-          "Active users",
-          "OneDrive",
-          "Storage used",
-          "Edit",
-          "Maximum storage for this user"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users may exceed their licensed OneDrive quota",
         "docs": "https://learn.microsoft.com/sharepoint/change-user-storage",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-SPOSite",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Spending alerts for the billing policy",
         "docs": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Billing",
           "Pay-as-you-go",
@@ -1015,40 +980,29 @@
           "Send email alerts",
           "Add more"
         ],
-        "missing": [
-          "Billing",
-          "Pay-as-you-go",
-          "Budget",
-          "Settings",
-          "Send email alerts",
-          "Add more"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Default OneDrive storage limit for all users (existing control)",
         "docs": "https://learn.microsoft.com/onedrive/set-default-storage-space",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Storage limit",
           "Default storage limit"
         ],
-        "missing": [
-          "Settings",
-          "Storage limit",
-          "Default storage limit"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Default OneDrive storage limit for all users (existing control)",
         "docs": "https://learn.microsoft.com/onedrive/set-default-storage-space",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-SPOTenant",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1092,6 +1046,12 @@
     },
     {
       "date": "2026-12-15",
+      "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-24",
       "status": "verified",
       "version": 3,
       "model": "gpt-6.1-sol"

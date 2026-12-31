@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap 583087"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=583087"
     kind: "roadmap"
+  - title: "Microsoft 365 Roadmap 583086"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=583086"
+    kind: "roadmap"
   - title: "Get started with Copilot in SharePoint"
     url: "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started"
     kind: "learn"
@@ -126,19 +129,23 @@ changes:
     note: "Corrected the date the preview PowerShell controls stopped being honoured (November 1, 2026), completed the spending-policy path, noted the get-started page's preview label and removed an unsupported reporting step."
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 96 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-31"
+    note: "Corrected the At rollout pilot check: on sites with Restricted Content Discovery, verify that Copilot in SharePoint and AI actions do not appear; added roadmap item 583086 as a source."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-31"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 95
-  unconfirmed: 1
+  claims: 102
+  confirmed: 102
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "e46319e9c4255313d84cffe198817c55"
+  attempts: 0
+  hash: "396039a81c275c636cf1ba82632f3aac"
 ---
 
 ## What's changing
@@ -212,7 +219,7 @@ Microsoft has not stated what happens on arrival in GCC High. Worldwide, the Lea
 
 ### At rollout
 
-- Test with a Copilot-licensed pilot user whether the Copilot button and site creation from prompts appear, and that restricted sites show neither.
+- Test with a Copilot-licensed pilot user whether the Copilot button and site creation from prompts appear. On sites with Restricted Content Discovery, verify that Copilot in SharePoint and AI actions do not appear.
 - Create a spending policy that selects **Advanced work in SharePoint** for a named security group only if Microsoft offers advanced work in GCC High.
 - Tell content managers that Copilot asks for approval before spending credits.
 
@@ -256,10 +263,8 @@ cost: Variable. Everyday use is included with the Microsoft 365 Copilot licence;
 impact: Medium. Copilot-licensed SharePoint users in GCC High tenants notice it, and site owners and content managers are the people most likely to use it.
 -->
 
-<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance guidance: At rollout, first bullet / applicability: Restricted sites should show neither the Copilot button nor site creation from prompts. | Found: Searched: "Restricted Content Discovery" "create sites" "AI". Read restricted-content-discovery, get-started and create-sites-with-ai. They document hiding site Copilot/AI actions and Create pages with AI, not hiding new-site creation from prompts. | Fix: Replace the first At rollout bullet with: 'Test with a Copilot-licensed pilot user whether the Copilot button and site creation from prompts appear. On sites with Restricted Content Discovery, verify that Copilot in SharePoint and AI actions do not appear.' See https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started and https://learn.microsoft.com/sharepoint/create-sites-with-ai.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Roadmap item 583086 covers the same AI in SharePoint feature for GCC. | Found: "id": 583086, "title": "Microsoft Copilot (Microsoft 365): AI in SharePoint", "clouds": ["GCC"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=583086 to sources for the GCC comparison.
+- [supported, minor] controls[1].governs; Governance controls table / applicability: Restricted Content Discovery controls discovery of site content through Copilot. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Append to the Restricted Content Discovery note: 'Microsoft documentation differs on recently accessed content: the Restricted Content Discovery guide includes recently interacted files, while the SAM licensing table describes an exception for recent interaction.' The differing table is https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license and says 'unless a user had a recent interaction'. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->
