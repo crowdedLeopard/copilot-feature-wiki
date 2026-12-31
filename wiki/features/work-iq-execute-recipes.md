@@ -108,15 +108,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-31"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 43
+  claims: 52
+  confirmed: 50
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -203,10 +205,11 @@ cost: Low. Planning and review take administrator time; recipe licensing and met
 impact: Low. Affects developers and admins building or approving agents that use Work IQ.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support / behaviour: Changing a shared recipe affects many agents. | Found: Searched: "Work IQ" recipes controls licensing default identity versioning; "Work IQ" recipe entity table API. Read the roadmap, Work IQ overview, API overview and Foundry guide; none explains how recipe updates propagate to consuming agents. | Fix: Replace 'Shared recipes mean one change affects many agents.' with 'Confirm how recipe updates affect agents that reuse them.'
+- [unsupported, major] Risk assessment: Change & support / behaviour: Changing a shared recipe affects many agents. | Found: Searched: "Work IQ" "recipes" "shared" updates versioning; "Work IQ" "recipe" table entity reference API authoring version update. Read the roadmap, Work IQ overview, API overview and Foundry guide; none explains recipe-update propagation to consuming agents. | Fix: Replace 'Shared recipes mean one change affects many agents.' with 'Confirm how recipe updates affect agents that reuse them.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist tells readers to require human approval for write actions, but no controls row represents runtime human approval. | Found: Require human approval for write actions where supported. | Controls list API enablement, app admin consent, MCP tenant policy and an undocumented recipe-specific control; app consent is not per-action human approval. | Fix: Replace 'Require human approval for write actions where supported.' with 'Confirm whether recipe write actions support human approval before expanding the pilot.'
+- [supported, minor] Governance controls: mutation default / default: The Work IQ MCP policy page says mutation operations are not allowed by default. | Found: By default, mutation operations aren't allowed for safety. | Fix: After the sentence about mutation policy, add: 'The prerelease Copilot Studio Work IQ page instead says write operations are on by default, subject to permissions and policies (https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq#work-iq-key-features).' Retain the warning not to assume a recipe default. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist tells readers to require human approval for write actions, but no controls row represents runtime human approval. | Found: Require human approval for write actions where supported. | The table lists API enablement, app admin consent, MCP tenant policy and an undocumented recipe-specific control, but no runtime human-approval control. | Fix: Replace 'Require human approval for write actions where supported.' with 'Confirm whether recipe write actions support human approval before expanding the pilot.'
 -->

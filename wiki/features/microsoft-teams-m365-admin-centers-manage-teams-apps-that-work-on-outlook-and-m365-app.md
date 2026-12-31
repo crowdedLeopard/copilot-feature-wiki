@@ -138,15 +138,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-27"
+  date: "2026-12-31"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -247,10 +249,10 @@ cost: Low. The only cost the sources show is admin time to align settings; a sep
 impact: Medium. Admins of both centres see the change first; users notice only if aligning settings changes which apps or agents are available to them in Teams, Outlook or the Microsoft 365 app.
 -->
 
-<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: publisher-set fees / cost: Publishers set the fees for individual third-party apps. | Found: Microsoft Marketplace operates on an agency model, whereby publishers set prices, Microsoft bills customers, and Microsoft pays revenue to publishers while withholding an agency fee. | Fix: Add https://learn.microsoft.com/partner-center/marketplace-offers/plans-pricing#pricing-and-availability to sources for the existing publisher-set fees statement. | Source: https://learn.microsoft.com/partner-center/marketplace-offers/plans-pricing
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed TAC availability path reaches Edit availability through the app's Users and groups tab and Availability selection. | Found: Select the Users and groups tab. Under Select to manage who this app is installed for or available to in your organization, select Availability. Select Edit availability. Select the required option from Available to menu. | Fix: Complete controls[2].ui.path and the rendered row as 'Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to > Specific users or groups', per https://learn.microsoft.com/microsoftteams/app-centric-management. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
-- [contradicted, minor] Governance guidance: Before rollout, setup-policy installation inventory / consistency: The checklist asks readers to inventory setup-policy installations without a corresponding governance control row. | Found: Checklist: 'List apps that users received through Teams app setup policies'. The controls table covers unification, app status, availability, Custom apps and MAC availability, not setup-policy installations. | Fix: Remove the Before rollout bullet 'List apps that users received through Teams app setup policies, since Microsoft's notice says those installations are not unified.' Retain the supported installation limitation in Risk assessment.
+- [supported, minor] Cost and licensing: publisher-set fees / cost: Publishers set prices for individual third-party apps. | Found: Microsoft Marketplace operates on an agency model, whereby publishers set prices, Microsoft bills customers, and Microsoft pays revenue to publishers while withholding an agency fee. | Fix: Add https://learn.microsoft.com/partner-center/marketplace-offers/plans-pricing#pricing-and-availability to sources for the existing publisher-set fees statement. | Source: https://learn.microsoft.com/partner-center/marketplace-offers/plans-pricing
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed TAC availability path reaches Edit availability through the app's Users and groups tab and Availability selection. | Found: Select the Users and groups tab. Under Select to manage who this app is installed for or available to in your organization, select Availability. Select Edit availability. Select the required option from Available to menu. | Fix: Complete controls[2].ui.path and its rendered row as 'Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to > Specific users or groups', per https://learn.microsoft.com/microsoftteams/app-centric-management. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
+- [contradicted, minor] Governance guidance: Before rollout, setup-policy installation inventory / consistency: The checklist requests a setup-policy installation inventory without a corresponding control row. | Found: Checklist: 'List apps that users received through Teams app setup policies'. The controls table covers unification, status, availability, Custom apps and MAC availability, not setup-policy installations. | Fix: Remove the Before rollout bullet 'List apps that users received through Teams app setup policies, since Microsoft's notice says those installations are not unified.' Retain the supported installation limitation in Risk assessment.
 -->

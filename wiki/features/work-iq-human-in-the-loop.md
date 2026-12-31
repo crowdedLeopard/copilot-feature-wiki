@@ -105,15 +105,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 7
 verification:
-  status: "verified"
-  date: "2026-12-23"
+  status: "verified-with-gaps"
+  date: "2026-12-31"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -207,4 +209,10 @@ No admin control for human-in-the-loop pauses in Work IQ is documented at the ti
 risk: Low. The roadmap describes a pause for a person's input or approval, which adds oversight rather than autonomy; how it is enforced and who approves are not yet documented.
 cost: Variable. Work IQ in Copilot Studio uses consumption billing in Copilot Credits; a charge specific to pauses or approvals is not yet published.
 impact: Medium. Makers who build agents and agent flows, and the people asked to respond to pauses, notice it; other users do not.
+-->
+
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters; Governance controls / default: The Work IQ in Copilot Studio documentation says write operations are on by default. | Found: [This article is prerelease documentation and is subject to change.] ... Write operations are on by default. Your organization's permissions and policies still apply. | Fix: Replace the first statement about this default with: 'The prerelease Work IQ in Copilot Studio documentation, which is subject to change, says write operations are on by default.' Retain the later comparison with the MCP policy page. Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 -->

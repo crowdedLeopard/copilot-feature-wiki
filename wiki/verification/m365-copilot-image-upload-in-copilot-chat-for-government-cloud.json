@@ -3,7 +3,7 @@
   "roadmapId": 551194,
   "title": "Microsoft 365 Copilot Chat: image upload for GCC, GCC High and DoD",
   "status": "verified-with-gaps",
-  "date": "2026-12-29",
+  "date": "2026-12-31",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing passes: its roadmap facts, licensing background and control path are supported, and targeted searches found no image-upload-specific switch or published entitlement. Minor qualifications should acknowledge Microsoft's differing guidance on app blocking and its separate warning about optional Anthropic processing outside the government cloud.",
+  "summary": "The briefing passes: its roadmap facts, admin path and baseline licensing are supported, and targeted searches confirmed the stated documentation gaps. Minor corrections should acknowledge Microsoft's differing guidance on app-blocking scope and the optional Anthropic exception to its general government-cloud boundary statements.",
   "claims": [
     {
       "n": 1,
       "where": "title; front matter: products; What's changing",
       "type": "record",
-      "claim": "This roadmap item concerns image upload in Microsoft 365 Copilot Chat for government clouds.",
+      "claim": "This roadmap item concerns image upload in Microsoft 365 Copilot Chat for Government Cloud.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Copilot (Microsoft 365): Image Upload in Copilot Chat for Government Cloud",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "where": "summary; What's changing; Why it matters; rationale: risk",
       "type": "record",
-      "claim": "Users can supply images by uploading them to Copilot.",
+      "claim": "The feature lets users upload images to Copilot.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The image upload feature in Microsoft 365 Copilot allows users to upload images",
@@ -48,12 +48,12 @@
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "where": "summary; What's changing",
       "type": "record",
       "claim": "Users can ask Copilot for insights based on uploaded images.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "allows users to upload images and seek insights from Copilot based on those images.",
+      "quote": "seek insights from Copilot based on those images",
       "severity": null,
       "fix": null
     },
@@ -61,21 +61,21 @@
       "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes bringing image upload to government clouds with parity to existing Copilot experiences.",
+      "claim": "The roadmap describes parity with existing Copilot experiences.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "We are bringing this capability to Government Cloud environments, delivering parity with existing Copilot experiences",
+      "quote": "delivering parity with existing Copilot experiences",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "What's changing",
+      "where": "What's changing; Why it matters",
       "type": "record",
       "claim": "The roadmap says the functionality operates within applicable Government Cloud boundaries.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "while ensuring the functionality operates within applicable Government Cloud boundaries.",
+      "quote": "ensuring the functionality operates within applicable Government Cloud boundaries",
       "severity": null,
       "fix": null
     },
@@ -86,7 +86,7 @@
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -114,7 +114,7 @@
     },
     {
       "n": 9,
-      "where": "front matter: clouds; title; What's changing; Scope; rationale: impact",
+      "where": "title; front matter: clouds; What's changing; Scope; rationale: impact",
       "type": "record",
       "claim": "The roadmap lists GCC, GCC High and DoD.",
       "status": "supported",
@@ -125,7 +125,7 @@
     },
     {
       "n": 10,
-      "where": "front matter: platforms; What's changing; Scope; Governance guidance",
+      "where": "front matter: platforms; What's changing; Risk assessment; Scope; Governance guidance",
       "type": "record",
       "claim": "The roadmap platforms are Android, Desktop, iOS, Mac and Web.",
       "status": "supported",
@@ -138,7 +138,7 @@
       "n": 11,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -147,9 +147,20 @@
     },
     {
       "n": 12,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-03-19T23:30:43.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-19T23:30:43\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance; Open questions",
       "type": "availability",
-      "claim": "The service description says the Microsoft Copilot app is not available as a Mac desktop app in GCC, GCCH or DoD.",
+      "claim": "The service description says the Microsoft Copilot Mac desktop app is unavailable in GCC, GCCH and DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "The Microsoft Copilot app isn't available as a Mac desktop app for GCC/GCCH/DoD cloud environments.",
@@ -157,29 +168,40 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Open questions: Mac",
-      "type": "absence",
-      "claim": "The cited sources do not clarify what the roadmap's Mac platform means given the government Mac desktop app restriction.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat image upload government GCC GCC High DoD admin disable default license'; opened the government overview and Copilot service description. The record lists Mac; the description excludes the Mac desktop app without explaining this item's Mac scope.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 14,
-      "where": "What's changing; changes: initial briefing",
+      "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn has no dedicated page for this government-cloud image-upload feature.",
+      "claim": "The sources do not explain what the Mac platform entry covers for this government image-upload item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"551194\"', 'Copilot Chat image upload government GCC GCC High DoD admin disable default license'; opened gov-overview, privacy-and-protections, copilot-overview and the service description. No dedicated page for this rollout was found.",
+      "quote": "Searched: Copilot Chat uploading images GCC government default administrator enable disable; read roadmap 551194, Copilot service description and government overview. None explains this item's Mac entry.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
+      "where": "What's changing; changes: initial briefing",
+      "type": "absence",
+      "claim": "No Microsoft Learn page specifically documenting this government-cloud image-upload feature was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Chat\" \"image upload\" government admin setting default; \"Copilot Chat\" \"image\" \"GCC\" \"upload\". Read service description, government overview, privacy, overview and admin settings; no feature-specific Learn page found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The default state of government-cloud image upload is not stated, so defaultState is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Chat\" \"image upload\" government admin setting default; Copilot Chat uploading images GCC government default administrator enable disable. Read roadmap, service description, Configure Copilot settings and Manage Copilot Chat; no upload-specific default stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "General Copilot Chat documentation describes uploading a file with the '+' button.",
@@ -190,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "General Copilot Chat documentation describes dragging and dropping a file into the chat box.",
@@ -201,21 +223,21 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 19,
       "where": "What's changing",
       "type": "absence",
-      "claim": "The cited general Copilot Chat pages describe file upload without separately describing image upload.",
+      "claim": "The cited general Copilot Chat upload guidance describes files without separately describing image uploads.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"image upload\" \"Copilot Chat\" \"default\"'; read privacy-and-protections, copilot-overview and the service description. Their upload passages discuss files, not a separate image-upload procedure.",
+      "quote": "Searched: \"Copilot Chat\" \"image upload\" government admin setting default; read Privacy and protections and Microsoft Copilot overview. Their upload guidance describes files, not a separate image-upload procedure.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 20,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "The Copilot service description lists Chat as available in GCC, GCCH and DoD.",
+      "claim": "The service description lists Chat as available in GCC, GCCH and DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "| Feature | Commercial/Worldwide | GCC | GCCH | DoD |\n| [Chat](https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-microsoft-365-copilot-chat) | Yes | Yes | Yes | Yes |",
@@ -223,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "The service description lists Copilot in the Edge sidebar as unavailable in GCC, GCCH and DoD.",
+      "claim": "The service description lists the Edge sidepane experience as unavailable in GCC, GCCH and DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "| Copilot in Edge Sidepane | Yes | Not currently available | Not currently available | Not currently available |",
@@ -234,18 +256,7 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "Microsoft has not stated whether this government-cloud image-upload feature arrives automatically or requires enablement, so its default is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat image upload government GCC GCC High DoD admin disable default license', '\"image upload\" \"Copilot Chat\" \"default\"'; read the record, gov-overview, service description, configure-copilot-admin-center and manage-copilot-chat. No feature default stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
+      "n": 22,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Microsoft's government overview says Copilot operates entirely within the customer's government cloud tenant.",
@@ -253,10 +264,10 @@
       "source": "https://learn.microsoft.com/copilot/plan/gov-overview",
       "quote": "Microsoft Copilot is available in **GCC, GCC High, and DoD**, and operates entirely within the customer's U.S. government cloud tenant.",
       "severity": "minor",
-      "fix": "After the boundary paragraph add: 'Microsoft separately warns that optional Anthropic models for non-federal GCC customers process Customer Data outside its FedRAMP-authorized U.S. Government cloud when enabled.' Cite and add https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc to sources. That page states: 'When enabled, these Anthropic AI models process Customer Data outside Microsoft’s FedRAMP-authorized U.S. Government cloud.' Do not imply that this image-upload feature uses those models."
+      "fix": "After this statement add: 'Microsoft separately warns that optional Anthropic models for non-federal GCC customers process Customer Data outside its FedRAMP-authorized U.S. Government cloud when enabled.' Cite and add https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc to sources; that page states 'When enabled, these Anthropic AI models process Customer Data outside Microsoft’s FedRAMP-authorized U.S. Government cloud.' Do not imply this image-upload feature uses those models."
     },
     {
-      "n": 22,
+      "n": 23,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Microsoft's government overview says prompts, responses and generated content stay in the government cloud.",
@@ -264,13 +275,24 @@
       "source": "https://learn.microsoft.com/copilot/plan/gov-overview",
       "quote": "Prompts, responses, and generated content stay in the government cloud.",
       "severity": "minor",
-      "fix": "Qualify the repeated boundary statement in Risk assessment with: 'Microsoft separately warns that optional Anthropic models for non-federal GCC customers process Customer Data outside its FedRAMP-authorized U.S. Government cloud when enabled.' Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc, which explicitly documents that exception. Do not infer that image upload uses those models."
+      "fix": "Qualify the repeated Risk assessment boundary statement with: 'Microsoft separately warns that optional Anthropic models for non-federal GCC customers process Customer Data outside its FedRAMP-authorized U.S. Government cloud when enabled.' Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc, which explicitly states this exception. Do not infer that image upload uses those models."
     },
     {
-      "n": 23,
+      "n": 24,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The cited government overview is general and does not mention image upload.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat uploading images GCC government default administrator enable disable. Opened and read all of gov-overview; it describes general government-cloud boundaries, with no image-upload passage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The privacy page says uploaded files are stored in the user's OneDrive for Business as part of enterprise data protection.",
+      "claim": "Microsoft's privacy page says uploaded files are stored in the user's OneDrive for Business as part of enterprise data protection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
       "quote": "Uploaded files are stored in a user's OneDrive for Business as part of enterprise data protection.",
@@ -278,43 +300,21 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Risk assessment: Data exposure; Governance guidance; Open questions: storage",
-      "type": "absence",
-      "claim": "The cited privacy page does not separately state the storage and discovery treatment of uploaded images in government clouds.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat uploaded images storage OneDrive image upload fair use limits licensing meter'; opened privacy-and-protections and gov-overview. The privacy page explicitly covers uploaded files but has no separate government-image storage or discovery statement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "The government overview is general guidance and does not mention image upload.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat image upload government GCC GCC High DoD admin disable default license'; read gov-overview in full. Its Copilot section states government-cloud boundaries generally and contains no image-upload discussion.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 26,
-      "where": "controls[1].ui and api; summary; Risk assessment; Governance controls; rationale: risk",
+      "where": "Risk assessment: Data exposure; Governance guidance; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn documents no tenant switch, in UI or automation, for image upload in Copilot Chat alone.",
+      "claim": "The privacy page does not separately state how uploaded images are stored and discovered in government tenants.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Chat image upload government GCC GCC High DoD admin disable default license', 'Copilot Chat image upload disable PowerShell Microsoft Graph integrated apps block app API'; opened configure-copilot-admin-center and manage-copilot-chat. No upload-only switch found.",
+      "quote": "Searched: Copilot Chat uploaded images stored OneDrive retention government. Read Privacy and protections and architecture-data-protection-auditing search excerpts; they describe uploaded files but do not separately address government image uploads.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[0].ui; rendered Governance controls table",
+      "where": "controls[0].ui; Governance controls: first row",
       "type": "admin-path",
-      "claim": "The Microsoft 365 admin center path is Settings > Integrated Apps > Available Apps > app > Block app.",
+      "claim": "The Block app path is Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "Select **Settings**, and then select **Integrated Apps**.\n3. Select the **Available Apps** list.\n4. Select an app from the **Available Apps** list to open the overview pane.\n5. Select **Block app**.",
@@ -323,20 +323,20 @@
     },
     {
       "n": 28,
-      "where": "controls[0].governs, scope and note; Risk assessment; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "Blocking the Copilot app is a broad tenant-wide block for all users, not a control over image upload alone.",
+      "where": "controls[0].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "The linked Integrated Apps page describes these controls as available to Global Administrators.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "You can block an app for all users in your organization to restrict them from downloading and using the app on the Microsoft Copilot application and Outlook.",
-      "severity": "minor",
-      "fix": "Keep the Block app path. Append to controls[0].note and the rendered note: 'Microsoft guidance differs: Manage Copilot Chat describes user/group scoping and includes Teams; the linked cross-application app page says Block app affects all users in the Microsoft Copilot application and Outlook, while Teams continues to honor Teams admin center settings.' Cite and add https://learn.microsoft.com/copilot/manage/manage-copilot-chat to sources; its Block users section says the control can be scoped to specific users or groups and blocks Copilot in Teams."
+      "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 29,
       "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "The Integrated Apps page says CoPilot app settings apply to both Microsoft Copilot and Copilot Chat.",
+      "claim": "The Integrated Apps CoPilot app settings apply to both Microsoft Copilot and Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "On the Integrated Apps page, the **CoPilot** app settings apply to both **Microsoft Copilot** and the **Copilot Chat** apps. Any changes made to this app from the integrated apps portal apply to both.",
@@ -345,20 +345,42 @@
     },
     {
       "n": 30,
-      "where": "controls[0].note; Scope; Governance controls",
-      "type": "role",
-      "claim": "The cited Integrated Apps page describes these controls as available to Global Administrators.",
+      "where": "controls[0].governs, scope, note; Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Blocking the Copilot app is a broad tenant-wide block for all users, rather than a control over image upload alone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
+      "quote": "You can block an app for all users in your organization to restrict them from downloading and using the app on the Microsoft Copilot application and Outlook.",
+      "severity": "minor",
+      "fix": "Keep the Block app path. Append to controls[0].note and the rendered note: 'Microsoft guidance differs: Manage Copilot Chat describes user/group scoping and includes Teams; the linked cross-application app page says Block app affects all users in the Microsoft Copilot application and Outlook, while Teams continues to honor Teams admin center settings.' Cite and add https://learn.microsoft.com/copilot/manage/manage-copilot-chat to sources; its Block users section says 'a tenant-wide control that you can scope to specific users or groups' and says it blocks Copilot in Teams."
+    },
+    {
+      "n": 31,
+      "where": "controls[0].api; Governance controls: first row, API and automation",
+      "type": "absence",
+      "claim": "No API or command equivalent for this Copilot app Integrated Apps block was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"Block app\" \"Graph\" integrated apps; \"graph\" \"integratedApps\" \"block\" \"Copilot\". Read Integrated Apps and Manage Copilot Chat; Graph results concern package blocking or open-file policies, not this Copilot app control.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
+      "where": "controls[1].ui and api; summary; Risk assessment; Governance controls; rationale: risk; Open questions",
+      "type": "absence",
+      "claim": "No standalone image-upload admin UI or automation switch for Copilot Chat was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Chat\" \"image upload\" government admin setting default; \"Copilot Chat\" disable image uploads PowerShell Graph policy. Read Configure Copilot settings and Manage Copilot Chat; results concern image generation, Studio uploads or content filtering, not this switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Risk assessment: Security & identity; Scope",
       "type": "role",
-      "claim": "Microsoft's Copilot configuration page says to use an appropriate admin role such as AI Administrator to manage Copilot settings.",
+      "claim": "Managing Copilot settings in the Microsoft 365 admin center requires an appropriate admin role such as AI Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
       "quote": "To manage Copilot settings in the Microsoft 365 admin center, use an appropriate admin role, such as **AI Administrator**.",
@@ -366,10 +388,21 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 34,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The separate Copilot image generation setting is documented as controlling image-generation experiences, not image upload.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "| **Copilot image generation** | Allow or prevent supported image-generation experiences. | **Copilot** > **Settings** > **Copilot actions** > **Copilot image generation**. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap describes user uploads and requests for insights without describing autonomous actions.",
+      "claim": "The roadmap describes a user uploading an image and asking for insights, without describing autonomous actions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The image upload feature in Microsoft 365 Copilot allows users to upload images and seek insights from Copilot based on those images.",
@@ -377,7 +410,18 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 36,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot Chat (Basic) is the baseline experience included with eligible Microsoft 365 licenses, supporting the included licensing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "**Copilot Chat (Basic)** is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "front matter: licensing.notes; Risk assessment: Change & support; Cost and licensing",
       "type": "licensing",
       "claim": "The Copilot overview says some Copilot Chat features are subject to fair use limits.",
@@ -388,32 +432,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risk assessment: Change & support; Open questions: limits",
-      "type": "absence",
-      "claim": "Microsoft has not specifically stated whether government-cloud image upload is subject to those fair use limits.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat uploaded images storage OneDrive image upload fair use limits licensing meter'; opened copilot-overview and Limits for features in Microsoft Copilot Chat. The limits page names image generation, not image upload or its government-cloud treatment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The included licensing model reflects the overview's statement that Copilot Chat (Basic) is included with eligible Microsoft 365 licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "**Copilot Chat (Basic)** is the standalone baseline experience included with eligible Microsoft 365 licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
+      "n": 38,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The overview says the Microsoft 365 Copilot add-on license provides the full Copilot experience in Word, Excel, PowerPoint and OneNote.",
+      "claim": "The overview says the Microsoft 365 Copilot add-on license gives the full Copilot experience in Word, Excel, PowerPoint and OneNote.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "You **have** the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
@@ -421,21 +443,21 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 39,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The service description says Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "claim": "The service description calls Microsoft 365 Copilot an add-on plan with specific licensing prerequisites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Microsoft 365 Copilot is an add-on plan with [specific licensing prerequisites](https://www.microsoft.com/licensing/terms/productoffering/Microsoft365/EAEAS#clause-2213-h3-1).",
+      "quote": "Microsoft 365 Copilot is an add-on plan with [specific licensing prerequisites]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 40,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "The Copilot overview is general product guidance rather than a government-cloud-specific page.",
+      "claim": "The Copilot overview is general product guidance rather than government-cloud-specific licensing guidance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "For more information about US government cloud, see [Understand Microsoft US government cloud environments for Microsoft 365 and Microsoft Copilot](gov-overview).",
@@ -443,74 +465,52 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a license specific to this image-upload feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat government image upload licensing price meter default Integrated Apps GCC High DoD'; read copilot-overview, the service description and Copilot license-options search excerpts. No entitlement specific to image upload was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a meter specific to this image-upload feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Chat uploaded images storage OneDrive image upload fair use limits licensing meter', 'Copilot Chat government image upload licensing price meter default Integrated Apps GCC High DoD'; read copilot-overview and the service description. No upload-specific meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 41,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "The supplied roadmap record names neither an image-upload license nor an image-upload meter.",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No license requirement specific to government-cloud image upload is published in the sources found.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "The image upload feature in Microsoft 365 Copilot allows users to upload images and seek insights from Copilot based on those images.",
+      "source": null,
+      "quote": "Searched: \"Copilot Chat\" \"image upload\" license meter limits storage; Copilot Chat image uploads fair use limits GCC government licensing. Read Copilot overview, service description and roadmap; none names an image-upload-specific license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Governance controls",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "The cited Integrated Apps page does not say whether its portal behaves identically in every government cloud.",
+      "claim": "No meter specific to this image-upload feature is published in the sources found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Chat government image upload licensing price meter default Integrated Apps GCC High DoD'; opened teams-apps-work-on-outlook-and-m365 and manage-copilot-chat. The cited cross-application app page does not specify portal behavior per government cloud.",
+      "quote": "Searched: \"Copilot Chat\" \"image upload\" license meter limits storage; Copilot Chat image uploads fair use limits GCC government licensing. Read Copilot overview, service description and roadmap; no image-upload-specific meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The separate Copilot image generation setting is documented as allowing or preventing image-generation experiences, not as an image-upload switch.",
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Whether government-cloud image upload is subject to Copilot Chat fair use limits is not stated in the documentation found.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-      "quote": "| **Copilot image generation** | Allow or prevent supported image-generation experiences. | **Copilot** > **Settings** > **Copilot actions** > **Copilot image generation**. |",
+      "source": null,
+      "quote": "Searched: Copilot Chat image uploads fair use limits GCC government licensing; \"Copilot Chat\" \"fair use\" \"images\". Read overview and November 2026 announcements search excerpts; the latter addresses commercial tenants, not government image upload.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "controls[0].api; rendered Governance controls table",
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "No equivalent automation for the Integrated Apps Copilot app Block app control was found.",
+      "claim": "The cited Integrated Apps page does not state whether the portal behaves identically in every government cloud.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Integrated apps\" \"block\" \"Graph\" Copilot API PowerShell'; opened teams-apps-work-on-outlook-and-m365 and manage-copilot-chat; read Graph search results. Package blocking and Entra credential policies did not document this app's Block app control.",
+      "quote": "Searched: Copilot Chat uploading images GCC government default administrator enable disable; read Apps for Microsoft 365 that work across application hosts and Manage Copilot Chat. Neither promises identical portal behavior across GCC, GCC High and DoD.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-29T11:43:06.898Z",
+    "at": "2026-12-31T05:22:05.180Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -602,6 +602,12 @@
     },
     {
       "date": "2026-12-22",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-29",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

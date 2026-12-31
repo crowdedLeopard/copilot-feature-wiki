@@ -40,6 +40,12 @@ sources:
   - title: "Audit logs for Copilot and AI applications"
     url: "https://learn.microsoft.com/purview/audit-copilot"
     kind: "learn"
+  - title: "Unified agent and app availability management across Microsoft 365 and Teams Admin Centers"
+    url: "https://learn.microsoft.com/microsoftteams/uam-tac-mac"
+    kind: "learn"
+  - title: "Update-M365TeamsApp"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps"
+    kind: "learn"
   - title: "Whether Copilot may use files and emails with chosen sensitivity labels in its responses (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
     kind: "learn"
@@ -60,7 +66,10 @@ controls:
       surface: "Microsoft 365 admin center"
       path: "Settings > Integrated Apps > Available Apps > app > Block app"
       docs: "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365"
-    api: null
+    api:
+      kind: "powershell"
+      call: "Update-M365TeamsApp -Id <TeamsAppId> -IsBlocked <$true | $false>"
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps"
     note: "Global Administrator. Blocks Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web, licensed users included. Effect on the search entry point alone not stated."
   - governs: "Which users or groups can install and use the Copilot app in Outlook"
     scope: "group"
@@ -68,7 +77,10 @@ controls:
       surface: "Microsoft 365 admin center"
       path: "Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install"
       docs: "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365"
-    api: null
+    api:
+      kind: "powershell"
+      call: "Update-M365TeamsApp -Id <TeamsAppId> -AppAssignmentType UsersAndGroups -OperationType Add -Groups <groupIds>"
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps"
     note: "Global Administrator. Does not affect admin-deployed apps. Microsoft suggests a group of licensed users to keep the app from unlicensed users."
   - governs: "Whether Copilot may use files and emails with chosen sensitivity labels in its responses"
     scope: "tenant"
@@ -94,7 +106,7 @@ controls:
     note: "Logged under Audit (Standard). AppHost values include Outlook and OutlookSidepane; which one this feature's summaries carry is not stated."
 confidence: "low"
 created: "2026-12-12"
-updated: "2026-12-22"
+updated: "2026-12-31"
 roadmapModified: "2025-10-07T23:00:08"
 changes:
   - date: "2026-12-12"
@@ -111,19 +123,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-31"
+    note: "Added the documented PowerShell cmdlet Update-M365TeamsApp for blocking the Copilot app and for assigning it to groups, and noted that it syncs with Integrated Apps after unified app management."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-31"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 67
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "69f403ecec4328a5ccc8883140457de9"
+  contradicted: 0
+  attempts: 0
+  hash: "907d6ec2bcc8e7293946b7253affc3ec"
 ---
 
 ## What's changing
@@ -196,14 +212,15 @@ Microsoft has not stated what happens on arrival or whether an administrator has
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Copilot entry point after an Outlook search is shown, as a setting of its own</strong><br><small>Tenant</small><br><small class="controls__note">No setting for this entry point is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether anyone in the organisation can use the Copilot app, which provides Copilot Chat in Outlook</strong><br><small>Tenant</small><br><small class="controls__note">Global Administrator. Blocks Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web, licensed users included. Effect on the search entry point alone not stated.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Block app <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users or groups can install and use the Copilot app in Outlook</strong><br><small>Group</small><br><small class="controls__note">Global Administrator. Does not affect admin-deployed apps. Microsoft suggests a group of licensed users to keep the app from unlicensed users.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Users › Specific users/group in the organization can install <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether anyone in the organisation can use the Copilot app, which provides Copilot Chat in Outlook</strong><br><small>Tenant</small><br><small class="controls__note">Global Administrator. Blocks Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web, licensed users included. Effect on the search entry point alone not stated.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Block app <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;TeamsAppId&gt; -IsBlocked &lt;$true | $false&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users or groups can install and use the Copilot app in Outlook</strong><br><small>Group</small><br><small class="controls__note">Global Administrator. Does not affect admin-deployed apps. Microsoft suggests a group of licensed users to keep the app from unlicensed users.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Users › Specific users/group in the organization can install <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;TeamsAppId&gt; -AppAssignmentType UsersAndGroups -OperationType Add -Groups &lt;groupIds&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Copilot may use files and emails with chosen sensitivity labels in its responses</strong><br><small>Tenant</small><br><small class="controls__note">This path selects the policy location. Add a rule with Content contains &gt; Sensitivity labels and set Prevent Copilot and Cowork from processing content. Requires E5 in the tenant. Applies to Microsoft 365 Copilot, Copilot Chat and Cowork.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Audit search for Copilot interactions, Outlook included</strong><br><small>Tenant</small><br><small class="controls__note">Logged under Audit (Standard). AppHost values include Outlook and OutlookSidepane; which one this feature's summaries carry is not stated.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Activities – operation names <a href="https://learn.microsoft.com/purview/audit-copilot" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;ExDateTime&gt; -EndDate &lt;ExDateTime&gt; -Operations CopilotInteraction</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 - No separate switch for the Outlook search entry point is documented. The app rows govern Copilot Chat availability; the DLP rule applies to Microsoft 365 Copilot, Copilot Chat and Cowork, and the audit row covers Copilot interactions.
+- The PowerShell side of the two app rows is the Teams cmdlet Update-M365TeamsApp, which updates an app's state and availability. Teams app-state and app-availability changes synchronise with Integrated Apps after the tenant moves to [unified agent and app management](https://learn.microsoft.com/microsoftteams/uam-tac-mac). The reference describes -IsBlocked only as "The state of the app in the tenant" and its examples describe $true inconsistently, so test the value on a pilot before scripting a block.
 - The Integrated Apps controls are available only to Global Admins. On the Integrated Apps page, the CoPilot app settings apply to both the Microsoft Copilot and Copilot Chat apps. The availability setting does not affect apps an admin has deployed, so a user with an admin deployment keeps the app whatever the availability setting says.
 - The DLP location also offers an **Email is received from > External users** condition, in preview, which Microsoft says applies to Microsoft 365 Copilot and Copilot Chat, including email summarisation experiences. The sensitivity-label rule covers emails sent on or after January 1, 2025.
 - Copilot interactions are logged as part of Audit (Standard) with no extra setup if auditing is enabled.
@@ -222,12 +239,8 @@ cost: Low. The only cost the sources show is admin and help desk time. Which Cop
 impact: Medium. Users who search in Outlook will see a new Copilot entry point after their search; who sees it depends on a licence tier Microsoft has not published.
 -->
 
-<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api; Governance controls / absence: Automation for the app's blocked state is not documented. | Found: This cmdlet updates app state and app available values for the Microsoft Teams app. ... -IsBlocked ... The state of the app in the tenant. | Fix: Replace this null side with powershell call 'Update-M365TeamsApp -Id <TeamsAppId> -IsBlocked <$true | $false>', docs https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp?view=teams-ps. Qualify its reach: 'Teams app-state changes synchronize with Integrated Apps after migration to unified agent and app management.' Cite https://learn.microsoft.com/microsoftteams/uam-tac-mac. Keep the Boolean as a placeholder: the reference's examples inconsistently describe $true as unblocking, so do not prescribe a literal value. | Source: https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp?view=teams-ps
-- [contradicted, blocker] controls[2].api; Governance controls / absence: Automation for assigning app availability to users or groups is not documented. | Found: This cmdlet allows administrators to modify app state, availability and installation status by adding or removing users and groups or changing assignment type or installation status. | Fix: Replace this null side with powershell call 'Update-M365TeamsApp -Id <TeamsAppId> -AppAssignmentType UsersAndGroups -OperationType Add -Groups <groupIds>', docs https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp?view=teams-ps. Add the qualification: 'Teams app-availability changes synchronize with Integrated Apps after migration to unified agent and app management.' Cite https://learn.microsoft.com/microsoftteams/uam-tac-mac, which documents synchronization of availability and user assignments across the two admin centers. | Source: https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp?view=teams-ps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Risk assessment: Change & support; Governance guidance: At rollout / applicability: Blocking Copilot through Integrated Apps blocks the Copilot app, Teams, Outlook and the web for all users, including licensed users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: Add this qualification to the blocking-control note and qualify the repeated prose: 'Manage Copilot Chat describes blocking across these hosts, but the general cross-application apps page says blocking affects only Outlook and the Microsoft Copilot application and leaves Teams settings unchanged.' Both pages are already cited: https://learn.microsoft.com/copilot/manage/manage-copilot-chat and https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
-- [supported, minor] controls[3].ui; Governance controls / admin-path: The printed Purview route through Data Loss Prevention, Policies and the Custom policy template reaches the Microsoft Copilot, Copilot Chat, and Copilot Cowork location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend the existing route to the documented condition and action: 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. The current route stops early at the correct policy location; its note already names the condition and action. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[1].note; Risk assessment: Change & support; Governance guidance: At rollout / applicability: Blocking Copilot through Integrated Apps blocks the Microsoft Copilot app, Teams, Outlook and web Copilot Chat for all users, including licensed users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: After the blocking-scope statement, add: 'The general cross-application app guidance says Teams continues to honor its Teams admin center settings; after unified agent and app management, app-status changes synchronize between admin centers.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365 and https://learn.microsoft.com/microsoftteams/uam-tac-mac. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 -->

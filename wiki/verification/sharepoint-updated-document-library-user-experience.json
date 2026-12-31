@@ -2,61 +2,44 @@
   "slug": "sharepoint-updated-document-library-user-experience",
   "roadmapId": 500870,
   "title": "SharePoint: redesigned document library command bar, views and filters on the web",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-31",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 2,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-31",
-    "reasons": [
-      "1 blocking finding (claim 33)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 48,
-    "confirmed": 47,
+    "claims": 49,
+    "confirmed": 49,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "Hold: the help-desk guidance incorrectly says a library's experience setting shows which experience it uses. Microsoft warns that a library can display classic even when New experience is selected, so the setting must be described as a preference rather than proof of the displayed experience. The library settings navigation also needs a minor clarification.",
+  "summary": "The briefing passes: its roadmap facts, SharePoint licensing and existing classic-experience controls are supported. It correctly distinguishes the redesign from the older modern-versus-classic setting and warns that a library's configured preference does not guarantee its displayed experience.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title; What's changing",
+      "where": "front matter: roadmapId, products",
       "type": "record",
-      "claim": "This roadmap change concerns SharePoint document libraries.",
+      "claim": "This briefing concerns SharePoint roadmap item 500870.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"title\": \"SharePoint: Updated Document Library User Experience\"",
+      "quote": "\"id\": 500870, \"title\": \"SharePoint: Updated Document Library User Experience\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: platforms; title; summary; What's changing; Scope",
+      "where": "title; summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "The roadmap lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "Microsoft describes an update aligning the document library experience more closely with OneDrive.",
+      "claim": "The updated SharePoint document library experience more closely aligns with OneDrive.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We're updating the SharePoint document library experience to more closely align with the user experience in OneDrive",
@@ -64,10 +47,21 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "summary; What's changing; Governance guidance: At rollout",
+      "n": 3,
+      "where": "summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "The roadmap says custom views are brought front and center.",
+      "claim": "The roadmap describes bringing custom views front and center.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When you’re working in a document library, we’ve brought custom views and filters front and center – just like in OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap describes bringing filters front and center.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When you’re working in a document library, we’ve brought custom views and filters front and center – just like in OneDrive.",
@@ -76,18 +70,7 @@
     },
     {
       "n": 5,
-      "where": "summary; What's changing; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "The roadmap says filters are brought front and center.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When you’re working in a document library, we’ve brought custom views and filters front and center – just like in OneDrive.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "title; summary; What's changing; Risk assessment; rationale: impact",
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; rationales",
       "type": "record",
       "claim": "The document library command bar is redesigned.",
       "status": "supported",
@@ -97,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "summary; What's changing; Risk assessment; rationale: impact",
+      "n": 6,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "The roadmap groups view customisation tools under one simplified menu.",
+      "claim": "View customisation tools are grouped under one simplified menu.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "All your view customization tools are now grouped under one simplified menu",
@@ -108,51 +91,150 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing; Governance guidance: Before rollout",
+      "n": 7,
+      "where": "What's changing; Governance guidance",
       "type": "record",
-      "claim": "The roadmap identifies conditional formatting as an operation available through the grouped view tools.",
+      "claim": "The simplified view menu provides access to conditional formatting.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "All your view customization tools are now grouped under one simplified menu, making it easy to apply conditional formatting or organize items by metadata in seconds.",
+      "quote": "All your view customization tools are now grouped under one simplified menu, making it easy to apply conditional formatting",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The simplified view menu provides access to organising items by metadata.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "making it easy to apply conditional formatting or organize items by metadata in seconds.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing; Governance guidance: Before rollout",
+      "where": "front matter: status; summary; What's changing; Why it matters; Scope",
       "type": "record",
-      "claim": "The roadmap identifies organising items by metadata as an operation available through the grouped view tools.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "All your view customization tools are now grouped under one simplified menu, making it easy to apply conditional formatting or organize items by metadata in seconds.",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing: second paragraph; rationale: risk",
+      "where": "front matter: targetDate; What's changing; Why it matters; Scope",
       "type": "record",
-      "claim": "The item describes rearranging access to library functionality rather than naming a new underlying capability.",
+      "claim": "The roadmap target is November CY2025, more than a year before the December 2026 run.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "while making it easier than ever before to access the valuable functionality unique to document libraries.",
+      "quote": "\"targetDate\": \"November CY2025\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap description names no change to stored files or new access to files.",
+      "claim": "The listed release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "We're updating the SharePoint document library experience to more closely align with the user experience in OneDrive",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
+      "where": "front matter: platforms; title; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The supplied roadmap record has no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The supplied roadmap record was modified at 2026-03-06T23:00:47.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-06T23:00:47\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap description names no new access to or changes to library files or stored metadata.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We're updating the SharePoint document library experience to more closely align with the user experience in OneDrive - while making it easier than ever before to access the valuable functionality unique to document libraries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "What's changing; Risk assessment: Security & identity; rationale: risk",
       "type": "record",
       "claim": "The roadmap description says nothing about changing permissions, sharing or sign-in.",
@@ -163,18 +245,7 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The item does not describe changing existing library metadata or granting new access to it.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "making it easy to apply conditional formatting or organize items by metadata in seconds.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
+      "n": 21,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
       "claim": "The roadmap description describes no automated or AI-driven action.",
@@ -185,128 +256,73 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: status; summary; What's changing; Why it matters; Scope",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: targetDate; What's changing; Why it matters; Scope",
-      "type": "record",
-      "claim": "The roadmap target is November CY2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"November CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "General Availability is a listed release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "Targeted Release is a listed release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing: first paragraph",
-      "type": "absence",
-      "claim": "Microsoft Learn has no dedicated documentation describing this updated library layout.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"500870\" \"document library\"; SharePoint \"updated\" \"document library\" \"command bar\" \"views\". Read modern/classic opt-out and rollout guidance; results concerned existing modern UI, Copilot views or forum discussions, not dedicated documentation of this redesign.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 22,
-      "where": "front matter: defaultState; Why it matters; Open questions; rationale: impact",
-      "type": "default",
-      "claim": "Microsoft has not stated whether every library automatically receives this particular updated layout.",
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The record describes regrouping existing view tools rather than naming a new library capability.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"updated document library\" \"experience\" rollout license default; SharePoint \"updated document library\" \"default\" \"automatically\". Read the record and modern/classic rollout guidance; its default applies to modern versus classic, not this particular redesign.",
+      "source": "roadmap record",
+      "quote": "All your view customization tools are now grouped under one simplified menu",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Why it matters; Open questions",
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft has not documented switching this redesign back to the previous modern library layout.",
+      "claim": "Microsoft Learn does not yet describe this specific updated document library experience.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint \"500870\" \"ListExperienceOptions\" \"classic\"; SharePoint updated document library experience admin center disable redesign site setting. Read modern/classic opt-out and default-experience guidance; neither documents restoring the previous modern layout.",
+      "quote": "Searched: SharePoint \"500870\" \"document library\"; SharePoint document library redesigned command bar simplified menu views filters admin center setting disable. Opened Change the default list and library experience and the modern-experience opt-out guidance; neither describes this redesign.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "controls[0]; summary; Risk assessment; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No tenant-wide or site-wide setting specifically toggling this redesigned layout is documented in the admin UI or Set-SPOTenant.",
+      "where": "front matter: defaultState; Why it matters; Open questions; rationale: impact",
+      "type": "default",
+      "claim": "Microsoft has not stated whether this updated layout is applied to every library automatically, so its default is unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint updated document library user experience 500870 default opt out admin setting Set-SPOTenant; admin center disable redesign site setting. Read opt-out/default guidance; searched Set-SPOTenant for 500870, redesign, command bar and library experience.",
+      "quote": "Searched: SharePoint updated document library experience default automatic site owner previous layout role. Read roadmap, Change the default list and library experience, and rollout search excerpt; the latter concerns modern versus classic, not this redesign's default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Scope: Roles",
+      "where": "Why it matters; Open questions; controls[1].note",
       "type": "absence",
-      "claim": "No administrator role is documented for configuring this specific redesign.",
+      "claim": "Microsoft has not documented switching from this redesign back to the previous modern layout; classic switching is a separate setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint updated document library experience admin center disable redesign site setting. Read site-permissions, modern/classic opt-out and default-experience pages; none identifies a configuration role for this particular redesign.",
+      "quote": "Searched: SharePoint updated document library experience default automatic site owner previous layout role. Opened the cited Support new/classic switching page and Learn opt-out guidance; they document modern/classic, not old/new modern layouts.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
+      "where": "controls[0]; summary; Risk assessment; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant-wide or site-wide UI or automation switch for this specific redesign is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"updated document library\" experience command bar default rollout opt out Set-SPOTenant licensing. Read Set-SPOTenant experience/template matches, Change the default list and library experience and the opt-out guidance; none documents a switch specific to this redesign.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope: Roles",
+      "type": "absence",
+      "claim": "No administrative role is named for configuring this particular redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint updated document library experience default automatic site owner previous layout role. Opened Admin center site permissions reference, Change the default list and library experience and the opt-out guidance; read roadmap. No redesign-specific configuration role was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "front matter: licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
       "claim": "Users in the organisation need an assigned licence that includes SharePoint to access SharePoint.",
@@ -317,21 +333,21 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Document libraries are listed among the features available across SharePoint-inclusive Small Business, Enterprise, Education, GCC, GCC-High, DOD and standalone plans.",
+      "claim": "Document libraries are listed among the major features across the named SharePoint-inclusive plans and standalone plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-      "quote": "the following table lists the major features available across all plans (Small Business, Enterprise, Education, GCC, GCC-High, and DOD Plans) that include SharePoint, and all SharePoint standalone plans.",
+      "quote": "Unless otherwise noted, the following table lists the major features available across all plans (Small Business, Enterprise, Education, GCC, GCC-High, and DOD Plans) that include SharePoint, and all SharePoint standalone plans.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 30,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The layout update is classified as included under the SharePoint product entitlement.",
+      "claim": "The licensing model is included under the existing SharePoint entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
       "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
@@ -339,76 +355,65 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 31,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "The roadmap and service description publish no separate licence for this updated layout.",
+      "claim": "No separate licence specific to the updated experience is published in the roadmap or service description.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint updated document library user experience licensing price meter; SharePoint service description document libraries license all plans. Read the roadmap and service description, including its feature table and licensing sections; no redesign-specific licence is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The roadmap and service description publish no separate price for this updated layout.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint updated document library user experience licensing price meter. Read the roadmap and service description; neither names a price for the layout update.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The roadmap and service description publish no separate meter for this updated layout.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint updated document library user experience licensing price meter. Read the roadmap and service description; neither names a meter for the layout update. Search results about document-processing consumption concern a different capability.",
+      "quote": "Searched: SharePoint updated document library user experience licensing price meter. Read roadmap and SharePoint service description Available plans, feature table and licensing matches; no separate redesign licence is named.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Sites with incompatible features or customisations can automatically fall back to classic.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The roadmap and SharePoint service description publish no separate price for this redesign.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/change-default-list-and-library-experience",
-      "quote": "Many sites that have features or customizations that don't work in the new experience will automatically switch back to the classic experience.",
+      "source": null,
+      "quote": "Searched: SharePoint updated document library user experience licensing price meter. Read roadmap and SharePoint service description pricing and feature passages; no redesign-specific price appears.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Change & support, second bullet",
-      "type": "behaviour",
-      "claim": "The library-level experience setting shows which experience a library uses.",
-      "status": "contradicted",
-      "source": "https://support.microsoft.com/en-us/office/switch-the-default-experience-for-lists-or-document-libraries-from-new-or-classic-66dac24b-4177-4775-bf50-3d267318caa9",
-      "quote": "Even when you select New experience, you might still see the classic experience.",
-      "severity": "blocker",
-      "fix": "Replace the sentence beginning 'When a user reports' with: 'When a user reports a library that looks different from the rest, check its configured experience preference, but do not treat that setting as proof of the displayed experience: Microsoft says classic can still appear when New experience is selected.' Cite https://support.microsoft.com/en-us/office/switch-the-default-experience-for-lists-or-document-libraries-from-new-or-classic-66dac24b-4177-4775-bf50-3d267318caa9."
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The roadmap and service description publish no separate meter for this updated experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint updated document library user experience licensing price meter. Read roadmap and service description feature and meter matches; search returned document-processing billing, not a meter for this layout redesign.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 34,
       "where": "controls[1].ui; Governance guidance: At rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "Site owners can reach the library experience configuration through List settings > Advanced settings.",
+      "claim": "The library experience control is at Settings > Library settings > More library settings > Advanced settings > List experience.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout",
-      "quote": "To control the experience at the library level, you can go to List settings > Advanced settings, and change the behavior.",
-      "severity": "minor",
-      "fix": "The cited opt-out page supports the printed labels, but Microsoft's linked support article gives the current library route differently. Use surface 'SharePoint document library (site owner)' and path 'Settings > Library settings > More library settings > Advanced settings > List experience' in controls[1].ui and the repeated guidance. Set its docs URL to, and cite, https://support.microsoft.com/en-us/office/switch-the-default-experience-for-lists-or-document-libraries-from-new-or-classic-66dac24b-4177-4775-bf50-3d267318caa9. The already-cited site-permissions page confirms site owners have full control."
+      "source": "https://support.microsoft.com/en-us/office/switch-the-default-experience-for-lists-or-document-libraries-from-new-or-classic-66dac24b-4177-4775-bf50-3d267318caa9",
+      "quote": "From a library, select Library settings, select More library settings, then select Advanced settings.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 35,
+      "where": "controls[1].ui.surface",
+      "type": "role",
+      "claim": "A SharePoint site owner has control of the site's library settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-permissions",
+      "quote": "Site owners have full control of the SharePoint site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "controls[1].api; controls[1].note; Governance controls table",
       "type": "command",
-      "claim": "The documented PnP PowerShell example assigns ListExperienceOptions the value 2 to select classic.",
+      "claim": "The documented PnP PowerShell example sets a library's classic-experience preference with $list.ListExperienceOptions = 2.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout",
       "quote": "# Set the list experience (0 = Auto, 1 = modern, 2 = classic)\n$list.ListExperienceOptions = 2\n$list.Update()\nInvoke-PnPQuery",
@@ -416,7 +421,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 37,
       "where": "controls[1].note; Governance controls table",
       "type": "command",
       "claim": "ListExperienceOptions value 0 means Auto.",
@@ -427,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 38,
       "where": "controls[1].note; Governance controls table",
       "type": "command",
       "claim": "ListExperienceOptions value 1 means modern.",
@@ -438,32 +443,32 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[1].governs; controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The existing library experience control selects modern versus classic, rather than selecting between versions of the modern layout.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout",
-      "quote": "# Set the list experience (0 = Auto, 1 = modern, 2 = classic)",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 39,
-      "where": "controls[1].note; Governance controls",
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The classic experience lacks the Filters pane.",
+      "claim": "Sites with incompatible features or customisations can automatically fall back to classic.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/change-default-list-and-library-experience",
-      "quote": "It also supports many new capabilities that are not available in the classic experience, including Power Apps and Power Automate integration, the Filters pane, and column formatting.",
+      "quote": "Many sites that have features or customizations that don't work in the new experience will automatically switch back to the classic experience.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Governance controls: second paragraph",
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The classic experience lacks column formatting.",
+      "claim": "Selecting New experience does not guarantee that the library displays the new experience.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/switch-the-default-experience-for-lists-or-document-libraries-from-new-or-classic-66dac24b-4177-4775-bf50-3d267318caa9",
+      "quote": "Even when you select New experience, you might still see the classic experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Filters pane is a new-experience capability not available in classic.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/change-default-list-and-library-experience",
       "quote": "It also supports many new capabilities that are not available in the classic experience, including Power Apps and Power Automate integration, the Filters pane, and column formatting.",
@@ -471,10 +476,21 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Governance controls: first paragraph",
+      "n": 42,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft says classic can no longer be selected as the default for all sites in the organisation.",
+      "claim": "Column formatting is a new-experience capability not available in classic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/change-default-list-and-library-experience",
+      "quote": "It also supports many new capabilities that are not available in the classic experience, including Power Apps and Power Automate integration, the Filters pane, and column formatting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "It is no longer possible to select classic as the default for all sites in the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/change-default-list-and-library-experience",
       "quote": "It's no longer possible to select the classic experience as the default for all sites in your organization.",
@@ -482,8 +498,8 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Governance controls: second paragraph",
+      "n": 44,
+      "where": "Governance controls",
       "type": "command",
       "claim": "Enable-PnPFeature -Identity E3540C7D-6BEA-403C-A224-1A12EAFEE4C4 -Scope Site opts a site collection out of modern lists and libraries.",
       "status": "supported",
@@ -493,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Governance controls: second paragraph",
+      "n": 45,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The library-level setting overrides web and site collection settings.",
+      "claim": "The library-level experience setting overrides web and site collection settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout",
       "quote": "The settings at the library level override the settings at the web or site collection level.",
@@ -504,32 +520,21 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Governance controls: second paragraph",
-      "type": "behaviour",
-      "claim": "PnP PowerShell is open source.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout",
-      "quote": "PnP PowerShell is an open-source solution with active community providing support for it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Governance controls: second paragraph",
-      "type": "behaviour",
-      "claim": "PnP PowerShell has community support.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout",
-      "quote": "PnP PowerShell is an open-source solution with active community providing support for it.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 46,
-      "where": "Governance controls: second paragraph",
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft supplies no SLA for support of this open-source tool.",
+      "claim": "PnP PowerShell is open source and supported by its community.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout",
+      "quote": "PnP PowerShell is an open-source solution with active community providing support for it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft provides no SLA for PnP PowerShell open-source tool support.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout",
       "quote": "There is no SLA for the open-source tool support from Microsoft.",
@@ -537,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Governance controls: second paragraph",
+      "n": 48,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Users can select the default experience for an individual list or library, overriding an administrator's setting.",
+      "claim": "Users can choose an individual list or library's default experience, overriding the administrator's setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/change-default-list-and-library-experience",
       "quote": "Users can select the default experience for an individual list or library, overriding what you set.",
@@ -548,21 +553,21 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Governance guidance: After rollout; Governance controls",
+      "n": 49,
+      "where": "Governance controls; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Microsoft's opt-out guidance presents opting out as needed in cases such as incompatible customisations.",
+      "claim": "Microsoft's existing opt-out guidance describes classic as an option for lists with customisations that do not work in modern.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout",
-      "quote": "Opting out of the modern experience is only needed in certain cases, as described in this article's introduction.",
+      "quote": "there are also lists which don't work as expected or miss functionality when used in modern. Often this is due to customizations on the list (e.g. JSLink) or on the list form page (e.g. multiple web parts used).",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-31T04:04:40.388Z",
+    "at": "2026-12-31T05:21:58.410Z",
     "summary": {
-      "links": 5,
+      "links": 6,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
@@ -595,6 +600,11 @@
         "url": "https://learn.microsoft.com/sharepoint/site-permissions",
         "ok": true,
         "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/en-us/office/switch-the-default-experience-for-lists-or-document-libraries-from-new-or-classic-66dac24b-4177-4775-bf50-3d267318caa9",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -602,11 +612,14 @@
         "index": 1,
         "side": "ui",
         "governs": "Whether a library opens in the new (modern) or the classic experience",
-        "docs": "https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout",
+        "docs": "https://support.microsoft.com/en-us/office/switch-the-default-experience-for-lists-or-document-libraries-from-new-or-classic-66dac24b-4177-4775-bf50-3d267318caa9",
         "reachable": true,
         "segments": [
-          "List settings",
-          "Advanced settings"
+          "Settings",
+          "Library settings",
+          "More library settings",
+          "Advanced settings",
+          "List experience"
         ],
         "missing": []
       },
@@ -639,6 +652,12 @@
       "date": "2026-12-31",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-31",
+      "status": "held",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

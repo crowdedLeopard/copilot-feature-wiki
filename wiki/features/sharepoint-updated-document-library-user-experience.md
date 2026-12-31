@@ -37,6 +37,9 @@ sources:
   - title: "Admin center site permissions reference"
     url: "https://learn.microsoft.com/sharepoint/site-permissions"
     kind: "learn"
+  - title: "Switch the default experience for lists and libraries between new or classic"
+    url: "https://support.microsoft.com/en-us/office/switch-the-default-experience-for-lists-or-document-libraries-from-new-or-classic-66dac24b-4177-4775-bf50-3d267318caa9"
+    kind: "docs"
 videos: []
 related: ["sharepoint-lists-refreshed-user-experience","onedrive-refreshed-file-browsing-and-filtering-experience-in-onedrive-web","onedrive-document-library-views-now-available-in-onedrive"]
 controls:
@@ -48,9 +51,9 @@ controls:
   - governs: "Whether a library opens in the new (modern) or the classic experience"
     scope: "other"
     ui:
-      surface: "SharePoint library settings (site owner)"
-      path: "List settings > Advanced settings"
-      docs: "https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout"
+      surface: "SharePoint document library (site owner)"
+      path: "Settings > Library settings > More library settings > Advanced settings > List experience"
+      docs: "https://support.microsoft.com/en-us/office/switch-the-default-experience-for-lists-or-document-libraries-from-new-or-classic-66dac24b-4177-4775-bf50-3d267318caa9"
     api:
       kind: "powershell"
       call: "$list.ListExperienceOptions = 2"
@@ -73,19 +76,23 @@ changes:
     note: "Corrected the impact rationale so it no longer says every library user meets the redesign, and reworded two unsupported phrases about daily use and where views and filters sit."
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-31"
+    note: "Corrected the help desk advice: a library's experience setting is a preference, not proof of what is shown, as classic can still appear when New experience is selected; updated the library settings path to Microsoft's current route."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-31"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "7b8b448610c7ea9f7ba4cbb6a0888067"
+  contradicted: 0
+  attempts: 0
+  hash: "bcff49efe31486f2da5b2daa2220ca61"
 ---
 
 ## What's changing
@@ -115,7 +122,7 @@ Microsoft has not stated whether the updated experience is applied to every libr
 
 **Change & support**
 - The redesigned command bar and the single menu for view tools move controls users rely on, so guides and help desk scripts need updating. Microsoft Learn documents no admin setting that turns the updated experience on or off at the time of writing (December 2026).
-- Some libraries are shown in the classic experience, a separate page design: Microsoft says many sites with features or customisations that do not work in the new experience switch back to classic automatically. When a user reports a library that looks different from the rest, the library-level experience setting in the controls table shows which experience it uses.
+- Some libraries are shown in the classic experience, a separate page design: Microsoft says many sites with features or customisations that do not work in the new experience switch back to classic automatically. When a user reports a library that looks different from the rest, check its configured experience preference, but do not treat that setting as proof of the displayed experience: Microsoft [says classic can still appear when New experience is selected](https://support.microsoft.com/en-us/office/switch-the-default-experience-for-lists-or-document-libraries-from-new-or-classic-66dac24b-4177-4775-bf50-3d267318caa9).
 
 ## Cost and licensing
 
@@ -140,7 +147,7 @@ The roadmap item and the service description publish no separate licence, price 
 
 ### At rollout
 - Tell users, through your usual adoption channel, that document libraries on the web now follow the OneDrive layout, with custom views and filters brought front and center, as the roadmap describes, and view tools under one menu.
-- Brief the help desk to check a library's experience setting (List settings > Advanced settings) when a user reports that a library looks different from the rest.
+- Brief the help desk to check a library's experience setting (Settings > Library settings > More library settings > Advanced settings > List experience) when a user reports that a library looks different from the rest.
 
 ### After rollout
 - Review libraries set to the classic experience and keep classic only where customisations do not work in the new experience, as Microsoft's opt-out guidance describes.
@@ -154,7 +161,7 @@ The roadmap item and the service description publish no separate licence, price 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide or site-wide switch to turn the updated document library experience on or off</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting in the SharePoint admin center or Set-SPOTenant at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether a library opens in the new (modern) or the classic experience</strong><br><small class="controls__note">Existing setting, not a control over this update. Values 0 = Auto, 1 = modern, 2 = classic, set through PnP PowerShell. Classic loses new-experience features such as the Filters pane.</small></td><td data-label="Admin UI"><strong>SharePoint library settings (site owner)</strong><br>List settings › Advanced settings <a href="https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>$list.ListExperienceOptions = 2</code> <a href="https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a library opens in the new (modern) or the classic experience</strong><br><small class="controls__note">Existing setting, not a control over this update. Values 0 = Auto, 1 = modern, 2 = classic, set through PnP PowerShell. Classic loses new-experience features such as the Filters pane.</small></td><td data-label="Admin UI"><strong>SharePoint document library (site owner)</strong><br>Settings › Library settings › More library settings › Advanced settings › List experience <a href="https://support.microsoft.com/en-us/office/switch-the-default-experience-for-lists-or-document-libraries-from-new-or-classic-66dac24b-4177-4775-bf50-3d267318caa9" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>$list.ListExperienceOptions = 2</code> <a href="https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -173,12 +180,4 @@ The second row is an existing setting, not a control over this update: it choose
 risk: Low. The roadmap item describes a change to how document libraries look and where commands sit; it describes no new data access, sharing or automated action.
 cost: Low. Document libraries are listed among SharePoint features in all plans that include SharePoint, so the only cost shown is admin and support time to update guides and answer user questions.
 impact: High. The roadmap describes a redesigned command bar and regrouped view tools for document library users on the web; Microsoft has not stated whether every library receives this layout automatically.
--->
-
-<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support, second bullet / behaviour: The library-level experience setting shows which experience a library uses. | Found: Even when you select New experience, you might still see the classic experience. | Fix: Replace the sentence beginning 'When a user reports' with: 'When a user reports a library that looks different from the rest, check its configured experience preference, but do not treat that setting as proof of the displayed experience: Microsoft says classic can still appear when New experience is selected.' Cite https://support.microsoft.com/en-us/office/switch-the-default-experience-for-lists-or-document-libraries-from-new-or-classic-66dac24b-4177-4775-bf50-3d267318caa9. | Source: https://support.microsoft.com/en-us/office/switch-the-default-experience-for-lists-or-document-libraries-from-new-or-classic-66dac24b-4177-4775-bf50-3d267318caa9
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls table / admin-path: Site owners can reach the library experience configuration through List settings > Advanced settings. | Found: To control the experience at the library level, you can go to List settings > Advanced settings, and change the behavior. | Fix: The cited opt-out page supports the printed labels, but Microsoft's linked support article gives the current library route differently. Use surface 'SharePoint document library (site owner)' and path 'Settings > Library settings > More library settings > Advanced settings > List experience' in controls[1].ui and the repeated guidance. Set its docs URL to, and cite, https://support.microsoft.com/en-us/office/switch-the-default-experience-for-lists-or-document-libraries-from-new-or-classic-66dac24b-4177-4775-bf50-3d267318caa9. The already-cited site-permissions page confirms site owners have full control. | Source: https://learn.microsoft.com/sharepoint/dev/transform/modernize-userinterface-lists-and-libraries-optout
 -->

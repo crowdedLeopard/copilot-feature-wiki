@@ -126,15 +126,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-30"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -236,8 +238,8 @@ cost: Low. Microsoft lists Outlook coaching among the in-app features of Microso
 impact: Medium. Everyone who uses Get Coaching in Outlook sees a redesigned experience: suggestions arrive in the chat pane and are applied one by one instead of all at once.
 -->
 
-<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; Why it matters; Risk assessment; rationale: impact / behaviour: Outlook coaching feedback now appears in Copilot chat instead of the previous canvas experience. | Found: Previously, Outlook users obtained coaching feedback in canvas and could only apply all suggestions at once. Now, Copilot chat offers the suggestions | Fix: Add to What's changing: "Microsoft's support article still describes selecting Coaching by Copilot and using Apply all suggestions, rather than the chat flow described in the August 11 release notes." The differing article is https://support.microsoft.com/office/email-coaching-with-copilot-in-outlook-91a3cd56-1586-4a31-85c7-2eb8cdb02405. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [supported, minor] title; summary; What's changing; Why it matters; Risk assessment; rationale: impact / behaviour: Outlook coaching feedback now appears in the Copilot chat pane instead of the previous canvas experience. | Found: Previously, Outlook users obtained coaching feedback in canvas and could only apply all suggestions at once. Now, Copilot chat offers the suggestions | Fix: Add to What's changing: "Microsoft's support article still describes selecting Coaching by Copilot and using Apply all suggestions, rather than the chat flow described in the August 11 release notes." The differing article is https://support.microsoft.com/office/email-coaching-with-copilot-in-outlook-91a3cd56-1586-4a31-85c7-2eb8cdb02405. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
 -->

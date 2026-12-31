@@ -116,15 +116,17 @@ changes:
     note: "Corrected: general availability now expected to complete by mid-January 2027 per updated MC1509799; removed the unsupported data-boundary caveat, the Cowork deploy step and the licence checklist step; cited the GCC roadmap item."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-23"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 87
+  confirmed: 87
   unconfirmed: 0
   contradicted: 0
   attempts: 0
