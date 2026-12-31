@@ -109,15 +109,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -217,8 +219,8 @@ cost: Low. The Teams service description lists Teams Apps in Teams Business and 
 impact: Medium. Users who type / in chats, channels and meeting chats where allowed apps or agents are present see their commands; people who do not use apps or agents notice little.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].governs; controls[1].governs; summary; Why it matters; Governance controls / applicability: Existing per-app allow/block and availability controls govern the apps and agents offering slash commands. | Found: This functionality lets you specify which users and groups can use each app or a copilot agent and you can control it on a per-app basis. | Fix: Add to the governance explanation and the first two control notes: 'These rows cover apps and agents managed on Manage apps. Microsoft's app management overview places built-in Teams agents on Teams apps > Built-in Teams agents, although the Channel Agent and Facilitator setup guides still describe Manage apps.' Cite https://learn.microsoft.com/microsoftteams/manage-apps#manage-built-in-teams-agents, https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams#allow-channel-agents and https://learn.microsoft.com/microsoftteams/facilitator-teams#allow-facilitator-for-meetings. Do not add a control row. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
+- [supported, minor] controls[0].governs; controls[1].governs; summary; Why it matters; Governance controls; rationale: risk / applicability: Existing per-app allow/block and availability controls govern the apps and agents offering slash commands. | Found: This functionality lets you specify which users and groups can use each app or a copilot agent and you can control it on a per-app basis. | Fix: Add to the governance explanation and the first two control notes: 'These rows cover apps and agents managed on Manage apps. Microsoft's management overview places built-in Teams agents on Teams apps > Built-in Teams agents, although the Channel Agent and Facilitator setup guides still describe Manage apps.' Cite https://learn.microsoft.com/microsoftteams/manage-apps#manage-built-in-teams-agents, https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams#allow-channel-agents and https://learn.microsoft.com/microsoftteams/facilitator-teams#allow-facilitator-for-meetings. Do not add a control row. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
 -->

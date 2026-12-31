@@ -99,10 +99,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -200,8 +202,8 @@ cost: Variable. Embedded file content needs a Microsoft 365 Copilot licence or u
 impact: Medium. Developers and makers who build declarative agents use it, and users who can access those agents see the results.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls; Governance guidance / admin-path: Agent blocking is at Microsoft 365 admin center > Agents > All agents > agent > Block. | Found: Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock. | Fix: Change the front-matter and rendered-table UI path to 'Agents > All agents > Registry > agent > Block'. The already-cited https://learn.microsoft.com/microsoft-agent-365/admin/agent-details says the Registry tab is selected automatically and the agent is selected from that list; agent-actions documents Block. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+- [supported, minor] controls[0].ui; Governance controls; Governance guidance / After rollout / admin-path: Agent blocking is at Microsoft 365 admin center > Agents > All agents > agent > Block. | Found: Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock. | Fix: Change the front-matter and rendered-table UI path to 'Agents > All agents > Registry > agent > Block'. The already-cited https://learn.microsoft.com/microsoft-agent-365/admin/agent-details says the Registry tab is selected automatically and the agent is selected from its list; agent-actions documents Block. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
 -->

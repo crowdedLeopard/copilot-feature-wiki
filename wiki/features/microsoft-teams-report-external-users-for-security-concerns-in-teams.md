@@ -49,6 +49,9 @@ sources:
   - title: "Supported Microsoft Teams resources for Tenant Configuration Management"
     url: "https://learn.microsoft.com/graph/utcm-teams-resources"
     kind: "learn"
+  - title: "Microsoft 365 Roadmap 569609: Microsoft Teams: Report a Message or an External User for Security Concern in Gov Clouds"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=569609"
+    kind: "roadmap"
   - title: "Whether users can report external users (and messages) as a security concern (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy?view=teams-ps"
     kind: "learn"
@@ -79,7 +82,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers @(\"<email or MRI>\")"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration?view=teams-ps"
-    note: "Off by default; maximum 200 users. The list takes effect only with -BlockExternalAccessUserAccess $true."
+    note: "Off by default; maximum 200 users. The list takes effect only with -BlockExternalUserAccess $true."
   - governs: "Where admins review and export reports of external users"
     scope: "tenant"
     ui:
@@ -90,7 +93,7 @@ controls:
     note: "Choose the User report category. Several fields, including the reported user ID (MRI), appear only in the CSV export."
 confidence: "high"
 created: "2026-11-29"
-updated: "2026-11-30"
+updated: "2026-12-31"
 roadmapModified: "2026-07-14T22:41:38"
 changes:
   - date: "2026-11-29"
@@ -113,19 +116,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-31"
+    note: "Corrected the parameter that turns on the admin blocked users list to -BlockExternalUserAccess, in the control note and the controls notes; added the US Government roadmap item 569609 to sources."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-31"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 54
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "3a87873b5ac22cc28c5cca14a44621fb"
+  contradicted: 0
+  attempts: 0
+  hash: "86b8d237fc72c9405d9c5ef2855eb992"
 ---
 
 ## What's changing
@@ -203,12 +210,12 @@ No meter is documented for this feature at the time of writing (November 2026). 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can report external users (and messages) as a security concern</strong><br><small>User</small><br><small class="controls__note">On by default. Global Administrator or Teams Administrator. New experience: Settings &amp; policies &gt; Custom policies for users &amp; groups &gt; Messaging &gt; policy &gt; Report a security concern.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Messaging policies › policy › Report a security concern <a href="https://learn.microsoft.com/microsoftteams/end-user-reporting-security" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingPolicy -Identity &lt;policy name&gt; -AllowSecurityEndUserReporting $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which external users are blocked from chatting with anyone in the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Off by default; maximum 200 users. The list takes effect only with -BlockExternalAccessUserAccess $true.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Block specific users from communicating with people in my organization › Block a user <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers @(&quot;&lt;email or MRI&gt;&quot;)</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which external users are blocked from chatting with anyone in the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Off by default; maximum 200 users. The list takes effect only with -BlockExternalUserAccess $true.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Block specific users from communicating with people in my organization › Block a user <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers @(&quot;&lt;email or MRI&gt;&quot;)</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Where admins review and export reports of external users</strong><br><small>Tenant</small><br><small class="controls__note">Choose the User report category. Several fields, including the reported user ID (MRI), appear only in the CSV export.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Analytics &amp; reports › Protection reports › View reports › Report › User reported security submissions › Report category › User › Date range › Run report <a href="https://learn.microsoft.com/microsoftteams/end-user-reported-security-signal" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-**Report a security concern** is one messaging policy setting for both messages and external users. In the new Teams admin center experience, messaging policies sit under **Settings & policies**. Learn's Defender-side toggle for Teams reporting does not apply here, because Defender does not yet support external-user reports. The blocked users list only takes effect when `-BlockExternalAccessUserAccess` is `$true`; the list accepts an email address or an MRI, which matches the **Reported user ID** field in the report export.
+**Report a security concern** is one messaging policy setting for both messages and external users. In the new Teams admin center experience, messaging policies sit under **Settings & policies**. Learn's Defender-side toggle for Teams reporting does not apply here, because Defender does not yet support external-user reports. The blocked users list only takes effect when `-BlockExternalUserAccess` is `$true`; the list accepts an email address or an MRI, which matches the **Reported user ID** field in the report export.
 
 ## Open questions
 
@@ -222,12 +229,4 @@ No meter is documented for this feature at the time of writing (November 2026). 
 risk: Low. Users report external contacts they are already blocking, and the reports go to a Teams admin center report and to Microsoft for threat analysis; the administrator-managed blocked users list is off by default.
 cost: Low. Each Teams user already needs a Teams licence; no separate charge or licence for reporting external users is published. The visible cost is admin time to triage reports.
 impact: Medium. Users who block an external contact see a new Report this person option, and Teams or security admins get a new queue of reports to review.
--->
-
-<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Governance controls: final paragraph / command: The blocked-users list takes effect only with -BlockExternalAccessUserAccess $true. | Found: ### -BlockExternalUserAccess Designates whether BlockedUsers list is taking effect or not. $true means BlockedUsers are blocked and can't communicate with internal users. | Fix: Replace every occurrence of -BlockExternalAccessUserAccess with -BlockExternalUserAccess in controls[1].note, its rendered table note and the final Governance controls paragraph. The corrected condition is -BlockExternalUserAccess $true, as documented at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration?view=teams-ps. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration?view=teams-ps
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Clouds / record: US Government clouds have a separate roadmap item for message and external-user security-concern reporting. | Found: "id": 569609; "title": "Microsoft Teams: Report a Message or an External User for Security Concern in Gov Clouds"; "clouds": [ "GCC", "GCC High", "DoD" ] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=569609 to sources for the statement that US Government clouds have a separate roadmap item.
 -->

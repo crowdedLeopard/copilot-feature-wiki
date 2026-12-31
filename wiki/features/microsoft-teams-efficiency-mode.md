@@ -68,15 +68,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 48 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 52 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 49 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2026-12-31"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 50
+  claims: 49
+  confirmed: 47
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -170,9 +172,9 @@ cost: Low. Teams desktop clients come with every supported Teams subscription pl
 impact: Medium. Users on hardware-constrained Windows and Mac devices get a different default configuration in Teams; users on well-specified devices are not the stated target.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The efficiency-mode performance setting reads no new data. | Found: Searched: '"Teams" "efficiency mode" criteria hardware constrained exit VDI data actions' and '"Teams" "efficiency mode"'; read roadmap, Teams client and system requirements. No passage establishes that the feature reads no new data. | Fix: Replace 'that reads no new data and takes no actions' with 'for which the roadmap describes no new data access or autonomous actions beyond applying the reduced resource configuration'.
-- [unsupported, minor] rationale: risk / behaviour: The efficiency-mode performance setting takes no actions. | Found: Searched: '"Teams" "efficiency mode" criteria hardware constrained exit VDI data actions'; read roadmap and Teams client. No passage establishes absence of actions beyond applying the reduced configuration. | Fix: Together with the preceding correction, replace 'that reads no new data and takes no actions' with 'for which the roadmap describes no new data access or autonomous actions beyond applying the reduced resource configuration'.
+- [unsupported, minor] rationale: risk / behaviour: The efficiency-mode performance setting reads no new data. | Found: Searched: '"Teams" "efficiency mode" "data access" "actions"' and '"Teams" "efficiency mode"'; read the roadmap record, Microsoft Teams client and Teams client system requirements. None establishes that the feature reads no new data. | Fix: Replace 'that reads no new data and takes no actions' with 'for which the roadmap describes no new data access or autonomous actions beyond applying the reduced resource configuration'.
+- [unsupported, minor] rationale: risk / behaviour: The efficiency-mode performance setting takes no actions. | Found: Searched: '"Teams" "efficiency mode" "data access" "actions"'; read the roadmap record, Microsoft Teams client and Teams client system requirements. They establish the automatic configuration change but no broader assurance that the feature takes no actions. | Fix: Replace 'that reads no new data and takes no actions' with 'for which the roadmap describes no new data access or autonomous actions beyond applying the reduced resource configuration'.
 -->

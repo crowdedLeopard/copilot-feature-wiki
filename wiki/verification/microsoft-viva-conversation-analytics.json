@@ -2,58 +2,41 @@
   "slug": "microsoft-viva-conversation-analytics",
   "roadmapId": 576271,
   "title": "Viva Engage: open rate, click-through rate, dwell time and video signals in conversation analytics",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-31",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-31",
-    "reasons": [
-      "1 blocking finding (claim 16)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 52,
-    "confirmed": 51,
+    "claims": 45,
+    "confirmed": 45,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "Hold: the briefing says most analytics data refreshes every 24 hours, but Microsoft's updated analytics page says every 2 hours. The rollout, licensing and documented admin path remain supported; the per-conversation description also needs its supporting Microsoft Support source cited.",
+  "summary": "The automatic rollout, analytics refresh interval, licensing description and documented admin path are supported. A small clarification should distinguish the roadmap's In development status from Microsoft's support article, which already documents open rate and click-through rate.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing: opening paragraph",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Conversation analytics is a per-post view of engagement with a conversation or announcement.",
+      "claim": "Conversation analytics is a per-conversation view of engagement with posts and announcements.",
       "status": "supported",
       "source": "https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895",
-      "quote": "Go to any conversation in Viva Engage, select More, and choose View analytics. You can also select the Seen by count that appears on all threads.",
-      "severity": "minor",
-      "fix": "Add https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895, titled 'Track engagement in Viva Engage with analytics', to sources for the per-conversation description."
-    },
-    {
-      "n": 2,
-      "where": "title; front matter: products; What's changing",
-      "type": "record",
-      "claim": "This roadmap change concerns conversation analytics in Microsoft Viva Engage.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Conversation analytics updates are coming to Microsoft Viva Engage, giving communicators richer signals to understand how audiences engage with posts and announcements.",
+      "quote": "Conversation analytics are a real-time breakdown of Viva Engage posting activity and include data from conversation starters, articles, polls, praise, and more.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "title; summary; What's changing",
       "type": "record",
       "claim": "The planned conversation analytics enhancements include open rate.",
@@ -64,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "title; summary; What's changing",
       "type": "record",
       "claim": "The planned conversation analytics enhancements include click-through rate.",
@@ -75,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "title; summary; What's changing",
       "type": "record",
       "claim": "The planned conversation analytics enhancements include dwell time.",
@@ -86,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "title; summary; What's changing",
       "type": "record",
       "claim": "The planned conversation analytics enhancements include video performance signals.",
@@ -97,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "n": 6,
+      "where": "What's changing; Why it matters; Risk assessment",
       "type": "record",
-      "claim": "Open rate reports whether employees opened a conversation.",
+      "claim": "Open rate provides information about whether employees opened a conversation.",
       "status": "supported",
       "source": "Message Center post MC1574673",
       "quote": "Open rate will provide information about whether employees opened a conversation.",
@@ -108,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "n": 7,
+      "where": "What's changing; Why it matters; Risk assessment",
       "type": "record",
-      "claim": "Click-through rate reports engagement with linked resources.",
+      "claim": "Click-through rate provides information about engagement with linked resources.",
       "status": "supported",
       "source": "Message Center post MC1574673",
       "quote": "Click-through rate will provide information about engagement with linked resources.",
@@ -119,8 +102,8 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "n": 8,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
       "claim": "Dwell time describes average time spent per post.",
       "status": "supported",
@@ -130,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "What's changing",
       "type": "record",
-      "claim": "Video performance signals describe engagement with video content.",
+      "claim": "Video performance signals provide information about engagement with video content.",
       "status": "supported",
       "source": "Message Center post MC1574673",
       "quote": "Video performance signals will provide information about engagement with video content.",
@@ -141,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "n": 10,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance",
       "type": "record",
-      "claim": "Metrics arrive in stages, with click-through rate and open rate first and dwell time and video signals following.",
+      "claim": "The metrics arrive in stages, with click-through rate and open rate expected first, followed by dwell time and video signals.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Click-through rate and open rate are expected to begin rolling out first with additional conversation analytics enhancements, including dwell time and video performance signals, expected to follow shortly after.",
@@ -152,73 +135,51 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope",
+      "n": 11,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; controls[0].note",
       "type": "default",
-      "claim": "The default state is on because the updates roll out automatically when available.",
+      "claim": "The default state is on: the updates roll out automatically without administrator action or an administrator enabling them.",
       "status": "supported",
       "source": "Message Center post MC1574673",
-      "quote": "These conversation analytics updates will roll out automatically when available.",
+      "quote": "No admin action is required. These conversation analytics updates will roll out automatically when available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Scope: Who sees it; Why it matters; rationale: impact",
+      "type": "record",
+      "claim": "The affected audience includes communicators and content creators who use conversation analytics.",
+      "status": "supported",
+      "source": "Message Center post MC1574673",
+      "quote": "Communicators and content creators who use conversation analytics in Microsoft Viva Engage",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "summary; What's changing; Why it matters; controls[0].note",
+      "where": "Why it matters; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft says no admin action is required for these updates.",
+      "claim": "Microsoft recommends informing communicators and content creators that the new metrics become available in stages.",
       "status": "supported",
       "source": "Message Center post MC1574673",
-      "quote": "No admin action is required.",
+      "quote": "We recommend informing communicators and content creators that new conversation-level engagement metrics will become available in stages.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing: analytics refresh paragraph",
-      "type": "behaviour",
-      "claim": "Conversation analytics update in near real time.",
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "Conversation and community analytics update in near real time.",
-      "severity": null,
-      "fix": null
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": "minor",
+      "fix": "Keep the roadmap status and add to What's changing: 'Although the roadmap remains In development, Microsoft's Track engagement in Viva Engage with analytics support article already documents Post open rate and Click through rate, with data available for posts created on or after Dec. 15, 2026.' Cite https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895, whose FAQ states: 'Data across CTR and Open rate is available for posts created on or after Dec. 15, 2026.'"
     },
     {
       "n": 15,
-      "where": "What's changing: analytics refresh paragraph",
-      "type": "behaviour",
-      "claim": "Community analytics update in near real time.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "Conversation and community analytics update in near real time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing: analytics refresh paragraph",
-      "type": "behaviour",
-      "claim": "Most analytics data refreshes every 24 hours.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "Most analytics data refreshes every 2 hours. Conversation and community analytics update in near real time.",
-      "severity": "blocker",
-      "fix": "Replace 'while most analytics data refreshes every 24 hours' with 'while most analytics data refreshes every 2 hours', as stated at https://learn.microsoft.com/viva/engage/analytics."
-    },
-    {
-      "n": 17,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap item has status In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is December CY2026.",
@@ -229,43 +190,43 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 16,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 17,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 18,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 19,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -273,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 20,
       "where": "summary; What's changing; Scope",
       "type": "record",
       "claim": "MC1574673 gives the Worldwide General Availability rollout as beginning in December 2026.",
@@ -284,117 +245,95 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing: rollout paragraph",
+      "n": 21,
+      "where": "What's changing",
       "type": "record",
-      "claim": "MC1574673 says dwell time is expected by the end of 2026.",
+      "claim": "MC1574673 expects dwell time and video performance signals by the end of 2026.",
       "status": "supported",
       "source": "Message Center post MC1574673",
       "quote": "Additional conversation analytics enhancements, including dwell time and video performance signals, are expected by the end of 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied notice sets no administrator act-by date.",
+      "status": "supported",
+      "source": "Message Center post MC1574673",
+      "quote": "No admin action is required. These conversation analytics updates will roll out automatically when available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Conversation analytics update in near real time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics",
+      "quote": "Conversation and community analytics update in near real time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Community analytics update in near real time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics",
+      "quote": "Conversation and community analytics update in near real time.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "What's changing: rollout paragraph",
-      "type": "record",
-      "claim": "MC1574673 says video performance signals are expected by the end of 2026.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Most analytics data refreshes every 2 hours.",
       "status": "supported",
-      "source": "Message Center post MC1574673",
-      "quote": "Additional conversation analytics enhancements, including dwell time and video performance signals, are expected by the end of 2026.",
+      "source": "https://learn.microsoft.com/viva/engage/analytics",
+      "quote": "Most analytics data refreshes every 2 hours.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "What's changing: rollout paragraph",
-      "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
+      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the new metrics expose individual reader identities.",
       "status": "supported",
-      "source": "Message Center post MC1574673",
-      "quote": "Act by: none",
+      "source": null,
+      "quote": "Searched: Viva Engage conversation analytics dwell time calculation individual readers identity permissions video performance signals. Read MC1574673, learn.microsoft.com/viva/engage/analytics and support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895; no identity breakdown specified.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Scope: Who sees it; rationale: impact",
-      "type": "record",
-      "claim": "The affected audience named by Microsoft is communicators and content creators who use conversation analytics.",
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft names no new identity, permission or connection requirement for these metrics.",
       "status": "supported",
-      "source": "Message Center post MC1574673",
-      "quote": "Communicators and content creators who use conversation analytics in Microsoft Viva Engage",
+      "source": null,
+      "quote": "Searched: Viva Engage new conversation analytics open rate dwell time employee experience new permissions autonomous actions. Read MC1574673, learn.microsoft.com/viva/engage/analytics and the cited analytics support article; no new identity, permission or connection requirement found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Why it matters; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "Microsoft recommends informing communicators and content creators that the metrics become available in stages.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The new metrics report engagement rather than perform autonomous actions.",
       "status": "supported",
       "source": "Message Center post MC1574673",
-      "quote": "We recommend informing communicators and content creators that new conversation-level engagement metrics will become available in stages.",
+      "quote": "These insights provide information about whether employees opened a conversation, spent time with the content, clicked linked resources, or engaged with video attachments.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the new metrics identify individual readers or provide a per-person breakdown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage conversation analytics open rate click-through dwell time video disable setting individual readers privacy. Read learn.microsoft.com/viva/engage/analytics and the linked Support article's Conversation analytics and FAQs; no per-person breakdown for these new metrics stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft names no new identity for these metrics.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage conversation analytics new metrics identity permissions autonomous actions. Read MC1574673, learn.microsoft.com/viva/engage/analytics and its linked Support article; no new identity requirement for these metrics stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft names no new permission for these metrics.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage conversation analytics new metrics identity permissions autonomous actions. Read MC1574673, learn.microsoft.com/viva/engage/analytics and its linked Support article; existing conversation viewer roles are described, but no new permission for these metrics is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft names no new connection for these metrics.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage conversation analytics new metrics identity permissions autonomous actions. Read MC1574673, learn.microsoft.com/viva/engage/analytics and its linked Support article; no new connection for these metrics stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The metrics report engagement rather than introducing an action-taking capability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage conversation analytics new metrics identity permissions autonomous actions. Read MC1574673, learn.microsoft.com/viva/engage/analytics and its linked Support article; these describe engagement measurements, with no autonomous action capability for these metrics.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
       "where": "Risk assessment: Change & support; rationale: risk",
       "type": "record",
       "claim": "MC1574673 identifies no compliance considerations and asks organisations to review as appropriate.",
@@ -405,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Using all Viva Engage analytics features requires Viva Engage Premium.",
+      "claim": "Access to all analytics features requires Viva Engage Premium.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics",
       "quote": "To use all analytics features, users must have Viva Engage Premium",
@@ -416,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Viva Engage Premium is bundled with Viva Suite.",
+      "claim": "Viva Engage Premium is bundled with Viva Suite and Employee Communications and Communities licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics",
       "quote": "Viva Engage Premium, which is bundled with the Viva Suite and Employee Communications and Communities (C&C) licenses.",
@@ -427,54 +366,43 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Viva Engage Premium is bundled with Employee Communications and Communities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "Viva Engage Premium, which is bundled with the Viva Suite and Employee Communications and Communities (C&C) licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
+      "n": 32,
       "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Conversation analytics is included among analytics accessible without Viva Engage Premium.",
+      "claim": "Conversation analytics is included for Engage users without requiring Viva Engage Premium.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "Users without those licenses can still access conversations, live events, and some community analytics without the Viva Suite or C&C license.",
+      "source": "https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895",
+      "quote": "All Engage users have access to conversation and community analytics.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Cost and licensing: Meter; rationale: cost",
+      "n": 33,
+      "where": "Cost and licensing: Meter",
       "type": "absence",
-      "claim": "No meter is documented specifically for these conversation analytics enhancements as of December 2026.",
+      "claim": "No meter is documented for this feature as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage conversation analytics licensing pricing meter open rate dwell time. Read learn.microsoft.com/viva/engage/analytics, setup and Microsoft Viva Engage Features service description search excerpts, plus the linked Support article; no feature-specific meter stated.",
+      "quote": "Searched: Viva Engage conversation analytics pricing billing consumption meter. Read analytics, its support article, and search excerpts for Viva Engage service descriptions and setup licensing; no feature meter found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[0].ui and api; controls[1].note; Risk assessment; Governance controls",
+      "n": 34,
+      "where": "controls[0]; controls[1].note; Risk assessment; Governance controls",
       "type": "absence",
-      "claim": "No UI or API control is documented to show or hide these new conversation metrics for tenants, groups or users.",
+      "claim": "Microsoft documents no UI or automation switch for showing or hiding the new conversation analytics metrics for the tenant, groups or users.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage conversation analytics disable open rate dwell time PowerShell Exchange VivaModuleFeaturePolicy Graph beta. Read analytics, feature-access-management, Graph engagement-api-overview and Exchange policy search excerpts; none documents a switch for these metrics.",
+      "quote": "Searched: Viva Engage conversation analytics disable open rate click through settings Graph beta PowerShell. Opened /viva/engage/analytics, /viva/feature-access-management, /graph/api/resources/engagement-api-overview and the analytics support article; no switch for these metrics found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
+      "n": 35,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls",
       "type": "admin-path",
-      "claim": "The Viva Engage admin center path Setup & configuration > Manage analytics reaches the page for Answers advanced metrics and campaign top content creator settings.",
+      "claim": "Viva Engage admin center > Setup & configuration > Manage analytics is the documented route to the page managing Answers advanced metrics and campaign top content creators.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics",
       "quote": "Select the Setup & configuration tab, and select Manage analytics.",
@@ -482,21 +410,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[1].api; Governance controls table",
+      "n": 36,
+      "where": "controls[1].api",
       "type": "absence",
       "claim": "No automation operation is documented for the Answers advanced metrics and campaign top content creator settings.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage analytics Manage analytics Answers time saved people helped top content creator PowerShell Microsoft Graph API settings. Read analytics, feature-access-management, Graph engagement-api-overview and Exchange policy excerpts; no operation for these settings found.",
+      "quote": "Searched: Viva Engage Manage analytics Answers advanced metrics top content creator PowerShell Microsoft Graph disable. Read analytics, feature-access-management, Graph engagement-api-overview and the manage-access-policies search excerpt; no operation for these two settings found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 37,
       "where": "controls[1].note; Governance controls",
       "type": "role",
-      "claim": "Holders of Network admin roles manage analytics features in Manage analytics.",
+      "claim": "Holders of Network admin roles manage analytics through Manage analytics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics",
       "quote": "Holders of Network admin roles activate analytics features from the Manage analytics interface of the Viva Engage admin center.",
@@ -504,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 38,
       "where": "controls[1].governs and note; Governance controls",
       "type": "behaviour",
-      "claim": "Manage analytics provides enable or disable settings for Answers advanced metrics such as time saved and people helped.",
+      "claim": "Manage analytics enables or disables Answers advanced metrics such as time saved and people helped.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics",
       "quote": "Open Viva Engage admin center > Manage analytics to enable or disable advanced metrics such as time saved and people helped.",
@@ -515,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 39,
       "where": "controls[1].governs and note; Governance controls",
       "type": "behaviour",
-      "claim": "Manage analytics provides an organisation-wide enable or disable setting for campaign top content creators.",
+      "claim": "Manage analytics enables or disables the top content creator feature for campaign analytics across the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics",
       "quote": "Use the Manage analytics interface to enable or disable the top content creator feature for the organization.",
@@ -526,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Governance controls: final paragraph",
-      "type": "admin-path",
-      "claim": "The analytics documentation directs administrators from Manage analytics to Feature access management for AI-related features.",
+      "n": 40,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The analytics page documents access to AI-related feature settings through Feature access management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics",
       "quote": "Activate AI-related features from the Analytics settings page > Feature access management. AI features include sentiment analysis and theme extraction in Microsoft 365.",
@@ -537,21 +465,21 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Governance controls: feature access management paragraph",
+      "n": 41,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The Viva feature access management table lists AI Summarization for Viva Engage.",
+      "claim": "The feature access management table lists AI Summarization for Viva Engage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| | AI Summarization | Yes | Engage admin | Viva Engage |",
+      "quote": "|  | AI Summarization | Yes | Engage admin | Viva Engage |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Governance controls: feature access management paragraph",
+      "n": 42,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "AI Summarization supports network theme extraction.",
+      "claim": "AI Summarization supports theme extraction, conversation summarisation and sentiment analysis.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics",
       "quote": "Viva Engage uses AI Summarization to support network theme extraction, conversation summarization, and sentiment analysis.",
@@ -559,54 +487,43 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Governance controls: feature access management paragraph",
-      "type": "behaviour",
-      "claim": "AI Summarization supports conversation summarization.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "Viva Engage uses AI Summarization to support network theme extraction, conversation summarization, and sentiment analysis.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Governance controls: feature access management paragraph",
-      "type": "behaviour",
-      "claim": "AI Summarization supports sentiment analysis.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "Viva Engage uses AI Summarization to support network theme extraction, conversation summarization, and sentiment analysis.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Governance controls: feature access management paragraph",
+      "n": 43,
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "AI Summarization is not documented as a control over engagement counts such as open rate.",
+      "claim": "The documented AI Summarization control is not documented as governing engagement counts such as open rate.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage conversation analytics disable open rate dwell time PowerShell Exchange VivaModuleFeaturePolicy Graph beta. Read analytics, feature-access-management and the linked Support conversation metrics; AI controls cover themes, summaries and sentiment, not open-rate counts.",
+      "quote": "Searched: Viva Engage conversation analytics disable open rate click through settings Graph beta PowerShell. Read analytics and feature-access-management, the AI summarization search excerpt, and the support article's conversation metrics; no open-rate control through AI Summarization documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 44,
+      "where": "Governance guidance: After rollout; Open questions",
+      "type": "absence",
+      "claim": "The detailed calculation of dwell time, beyond average time spent per post, is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage conversation analytics dwell time calculation individual readers identity permissions video performance signals. Read MC1574673, the analytics Learn page and the cited support article; no detailed dwell-time calculation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "rationale: impact",
       "type": "absence",
-      "claim": "Microsoft names no change to the ordinary employee-facing experience beyond the new analytics for its viewers.",
+      "claim": "Microsoft names no change to the experience of employees being measured, apart from the analytics seen by analytics viewers.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage conversation analytics new metrics identity permissions autonomous actions. Read MC1574673, analytics and the linked Support article's Conversation analytics and FAQs; changes described are measurements and analytics displays, not a new employee posting or reading experience.",
+      "quote": "Searched: Viva Engage new conversation analytics open rate dwell time employee experience new permissions autonomous actions. Read MC1574673 and both analytics articles; the change described is to analytics, with no additional employee-facing experience specified.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-31T09:35:49.759Z",
+    "at": "2026-12-31T10:45:55.629Z",
     "summary": {
-      "links": 5,
+      "links": 6,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
@@ -627,6 +544,11 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/analytics",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895",
         "ok": true,
         "status": 200
       },
@@ -679,6 +601,12 @@
     {
       "date": "2026-12-28",
       "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-31",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

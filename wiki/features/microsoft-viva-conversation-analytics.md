@@ -31,6 +31,9 @@ sources:
   - title: "View and manage analytics in Viva Engage"
     url: "https://learn.microsoft.com/viva/engage/analytics"
     kind: "learn"
+  - title: "Track engagement in Viva Engage with analytics"
+    url: "https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895"
+    kind: "docs"
   - title: "Control access to features in Microsoft 365"
     url: "https://learn.microsoft.com/viva/feature-access-management"
     kind: "learn"
@@ -38,7 +41,7 @@ sources:
     url: "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0"
     kind: "learn"
 videos: []
-related: ["microsoft-viva-network-analytics-enhancements","viva-feature-access-management","microsoft-viva-new-post-creation-experience-in-viva-enage"]
+related: ["microsoft-viva-network-analytics-enhancements","viva-feature-access-management"]
 controls:
   - governs: "Whether the new conversation analytics metrics are shown, for the tenant, groups or users"
     scope: "tenant"
@@ -55,7 +58,7 @@ controls:
     note: "Network admin roles. Documented settings cover Answers metrics and top content creators; none is documented for conversation analytics."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-31"
 roadmapModified: "2026-10-22T22:58:40"
 changes:
   - date: "2026-12-01"
@@ -72,19 +75,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-31"
+    note: "Corrected the analytics refresh interval to every 2 hours, as the Viva Engage analytics page states; added the Viva Engage analytics support article to sources."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-31"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "3bfeec5d812306e05fea6e0864ae4dde"
+  contradicted: 0
+  attempts: 0
+  hash: "4e115316101f790f6ef9491e72ddd722"
 ---
 
 ## What's changing
@@ -93,7 +100,7 @@ Viva Engage conversation analytics, the per-post view of how people engage with 
 
 According to Microsoft's notice MC1574673, open rate shows whether employees opened a conversation, click-through rate shows engagement with linked resources, dwell time shows average time spent per post, and video performance signals show engagement with video content. The metrics arrive in stages: click-through rate and open rate first, then dwell time and video performance signals. The notice says no admin action is required and that the updates roll out automatically when available.
 
-The Viva Engage analytics page says conversation and community analytics update in near real time, while most analytics data refreshes every 24 hours.
+The Viva Engage analytics page says conversation and community analytics update in near real time, while most analytics data refreshes every 2 hours.
 
 The roadmap item is **In development**, targeted for **December CY2026** as General Availability on the web, worldwide (Standard Multi-Tenant). MC1574673 gives the rollout as "General Availability (Worldwide): Beginning in December 2026", with dwell time and video performance signals "expected by the end of 2026". The notice sets no act-by date.
 
@@ -177,10 +184,8 @@ cost: Low. The only cost shown is the time to brief communicators. The Viva Enga
 impact: Medium. Communicators and content creators who use conversation analytics see the new metrics; employees are measured but Microsoft names no change to what they see.
 -->
 
-<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: analytics refresh paragraph / behaviour: Most analytics data refreshes every 24 hours. | Found: Most analytics data refreshes every 2 hours. Conversation and community analytics update in near real time. | Fix: Replace 'while most analytics data refreshes every 24 hours' with 'while most analytics data refreshes every 2 hours', as stated at https://learn.microsoft.com/viva/engage/analytics. | Source: https://learn.microsoft.com/viva/engage/analytics
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: opening paragraph / behaviour: Conversation analytics is a per-post view of engagement with a conversation or announcement. | Found: Go to any conversation in Viva Engage, select More, and choose View analytics. You can also select the Seen by count that appears on all threads. | Fix: Add https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895, titled 'Track engagement in Viva Engage with analytics', to sources for the per-conversation description. | Source: https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895
+- [supported, minor] front matter: status; What's changing / record: The roadmap status is In development. | Found: "status": "In development" | Fix: Keep the roadmap status and add to What's changing: 'Although the roadmap remains In development, Microsoft's Track engagement in Viva Engage with analytics support article already documents Post open rate and Click through rate, with data available for posts created on or after Dec. 15, 2026.' Cite https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895, whose FAQ states: 'Data across CTR and Open rate is available for posts created on or after Dec. 15, 2026.'
 -->

@@ -4,8 +4,8 @@ title: "Teams external access: which outside organisations can your users chat, 
 slug: "external-access"
 summary: "Teams external access (federation) lets users find, chat, call and meet with people in other organisations who use Microsoft identities. Administrators use it to decide which domains are trusted or blocked, and which users may communicate externally."
 created: "2026-12-04"
-updated: "2026-12-04"
-version: 3
+updated: "2026-12-31"
+version: 4
 tags: ["external-access","teams","guest-access","tenant-allow-block-list","defender-for-office-365","powershell","cross-tenant","admin-controls"]
 covers: []
 sources:
@@ -21,11 +21,17 @@ sources:
   - title: "Set-CsExternalAccessPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csexternalaccesspolicy"
     kind: "learn"
+  - title: "Get-CsExternalAccessPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy"
+    kind: "learn"
   - title: "Set-CsTeamsExternalAccessConfiguration"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration"
     kind: "learn"
   - title: "Block domains and addresses in Microsoft Teams using the Tenant Allow/Block List"
     url: "https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure"
+    kind: "learn"
+  - title: "Reduce the attack surface for Microsoft Teams"
+    url: "https://learn.microsoft.com/defender-office-365/step-by-step-guides/reducing-attack-surface-in-microsoft-teams"
     kind: "learn"
   - title: "About administrator roles in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/microsoft-365/admin/add-users/about-admin-roles"
@@ -36,7 +42,7 @@ sources:
   - title: "Microsoft Teams service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description"
     kind: "learn"
-related: ["guest-access","meeting-policy","auditing","microsoft-teams-external-group-chat-policy-enforcements-for-max-two-orgs","microsoft-teams-external-domains-anomalies-report","microsoft-teams-simplified-controls-to-manage-external-collaboration","microsoft-teams-share-file-in-chat-with-external-users"]
+related: ["guest-access","meeting-policy","auditing","tenant-allow-block-list","microsoft-teams-external-group-chat-policy-enforcements-for-max-two-orgs","microsoft-teams-simplified-controls-to-manage-external-collaboration","microsoft-teams-share-file-in-chat-with-external-users"]
 controls:
   - governs: "Whether and with which external domains users may communicate, tenant-wide (master switch)"
     scope: "tenant"
@@ -59,7 +65,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTenantFederationConfiguration -AllowedDomainsAsAList <List>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration"
-    note: "Every domain not on the list is blocked."
+    note: "Every domain not on the list is blocked. Microsoft's Reduce the attack surface for Microsoft Teams guide calls the allow-list button Allow domains rather than Add external domains."
   - governs: "Which external domains the whole tenant blocks (block list)"
     scope: "tenant"
     ui:
@@ -124,7 +130,7 @@ controls:
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration"
     note: "Off by default; up to 200 users. Blocked users are removed from existing chats."
 confidence: "high"
-dependents: 5
+dependents: 10
 changes:
   - date: "2026-12-04"
     note: "New concept page explaining Teams external access: organisation settings, external access policies, domain lists, blocked users and their controls."
@@ -146,18 +152,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-31"
+    note: "Corrected: removed the claim that two Microsoft pages disagree on the Global policy default (the Set-CsExternalAccessPolicy reference now also gives EnableFederationAccess a default of True) and its open question; noted the Allow domains button label; added two sources."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-31"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 86
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "f241abde4d14cbd13750b87e39dc336f"
+  contradicted: 0
+  attempts: 0
+  hash: "6aaaab24894d518a4d812359fb4d6fbb"
 ---
 
 ## What it is
@@ -195,7 +205,6 @@ The Teams admin page lists Microsoft Defender for Office 365 Plan 1 or Plan 2 as
 - **Group chats check only the initiator by default.** With `EnableMutualFederationForChatParticipants` at its default of False, only the chat's initiator and the person being added need a mutual federation relationship, so your users can sit in group chats with external participants their own settings would not permit. When True, participants who lose a required mutual relationship are removed from active group chats, except that this setting never removes the chat initiator.
 - **Policy domain lists do nothing while the master switch is off.** Granular domain controls in policies do not work when `AllowFederatedUsers` is False.
 - **Documented limits.** The tenant block list supports up to 4,000 domains; each policy allow or block list is limited to 100 domains; the blocked users list takes up to 200 users.
-- **Two Microsoft pages disagree on the policy default.** The Teams admin page says user policies are on by default; the `Set-CsExternalAccessPolicy` reference says the global policy does not allow federated communication by default. Check the actual value rather than assume either.
 - **Cloud and Skype limits.** Chats and meetings with unmanaged Teams accounts are not available in GCC, GCC High, DoD or private cloud environments, and Skype consumer interoperability with Teams has not been supported since 5 May 2025.
 
 ## Governance controls
@@ -206,7 +215,7 @@ The Teams admin page lists Microsoft Defender for Office 365 Plan 1 or Plan 2 as
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether and with which external domains users may communicate, tenant-wide (master switch)</strong><br><small>Tenant</small><br><small class="controls__note">False overrides every domain list and external access policy.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -AllowFederatedUsers $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which external domains the whole tenant may communicate with (allow list)</strong><br><small>Tenant</small><br><small class="controls__note">Every domain not on the list is blocked.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations › Allow only specific external domains › Add external domains <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -AllowedDomainsAsAList &lt;List&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which external domains the whole tenant may communicate with (allow list)</strong><br><small>Tenant</small><br><small class="controls__note">Every domain not on the list is blocked. Microsoft's Reduce the attack surface for Microsoft Teams guide calls the allow-list button Allow domains rather than Add external domains.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations › Allow only specific external domains › Add external domains <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -AllowedDomainsAsAList &lt;List&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which external domains the whole tenant blocks (block list)</strong><br><small>Tenant</small><br><small class="controls__note">Up to 4,000 domains. Subdomains are not blocked unless BlockAllSubdomains is True.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations › Block only specific external domains › Block external domains <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -BlockedDomains &lt;List&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether subdomains of blocked domains are blocked too</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft's admin page directs administrators to PowerShell for this setting.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -BlockAllSubdomains $True</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can communicate with Teams accounts not managed by an organisation</strong><br><small>Tenant</small><br><small class="controls__note">-AllowTeamsConsumerInbound decides whether those accounts can start conversations. Not available in GCC, GCC High, DoD or private clouds.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › People in my organization can communicate with unmanaged Teams accounts <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -AllowTeamsConsumer $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -231,15 +240,11 @@ Changes made by a Teams admin through the admin centre or PowerShell are logged 
 
 ## Open questions
 
-- Which default should administrators rely on for the Global external access policy, given that the Teams admin page and the `Set-CsExternalAccessPolicy` reference describe it differently?
 - When does the Defender portal option for managing Teams blocked domains leave public preview, and does its licensing prerequisite change?
 - Does the External collaboration section in the Teams admin center replace the Users > External access path for these settings?
 
-<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risks and limits: Two Microsoft pages disagree on the policy default; Open questions: first bullet / default: The Set-CsExternalAccessPolicy reference says the Global policy does not allow federated communication by default, contradicting the Teams admin article. | Found: The default value is True. | Fix: Remove the entire Risks and limits bullet beginning "Two Microsoft pages disagree on the policy default" and the Open questions bullet beginning "Which default should administrators rely on for the Global external access policy". The current Set-CsExternalAccessPolicy reference states that EnableFederationAccess defaults to True, agreeing with the Teams admin article: https://learn.microsoft.com/powershell/module/microsoftteams/set-csexternalaccesspolicy#-enablefederationaccess. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csexternalaccesspolicy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: allow-list row / admin-path: The tenant allow-list path ends with Allow only specific external domains > Add external domains. | Found: Next to **Teams and Skype for Business users in external organizations**, choose **Allow only specific external domains**. 3. Select **Add external domains**. | Fix: Keep the cited path. Add the note: "Microsoft's Reduce the attack surface for Microsoft Teams guide calls the allow-list button Allow domains rather than Add external domains." The conflicting guide is https://learn.microsoft.com/defender-office-365/step-by-step-guides/reducing-attack-surface-in-microsoft-teams#limit-domains-for-external-access, which says "Enter any external domains users should be able to communicate with by selecting Allow domains". | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
-- [supported, minor] What to check: Get-CsExternalAccessPolicy; sources / command: Get-CsExternalAccessPolicy lists Global and custom external access policies and exposes EnableFederationAccess for inspection. | Found: Calling the Get-CsExternalAccessPolicy cmdlet without any additional parameters always returns the complete collection of external access policies. Get-CsExternalAccessPolicy | Where-Object {$_.EnableFederationAccess -eq $True} | Fix: Add the Microsoft pages relied on but absent from sources: https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy for policy inspection, and https://learn.microsoft.com/defender-office-365/step-by-step-guides/reducing-attack-surface-in-microsoft-teams for the differing Allow domains button label. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/get-csexternalaccesspolicy
+- [supported, minor] Risks and limits: Cloud and Skype limits / date: Skype consumer interoperability with Teams has not been supported since 5 May 2025. | Found: Starting May 5, 2025, Skype Consumer Interoperability with Teams is no longer supported and the parameter AllowPublicUsers can no longer be used. | Fix: After the retirement sentence, add: "The Teams admin article still describes configuring chat and calls with Skype users, whereas the Set-CsTenantFederationConfiguration reference states that support ended on 5 May 2025." Both sources are already cited: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat and https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration
 -->
