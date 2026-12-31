@@ -138,14 +138,16 @@ changes:
     note: "Corrected: government clouds support Standard and Deferred release, configurable there from February 2027, while Frontier remains unavailable; environment channel path now includes the Release channel heading."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 105 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-31"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 103
-  confirmed: 103
+  claims: 105
+  confirmed: 105
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -237,8 +239,8 @@ The cost to plan for is staff time. On the Monthly channel, Microsoft says each 
 - Which setting definition unique name identifies App channel in this environment?
 - Why do the Organization and UserSettings tables number the channels differently, and which values does each update accept?
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / licensing: Every user running a model-driven app needs a license providing Power Apps premium use rights. | Found: Every user who runs a model-driven app needs a license that provides Power Apps premium use rights. | Fix: Replace the licensing sentence with: 'The Power Apps licensing FAQs state that every user running a model-driven app needs a licence providing Power Apps premium use rights. Microsoft's app-sharing guide separately says users assigned the Environment Maker security role do not require licences to use model-driven apps; the pages disagree on that exception.' Cite and add https://learn.microsoft.com/power-apps/maker/model-driven-apps/share-model-driven-app to sources alongside the existing FAQ citation. | Source: https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq
+- [supported, minor] Cost and licensing / licensing: Every user running a model-driven app needs a licence providing Power Apps premium use rights. | Found: Every user who runs a model-driven app needs a license that provides Power Apps premium use rights. | Fix: Replace the licensing sentence with: 'The Power Apps licensing FAQs state that every user running a model-driven app needs a licence providing Power Apps premium use rights. Microsoft's app-sharing guide separately says users assigned the Environment Maker security role do not require licences to use model-driven apps; the pages disagree on that exception.' Cite and add https://learn.microsoft.com/power-apps/maker/model-driven-apps/share-model-driven-app to sources alongside the existing FAQ citation. | Source: https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq
 -->

@@ -134,15 +134,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 122 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 109 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-31"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 109
-  confirmed: 109
+  claims: 110
+  confirmed: 110
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -251,8 +253,8 @@ cost: Variable. The setup page says the agent uses Copilot Studio credits, and o
 impact: Medium. Dispatchers who run optimisations and the technicians whose bookings change notice it; other Field Service users are unaffected until an administrator enables it.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support / behaviour: Multiday requirements are supported with Field Service 8.8.152.24 and Universal Resource Scheduling 3.12.4005.55 or newer, subject to the stated dependency restriction. | Found: Some capabilities, such as multiday requirements, Generic and Equipment resources, the newest objectives and built-in goals, and Update priority values, require Field Service version 8.8.152.24 or newer and Universal Resource Scheduling version 3.12.4005.55 or newer. | Fix: After the version-qualified support sentence, add: "The general scheduling comparison still lists multiday requirements as unsupported, while the agent-specific setup and limits pages document support on these newer versions." Cite https://learn.microsoft.com/dynamics365/field-service/universal-resource-scheduling-for-field-service#choose-a-scheduling-option, whose Scheduling Operations Agent row says "it doesn't support pools, requirement groups, or multiday requirements". | Source: https://learn.microsoft.com/dynamics365/field-service/soa-setup
+- [supported, minor] Risk assessment: Change & support / behaviour: Multiday requirements are supported on Field Service 8.8.152.24 and Universal Resource Scheduling 3.12.4005.55 or newer, subject to the dependency restriction stated in the briefing. | Found: Some capabilities, such as multiday requirements, Generic and Equipment resources, the newest objectives and built-in goals, and Update priority values, require Field Service version 8.8.152.24 or newer and Universal Resource Scheduling version 3.12.4005.55 or newer. | Fix: After the version-qualified support sentence, add: "The general scheduling comparison still lists multiday requirements as unsupported, while the agent-specific setup and limits pages document support on these newer versions." Cite https://learn.microsoft.com/dynamics365/field-service/universal-resource-scheduling-for-field-service#choose-a-scheduling-option, whose Scheduling Operations Agent row says "it doesn't support pools, requirement groups, or multiday requirements". | Source: https://learn.microsoft.com/dynamics365/field-service/soa-setup
 -->

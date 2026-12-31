@@ -141,10 +141,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-31"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -254,8 +256,8 @@ cost: Variable. Work IQ API usage consumes Copilot Credits; Microsoft has not id
 impact: Low. The roadmap lists the Developer platform, so developers and the admins who govern agent tools notice first; Microsoft has not said whether end users see any change.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: Every control the governance checklist asks administrators to check is represented in the controls table. | Found: Checklist: "including whether Auto-apply new services is on for the policies you rely on". The spending row governs "Spending limits and consumption for Work IQ API usage in Copilot Credits" and provides Spending limits, not the Auto-apply new services setting. | Fix: The checklist instruction to check Auto-apply new services has no corresponding control row. Replace the second Before rollout bullet with: 'Review spending policies under Copilot > Cost management before developers build on this capability.' Keep the documented default in Cost and licensing.
+- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: Every control the governance checklist asks administrators to check is represented in the controls table. | Found: Checklist: "including whether Auto-apply new services is on for the policies you rely on". The spending row governs "Spending limits and consumption" and ends at "Spending limits", not Auto-apply new services. | Fix: Replace the second Before rollout bullet with: 'Review spending policies under Copilot > Cost management before developers build on this capability.' Keep the documented Auto-apply new services default in Cost and licensing; do not add a control row.
 -->

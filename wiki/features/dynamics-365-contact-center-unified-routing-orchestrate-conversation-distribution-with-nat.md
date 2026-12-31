@@ -88,17 +88,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-24"
+  status: "verified-with-gaps"
+  date: "2026-12-31"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 94
+  claims: 101
+  confirmed: 100
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "0634fb92944dbb043338db6af0a2db85"
 ---
@@ -202,4 +204,10 @@ Credit spend is governed outside this page: the Dynamics 365 billing page docume
 risk: Medium. A language model converts each playbook into runtime logic that can transfer or end conversations, and Microsoft says deviations from the intended logic may show only at runtime.
 cost: Variable. Publishing a playbook consumes Copilot credits (the Dynamics 365 consumption meter), except qualifying one-branch, wait-time-only playbooks without context variables; drafts and enabling the feature do not. The configuration page states no fixed per-publish rate, and the Contact Center licence is not named on the feature page.
 impact: Medium. Contact centre administrators configure it, but customers in queues and the representatives who receive their conversations feel the routing changes.
+-->
+
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls: table / consistency: The checklist's instruction to track Copilot credit usage has no corresponding monitoring control in the controls table. | Found: Track Copilot credit usage after each publish so budget owners see the cost of editing active playbooks. | Which queues and channels a playbook applies to, and whether it is published | Fix: Remove the After rollout bullet 'Track Copilot credit usage after each publish so budget owners see the cost of editing active playbooks.' It directs monitoring through a control absent from the table; do not add a control row as part of this correction.
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 570870,
   "title": "Work IQ: Microsoft IQ as a unified intelligence layer for agents",
   "status": "verified-with-gaps",
-  "date": "2026-12-23",
+  "date": "2026-12-31",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,51 +14,40 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 88,
-    "confirmed": 87,
+    "claims": 87,
+    "confirmed": 86,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The roadmap facts, documented Work IQ controls and spending-policy API are supported. Minor corrections should flag the harness guide's prerelease status and remove the checklist's instruction to configure alerts, which has no corresponding control row.",
+  "summary": "The roadmap facts, documented Work IQ controls and spending-policy API are supported. Two minor corrections remain: identify the harness guide as prerelease documentation, and remove the checklist's instruction to configure alerts because the controls table does not document that control.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing",
+      "where": "front matter: title; What's changing",
       "type": "record",
-      "claim": "The roadmap item's title is Work IQ: Microsoft IQ.",
+      "claim": "Roadmap item 570870 is titled Work IQ: Microsoft IQ.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"title\": \"Work IQ: Microsoft IQ\"",
+      "quote": "\"id\": 570870, \"title\": \"Work IQ: Microsoft IQ\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; rationale: risk",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "Microsoft plans a unified intelligence layer helping agents discover, reason over and use organisational knowledge.",
+      "claim": "The roadmap lists Work IQ and Microsoft Copilot (Microsoft 365) as products.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Provide a unified intelligence layer that helps agents discover, reason over, and use organizational knowledge.",
+      "quote": "\"products\": [\"Work IQ\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap description consists of that single sentence.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"description\": \"Provide a unified intelligence layer that helps agents discover, reason over, and use organizational knowledge.\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -69,10 +58,21 @@
       "fix": null
     },
     {
+      "n": 4,
+      "where": "front matter: targetDate; summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "General availability is targeted for January CY2027, not committed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 5,
       "where": "front matter: previewDate; summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "The roadmap preview target is November CY2026.",
+      "claim": "The preview target is November CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"November CY2026\"",
@@ -81,12 +81,12 @@
     },
     {
       "n": 6,
-      "where": "front matter: targetDate; summary; What's changing; Governance guidance",
+      "where": "front matter: releasePhase; What's changing; Risk assessment; Scope",
       "type": "record",
-      "claim": "The roadmap general availability target is January CY2027.",
+      "claim": "General Availability and Preview are both listed release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\", \"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
@@ -114,42 +114,53 @@
     },
     {
       "n": 9,
-      "where": "front matter: releasePhase; Risk assessment: Change & support; Scope",
+      "where": "What's changing; summary; rationale: risk",
       "type": "record",
-      "claim": "General Availability is a listed release phase.",
+      "claim": "Microsoft plans a unified intelligence layer that helps agents discover organisational knowledge.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "Provide a unified intelligence layer that helps agents discover, reason over, and use organizational knowledge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "front matter: releasePhase; Risk assessment: Change & support; Scope",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Preview is a listed release phase.",
+      "claim": "The planned layer helps agents reason over organisational knowledge.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "Provide a unified intelligence layer that helps agents discover, reason over, and use organizational knowledge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: products",
+      "where": "What's changing; Why it matters; rationale: risk",
       "type": "record",
-      "claim": "The roadmap products are Work IQ and Microsoft Copilot (Microsoft 365).",
+      "claim": "The planned layer helps agents use organisational knowledge.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Work IQ\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "Provide a unified intelligence layer that helps agents discover, reason over, and use organizational knowledge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap description supplies only that single sentence of feature detail.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"description\": \"Provide a unified intelligence layer that helps agents discover, reason over, and use organizational knowledge.\", \"moreInfoLink\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "Scope",
       "type": "record",
-      "claim": "The roadmap record lists no US Government cloud.",
+      "claim": "The roadmap lists no US Government cloud, without establishing unavailability there.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -157,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-10-13T23:01:05.",
@@ -168,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Microsoft IQ documentation hub describes Microsoft IQ as a unified intelligence layer for enterprise AI.",
+      "claim": "The Microsoft IQ documentation hub describes a unified intelligence layer for enterprise AI.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-iq",
       "quote": "Microsoft IQ is a unified intelligence layer for enterprise AI",
@@ -179,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The hub brings together four capabilities: Work IQ, Fabric IQ, Foundry IQ and Web IQ.",
+      "claim": "The Microsoft IQ hub lists four interconnected capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-iq",
       "quote": "Microsoft IQ brings together four interconnected capabilities:",
@@ -190,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Work IQ supplies context on how employees work, including people, collaboration and workflows.",
+      "claim": "Work IQ provides context on how employees work, including people, collaboration and workflows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-iq",
       "quote": "Work IQ provides live understanding of how employees work, with context on people, collaboration, and workflows.",
@@ -201,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Fabric IQ provides the live state of the business.",
@@ -212,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Foundry IQ provides curated institutional knowledge.",
@@ -223,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Web IQ supplies fresh intelligence from the web.",
@@ -234,65 +245,175 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not explicitly identified which documented Microsoft IQ or Work IQ capability implements this roadmap item.",
+      "claim": "Microsoft has not explicitly identified whether this roadmap item is the Microsoft IQ hub, a Work IQ change or another capability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Work IQ\" \"Microsoft IQ\" \"570870\" default licensing preview; Microsoft IQ platform overview unified intelligence layer licensing. Read the record, Microsoft IQ hub, Work IQ overviews and Microsoft IQ Business Plugins guide; none explicitly maps the record to a documented implementation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Work IQ enables agents to access and reason over organisational and business data, context and tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "Work IQ is a workplace intelligence layer that enables agents to access and reason over organizational and business data, context, and tools.",
+      "quote": "Searched: \"Microsoft IQ\" \"Work IQ\" unified intelligence layer agents roadmap; opened the Microsoft IQ hub and Work IQ overview, and read November 2026 announcement excerpts; none explicitly maps the documented capabilities to this roadmap item.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Work IQ has permission-aware governance.",
+      "where": "summary; What's changing",
+      "type": "absence",
+      "claim": "Behaviour specific to the planned release beyond the roadmap sentence has not been published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "It continuously builds a semantic understanding across Microsoft 365 and external systems with built-in, permission-aware governance.",
+      "source": null,
+      "quote": "Searched: \"Work IQ\" \"Microsoft IQ\" roadmap 570870 licensing default availability January 2027; opened Microsoft IQ, Work IQ overview and MCP overview; the material documents background capabilities without identifying release-specific behaviour.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Work IQ exposes an A2A endpoint.",
+      "where": "front matter: defaultState; summary; Why it matters; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "The default state of the roadmap release is unknown.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "Work IQ API endpoints include A2A, a remote MCP server, and a REST API.",
+      "source": null,
+      "quote": "Searched: \"Microsoft IQ\" default rollout identity agents policy November 2026; opened Microsoft IQ and Work IQ overview; read harness defaults separately. Neither those pages nor the roadmap identifies an arrival default for this release.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Work IQ exposes a remote MCP server.",
+      "where": "front matter: licensing.model and notes; summary; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The licence or entitlement for this specifically unidentified roadmap release is not yet published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "Work IQ API endpoints include A2A, a remote MCP server, and a REST API.",
+      "source": null,
+      "quote": "Searched: \"Microsoft IQ\" licensing price credits; opened Microsoft IQ, Work IQ overview and enablement; read Work IQ API licensing excerpts. Work IQ API entitlement is published, but no passage identifies it as the entitlement for this roadmap release.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No price specific to the roadmap item itself is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft IQ\" licensing price credits; opened Microsoft IQ, Work IQ overview and Copilot Credits billing; read licensing search results. Prices or billing rules for component services do not identify a price for this release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "A metering rate for the new capability is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft IQ\" licensing price credits; opened Microsoft IQ, Work IQ overview and Copilot Credits billing. No text ties a meter or rate specifically to this roadmap release; the page correctly distinguishes known Work IQ API billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Why it matters; Governance controls; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not confirmed that Work IQ MCP policy governs the unidentified new roadmap capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft IQ\" default rollout identity agents policy November 2026; opened Microsoft IQ, Work IQ overview and MCP policy governance. Policy covers Work IQ MCP requests, but the roadmap does not identify this release as MCP requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not confirmed spending-policy coverage of the unidentified new roadmap capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft IQ\" licensing price credits; opened Microsoft IQ, Work IQ overview and Copilot Credits billing. The billing page explicitly covers Work IQ API, but no passage identifies this roadmap release as that billable service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "The identity used by the new roadmap capability is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft IQ\" default rollout identity agents policy November 2026; opened Microsoft IQ and Work IQ overview. Existing Work IQ requests are user-scoped, but no passage attributes that identity model to this unidentified roadmap release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Whether the roadmap item adds actions beyond documented Work IQ tools is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft IQ\" \"570870\" default licensing policy identity actions; also searched unified intelligence layer agents roadmap. Opened Microsoft IQ, Work IQ overview and MCP overview; no text enumerates additional actions for this release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope; rationale: impact",
+      "type": "absence",
+      "claim": "Microsoft has not specified which users the new release reaches, including whether ordinary Copilot users notice a change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Work IQ\" \"Microsoft IQ\" roadmap 570870 licensing default availability January 2027; opened Microsoft IQ and Work IQ overview and read harness guidance. Those sources do not specify the audience of this roadmap release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "Rollout mechanics and whether this release needs the same setup as existing Work IQ are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft IQ\" default rollout identity agents policy November 2026; opened Microsoft IQ, Work IQ overview and enablement. The roadmap supplies target months, but no passage maps its release to a setup procedure or rollout mechanism.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source identifies an automatic change to existing behaviour on arrival of this roadmap release.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft IQ\" default rollout identity agents policy November 2026; opened Microsoft IQ and Work IQ overview. The roadmap and pages do not identify automatic replacement or changed existing behaviour for this release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Work IQ exposes a REST API.",
+      "claim": "Learn calls Work IQ a workplace intelligence layer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "Work IQ is a workplace intelligence layer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Work IQ lets agents access and reason over organisational and business data, context and tools with permission-aware governance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "enables agents to access and reason over organizational and business data, context, and tools. It continuously builds a semantic understanding across Microsoft 365 and external systems with built-in, permission-aware governance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Work IQ provides an A2A endpoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
       "quote": "Work IQ API endpoints include A2A, a remote MCP server, and a REST API.",
@@ -300,10 +421,32 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 37,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Work IQ provides a remote MCP server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "Work IQ API endpoints include A2A, a remote MCP server, and a REST API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Work IQ provides a REST API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "Work IQ API endpoints include A2A, a remote MCP server, and a REST API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Every Work IQ request is user-scoped and accesses only what that user may see or do.",
+      "claim": "Every Work IQ request runs as a specific user and is restricted by that user's permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
       "quote": "Actions are user scoped, meaning every request runs in the context of a specific user and only accesses what that user is allowed to see or do.",
@@ -311,7 +454,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 40,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Work IQ includes productivity data from Microsoft 365 applications.",
@@ -322,7 +465,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 41,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Work IQ includes business and workflow data from Dynamics 365.",
@@ -333,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 42,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Work IQ includes business and workflow data from Power Platform.",
@@ -344,9 +487,9 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 43,
       "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "Work IQ MCP policy cannot grant access beyond the signed-in user's existing access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
@@ -355,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 44,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
       "claim": "Work IQ MCP policy does not replace Microsoft Entra authentication.",
@@ -366,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 45,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
       "claim": "Work IQ MCP policy does not replace OAuth permissions.",
@@ -377,21 +520,21 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 46,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "Work IQ MCP policy does not replace the signed-in user's Microsoft 365 permissions.",
+      "claim": "The signed-in user's Microsoft 365 permissions still apply under Work IQ MCP policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "For Work IQ MCP, policy governance doesn't replace Microsoft Entra authentication, OAuth permissions, or the signed-in user's existing Microsoft 365 permissions.",
+      "quote": "If policy allows an MCP tool request, the underlying resource access is still checked against the signed-in user's Microsoft 365 permissions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 47,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Work IQ MCP tools support reading entities.",
+      "claim": "Work IQ MCP tools can read entities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
       "quote": "It provides tools that enable agents to read, create, update, and delete entities across Microsoft 365 and connected enterprise systems",
@@ -399,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 48,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Work IQ MCP tools support creating entities.",
+      "claim": "Work IQ MCP tools can create entities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
       "quote": "It provides tools that enable agents to read, create, update, and delete entities across Microsoft 365 and connected enterprise systems",
@@ -410,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 49,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Work IQ MCP tools support updating entities.",
+      "claim": "Work IQ MCP tools can update entities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
       "quote": "It provides tools that enable agents to read, create, update, and delete entities across Microsoft 365 and connected enterprise systems",
@@ -421,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 50,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Work IQ MCP tools support deleting entities.",
+      "claim": "Work IQ MCP tools can delete entities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
       "quote": "It provides tools that enable agents to read, create, update, and delete entities across Microsoft 365 and connected enterprise systems",
@@ -432,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 51,
       "where": "Risk assessment: Autonomy & actions",
       "type": "default",
-      "claim": "The MCP policy documentation says mutation operations are disallowed by default.",
+      "claim": "The tenant policy disallows mutation operations by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "By default, mutation operations aren't allowed for safety. This restriction includes create, update, delete, and action requests that modify data, such as sending email.",
@@ -443,7 +586,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 52,
       "where": "Risk assessment: Autonomy & actions",
       "type": "default",
       "claim": "The Copilot Studio Microsoft Copilot harness guide separately says write operations are on by default.",
@@ -454,7 +597,7 @@
       "fix": "Replace the harness-guide sentence with: 'The Copilot Studio Microsoft Copilot harness guide, marked as prerelease documentation subject to change, separately says \"Write operations are on by default\"; verify the effective setting for your experience.'"
     },
     {
-      "n": 40,
+      "n": 53,
       "where": "Risk assessment: Autonomy & actions; controls[0].governs",
       "type": "applicability",
       "claim": "Administrators can enable supported mutation scenarios through tenant policy in the Microsoft 365 admin center.",
@@ -465,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[0].note; Risk assessment: Change & support; Governance guidance; Governance controls",
+      "n": 54,
+      "where": "controls[0].note; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "An MCP policy change can take up to 24 hours to apply across the tenant.",
+      "claim": "A saved Work IQ MCP policy change can take up to 24 hours to apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "After you save the setting, it can take up to 24 hours for the policy change to apply across your tenant.",
@@ -476,41 +619,8 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "summary; What's changing; Why it matters",
-      "type": "absence",
-      "claim": "The planned release's specific behaviour is not documented separately from background Microsoft IQ and Work IQ capabilities.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft IQ platform overview unified intelligence layer licensing; \"Microsoft IQ\" \"November 2026\" identity rollout actions. Read Microsoft IQ hub, Work IQ overviews, Business Plugins guide and November announcements excerpts; none identifies the record's particular implementation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not specified the identity used by the particular new capability in this roadmap item.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft IQ\" \"November 2026\" identity rollout actions. Read Microsoft IQ hub and Work IQ API authentication section: Work IQ uses delegated user identity, but no text identifies the roadmap item's implementation or assigns an identity to it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether this roadmap item adds actions beyond the documented Work IQ tools.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft IQ\" \"November 2026\" identity rollout actions. Read Microsoft IQ hub, Work IQ overview, MCP overview and tool-reference policy passages; no passage specifies additional actions belonging to this roadmap release.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "licensing.notes; Cost and licensing",
+      "n": 55,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Work IQ API access is independent of Microsoft 365 Copilot licensing.",
       "status": "supported",
@@ -520,9 +630,9 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
+      "n": 56,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "cost",
       "claim": "Work IQ API access is available through usage-based billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
@@ -531,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 57,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 Copilot licensed users get Work IQ in Microsoft 365 Copilot experiences and agents.",
+      "claim": "For Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
       "quote": "For Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents.",
@@ -542,18 +652,18 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 58,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "For those licensed users, custom and third-party agents remain subject to usage-based billing.",
+      "claim": "For Copilot licensed users, Work IQ in custom and third-party agents is subject to usage-based billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "It is subject to usage-based billing for custom and third-party agents.",
+      "quote": "For Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents. It is subject to usage-based billing for custom and third-party agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 59,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "Users without a Microsoft 365 Copilot licence are billed based on usage.",
@@ -564,7 +674,7 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 60,
       "where": "summary; Why it matters; Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "Work IQ API usage consumes Copilot Credits shared with other eligible services.",
@@ -575,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 61,
       "where": "Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "The Work IQ enablement guide requires a usage-based billing plan set up in Copilot Studio.",
+      "type": "cost",
+      "claim": "The Work IQ enablement guide lists a usage-based billing plan set up in Copilot Studio as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
       "quote": "A usage-based billing plan set up in Copilot Studio with an Azure subscription and resource group assigned.",
@@ -586,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 62,
       "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "That billing-plan prerequisite includes an assigned Azure subscription.",
+      "type": "cost",
+      "claim": "The prerequisite billing plan has an Azure subscription assigned.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
       "quote": "A usage-based billing plan set up in Copilot Studio with an Azure subscription and resource group assigned.",
@@ -597,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 63,
       "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "That billing-plan prerequisite includes an assigned resource group.",
+      "type": "cost",
+      "claim": "The prerequisite billing plan has a resource group assigned.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
       "quote": "A usage-based billing plan set up in Copilot Studio with an Azure subscription and resource group assigned.",
@@ -608,10 +718,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 64,
       "where": "controls[1].ui; Cost and licensing; Governance guidance; Governance controls",
       "type": "admin-path",
-      "claim": "Work IQ API spending and consumption are managed in Microsoft 365 admin center > Copilot > Cost management.",
+      "claim": "Work IQ API spending and consumption are managed in the Microsoft 365 admin center at Copilot > Cost management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
       "quote": "In the Microsoft admin center, Copilot > Cost management, admins can monitor Copilot Credit consumption and manage spending associated with the supported services such as Cowork, running apps hosted on the Copilot Managed Runtime, and Work IQ API.",
@@ -619,21 +729,21 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[1].governs; Cost and licensing; Governance guidance",
+      "n": 65,
+      "where": "controls[1].governs; Cost and licensing",
       "type": "applicability",
-      "claim": "The Cost management dashboard supports spending policies and limits for its supported services.",
+      "claim": "The Cost management dashboard supports spending policies for supported services including Work IQ API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
-      "quote": "Configure identity and resource-based spending policies. / Set spending limits for supported users, environments, and agents.",
+      "quote": "Services managed by usage-based billing in the Microsoft admin center now include: / Work IQ API for custom apps and agents / Configure identity and resource-based spending policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Cost and licensing; Governance guidance: At rollout",
+      "n": 66,
+      "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "The Cost management dashboard supports configuring alerts.",
+      "claim": "The Cost management dashboard supports policy alerts and user-level threshold notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
       "quote": "Configure policy alerts and user-level threshold notifications.",
@@ -641,10 +751,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 67,
       "where": "Cost and licensing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Cost management provides consumption reporting by service.",
+      "claim": "Administrators can review consumption by service in Cost management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
       "quote": "Review consumption by spending policy, user, group, agent, service, and funding source.",
@@ -652,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 68,
       "where": "Cost and licensing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Cost management provides consumption reporting by agent.",
+      "claim": "Administrators can review consumption by agent in Cost management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
       "quote": "Review consumption by spending policy, user, group, agent, service, and funding source.",
@@ -663,10 +773,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 69,
       "where": "Cost and licensing; Governance guidance: Before rollout",
       "type": "default",
-      "claim": "Spending policies' Auto-apply new services setting is enabled by default.",
+      "claim": "Auto-apply new services is enabled by default for spending policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
       "quote": "The Auto-apply new services setting is enabled by default for spending policies.",
@@ -674,21 +784,21 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 70,
       "where": "Cost and licensing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Future supported services and agents can automatically inherit an existing spending policy.",
+      "claim": "Spending policies can automatically cover future supported services, and administrators can turn that setting off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
-      "quote": "Spending policies can automatically apply to future supported Microsoft Copilot services and agents.",
+      "quote": "Spending policies can automatically apply to future supported Microsoft Copilot services and agents. / Administrators can turn off the setting for policies where future services and agents should be reviewed before they're added.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 71,
       "where": "Scope",
       "type": "role",
-      "claim": "The Work IQ enablement guide requires a Global Administrator for one-time setup.",
+      "claim": "The Work IQ enablement guide requires a Global Administrator for the one-time setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
       "quote": "A user with Global Administrator role for the one-time Work IQ setup",
@@ -696,10 +806,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 72,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "The documented one-time setup creates the Work IQ service principal.",
+      "claim": "That setup creates the Work IQ service principal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
       "quote": "This section creates the Work IQ service principal in your organization, which provisions the Work IQ resource so your applications can request tokens for it.",
@@ -707,10 +817,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 73,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "The MCP overview also documents automatic service-principal creation on first Work IQ use.",
+      "claim": "The MCP overview also says the service principal is automatically created on first use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
       "quote": "The Work IQ service principal is created automatically in the tenant when you use Work IQ for the first time.",
@@ -718,10 +828,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 74,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "Manual service-principal provisioning may be needed when configuring policy before any MCP use.",
+      "claim": "Manual provisioning can be needed to configure Work IQ MCP policy before first MCP use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
       "quote": "In some corner cases, such as configuring Work IQ MCP policy in the Microsoft 365 admin center before any MCP use in the tenant, the service principal might not exist yet and policy configuration can fail.",
@@ -729,43 +839,10 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Microsoft has not linked the particular new roadmap capability to the same Work IQ setup prerequisites.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Work IQ\" \"Microsoft IQ\" \"570870\" default licensing preview; Microsoft IQ platform overview unified intelligence layer licensing. Read Microsoft IQ hub, Work IQ API overview and enablement guide; no passage assigns those prerequisites to this specific roadmap release.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Scope; rationale: impact",
-      "type": "absence",
-      "claim": "The particular roadmap release's user audience, including any change for ordinary Microsoft 365 Copilot users, is not specified.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft IQ\" \"November 2026\" identity rollout actions; \"Microsoft IQ\" \"unified intelligence layer\" \"default\". Read Microsoft IQ hub and Business Plugins guide; the latter names a Copilot Chat audience but does not identify itself as the roadmap release.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Rollout mechanics for the particular roadmap release are not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft IQ\" \"November 2026\" identity rollout actions. Read the roadmap record, Microsoft IQ hub and November announcements excerpts; targets and other IQ previews are described, but no rollout mechanics are tied to this record.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
+      "n": 75,
       "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Work IQ MCP policy is reached at Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Policy.",
+      "claim": "The Work IQ MCP policy path is Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "In the left navigation, select Agents > Tools. / In the tools registry, select Work IQ MCP. / On the Work IQ MCP details pane, select the Policy tab when it's available.",
@@ -773,21 +850,21 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 76,
       "where": "controls[0].api; Governance controls",
       "type": "absence",
-      "claim": "Microsoft Learn documents no API operation for the Work IQ MCP tenant policy toggle.",
+      "claim": "Learn does not document an API operation for the Work IQ MCP policy toggle.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Work IQ MCP tenant policy API update settings Graph; \"Work IQ MCP\" \"policy\" \"PATCH\"; Work IQ MCP policy configuration API reference tenant settings. Read policy governance and searched MCP tool reference; no policy-toggle method and endpoint were documented.",
+      "quote": "Searched: Work IQ MCP tenant policy settings API toggle Graph PowerShell; \"Work IQ\" \"policy\" \"graph.microsoft.com\"; \"Work IQ MCP\" \"policy\" \"API\" \"tenant settings\" Microsoft Graph beta. Read policy governance and MCP reference excerpts; no toggle operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
+      "n": 77,
       "where": "controls[0].scope; Governance controls",
       "type": "applicability",
-      "claim": "The initial Work IQ MCP policy control is tenant-level.",
+      "claim": "Initial Work IQ MCP policy control is tenant-level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
       "quote": "In the initial release, Work IQ MCP provides tenant-level policy control.",
@@ -795,62 +872,7 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Per-user policy templates are not part of the initial Work IQ MCP policy surface.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "Per-user, per-app, per-agent, or scenario-specific policy templates aren't part of the initial policy control surface.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Per-app policy templates are not part of the initial Work IQ MCP policy surface.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "Per-user, per-app, per-agent, or scenario-specific policy templates aren't part of the initial policy control surface.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Per-agent policy templates are not part of the initial Work IQ MCP policy surface.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "Per-user, per-app, per-agent, or scenario-specific policy templates aren't part of the initial policy control surface.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Scenario-specific policy templates are not part of the initial Work IQ MCP policy surface.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "Per-user, per-app, per-agent, or scenario-specific policy templates aren't part of the initial policy control surface.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft says more granular controls and templates might be added later.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "More granular controls and policy templates might be added later based on customer requests, feedback, and usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
+      "n": 78,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
       "claim": "The Policy tab lets administrators review current policy state and turn policy on or off for the tenant.",
@@ -861,29 +883,29 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "controls[0].note; Why it matters; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not explicitly confirmed MCP policy applicability to the particular capability represented by this roadmap record.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ MCP policy configuration API reference tenant settings; Microsoft IQ platform overview unified intelligence layer licensing. Read policy governance, Microsoft IQ hub and Work IQ overviews; MCP requests are covered, but the record is not identified as an MCP implementation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "controls[1].note; Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not explicitly confirmed that the roadmap capability is governed by Work IQ API spending policies.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft IQ platform overview unified intelligence layer licensing; \"Microsoft IQ\" \"licensing\". Read Microsoft IQ hub, Work IQ API licensing and Copilot Credits billing pages; they cover Work IQ API usage but do not identify this release as billable API usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 79,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "Per-user, per-app, per-agent and scenario-specific policy templates are not part of the initial MCP policy control surface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+      "quote": "Per-user, per-app, per-agent, or scenario-specific policy templates aren't part of the initial policy control surface.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft says more granular controls might be added later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+      "quote": "More granular controls and policy templates might be added later based on customer requests, feedback, and usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
       "where": "controls[1].api; Governance controls",
       "type": "command",
       "claim": "PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id} updates a spending policy.",
@@ -894,10 +916,10 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 82,
       "where": "controls[1].note; Governance controls",
       "type": "command",
-      "claim": "The beta update operation accepts periodLimit in the request body to change the policy spending limit.",
+      "claim": "The beta update operation accepts periodLimit in the request body to change the spending limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
       "quote": "The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods. / \"periodLimit\": { \"@odata.type\": \"#microsoft.graph.limitedCostManagementQuantity\", \"value\": 10000, \"unit\": \"copilotCredit\" }",
@@ -905,9 +927,9 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 83,
       "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
+      "type": "availability",
       "claim": "The Cost Management API is beta and subject to change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
@@ -916,10 +938,10 @@
       "fix": null
     },
     {
-      "n": 82,
+      "n": 84,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Production use of the beta Cost Management API is not supported.",
+      "type": "availability",
+      "claim": "Use of the beta Cost Management API in production applications is not supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
       "quote": "Use of these APIs in production applications is not supported.",
@@ -927,10 +949,10 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 85,
       "where": "Governance controls",
       "type": "role",
-      "claim": "With delegated access, creating a spending policy requires a Billing Administrator or Global Administrator.",
+      "claim": "With delegated access, creating a spending policy requires the signed-in user to be a Billing Administrator or Global Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
       "quote": "With delegated access, only Billing Administrators and Global Administrators can create spending policies.",
@@ -938,63 +960,30 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions; rationale: risk",
-      "type": "default",
-      "claim": "The arrival default of this particular roadmap release is not stated, so defaultState is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft IQ\" \"unified intelligence layer\" \"default\"; \"Work IQ\" \"Microsoft IQ\" \"570870\" default licensing preview. Read record, IQ hub, Work IQ guides and Business Plugins guide; documented MCP, harness and plugin defaults are not explicitly assigned to this roadmap release.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "front matter: licensing.model; licensing.notes; summary; Cost and licensing",
-      "type": "licensing",
-      "claim": "The roadmap release's entitlement is not explicitly published, so its licensing model is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft IQ\" \"licensing\"; Microsoft IQ platform overview unified intelligence layer licensing. Read IQ hub, Work IQ API licensing and Copilot Credits billing; API consumption is documented, but no entitlement is specified for the record's unspecified unified-layer implementation.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 86,
-      "where": "licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A separate price or rate for the particular new roadmap capability is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft IQ\" \"pricing\" \"January\"; \"Microsoft IQ\" \"licensing\". Read Microsoft IQ hub, Work IQ overview and Copilot Credits billing; results state existing component billing, not a price or rate specifically assigned to this roadmap release.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "No direct cost is documented specifically for this roadmap release; the low rating accounts for indirect admin-review effort.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft IQ\" \"licensing\"; \"Microsoft IQ\" \"pricing\" \"January\". Read IQ hub, Work IQ overview, API licensing and Copilot Credits billing; component costs are documented, but no direct cost is assigned specifically to this roadmap release.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
       "where": "Governance guidance: At rollout; Governance controls",
       "type": "consistency",
-      "claim": "The checklist instructs readers to configure alerts, but neither control row documents configuring alerts.",
+      "claim": "The checklist instructs readers to set alerts, but no control row documents configuring alerts.",
       "status": "contradicted",
       "source": "page",
       "quote": "Set a spending limit and alerts for the services that draw on Copilot Credits before agents are widely used. / Set periodLimit in the request body to change the policy spending limit.",
       "severity": "minor",
       "fix": "Replace the At rollout bullet with: 'Set a spending limit for the services that draw on Copilot Credits before agents are widely used.' Do not add a control row."
+    },
+    {
+      "n": 87,
+      "where": "controls[1].scope; Governance controls",
+      "type": "applicability",
+      "claim": "The Cost Management API provides organisation-level governance of Copilot credit consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
+      "quote": "The Microsoft 365 Copilot Cost Management API helps administrators govern and observe tenant consumption of Copilot and AI credits through Microsoft Graph, rooted at /copilot/costManagement.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-23T10:33:19.462Z",
+    "at": "2026-12-31T11:48:18.329Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -1097,12 +1086,6 @@
   "history": [
     {
       "date": "2026-11-17",
-      "status": "held",
-      "version": 1,
-      "model": "gpt-6.1-sol"
-    },
-    {
-      "date": "2026-11-17",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"
@@ -1163,6 +1146,12 @@
     },
     {
       "date": "2026-12-12",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-23",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

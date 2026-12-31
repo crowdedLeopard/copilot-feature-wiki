@@ -137,15 +137,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-24"
+  status: "verified-with-gaps"
+  date: "2026-12-31"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 87
+  confirmed: 87
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -252,4 +254,10 @@ The spending-policy update API can change a policy's display name, limits and bi
 risk: Medium. The plugin reads live case data with Microsoft 365 context and proposes field updates, but it runs within each user's existing permissions and proposed updates go through representative checkpoints.
 cost: Variable. Cowork is billed by usage in Copilot Credits, and the plugin also needs Dynamics 365 Customer Service licensing. A credit rate specific to the plugin is not published on its Learn page.
 impact: Medium. Service representatives and their supervisors notice it; other users are unaffected unless the Service app is also assigned to them.
+-->
+
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing: Meter / admin-path: Administrators see usage through Cost Management in the Microsoft 365 admin center. | Found: In the Microsoft admin center, Copilot > Cost management, admins can monitor Copilot Credit consumption and manage spending associated with the supported services such as Cowork | Fix: Add https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits to sources to support the usage-monitoring path Copilot > Cost Management. | Source: https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits#services-managed-by-usage-based-billing
 -->

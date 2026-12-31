@@ -102,17 +102,19 @@ changes:
     note: "Corrected: the policy does not decide where files live or stop files reaching external chats (links can still be pasted); Global is the default that direct and group assignments override; Shared tab premise removed from open questions."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-23"
+  status: "held"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 65
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "130ed9917b413f39f0776a26603e12dc"
 ---
 
@@ -188,8 +190,11 @@ To surface a third-party storage app in Teams, the *Allow third-party apps* org-
 - Will the Teams Files policy appear in the Teams admin center?
 - Does `NativeFileEntryPoints` hide OneDrive and SharePoint options in the Teams mobile apps as well as desktop and web?
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: administrator paragraph / absence: Microsoft does not name a narrower Teams role for this policy on the pages for it. | Found: The following roles can be granted to the TCM (Tenant Configuration Management) service principal: Operation | Least privileged role Read | Global Reader Update | Teams Administrator | Fix: Replace the first sentence under the table with: 'Microsoft describes the PowerShell cmdlets as run by the organisation's tenant administrator in its native-upload guidance.' Remove the broader assertion that no narrower Teams role is named. The cited TCM filesPolicy reference explicitly names Teams Administrator for updates by the TCM service principal; it does not establish a delegated PowerShell role. | Source: https://learn.microsoft.com/graph/utcm-teams-resources#filespolicy-resource-type
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / absence: Microsoft has not documented a licence requirement, add-on or meter specific to the Teams Files policy itself. | Found: Searched: "Teams Files policy" license licensing pricing role administrator. Read the native-upload, drag-drop, external-chat and cmdlet pages; no policy-specific entitlement or meter. Manage Teams licenses states the general Teams licence requirement. | Fix: Prepend: 'Except for joining Teams meetings anonymously, each user in the organisation needs a Teams licence to use Teams, according to Manage Teams licenses.' Cite https://learn.microsoft.com/microsoftteams/user-access in sources. Retain the narrower statement about no published policy-specific requirement.
+- [supported, minor] controls[2].governs; Governance controls: automatic permissions paragraph / behaviour: AutoShareFilesInExternalChats controls automatic permission granting to external-chat participants for shared files. | Found: When files and Loop components are uploaded to chat, Teams automatically adds the required permissions to share it with the audience in the external chat. However, if existing file link is pasted into chat, i.e. not drag and drop or using the file attach option, automatic sharing does not occur. | Fix: Append to controls[2].note and its rendered counterpart: 'Applies to files uploaded or dragged and dropped into chat; pasted links retain their existing permissions.' The existing command is correct. | Source: https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats
+- [supported, minor] Cost and licensing: policy-specific entitlement and meter / absence: Microsoft has not published a licence requirement, add-on or meter specific to the Teams Files policy itself. | Found: Searched: "Teams Files policy" license licensing pricing role administrator. Read native-upload, drag-drop, external-chat and Files cmdlet pages and Manage Teams licenses. No policy-specific entitlement or meter found; the licensing page states the general Teams licence requirement. | Fix: Prepend: 'Except for joining Teams meetings anonymously, each user in the organisation needs a Teams licence before using Teams, according to Manage Teams licenses.' Add https://learn.microsoft.com/microsoftteams/user-access to sources. Retain the narrower policy-specific absence.
 -->

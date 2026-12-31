@@ -81,7 +81,7 @@ controls:
     note: "The setting is off by default and must be on for Defender address entries. Up to 200 users."
 confidence: "high"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-31"
 roadmapModified: "2026-02-24T00:15:57"
 changes:
   - date: "2026-11-29"
@@ -98,19 +98,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-31"
+    note: "Corrected after the independent check: fixed the blocked-user enforcement parameter to -BlockExternalUserAccess, narrowed the Security Operator statements to changing organisation-level block lists, and dropped the role-review step from Before rollout."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-31"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 58
-  unconfirmed: 0
+  claims: 56
+  confirmed: 53
+  unconfirmed: 1
   contradicted: 2
-  attempts: 1
-  hash: "c3477158954f9bc5782c599221c0b121"
+  attempts: 2
+  hash: "5264c5a4e9a565f58bcc626b0fd3083c"
 ---
 
 ## What's changing
@@ -123,7 +127,7 @@ The roadmap item is marked Launched, General Availability, with a target of Febr
 
 ## Why it matters
 
-This lets delegated security operations staff manage shared Teams block lists in the Defender portal, where they already block email senders. That shortens the time from spotting a malicious tenant to stopping its chats and calls. It also lets a Security Operator end a partner organisation's Teams communication without the Teams owners being involved, because the lists are shared and a change in either portal shows in the other.
+This lets delegated security operations staff manage shared Teams block lists in the Defender portal, where they already block email senders. That shortens the time from spotting a malicious tenant to stopping its chats and calls. It also lets a Security Operator change shared organisation-level Teams block lists without the Teams owners being involved.
 
 If nobody acts, nothing is delegated: the delegation setting defaults to Disabled, so blocking stays with the Teams admin centre as it is today. The decision for Teams and security owners is whether to turn delegation on, and who signs off a block on a domain the business works with.
 
@@ -133,7 +137,7 @@ If nobody acts, nothing is delegated: the delegation setting defaults to Disable
 - The documented control adds domain and address block entries; the feature page does not describe message-content access.
 
 **Security & identity**
-- Once delegation is on, Global Administrator, Teams Administrator, Security Administrator and Security Operator can add, modify and delete Teams entries; Global Reader and Security Reader see them read-only. Security Operator gains a way to stop a whole organisation's Teams traffic, so check who holds it before turning delegation on.
+- Once delegation is on, Global Administrator, Teams Administrator, Security Administrator and Security Operator can add, modify and delete Teams entries; Global Reader and Security Reader see them read-only. Security Operator gains a way to change organisation-level Teams block lists, so check who holds it before turning delegation on.
 - A block is narrower than it looks: Teams documents that people from blocked domains can still join meetings anonymously if anonymous access is allowed, and that blocking a domain does not block its subdomains by default.
 
 **Autonomy & actions**
@@ -164,12 +168,12 @@ If nobody acts, nothing is delegated: the delegation setting defaults to Disable
 
 ### Before rollout
 - Check in the Teams admin centre (Users > External access) whether external access is set to **Allow all external domains** or **Block only specific external domains**; an allow-list tenant does not meet the Defender page's prerequisites.
-- Decide with the Teams owners whether the security team should block Teams senders, and review who holds Security Operator and Security Administrator.
+- Decide with the Teams owners whether the security team should block Teams senders.
 - Agree an approval step for blocking a domain the business works with, since entries never expire.
 - Confirm the **Teams senders** tab is present in the Defender portal, given the rollout pause recorded on the roadmap item.
 
 ### At rollout
-- Turn on **Allow my security team to manage blocked domains** and **Block specific users from communicating with people in my organization** in the Teams admin centre. `Set-CsTenantFederationConfiguration -SecurityTeamAllowBlockListDelegation Enabled` enables only delegation; separately enable blocked-user enforcement with `Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockExternalAccessUserAccess $true`.
+- Turn on **Allow my security team to manage blocked domains** and **Block specific users from communicating with people in my organization** in the Teams admin centre. `Set-CsTenantFederationConfiguration -SecurityTeamAllowBlockListDelegation Enabled` enables only delegation; separately enable blocked-user enforcement with `Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockExternalUserAccess $true`.
 - Test with one domain the organisation does not work with and confirm the entry appears on the External access page in the Teams admin centre.
 - Tell Teams support staff where blocks are now made, so they check the Defender portal when a partner reports that chats or calls fail.
 
@@ -212,10 +216,8 @@ impact: Low. Teams and security administrators see the change; users notice only
 <!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: At rollout / command: Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockExternalAccessUserAccess $true enables blocked-user enforcement. | Found: Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockExternalUserAccess $true -BlockExternalUserAccess Designates whether BlockedUsers list is taking effect or not. $true means BlockedUsers are blocked and can't communicate with internal users. | Fix: Replace the rollout command with `Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockExternalUserAccess $true`. The current reference documents -BlockExternalUserAccess, not -BlockExternalAccessUserAccess. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration
+- [unsupported, blocker] front matter: defaultState; summary; Why it matters; rationale: risk / default: Delegation is disabled on arrival, so defaultState is admin-opt-in and nothing is delegated if nobody acts. | Found: Searched: "SecurityTeamAllowBlockListDelegation" "default" "Disabled"; "Allow my security team to manage blocked domains" "default". Read Set-CsTenantFederationConfiguration, the Teams external access page and the Defender Teams block-list page; none states delegation's rollout default. | Fix: Set defaultState to unknown. Remove 'which is off by default' from the summary. Replace the first sentence of Why it matters' second paragraph with 'Microsoft has not stated the delegation setting's rollout default.' Replace the risk rationale with 'Low. This control governs existing Teams block lists; its rollout default is not stated, so this assessment assumes today's behaviour continues.' Do not assert that nothing changes or nothing is delegated when nobody acts.
+- [contradicted, blocker] controls[0].note; What's changing; rendered governance table / default: The Set-CsTenantFederationConfiguration reference gives delegation a default of Disabled. | Found: -SecurityTeamAllowBlockListDelegation ... Default value: None | Fix: Remove 'Default is Disabled per the cmdlet reference' from controls[0].note and the rendered table. Replace 'The Teams cmdlet reference gives the delegation a default of Disabled, and the Defender page lists three Teams admin centre prerequisites' with 'The Defender page lists three Teams admin centre prerequisites'. The current reference does not establish a tenant default. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Change & support / behaviour: The Defender feature page says a domain or sender block entry blocks all new Teams communication from that organisation, including meetings, chats, channels and calls. | Found: After you add the block entry for the domain or sender address in Teams, all new Teams communication from that organization is blocked. Block communication includes new Teams meetings, chats, channels, and calls. | Fix: Keep the attributed description and add: "The Tenant Allow/Block List overview additionally says that all incoming Teams communication from that domain and email address is blocked, and existing communication is deleted." Cite https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-about. | Source: https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure
-- [supported, minor] Why it matters; Risk assessment: Security & identity / behaviour: After delegation, a Security Operator can end a partner organisation's Teams communication without involving the Teams owners. | Found: all new Teams communication from that organization is blocked. ... Add, modify, and delete entries: Membership in the Global Administrator, Teams Administrator, Security Administrator, or Security Operator roles. | Fix: Replace the sentence in Why it matters with "It also lets a Security Operator change shared organisation-level Teams block lists without the Teams owners being involved." Replace "Security Operator gains a way to stop a whole organisation's Teams traffic" with "Security Operator gains a way to change organisation-level Teams block lists". The cited Teams external access page also says a user's custom domain policy takes precedence over organisation settings. | Source: https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure
-- [supported, minor] Governance controls / command: Teams documents Set-CsTenantFederationConfiguration -BlockAllSubdomains $True for subdomain blocking. | Found: If you want to block all subdomains, you can use the Set-CsTenantFederationConfiguration PowerShell cmdlet with the -BlockAllSubdomains parameter. For example: Set-CsTenantFederationConfiguration -BlockAllSubdomains $True | Fix: Keep the documented command and add: "The cmdlet reference is inconsistent: its syntax lists BlockAllSubdomains as Boolean, while its parameter properties list SwitchParameter." Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks readers to review Security Operator and Security Administrator role holders, but the controls table has no role-management row. | Found: "review who holds Security Operator and Security Administrator"; the controls table covers delegation, blocked domains and blocked individual users, not role management. | Fix: Remove "and review who holds Security Operator and Security Administrator" from the Before rollout bullet, leaving "Decide with the Teams owners whether the security team should block Teams senders." Do not add a controls-table row.
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; controls / consistency: The checklist's Defender Teams senders review and deletion steps are represented in the controls table. | Found: Review the Teams senders tab regularly and delete entries that are no longer needed; they do not expire. ... The three controls rows give only Teams admin center paths, not the Defender Teams senders control. | Fix: The 'Confirm the Teams senders tab' and 'Review the Teams senders tab regularly and delete entries' checklist steps have no Defender control row. Remove those two checklist bullets; retain the documented Defender route and deletion behaviour in Governance controls.
 -->

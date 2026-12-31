@@ -84,14 +84,16 @@ changes:
     note: "Corrected: Targeted release retires in February 2027 in government clouds, where enrolment changes close in January 2027 and Standard and Deferred release are supported after retirement; removed an unsupported retirement note on the Copilot fallback path."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-23"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0

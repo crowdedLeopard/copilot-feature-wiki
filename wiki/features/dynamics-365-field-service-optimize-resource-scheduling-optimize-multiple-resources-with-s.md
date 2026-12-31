@@ -137,17 +137,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 112 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-31"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 107
-  confirmed: 106
+  claims: 112
+  confirmed: 110
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 2
   attempts: 0
   hash: "a7b36d03d441053b234de597fd3f6b92"
 ---
@@ -253,8 +255,9 @@ cost: Variable. Learn says the agent bills in Copilot Studio credits (prepaid ca
 impact: Medium. Dispatchers and the admins who build goals, scopes and plans notice it. It does not change anything for tenants that have not turned the agent on.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, first bullet; Governance controls / consistency: Every control the rollout checklist asks administrators to check has a corresponding controls-table row. | Found: Checklist: "Check each environment against the setup prerequisites (Field Service and Universal Resource Scheduling versions, location and map settings)". The table covers agent enablement, user roles, booking statuses and plan Apply method, but not location and map settings. | Fix: Remove the first Before rollout checklist bullet, which asks readers to check location and map settings without a corresponding controls-table row. Keep the prerequisites in Scope unchanged; do not add a control row.
+- [contradicted, minor] Governance guidance: Before rollout, first bullet; Governance controls / consistency: Every control the governance checklist asks readers to check has a controls-table row. | Found: Checklist: "Check each environment against the setup prerequisites (Field Service and Universal Resource Scheduling versions, location and map settings)". The table covers agent enablement, user roles, booking statuses and plan Apply method, but not location and map settings. | Fix: Remove the first Before rollout checklist bullet, beginning 'Check each environment against the setup prerequisites'. Keep the prerequisites in Scope unchanged; do not add a control row.
+- [contradicted, minor] front matter: action / consistency: The prepare action rating still fits the automatic rollout's timing on 2026-12-31. | Found: action: "prepare"; targetDate: "March CY2027"; risk: "medium"; cost: "variable"; "will be automatically enabled for all organizations that have the agent enabled". | Fix: Set action to 'act-now'. Under the schema's first-day-of-month rule, the March CY2027 target is counted from March 1, 2027, 60 days after the December 31, 2026 run date; automatic enablement with medium risk and metered cost now meets the act-now definition.
 -->

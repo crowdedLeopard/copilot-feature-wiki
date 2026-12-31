@@ -96,15 +96,17 @@ changes:
     note: "Added the CC User Prompt table's PATCH operation, which updates a playbook's channel, to the playbook control row, and noted that single-condition overflow playbooks publish without Copilot Credits."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 98
+  claims: 92
+  confirmed: 92
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -211,8 +213,8 @@ cost: Variable. Copilot Credits are consumed when a chargeable playbook is publi
 impact: Medium. Contact centre administrators configure it, and representatives and customers in the queues a playbook covers notice changed priority, overflow and assignment.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: Copilot Service admin center > Customer support > Conversation Orchestration > Prompt gallery > scenario category > playbook template > Queues > Edit > Channel > Apply to reaches queue and channel selection. | Found: In Copilot Service admin center, go to Customer support > Conversation Orchestration. ... select Prompt gallery. ... select a scenario category, and then select a playbook template. ... Select Queues > Edit ... Channel ... Apply to | Fix: Change controls[0].governs and the rendered first-row label to 'Which queues and channel a playbook applies to'. The displayed route reaches those controls; publication is a later action in the editor. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The displayed Copilot Service admin center route reaches the playbook's queue and channel controls. | Found: go to Customer support > Conversation Orchestration. ... select Prompt gallery. ... select a scenario category, and then select a playbook template. ... Select Queues > Edit ... Channel ... In Apply to, select how to apply the playbook. | Fix: Change controls[0].governs and the rendered first-row label to 'Which queues and channel a playbook applies to'. The displayed path reaches those settings; publication is a later action in the editor. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration
 -->

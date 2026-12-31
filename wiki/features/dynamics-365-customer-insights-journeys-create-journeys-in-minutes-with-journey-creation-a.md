@@ -185,15 +185,17 @@ changes:
     note: "Corrected: the EU Data Boundary sentence now says EU processing for Claude Opus 5.5 and Sonnet 5.5 requires selecting Models hosted within the EU and disabling flex routing."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
 version: 9
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-31"
   version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 106
-  confirmed: 106
+  claims: 99
+  confirmed: 99
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -300,10 +302,10 @@ cost: Variable. Microsoft Learn says Journey Creation Agent uses Copilot credits
 impact: Low. Administrators configure it and users with the Marketing Manager or Marketing Professional role (or equivalent permissions) build journeys with it.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: Licensing > Products > Copilot Studio > Manage Copilot Credits > environment > Allocate capacity reaches the allocation panel used to manage credits and tenant-capacity draw. | Found: Under **Allocate capacity**, enter the number of Copilot Credits to allocate to the environment. Under **Capacity overages**, select or clear **Draw from the available capacity in my tenant** | Fix: For the tenant-draw part of the row, extend the route to 'Licensing > Products > Copilot Studio > Manage Copilot Credits > environment > Capacity overages > Draw from the available capacity in my tenant'. Keep allocation in the note: 'Under Allocate capacity, enter the number of Copilot Credits to allocate.' The cited tutorial gives both controls on that panel. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
-- [supported, minor] controls[2].api; Governance controls / command: PUT /licensing/allocationsV2?api-version=2024-10-01 writes the environment's Copilot credit allocation and tenant-pool enforcement setting. | Found: $apiVersion    = "2024-10-01" Invoke-RestMethod -Method Put ` -Uri "$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion" ` | Fix: Keep the call unchanged and append to controls[2].note: 'The request body identifies scope.environmentId and sets allocatedEntitlements with entitlementId MCSMessages, allocation.quantity and enforcementRules; ruleType TenantPool with enabled false disables tenant-pool draw.' These are the properties in the cited tutorial. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
-- [supported, minor] controls[3].ui / admin-path: Microsoft 365 admin center > Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic reaches the provider's access settings. | Found: Go to the Microsoft 365 admin center and select **Copilot** > **Settings** > **View all**. Select **AI providers operating as Microsoft subprocessors**. Under **Choose which users can access Anthropic models**, select **All users**, or specify users and groups | Fix: Extend controls[3].ui.path to 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. The existing note already gives the choices; the cited page documents that final control. | Source: https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor
+- [supported, minor] controls[2].ui; Governance controls / admin-path: Licensing > Products > Copilot Studio > Manage Copilot Credits > environment > Allocate capacity reaches the allocation panel used for credits and tenant-capacity draw. | Found: Under Allocate capacity, enter the number of Copilot Credits to allocate to the environment. ... Under Capacity overages, select or clear Draw from the available capacity in my tenant | Fix: For the tenant-draw part of the row, use 'Licensing > Products > Copilot Studio > Manage Copilot Credits > environment > Capacity overages > Draw from the available capacity in my tenant'. Keep allocation in the note: 'Under Allocate capacity, enter the number of Copilot Credits to allocate.' Both controls are documented on the cited tutorial's allocation panel. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
+- [supported, minor] controls[2].api; Governance controls / command: PUT /licensing/allocationsV2?api-version=2024-10-01 sets an environment's Copilot credit allocation and tenant-pool enforcement rule. | Found: $apiVersion    = "2024-10-01" ... Invoke-RestMethod -Method Put ... -Uri "$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion" | Fix: Keep the call unchanged. Append to controls[2].note: 'The request body identifies scope.environmentId and sets allocatedEntitlements with entitlementId MCSMessages, allocation.quantity and enforcementRules; ruleType TenantPool with enabled false disables tenant-pool draw.' These properties are documented in the cited tutorial. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
+- [supported, minor] controls[3].ui; Governance controls / admin-path: Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic reaches the tenant's provider settings. | Found: Under Available subprocessors for your organization, select Anthropic. ... Under Choose which users can access Anthropic models, select All users, or specify users and groups | Fix: Extend controls[3].ui.path to 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. The existing note already gives the choices; the cited page documents this final control. | Source: https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor
 -->

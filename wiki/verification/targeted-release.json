@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Targeted release: who gets Microsoft 365 updates early, and what replaces it in commercial clouds in January 2027?",
   "status": "verified",
-  "date": "2026-12-23",
+  "date": "2026-12-31",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,131 +15,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 87,
-    "confirmed": 87,
+    "claims": 90,
+    "confirmed": 90,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The page passes: Microsoft's documentation supports the retirement dates, replacement release options, administrative paths, roles and limits. The Frontier toggle is documented on the separately cited Frontier setup page, which completes the route given on the retirement page.",
+  "summary": "The retirement dates, enrollment restrictions, replacement release options and all five admin paths are supported by Microsoft Learn. All five cited pages were readable in this check; the earlier HTTP 429 responses did not indicate missing documentation.",
   "claims": [
     {
       "n": 1,
-      "where": "controls[0].ui; Governance controls: first table row",
-      "type": "admin-path",
-      "claim": "In Microsoft 365 admin center, the organisation-wide Targeted release option is at Settings > Org settings > Organization profile > Release preferences > Targeted release for everyone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-      "quote": "Under the Organization profile tab, choose Release preferences.\nTo enable Targeted release for all users in your organization, select Targeted release for everyone, then select Save changes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "controls[0].api; Governance controls: No automation",
-      "type": "absence",
-      "claim": "Microsoft has not documented automation to set the tenant's Targeted release preference.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Targeted release Standard Deferred release preferences PowerShell Graph API configure Frontier enrollment; \"Set-MsolCompanySettings\" \"ReleaseTrack\". Opened release-options-in-office-365 and graph/api/organization-update; no release-preference setter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "controls[1].ui; Governance controls: second table row",
-      "type": "admin-path",
-      "claim": "The selected-user control is at Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Targeted release for selected users > Select users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-      "quote": "To enable Targeted release for some people in your organization, select Targeted release for selected users, then select Save.\nChoose Select users to add users one at a time, or Upload users to add them in bulk.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "controls[1].api; Governance controls: No automation",
-      "type": "absence",
-      "claim": "Microsoft has not documented an API or PowerShell operation to manage Targeted release user assignments.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/powershell \"Targeted release\" \"release preferences\"; \"Targeted release\" \"Microsoft Graph\" \"releaseTrack\". Read release-options-in-office-365 and returned setup excerpts; no assignment-writing operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "controls[2].ui; Governance controls: third table row",
-      "type": "admin-path",
-      "claim": "Deferred release is selected at Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Deferred release.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-      "quote": "In the Microsoft 365 admin center, go to Settings > Org settings.\nUnder the Organization profile tab, select Release preferences.\nFrom the Release preferences panel, choose either Standard release or Deferred release.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "controls[2].api; Governance controls: No automation",
-      "type": "absence",
-      "claim": "Microsoft has not documented automation to configure Standard release, Deferred release or their audience exceptions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Deferred release\" \"PowerShell\" \"API\"; Microsoft 365 Targeted release Standard Deferred release preferences PowerShell Graph API configure Frontier enrollment. Opened configure-release-options, release-options-faq and graph/api/organization-update; no setting operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "controls[3].ui; Governance controls: fourth table row",
-      "type": "admin-path",
-      "claim": "The alternative general-availability preferences route is Microsoft 365 admin center > Copilot > Settings > View all > Copilot Release preferences: General availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
-      "quote": "Review and configure Standard release or Deferred release preferences under Copilot > Settings > View all > Copilot Release preferences: General availability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "controls[3].api; Governance controls: No automation",
-      "type": "absence",
-      "claim": "Microsoft has not documented an automation equivalent for the alternative general-availability preferences control.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 unified release preferences not available Copilot Settings View all General availability mid November 2026; \"Deferred release\" \"PowerShell\" \"API\". Opened targeted-release-retirement and configure-release-options; found UI instructions, not an automation operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "controls[4].ui; Governance controls: fifth table row",
-      "type": "admin-path",
-      "claim": "The existing Frontier enrollment route is Microsoft 365 admin center > Copilot > Settings > View all > Copilot Frontier > Turn on Frontier.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-      "quote": "In the Microsoft 365 admin center, go to Copilot > Settings.\nSelect the View all tab.\nIn the Search all Copilot settings search bar, type \"Frontier\".\nSelect Copilot Frontier.\nTo opt in to Frontier preview, toggle Turn on Frontier to On.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "controls[4].api; Governance controls: No automation",
-      "type": "absence",
-      "claim": "Microsoft has not documented an automation equivalent for the Frontier enrollment audience control shown here.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Frontier\" \"enrollment\" \"Graph API\"; \"release preferences\" \"Copilot\" \"API\" \"tenant configuration\". Opened get-started-frontier, graph/utcm-copilot-resources and utcm-remediation-applyonce-resources: TCM documents tenant OCPS policy, not this enrollment/audience operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Targeted release provides early access to Microsoft 365 service updates.",
+      "claim": "Targeted release gives an organisation early access to Microsoft 365 service updates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "By opting-in to Targeted release, you and your users can be the first to see the latest updates and help shape the product by providing early feedback.",
@@ -147,29 +37,7 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "summary; What it is; The three settings",
-      "type": "behaviour",
-      "claim": "Targeted release for everyone gives the entire organisation the Targeted release experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-      "quote": "If you Set up the release option in the admin center for this option, all your users will get the Targeted release experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "summary; What it is; The three settings",
-      "type": "behaviour",
-      "claim": "Targeted release for selected users gives early access to users the administrator selects.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-      "quote": "If you Set up the release option in the admin center for this option, you can define specific users, usually power users, to receive early access to features and functionality.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
+      "n": 2,
       "where": "What it is; The three settings",
       "type": "default",
       "claim": "Standard release is the default release option.",
@@ -180,21 +48,43 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 3,
       "where": "What it is; The three settings",
       "type": "behaviour",
-      "claim": "Standard release users receive updates at broad release rather than through the early Targeted release audience.",
+      "claim": "Standard release delivers updates at broad release rather than giving users an early-release head start.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-      "quote": "For Microsoft 365, Standard release is the default option where you and your users receive the latest updates when they're released broadly to all customers.",
+      "quote": "you and your users receive the latest updates when they're released broadly to all customers.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 4,
+      "where": "summary; What it is; The three settings; controls[0]",
+      "type": "behaviour",
+      "claim": "Targeted release for everyone assigns the early-release experience to every user in the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
+      "quote": "If you Set up the release option in the admin center for this option, all your users will get the Targeted release experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What it is; The three settings; controls[1]",
+      "type": "behaviour",
+      "claim": "Targeted release for selected users assigns early access to the specific users an administrator adds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
+      "quote": "you can define specific users, usually power users, to receive early access to features and functionality.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "title; summary; What it is; What replaces it; Why it matters",
       "type": "date",
-      "claim": "Targeted release retires in commercial clouds in January 2027.",
+      "claim": "Targeted release retires in January 2027 for commercial clouds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
       "quote": "Microsoft is retiring Targeted release for Microsoft 365 services in January 2027 for commercial clouds and February 2027 for government clouds.",
@@ -202,10 +92,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 7,
       "where": "summary; What it is; What replaces it; controls[0].note",
       "type": "date",
-      "claim": "Targeted release retires in government clouds in February 2027.",
+      "claim": "Targeted release retires in February 2027 for government clouds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
       "quote": "Microsoft is retiring Targeted release for Microsoft 365 services in January 2027 for commercial clouds and February 2027 for government clouds.",
@@ -213,10 +103,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "summary; What it is",
+      "n": 8,
+      "where": "summary; What it is; What replaces it",
       "type": "behaviour",
-      "claim": "Microsoft is replacing Targeted release with an audience-based model of Frontier, Standard release and Deferred release.",
+      "claim": "The replacement audience-based release model consists of Frontier, Standard release and Deferred release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
       "quote": "Microsoft 365 feature updates that currently use Targeted release will transition to Frontier, Standard release, and Deferred release.",
@@ -224,10 +114,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 9,
       "where": "Where it applies",
       "type": "applicability",
-      "claim": "The documented release options apply to New Outlook for Windows.",
+      "claim": "These release options apply to New Outlook for Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "The Microsoft 365 updates described in this article apply to New Outlook for Windows, Outlook on the web, OneDrive, SharePoint Online, Office for the web, Microsoft Teams, and Microsoft 365 admin center.",
@@ -235,10 +125,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 10,
       "where": "Where it applies",
       "type": "applicability",
-      "claim": "The documented release options apply to Outlook on the web.",
+      "claim": "These release options apply to Outlook on the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "The Microsoft 365 updates described in this article apply to New Outlook for Windows, Outlook on the web, OneDrive, SharePoint Online, Office for the web, Microsoft Teams, and Microsoft 365 admin center.",
@@ -246,10 +136,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 11,
       "where": "Where it applies",
       "type": "applicability",
-      "claim": "The documented release options apply to OneDrive.",
+      "claim": "These release options apply to OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "The Microsoft 365 updates described in this article apply to New Outlook for Windows, Outlook on the web, OneDrive, SharePoint Online, Office for the web, Microsoft Teams, and Microsoft 365 admin center.",
@@ -257,10 +147,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 12,
       "where": "Where it applies",
       "type": "applicability",
-      "claim": "The documented release options apply to SharePoint Online.",
+      "claim": "These release options apply to SharePoint Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "The Microsoft 365 updates described in this article apply to New Outlook for Windows, Outlook on the web, OneDrive, SharePoint Online, Office for the web, Microsoft Teams, and Microsoft 365 admin center.",
@@ -268,10 +158,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 13,
       "where": "Where it applies",
       "type": "applicability",
-      "claim": "The documented release options apply to Office for the web.",
+      "claim": "These release options apply to Office for the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "The Microsoft 365 updates described in this article apply to New Outlook for Windows, Outlook on the web, OneDrive, SharePoint Online, Office for the web, Microsoft Teams, and Microsoft 365 admin center.",
@@ -279,10 +169,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 14,
       "where": "Where it applies",
       "type": "applicability",
-      "claim": "The documented release options apply to Microsoft Teams.",
+      "claim": "These release options apply to Microsoft Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "The Microsoft 365 updates described in this article apply to New Outlook for Windows, Outlook on the web, OneDrive, SharePoint Online, Office for the web, Microsoft Teams, and Microsoft 365 admin center.",
@@ -290,10 +180,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 15,
       "where": "Where it applies",
       "type": "applicability",
-      "claim": "The documented release options apply to the Microsoft 365 admin center.",
+      "claim": "These release options apply to the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "The Microsoft 365 updates described in this article apply to New Outlook for Windows, Outlook on the web, OneDrive, SharePoint Online, Office for the web, Microsoft Teams, and Microsoft 365 admin center.",
@@ -301,8 +191,8 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Where it applies; Risks and limits: Microsoft 365 Apps are outside it",
+      "n": 16,
+      "where": "Where it applies; Risks and limits: Microsoft 365 Apps",
       "type": "applicability",
       "claim": "These service release options do not govern Microsoft 365 Apps.",
       "status": "supported",
@@ -312,21 +202,21 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Where it applies; Risks and limits: Microsoft 365 Apps are outside it",
+      "n": 17,
+      "where": "Where it applies; Risks and limits: Microsoft 365 Apps",
       "type": "behaviour",
       "claim": "Microsoft 365 Apps update timing is managed through update channels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-      "quote": "These updates don't apply to Microsoft 365 Apps, which are managed separately via update channels, such as the Current Channel and Monthly Enterprise Channel.",
+      "quote": "Microsoft 365 Apps, which are managed separately via update channels, such as the Current Channel and Monthly Enterprise Channel.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 18,
       "where": "Where it applies",
       "type": "behaviour",
-      "claim": "Release options are best-effort mechanisms that are not guaranteed for every update or at all times.",
+      "claim": "Microsoft describes these release options as best effort, without guaranteeing their use for every update.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "These release options are targeted, best effort ways to release changes to Microsoft 365 but can't be guaranteed at all times or for all updates.",
@@ -334,10 +224,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 19,
       "where": "Where it applies: government plans",
-      "type": "availability",
-      "claim": "The Targeted release page lists new Outlook for the Office 365 GCC, GCC High and DoD plans.",
+      "type": "applicability",
+      "claim": "For Office 365 GCC, GCC High and DoD, Learn lists new Outlook, OneDrive, SharePoint, Microsoft 365 for web, the admin center and some Exchange Online components.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "Office 365 GCC plan or the Office 365 GCC High plan and DoD plan for the following services: new Outlook, OneDrive, SharePoint in Microsoft 365, Microsoft 365 for web, Microsoft 365 admin center, and some components of Exchange Online.",
@@ -345,62 +235,7 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Where it applies: government plans",
-      "type": "availability",
-      "claim": "The Targeted release page lists OneDrive for the Office 365 GCC, GCC High and DoD plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-      "quote": "for the following services: new Outlook, OneDrive, SharePoint in Microsoft 365, Microsoft 365 for web, Microsoft 365 admin center, and some components of Exchange Online.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Where it applies: government plans",
-      "type": "availability",
-      "claim": "The Targeted release page lists SharePoint in Microsoft 365 for the Office 365 GCC, GCC High and DoD plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-      "quote": "for the following services: new Outlook, OneDrive, SharePoint in Microsoft 365, Microsoft 365 for web, Microsoft 365 admin center, and some components of Exchange Online.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Where it applies: government plans",
-      "type": "availability",
-      "claim": "The Targeted release page lists Microsoft 365 for web for the Office 365 GCC, GCC High and DoD plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-      "quote": "for the following services: new Outlook, OneDrive, SharePoint in Microsoft 365, Microsoft 365 for web, Microsoft 365 admin center, and some components of Exchange Online.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Where it applies: government plans",
-      "type": "availability",
-      "claim": "The Targeted release page lists Microsoft 365 admin center for the Office 365 GCC, GCC High and DoD plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-      "quote": "for the following services: new Outlook, OneDrive, SharePoint in Microsoft 365, Microsoft 365 for web, Microsoft 365 admin center, and some components of Exchange Online.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Where it applies: government plans",
-      "type": "availability",
-      "claim": "The Targeted release page lists some Exchange Online components for the Office 365 GCC, GCC High and DoD plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-      "quote": "for the following services: new Outlook, OneDrive, SharePoint in Microsoft 365, Microsoft 365 for web, Microsoft 365 admin center, and some components of Exchange Online.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
+      "n": 20,
       "where": "The three settings",
       "type": "behaviour",
       "claim": "A release-setting change can take up to 24 hours to take effect.",
@@ -411,10 +246,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[0].note; controls[1].note; What replaces it; Why it matters; Risks and limits",
+      "n": 21,
+      "where": "controls[0].note; controls[1].note; What replaces it; Risks and limits: Commercial enrolment",
       "type": "date",
-      "claim": "Since November 2026 commercial-cloud admins cannot add, remove or otherwise modify Targeted release enrollment.",
+      "claim": "Since November 2026, commercial-cloud administrators cannot add, remove or modify Targeted release enrolments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
       "quote": "As of November 2026, admins in commercial clouds can no longer add users to, remove users from, or otherwise modify Targeted release enrollment.",
@@ -422,21 +257,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "What replaces it; What to check: record current assignments",
-      "type": "behaviour",
-      "claim": "Commercial-cloud admins can still view existing Targeted release assignments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
-      "quote": "Admins can still view existing Targeted release assignments and configure Frontier, Standard release, and Deferred release preferences through the unified release experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
+      "n": 22,
       "where": "controls[0].note; What replaces it",
       "type": "date",
-      "claim": "The restriction on changing government-cloud Targeted release enrollment starts in January 2027.",
+      "claim": "Government-cloud Targeted release enrolment changes close in January 2027.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
       "quote": "This enrollment restriction takes effect in government clouds in January 2027.",
@@ -444,21 +268,32 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "What replaces it; Why it matters",
-      "type": "date",
-      "claim": "Existing commercial-cloud Targeted release assignments cease determining feature delivery in January 2027.",
+      "n": 23,
+      "where": "What replaces it; What to check",
+      "type": "behaviour",
+      "claim": "Commercial-cloud administrators can still view existing Targeted release assignments before retirement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
-      "quote": "January 2027 | Commercial clouds:- Targeted release retires.- Existing Targeted release assignments no longer determine feature delivery for applicable Microsoft 365 services.",
+      "quote": "Admins can still view existing Targeted release assignments and configure Frontier, Standard release, and Deferred release preferences through the unified release experience.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 24,
+      "where": "What replaces it; Why it matters",
+      "type": "behaviour",
+      "claim": "After commercial retirement in January 2027, Targeted release assignments no longer determine feature delivery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
+      "quote": "Existing Targeted release assignments no longer determine feature delivery for applicable Microsoft 365 services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "What replaces it",
       "type": "behaviour",
-      "claim": "After Targeted release retirement, users follow their configured Standard release or Deferred release preference.",
+      "claim": "After retirement, users follow their configured Standard release or Deferred release preference.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-faq",
       "quote": "After retirement, Targeted release assignments will no longer be used for feature delivery. Users and tenants will follow their configured Standard release or Deferred release preference.",
@@ -466,10 +301,21 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 26,
+      "where": "What replaces it; Risks and limits: Deferred release",
+      "type": "behaviour",
+      "claim": "Deferred release delays only deferred-eligible major updates rather than every update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "If you have configured Deferred release for your organization, updates that aren't eligible for Deferred release aren't delayed and these updates are released to Deferred release users on the same schedule as Standard release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "What replaces it",
       "type": "behaviour",
-      "claim": "Deferred release delays eligible major updates approximately 30 days from the start of Standard release rollout.",
+      "claim": "The Deferred release delay is approximately 30 days from the start of rollout to Standard release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
       "quote": "Deferred release lets you delay deferred-eligible major updates for specific users for approximately 30 days after rollout to the Standard release audience begins.",
@@ -477,10 +323,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "What replaces it; controls[4].governs; What to check: Frontier",
+      "n": 28,
+      "where": "What replaces it; controls[4]; What to check",
       "type": "behaviour",
-      "claim": "Frontier provides pre-release access before general availability.",
+      "claim": "Frontier provides pre-release access to eligible features before general availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "The Microsoft Frontier program gives organizations preview access to innovative and emerging capabilities in Microsoft 365 before those features reach general availability (GA).",
@@ -488,10 +334,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 29,
       "where": "What replaces it",
       "type": "availability",
-      "claim": "Standard release and Deferred release are supported in GCC, GCC High and DoD after Targeted release retirement.",
+      "claim": "Standard release is supported in GCC, GCC High and DoD after Targeted release retires.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
       "quote": "For customers in GCC, GCC High, and DoD environments, Standard release and Deferred release are the supported release options following the retirement of Targeted release.",
@@ -499,8 +345,19 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "What replaces it; controls[4].note",
+      "n": 30,
+      "where": "What replaces it",
+      "type": "availability",
+      "claim": "Deferred release is supported in GCC, GCC High and DoD after Targeted release retires.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
+      "quote": "For customers in GCC, GCC High, and DoD environments, Standard release and Deferred release are the supported release options following the retirement of Targeted release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[4].note; What replaces it",
       "type": "availability",
       "claim": "Frontier is not currently available in government clouds.",
       "status": "supported",
@@ -510,32 +367,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Why it matters: historical Targeted release guidance",
+      "n": 32,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft's Targeted release guidance recommends keeping most users in Standard release and assigning IT pros and power users to Targeted release.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-      "quote": "Keep most users in Standard release and assign IT pros and power users to Targeted release to evaluate new features ahead of broader rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Why it matters: help desk",
-      "type": "behaviour",
-      "claim": "Microsoft advises opting the help desk into Targeted release.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-      "quote": "It's important to ensure that your help desk is opted into Targeted release so that they have access to the Targeted release features needed to support your users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Why it matters: piloting service changes",
-      "type": "behaviour",
-      "claim": "Targeted release enables testing and validation before updates reach all users.",
+      "claim": "Targeted release enables organisations to pilot service changes before worldwide release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "Test and validate new updates before they're released to all users in the organization.",
@@ -543,10 +378,54 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Why it matters: user guidance",
+      "n": 33,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Targeted release enables preparation of user notifications and documentation before worldwide release.",
+      "claim": "Microsoft recommends keeping most users in Standard release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
+      "quote": "Keep most users in Standard release and assign IT pros and power users to Targeted release to evaluate new features ahead of broader rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft recommends assigning IT pros and power users to Targeted release for early evaluation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
+      "quote": "Keep most users in Standard release and assign IT pros and power users to Targeted release to evaluate new features ahead of broader rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft recommends opting the help desk into Targeted release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
+      "quote": "It's important to ensure that your help desk is opted into Targeted release so that they have access to the Targeted release features needed to support your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft describes testing and validating upcoming updates as a benefit of Targeted release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
+      "quote": "Test and validate new updates before they're released to all users in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft says Targeted release users can prepare user guidance before worldwide release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "Prepare user notification and documentation before updates are released worldwide.",
@@ -554,32 +433,32 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Why it matters: support preparation",
+      "n": 38,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Targeted release enables help-desk preparation for upcoming changes.",
+      "claim": "Microsoft says Targeted release supports help-desk preparation before worldwide release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-      "quote": "Prepare internal help-desk for upcoming changes.",
+      "quote": "Targeted release users can then prepare user notifications, documentation, and the internal help desk before updates are released worldwide.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Why it matters: migration",
+      "n": 39,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft will not automatically change release preference settings.",
+      "claim": "Microsoft will not automatically modify release preference settings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-      "quote": "Microsoft won't automatically change your release preference settings.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-faq",
+      "quote": "No, Microsoft won't automatically modify your release preference settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Why it matters: migration",
+      "n": 40,
+      "where": "Why it matters",
       "type": "default",
-      "claim": "Targeted release users default to Standard release at retirement if no replacement preference is configured.",
+      "claim": "Targeted release users default to Standard release on retirement if no other preference is configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "If you don't configure these preferences, users and tenants enrolled in Targeted release default to Standard release when Targeted release is retired.",
@@ -587,65 +466,76 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Why it matters: replacement pilot pattern",
+      "n": 41,
+      "where": "Why it matters; What to check",
       "type": "behaviour",
-      "claim": "Microsoft recommends a Deferred release tenant default to preserve an early-validation pattern formerly using selected Targeted release users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-faq",
-      "quote": "To preserve your early-validation pattern, enroll your tenant in Deferred release to provide additional time for readiness, validation, and change management, and assign a subset of users to Standard release for immediate access to eligible features at general availability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Why it matters; What to check: pilot assignments",
-      "type": "behaviour",
-      "claim": "Microsoft recommends assigning validation, support or pilot users to Standard release when using the replacement Deferred release pattern.",
+      "claim": "For the selected-user pilot pattern, Microsoft recommends Deferred release for the organisation with validation, support or pilot users assigned to Standard release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
-      "quote": "Under Assign users or groups for standard release, add validation, support, or pilot users.",
+      "quote": "To preserve using an early production validation group while giving your broader organization additional time to prepare: - Choose Deferred release- Under Assign users or groups for standard release, add validation, support, or pilot users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 42,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The release-options pages publish no licensing prerequisite specific to selecting Targeted release, Standard release or Deferred release.",
+      "claim": "Microsoft's release options pages publish no licence requirement specific to Targeted release.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Targeted release Standard Deferred release licensing price cost requirements. Read release-options-in-office-365 and configure-release-options, including prerequisites, plus release-options-faq: prerequisites name administrator roles, not a release-option licence.",
+      "quote": "Searched: 'Microsoft 365 Targeted release Standard Deferred release licensing price subscription cost test subscription'; read release-options-in-office-365, targeted-release-retirement, configure-release-options and release-options-faq; no Targeted release-specific licence prerequisite.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 43,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The release-options pages publish no price for Targeted release, Standard release or Deferred release.",
+      "claim": "Microsoft's release options pages publish no licence requirement specific to Standard release.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Targeted release Standard Deferred release licensing price cost requirements. Opened release-options-in-office-365, configure-release-options, targeted-release-retirement and release-options-faq; no price for these release options is stated.",
+      "quote": "Searched: 'Microsoft 365 Targeted release Standard Deferred release licensing price subscription cost test subscription'; read release-options-in-office-365, targeted-release-retirement, configure-release-options and release-options-faq; no Standard release-specific licence prerequisite.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 44,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The release-options pages publish no meter for Targeted release, Standard release or Deferred release.",
+      "claim": "Microsoft's release options pages publish no licence requirement specific to Deferred release.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Targeted release Standard Deferred release licensing price cost requirements. Opened release-options-in-office-365, configure-release-options, targeted-release-retirement and release-options-faq; no release-option consumption meter is stated.",
+      "quote": "Searched: 'Microsoft 365 Targeted release Standard Deferred release licensing price subscription cost test subscription'; read release-options-in-office-365, targeted-release-retirement, configure-release-options and release-options-faq; no Deferred release-specific licence prerequisite.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Cost and licensing: test subscription",
+      "n": 45,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft's release options pages publish no price for Targeted release, Standard release or Deferred release.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Targeted release Standard Deferred release licensing price subscription cost test subscription'; read release-options-in-office-365, targeted-release-retirement, configure-release-options and release-options-faq; no price for these release options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft's release options pages publish no meter for Targeted release, Standard release or Deferred release.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Targeted release Standard Deferred release licensing price subscription cost test subscription'; read release-options-in-office-365, targeted-release-retirement, configure-release-options and release-options-faq; no meter for these release options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "Microsoft recommends a test subscription for organisations with more than 300 users considering organisation-wide Targeted release.",
+      "claim": "For organisations with more than 300 users considering organisation-wide Targeted release, Microsoft recommends a test subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "For organizations with more than 300 users, we recommend using a test subscription for this option.",
@@ -653,10 +543,10 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Cost and licensing: test subscription",
+      "n": 48,
+      "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "Microsoft directs administrators to their Microsoft contact for test subscription information.",
+      "claim": "Microsoft directs readers to their Microsoft contact for test-subscription information.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "For test subscription information, reach out to your Microsoft contact.",
@@ -664,21 +554,21 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Cost and licensing: test subscription",
+      "n": 49,
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The Targeted release setup page publishes no test subscription price.",
+      "claim": "The Targeted release setup page publishes no test-subscription price.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Targeted release Standard Deferred release licensing price cost requirements. Read release-options-in-office-365, including Targeted release for entire organization: it refers readers to their Microsoft contact and gives no test subscription price.",
+      "quote": "Searched: 'Microsoft 365 Targeted release Standard Deferred release licensing price subscription cost test subscription'; opened release-options-in-office-365 in full; its test-subscription paragraph directs readers to a Microsoft contact and gives no price.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Cost and licensing: Frontier",
+      "n": 50,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Frontier has its own applicable terms.",
+      "claim": "Frontier has its own participation terms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Frontier experiences are governed by your existing customer agreements, including the Product Terms and Microsoft Data Protection Addendum (DPA).",
@@ -686,10 +576,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Risks and limits: Per-organisation features skip selected users",
+      "n": 51,
+      "where": "Risks and limits: Per-organisation features",
       "type": "behaviour",
-      "claim": "Some Targeted release features roll out to an entire organisation simultaneously.",
+      "claim": "Some features roll out to an entire organisation at once.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "Some features only roll out on a per-organization basis, which means that the entire organization receives access to the feature at the same time.",
@@ -697,10 +587,10 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Risks and limits: Per-organisation features skip selected users",
+      "n": 52,
+      "where": "Risks and limits: Per-organisation features",
       "type": "behaviour",
-      "claim": "Selected Targeted release users cannot receive those organisation-level features early.",
+      "claim": "Targeted release for selected users cannot deliver per-organisation features early.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "For features like this, it's not possible for selected users in the Targeted release program to get the feature early.",
@@ -708,8 +598,8 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Risks and limits: Per-organisation features skip selected users",
+      "n": 53,
+      "where": "Risks and limits: Per-organisation features",
       "type": "behaviour",
       "claim": "Seeing all Targeted release features requires organisation-wide Targeted release or a test organisation.",
       "status": "supported",
@@ -719,10 +609,10 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Risks and limits: Opting out removes features",
+      "n": 54,
+      "where": "Risks and limits: Opting out",
       "type": "behaviour",
-      "claim": "Switching from Targeted release back to Standard release can remove features not yet in Standard release.",
+      "claim": "Returning from Targeted release to Standard release can remove access to features not yet in Standard release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "If you switch from Targeted release back to Standard release track, your users may lose access to features that haven't reached Standard release yet.",
@@ -730,7 +620,7 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 55,
       "where": "Risks and limits: No guaranteed timeline",
       "type": "behaviour",
       "claim": "Microsoft does not guarantee an exact release timeline.",
@@ -741,10 +631,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 56,
       "where": "Risks and limits: No guaranteed timeline",
       "type": "behaviour",
-      "claim": "Large or complex updates can take longer to release.",
+      "claim": "Large or complex updates can take longer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "Large or complex updates may take longer than others so that no users are adversely affected.",
@@ -752,8 +642,8 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Risks and limits: Microsoft 365 Apps are outside it",
+      "n": 57,
+      "where": "Risks and limits: Microsoft 365 Apps",
       "type": "applicability",
       "claim": "Targeted release retirement does not affect Microsoft 365 Apps update channels.",
       "status": "supported",
@@ -763,10 +653,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 58,
       "where": "Risks and limits: Deferred release; Governance controls: Watching it",
-      "type": "applicability",
-      "claim": "Deferred release applies only to features tagged in Message center as both Major update and Deferred feature.",
+      "type": "behaviour",
+      "claim": "Deferred release eligibility is identified by both Major update and Deferred feature tags in Message center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-faq",
       "quote": "Deferred release only supports features tagged in Message center posts as both Major update and Deferred feature.",
@@ -774,7 +664,7 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 59,
       "where": "Risks and limits: Deferred release",
       "type": "behaviour",
       "claim": "Tenant-level changes might reach all users at once regardless of audience assignments.",
@@ -785,21 +675,21 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 60,
       "where": "controls[2].note; Risks and limits: Exception limit",
       "type": "behaviour",
-      "claim": "Standard release and Deferred release support up to 10,000 user exceptions.",
+      "claim": "Standard release and Deferred release exceptions have a 10,000-user limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-      "quote": "You can add up to 10,000 exceptions to Standard release or Deferred release.",
+      "quote": "You can add up to 10,000 exceptions to Standard release or Deferred release. Each user in a security group and each user added individually count toward the 10,000-user limit.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
+      "n": 61,
       "where": "Risks and limits: Exception limit",
       "type": "behaviour",
-      "claim": "Each security-group member counts individually toward the 10,000-user exception limit.",
+      "claim": "Each member of an assigned security group counts toward the exception limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
       "quote": "Each user in a security group and each user added individually count toward the 10,000-user limit.",
@@ -807,19 +697,63 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 62,
       "where": "Risks and limits: Exception limit",
       "type": "behaviour",
-      "claim": "Adding users to an already assigned security group beyond the exception limit produces an admin-center error.",
+      "claim": "Adding users to an already assigned security group beyond the 10,000-user exception limit produces an admin-center error.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-faq",
-      "quote": "you will receive an error in the Microsoft 365 admin center and will need to remove some user exceptions before adding additional ones:\nIf you later add users to a security group that's already included as an exception and the exception limit then exceeds 10,000",
+      "quote": "you will receive an error in the Microsoft 365 admin center and will need to remove some user exceptions before adding additional ones",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
-      "where": "controls[1].note; Governance controls: second table row",
+      "n": 63,
+      "where": "controls[0].ui; Governance controls: table row 1",
+      "type": "admin-path",
+      "claim": "The organisation-wide Targeted release path is Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Targeted release for everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
+      "quote": "In the Microsoft 365 admin center, go to Settings > Org settings. ... Organization profile ... Release preferences. ... To enable Targeted release for all users in your organization, select Targeted release for everyone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[0].api; Governance controls: No automation",
+      "type": "absence",
+      "claim": "No PowerShell, Microsoft Graph or other API operation is documented for setting the organisation's Targeted release option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 release preferences Targeted Standard Deferred release PowerShell Microsoft Graph API configure'; opened release-options-in-office-365 and Graph organization/update references; no operation sets this release option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[1].ui; Governance controls: table row 2",
+      "type": "admin-path",
+      "claim": "The selected-user path is Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Targeted release for selected users > Select users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
+      "quote": "Settings > Org settings. ... Organization profile ... Release preferences. ... select Targeted release for selected users ... Choose Select users to add users one at a time, or Upload users to add them in bulk.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[1].api; Governance controls: No automation",
+      "type": "absence",
+      "claim": "No PowerShell, Microsoft Graph or other API operation is documented for changing the Targeted release user list.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 release preferences Targeted Standard Deferred release PowerShell Microsoft Graph API configure'; read release-options-in-office-365, targeted-release-retirement and Graph organization/update references; no user-assignment operation for Targeted release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[1].note; Governance controls: table row 2",
       "type": "behaviour",
       "claim": "Upload users adds Targeted release users in bulk.",
       "status": "supported",
@@ -829,10 +763,43 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "controls[2].note; controls[3].governs; What to check: unified experience",
+      "n": 68,
+      "where": "controls[2].ui; Governance controls: table row 3",
+      "type": "admin-path",
+      "claim": "The unified Deferred release path is Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Deferred release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "In the Microsoft 365 admin center, go to Settings > Org settings. ... Organization profile ... select Release preferences. From the Release preferences panel, choose either Standard release or Deferred release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[2].api; Governance controls: No automation",
+      "type": "absence",
+      "claim": "No PowerShell, Microsoft Graph or other API operation is documented for configuring unified Standard release or Deferred release preferences.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 release preferences Targeted Standard Deferred release PowerShell Microsoft Graph API configure' and '\"Deferred release\" \"PowerShell\"'; opened configure-release-options, release-options-faq and Graph organization/update references; no preference-setting operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[2].governs; Governance controls: table row 3",
+      "type": "behaviour",
+      "claim": "The organisation's Standard or Deferred release default supports individual-user and security-group exceptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "Assign any user or security group exceptions. You can add up to 10,000 exceptions to Standard release or Deferred release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[2].note; Governance controls: table row 3; What to check",
       "type": "date",
-      "claim": "The unified release preferences experience began rolling out gradually in mid-November 2026 and might not yet be available to a tenant.",
+      "claim": "The unified release preferences experience started rolling out gradually in mid-November 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "The unified release preferences experience is rolling out gradually in mid-November 2026, so it might not be available in your organization yet.",
@@ -840,21 +807,76 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "controls[2].note",
+      "n": 72,
+      "where": "controls[2].note; Governance controls: table row 3",
       "type": "date",
-      "claim": "Government-cloud admins can manage Deferred release through the unified experience from February 2027.",
+      "claim": "Government-cloud administrators can manage Standard and Deferred release through the unified experience in February 2027.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
       "quote": "In February 2027, release preferences for Standard release and Deferred release can be managed by admins of goverment clouds through a similar unified release preferences experience.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
-      "where": "controls[4].note",
+      "n": 73,
+      "where": "controls[3].ui; Governance controls: table row 4",
+      "type": "admin-path",
+      "claim": "The Copilot general-availability preference path is Microsoft 365 admin center > Copilot > Settings > View all > Copilot Release preferences: General availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
+      "quote": "Review and configure Standard release or Deferred release preferences under Copilot > Settings > View all > Copilot Release preferences: General availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[3].api; Governance controls: No automation",
+      "type": "absence",
+      "claim": "No PowerShell, Microsoft Graph or other API operation is documented for the Copilot general-availability release preference control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 release preferences Targeted Standard Deferred release PowerShell Microsoft Graph API configure'; opened targeted-release-retirement, configure-release-options, release-options-faq and Graph organization/update references; no API for this preference control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[3].governs; What to check",
       "type": "behaviour",
-      "claim": "Frontier can be assigned to All users.",
+      "claim": "The documented Copilot settings route offers a way to configure general-availability release preferences when the gradually rolling-out unified experience is not yet available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
+      "quote": "Review and configure Standard release or Deferred release preferences under Copilot > Settings > View all > Copilot Release preferences: General availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[4].ui; Governance controls: table row 5",
+      "type": "admin-path",
+      "claim": "The Frontier path is Microsoft 365 admin center > Copilot > Settings > View all > Copilot Frontier > Turn on Frontier.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+      "quote": "In the Microsoft 365 admin center, go to Copilot > Settings. Select the View all tab. ... Select Copilot Frontier. To opt in to Frontier preview, toggle Turn on Frontier to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[4].api",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no PowerShell, Microsoft Graph or other API operation for the Frontier enrolment control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Frontier program enrollment Graph PowerShell manage release preferences API' and 'Microsoft 365 Frontier enrollment Turn on Frontier PowerShell Graph API admin control'; opened get-started-frontier and targeted-release-retirement; no enrolment API documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[4].note; Governance controls: table row 5",
+      "type": "behaviour",
+      "claim": "Frontier access can be assigned to All users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "All users - All users automatically receive Frontier features and agents.",
@@ -862,10 +884,10 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "controls[4].note",
+      "n": 79,
+      "where": "controls[4].note; Governance controls: table row 5",
       "type": "behaviour",
-      "claim": "Frontier can be assigned to Specific users and groups.",
+      "claim": "Frontier access can be assigned to Specific users and groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
       "quote": "Specific users and groups - Only specified users and groups automatically receive Frontier features and agents.",
@@ -873,35 +895,13 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 80,
       "where": "controls[0].note; Governance controls: Roles",
       "type": "role",
       "claim": "Office Apps Admin, Security Admin or AI Admin can configure Targeted release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-      "quote": "To configure Targeted release options, you need one of the following roles in the Microsoft 365 admin center:\nOffice Apps Admin\nSecurity Admin\nAI Admin",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "Office Apps Admin, Security Admin or AI Admin can configure Standard release.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-      "quote": "To configure Standard release and Deferred release options, you need one of the following roles in the Microsoft 365 admin center:\nOffice Apps Admin\nSecurity Admin\nAI Admin",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "Office Apps Admin, Security Admin or AI Admin can configure Deferred release.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-      "quote": "To configure Standard release and Deferred release options, you need one of the following roles in the Microsoft 365 admin center:\nOffice Apps Admin\nSecurity Admin\nAI Admin",
+      "quote": "To configure Targeted release options, you need one of the following roles in the Microsoft 365 admin center: Office Apps Admin Security Admin AI Admin",
       "severity": null,
       "fix": null
     },
@@ -909,10 +909,10 @@
       "n": 81,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Microsoft recommends using administrative roles with the fewest permissions.",
+      "claim": "Office Apps Admin, Security Admin or AI Admin can configure Standard and Deferred release.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-      "quote": "Microsoft recommends that you use roles with the fewest permissions.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
+      "quote": "To configure Standard release and Deferred release options, you need one of the following roles in the Microsoft 365 admin center: Office Apps Admin Security Admin AI Admin",
       "severity": null,
       "fix": null
     },
@@ -920,7 +920,18 @@
       "n": 82,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Microsoft recommends limiting Global Administrator to emergencies.",
+      "claim": "Microsoft recommends using roles with the fewest permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
+      "quote": "Microsoft recommends that you use roles with the fewest permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "Microsoft recommends limiting Global Administrator to emergency scenarios.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
       "quote": "Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role.",
@@ -928,18 +939,18 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 84,
       "where": "Governance controls: Timing, not switches",
       "type": "behaviour",
-      "claim": "Release preferences govern delivery timing rather than replacing feature-level enablement controls.",
+      "claim": "Release preferences govern delivery timing rather than serving as feature enable/disable switches.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-faq",
-      "quote": "No, Deferred release provides time to evaluate production-ready, generally available features. It works alongside existing admin controls, feature-level enable/disable settings (when available).",
+      "quote": "Deferred release provides time to evaluate production-ready, generally available features. It works alongside existing admin controls, feature-level enable/disable settings (when available).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 84,
+      "n": 85,
       "where": "Governance controls: Timing, not switches",
       "type": "behaviour",
       "claim": "Deferred release works alongside existing admin controls and feature-level settings.",
@@ -950,10 +961,10 @@
       "fix": null
     },
     {
-      "n": 85,
+      "n": 86,
       "where": "Governance controls: Timing, not switches",
       "type": "behaviour",
-      "claim": "Administrators cannot individually choose which features to defer through Deferred release.",
+      "claim": "Administrators cannot defer individual features through Deferred release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-faq",
       "quote": "No, you can't defer individual features. Deferred release applies to eligible major features that Microsoft identifies as a Deferred feature and Major update in Message center.",
@@ -961,7 +972,7 @@
       "fix": null
     },
     {
-      "n": 86,
+      "n": 87,
       "where": "Governance controls: Watching it",
       "type": "behaviour",
       "claim": "Message center tags features belonging to Targeted release, Standard, Deferred and Frontier releases.",
@@ -972,24 +983,46 @@
       "fix": null
     },
     {
-      "n": 87,
-      "where": "Why it matters: PDF thumbnail example",
+      "n": 88,
+      "where": "Open questions: Frontier government availability",
       "type": "absence",
-      "claim": "No separate administrative switch is documented for the example of PDF thumbnails in OneDrive and SharePoint on the web.",
+      "claim": "Microsoft has not published when Frontier will become available in GCC, GCC High or DoD.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"PDF thumbnails\" \"OneDrive\" \"SharePoint\" \"disable\". Read returned SharePoint sync and Windows ADMX_Thumbnails excerpts; those govern sync or File Explorer, not web PDF thumbnails. No applicable web-thumbnail administrative switch was found.",
+      "quote": "Searched: 'Microsoft 365 Frontier GCC GCC High DoD government availability date'; opened release-options-in-office-365, targeted-release-retirement, configure-release-options and get-started-frontier; government availability is currently excluded without a future date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Open questions: Targeted release list visibility",
+      "type": "absence",
+      "claim": "Microsoft has not clearly stated whether the existing commercial Targeted release user list remains visible after January 2027.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Targeted release\" \"after retirement\" \"view\" users January 2027'; read targeted-release-retirement, release-options-faq and configure-release-options; they document pre-retirement visibility but do not promise commercial list visibility after retirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Why it matters: PDF thumbnail example",
+      "type": "absence",
+      "claim": "The PDF thumbnail example has no documented feature-specific admin switch of its own.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 PDF thumbnails OneDrive SharePoint web Targeted release admin setting' and 'site:learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant PDF thumbnail panel disable'; read onedrive-pdf-features and reference excerpts; no panel switch.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-23T05:59:25.954Z",
+    "at": "2026-12-31T11:48:20.480Z",
     "summary": {
       "links": 5,
-      "unreachable": 0,
+      "unreachable": 5,
       "uiPaths": 5,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 5,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -997,28 +1030,28 @@
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-faq",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1027,7 +1060,7 @@
         "side": "ui",
         "governs": "Organisation's release option: Standard release, Targeted release for everyone or Targeted release for selected users",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Org settings",
@@ -1035,14 +1068,20 @@
           "Release preferences",
           "Targeted release for everyone"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Org settings",
+          "Organization profile",
+          "Release preferences",
+          "Targeted release for everyone"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which users receive Targeted release updates early",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Org settings",
@@ -1051,14 +1090,21 @@
           "Targeted release for selected users",
           "Select users"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Org settings",
+          "Organization profile",
+          "Release preferences",
+          "Targeted release for selected users",
+          "Select users"
+        ]
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "General availability timing: Standard release or Deferred release, with user and security group exceptions",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Org settings",
@@ -1066,28 +1112,39 @@
           "Release preferences",
           "Deferred release"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Org settings",
+          "Organization profile",
+          "Release preferences",
+          "Deferred release"
+        ]
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "General availability timing where the unified release preferences experience has not yet arrived",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Settings",
           "View all",
           "Copilot Release preferences: General availability"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Settings",
+          "View all",
+          "Copilot Release preferences: General availability"
+        ]
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Which users receive pre-release features through Frontier",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Settings",
@@ -1096,6 +1153,10 @@
           "Turn on Frontier"
         ],
         "missing": [
+          "Copilot",
+          "Settings",
+          "View all",
+          "Copilot Frontier",
           "Turn on Frontier"
         ]
       }
@@ -1125,6 +1186,12 @@
       "date": "2026-12-23",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-23",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]
