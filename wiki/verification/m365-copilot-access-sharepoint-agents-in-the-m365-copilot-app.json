@@ -3,7 +3,7 @@
   "roadmapId": 482601,
   "title": "Microsoft Copilot app: return to recently used SharePoint agents",
   "status": "verified-with-gaps",
-  "date": "2026-12-24",
+  "date": "2026-12-31",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 0,
     "minor": 3
   },
-  "summary": "Pass with minor qualifications about conflicting Microsoft descriptions of agent blocking and billing units. The roadmap facts and both control rows are supported; all seven cited pages flagged with HTTP 429 were successfully retrieved. Historical instructions addressed to the verifier in the page were ignored.",
+  "summary": "The roadmap facts, licensing context and both control rows are supported. Minor clarifications should acknowledge Microsoft's differing guidance on blocking SharePoint agents and its change from messages to Copilot Credits.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "The roadmap plans direct return to recently used SharePoint agents in the Copilot app.",
+      "claim": "The roadmap plans a way to return to recently used SharePoint agents directly in the Copilot app.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "With this new feature, you can quickly return to your most recently used SharePoint agents directly in the Microsoft 365 Copilot app.",
@@ -48,50 +48,6 @@
     },
     {
       "n": 3,
-      "where": "title; What's changing",
-      "type": "behaviour",
-      "claim": "The app called Microsoft 365 Copilot in the roadmap is now named Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
-      "quote": "The Microsoft 365 Copilot app is now called Microsoft Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap lists only the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The release phase listed in the roadmap is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: status; What's changing; Governance guidance; Open questions",
       "type": "record",
       "claim": "The supplied roadmap record still shows In development.",
@@ -102,13 +58,57 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 4,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap target is September CY2025, a past target rather than a confirmed delivery date.",
+      "claim": "The roadmap target is September CY2025, a past target rather than confirmed availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"targetDate\": \"September CY2025\"",
+      "quote": "\"targetDate\": \"September CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Web is the only platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
@@ -147,12 +147,12 @@
     },
     {
       "n": 12,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap description mentions returning to agents, not new actions or autonomous behaviour.",
+      "where": "title; What's changing",
+      "type": "behaviour",
+      "claim": "The app formerly called Microsoft 365 Copilot is now called Microsoft Copilot.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Use SharePoint agents seamlessly without navigating to the SharePoint site. With this new feature, you can quickly return to your most recently used SharePoint agents directly in the Microsoft 365 Copilot app.",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
+      "quote": "The Microsoft 365 Copilot app is now called Microsoft Copilot.",
       "severity": null,
       "fix": null
     },
@@ -160,93 +160,49 @@
       "n": 13,
       "where": "What's changing",
       "type": "absence",
-      "claim": "No Microsoft Learn description of this particular recently used SharePoint agents feature was found.",
+      "claim": "No Learn description of this specific recently used SharePoint agents feature was found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"482601\" \"SharePoint\"; \"SharePoint agents\" \"recently used\". Opened Manage access to agents in SharePoint, Upgrade agents in SharePoint and OneDrive, Copilot app overview and 2025 release notes; no description of this specific roadmap feature found.",
+      "quote": "Searched: \"SharePoint agents\" \"recently used\". Opened manage-access-agents-in-sharepoint, upgrade-sharepoint-agents and copilot-app-overview; found general SharePoint agent guidance but no description of this specific recent-agents list.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The location of this particular list inside the app is not established by the sources.",
+      "where": "front matter: defaultState; summary; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state of the recently used list is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"SharePoint agents\" \"recently used\"; \"SharePoint agents\" \"recent\" \"Copilot app\" \"list\". Read roadmap, app overview and manage-access page; general agent navigation does not establish this list's location.",
+      "quote": "Searched: SharePoint agents recently used list Copilot app default enable disable setting. Opened the roadmap record, manage-access-agents-in-sharepoint, copilot-app-overview and configure-copilot-admin-center; none states this list's default or automatic rollout behaviour.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing",
+      "where": "summary; Why it matters; Governance controls",
       "type": "absence",
-      "claim": "The number of agents held by the recently used list is not documented in the checked sources.",
+      "claim": "A control specific to the recently used SharePoint agents list is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint agents recently used list Copilot app who populates list account component how many sort order enable default administrator settings. Read app overview, manage-access and upgrade pages; no list-size limit found.",
+      "quote": "Searched: SharePoint agents recently used list Copilot app default enable disable setting. Opened configure-copilot-admin-center, manage-access-agents-in-sharepoint and agent-actions; these document general agent controls, not a separate control for this list.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
+      "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "The list's ordering is not documented beyond the roadmap describing recently used agents.",
+      "claim": "Microsoft has not explicitly linked this roadmap item to the .agent upgrade.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint agents recently used list Copilot app who populates list account component how many sort order enable default administrator settings. Read roadmap, app overview and manage-access page; no ordering specification found.",
+      "quote": "Searched: SharePoint agents recently used Copilot app list order limit populates identity upgrade agent builder; \"482601\" \"default\" \"control\" \"licensing\". Opened upgrade-sharepoint-agents and manage-access-agents-in-sharepoint; neither identifies this roadmap item or its recent-agents list.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The feature's default state is unknown, with no established automatic rollout or enablement requirement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint agents\" \"recently used\" \"Copilot\" default enable controls licensing. Read roadmap, manage-access, app overview and Configure Microsoft Copilot settings; none states this list's default or an existing-behaviour change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "summary; Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "No control specific to the recently used Copilot app list is documented in the checked sources.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint agents\" \"recently used\" \"Copilot\" default enable controls licensing. Opened Configure Microsoft Copilot settings, agent-actions, manage-access and Restricted Content Discovery; found general controls but no list-specific switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft has not identified the account or component that populates this recently used list in the checked documentation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint agents recently used list Copilot app who populates list account component how many sort order enable default administrator settings. Opened app overview and manage-access; no identity or list-population component specified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not explicitly linked this roadmap item to the .agent upgrade in the checked documentation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint agents recently used list Copilot app administrator role default switch upgrade .agent relationship 482601. Opened Upgrade agents in SharePoint and OneDrive and manage-access; neither identifies this roadmap item's relationship to the upgrade.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing; Risk assessment; Governance guidance",
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "Legacy SharePoint agents can be stored as .agent files.",
       "status": "supported",
@@ -256,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 18,
       "where": "What's changing",
       "type": "date",
       "claim": "Existing .agent agents continue working across SharePoint, Teams and the Copilot app until the end of March 2027.",
@@ -267,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 19,
       "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
       "type": "date",
-      "claim": "Agents in .agent files stop responding after March 2027.",
+      "claim": "Agents saved as .agent files stop responding after March 2027.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "After March 2027, .agent files will stop responding and you will have to upgrade to continue using them.",
@@ -278,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 20,
       "where": "What's changing",
       "type": "date",
-      "claim": "Microsoft says creation of SharePoint and OneDrive agents moves to Microsoft Copilot Agent Builder from mid-November 2026.",
+      "claim": "Microsoft says SharePoint and OneDrive agent creation moves to Copilot Agent Builder starting in mid-November 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "Starting in mid-November 2026, you'll use Microsoft Copilot Agent Builder to create agents for SharePoint and OneDrive.",
@@ -289,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Creating an agent in the new experience no longer saves a .agent file.",
+      "claim": "Creating an agent through the new experience no longer saves a .agent file.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
       "quote": "However, creating an agent no longer saves a .agent file in SharePoint or OneDrive.",
@@ -300,8 +256,8 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Why it matters; rationale: risk",
+      "n": 22,
+      "where": "Why it matters",
       "type": "behaviour",
       "claim": "SharePoint agents access organisation data in the same way as Copilot in other Microsoft 365 apps.",
       "status": "supported",
@@ -311,7 +267,18 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 23,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "An agent's responses depend on the user's permissions to its data sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "For users who access and use an agent in SharePoint, the agent's responses depend on each user's permissions to the agent's data sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "SharePoint agents use sites, pages and document libraries as knowledge sources.",
@@ -322,197 +289,87 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "n": 25,
+      "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Responses depend on each user's permissions to the agent's data sources.",
+      "claim": "Permissions on a .agent file determine access to the agent represented by that file.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "For users who access and use an agent in SharePoint, the agent's responses depend on each user's permissions to the agent's data sources.",
+      "quote": "When an agent is represented as .agent files, the permissions on the .agent file determine who can access or edit the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Permissions on a .agent file determine who can edit the agent represented by that file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "When an agent is represented as .agent files, the permissions on the .agent file determine who can access or edit the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not identified the account or component that populates this recently used list.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint agents recently used Copilot app list order limit populates identity upgrade agent builder; \"SharePoint agents\" \"recently used\" \"block\" \"list\" \"account\" \"administrator\". Opened manage-access-agents-in-sharepoint, upgrade-sharepoint-agents and copilot-app-overview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap description introduces no new agent actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Use SharePoint agents seamlessly without navigating to the SharePoint site. With this new feature, you can quickly return to your most recently used SharePoint agents directly in the Microsoft 365 Copilot app.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "For an agent represented by a .agent file, file permissions determine who can access it.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap description mentions no new autonomous behaviour.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "When an agent is represented as .agent files, the permissions on the .agent file determine who can access or edit the agent.",
+      "source": "roadmap record",
+      "quote": "Use SharePoint agents seamlessly without navigating to the SharePoint site. With this new feature, you can quickly return to your most recently used SharePoint agents directly in the Microsoft 365 Copilot app.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "For an agent represented by a .agent file, file permissions determine who can edit it.",
+      "where": "controls[0].governs; Governance controls: row 1",
+      "type": "applicability",
+      "claim": "Agent blocking is an organisation-wide control over the selected agent, subject to the SharePoint qualification in the row.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "When an agent is represented as .agent files, the permissions on the .agent file determine who can access or edit the agent.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Block and unblock | Restrict access to an agent across the organization, preventing any user from using it.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "Users with a Microsoft Copilot licence can use SharePoint agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "Currently, users with a Microsoft Copilot license can use the agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing; Governance controls",
-      "type": "licensing",
-      "claim": "Administrators can control agent access through Copilot licence assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "You can manage who can access agents through Copilot license assignment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance controls; rationale: cost",
-      "type": "licensing",
-      "claim": "Users without a Microsoft Copilot licence can be given agent access through pay-as-you-go billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "For users who aren't assigned a Microsoft Copilot license, you can control user access to agents through pay-as-you-go billing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is mixed, reflecting licensed-user and pay-as-you-go access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "You can manage who can access agents through Copilot license assignment. Or, if your organization has the pay-as-you-go billing set up, you can control who can access agents through the security groups assigned to the billing policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "A licence requirement specific to this recently used list is not published in the checked sources.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint agents recent list Microsoft Copilot app licensing feature charge price meter. Opened manage-access, app overview, pay-as-you-go billing and extensibility prerequisites; found general agent entitlement, not a separate list licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter or change in charges specific to the recently used list was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint agents recent list Microsoft Copilot app licensing feature charge price meter. Opened SharePoint pay-as-you-go billing, Copilot Studio billing-licensing and extensibility prerequisites; only general agent billing was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Cost and licensing: generative-answer billing rate",
-      "type": "cost",
-      "claim": "The cited SharePoint pay-as-you-go page lists a generative answer at 2 messages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-      "quote": "| Generative answer | 2 messages | No charge | 2 messages |",
-      "severity": "minor",
-      "fix": "Retain the attribution of both message figures to the SharePoint page. After them add: 'That SharePoint page uses messages; Microsoft's Copilot Studio licensing page says the common currency for agents changed from messages to Copilot Credits on September 1, 2025, without changing the pay-as-you-go rate.' Cite https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing, which states: 'Starting on September 1, 2025, the common currency for agents changed from messages to Copilot Credits. There's no change in the quantity per prepaid pack or to the pay-as-you-go rate.'"
-    },
-    {
-      "n": 38,
-      "where": "Cost and licensing: tenant graph grounding billing rate",
-      "type": "cost",
-      "claim": "The cited SharePoint pay-as-you-go page lists tenant graph grounding at 10 messages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-      "quote": "| Tenant graph grounding for messages | 10 messages | No charge | 10 messages |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "SharePoint agent usage charges appear under the Copilot Studio meter on the invoice.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-      "quote": "Charges of SharePoint agent usage appear under the Copilot Studio meter in your invoice.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The cited billing page includes interactive agent use by authenticated Microsoft Copilot users in Microsoft 365 apps and services at no extra cost.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-      "quote": "Interactive use of generative answers, tenant graph grounding and agent actions by authenticated Microsoft Copilot users, in Microsoft 365 apps and services, are included at no extra cost.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Administrative roles specific to managing this recently used list are not stated in the checked sources.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint agents recently used list Copilot app administrator role default switch upgrade .agent relationship 482601. Read manage-access, agent-actions and Configure Microsoft Copilot settings; roles cover general controls, not this list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Tenant admins can manage and block actively used SharePoint agents in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "Tenant admins and AI admins can manage actively used agents in SharePoint in the Microsoft 365 admin center, under the Agents section of Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Scope",
-      "type": "role",
-      "claim": "AI admins can manage and block actively used SharePoint agents in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "Tenant admins and AI admins can manage actively used agents in SharePoint in the Microsoft 365 admin center, under the Agents section of Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
       "where": "controls[0].ui; Governance controls: row 1; Governance guidance",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Agents > All agents > agent > Block reaches the blocking control documented by agent-actions.",
+      "claim": "Microsoft 365 admin center > Agents > All agents > agent > Block reaches the documented blocking control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
       "severity": "minor",
-      "fix": "Keep the cited Block path. Add: 'The current agent-actions page documents Block, while the December 23, 2025 release notes describe a SharePoint agent inventory that replaces the previous block/unblock workflow with Delete.' Cite https://learn.microsoft.com/copilot/improve/previous-year-release-notes#december-23,-2025, whose text says it 'replaces the previous block/unblock workflow with a clear, simplified delete option.' Do not silently substitute Delete for Block."
+      "fix": "Keep the Block path. Add: 'The current agent-actions page documents Block, while the December 23, 2025 release notes describe a SharePoint agent inventory that replaces the previous block/unblock workflow with Delete.' Cite https://learn.microsoft.com/copilot/improve/previous-year-release-notes#december-23,-2025, which says the inventory 'replaces the previous block/unblock workflow with a clear, simplified delete option.' Do not silently substitute Delete for Block."
     },
     {
-      "n": 45,
+      "n": 32,
       "where": "controls[0].api; Governance controls: row 1",
       "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block is the documented operation to block a Copilot package.",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
@@ -520,32 +377,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[0].governs; Governance controls: row 1",
-      "type": "applicability",
-      "claim": "The general Block control restricts use of the selected agent across the organisation, subject to the row's SharePoint qualification.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "| Block and unblock | Restrict access to an agent across the organization, preventing any user from using it. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[0].note; Risk assessment: Change & support; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "The cited agent-actions page says blocking an agent created using SharePoint affects only Microsoft Copilot Chat availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
-      "severity": "minor",
-      "fix": "Retain the attribution to agent-actions and add: 'Manage access to agents in SharePoint gives the Chat-only qualification specifically for .agent file agents and directs administrators to upgrade them for broader governance capabilities.' Cite the already listed https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint, which says: 'Currently, blocking a .agent file agent only affects its availability in Copilot Chat. It doesn't apply to OneDrive, SharePoint, or Teams.' Retain the recommendation to test list visibility rather than assume list removal."
-    },
-    {
-      "n": 48,
+      "n": 33,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "The Package Management block operation is a beta API.",
+      "claim": "The Package Management blocking API is a beta API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
@@ -553,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 34,
       "where": "controls[0].note; Governance controls",
       "type": "licensing",
       "claim": "The Package Management API reference requires a Microsoft Agent 365 licence.",
@@ -564,10 +399,186 @@
       "fix": null
     },
     {
+      "n": 35,
+      "where": "controls[0].note; Risk assessment: Change & support; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The cited admin-center page says blocking an agent created using SharePoint affects only Microsoft Copilot Chat availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
+      "severity": "minor",
+      "fix": "Retain the attribution to agent-actions and add: 'Manage access to agents in SharePoint gives the Chat-only qualification specifically for .agent file agents and directs administrators to upgrade them for broader governance capabilities.' Cite the already listed https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint, which says: 'Currently, blocking a .agent file agent only affects its availability in Copilot Chat. It doesn't apply to OneDrive, SharePoint, or Teams.' Retain the recommendation to test list visibility."
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether blocking an agent removes it from this recently used list.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"SharePoint agents\" \"recently used\" \"block\" \"list\" \"account\" \"administrator\". Opened agent-actions, manage-access-agents-in-sharepoint and configure-copilot-admin-center; these discuss availability and blocking, not removal from the recently used list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The SharePoint agents access page says users with a Microsoft Copilot licence can use the agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "Currently, users with a Microsoft Copilot license can use the agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing; Governance controls",
+      "type": "applicability",
+      "claim": "Administrators can control SharePoint agent access through Copilot licence assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "You can manage who can access agents through Copilot license assignment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance controls; rationale: cost",
+      "type": "licensing",
+      "claim": "Users without a Microsoft Copilot licence can be given agent access through pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "For users who aren't assigned a Microsoft Copilot license, you can control user access to agents through pay-as-you-go billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Mixed describes the published combination of licensed and pay-as-you-go SharePoint agent entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "You can manage who can access agents through Copilot license assignment. Or, if your organization has the pay-as-you-go billing set up, you can control who can access agents through the security groups assigned to the billing policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "A licence requirement specific to this recently used list has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint agents recently used Copilot app feature price licensing meter admin role rollout. Opened manage-access-agents-in-sharepoint, sharepoint-agents-azure-billing and billing-licensing; these give general agent entitlement, not a separate licence for this list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No price or meter specific to this recently used list is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint agents recently used Copilot app feature price licensing meter admin role rollout. Opened sharepoint-agents-azure-billing, billing-licensing and manage-access-agents-in-sharepoint; agent usage is covered, but no separate price or meter for reopening this list is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: generative-answer billing rate",
+      "type": "cost",
+      "claim": "The cited SharePoint pay-as-you-go page lists a generative answer at 2 messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
+      "quote": "| Generative answer | 2 messages | No charge | 2 messages |",
+      "severity": "minor",
+      "fix": "Keep the attribution of both message figures to the SharePoint page. After them add: 'That SharePoint page uses messages; Microsoft's Copilot Studio licensing page says the common currency for agents changed from messages to Copilot Credits on September 1, 2025, without changing the pay-as-you-go rate.' Cite https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing, which states: 'Starting on September 1, 2025, the common currency for agents changed from messages to Copilot Credits. There's no change in the quantity per prepaid pack or to the pay-as-you-go rate.'"
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: tenant graph grounding billing rate",
+      "type": "cost",
+      "claim": "The cited SharePoint pay-as-you-go page lists tenant graph grounding at 10 messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
+      "quote": "| Tenant graph grounding for messages | 10 messages | No charge | 10 messages |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "SharePoint agent usage charges appear under the Copilot Studio meter on the invoice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
+      "quote": "Charges of SharePoint agent usage appear under the Copilot Studio meter in your invoice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The billing page includes interactive agent use by authenticated Microsoft Copilot users in Microsoft 365 apps and services at no extra cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
+      "quote": "Interactive use of generative answers, tenant graph grounding and agent actions by authenticated Microsoft Copilot users, in Microsoft 365 apps and services, are included at no extra cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No change to the published agent charges specifically caused by this recently used list is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint agents recently used Copilot app feature price licensing meter admin role rollout. Opened sharepoint-agents-azure-billing and billing-licensing; neither describes a billing change tied to this recently used list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "A management role specific to this recently used list is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint agents recently used Copilot app feature price licensing meter admin role rollout. Opened configure-copilot-admin-center, manage-access-agents-in-sharepoint and agent-actions; these identify roles for general controls, not a management operation for this list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Tenant admins are documented as able to manage and block SharePoint agents in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "Tenant admins and AI admins can manage actively used agents in SharePoint in the Microsoft 365 admin center, under the Agents section of Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 50,
+      "where": "Scope",
+      "type": "role",
+      "claim": "AI admins are documented as able to manage and block SharePoint agents in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "Tenant admins and AI admins can manage actively used agents in SharePoint in the Microsoft 365 admin center, under the Agents section of Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "controls[1].ui; Governance controls: row 2",
       "type": "admin-path",
-      "claim": "SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot reaches Restricted Content Discovery.",
+      "claim": "SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot is the documented UI route.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "In the SharePoint admin center, expand Sites and select Active sites. ... Select the site you want to configure. ... Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
@@ -575,21 +586,21 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 52,
       "where": "controls[1].api; Governance controls: row 2",
       "type": "command",
       "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery for a site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+      "quote": "Enable Restricted Content Discovery for a site ... Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[1].governs; Governance controls; Governance guidance",
+      "n": 53,
+      "where": "controls[1].governs; Governance controls",
       "type": "applicability",
-      "claim": "Restricted Content Discovery is a site-level control limiting discovery of that site's content through Microsoft Copilot.",
+      "claim": "Restricted Content Discovery limits discovery of content from selected SharePoint sites in Copilot and organisation-wide search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place.",
@@ -597,35 +608,24 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[1].governs; Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "Restricted Content Discovery removes the site's Agent icon and agent-related entry points.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "As a SharePoint admin, you can turn off all agent-related features on individual sites by using the restricted content discovery feature. Once you flag a site with restricted content discovery, users can't see the Agent icon on the global header of the site.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 54,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Restricted Content Discovery leaves site access permissions unchanged.",
+      "where": "controls[1].governs; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery removes AI-powered entry points from a restricted SharePoint site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Restricted Content Discovery doesn't change existing permissions. Users who already have access to content can continue to access that content directly.",
+      "quote": "Restricted Content Discovery also removes AI-powered entry points from these SharePoint sites. Users don't see entry points such as the Copilot button, AI actions menus (including creating agents), or Create pages with AI.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
       "where": "controls[1].note; Governance controls",
-      "type": "licensing",
-      "claim": "Restricted Content Discovery requires the organisation to be licensed for Microsoft Copilot.",
+      "type": "behaviour",
+      "claim": "Restricted Content Discovery does not change existing site access permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Ensure your organization has a Microsoft Copilot license.",
+      "quote": "Restricted Content Discovery doesn't change existing permissions. Users who already have access to content can continue to access that content directly.",
       "severity": null,
       "fix": null
     },
@@ -642,9 +642,20 @@
     },
     {
       "n": 57,
+      "where": "controls[1].note; Governance controls",
+      "type": "licensing",
+      "claim": "Restricted Content Discovery requires the organisation to have a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Ensure your organization has a Microsoft Copilot license. Restricted Content Discovery is intended for Microsoft Copilot deployment and governance scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
       "where": "controls[1].note; Governance controls: row 2",
       "type": "role",
-      "claim": "By default only SharePoint administrators can manage Restricted Content Discovery.",
+      "claim": "Only SharePoint administrators manage Restricted Content Discovery by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
@@ -652,10 +663,32 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance controls: final paragraph",
+      "n": 59,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Restricted Content Discovery removes the Agent icon from the restricted site's global header.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "Once you flag a site with restricted content discovery, users can't see the Agent icon on the global header of the site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Learn documents licence or pay-as-you-go entitlement, agent blocking and site Restricted Content Discovery as ways to limit SharePoint agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "Control user access through licensing ... Control user access through pay-as-you-go billing ... Turn off agents on sites with restricted content discovery ... Block agents from being used in Copilot Chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
       "type": "admin-path",
-      "claim": "The Microsoft Copilot licence details page in the Microsoft 365 admin center has a per-user Microsoft Copilot for SharePoint service-plan control.",
+      "claim": "The Microsoft Copilot licence details page in the Microsoft 365 admin center documents per-user access through the Microsoft Copilot for SharePoint service plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
       "quote": "Under the license details page for Microsoft Copilot on the Microsoft 365 admin center, admins can turn 'Microsoft Copilot for SharePoint' on or off on a per-user basis.",
@@ -663,107 +696,74 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Governance controls: final paragraph",
-      "type": "behaviour",
-      "claim": "Disabling that SharePoint service plan also disables Copilot in OneDrive for the user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "However, this change also disables Copilot in OneDrive and on the SharePoint page authoring Copilot for that user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance controls: final paragraph",
-      "type": "behaviour",
-      "claim": "Disabling that SharePoint service plan also disables SharePoint page-authoring Copilot for the user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-      "quote": "However, this change also disables Copilot in OneDrive and on the SharePoint page authoring Copilot for that user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Risk assessment: Change & support; Governance guidance; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Whether blocking an agent removes it from this particular recently used list is not documented in the checked sources.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint agents\" \"recently\" list order populate block upgrade Copilot app. Read agent-actions, manage-access and 2025 release notes; they describe blocking or deletion, not removal from this particular recently used list.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 62,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off the Microsoft Copilot for SharePoint service plan also disables Copilot in OneDrive for that user.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "However, this change also disables Copilot in OneDrive and on the SharePoint page authoring Copilot for that user.",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap associates this item with Microsoft Copilot (Microsoft 365) and SharePoint.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off the Microsoft Copilot for SharePoint service plan also disables SharePoint page-authoring Copilot for that user.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"SharePoint\"]",
+      "source": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
+      "quote": "However, this change also disables Copilot in OneDrive and on the SharePoint page authoring Copilot for that user.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-24T12:43:46.578Z",
+    "at": "2026-12-31T13:42:44.242Z",
     "summary": {
       "links": 8,
-      "unreachable": 7,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=482601",
@@ -777,54 +777,45 @@
         "side": "ui",
         "governs": "Whether a specific agent is available to anyone in the organisation",
         "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "All agents",
           "Block"
         ],
-        "missing": [
-          "Agents",
-          "All agents",
-          "Block"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether a specific agent is available to anyone in the organisation",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/copilot/admin",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which SharePoint sites Microsoft Copilot can discover content from, and whether their agent features show",
         "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Sites",
           "Active sites",
           "Settings",
           "Restrict content from Microsoft Copilot"
         ],
-        "missing": [
-          "Sites",
-          "Active sites",
-          "Settings",
-          "Restrict content from Microsoft Copilot"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which SharePoint sites Microsoft Copilot can discover content from, and whether their agent features show",
         "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-SPOSite",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -862,6 +853,12 @@
     },
     {
       "date": "2026-12-15",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-24",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

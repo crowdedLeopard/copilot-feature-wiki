@@ -98,15 +98,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -205,9 +207,9 @@ cost: Low. The sources show admin time and Exchange licences for migrated mailbo
 impact: Low. Admins who run the migration notice the new page; end users are affected by the mailbox and file moves, not by the page itself.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes / licensing: The migration page is an included option within the licensed Microsoft 365 and Exchange Online product, not a separately documented feature add-on. | Found: Exchange is included when you sign up for Microsoft 365 Business or Microsoft 365 for enterprise subscriptions. You can also buy standalone Exchange Online plans for your organization. | Fix: Add https://learn.microsoft.com/exchange/exchange-online to sources for the product-level entitlement supporting licensing.model: included. Replace 'Exchange licences' in licensing.notes with 'Exchange Online licences'; retain the narrower feature-specific licensing gap. | Source: https://learn.microsoft.com/exchange/exchange-online
-- [supported, minor] Governance controls / applicability: Google domain-wide delegation authorization is configured in the Google Admin console rather than through a Microsoft 365 setting. | Found: Go to the [Google Workspace Admin page](https://admin.google.com/AdminHome) and sign in as Google Workspace admin for your tenant. ... Click **Security**, then click **API Controls**, and then click **Manage Domain Wide Delegation**. | Fix: Add https://learn.microsoft.com/exchange/mailbox-migration/manually-configuring-gsuite-for-migration to sources for the existing statement that domain-wide delegation is authorized in the Google Admin console. | Source: https://learn.microsoft.com/exchange/mailbox-migration/manually-configuring-gsuite-for-migration
+- [supported, minor] Governance controls / applicability: Google app installation and domain-wide delegation authorization are Google Admin console controls rather than Microsoft 365 settings. | Found: Go to the [Google Workspace Admin page](https://admin.google.com/AdminHome) and sign in as Google Workspace admin for your tenant. Click **Security**, then click **API Controls**, and then click **Manage Domain Wide Delegation**. | Fix: Add https://learn.microsoft.com/exchange/mailbox-migration/manually-configuring-gsuite-for-migration to sources for the existing statement locating domain-wide delegation authorization in the Google Admin console. | Source: https://learn.microsoft.com/exchange/mailbox-migration/manually-configuring-gsuite-for-migration
+- [supported, minor] front matter: licensing.model; licensing.notes / licensing: The migration page is an included option within the licensed Microsoft 365 and Exchange Online product rather than a separately documented add-on. | Found: Exchange is included when you sign up for Microsoft 365 Business or Microsoft 365 for enterprise subscriptions. You can also buy standalone Exchange Online plans for your organization. | Fix: Add https://learn.microsoft.com/exchange/exchange-online to sources for the product-level entitlement supporting licensing.model: included. Replace 'Exchange licences' in licensing.notes with 'Exchange Online licences'; retain the narrower feature-specific licensing gap. | Source: https://learn.microsoft.com/exchange/exchange-online
 -->

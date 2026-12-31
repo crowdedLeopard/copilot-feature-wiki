@@ -107,18 +107,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 80 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 78 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 88 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-24"
+  status: "held"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 77
+  claims: 88
+  confirmed: 86
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "d21ba14cccbc7102f58eff58809284f9"
 ---
 
@@ -210,8 +212,11 @@ cost: Low. The only cost the sources show is admin time; Learn names a supported
 impact: Low. Only administrators who manage Viva features see the new page; users notice when an admin changes a policy that applies to them.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Open questions: Does the page offer the soft-disable policy? / absence: Whether the admin-center interface offers a soft-disable policy remains undocumented. | Found: Off, allow users to opt in | When AI inferencing is soft disabled, no AI-generated skills are created for a user, unless the user decides to opt themselves in. Select your Access setting*, for example Off | Fix: Remove the question "Does the page offer the soft-disable policy (users opted out by default, with the choice to opt in)?" Replace it with: "For People Skills, Microsoft documents the admin-center Access setting 'Off, allow users to opt in' for supported controls (https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls)." Retain the verified PowerShell syntax and version requirement; do not generalise this option to every feature. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Only administrators who manage Viva features see the new page. | Found: Searched: Viva manage feature access admin center page visible only administrators roles. Read control-access-admin-center, feature-access-management and manage-access-policies; these document management permissions, not this exclusive visibility rule. | Fix: Replace the impact rationale with: "Low. This change adds an administrative interface; users notice when an admin changes a policy that applies to them."
+- [supported, minor] controls[0].ui / admin-path: Settings > Viva > Settings > Manage feature access > Create a policy > app > feature > Access setting is the cited route. | Found: Select Create a policy. Name the policy and select the app and feature for which you'd like to set the policy. Select the Access setting option and choose On or Off to enable or disable the feature. | Fix: Keep the cited paths, but add: "Microsoft's People Skills instructions give different labels for the creation route: Settings > Viva > Settings > Feature access management > People Skills > Add policy, followed by Apps and services, Feature and Access setting (https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls#manage-people-skills-controls-in-feature-access-management)." This qualification also covers controls[1].ui; do not silently substitute one guide's labels for the other's. | Source: https://learn.microsoft.com/viva/control-access-admin-center
+- [unsupported, minor] rationale: impact / behaviour: Only administrators who manage Viva features see the new page. | Found: Searched: Viva manage feature access admin center page visible only administrators roles. Read control-access-admin-center, feature-access-management and manage-access-policies; management permissions are documented, not exclusive page visibility. | Fix: Replace "Only administrators who manage Viva features see the new page" with "This change adds an administrative interface" in the impact rationale.
 -->

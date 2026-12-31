@@ -117,18 +117,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 99 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-24"
+  status: "held"
+  date: "2026-12-31"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 88
+  claims: 99
+  confirmed: 97
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "92efbc21f44ad4d170bfdaf1700cdf8f"
 ---
 
@@ -248,11 +250,13 @@ cost: Variable. Everyday use is included with the Microsoft 365 Copilot licence;
 impact: Medium. Copilot-licensed SharePoint users in GCC High tenants notice it, and site owners and content managers are the people most likely to use it.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: paragraph after table / date: The paragraph after the controls table dates retirement of the preview PowerShell controls to December 2026. | Found: Existing PowerShell settings remain in effect until **November 1, 2026**. - After November 1, 2026, manage availability by using Site AI settings and Restricted Content Discovery. | Fix: Replace the first sentence after the table with: 'Microsoft Learn documents no replacement tenant-wide on or off setting for Copilot in SharePoint after November 1, 2026, when existing preview PowerShell settings ceased to be honored; the get-started page names Site AI settings and Restricted Content Discovery as the way to manage availability.' | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: matching Learn documentation / behaviour: Copilot in SharePoint supports natural-language questions, workflows and creation of sites, pages, interactive reports and Office files from SharePoint content. | Found: Copilot in SharePoint brings agentic capabilities into SharePoint so teams can ask questions, run workflows, and create sites, pages, interactive reports, and Office files from their SharePoint content by using natural language. | Fix: After introducing the matching Learn documentation, add: 'The get-started page still labels Copilot in SharePoint as public preview and says general availability begins rolling out on September 30, 2026.' The current preview qualification names only Create sites with AI. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Copilot respects users' existing SharePoint access permissions rather than granting broader access to content. | Found: Copilot respects existing SharePoint and OneDrive permissions. If content is already overshared, Copilot can surface it to anyone who has access. | Fix: Add https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing to sources for the existing-permissions statement; the cited government overview does not explicitly state it. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
+- [supported, minor] What's changing: matching Learn documentation / behaviour: Copilot in SharePoint supports natural-language questions about SharePoint content. | Found: teams can ask questions ... from their SharePoint content by using natural language. ... Copilot in SharePoint is currently in public preview. General availability begins rolling out on September 30, 2026. | Fix: After introducing the matching Learn documentation, add: 'The get-started page still labels Copilot in SharePoint as public preview and says general availability begins rolling out on September 30, 2026.' The current preview qualification names only Create sites with AI. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Copilot respects users' existing SharePoint permissions rather than granting broader content access. | Found: Copilot respects existing SharePoint and OneDrive permissions. If content is already overshared, Copilot can surface it to anyone who has access. | Fix: Add https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing to sources for the existing-permissions statement. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
 - [supported, minor] controls[4].ui; Governance controls table; Cost and licensing: Spend controls / admin-path: The advanced-work spending-policy path is Microsoft 365 admin center > Copilot > Cost management > Add spending policy > Agents and services > Advanced work in SharePoint. | Found: Under **Access scope**, choose whether the policy applies to all users or to specific security groups. ... Under **Agents and services**, select **Advanced work in SharePoint**. ... Set **Limits and alerts** for the policy | Fix: Complete the path as 'Copilot > Cost management > Add spending policy > Access scope > all users or specific security groups > Agents and services > Advanced work in SharePoint > Limits and alerts'. The printed steps are correct but omit audience selection and stop before the limits control. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist's Restricted Content Discovery reporting instruction has a corresponding controls-table row. | Found: Checklist: 'Run `Start-SPORestrictedContentDiscoverabilityReport` to list restricted sites'. The five table rows cover the tenant switch, site restriction, Site AI, site creation and advanced-work spending; none covers reporting. | Fix: Remove the After rollout bullet beginning 'Run `Start-SPORestrictedContentDiscoverabilityReport`' so the checklist agrees with the existing controls table. Do not add a control row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The reporting instruction in the governance checklist has a corresponding controls-table row. | Found: Checklist: 'Run `Start-SPORestrictedContentDiscoverabilityReport` to list restricted sites'. The five rows cover the tenant switch, site restriction, Site AI, site creation and advanced-work spending; none covers reporting. | Fix: Remove the After rollout bullet beginning 'Run `Start-SPORestrictedContentDiscoverabilityReport`' so the checklist agrees with the existing controls table. Do not add a control row.
 -->

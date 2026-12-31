@@ -4,7 +4,7 @@ slug: "microsoft-defender-for-office-365-admins-can-block-external-users-in-micr
 roadmapId: 542189
 topic: "governance"
 products: ["Microsoft Defender for Office 365","Microsoft Teams"]
-summary: "Security admins can block external domains and addresses in Teams from the Defender portal once a Teams admin delegates it, which is off by default. The roadmap records a paused rollout. Review before enabling."
+summary: "Security admins can block external domains and addresses in Teams from the Defender portal once a Teams admin delegates it. The roadmap records a paused rollout. Review before enabling."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "admin-opt-in"
+defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
@@ -56,7 +56,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTenantFederationConfiguration -SecurityTeamAllowBlockListDelegation Enabled"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration"
-    note: "Default is Disabled per the cmdlet reference. The Teams page marks this setting as Public Preview (MC1133508)."
+    note: "The Teams page marks this setting as Public Preview (MC1133508)."
   - governs: "Which external domains are on the Teams blocked domains list"
     scope: "tenant"
     ui:
@@ -102,26 +102,30 @@ changes:
     note: "Corrected after the independent check: fixed the blocked-user enforcement parameter to -BlockExternalUserAccess, narrowed the Security Operator statements to changing organisation-level block lists, and dropped the role-review step from Before rollout."
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-31"
+    note: "Corrected after the independent check: the delegation setting's rollout default is now Not stated, since the cmdlet reference gives no default; removed the Defender-tab checklist steps that had no control row."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
   status: "held"
   date: "2026-12-31"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
+  claims: 54
   confirmed: 53
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 2
-  hash: "5264c5a4e9a565f58bcc626b0fd3083c"
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 3
+  hash: "0f23b2b73b31d7d86146a5309da72ab7"
 ---
 
 ## What's changing
 
 Security administrators can add Microsoft Teams block entries for external domains and email addresses on the **Teams senders** tab of the Tenant Allow/Block List in the Microsoft Defender portal. Microsoft's Defender page says that once an entry is added, all new Teams communication from that organisation is blocked, including new Teams meetings, chats, channels and calls. The entries are the same lists the Teams admin centre keeps on its **External access** page: blocked domains appear under **Allow or block external domains**, and blocked addresses under **Block specific users from communicating with people in my organization**.
 
-Nothing reaches the Defender portal until a Teams administrator delegates it. The Teams cmdlet reference gives the delegation a default of Disabled, and the Defender page lists three Teams admin centre prerequisites: **Teams and Skype for Business users in external organizations** set to **Allow all external domains** or **Block only specific external domains**, **Allow my security team to manage blocked domains** turned on, and **Block specific users from communicating with people in my organization** turned on. Teams documents the blocked users option as turned off by default. Entries never expire, should be active within 24 hours, and are limited to 4,000 domain entries and 200 user entries. The general Tenant Allow/Block List overview instead says entries start working within 5 minutes.
+The Defender page lists three Teams admin centre prerequisites: **Teams and Skype for Business users in external organizations** set to **Allow all external domains** or **Block only specific external domains**, **Allow my security team to manage blocked domains** turned on, and **Block specific users from communicating with people in my organization** turned on. Teams documents the blocked users option as turned off by default. Entries never expire, should be active within 24 hours, and are limited to 4,000 domain entries and 200 user entries. The general Tenant Allow/Block List overview instead says entries start working within 5 minutes.
 
 The roadmap item is marked Launched, General Availability, with a target of February CY2026, for the Worldwide (Standard Multi-Tenant) cloud on the web. Its description carries an update dated January 28, 2026 saying Microsoft is pausing the rollout while it addresses an ongoing issue, and the record does not say the rollout has resumed. Microsoft's Teams external access page still describes the delegation setting as in Public Preview under Message center post MC1133508, and names the Defender tab **Teams domains** where the Defender page names it **Teams senders**.
 
@@ -129,7 +133,7 @@ The roadmap item is marked Launched, General Availability, with a target of Febr
 
 This lets delegated security operations staff manage shared Teams block lists in the Defender portal, where they already block email senders. That shortens the time from spotting a malicious tenant to stopping its chats and calls. It also lets a Security Operator change shared organisation-level Teams block lists without the Teams owners being involved.
 
-If nobody acts, nothing is delegated: the delegation setting defaults to Disabled, so blocking stays with the Teams admin centre as it is today. The decision for Teams and security owners is whether to turn delegation on, and who signs off a block on a domain the business works with.
+Microsoft has not stated the delegation setting's rollout default. The decision for Teams and security owners is whether to turn delegation on, and who signs off a block on a domain the business works with.
 
 ## Risk assessment
 
@@ -170,7 +174,6 @@ If nobody acts, nothing is delegated: the delegation setting defaults to Disable
 - Check in the Teams admin centre (Users > External access) whether external access is set to **Allow all external domains** or **Block only specific external domains**; an allow-list tenant does not meet the Defender page's prerequisites.
 - Decide with the Teams owners whether the security team should block Teams senders.
 - Agree an approval step for blocking a domain the business works with, since entries never expire.
-- Confirm the **Teams senders** tab is present in the Defender portal, given the rollout pause recorded on the roadmap item.
 
 ### At rollout
 - Turn on **Allow my security team to manage blocked domains** and **Block specific users from communicating with people in my organization** in the Teams admin centre. `Set-CsTenantFederationConfiguration -SecurityTeamAllowBlockListDelegation Enabled` enables only delegation; separately enable blocked-user enforcement with `Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockExternalUserAccess $true`.
@@ -178,7 +181,6 @@ If nobody acts, nothing is delegated: the delegation setting defaults to Disable
 - Tell Teams support staff where blocks are now made, so they check the Defender portal when a partner reports that chats or calls fail.
 
 ### After rollout
-- Review the **Teams senders** tab regularly and delete entries that are no longer needed; they do not expire.
 - Watch the 200-user and 4,000-domain limits if the security team blocks individual addresses at volume.
 
 ## Governance controls
@@ -188,7 +190,7 @@ If nobody acts, nothing is delegated: the delegation setting defaults to Disable
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the security team can manage Teams blocked domains and users from the Defender portal</strong><br><small>Tenant</small><br><small class="controls__note">Default is Disabled per the cmdlet reference. The Teams page marks this setting as Public Preview (MC1133508).</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External Access › Allow my security team to manage blocked domains <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -SecurityTeamAllowBlockListDelegation Enabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the security team can manage Teams blocked domains and users from the Defender portal</strong><br><small>Tenant</small><br><small class="controls__note">The Teams page marks this setting as Public Preview (MC1133508).</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External Access › Allow my security team to manage blocked domains <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -SecurityTeamAllowBlockListDelegation Enabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which external domains are on the Teams blocked domains list</strong><br><small>Tenant</small><br><small class="controls__note">$x is a domain object created with New-CsEdgeDomainPattern. Same list as the Defender domain entries.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations › Block only specific external domains › Block external domains <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -BlockedDomains @{Add=$x}</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which individual external users are blocked from communicating with the organisation in Teams</strong><br><small>Tenant</small><br><small class="controls__note">The setting is off by default and must be on for Defender address entries. Up to 200 users.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Block specific users from communicating with people in my organization › Block a user <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsExternalAccessConfiguration -Identity Global -BlockedUsers @(&quot;&lt;email address&gt;&quot;)</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsexternalaccessconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -208,7 +210,7 @@ The Exchange Online cmdlet `New-TenantAllowBlockListItems` lists FileHash, Sende
 - Will Microsoft add a Teams list type to `New-TenantAllowBlockListItems`, so Defender-side entries can be scripted from Exchange Online PowerShell? Watch the cmdlet reference.
 
 <!-- rationale
-risk: Low. The delegation setting defaults to Disabled, so nothing changes until a Teams admin turns it on; once on, the remaining exposure is security staff blocking a partner domain without the Teams owners knowing.
+risk: Low. This control governs existing Teams block lists; its rollout default is not stated, so this assessment assumes today's behaviour continues.
 cost: Low. The roadmap and the Teams page tie it to Defender for Office 365 Plan 1 or Plan 2, while the Defender page says all organisations with Teams and cloud mailboxes; the known cost is admin time.
 impact: Low. Teams and security administrators see the change; users notice only when an organisation they work with is blocked.
 -->
@@ -216,8 +218,5 @@ impact: Low. Teams and security administrators see the change; users notice only
 <!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; summary; Why it matters; rationale: risk / default: Delegation is disabled on arrival, so defaultState is admin-opt-in and nothing is delegated if nobody acts. | Found: Searched: "SecurityTeamAllowBlockListDelegation" "default" "Disabled"; "Allow my security team to manage blocked domains" "default". Read Set-CsTenantFederationConfiguration, the Teams external access page and the Defender Teams block-list page; none states delegation's rollout default. | Fix: Set defaultState to unknown. Remove 'which is off by default' from the summary. Replace the first sentence of Why it matters' second paragraph with 'Microsoft has not stated the delegation setting's rollout default.' Replace the risk rationale with 'Low. This control governs existing Teams block lists; its rollout default is not stated, so this assessment assumes today's behaviour continues.' Do not assert that nothing changes or nothing is delegated when nobody acts.
-- [contradicted, blocker] controls[0].note; What's changing; rendered governance table / default: The Set-CsTenantFederationConfiguration reference gives delegation a default of Disabled. | Found: -SecurityTeamAllowBlockListDelegation ... Default value: None | Fix: Remove 'Default is Disabled per the cmdlet reference' from controls[0].note and the rendered table. Replace 'The Teams cmdlet reference gives the delegation a default of Disabled, and the Defender page lists three Teams admin centre prerequisites' with 'The Defender page lists three Teams admin centre prerequisites'. The current reference does not establish a tenant default. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; controls / consistency: The checklist's Defender Teams senders review and deletion steps are represented in the controls table. | Found: Review the Teams senders tab regularly and delete entries that are no longer needed; they do not expire. ... The three controls rows give only Teams admin center paths, not the Defender Teams senders control. | Fix: The 'Confirm the Teams senders tab' and 'Review the Teams senders tab regularly and delete entries' checklist steps have no Defender control row. Remove those two checklist bullets; retain the documented Defender route and deletion behaviour in Governance controls.
+- [contradicted, blocker] front matter: defaultState; Why it matters; rationale: risk / default: The delegation default is unknown because Microsoft has not stated it. | Found: Example 17 shows how you let your security operations team edit the blocked domains and blocked users lists from Defender for Office 365 (default value is Disabled). | Fix: Set defaultState to admin-opt-in. Replace "Microsoft has not stated the delegation setting's rollout default" with "Delegation is disabled by default; a Teams administrator must enable it." Replace the risk rationale with "Low. This control governs existing Teams block lists, and delegation is disabled by default." Example 17 of https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration explicitly states the default; the parameter-properties table's None does not establish an unpublished tenant default. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration
 -->

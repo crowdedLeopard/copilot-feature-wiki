@@ -121,15 +121,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -228,8 +230,10 @@ cost: Medium. Microsoft's Copilot service description lists Edit with Copilot as
 impact: Medium. Licensed Excel users, typically finance and analyst roles, see a new way of working in the Copilot pane; unlicensed users are not in scope.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Purview route Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the correct policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Retain the route and append to controls[2].note and the rendered row note: 'After selecting the location, configure a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' These labels are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] front matter: defaultState; summary; Why it matters / default: The capability is on for its eligible users rather than waiting for a feature-specific admin enablement step. | Found: Copilot in Excel offers three modes: edit, plan, or chat. By default, Copilot in Excel opens in edit mode. | Fix: Retain defaultState: on. Add https://support.microsoft.com/en-us/office/agent-mode-in-excel-a2fd6fe4-97ac-416b-b89a-22f4d1357c7a to sources; it explicitly documents that Copilot in Excel opens in edit mode by default. | Source: https://support.microsoft.com/en-us/office/agent-mode-in-excel-a2fd6fe4-97ac-416b-b89a-22f4d1357c7a
+- [supported, minor] licensing.notes; summary; Scope; controls[0].note; Governance controls; rationale: impact / licensing: The service description makes Edit with Copilot a Premium feature requiring the Microsoft 365 Copilot licence, which the briefing treats as the availability gate. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Report both Microsoft pages: 'The service description lists Edit with Copilot as a Premium feature requiring Microsoft 365 Copilot. However, the current Excel FAQ says users without that add-on can have standard access through an eligible Microsoft 365 or Office 365 business or enterprise subscription; Premium adds priority access.' Cite https://support.microsoft.com/en-us/office/frequently-asked-questions-about-copilot-in-excel-7a13758f-d61e-4a56-8440-f2c9a07802ec, whose wording is 'M365 Copilot (Basic) indicates that a user does not have the Microsoft Copilot add-on license but does have standard access to Copilot in Excel.' Remove the unqualified statements that unlicensed users are out of scope and that the licence alone decides availability. Rename controls[0].governs, including the rendered row, to 'Which users hold the Microsoft 365 Copilot add-on licence'; retain its path and command. Replace 'Today the licence is the availability control' with 'The Excel FAQ says Copilot in Excel cannot be turned off independently and that all Microsoft Copilot Chat access settings apply.' | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Purview route through Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations reaches the Copilot location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Retain the printed route. Append to controls[2].note and the rendered row note: 'After selecting the location, configure a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' These condition and action labels are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

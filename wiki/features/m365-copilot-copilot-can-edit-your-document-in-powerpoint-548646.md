@@ -127,15 +127,17 @@ changes:
     note: "Corrected the EU Data Boundary statement for Claude: keeping all processing in the boundary needs Models hosted within the EU with flex routing disabled; the Claude checklist step now says so."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-31"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 78
+  claims: 76
+  confirmed: 75
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -232,8 +234,8 @@ cost: Low. The roadmap item makes it available to Copilot Chat users without a M
 impact: Medium. PowerPoint on the web users who open Copilot, including those without a Copilot licence, gain a way to have Copilot rewrite and restyle their decks; users who never open Copilot notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: The checklist instructs readers to set model hosting and flex routing, but neither setting has a controls-table row. | Found: select Models hosted within the EU and disable flex routing ... Controls rows: editing-only switch; Anthropic user access; Microsoft 365 Copilot licence assignment. | Fix: In the third Before rollout bullet, remove the clause '; select Models hosted within the EU and disable flex routing if all processing must stay within the boundary'. Those two settings have no corresponding controls-table rows; retain their verified explanation in Risk assessment.
+- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: The checklist's instructions to configure model hosting and flex routing are represented in the controls table. | Found: select Models hosted within the EU and disable flex routing if all processing must stay within the boundary. ... Controls: editing-only switch; Anthropic user access; Microsoft 365 Copilot licence assignment. | Fix: In the third Before rollout bullet, remove '; select **Models hosted within the EU** and disable flex routing if all processing must stay within the boundary'. Neither setting has a controls-table row. Keep their verified explanation in Risk assessment.
 -->

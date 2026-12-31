@@ -3,7 +3,7 @@
   "roadmapId": 470139,
   "title": "Microsoft 365 admin center: unified Google Workspace migration for Gmail and Google Drive",
   "status": "verified-with-gaps",
-  "date": "2026-12-24",
+  "date": "2026-12-31",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 68,
-    "confirmed": 68,
+    "claims": 74,
+    "confirmed": 74,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The migration routes and role-assignment controls are supported, and the briefing clearly discloses the differences between the roadmap and Microsoft Learn. Two supporting Microsoft pages should be added to the citations; no blocking correction was found.",
+  "summary": "The migration routes, mailbox thresholds, administrative controls and licensing statements are supported. Two minor source omissions remain: the product-level Exchange Online entitlement and the Google Admin console location for domain-wide delegation.",
   "claims": [
     {
       "n": 1,
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap describes the revamped step-by-step Gmail flow for Google Workspace tenants with fewer than 1,000 users.",
+      "claim": "The roadmap describes a revamped step-by-step Gmail flow for Google Workspace tenants with fewer than 1,000 users.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "if your Google Workspace tenant has fewer than 1,000 users, you'll benefit from the newly revamped Gmail migration flow, which simplifies the process and guides you through each step.",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap record still lists the feature as In development.",
+      "claim": "The roadmap record still lists In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap target is March CY2025, a past target as of this run.",
+      "claim": "The roadmap target is March CY2025, which is past at the run date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"March CY2025\"",
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: clouds; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "front matter: platforms; Scope",
       "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
+      "claim": "The record lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [ \"Web\" ]",
@@ -116,7 +116,7 @@
       "n": 9,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The record lists General Availability as the release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [ \"General Availability\" ]",
@@ -125,108 +125,9 @@
     },
     {
       "n": 10,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "Microsoft has not stated the unified page's default state or that existing tenant behaviour changes without action.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Simplified Gmail Migration\" \"default\"; opened the consolidated migration, SGM, app, setup and Migration Manager overview pages and read the roadmap. None states the unified page's arrival default or an automatic change to existing migrations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: licensing.model; licensing.notes",
-      "type": "licensing",
-      "claim": "The migration page is an included option within the licensed Microsoft 365 and Exchange Online product, not a separately documented feature add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/exchange-online",
-      "quote": "Exchange is included when you sign up for Microsoft 365 Business or Microsoft 365 for enterprise subscriptions. You can also buy standalone Exchange Online plans for your organization.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/exchange/exchange-online to sources for the product-level entitlement supporting licensing.model: included. Replace 'Exchange licences' in licensing.notes with 'Exchange Online licences'; retain the narrower feature-specific licensing gap."
-    },
-    {
-      "n": 12,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Migrated mailboxes require Exchange licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/moveto-microsoft-365/migrate-email",
-      "quote": "After the batch starts and mail users are converted to mailboxes, assign their Exchange licenses within 30 days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence specific to the unified page or simplified Gmail flow.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Simplified Gmail\" license price billing default enabled administrator role; \"consolidated\" \"Google\" \"migration\" \"license\" \"price\". Opened consolidated migration, SGM, app, setup and Exchange Online pages; found product entitlement, not a feature-specific licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A tool-specific price or meter for the unified page or simplified flow is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"consolidated\" \"Google\" \"migration\" \"license\" \"price\"; \"Simplified Gmail\" license price billing default enabled administrator role. Opened consolidated migration, SGM, app and Exchange Online pages; no separate tool price or meter was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Tenant role assignments are reached in Microsoft Entra admin center through Identity > Roles & admins > role > Add assignments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Browse to **Identity** > **Roles & admins**. ... Select a role name to open the role. ... Select **Add assignments** and then select the users, groups, or agent identities you want to assign to this role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[0].api; controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns a role using principalId, roleDefinitionId and directoryScopeId, with / for tenant scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments\n{\n    \"@odata.type\": \"#microsoft.graph.unifiedRoleAssignment\",\n    \"principalId\": \"<Object ID of user or group>\",\n    \"roleDefinitionId\": \"<ID of role definition>\",\n    \"directoryScopeId\": \"/\"\n}",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[0].governs; controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The Microsoft 365 Migration Administrator role governs Migration Manager, including Google Drive migration, rather than documenting access to the Gmail flow.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepointmigration/mm-migration-admin-role",
-      "quote": "Access Migration Manager to migrate from file shares, Google Drive, Dropbox, Box, and Egnyte. ... This role only allows access to Migration Manager.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[1].ui; controls[1].api; controls[1].note; Governance controls",
-      "type": "absence",
-      "claim": "No tenant UI or API switch to hide or disable the Google Workspace migration page is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Google migration\" \"disable\"; \"Google Workspace migration\" \"Microsoft 365\" \"hide\" \"turn off\"; \"Google Workspace\" \"migration\" \"roleManagement\" \"disable\". Opened consolidated migration, SGM, setup and role-assignment pages; no page-level tenant switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "On first use of the Google migration dashboard, the tenant administrator adds the source domain.",
+      "claim": "The tenant administrator adds the source domain on the Google migration dashboard during the first-run experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/consolidated-gws-migration",
       "quote": "For a First Run Experience (**FRE**), the TA adds the source domain to migrate.",
@@ -234,21 +135,21 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 11,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "After adding domains, the administrator sees a Mail tile.",
+      "claim": "After adding domains, the dashboard shows a Mail tile containing Google-source mail metadata.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/consolidated-gws-migration",
-      "quote": "After domains are added in FRE or when the TA returns later for a returning user experince (**RUE**), the TA sees tiles specific to workloads. The TA sees a **Mail** tile listing metadata about mail users and mailbox details from the Google source domain.",
+      "quote": "The TA sees a **Mail** tile listing metadata about mail users and mailbox details from the Google source domain.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The dashboard also presents a Drive tile.",
+      "claim": "The dashboard also shows a Drive tile containing source Google Drive metadata.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/consolidated-gws-migration",
       "quote": "Similarly, TA also sees a **Drive** tile listing metadata about the source Google drive.",
@@ -256,65 +157,54 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Why it matters",
+      "n": 13,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Gmail route is selected after looking up the source Google domain's user or mailbox count.",
+      "claim": "For Gmail, the solution looks up the source domain's user count before selecting a migration experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/consolidated-gws-migration",
-      "quote": "When the tenant admin chooses to migrate data from Google mail to Microsoft 365, the solution looks up the numbers of users in the domain and guides the TA to the appropriate experience",
+      "quote": "the solution looks up the numbers of users in the domain and guides the TA to the appropriate experience",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "summary; What's changing; Why it matters; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "Where available, Simplified Gmail migration is the documented route for 1,000 or fewer source mailboxes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
-      "quote": "If the total mailbox count is <=1000, you're guided to the SGM flow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
+      "n": 14,
       "where": "What's changing; Why it matters; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "A source with more than 1,000 mailboxes is routed to the classic or large-tenant migration experience.",
+      "type": "behaviour",
+      "claim": "More than 1000 source mailboxes routes the administrator to the classic or large-tenant Gmail experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
-      "quote": "If your total mailbox count is >1000, you're guided to the CGM flow.",
+      "quote": "If your total mailbox count on source side is > 1000, the solution routes you to CGM.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Open questions",
+      "n": 15,
+      "where": "summary; What's changing; Why it matters; Scope; Open questions",
       "type": "behaviour",
-      "claim": "Learn's inclusive 1,000 boundary differs from the roadmap's fewer-than-1,000 wording.",
+      "claim": "Where available, the simplified Gmail flow is documented for 1000 source mailboxes or fewer, including exactly 1000.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/mailbox-migration/consolidated-gws-migration",
-      "quote": "If the user count in the source domain is less than on equal to 1000 users, the TA is guided to the SGM experience.",
+      "source": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
+      "quote": "You (tenant admin) can experience this new SGM solution only if your total mailbox count on GWS source side is **<=1000**.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 16,
       "where": "What's changing; Scope",
       "type": "behaviour",
       "claim": "The Google Drive route uses Migration Manager.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/mm-google-overview",
-      "quote": "Migrate Google Workspace to Microsoft 365 with Migration Manager ... Select **Google Workspace** to open the Google Workspace migration page.",
+      "quote": "# Migrate Google Workspace to Microsoft 365 with Migration Manager",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Why it matters; rationale: risk",
+      "n": 17,
+      "where": "What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "Google Drive content is copied to OneDrive and SharePoint in Microsoft 365.",
+      "claim": "Migration Manager copies Google Drive content to OneDrive and SharePoint in Microsoft 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/mm-google-overview",
       "quote": "Bring your content together by migrating Google Workspace files, metadata, and permissions to OneDrive and SharePoint in Microsoft 365.",
@@ -322,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The simplified Gmail flow begins with a Google sign-in using migration administrator credentials.",
+      "claim": "The simplified Gmail flow starts with a Google sign-in using migration administrator credentials.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
       "quote": "Log in to Google using migration admin credentials.",
@@ -333,21 +223,21 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Risk assessment: Data exposure; Governance controls",
+      "n": 19,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The flow requires installation of the Microsoft 365 Mail Migration Google Marketplace app in Google Admin Console.",
+      "claim": "The simplified flow requires installation of the Google Marketplace app Microsoft 365 Mail Migration.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/mailbox-migration/google-marketplace-app-migration",
-      "quote": "The experience then guides you to install the Microsoft 365 Mail Migration app from the Google marketplace in your Google Admin Console.",
+      "source": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
+      "quote": "Install a Google marketplace app custom built for GWS mail migrations, called \"Microsoft 365 Mail Migration\".",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The administrator confirms Google credentials again after app setup.",
+      "claim": "The simplified flow asks the administrator to confirm Google credentials again after app setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
       "quote": "You need to confirm your Google credentials again to make sure access and permissions are in order.",
@@ -355,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The administrator chooses the mailboxes to migrate.",
+      "claim": "The administrator can choose which mailboxes to migrate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
       "quote": "At this point, you can choose mailboxes (one, many, or all) to migrate from GWS to EXO.",
@@ -366,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The simplified flow offers selection of mail, calendar, contacts, rules, permissions and delegates.",
@@ -377,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The simplified flow lets the administrator select all data or a date range.",
@@ -388,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The administrator selects Complete Migration when mailbox migration has finished.",
+      "claim": "Complete Migration becomes available once migration of all mailboxes is done.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
       "quote": "Once the migration of all mailboxes is done, mark the completion of migration by choosing the option **Complete Migration** in the experience.",
@@ -399,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 25,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Completion is followed by changing DNS entries to direct new email to Exchange Online.",
+      "claim": "After Complete Migration, the administrator is asked to change DNS entries to direct new email to Exchange Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
       "quote": "Now you're asked to change your DNS entries in your DNS registrar to direct all new emails to EXO.",
@@ -410,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 26,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The simplified flow has separate regular-mailbox and large-mailbox workflows, with large mailboxes described as over 80 GB.",
+      "claim": "There are separate workflows for regular-sized mailboxes and large mailboxes over 80 GB.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
       "quote": "Now you see two different workflows – one to migrate regular sized mailboxes, and other to migrate large mailboxes (>80 GB).",
@@ -421,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 27,
       "where": "What's changing; Open questions",
       "type": "date",
-      "claim": "Learn's consolidated article describes a Mail and Drive launch in October 2024, unlike the record's ongoing In development status.",
+      "claim": "The consolidated Learn article says the Mail and Drive experience was being launched in October 2024.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/consolidated-gws-migration",
       "quote": "In October 2024, the experience for consolidated migration from Google is being launched for Mail and Drive.",
@@ -432,43 +322,87 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Installing the app grants directory-reading permissions.",
+      "n": 28,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft does not state the unified page's arrival default or say that existing tenant behaviour changes without action.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/mailbox-migration/google-marketplace-app-migration",
-      "quote": "By installing the app, you're granting the following permissions via the respective APIs: ... Get primary domain when creating migration endpoint | https://www.googleapis.com/auth/admin.directory.customer.readonly",
+      "source": null,
+      "quote": "Searched: \"consolidated\" \"Google\" \"migration\" \"default\"; opened consolidated-gws-migration, custom-migration-small-business-from-gmail, set-up-microsoft-365-forgoogle and mm-google-overview. No unified-page arrival default stated; the Lite default concerns project creation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The app's permissions include reading tenant usage information for the user count.",
+      "claim": "Installing Microsoft 365 Mail Migration grants Google API access for reading directory information.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/google-marketplace-app-migration",
-      "quote": "Get tenant user count | https://www.googleapis.com/auth/admin.reports.usage.readonly",
+      "quote": "| Get primary domain when creating migration endpoint | https://www.googleapis.com/auth/admin.directory.customer.readonly |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Installing the app grants Google API access for reading tenant usage information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mailbox-migration/google-marketplace-app-migration",
+      "quote": "| Get tenant user count | https://www.googleapis.com/auth/admin.reports.usage.readonly |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "The app receives Google API permissions to migrate Gmail, calendar, contacts and tasks.",
+      "claim": "The app's granted API permissions include Gmail migration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/google-marketplace-app-migration",
-      "quote": "Migrate Contacts | https://www.googleapis.com/auth/contacts ... Migrate Tasks | https://www.googleapis.com/auth/tasks.readonly ... Migrate Calendar | https://www.googleapis.com/auth/calendar ... Migrate Gmail",
+      "quote": "| Migrate Gmail | https://www.googleapis.com/auth/gmail.settings.sharinghttps://www.googleapis.com/auth/userinfo.emailhttps://www.googleapis.com/auth/userinfo.profilehttps://mail.google.com/ |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 32,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The app's granted API permissions include calendar migration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mailbox-migration/google-marketplace-app-migration",
+      "quote": "| Migrate Calendar | https://www.googleapis.com/auth/calendar |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The app's granted API permissions include contacts migration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mailbox-migration/google-marketplace-app-migration",
+      "quote": "| Migrate Contacts | https://www.googleapis.com/auth/contacts |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The app's granted API permissions include reading tasks for migration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mailbox-migration/google-marketplace-app-migration",
+      "quote": "| Migrate Tasks | https://www.googleapis.com/auth/tasks.readonly |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Microsoft states that the mail migration app does not modify Google mail, calendar, contacts or tasks data.",
+      "claim": "The app does not modify or delete source Google mail, calendar, contacts or tasks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/google-marketplace-app-migration",
       "quote": "The app does **not** modify or delete your data from GWS mail, calendar, contacts, or tasks.",
@@ -476,32 +410,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Microsoft states that the mail migration app does not delete Google mail, calendar, contacts or tasks data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/mailbox-migration/google-marketplace-app-migration",
-      "quote": "The app does **not** modify or delete your data from GWS mail, calendar, contacts, or tasks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
+      "n": 36,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Migration Manager never deletes source data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/mm-faqs-google",
-      "quote": "Migration Manager never deletes source data. It copies data from the source to the destination, similar to *copy and paste* rather than *cut and paste*.",
+      "quote": "No. Migration Manager never deletes source data. It copies data from the source to the destination, similar to *copy and paste* rather than *cut and paste*.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 37,
       "where": "Risk assessment: Data exposure",
       "type": "default",
-      "claim": "File-level permission migration is off by default for the Drive route.",
+      "claim": "File-level permission migration for Drive is off by default, so resulting access can differ from the source.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/mm-faqs-google",
       "quote": "File-level permission migration is off by default; files otherwise inherit destination folder permissions.",
@@ -509,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 38,
       "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Migration Manager does not recreate external sharing links, and Microsoft advises recreating them manually after migration.",
@@ -520,18 +443,18 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 39,
       "where": "Risk assessment: Security & identity; Scope; rationale: risk",
       "type": "role",
-      "claim": "The Google-side app installation requires administrator privileges and an administrator sign-in.",
+      "claim": "Installing the mail migration app requires Google administrator privileges and a Google Admin console sign-in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/google-marketplace-app-migration",
-      "quote": "To install this app in your Google Admin console, you need administrator privileges. ... You need to log in to the Google Admin Console using your admin credentials.",
+      "quote": "To install this app in your Google Admin console, you need administrator privileges.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 40,
       "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "For the large-tenant batch route, a Google Workspace super administrator must authorize domain-wide delegation.",
@@ -542,43 +465,43 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 41,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Migration Manager lists OneDrive/SharePoint admin, Microsoft 365 Migration Administrator and Global admin as destination-access roles.",
+      "claim": "The Drive Migration Manager destination prerequisites accept OneDrive/SharePoint admin, Microsoft 365 Migration Administrator or Global admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/mm-google-overview",
-      "quote": "You must be one of the following roles in the Microsoft 365 tenant where you want to migrate your content: ... OneDrive/SharePoint admin ... Microsoft 365 Migration Administrator ... Global admin",
+      "quote": "- OneDrive/SharePoint admin\n- A user granted the [Microsoft 365 Migration Administrator](/en-us/sharepointmigration/mm-migration-admin-role) role\n- Global admin",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 42,
       "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
       "type": "role",
-      "claim": "The Microsoft 365 Migration Administrator role is narrower than SharePoint admin or Global admin for the Drive migration task.",
+      "claim": "Microsoft 365 Migration Administrator is the narrower migration-specific alternative to SharePoint admin or Global admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/mm-migration-admin-role",
-      "quote": "Currently, your migration team must be assigned the SharePoint admin role, giving more access than needed. With this new role, you limit usage to only what is required to migrate your content",
+      "quote": "With this new role, you limit usage to only what is required to migrate your content, reserving SharePoint Admin access to only users who need it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 43,
       "where": "Why it matters; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Migration runs are initiated by an administrator.",
+      "claim": "The documented consolidated experience has the tenant administrator initiate migration rather than starting it merely because the page arrives.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
-      "quote": "The tenant admin can kick off Mail/Exchange migrations or Drive/ODSP from this centralized /consolidated dashboard.",
+      "source": "https://learn.microsoft.com/exchange/mailbox-migration/consolidated-gws-migration",
+      "quote": "The TA can choose to migrate the workload of their choice.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 44,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Selecting Migrate again after the first Drive migration starts a delta sync.",
+      "claim": "Selecting Migrate again after the first completed Drive migration initiates a delta sync.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/mm-faqs-google",
       "quote": "After you complete a migration task for the first time, selecting **Migrate** again initiates a delta sync (incremental migration run).",
@@ -586,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 45,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Simplified Gmail migration continues syncing new email for 72 hours after confirmation of the DNS change.",
@@ -597,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 46,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft documents DNS propagation as taking from a minute to 72 hours.",
+      "claim": "Microsoft documents DNS change propagation as taking anywhere from a minute to 72 hours depending on the registrar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
       "quote": "Since the DNS entry change propagation can take anywhere between a minute to 72 hours depending on your DNS registrar",
@@ -608,32 +531,65 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "n": 47,
+      "where": "Risk assessment: Change & support",
       "type": "availability",
-      "claim": "The consolidated migration article lists Groups, Teams and other workloads as future additions beyond Mail and Drive.",
+      "claim": "The consolidated migration article describes Groups, Teams and other workloads as future additions rather than current source workloads.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/consolidated-gws-migration",
-      "quote": "In October 2024, the experience for consolidated migration from Google is being launched for Mail and Drive. New workloads from Groups, Teams, and other areas will be added in the near future.",
+      "quote": "New workloads from Groups, Teams, and other areas will be added in the near future.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Cost and licensing",
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "The Migration Manager Google overview names roles and access prerequisites but no licence prerequisite.",
+      "claim": "Microsoft has not published a licence requirement specific to the unified page or simplified Gmail flow.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"consolidated\" \"Google\" \"migration\" \"license\" \"price\". Read Migration Manager Google overview, including Get started: destination roles, source administrator access, migration settings and destinations are listed; no licence prerequisite is named.",
+      "quote": "Searched: \"Simplified Gmail Migration\" \"pricing\" \"license\"; opened consolidated-gws-migration, custom-migration-small-business-from-gmail, google-marketplace-app-migration and Exchange Online. Product entitlement is documented, but no feature-specific licence is named.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "No price or separate charge for the unified page or simplified flow is published on the relevant Microsoft pages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Simplified Gmail Migration\" \"pricing\" \"license\"; opened consolidated-gws-migration, custom-migration-small-business-from-gmail, google-marketplace-app-migration and Exchange Online. No separate first-party tool price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter for the unified page or simplified flow is published on the relevant Microsoft pages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Simplified Gmail Migration\" \"pricing\" \"license\"; opened consolidated-gws-migration, custom-migration-small-business-from-gmail, google-marketplace-app-migration and Exchange Online. No feature meter stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Migration Manager Google overview's prerequisites name roles and source access but no licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Simplified Gmail Migration\" \"pricing\" \"license\"; opened mm-google-overview and read Get started. It lists destination roles, Google administrator source access, and migration settings and destinations, but no licence prerequisite.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The large-tenant batch article tells administrators to assign Exchange licences within 30 days after the batch starts and mail users become mailboxes.",
+      "claim": "Migrated user mailboxes require Exchange licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/moveto-microsoft-365/migrate-email",
       "quote": "After the batch starts and mail users are converted to mailboxes, assign their Exchange licenses within 30 days.",
@@ -641,13 +597,57 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 53,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "For the batch route, Microsoft says to assign Exchange licences within 30 days after the batch starts and mail users become mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/moveto-microsoft-365/migrate-email",
+      "quote": "After the batch starts and mail users are converted to mailboxes, assign their Exchange licenses within 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The simplified Gmail article does not repeat the batch route's 30-day licensing instruction.",
+      "claim": "The simplified Gmail article does not repeat the batch route's licence assignment timing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Simplified Gmail\" license price billing default enabled administrator role. Read the complete Simplified Gmail Migration article and compared it with Migrate business email and calendar from Google Workspace; the former has no 30-day licensing instruction.",
+      "quote": "Searched: \"Simplified Gmail Migration\" \"pricing\" \"license\"; opened and read custom-migration-small-business-from-gmail in full and migrate-email. The 30-day licence instruction appears in the batch article, not the simplified article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The cited pages publish no monetary figure for migration administration, Google-side setup or destination storage costs.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Simplified Gmail Migration\" \"pricing\" \"license\"; read consolidated-gws-migration, custom-migration-small-business-from-gmail, google-marketplace-app-migration, mm-google-overview, set-up-microsoft-365-forgoogle and migrate-email. No such cost figures stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Microsoft's classic Google Workspace migration article states that its method is not currently available for GCC High or DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mailbox-migration/perform-g-suite-migration",
+      "quote": "Google Workspace migration is not currently available for Office 365 US Government GCC High or DoD.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "summary; Scope",
+      "type": "availability",
+      "claim": "The simplified Gmail article says the feature is not available worldwide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
+      "quote": "This feature isn't available worldwide.",
       "severity": null,
       "fix": null
     },
@@ -655,40 +655,18 @@
       "n": 58,
       "where": "Scope",
       "type": "availability",
-      "claim": "The classic Google Workspace migration article states that its method is not currently available for GCC High.",
+      "claim": "The article attributes the worldwide availability limitation to pending Google Marketplace app verification.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/mailbox-migration/perform-g-suite-migration",
-      "quote": "Google Workspace migration is not currently available for Office 365 US Government GCC High or DoD.",
+      "source": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
+      "quote": "We're waiting for Google verification of the Google Marketplace app **Microsoft 365 Mail Migration**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
       "where": "Scope",
-      "type": "availability",
-      "claim": "The classic Google Workspace migration article states that its method is not currently available for DoD.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/mailbox-migration/perform-g-suite-migration",
-      "quote": "Google Workspace migration is not currently available for Office 365 US Government GCC High or DoD.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "summary; Scope",
-      "type": "availability",
-      "claim": "The Simplified Gmail article says worldwide availability is pending Google verification of the Marketplace app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
-      "quote": "This feature isn't available worldwide. We're waiting for Google verification of the Google Marketplace app **Microsoft 365 Mail Migration**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Scope",
       "type": "date",
-      "claim": "The Simplified Gmail article gives an estimated worldwide launch of late October 2024.",
+      "claim": "The simplified Gmail article gives an estimated worldwide launch of late October 2024.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
       "quote": "The estimated time for worldwide launch is late October 2024.",
@@ -696,7 +674,7 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 60,
       "where": "Scope",
       "type": "default",
       "claim": "Migration Manager Lite is enabled by default for tenants with fewer than 300 Microsoft 365 licences when the migration project is created.",
@@ -707,32 +685,32 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 61,
       "where": "Scope; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "The documented Microsoft 365 admin center entry route is Setup > Migration resources > Self-service migration and import tools > Explore migration & imports tools > Google Workspace.",
+      "claim": "The Microsoft 365 admin center route is Setup > Migration resources > Self-service migration and import tools > Explore migration & imports tools > Google Workspace.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/moveto-microsoft-365/set-up-microsoft-365-forgoogle",
-      "quote": "Select **Setup** > **Migration resources**. ... Under **Self-service migration and import tools**, select **Explore migration & imports tools**. ... Select **Google Workspace** to open its migration page.",
+      "quote": "Select **Setup** > **Migration resources**.\nUnder **Self-service migration and import tools**, select **Explore migration & imports tools**.\nSelect **Google Workspace** to open its migration page.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 62,
       "where": "Scope; Cost and licensing",
       "type": "behaviour",
-      "claim": "Migration preparation includes verifying the business domain.",
+      "claim": "Preparing for migration includes verifying the business domain.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/moveto-microsoft-365/set-up-microsoft-365-forgoogle",
-      "quote": "Before starting migration: ... Add and verify your business domain",
+      "quote": "Before starting migration:\n1. [Add and verify your business domain](add-google-domain?view=o365-worldwide).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 63,
       "where": "Scope; Governance controls",
       "type": "role",
-      "claim": "The large-tenant batch route requires at least the Recipient Management role group in Exchange Online.",
+      "claim": "For the automated batch Gmail route, the Exchange Online administrator must have at least the Recipient Management role group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/moveto-microsoft-365/migrate-email",
       "quote": "In Exchange Online, the administrator performing these steps must have at least the **Recipient Management** role group.",
@@ -740,48 +718,136 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The Microsoft pages do not identify the Microsoft 365 role needed to start the Gmail flow on the consolidated dashboard.",
+      "n": 64,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "An administrator assigns the role in Microsoft Entra admin center through Identity > Roles & admins > role > Add assignments.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Google migration\" \"role\"; \"Simplified Gmail\" license price billing default enabled administrator role. Opened consolidated migration, SGM, app, Migration Admin role and batch migration pages; the named Exchange role is scoped to the batch route.",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Browse to **Identity** > **Roles & admins**.\nSelect a role name to open the role. Don't add a check mark next to the role.\nSelect **Add assignments** and then select the users, groups, or agent identities you want to assign to this role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Use the [Create unifiedRoleAssignment](/en-us/graph/api/rbacapplication-post-roleassignments) API to assign the role.\nPOST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The role assignment request body selects the role through roleDefinitionId.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "\"roleDefinitionId\": \"<ID of role definition>\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Google domain-wide delegation authorization is configured in the Google Admin console rather than through a Microsoft 365 setting.",
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The role assignment request body selects the recipient of the assignment through principalId.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/mailbox-migration/manually-configuring-gsuite-for-migration",
-      "quote": "Go to the [Google Workspace Admin page](https://admin.google.com/AdminHome) and sign in as Google Workspace admin for your tenant. ... Click **Security**, then click **API Controls**, and then click **Manage Domain Wide Delegation**.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/exchange/mailbox-migration/manually-configuring-gsuite-for-migration to sources for the existing statement that domain-wide delegation is authorized in the Google Admin console."
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "\"principalId\": \"<Object ID of user or group>\"",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 68,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The cited pages publish no figure for the indirect migration costs of administration and destination storage.",
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The request body's directoryScopeId value / sets tenant scope.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"consolidated\" \"Google\" \"migration\" \"license\" \"price\". Read consolidated migration, SGM, app, Migration Manager overview, setup and batch email articles; none quantifies the administrative effort or destination-storage cost of this migration.",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "## Assign roles with tenant scope\n\"directoryScopeId\": \"/\"",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[0].governs; controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Microsoft 365 Migration Administrator role governs access to Migration Manager for the Google Drive route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
+      "quote": "Use Migration Manager in the Microsoft 365 admin center to manage content migration to Microsoft 365, including Teams, OneDrive for Business, and SharePoint sites, from Google Drive, Dropbox, Box, and Egnyte",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The migration role documentation ties the role to Migration Manager rather than establishing it as the role for the Gmail flow.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Simplified Gmail\" \"role\" \"license\"; read mm-migration-admin-role and the Microsoft 365 Migration Administrator section of permissions-reference. These describe Migration Manager; no Gmail-flow role grant is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[1].ui; controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant UI or API switch specifically to hide or disable the Google Workspace migration page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Google Workspace\" \"migration page\" \"hide\"; \"Google Workspace\" \"migration\" \"disable\" \"Graph\" admin center; \"Google Workspace\" \"migration\" \"tenant\" \"switch\". Read consolidated-gws-migration, setup, SGM and Migration Manager overview; no such switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The consolidated and simplified-flow documentation does not identify a named Microsoft 365 role for starting the Gmail flow.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Simplified Gmail\" \"role\" \"license\"; read consolidated-gws-migration, custom-migration-small-business-from-gmail, google-marketplace-app-migration, mm-migration-admin-role and migrate-email. Recipient Management is documented for the batch route, not a named SGM role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Google app installation and domain-wide delegation authorization are Google Admin console controls rather than Microsoft 365 settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mailbox-migration/manually-configuring-gsuite-for-migration",
+      "quote": "Go to the [Google Workspace Admin page](https://admin.google.com/AdminHome) and sign in as Google Workspace admin for your tenant.\nClick **Security**, then click **API Controls**, and then click **Manage Domain Wide Delegation**.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/exchange/mailbox-migration/manually-configuring-gsuite-for-migration to sources for the existing statement locating domain-wide delegation authorization in the Google Admin console."
+    },
+    {
+      "n": 74,
+      "where": "front matter: licensing.model; licensing.notes",
+      "type": "licensing",
+      "claim": "The migration page is an included option within the licensed Microsoft 365 and Exchange Online product rather than a separately documented add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/exchange-online",
+      "quote": "Exchange is included when you sign up for Microsoft 365 Business or Microsoft 365 for enterprise subscriptions. You can also buy standalone Exchange Online plans for your organization.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/exchange/exchange-online to sources for the product-level entitlement supporting licensing.model: included. Replace 'Exchange licences' in licensing.notes with 'Exchange Online licences'; retain the narrower feature-specific licensing gap."
     }
   ],
   "precheck": {
-    "at": "2026-12-24T12:43:46.393Z",
+    "at": "2026-12-31T13:42:43.486Z",
     "summary": {
       "links": 12,
-      "unreachable": 11,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -792,58 +858,58 @@
       },
       {
         "url": "https://learn.microsoft.com/exchange/mailbox-migration/consolidated-gws-migration",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/exchange/mailbox-migration/custom-migration-small-business-from-gmail",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/exchange/mailbox-migration/google-marketplace-app-migration",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepointmigration/mm-google-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepointmigration/mm-faqs-google",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/sharepointmigration/mm-migration-admin-role",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/moveto-microsoft-365/set-up-microsoft-365-forgoogle",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/moveto-microsoft-365/migrate-email",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/exchange/mailbox-migration/perform-g-suite-migration",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -852,28 +918,23 @@
         "side": "ui",
         "governs": "Who can run Migration Manager for Google Drive migration",
         "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Identity",
           "Roles & admins",
           "role",
           "Add assignments"
         ],
-        "missing": [
-          "Identity",
-          "Roles & admins",
-          "role",
-          "Add assignments"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Who can run Migration Manager for Google Drive migration",
         "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/roleManagement/directory",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -905,6 +966,12 @@
     },
     {
       "date": "2026-12-15",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-24",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

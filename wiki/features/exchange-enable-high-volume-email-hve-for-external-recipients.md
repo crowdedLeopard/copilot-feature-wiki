@@ -76,15 +76,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
+  claims: 56
+  confirmed: 55
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -177,8 +179,8 @@ cost: Variable. The roadmap says billing will be per external recipient; HVE is 
 impact: Low. Admins and the owners of the apps and devices that send through HVE accounts notice it; ordinary users see no change.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: risk; rationale: risk / consistency: The medium risk rating assesses the enabled capability rather than the exposure when nobody has opted in. | Found: risk: "medium"; defaultState: "admin-opt-in"; summary: "nothing changes until they do"; rationale: "Medium. Once an HVE account is enabled, an app or device can send mail outside the organisation". | Fix: Set risk to "low" under the standard's definition for a change that does nothing until an admin opts in. Replace the risk rationale with: "Low. External sending changes nothing until an administrator enables it for a specific HVE account." Keep the conditional post-enablement risks in the body.
+- [contradicted, minor] front matter: risk; rationale: risk / consistency: A medium risk rating fits this change even though nothing happens until an administrator opts in. | Found: risk: "medium"; defaultState: "admin-opt-in"; summary: "nothing changes until they do"; rationale: "Medium. Once an HVE account is enabled, an app or device can send mail outside the organisation". | Fix: Set risk to "low" under the standard's definition for a change that does nothing until an admin opts in. Replace the risk rationale with: "Low. External sending changes nothing until an administrator enables it for a specific HVE account." Keep the conditional post-enablement risks in the body.
 -->
