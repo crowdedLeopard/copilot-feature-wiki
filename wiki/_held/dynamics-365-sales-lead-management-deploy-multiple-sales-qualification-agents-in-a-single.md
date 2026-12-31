@@ -137,18 +137,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 104 statements confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 106 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 6
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-26"
+  status: "held"
+  date: "2026-12-31"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 99
-  confirmed: 99
+  claims: 106
+  confirmed: 101
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 5
+  attempts: 1
   hash: "4f31136affe30e647087536a237ea938"
 ---
 
@@ -262,8 +264,14 @@ cost: Variable. The agent uses Copilot Studio capacity, prepaid or pay-as-you-go
 impact: Medium. Sales teams, sellers and supervisors using the agents see leads routed, handed over and reassigned; users outside sales qualification do not.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] licensing.notes; Why it matters; Risk assessment: Change & support; Cost and licensing: Licence / cost: The overview and billing pages describe the agents as drawing on the same tenant-wide capacity shared with Dynamics 365 Sales environments and other Microsoft services on the tenant. | Found: Dynamics 365 Sales agents and other services that use the environment's capacity can consume Copilot Credit capacity. | Fix: Qualify the shared-capacity statements in licensing.notes, Why it matters and Change & support as: 'Dynamics 365 Sales agents and other services using the environment's capacity can consume the same Copilot Credit capacity.' Replace the overview attribution in Licence with: 'The overview says the agent uses Copilot Studio capacity to process leads and generate insights; allocate Copilot Credits to the environment or configure pay-as-you-go billing.' Sources: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing and https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
+- [contradicted, blocker] Cost and licensing: Meter / cost: The Sales billing page says Microsoft Copilot Studio messages are the billing unit and still calls the units messages. | Found: Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits for AI interactions and tasks | Fix: Replace the first two sentences under Meter with: 'Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits for AI interactions and tasks. Each feature has its own consumption rate, so one interaction can consume multiple credits.' Keep the Sales billing source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
+- [contradicted, blocker] Cost and licensing: Meter / licensing: The current prepaid capacity offering is described as Copilot Studio message packs. | Found: With prepaid capacity, you purchase Copilot Credit packs and allocate credits to your environment. | Fix: Change 'prepaid capacity (Copilot Studio message packs)' to 'prepaid capacity (Copilot Credit packs)' under Meter, following https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
+- [contradicted, blocker] Cost and licensing: Meter / cost: Both billing models require linking the Dynamics 365 Sales environment to a Power Platform environment. | Found: Configure billing for the Power Platform environment that hosts your Dynamics 365 Sales apps. | Fix: Replace 'Both models need the Dynamics 365 Sales environment linked to a Power Platform environment' with 'Configure billing for the Power Platform environment that hosts your Dynamics 365 Sales apps', as stated at https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. Retain the separate statement that prepaid capacity is consumed first. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
+- [contradicted, blocker] Cost and licensing: Limits / cost: Azure budgets are spending limits that the billing page tells administrators to adjust. | Found: Azure budgets provide spending alerts; increasing a budget doesn't allocate Copilot Credits. Review your billing plan and any configured agent consumption limits if usage is blocked. | Fix: Replace the pay-as-you-go sentence under Limits with: 'For pay-as-you-go, use Microsoft Cost Management in the Azure portal to view billed usage. Azure budgets provide spending alerts; increasing a budget does not allocate Copilot Credits.' Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls / admin-path: Stop agent is reached in Sales Hub through Change area > App Settings > General settings > Dynamics 365 AI hub > Agent manager > Create and manage agent > agent > Stop agent. | Found: Go to the agent settings page ... On the agent settings page, select Stop agent. | Fix: Add to row 2's note: "The linked Open the Sales Qualification Agent settings page calls the entry 'Create and manage agent'; the common prerequisites page calls it 'Create and manage agents'." The earlier navigation is confirmed at https://learn.microsoft.com/dynamics365/sales/open-sales-qualification-agent-settings; the differing label is at https://learn.microsoft.com/dynamics365/sales/prerequisites-for-all-agents. | Source: https://learn.microsoft.com/dynamics365/sales/manage-sales-qualification-agent
+- [supported, minor] controls[1].ui; Governance controls: row 2 / admin-path: Stop agent is reached through Sales Hub > Change area > App Settings > General settings > Dynamics 365 AI hub > Agent manager > Create and manage agent > agent > Stop agent. | Found: Go to the agent settings page. ... On the agent settings page, select Stop agent. | Fix: Keep the path: its entry is confirmed at https://learn.microsoft.com/dynamics365/sales/open-sales-qualification-agent-settings. Add to row 2's note: 'The Open the Sales Qualification Agent settings page calls the entry Create and manage agent; the common prerequisites page calls it Create and manage agents.' The differing label is at https://learn.microsoft.com/dynamics365/sales/prerequisites-for-all-agents. | Source: https://learn.microsoft.com/dynamics365/sales/manage-sales-qualification-agent
 -->

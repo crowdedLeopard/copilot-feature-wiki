@@ -69,7 +69,7 @@ controls:
     scope: "user"
     ui:
       surface: "Exchange admin center"
-      path: "Recipients > Mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy"
+      path: "Recipients > Mailboxes > Manage mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy"
       docs: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy"
     api:
       kind: "powershell"
@@ -78,7 +78,7 @@ controls:
     note: "A mailbox has one Outlook on the web mailbox policy; OwaMailboxPolicy-Default applies to all user mailboxes unless another is assigned."
 confidence: "medium"
 created: "2026-12-10"
-updated: "2026-12-11"
+updated: "2026-12-31"
 roadmapModified: "2026-06-16T23:00:10"
 changes:
   - date: "2026-12-10"
@@ -93,26 +93,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-31"
+    note: "Replaced the statement that Microsoft Learn does not describe the People Hub in Outlook on the web with an attribution of the redesign details to the roadmap item, and gave the full mailbox-policy assignment path."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-30"
-  version: 2
+  status: "verified"
+  date: "2026-12-31"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "e019e7317a8747dbe532e8e060d0ed9b"
+  contradicted: 0
+  attempts: 0
+  hash: "19733a6a189dfe73ae94b5f034947e78"
 ---
 
 ## What's changing
 
 Outlook on the web is getting a new People Hub, the page where users find and manage their contacts. The roadmap item states that it delivers a multi-column contacts layout with fast search and a streamlined interface, gives a unified view of each person, automatically links duplicate entries, and enriches contacts with organisational profile information where available.
 
-Microsoft Learn does not describe the People Hub in Outlook on the web at the time of writing (December 2026), so what follows about its behaviour is the roadmap's description. Microsoft Learn training does describe a People Hub in new Outlook for Windows, a different client: there it "automatically merges duplicate entries, enriches profiles with organizational data", shows contacts with "autohidden duplicates", and also displays contacts from PST files. Treat that as an indication of the design, not as documentation of the web version.
+The web redesign's multi-column contacts layout, duplicate linking and profile enrichment described here are taken from the roadmap item. Microsoft Learn training does describe a People Hub in new Outlook for Windows, a different client: there it "automatically merges duplicate entries, enriches profiles with organizational data", shows contacts with "autohidden duplicates", and also displays contacts from PST files. Treat that as an indication of the design, not as documentation of the web version.
 
 Microsoft has not stated whether the new People Hub replaces the existing People page for everyone or can be switched off, and no Message Center post was supplied with this item. The roadmap record lists the item as Launched, with a target of May CY2026, for General Availability and Targeted Release, on the Web platform, in the Worldwide (Standard Multi-Tenant) cloud.
 
@@ -178,7 +182,7 @@ Microsoft has not stated what happens on arrival or whether users can return to 
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide switch for the new People Hub in Outlook on the web</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for the new design, duplicate linking or profile enrichment at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Contacts is available in Outlook on the web (existing control, not specific to the People Hub)</strong><br><small>User</small><br><small class="controls__note">Removes Contacts entirely, not just the new design. The cmdlet reference says ContactsEnabled is functional only in on-premises Exchange.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Details › Features › Manage features › Edit features › Communication management › Contacts <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;MailboxPolicyIdParameter&gt; -ContactsEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which Outlook on the web mailbox policy a mailbox gets</strong><br><small>User</small><br><small class="controls__note">A mailbox has one Outlook on the web mailbox policy; OwaMailboxPolicy-Default applies to all user mailboxes unless another is assigned.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Mailboxes › mailbox › Details › Email apps &amp; mobile devices › Manage email apps settings › Outlook web app mailbox policy <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CasMailbox -Identity &lt;MailboxIdentity&gt; -OwaMailboxPolicy &quot;&lt;Policy Name&gt;&quot;</code> <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which Outlook on the web mailbox policy a mailbox gets</strong><br><small>User</small><br><small class="controls__note">A mailbox has one Outlook on the web mailbox policy; OwaMailboxPolicy-Default applies to all user mailboxes unless another is assigned.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Mailboxes › Manage mailboxes › mailbox › Details › Email apps &amp; mobile devices › Manage email apps settings › Manage settings for email apps › Outlook web app mailbox policy <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CasMailbox -Identity &lt;MailboxIdentity&gt; -OwaMailboxPolicy &quot;&lt;Policy Name&gt;&quot;</code> <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -195,12 +199,4 @@ Microsoft Learn documents no setting that switches the new People Hub on or off,
 risk: Low. The roadmap describes a redesign of the existing contacts page, and no source describes new data access.
 cost: Low. Outlook on the web comes with Exchange Online, which is included in Microsoft 365 Business and enterprise subscriptions; the only cost the sources show is helpdesk and communication time.
 impact: Medium. Users who open People in Outlook on the web to find or manage contacts see a new layout with duplicates linked; mail and calendar are not part of this change.
--->
-
-<!-- verifier-findings (2026-12-30, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing, second paragraph / absence: Microsoft Learn does not describe the People Hub in Outlook on the web at the time of writing. | Found: Also, the People Hub in Outlook on the web now requires a search criteria to display any users. Users automatically get a corresponding message when they navigate to view an address list. | Fix: Replace the first sentence of the second paragraph with: "The web redesign's multi-column contacts layout, duplicate linking and profile enrichment described here are taken from the roadmap item." This removes the blanket documentation-absence claim without adding an unrelated address-list change. | Source: https://learn.microsoft.com/exchange/address-books/address-lists/address-lists#view-address-lists-in-outlook-and-outlook-on-the-web
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: The mailbox-policy assignment path is Recipients > Mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy. | Found: In the Details flyout that opens, select Manage email apps settings under Email apps & mobile devices section. ... In the Manage settings for email apps flyout that opens ... Outlook web app mailbox policy box. | Fix: Include the omitted page/flyout headings in controls[2].ui.path and its rendered table path: "Recipients > Mailboxes > Manage mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy". The cited assignment page supplies this route; no selectable intermediate step is wrong or missing. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy
 -->

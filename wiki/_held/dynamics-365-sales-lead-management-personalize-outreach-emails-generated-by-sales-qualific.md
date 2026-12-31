@@ -109,18 +109,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 78 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-26"
+  status: "held"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 78
-  confirmed: 78
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 4
+  attempts: 1
   hash: "abe4ca443e19349e49110970f9a1f5c5"
 ---
 
@@ -215,4 +217,13 @@ Microsoft Learn documents no API operation for the email guidance at the time of
 risk: Medium. Admin-written guidance steers emails that the agent sends to prospects, and Learn calls its length and formatting settings targets rather than rigid constraints, so a length or formatting preference is not a guaranteed block.
 cost: Variable. Sales agent capabilities bill per use through Copilot Studio messages (prepaid capacity or pay-as-you-go). No rate specific to this feature is published.
 impact: Medium. Sales admins write the guidance, and the roadmap says it is enabled by admins, makers or marketers for end users; leads the agent emails receive text shaped by it.
+-->
+
+<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: first paragraph; rationale: cost / cost: Dynamics 365 Sales agent capabilities use Copilot Studio messages as their billing unit. | Found: Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits for AI interactions and tasks ... Each feature has its own consumption rate, so one interaction can consume multiple credits. | Fix: Replace the billing-unit sentence with 'Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits; each feature has its own consumption rate and one interaction can consume multiple credits.' In the cost rationale, replace 'Copilot Studio messages' with 'Copilot Credits'. Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
+- [contradicted, blocker] Cost and licensing: first paragraph / cost: The prepaid capacity is purchased as Copilot Studio message packs. | Found: With prepaid capacity, you purchase Copilot Credit packs and allocate credits to your environment. | Fix: Replace 'prepaid capacity (Copilot Studio message packs)' with 'prepaid capacity (Copilot Credit packs)' as documented at https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
+- [contradicted, blocker] Cost and licensing: first paragraph / licensing: Both billing models require linking the Dynamics 365 Sales environment to a Power Platform environment. | Found: Configure billing for the Power Platform environment that hosts your Dynamics 365 Sales apps. ... Then, you link the subscription to your Power Platform environment | Fix: Replace 'Both models require the Dynamics 365 Sales environment to be linked to a Power Platform environment.' with 'Configure billing for the Power Platform environment that hosts your Dynamics 365 Sales apps. Allocate prepaid Copilot Credits to that environment, or link an active Azure subscription to it for pay-as-you-go billing.' Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
+- [contradicted, blocker] Cost and licensing: final sentence / cost: The cited Learn pages use both messages and Copilot credits as names for the billing meter. | Found: *Copilot Credits* are the unit that measures agent usage. You calculate the total cost based on the sum of the Copilot Credits your organization uses. | Fix: Replace 'and its pages use both "messages" and "Copilot credits" for the meter' with 'and its current billing pages identify the meter as Copilot Credits'. The Dynamics 365 Sales billing article now uses Copilot Credits too: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management
 -->

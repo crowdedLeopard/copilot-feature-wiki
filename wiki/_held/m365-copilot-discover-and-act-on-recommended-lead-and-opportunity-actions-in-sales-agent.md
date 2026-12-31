@@ -125,18 +125,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-26"
+  status: "held"
+  date: "2026-12-31"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 74
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "84d1d861e4acb3e314d0f3f1559422c5"
 ---
 
@@ -241,8 +243,10 @@ cost: Variable. The underlying Recommended Actions engine charges for each actio
 impact: Medium. Dynamics 365 Sales sellers see Home with no separate sign-up where recommended actions are already enabled for a supported source agent; enabling Sales agent alone does not enable them, and Salesforce-connected users do not see Home.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters; Cost and licensing; Open questions; rationale: cost / cost: The Dynamics 365 billing guide calls the billing units Copilot Studio messages, unlike the custom-agent guide's Copilot credits terminology. | Found: Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits for AI interactions and tasks, such as retrieving information and responding to prompts. | Fix: In Why it matters, replace the sentences about different units and checking which capacity is charged with 'The billing guide specifies Copilot Credits, with prepaid capacity or pay-as-you-go billing.' In Cost and licensing, replace 'Microsoft Copilot Studio messages' with 'Copilot Credits' and remove the sentence claiming the two pages use different terms. In Open questions, remove 'and will the billing pages settle on Copilot Studio messages or Copilot credits as the unit'. In rationale: cost, replace the final sentence with 'The Dynamics 365 billing guide specifies Copilot Credits, with prepaid capacity or pay-as-you-go billing.' The current source is https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance; Governance controls / admin-path: Sales agent administrator settings > Tenant > Access settings > Allow access to Sales agent > Microsoft 365 Copilot reaches tenant application access settings, including group restrictions. | Found: Under Tenant, select Access settings. Select Allow access to Sales agent. If you turn on access, expand the application and, under Who can use this feature?, select one of the following options | Fix: Keep the existing path to the application toggle. Add to controls[0].note: 'For security groups, expand Microsoft 365 Copilot, then select Who can use this feature? > Set access restrictions > Allow access or Restrict access.' This is the remaining route documented at https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps. | Source: https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps
+- [supported, minor] controls[0].ui; Governance guidance; Governance controls / admin-path: Sales agent administrator settings > Tenant > Access settings > Allow access to Sales agent > Microsoft 365 Copilot reaches the application access toggle and its group settings. | Found: If you turn on access, expand the application and, under **Who can use this feature?**, select one of the following options: | Fix: Keep the existing path to the application toggle. Add to controls[0].note and the rendered row note: 'For security groups, expand Microsoft 365 Copilot, then select Who can use this feature? > Set access restrictions > Allow access or Restrict access.' This supplies the remaining steps at https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps. | Source: https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps
 -->

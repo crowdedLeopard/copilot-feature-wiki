@@ -121,10 +121,12 @@ changes:
     note: "Licensing corrected to included: Microsoft says the built-in Edge PDF reader is free, and licensing for this update is not yet published. Target date updated to February CY2027 to match the roadmap."
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-29"
+  status: "verified-with-gaps"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -226,4 +228,10 @@ All three are Edge browser policies set through Group Policy (MSEdge.admx) or th
 risk: Low. The roadmap describes performance and visual changes to the existing PDF viewer that alter no workflow and name no new data the viewer reads or sends.
 cost: Low. The only cost the sources show is time to refresh user guidance and answer helpdesk questions. Microsoft says the built-in Edge PDF reader is free; licensing specific to this update is not yet published.
 impact: Medium. People who open PDFs in Edge will see a refreshed viewer, but the roadmap says their existing workflows do not change.
+-->
+
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].note; Why it matters; Governance guidance; Governance controls / date: The policy reference plans NewPDFReaderEnabled obsolescence starting in Edge version 162. | Found: The policy will remain supported for a minimum of 6 major releases and is planned to become obsolete starting in Microsoft Edge version 162. | Fix: Keep the policy reference's version 162 target, but add: "Microsoft's linked Tech Community FAQ separately schedules removal of the legacy PDF engine for Edge version 156, so its timeline differs from the policy reference." Source: https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481, under "When will the legacy PDF engine in Microsoft Edge be removed?": "The PDF engine in the Microsoft Edge built-in PDF reader is scheduled to be removed in Edge version 156." | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled
 -->

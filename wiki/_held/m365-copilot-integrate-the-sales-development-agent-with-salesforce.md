@@ -123,18 +123,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 94 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-27"
+  status: "held"
+  date: "2026-12-31"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 94
+  confirmed: 93
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "801ef1316a384ad4b45d5cdc5f9d587c"
 ---
 
@@ -238,9 +240,8 @@ cost: Variable. Microsoft publishes Copilot Credit billing for Sales Development
 impact: Low. Only the sales managers who create agent instances and the Salesforce users who authorise the connection work with it directly; admins notice it through activation and blocking.
 -->
 
-<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Where / behaviour: Learn describes the agent chat as a 1:1 Teams chat between the creator and the agent. | Found: Teams chat | Supports only 1:1 chats between the agent's creator and the agent. Other people can't chat with the agent. | Fix: Replace the Scope chat sentence with: 'The overview describes creator-only 1:1 Teams chat, but Microsoft also documents manager and supervisor collaboration in Teams group chats.' Cite https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/multi-users, which says managers can give supervisors access and collaborate with them in Teams group chats. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
-- [supported, minor] rationale: impact / behaviour: Only the sales managers who create instances and Salesforce connection authorisers work with the integration directly. | Found: Teams chat | Supports only 1:1 chats between the agent's creator and the agent. Other people can't chat with the agent. | Fix: Replace the impact rationale with: 'Low. The integration is aimed at an opted-in sales group; administrators govern activation and blocking.' The cited overview's creator-only description differs from https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/multi-users, which says supervisors can chat with the agent and use most of its capabilities. Cite that page alongside the overview. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Meter / cost: The Dynamics 365 Sales billing page names Sales Close Agent among the agents whose consumption can be monitored. | Found: After a sales agent (Sales Qualification Agent, Sales Opportunity Agent, or Recommended Actions Agent) is published, monitor the capacity it consumes and how much capacity remains. | Fix: Replace the first sentence under Meter with: "Microsoft's consumption billing page for Dynamics 365 Sales names Sales Qualification Agent, Sales Opportunity Agent and Recommended Actions Agent as the sales agents whose consumption you can monitor." The current cited page no longer includes Sales Close Agent. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
 -->

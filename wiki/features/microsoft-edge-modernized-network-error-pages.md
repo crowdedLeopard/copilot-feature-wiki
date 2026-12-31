@@ -100,10 +100,12 @@ changes:
     note: "Corrected: the connectivity-probing policy's web-service choice applies on Windows 8 and later, as other systems always use native APIs; added the edge://policy source."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -203,9 +205,9 @@ cost: Low. The only cost the sources show is time to update helpdesk screenshots
 impact: High. The network error page is what Edge shows when a site cannot be reached, so most users will meet the new design at some point.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Risk assessment: Data exposure; Governance controls table / behaviour: The web-service versus native-API choice applies on Windows 8 and later; other operating systems always use native APIs. | Found: Except on Windows 8 and later versions of Windows, Microsoft Edge always uses native APIs to resolve connectivity issues. | Fix: Replace the operating-system sentence in the note, rendered table and Data exposure paragraph with: "The policy reference says that, except on Windows 8 and later, Edge always uses native APIs; Microsoft's privacy article instead says Windows uses a Windows captive portal service and non-Windows platforms use the Microsoft Edge captive portal service." Add https://learn.microsoft.com/legal/microsoft-edge/privacy#resolve-navigation-errors to sources. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice
-- [supported, minor] Governance controls: closing paragraph / admin-path: The two web-service policies' user toggles are under Services at edge://settings/privacy. | Found: If you don't configure this policy, Microsoft Edge respects the user preference that's set under Services at edge://settings/privacy. | Fix: Replace the final sentence with: "When these policies are not configured, Edge respects the user's preference; mandatory policy prevents users changing the corresponding toggle." The cited policy references support that behaviour, but https://learn.microsoft.com/legal/microsoft-edge/privacy instead locates the toggles under Search and connected experiences. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice
+- [supported, minor] controls[2].note; Risk assessment: Data exposure; Governance controls table / behaviour: The web-service versus native-API choice applies on Windows 8 and later; other operating systems always use native APIs. | Found: Except on Windows 8 and later versions of Windows, Microsoft Edge always uses native APIs to resolve connectivity issues. | Fix: Replace this operating-system explanation in the note, rendered table and Data exposure paragraph with: "The policy reference says that, except on Windows 8 and later, Edge always uses native APIs; Microsoft's privacy article instead says Windows uses a Windows captive portal service and non-Windows platforms use the Microsoft Edge captive portal service." Add https://learn.microsoft.com/legal/microsoft-edge/privacy#resolve-navigation-errors to sources. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice
+- [supported, minor] Governance controls: closing paragraph / admin-path: The two web-service policies' user toggles are under Services at edge://settings/privacy. | Found: If you don't configure this policy, Microsoft Edge respects the user preference that's set under Services at edge://settings/privacy. | Fix: Replace the final sentence with: "When these policies are not configured, Edge respects the user's preference; mandatory policy prevents users changing the corresponding toggle." The two policy references support that behaviour, but https://learn.microsoft.com/legal/microsoft-edge/privacy locates the toggles under Search and connected experiences. Add that privacy article to sources. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/resolvenavigationerrorsusewebservice
 -->

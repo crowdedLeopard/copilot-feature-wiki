@@ -5,7 +5,7 @@ roadmapId: 571200
 topic: "modern-work"
 products: ["SharePoint"]
 summary: "Microsoft plans to redesign the SharePoint mobile app for iOS and Android around Discover, with new browsing, file previews, news, search and dark mode. Prepare users and check your app protection and notification settings."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Android","iOS"]
@@ -81,8 +81,8 @@ controls:
     note: "SharePoint Administrator or above. Not available in the US government environments."
 confidence: "medium"
 created: "2026-12-05"
-updated: "2026-12-06"
-roadmapModified: "2026-09-16T22:57:03"
+updated: "2026-12-31"
+roadmapModified: "2026-12-30T23:59:34"
 changes:
   - date: "2026-12-05"
     note: "New briefing on the planned SharePoint mobile app redesign, with the notification and Intune app protection controls that apply to the app."
@@ -100,19 +100,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
-version: 3
+  - date: "2026-12-31"
+    note: "Completed the checklist routes for the Intune app protection targeting and SharePoint notification settings, and updated the status to Rolling out as the roadmap record now gives it."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-29"
-  version: 3
+  status: "verified"
+  date: "2026-12-31"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "04750bf9218b8ad2e9c235591eb01b2a"
+  hash: "e802e5fddb3449c4c22d0f9980f082b5"
 ---
 
 ## What's changing
@@ -121,7 +125,7 @@ Microsoft plans to rebuild the SharePoint mobile app for iOS and Android around 
 
 Microsoft Learn does not describe the mobile redesign yet, so what follows about its behaviour is the roadmap's description. On the web, Microsoft's [New SharePoint Experience](https://learn.microsoft.com/sharepoint/enable-new-sharepoint-experience) page says the SharePoint home page is replaced with a Discover experience; the mobile item uses the same name, but no page yet describes how the two relate. Microsoft has not stated whether the redesign replaces the current app layout for everyone on arrival or can be deferred.
 
-The roadmap record lists the item as In development, General Availability, for Android and iOS, in Worldwide, GCC, GCC High and DoD, with a target of October CY2026. That target month has passed while the status still reads In development, so expect the date to move; watch Message center for a rollout notice.
+The roadmap record lists the item as Rolling out, General Availability, for Android and iOS, in Worldwide, GCC, GCC High and DoD, with a target of October CY2026. Watch Message center for a rollout notice.
 
 ## Why it matters
 
@@ -155,13 +159,13 @@ For security owners, the item is a prompt to confirm that the controls already a
 - **Users:** people who use the SharePoint app on iOS or Android. The roadmap lists no other platforms.
 - **Clouds:** Worldwide, GCC, GCC High and DoD, as the roadmap record lists them. Microsoft's notifications page says SharePoint mobile app notifications aren't available for the US government environments, so the notification setting does not apply there.
 - **Roles:** a SharePoint Administrator or above can turn off mobile notifications for all users; app protection policies are created in the Microsoft Intune admin center.
-- **Rollout:** target October CY2026, status In development. Rollout mechanics and any opt-out are not yet published.
+- **Rollout:** target October CY2026, status Rolling out. Rollout mechanics and any opt-out are not yet published.
 
 ## Governance guidance
 
 ### Before rollout
-- Check which Intune app protection policies target the SharePoint app, directly or through Core Microsoft Apps, in the Microsoft Intune admin center under Apps > Protection.
-- Decide whether SharePoint mobile notifications, including news notifications, should stay allowed (SharePoint admin center > Settings > Notifications).
+- Check which Intune app protection policies target the SharePoint app, directly or through Core Microsoft Apps (Microsoft Intune admin center > Apps > Protection > policy > Properties > Apps > Edit > Target policy to).
+- Decide whether SharePoint mobile notifications, including news notifications, should stay allowed (SharePoint admin center > Settings > Notifications > Allow notifications).
 - Prepare a short note for mobile users and the help desk explaining that the app is being redesigned around Discover.
 
 ### At rollout
@@ -192,17 +196,10 @@ The notification setting is tenant-wide; if it is left on, users can turn notifi
 - Will the redesign replace the current SharePoint app layout for all users at once, or can tenants defer it? Watch Message center for the rollout notice.
 - What does the mobile Discover view draw on to rank files, sites and people, and does it match the web Discover page?
 - Will the redesigned app keep its current support for Intune app protection policy settings? Watch the Intune protected apps list.
-- Has the October CY2026 target moved? Watch the roadmap item, which still reads In development.
+- When will the rollout reach every tenant and cloud? The roadmap item reads Rolling out with a target of October CY2026; watch the roadmap item and Message center.
 
 <!-- rationale
 risk: Low. The roadmap describes a redesign of an app users already have; it names no new data source, no automated action and no new setting.
 cost: Low. Microsoft publishes no separate licence or charge for the redesign; the known cost is help-desk preparation and user communication.
 impact: Medium. People who use the SharePoint app on iOS or Android devices will see a different layout; the roadmap lists no other platforms.
--->
-
-<!-- verifier-findings (2026-12-29, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Existing SharePoint app protection policy targeting can be checked under Microsoft Intune admin center > Apps > Protection. | Found: Select Apps > Protection. ... In the Protection pane, select the policy you want to change. ... select Properties. ... Next to the section titled Apps, select Edit. | Fix: Replace the checklist route with 'Microsoft Intune admin center > Apps > Protection > policy > Properties > Apps > Edit > Target policy to', as documented at https://learn.microsoft.com/intune/app-management/protection/create-policy. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
-- [supported, minor] Governance guidance: Before rollout, second bullet / admin-path: Mobile notification settings can be checked through SharePoint admin center > Settings > Notifications. | Found: Select the Notifications setting for SharePoint. ... Select or clear Allow notifications. | Fix: Complete the checklist route as 'SharePoint admin center > Settings > Notifications > Allow notifications', matching controls[2].ui and https://learn.microsoft.com/sharepoint/notifications. | Source: https://learn.microsoft.com/sharepoint/notifications
 -->

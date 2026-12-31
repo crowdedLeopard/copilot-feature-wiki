@@ -131,10 +131,12 @@ changes:
     note: "Correction: removed the unsupported statement that the roadmap target was December CY2026 when the page was last updated; the current March CY2027 target and the release-notes listings are unchanged."
   - date: "2026-12-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
 version: 6
 verification:
   status: "verified"
-  date: "2026-12-29"
+  date: "2026-12-31"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"

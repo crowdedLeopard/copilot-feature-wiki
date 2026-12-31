@@ -100,15 +100,17 @@ changes:
     note: "Corrected the first pre-rollout step, which wrongly said users with the PromptForDownloadLocation policy enabled would see the direct Save As dialog first; added the Edge privacy page as a source for the Downloads menu."
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-30"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -114,18 +114,20 @@ changes:
     note: "Corrected after the independent check: cost rating changed from low to variable, with a rationale naming Sales Opportunity Agent's prepaid or pay-as-you-go capacity billed in Copilot Studio messages."
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-26"
+  status: "held"
+  date: "2026-12-31"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 88
+  confirmed: 87
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "bfa7b4fd32c506ab7cf6bc99d9a1dff6"
 ---
 
@@ -217,4 +219,10 @@ Microsoft Learn documents no API for either access setting at the time of writin
 risk: Low. The questions are asked in Sales agent, which Learn says surfaces only information the user has permission to access, and the related research tool is documented as read-only.
 cost: Variable. Sales Opportunity Agent uses prepaid or pay-as-you-go tenant capacity billed in Copilot Studio messages; a rate specific to asking about research in Sales agent chat is not yet published.
 impact: Medium. Sellers who use Sales agent in Microsoft 365 Copilot notice it; admins are affected only through access settings, licensing and agent capacity.
+-->
+
+<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Meter; rationale: cost / cost: Dynamics 365 Sales bills these agent capabilities in Copilot Studio messages. | Found: Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits for AI interactions and tasks, such as retrieving information and responding to prompts. Each feature has its own consumption rate, so one interaction can consume multiple credits. | Fix: In Cost and licensing, replace 'Dynamics 365 Sales bills these agent capabilities in Copilot Studio messages' with 'Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits'. In the cost rationale, replace 'billed in Copilot Studio messages' with 'billed in Copilot Credits'. Keep the variable cost rating. Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
 -->
