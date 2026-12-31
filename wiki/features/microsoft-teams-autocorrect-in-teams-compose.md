@@ -73,16 +73,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 36 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 43 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 41
-  unconfirmed: 2
+  claims: 39
+  confirmed: 38
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "22e4536f58837660a9d139a4f507d12b"
@@ -172,10 +174,8 @@ cost: Low. It comes with the Teams desktop and Mac clients and Microsoft publish
 impact: High. It changes default typing behaviour for every Teams user on desktop and Mac, who will notice words being changed as they type.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence / behaviour: Every desktop and Mac user encounters this change the next time they type a message. | Found: Searched: "autocorrect" "Teams" "commonly misspelled". Read roadmap and both release notes; they describe correction of common misspellings, not a guaranteed encounter in every user's next message. | Fix: Replace the first sentence of Why it matters with 'This changes typing behaviour in Teams compose on desktop and Mac.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Every Teams user on desktop and Mac will notice words being changed as they type. | Found: Searched: "autocorrect" "Teams" "commonly misspelled". Roadmap and release notes say common misspellings are corrected; none states that every user types a covered misspelling or notices a correction. | Fix: Replace the impact rationale with 'High. It changes default typing behaviour in Teams compose on desktop and Mac.'
+- [unsupported, major] Why it matters: first sentence; rationale: impact / behaviour: Every desktop and Mac user will encounter or notice an autocorrection the next time they type a message. | Found: Searched: Teams autocorrect compose undo correction dictionary commonly misspelled words. Read roadmap and both release notes; they promise correction of common misspellings, not an observable correction for every user or in every user's next message. | Fix: Replace the first sentence of Why it matters with 'This changes typing behaviour in Teams compose on desktop and Mac.' Replace the impact rationale with 'High. It changes default typing behaviour in Teams compose on desktop and Mac.'
 -->

@@ -143,14 +143,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 89
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -246,9 +248,11 @@ See [Teams meeting policy](/concepts/meeting-policy/) and [Teams calling policy]
 - When will the `-Communities` parameter take effect, and will the Viva Engage experiences policy setting get a PowerShell parameter?
 - How long does a messaging policy change take to reach clients when no reboot is done?
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[6].ui / admin-path: Tenant-wide use of custom emojis is controlled at Teams admin center > Messaging Settings > Custom emojis > use custom emojis. | Found: In the Teams Admin Center controls, go to Messaging Settings section and toggle the use custom emojis option, found under the Custom emojis section, on or off. | Fix: Expand the route to 'Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Custom emojis > use custom emojis'. The cited https://learn.microsoft.com/microsoftteams/teams-viva-experiences gives the navigation into the Messaging settings page; the custom-emojis page gives the final section and toggle. | Source: https://learn.microsoft.com/microsoftteams/teams-custom-emojis
-- [supported, minor] controls[8].ui / admin-path: The tenant communities toggle is at Teams admin center > Settings & policies > Global (Org-wide default) settings > Messaging > Viva Engage > communities in Teams. | Found: Select Global (Org-wide default) settings. Scroll to the Messaging section and select Messaging. On the Messaging settings page, find the Viva Engage section. To enable communities in Teams, switch on the toggle. | Fix: Include the omitted page heading: 'Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Viva Engage > communities in Teams'. All printed selections are correct; Messaging settings is the page reached after selecting Messaging. | Source: https://learn.microsoft.com/microsoftteams/teams-viva-experiences
+- [supported, minor] controls[6].ui; What it is: Policy settings and messaging settings; Governance controls / admin-path: Tenant-wide custom emoji use is controlled at Teams admin center > Messaging Settings > Custom emojis > use custom emojis. | Found: In the Teams Admin Center controls, go to Messaging Settings section and toggle the use custom emojis option, found under the Custom emojis section, on or off. | Fix: Expand the path to 'Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Custom emojis > use custom emojis'. The navigation into Messaging settings is documented at https://learn.microsoft.com/microsoftteams/teams-viva-experiences, already cited. Use that full navigation when describing this page in the prose as well. | Source: https://learn.microsoft.com/microsoftteams/teams-custom-emojis
+- [supported, minor] controls[8].ui; Governance controls; What to check / admin-path: The tenant communities toggle is at Teams admin center > Settings & policies > Global (Org-wide default) settings > Messaging > Viva Engage > communities in Teams. | Found: Scroll to the Messaging section and select Messaging. On the Messaging settings page, find the Viva Engage section. To enable communities in Teams, switch on the toggle. | Fix: Include the omitted page heading: 'Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Viva Engage > communities in Teams'. The printed selections are correct; Messaging settings is the page reached after selecting Messaging. | Source: https://learn.microsoft.com/microsoftteams/teams-viva-experiences
+- [supported, minor] controls[5].note; Governance controls / default: Delete custom emojis is off by default except for admins. | Found: Delete custom emojis - Set which users can delete custom emojis. This setting is off by default (except for Teams admins). | Fix: Keep the setting-specific default. Add: 'The chat deployment overview broadly says all messaging-policy features are on by default; the messaging-policy and custom-emoji pages specifically say custom-emoji deletion is off except for admins.' The conflicting overview is https://learn.microsoft.com/microsoftteams/deploy-chat-teams-channels-microsoft-teams-landing-page#core-deployment-decisions. | Source: https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams
+- [supported, minor] Governance controls: Related policy links / applicability: Meeting policies govern meeting features. | Found: A meeting policy is used to control the features that are available to meeting participants for meetings scheduled by users in your organization. | Fix: Add the uncited supporting policy reference https://learn.microsoft.com/microsoftteams/manage-teams-with-policies to sources for the meeting- and calling-policy descriptions. Also add https://learn.microsoft.com/microsoftteams/deploy-chat-teams-channels-microsoft-teams-landing-page as the source for the conflicting default guidance identified above. These are the additional Microsoft sources relied on in this check. | Source: https://learn.microsoft.com/microsoftteams/manage-teams-with-policies#types-of-policies
 -->

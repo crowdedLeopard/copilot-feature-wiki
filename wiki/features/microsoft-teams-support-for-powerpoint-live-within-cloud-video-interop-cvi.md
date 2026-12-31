@@ -77,15 +77,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2026-12-31"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
+  claims: 58
+  confirmed: 56
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -177,11 +179,11 @@ cost: Low. CVI already needs a partner licence for each user who schedules CVI-e
 impact: Low. People in meeting rooms with third-party video devices joined through CVI notice it, when a Teams participant presents with PowerPoint Live.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Autonomous actions do not change because the feature takes no action on its own. | Found: Searched: '"Cloud Video Interop" "PowerPoint Live" autonomous automatic permissions Poly refresh town hall'. Read cloud-video-interop and the roadmap record; they describe displaying snapshots, not the claimed absence of autonomous actions or comparison with prior behaviour. | Fix: Replace the Autonomy & actions bullet with 'The roadmap describes this feature as displaying PowerPoint Live still images to CVI devices in a Teams meeting.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on its own, so autonomous actions are unchanged. | Found: Searched: '"Cloud Video Interop" "PowerPoint Live" autonomous automatic permissions refresh Poly town hall'. Read the roadmap record and Cloud Video Interop page; they describe displaying snapshots, not the absence of autonomous actions or a comparison with previous autonomy. | Fix: Replace the Autonomy & actions bullet with 'The roadmap describes this feature as displaying PowerPoint Live still images to CVI devices in a Teams meeting.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support; Governance guidance: At rollout / behaviour: Microsoft advises contacting the CVI partner if a Teams client works on the same network segment as the failing CVI device. | Found: If Teams functions correctly on this segment, and you followed all the networking and configuration guidelines your partner provided, you should contact the partner for further troubleshooting. | Fix: In both troubleshooting statements, add 'and you have followed all the networking and configuration guidelines your partner provided' to the condition that the Teams client works on the same network segment. | Source: https://learn.microsoft.com/microsoftteams/cloud-video-interop
+- [supported, minor] Risk assessment: Change & support; Governance guidance: At rollout / behaviour: Microsoft advises contacting the CVI partner if a Teams client works on the same network segment as the failing device. | Found: If Teams functions correctly on this segment, and you followed all the networking and configuration guidelines your partner provided, you should contact the partner for further troubleshooting. | Fix: In both troubleshooting statements, add 'and you have followed all the networking and configuration guidelines your partner provided' to the condition that the Teams client works on the same network segment. | Source: https://learn.microsoft.com/microsoftteams/cloud-video-interop
 - [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instruction to check partner reporting has a corresponding controls-table row. | Found: Check reporting in the partner's administrative interface ... Controls: Whether a user's meetings are CVI meetings ... Whether a user can share PowerPoint presentations ... Whether CVI room devices receive PowerPoint Live still images | Fix: Remove the After rollout checklist bullet beginning 'Check reporting in the partner's administrative interface': that monitoring step has no corresponding row in the controls table.
 -->

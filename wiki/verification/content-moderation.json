@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Content moderation in Viva Engage: who can find, mute and block posts, and what it needs",
   "status": "verified-with-gaps",
-  "date": "2026-12-28",
+  "date": "2026-12-31",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,43 +15,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 97,
-    "confirmed": 97,
+    "claims": 98,
+    "confirmed": 98,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The moderation controls, licensing requirements and documented audit events are supported by Microsoft Learn. Microsoft's reporting instructions still give two different admin-center routes; the page should acknowledge the alternative route.",
+  "summary": "The moderation controls, permissions, licensing and limits are supported by Microsoft's documentation, including the updated analytics page. One minor clarification remains: Microsoft's Purview instructions give a different route to conversation reporting than the Engage instructions cited in the table.",
   "claims": [
     {
       "n": 1,
-      "where": "controls[0].ui",
+      "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Advanced moderation permissions are managed in Viva Engage admin center > Setup & Configuration > Admin Roles.",
+      "claim": "Advanced moderation permission is managed in Viva Engage admin center > Setup & Configuration > Admin Roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-admin-article",
-      "quote": "1. Go to the Viva Engage Admin Center. 2. Open **Setup & Configuration**. 3. Select **Admin Roles**.",
+      "quote": "Go to the Viva Engage Admin Center. Open Setup & Configuration. Select Admin Roles.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No Graph or PowerShell operation for the separate advanced moderation permission is documented at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/graph Viva Engage advanced moderation permission corporate communicator API beta. Read the admin-permissions article, engagementRoleMember reference and Engage Graph overview; no granular-permission operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "controls[0].note; Why it matters",
       "type": "default",
-      "claim": "The advanced moderation permission is off by default.",
+      "claim": "The advanced moderation permission is off by default for corporate communicators.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-admin-article",
       "quote": "The advanced moderation permission is OFF by default.",
@@ -59,30 +48,41 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "controls[0].note",
+      "n": 3,
+      "where": "controls[0].note; Governance controls",
       "type": "role",
-      "claim": "The separate advanced moderation permission is granted to Corporate Communicator accounts.",
+      "claim": "Advanced moderation permission is a granular grant to an account holding the Corporate Communicator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-admin-article",
-      "quote": "Verified Admins, Network Admins, and Engage Admins can assign the advanced moderation permission to corporate communicator accounts.",
+      "quote": "Admins can grant a granular permission to Corporate Communicators for advanced moderation capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no Graph or PowerShell operation for granting advanced moderation permission as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage advanced moderation permission grant Corporate Communicator Graph PowerShell API. Opened Learn's lmc-keyword-monitoring-admin-article, engagement-api-overview and engagementrolemember reference; found role assignment, not this permission.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "controls[1].ui",
+      "where": "controls[1].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Corporate Communicators are assigned in Viva Engage admin center > Setup and configuration > Admin roles > Corporate communicator > Add user.",
+      "claim": "Assign Corporate Communicator in Viva Engage admin center > Setup and configuration > Admin roles > Corporate communicator > Add user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-      "quote": "In the Viva Engage admin center, on the **Setup and configuration** tab, select **Admin roles**. Select the **Corporate communicator** tab > **Add user** to search for a user by name or email ID.",
+      "quote": "In the Viva Engage admin center, on the Setup and configuration tab, select Admin roles. Select the Corporate communicator tab > Add user to search for a user by name or email ID.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "controls[1].api",
+      "where": "controls[1].api; Governance controls",
       "type": "command",
       "claim": "POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user.",
       "status": "supported",
@@ -94,28 +94,17 @@
     {
       "n": 7,
       "where": "controls[1].note; Governance controls",
-      "type": "command",
-      "claim": "The role-assignment Graph operation requires EngagementRole.ReadWrite.All.",
+      "type": "role",
+      "claim": "The Graph role-assignment operation requires EngagementRole.ReadWrite.All.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0",
-      "quote": "| Delegated (work or school account) | EngagementRole.ReadWrite.All | Not available. |",
+      "quote": "Delegated (work or school account) | EngagementRole.ReadWrite.All | Not available. Application | EngagementRole.ReadWrite.All | Not available.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
       "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The role-assignment Graph operation assigns the role rather than the separate advanced moderation permission.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/engagementrolemember?view=graph-rest-1.0",
-      "quote": "Each role member links a predefined role to a specific user, and multiple users can be assigned to the same role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "controls[1].note",
       "type": "command",
       "claim": "The role-assignment request body sets user@odata.bind to the Graph URL of the user.",
       "status": "supported",
@@ -125,43 +114,32 @@
       "fix": null
     },
     {
+      "n": 9,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Graph call assigns the role rather than the separate advanced moderation permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagementrolemember?view=graph-rest-1.0",
+      "quote": "Each role member links a predefined role to a specific user, and multiple users can be assigned to the same role.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 10,
-      "where": "controls[2].ui",
+      "where": "controls[2].ui; Governance controls; What to check",
       "type": "admin-path",
-      "claim": "Blocking is configured through Viva Engage > Communications dashboard > Advanced moderation > Add theme > Block new content.",
+      "claim": "Theme blocking is configured in Viva Engage > Communications dashboard > Advanced moderation > Add theme > Block new content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-      "quote": "Go to **Communications dashboard > Advanced moderation**, and select **Add theme**. Screenshot that shows the Block new content setting in Engage theme configuration.",
+      "quote": "Go to Communications dashboard > Advanced moderation, and select Add theme. Screenshot that shows the Block new content setting in Engage theme configuration.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "controls[2].api; Governance controls",
-      "type": "absence",
-      "claim": "No Graph or PowerShell operation for theme blocking is documented at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com Viva Engage moderation themes block auto-mute Graph PowerShell API. Read Advanced moderation, Enable advanced moderation and the Engage Graph overview; no operation configuring theme blocking found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "controls[2].governs; summary; What it is; Why it matters",
-      "type": "behaviour",
-      "claim": "A blocking theme prevents matching new posts, comments and replies from being published.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-      "quote": "Theme moderation supports automatic blocking of new posts, comments, or replies if message content matches a specific theme.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[2].note; What to check",
+      "where": "controls[2].note; Governance controls; What to check",
       "type": "applicability",
-      "claim": "Theme blocking can be applied across the network, including storylines or specific communities.",
+      "claim": "Blocking can apply across the network, to storylines or to specific communities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
       "quote": "Admins can configure blocking and apply the feature across the network, including storylines or specific communities.",
@@ -169,10 +147,32 @@
       "fix": null
     },
     {
+      "n": 12,
+      "where": "controls[2].note; Risks and limits",
+      "type": "applicability",
+      "claim": "Theme blocks do not apply to content from network admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
+      "quote": "Blocks don't apply to content from network admins, corporate communicators, and designated leaders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[2].note; Risks and limits",
+      "type": "applicability",
+      "claim": "Theme blocks do not apply to content from corporate communicators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
+      "quote": "Blocks don't apply to content from network admins, corporate communicators, and designated leaders.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 14,
       "where": "controls[2].note; Risks and limits",
-      "type": "role",
-      "claim": "Theme blocks exempt content from network admins, corporate communicators and designated leaders.",
+      "type": "applicability",
+      "claim": "Theme blocks do not apply to content from designated leaders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
       "quote": "Blocks don't apply to content from network admins, corporate communicators, and designated leaders.",
@@ -181,34 +181,34 @@
     },
     {
       "n": 15,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "Auto-mute is configured through Viva Engage > Communications dashboard > Advanced moderation > Add theme > Auto-mute.",
+      "where": "controls[2].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "A Graph or PowerShell operation to configure blocking themes is not documented as of December 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-      "quote": "Go to **Communications dashboard > Advanced moderation**, and select **Add theme**. Enable the **Auto-mute** and **Email notification** toggles.",
+      "source": null,
+      "quote": "Searched: Viva Engage theme moderation block auto mute create themes Microsoft Graph PowerShell API. Opened manage-data-compliance, comms-dashboard-advanced-moderation, engagement-api-overview and manage-access-policies; none documents theme blocking automation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "controls[3].api; Governance controls",
-      "type": "absence",
-      "claim": "No Graph or PowerShell operation for moderation themes and their auto-mute settings is documented.",
+      "where": "controls[3].ui; Governance controls; What to check",
+      "type": "admin-path",
+      "claim": "Theme auto-muting is configured in Viva Engage > Communications dashboard > Advanced moderation > Add theme > Auto-mute.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com Viva Engage moderation themes block auto-mute Graph PowerShell API. Read Advanced moderation, Enable advanced moderation and the Engage Graph overview; no theme creation or auto-mute operation found.",
+      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
+      "quote": "Go to Communications dashboard > Advanced moderation, and select Add theme. Enter a sensible category phrase in the Theme box. Enable the Auto-mute and Email notification toggles.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "controls[3].note",
+      "where": "controls[3].note; Governance controls",
       "type": "behaviour",
-      "claim": "The theme has an Email notification toggle and a recipients list for notifications of matching conversations.",
+      "claim": "A theme's Email notification toggle and recipients determine who receives its match notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-      "quote": "Enable the **Auto-mute** and **Email notification** toggles. Add the names of anyone in the network who needs to see them. Auto-mute automatically mutes a conversation if it's a match for the theme filter, and sends a notification to everyone in the recipients list.",
+      "quote": "Enable the Auto-mute and Email notification toggles. Add the names of anyone in the network who needs to see them. Auto-mute automatically mutes a conversation if it's a match for the theme filter, and sends a notification to everyone in the recipients list.",
       "severity": null,
       "fix": null
     },
@@ -225,23 +225,23 @@
     },
     {
       "n": 19,
-      "where": "controls[4].ui",
-      "type": "admin-path",
-      "claim": "Keywords and their notification address are configured through Communications dashboard > Advanced moderation > Keywords > Add keyword.",
+      "where": "controls[3].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "A Graph or PowerShell operation to configure theme auto-muting and notifications is not documented as of December 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-      "quote": "Go to **Communications dashboard > Advanced moderation**. Select the **Keywords** tab, and select **Add keyword**. Enter the desired email address or email alias that needs to receive keyword match notifications.",
+      "source": null,
+      "quote": "Searched: Viva Engage theme moderation block auto mute create themes Microsoft Graph PowerShell API. Opened manage-data-compliance, comms-dashboard-advanced-moderation, engagement-api-overview and manage-access-policies; no operation sets theme auto-mute or recipients.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "controls[4].api; Governance controls",
-      "type": "absence",
-      "claim": "No Graph or PowerShell operation for configuring monitored keywords is documented at the time of writing.",
+      "where": "controls[4].ui; Governance controls; What to check",
+      "type": "admin-path",
+      "claim": "Configure monitored keywords in Viva Engage > Communications dashboard > Advanced moderation > Keywords > Add keyword.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com Viva Engage keyword monitoring configure Graph PowerShell API. Read Advanced moderation, the keyword-monitoring article and the Engage Graph overview; no keyword configuration operation found.",
+      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
+      "quote": "Go to Communications dashboard > Advanced moderation. Select the Keywords tab, and select Add keyword. Enter the desired email address or email alias that needs to receive keyword match notifications.",
       "severity": null,
       "fix": null
     },
@@ -252,37 +252,37 @@
       "claim": "One email address or alias receives all keyword-monitoring notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-      "quote": "*One email address* (or an alias) receives all keyword monitoring email notifications.",
+      "quote": "One email address (or an alias) receives all keyword monitoring email notifications.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "controls[5].ui",
-      "type": "admin-path",
-      "claim": "Reporting is enabled in Viva Engage admin center > Setup & Configuration > Tenant settings > Conversation settings > Edit > Report conversations.",
+      "where": "controls[4].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "A Graph or PowerShell operation to configure monitored keywords is not documented as of December 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/report-conversation-overview",
-      "quote": "In the **Setup & Configuration** tab, select **Tenant settings**. In the Tenant settings page, under **Conversation settings**, select **Edit**. In the Conversation settings page, enable the **Report conversations** toggle.",
-      "severity": "minor",
-      "fix": "Keep the supported path. Add below the table: \"Microsoft's Purview instructions give a different route in the Viva Engage admin center: Settings > Report Conversations.\" Cite https://learn.microsoft.com/purview/communication-compliance-policies#user-reported-messages-in-viva-engage, which says \"On the Settings page, select Report Conversations.\""
+      "source": null,
+      "quote": "Searched: Viva Engage keyword monitoring configure keywords Microsoft Graph PowerShell API. Opened manage-data-compliance, lmc-keyword-monitoring-howto-for-admin-audience and engagement-api-overview; found UI instructions, not a keyword configuration operation.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 23,
-      "where": "controls[5].api; Governance controls",
-      "type": "absence",
-      "claim": "No Graph or PowerShell operation to configure Viva Engage conversation reporting is documented.",
+      "where": "controls[5].ui; Governance controls; What to check",
+      "type": "admin-path",
+      "claim": "Enable reporting in Viva Engage admin center > Setup & Configuration > Tenant settings > Conversation settings > Edit > Report conversations.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com Viva Engage Report conversations tenant settings Graph PowerShell enable API. Read Report a Viva Engage conversation, the Engage Graph overview and Communication Compliance policies; no Engage reporting-setting operation found.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/viva/engage/report-conversation-overview",
+      "quote": "In the Setup & Configuration tab, select Tenant settings. In the Tenant settings page, under Conversation settings, select Edit. In the Conversation settings page, enable the Report conversations toggle.",
+      "severity": "minor",
+      "fix": "Keep the supported path. Add below the table: \"Microsoft's Purview instructions give a different route in the Viva Engage admin center: Settings > Report Conversations.\" Cite https://learn.microsoft.com/purview/communication-compliance-policies#user-reported-messages-policy, which says \"On the Settings page, select Report Conversations.\""
     },
     {
       "n": 24,
       "where": "controls[5].note; Why it matters",
       "type": "default",
-      "claim": "Conversation reporting is disabled by default.",
+      "claim": "Conversation reporting is disabled by default and must be enabled by an Engage admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/report-conversation-overview",
       "quote": "Viva Engage disables this feature by default. An Engage admin must turn on the Report conversations feature for users so they can see the option to report conversations and comments.",
@@ -296,7 +296,7 @@
       "claim": "Without a Communication Compliance licence, the report recipient must be an organizational Microsoft Entra-backed email address.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/report-conversation-overview",
-      "quote": "**Email** - Enter an organization email address to receive reports. The email address must be backed by Microsoft Entra ID.",
+      "quote": "Enable conversation reporting without a communication compliance license. Email - Enter an organization email address to receive reports. The email address must be backed by Microsoft Entra ID.",
       "severity": null,
       "fix": null
     },
@@ -304,7 +304,7 @@
       "n": 26,
       "where": "controls[5].note; Risks and limits",
       "type": "behaviour",
-      "claim": "Only one reporting email address can be configured, and a group or distribution-list alias can serve multiple recipients.",
+      "claim": "Conversation reports have one email recipient, which may be a group or distribution-list alias.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/report-conversation-overview",
       "quote": "You can define only one email. Use a group email or distribution list alias if you want the reports to go to multiple people.",
@@ -313,28 +313,39 @@
     },
     {
       "n": 27,
-      "where": "controls[6].ui",
-      "type": "admin-path",
-      "claim": "AI feature access is reached through Viva Engage admin center > Setup & configuration > Manage analytics > Analytics settings > Feature access management.",
+      "where": "controls[5].api; Governance controls",
+      "type": "absence",
+      "claim": "A Graph or PowerShell operation to configure Engage conversation reporting is not documented as of December 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "Select the **Setup & configuration** tab, and select **Manage analytics**. Activate AI-related features from the **Analytics settings** page **> Feature access management**.",
+      "source": null,
+      "quote": "Searched: Viva Engage enable Report conversations setting Microsoft Graph PowerShell API. Opened report-conversation-overview, engagement-api-overview and Communication Compliance policies; found Engage UI configuration, not an Engage reporting configuration operation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[6].api",
-      "type": "command",
-      "claim": "Add-VivaModuleFeaturePolicy with ModuleId, FeatureId, Name, IsFeatureEnabled $false and Everyone creates a tenant-wide feature-disable policy.",
+      "where": "controls[6].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "AI feature access is reached through Viva Engage admin center > Setup & configuration > Manage analytics > Analytics settings > Feature access management.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection -Name UsersAndGroups -IsFeatureEnabled $false -GroupIds group1@contoso.com,group2@contoso.com -UserIds user1@contoso.com,user2@contoso.com",
+      "source": "https://learn.microsoft.com/viva/engage/analytics",
+      "quote": "Select the Setup & configuration tab, and select Manage analytics. Activate AI-related features from the Analytics settings page > Feature access management.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
+      "where": "controls[6].api; Governance controls",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId <ModuleId> -FeatureId <FeatureId> -Name <policy name> -IsFeatureEnabled $false -Everyone creates a tenant-wide disabling policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection -Name UsersAndGroups -IsFeatureEnabled $false [...] If you want to disable the feature for all users, use the -Everyone parameter instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "controls[6].note; Why it matters",
       "type": "default",
       "claim": "AI Summarization is enabled by default.",
@@ -345,10 +356,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "controls[6].note; Risks and limits; What to check",
       "type": "behaviour",
-      "claim": "Disabling AI Summarization for the tenant retroactively deletes its summarization history.",
+      "claim": "Disabling AI Summarization for the tenant retroactively deletes summarization history.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/engage-ai-summarization",
       "quote": "If you disable AI summarization for the tenant, all history data in the tenant is retroactively deleted.",
@@ -356,8 +367,8 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[6].note",
+      "n": 32,
+      "where": "controls[6].note; Governance controls",
       "type": "role",
       "claim": "Engage admins manage AI Summarization access policies.",
       "status": "supported",
@@ -367,32 +378,32 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[7].ui",
+      "n": 33,
+      "where": "controls[7].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Community admins are assigned on the community page through Settings > Manage Members and Admins > user > Make Admin.",
+      "claim": "Assign community admins in Viva Engage community > Settings > Manage Members and Admins > user > Make Admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-      "quote": "On the community page, select **Settings** icon > **Manage Members and Admins**. Choose a user and select either **Make Admin** or **Revoke Admin**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[7].api",
-      "type": "command",
-      "claim": "POST /v1.0/groups/{groupId}/owners/$ref adds a group owner who becomes admin of the associated Engage community.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
-      "quote": "| Add a community admin | POST /groups/{groupId}/owners/$ref | When a user is added as a group owner, they automatically become an admin of the associated community. |",
+      "quote": "On the community page, select Settings icon > Manage Members and Admins. Choose a user and select either Make Admin or Revoke Admin.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[7].note",
+      "where": "controls[7].api; Governance controls",
+      "type": "command",
+      "claim": "POST /v1.0/groups/{groupId}/owners/$ref adds a user as a group owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
+      "quote": "The following example shows a request that adds a user as a group owner. POST https://graph.microsoft.com/v1.0/groups/{id}/owners/$ref",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[7].note; Governance controls",
       "type": "role",
-      "claim": "An Engage user who creates a community automatically becomes its community admin.",
+      "claim": "A user who creates a community automatically becomes its community admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
       "quote": "Additionally, any Engage user who creates a community is automatically assigned the community admin role.",
@@ -400,73 +411,51 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[7].note",
-      "type": "command",
-      "claim": "The associated Microsoft 365 group ID is used to manage a connected community's ownership.",
+      "n": 36,
+      "where": "controls[7].note; Governance controls",
+      "type": "applicability",
+      "claim": "For a Microsoft 365-connected community, adding an owner to its associated group makes that user a community admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
-      "quote": "The community object references the associated Microsoft 365 group ID that you can use for community membership and ownership management.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[7].note",
-      "type": "command",
-      "claim": "The add-owner request body identifies the user through @odata.id.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
-      "quote": "POST https://graph.microsoft.com/v1.0/groups/{id}/owners/$ref\nContent-type: application/json\n\n{\n  \"@odata.id\": \"https://graph.microsoft.com/v1.0/users/{id}\"\n}",
+      "quote": "Add a community admin | POST /groups/{groupId}/owners/$ref | When a user is added as a group owner, they automatically become an admin of the associated community.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "controls[7].scope; What it is: Who moderates",
-      "type": "applicability",
-      "claim": "Community admin permissions apply in the admin's own communities.",
+      "where": "controls[7].note; Governance controls",
+      "type": "command",
+      "claim": "The group-owner request body identifies the user through @odata.id.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-      "quote": "Community admins only have permissions in their communities:",
+      "source": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
+      "quote": "In the request body, supply a JSON representation with the @odata.id of a user or servicePrincipal object to be added",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "What it is; summary",
+      "where": "summary; What it is: The parts",
       "type": "behaviour",
-      "claim": "Viva Engage's advanced moderation tools are in the Communications dashboard.",
+      "claim": "Theme moderation uses a large language model to find conversations matching administrator-defined themes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-      "quote": "You can find advanced moderation tools in the **Communications Dashboard**.",
+      "quote": "Theme moderation, backed by a large language model (LLM) that monitors and optionally mutes conversations based on themes that you define.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "What it is: The parts; summary",
+      "where": "summary; What it is: The parts",
       "type": "behaviour",
-      "claim": "Theme moderation uses an LLM to match and optionally mute conversations using themes defined by moderators.",
+      "claim": "Keyword monitoring detects exact terms or phrases across the network.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-      "quote": "**Theme moderation**, backed by a large language model (LLM) that monitors and optionally mutes conversations based on themes that you define.",
+      "quote": "Keyword monitoring, which detects exact terms or phrases across your network.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "What it is: The parts; summary",
-      "type": "behaviour",
-      "claim": "Keyword monitoring detects exact terms or phrases across the network.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-      "quote": "**Keyword monitoring**, which detects exact terms or phrases across your network.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
       "where": "What it is: The parts",
       "type": "behaviour",
       "claim": "Keyword monitoring supports regular expressions.",
@@ -477,10 +466,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 41,
       "where": "What it is: The parts",
       "type": "behaviour",
-      "claim": "Keyword monitoring sends an email notification each time a keyword appears in a conversation.",
+      "claim": "Keyword monitoring emails a notification each time a keyword appears in a conversation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
       "quote": "Each time a keyword appears in a conversation, the keyword monitoring sends an email notification.",
@@ -488,78 +477,89 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "What it is: The parts; Governance controls",
+      "n": 42,
+      "where": "What it is; Governance controls",
       "type": "behaviour",
-      "claim": "Detected conversations brings matched theme and keyword conversations together for moderator action.",
+      "claim": "The Communications dashboard contains advanced moderation and a Detected conversations table combining theme and keyword matches.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-      "quote": "The Detected conversations panel shows matched conversations for both theme moderation and keyword monitoring. Admins and communicators can take actions from this location.",
+      "quote": "You can find advanced moderation tools in the Communications Dashboard. The Detected conversations panel shows matched conversations for both theme moderation and keyword monitoring.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What it is: The parts",
+      "type": "behaviour",
+      "claim": "Moderators can dismiss detected conversations from review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
+      "quote": "Dismiss | Sends the conversation to the Dismissed filter state. The conversation remains in the Home feed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "What it is: The parts",
+      "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Moderators can dismiss a detected conversation from review.",
+      "claim": "Closing a conversation stops replies while leaving the post in feeds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-      "quote": "| **Dismiss** | Sends the conversation to the Dismissed filter state. The conversation remains in the Home feed. |",
+      "quote": "Close conversation | Stops commenting on the post but the post remains in feeds.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "What it is; summary",
+      "where": "summary; What it is; Risks and limits",
       "type": "behaviour",
-      "claim": "Closing a conversation stops commenting on it.",
+      "claim": "Muting a conversation reduces reach by removing it from the Home feed and email digests.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-      "quote": "| **Close** | Stops commenting on the post but the post remains in the Home feed. |",
+      "quote": "Mute conversation in feeds | Removes the conversation from the Home feed and email digests.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "What it is; summary; Risks and limits",
+      "where": "summary; What it is: The parts",
       "type": "behaviour",
-      "claim": "Muting a conversation removes it from the Home feed, storylines feed and email digests.",
+      "claim": "Moderators can delete conversations from the advanced moderation interface.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-      "quote": "Muting conversations in Engage removes the thread from the Home Feed, storylines feed, and email digests.",
+      "quote": "Delete | Deletes the conversation without further intervention or analysis.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "What it is; summary",
+      "where": "What it is: The parts",
       "type": "behaviour",
-      "claim": "Moderators can delete conversations from the detected-conversations interface.",
+      "claim": "When reporting is enabled, users can report conversation starters.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-      "quote": "| **Delete** | Deletes the conversation without further intervention or analysis. |",
+      "source": "https://learn.microsoft.com/viva/engage/report-conversation-overview",
+      "quote": "When you enable reporting, Viva Engage users see the Report Conversation option on conversation starters, and Report Comment on comments and replies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "controls[5].governs; What it is: The parts",
+      "where": "What it is: The parts; controls[5]",
       "type": "behaviour",
-      "claim": "When reporting is enabled, users can report conversation starters and comments.",
+      "claim": "When reporting is enabled, users can report comments and replies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/report-conversation-overview",
-      "quote": "When you enable reporting, Viva Engage users see the **Report Conversation** option on conversation starters, and **Report Comment** on comments and replies.",
+      "quote": "When you enable reporting, Viva Engage users see the Report Conversation option on conversation starters, and Report Comment on comments and replies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "What it is: The parts; Cost and licensing",
+      "where": "What it is: The parts; Cost and licensing; What to check",
       "type": "licensing",
-      "claim": "Enabled reporting routes to Communication Compliance with an including licence, and to an email address without one.",
+      "claim": "Routing reports through Microsoft Purview Communication Compliance requires a licence including Communication Compliance.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies#user-reported-messages-policy",
       "quote": "If you have a license that includes Communication Compliance, when you turn on the option, any reported conversations automatically route through Communication Compliance for investigation.",
       "severity": null,
       "fix": null
@@ -568,10 +568,10 @@
       "n": 50,
       "where": "controls[6].governs; What it is; Why it matters",
       "type": "behaviour",
-      "claim": "Theme moderation is built on Viva Engage AI Summarization.",
+      "claim": "Theme moderation is built on the Viva Engage AI Summarization service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/comms-dashboard-advanced-moderation",
-      "quote": "Theme moderation is built on the Viva Engage **AI Summarization** service.",
+      "quote": "Theme moderation is built on the Viva Engage AI Summarization service.",
       "severity": null,
       "fix": null
     },
@@ -590,7 +590,7 @@
       "n": 52,
       "where": "What it is; Risks and limits",
       "type": "behaviour",
-      "claim": "New themes do not retroactively detect existing conversations.",
+      "claim": "A new theme does not retroactively detect existing matching conversations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/comms-dashboard-advanced-moderation",
       "quote": "Retroactive detection doesn't occur for existing conversations that match newly added themes.",
@@ -604,7 +604,7 @@
       "claim": "Verified admins can use advanced moderation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-howto-for-admin-audience",
-      "quote": "The following admin roles can define filters, monitor conversations, and act on events: - Verified Admins",
+      "quote": "The following admin roles can define filters, monitor conversations, and act on events: Verified Admins",
       "severity": null,
       "fix": null
     },
@@ -614,8 +614,8 @@
       "type": "role",
       "claim": "Network admins can use advanced moderation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-howto-for-admin-audience",
-      "quote": "The following admin roles can define filters, monitor conversations, and act on events: - Verified Admins - Network Admins",
+      "source": "https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-admin-article",
+      "quote": "You can assign the following roles in the Admin center for use with advanced moderation and keyword monitoring features: Verified Admin Network Admin Engage Admin Corporate Communicator (requires advanced moderation granular permissions)",
       "severity": null,
       "fix": null
     },
@@ -625,16 +625,16 @@
       "type": "role",
       "claim": "Engage admins can use advanced moderation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-howto-for-admin-audience",
-      "quote": "Viva Engage Admins (defined as \"Engage Admins\" in Microsoft Entra)",
+      "source": "https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-admin-article",
+      "quote": "You can assign the following roles in the Admin center for use with advanced moderation and keyword monitoring features: Verified Admin Network Admin Engage Admin Corporate Communicator (requires advanced moderation granular permissions)",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "What it is: Who moderates; summary",
+      "where": "summary; What it is: Who moderates; Why it matters",
       "type": "role",
-      "claim": "Corporate Communicators require the separate advanced moderation permission to use advanced moderation.",
+      "claim": "Corporate communicators require the separate advanced moderation permission to use advanced moderation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-howto-for-admin-audience",
       "quote": "Corporate Communicator (requires advanced moderation granular permissions)",
@@ -648,7 +648,7 @@
       "claim": "Network admins can delete conversations from the network.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-      "quote": "## Network Administrator\nDelete conversations from the network",
+      "quote": "Network Administrator. Permissions: Delete conversations from the network",
       "severity": null,
       "fix": null
     },
@@ -656,10 +656,10 @@
       "n": 58,
       "where": "controls[7].governs; What it is: Who moderates",
       "type": "role",
-      "claim": "Community admins can remove posts in their communities.",
+      "claim": "Community admins can remove posts in their own communities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-      "quote": "Manage conversations, including marking best answers, removing posts, closing posts to replies, pin posts, and deleting conversations",
+      "quote": "Community admins only have permissions in their communities: Manage conversations, including marking best answers, removing posts, closing posts to replies, pin posts, and deleting conversations",
       "severity": null,
       "fix": null
     },
@@ -667,7 +667,7 @@
       "n": 59,
       "where": "controls[7].governs; What it is: Who moderates",
       "type": "role",
-      "claim": "Community admins can delete conversations in their communities.",
+      "claim": "Community admins can delete conversations in their own communities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
       "quote": "Community admins only have permissions in their communities: Manage conversations, including marking best answers, removing posts, closing posts to replies, pin posts, and deleting conversations",
@@ -681,7 +681,7 @@
       "claim": "Engage admins and network admins can use Mute user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
-      "quote": "Engage admins and network admins can use the Viva Engage **Mute user** option",
+      "quote": "Engage admins and network admins can use the Viva Engage Mute user option",
       "severity": null,
       "fix": null
     },
@@ -689,10 +689,10 @@
       "n": 61,
       "where": "What it is: Who moderates",
       "type": "behaviour",
-      "claim": "Mute user removes a user's thread starters from network discovery feeds, subject to the stated follower exception.",
+      "claim": "Mute user removes a user's thread starters from network Home-feed discovery, subject to the stated follower exception.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
-      "quote": "Their posted thread starters are removed from the Home feed, storylines feed, and email digests. Any posted comments and replies they have in these locations remain.",
+      "quote": "Their posted thread starters are removed from the Home feed, storylines feed, and email digests. Followers of the muted user's account continue to get notifications of the muted user's posts and see their thread starters in the Home feed, storylines feed, and email digests.",
       "severity": null,
       "fix": null
     },
@@ -700,10 +700,10 @@
       "n": 62,
       "where": "What it is: Who moderates",
       "type": "behaviour",
-      "claim": "Mute user removes the user's thread starters from future email digests, subject to the stated follower exception.",
+      "claim": "Mute user removes thread starters from future email digests, subject to the stated follower exception.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
-      "quote": "remove a user's thread starters from the network's Home feed and storylines feed, and from future email digests.",
+      "quote": "Engage admins and network admins can use the Viva Engage Mute user option to remove a user's thread starters from the network's Home feed and storylines feed, and from future email digests.",
       "severity": null,
       "fix": null
     },
@@ -722,7 +722,7 @@
       "n": 64,
       "where": "What it is: Who moderates",
       "type": "behaviour",
-      "claim": "Followers still see a muted user's thread starters in the Home feed, storylines feed and email digests.",
+      "claim": "Followers still see a muted user's thread starters in Home feed, storylines feed and email digests.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
       "quote": "Followers of the muted user's account continue to get notifications of the muted user's posts and see their thread starters in the Home feed, storylines feed, and email digests.",
@@ -733,10 +733,10 @@
       "n": 65,
       "where": "What it is: The other sense",
       "type": "behaviour",
-      "claim": "Microsoft Purview Communication Compliance detects harmful text.",
+      "claim": "Microsoft Purview Communication Compliance detects harmful communications for investigator review rather than serving as the Engage moderation dashboard.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
-      "quote": "| **Inappropriate text** | Detect inappropriate text | - Locations: Exchange Online, Microsoft Teams, Viva Engage - Direction: Inbound, Outbound, Internal - Review Percentage: 100% - Conditions: Threat, Discrimination, and Targeted harassment classifiers |",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies#user-reported-messages-policy",
+      "quote": "When a conversation is reported, the conversation is copied to the Communication Compliance User-reported message policy. The Communication Compliance investigator can review reported conversations in the User Reported policy inbox",
       "severity": null,
       "fix": null
     },
@@ -744,32 +744,32 @@
       "n": 66,
       "where": "What it is: The other sense",
       "type": "behaviour",
-      "claim": "Communication Compliance classifiers evaluate content severity.",
+      "claim": "Communication Compliance includes classifiers that evaluate severity.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
-      "quote": "If the evaluated severity is 4 or higher, the solution displays the message as an alert and adds a **Severity** column to the **Alerts** dashboard to make it easier to prioritize alerts.",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies#policy-settings",
+      "quote": "If the evaluated severity is 4 or higher, the solution displays the message as an alert and adds a Severity column to the Alerts dashboard to make it easier to prioritize alerts.",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "What it is: The other sense",
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Communication Compliance uses a compliance review process distinct from Engage's moderation dashboard.",
+      "claim": "Muting a conversation does not notify users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
-      "quote": "Communication Compliance policies define which communications and users are subject to review in your organization, set custom conditions the communications must meet, and specify who should do reviews.",
+      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
+      "quote": "Muting conversations doesn't notify users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "Why it matters",
+      "where": "summary; controls[2].governs; What it is; Why it matters",
       "type": "behaviour",
-      "claim": "Muting conversations does not notify users.",
+      "claim": "A blocking theme prevents matching new posts, comments and replies from being published.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-      "quote": "Muting conversations doesn't notify users.",
+      "quote": "Theme moderation supports automatic blocking of new posts, comments, or replies if message content matches a specific theme. When you enable block capabilities for a theme, users see a message that their content can't be published",
       "severity": null,
       "fix": null
     },
@@ -780,7 +780,7 @@
       "claim": "Theme moderation is disabled by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-      "quote": "(Theme moderation is disabled by default.)",
+      "quote": "Theme moderation is disabled by default.",
       "severity": null,
       "fix": null
     },
@@ -788,7 +788,7 @@
       "n": 70,
       "where": "Why it matters",
       "type": "default",
-      "claim": "By default, AI Summarization processes threads from all network users.",
+      "claim": "By default AI Summarization processes threads from all network users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/engage-ai-summarization",
       "quote": "By default, Viva Engage enables AI summarization to process threads from all users in the network.",
@@ -798,27 +798,16 @@
     {
       "n": 71,
       "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Users do not get Engage conversation-reporting options until an admin enables reporting.",
+      "type": "default",
+      "claim": "No moderation theme watches the network until theme moderation is configured.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/report-conversation-overview",
-      "quote": "An Engage admin must turn on the Report conversations feature for users so they can see the option to report conversations and comments.",
+      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
+      "quote": "Theme moderation supports a feature to automatically mute any conversation associated with a particular theme. (Theme moderation is disabled by default.)",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Theme monitoring requires configured themes rather than operating with an unconfigured theme.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/comms-dashboard-advanced-moderation",
-      "quote": "When you add new themes, ongoing conversations that match themes start to populate the **Advanced moderation > Detected conversations** table.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
       "where": "Cost and licensing; What to check",
       "type": "licensing",
       "claim": "Theme moderation requires at least 50% of organizational users to have Viva Suite or Viva Employee Communications and Communities licences.",
@@ -829,7 +818,7 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 73,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Keyword monitoring is included in the Microsoft 365 enterprise plan.",
@@ -840,7 +829,7 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 74,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Detected conversations is included in the Microsoft 365 enterprise plan.",
@@ -851,7 +840,7 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 75,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The advanced moderation destination is included in the Microsoft 365 enterprise plan.",
@@ -862,10 +851,10 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 76,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "An admin does not require a Viva Engage licence to configure core or premium Viva Engage.",
+      "claim": "Admins do not need a Viva Engage licence to configure core or premium Viva Engage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
       "quote": "A Viva Engage license isn't required for an admin to configure Viva Engage (core or premium).",
@@ -873,19 +862,30 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 77,
       "where": "Cost and licensing",
       "type": "availability",
-      "claim": "Purview's documentation describes user-reported Viva Engage conversations as preview.",
+      "claim": "Purview documents user-reported Viva Engage conversations as preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/communication-compliance-policies",
+      "source": "https://learn.microsoft.com/purview/communication-compliance-policies#user-reported-messages-policy",
       "quote": "you can supplement Communication Compliance policies with user-reported messages in Microsoft Teams and Viva Engage (preview).",
       "severity": null,
       "fix": null
     },
     {
+      "n": 78,
+      "where": "Risks and limits: Muting is not removal",
+      "type": "behaviour",
+      "claim": "Conversation muting also removes the thread from the storylines feed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
+      "quote": "Muting conversations in Engage removes the thread from the Home Feed, storylines feed, and email digests.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 79,
-      "where": "Risks and limits",
+      "where": "Risks and limits: Muting is not removal",
       "type": "behaviour",
       "claim": "Muted conversations remain discoverable through notifications, search and other feeds.",
       "status": "supported",
@@ -896,18 +896,18 @@
     },
     {
       "n": 80,
-      "where": "Risks and limits",
+      "where": "Risks and limits: Mute user does not stop posting",
       "type": "behaviour",
       "claim": "Mute user does not prevent the user from creating content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
-      "quote": "The **Mute user** option doesn't prevent the user from creating content",
+      "quote": "The Mute user option doesn't prevent the user from creating content",
       "severity": null,
       "fix": null
     },
     {
       "n": 81,
-      "where": "Risks and limits",
+      "where": "Risks and limits: Mute user does not stop posting",
       "type": "behaviour",
       "claim": "Mute user does not hide the user's content in communities or storylines.",
       "status": "supported",
@@ -918,7 +918,7 @@
     },
     {
       "n": 82,
-      "where": "Risks and limits",
+      "where": "Risks and limits: Detections age out",
       "type": "behaviour",
       "claim": "Conversations are no longer visible in advanced moderation pages after 30 days.",
       "status": "supported",
@@ -929,9 +929,9 @@
     },
     {
       "n": 83,
-      "where": "Risks and limits",
+      "where": "Risks and limits: Detections age out",
       "type": "behaviour",
-      "claim": "Conversations can still be found through network export, eDiscovery tools or Engage search after leaving moderation pages.",
+      "claim": "Conversations that age out of moderation pages can still be found through network export, eDiscovery or Engage search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
       "quote": "You can find conversations through network export or eDiscovery tools, and through search in Viva Engage.",
@@ -940,139 +940,7 @@
     },
     {
       "n": 84,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Muted and dismissed conversations appear in Detected conversations with timestamps and actor information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-howto-for-admin-audience",
-      "quote": "Using filter controls, review moderated conversations on the **Detected conversations** table. Muted and dismissed conversations appear for 30 days with timestamps and actor information.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Engage admins can assign Corporate Communicators.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-      "quote": "## Corporate Communicator\n| **Who can assign** | Engage admin, network admin, verified admin, and other corporate communicators |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Network admins can assign Corporate Communicators.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-      "quote": "| **Who can assign** | Engage admin, network admin, verified admin, and other corporate communicators |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Verified admins can assign Corporate Communicators.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-      "quote": "| **Who can assign** | Engage admin, network admin, verified admin, and other corporate communicators |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Corporate Communicators can assign other Corporate Communicators.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-      "quote": "| **Who can assign** | Engage admin, network admin, verified admin, and other corporate communicators |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Microsoft's moderation pages differ: one names network and verified admins as permission grantors, while the admin-role article also names Engage admins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-admin-article",
-      "quote": "Verified Admins, Network Admins, and Engage Admins can assign the advanced moderation permission to corporate communicator accounts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 90,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "User and group AI Summarization policies take precedence over a tenant-level policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/engage-ai-summarization",
-      "quote": "Individual user and group level policies always take priority over a tenant-level policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 91,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "AI Summarization control changes generally take effect within 24 hours.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/engage-ai-summarization",
-      "quote": "Changes to the AI summarization control generally take effect within 24 hours.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 92,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Purview documents AdminThreadMuted for administrator mutes and system theme auto-mutes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities#viva-engage-activities",
-      "quote": "| Thread Muted | AdminThreadMuted | A thread was muted by admin or watch alert (system user). A watch alert occurs when a thread is flagged for a certain theme (set by the admin) and is automuted by the system. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 93,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Purview documents AdminThreadUnmuted for an administrator unmuting a thread.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities#viva-engage-activities",
-      "quote": "| Thread Unmuted | AdminThreadUnmuted | Admin unmuted a thread. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 94,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Purview documents MessageDeleted for message deletion.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities#viva-engage-activities",
-      "quote": "| Deleted message | MessageDeleted | User deletes a message. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 95,
-      "where": "Risks and limits",
-      "type": "behaviour",
-      "claim": "Disabling AI Summarization stops Engage thread processing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/engage-ai-summarization",
-      "quote": "| **Disabled** | Stops all processing of Engage threads.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 96,
-      "where": "Risks and limits",
+      "where": "Risks and limits: Reporting has gaps",
       "type": "behaviour",
       "claim": "Users cannot report private Engage messages.",
       "status": "supported",
@@ -1082,113 +950,256 @@
       "fix": null
     },
     {
-      "n": 97,
-      "where": "Risks and limits",
-      "type": "applicability",
+      "n": 85,
+      "where": "Risks and limits: Reporting has gaps",
+      "type": "behaviour",
       "claim": "Conversations in external networks cannot be reported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/report-conversation-overview",
       "quote": "Report conversations functionality is only available in the Engage home network. Conversations in external networks can't be reported.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Risks and limits: Switching off AI Summarization deletes history",
+      "type": "behaviour",
+      "claim": "The disabled AI Summarization state stops processing Engage threads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/engage-ai-summarization",
+      "quote": "Disabled | Stops all processing of Engage threads.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Governance controls: Corporate communicators",
+      "type": "role",
+      "claim": "Engage admins, network admins, verified admins and other corporate communicators can assign the Corporate Communicator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Corporate Communicator. Who can assign | Engage admin, network admin, verified admin, and other corporate communicators",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Governance controls: Microsoft's pages differ",
+      "type": "role",
+      "claim": "One cited moderation page names network and verified admins as permission grantors, while another also names Engage admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-admin-article",
+      "quote": "Verified Admins, Network Admins, and Engage Admins can assign the advanced moderation permission to corporate communicator accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Governance controls: AI Summarization access policies",
+      "type": "behaviour",
+      "claim": "User and group AI Summarization policies take precedence over a tenant policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/engage-ai-summarization",
+      "quote": "Individual user and group level policies always take priority over a tenant-level policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Governance controls: AI Summarization access policies",
+      "type": "behaviour",
+      "claim": "AI Summarization control changes generally take effect within 24 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/engage-ai-summarization",
+      "quote": "Changes to the AI summarization control generally take effect within 24 hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Governance controls: Detected conversations",
+      "type": "behaviour",
+      "claim": "Muted and dismissed conversations in Detected conversations show timestamps and actor information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-howto-for-admin-audience",
+      "quote": "Muted and dismissed conversations appear for 30 days with timestamps and actor information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Governance controls: Microsoft Purview audit log",
+      "type": "behaviour",
+      "claim": "AdminThreadMuted records administrator mutes and automatic theme mutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities#viva-engage-activities",
+      "quote": "Thread Muted | AdminThreadMuted | A thread was muted by admin or watch alert (system user). A watch alert occurs when a thread is flagged for a certain theme (set by the admin) and is automuted by the system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Governance controls: Microsoft Purview audit log",
+      "type": "behaviour",
+      "claim": "AdminThreadUnmuted records administrator unmutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities#viva-engage-activities",
+      "quote": "Thread Unmuted | AdminThreadUnmuted | Admin unmuted a thread.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Governance controls: Microsoft Purview audit log",
+      "type": "behaviour",
+      "claim": "MessageDeleted is the documented Viva Engage message-deletion audit event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities#viva-engage-activities",
+      "quote": "Deleted message | MessageDeleted | User deletes a message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "Open questions: AI Summarization",
+      "type": "absence",
+      "claim": "The precise effect on theme moderation of disabling AI Summarization for the tenant or selected users remains an open question.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage theme moderation disabled AI summarization tenant users effect. Opened engage-ai-summarization, comms-dashboard-advanced-moderation and analytics; they state the dependency and analytics effects, not moderation's tenant/user disablement behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "Open questions: 50% licence threshold",
+      "type": "absence",
+      "claim": "How the theme-moderation 50% licence threshold is measured remains an open question.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage theme moderation 50 percent license threshold calculation below threshold. Opened manage-data-compliance, comms-dashboard-advanced-moderation and analytics; the threshold is stated without a theme-moderation measurement methodology.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 97,
+      "where": "Open questions: falling below the threshold",
+      "type": "absence",
+      "claim": "What happens to theme moderation when a tenant falls below the 50% licence threshold remains an open question.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage theme moderation 50 percent license threshold calculation below threshold. Opened manage-data-compliance, comms-dashboard-advanced-moderation and analytics; no passage specifies theme-moderation behaviour after falling below the threshold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "Open questions: configuration auditing",
+      "type": "absence",
+      "claim": "Whether theme, keyword and advanced moderation permission changes have specific Purview audit coverage remains an open question.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage moderation theme keyword advanced moderation permission change audit log event. Read Viva Engage activities in audit-log-activities and track-engage-events results; found mute/unmute and role events, not explicit coverage of these configuration changes.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-28T07:43:53.400Z",
+    "at": "2026-12-31T07:28:56.473Z",
     "summary": {
       "links": 17,
-      "unreachable": 17,
+      "unreachable": 0,
       "uiPaths": 8,
-      "uiPathsWithMissingWords": 8,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/comms-dashboard-advanced-moderation",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-admin-article",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-howto-for-admin-audience",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/engagementrolemember?view=graph-rest-1.0",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/report-conversation-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/engage-ai-summarization",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/analytics",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/manage-access-policies",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/viva/engage/work-with-external-users/mute-user-in-network",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-activities#viva-engage-activities",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-policies",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/communication-compliance-policies#user-reported-messages-policy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1197,50 +1208,42 @@
         "side": "ui",
         "governs": "Whether a corporate communicator has the advanced moderation permission",
         "docs": "https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-admin-article",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Setup & Configuration",
           "Admin Roles"
         ],
-        "missing": [
-          "Setup & Configuration",
-          "Admin Roles"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Who holds the Corporate Communicator role in Viva Engage",
         "docs": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Setup and configuration",
           "Admin roles",
           "Corporate communicator",
           "Add user"
         ],
-        "missing": [
-          "Setup and configuration",
-          "Admin roles",
-          "Corporate communicator",
-          "Add user"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Who holds the Corporate Communicator role in Viva Engage",
         "docs": "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/employeeExperience/roles",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether a moderation theme blocks matching new posts, comments and replies",
         "docs": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Communications dashboard",
           "Advanced moderation",
@@ -1248,9 +1251,6 @@
           "Block new content"
         ],
         "missing": [
-          "Communications dashboard",
-          "Advanced moderation",
-          "Add theme",
           "Block new content"
         ]
       },
@@ -1259,45 +1259,35 @@
         "side": "ui",
         "governs": "Whether a moderation theme auto-mutes matching conversations and who is emailed",
         "docs": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Communications dashboard",
           "Advanced moderation",
           "Add theme",
           "Auto-mute"
         ],
-        "missing": [
-          "Communications dashboard",
-          "Advanced moderation",
-          "Add theme",
-          "Auto-mute"
-        ]
+        "missing": []
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Which keywords are monitored and which address receives match alerts",
         "docs": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Communications dashboard",
           "Advanced moderation",
           "Keywords",
           "Add keyword"
         ],
-        "missing": [
-          "Communications dashboard",
-          "Advanced moderation",
-          "Keywords",
-          "Add keyword"
-        ]
+        "missing": []
       },
       {
         "index": 5,
         "side": "ui",
         "governs": "Whether users can report conversations and comments, and where reports go",
         "docs": "https://learn.microsoft.com/viva/engage/report-conversation-overview",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Setup & Configuration",
           "Tenant settings",
@@ -1305,65 +1295,50 @@
           "Edit",
           "Report conversations"
         ],
-        "missing": [
-          "Setup & Configuration",
-          "Tenant settings",
-          "Conversation settings",
-          "Edit",
-          "Report conversations"
-        ]
+        "missing": []
       },
       {
         "index": 6,
         "side": "ui",
         "governs": "Whether AI Summarization, which theme moderation is built on, processes Engage threads",
         "docs": "https://learn.microsoft.com/viva/engage/analytics",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Setup & configuration",
           "Manage analytics",
           "Analytics settings",
           "Feature access management"
         ],
-        "missing": [
-          "Setup & configuration",
-          "Manage analytics",
-          "Analytics settings",
-          "Feature access management"
-        ]
+        "missing": []
       },
       {
         "index": 6,
         "side": "api",
         "governs": "Whether AI Summarization, which theme moderation is built on, processes Engage threads",
         "docs": "https://learn.microsoft.com/viva/manage-access-policies",
-        "reachable": false,
+        "reachable": true,
         "token": "Add-VivaModuleFeaturePolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 7,
         "side": "ui",
         "governs": "Who can remove posts and delete conversations in a community",
         "docs": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Manage Members and Admins",
           "Make Admin"
         ],
-        "missing": [
-          "Settings",
-          "Manage Members and Admins",
-          "Make Admin"
-        ]
+        "missing": []
       },
       {
         "index": 7,
         "side": "api",
         "governs": "Who can remove posts and delete conversations in a community",
         "docs": "https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/groups/owners",
         "found": false
       }
@@ -1397,6 +1372,12 @@
     },
     {
       "date": "2026-12-24",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-28",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

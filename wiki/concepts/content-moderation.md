@@ -155,14 +155,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
   - date: "2026-12-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-28"
+  date: "2026-12-31"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 97
+  claims: 98
+  confirmed: 98
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -247,8 +249,8 @@ Corporate communicators are assigned by Engage admins, network admins, verified 
 - Are theme, keyword and advanced moderation permission changes recorded in the Microsoft Purview audit log?
 - Will Microsoft publish a Graph or PowerShell surface for themes, keywords and the advanced moderation permission?
 
-<!-- verifier-findings (2026-12-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[5].ui / admin-path: Reporting is enabled in Viva Engage admin center > Setup & Configuration > Tenant settings > Conversation settings > Edit > Report conversations. | Found: In the **Setup & Configuration** tab, select **Tenant settings**. In the Tenant settings page, under **Conversation settings**, select **Edit**. In the Conversation settings page, enable the **Report conversations** toggle. | Fix: Keep the supported path. Add below the table: "Microsoft's Purview instructions give a different route in the Viva Engage admin center: Settings > Report Conversations." Cite https://learn.microsoft.com/purview/communication-compliance-policies#user-reported-messages-in-viva-engage, which says "On the Settings page, select Report Conversations." | Source: https://learn.microsoft.com/viva/engage/report-conversation-overview
+- [supported, minor] controls[5].ui; Governance controls; What to check / admin-path: Enable reporting in Viva Engage admin center > Setup & Configuration > Tenant settings > Conversation settings > Edit > Report conversations. | Found: In the Setup & Configuration tab, select Tenant settings. In the Tenant settings page, under Conversation settings, select Edit. In the Conversation settings page, enable the Report conversations toggle. | Fix: Keep the supported path. Add below the table: "Microsoft's Purview instructions give a different route in the Viva Engage admin center: Settings > Report Conversations." Cite https://learn.microsoft.com/purview/communication-compliance-policies#user-reported-messages-policy, which says "On the Settings page, select Report Conversations." | Source: https://learn.microsoft.com/viva/engage/report-conversation-overview
 -->

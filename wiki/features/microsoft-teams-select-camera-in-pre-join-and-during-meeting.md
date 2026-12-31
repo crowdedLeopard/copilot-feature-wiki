@@ -66,10 +66,10 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMobilityPolicy -Identity <policy name> -IPVideoMobileMode WifiOnly"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy"
-    note: "WifiOnly prohibits enabling video in meetings on the mobile device while on cellular data. Does not govern camera choice."
+    note: "WifiOnly prohibits mobile meeting video on cellular data; not camera choice. The reference's Example 1 says this command will not set WifiOnly, contrary to its parameter description: confirm the resulting value."
 confidence: "low"
 created: "2026-12-07"
-updated: "2026-12-25"
+updated: "2026-12-31"
 roadmapModified: "2025-08-19T23:15:40"
 changes:
   - date: "2026-12-07"
@@ -88,19 +88,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-31"
+    note: "Corrected the mobility policy row and Before rollout step: the Set-CsTeamsMobilityPolicy reference's Example 1 contradicts its WifiOnly parameter description, so confirm the resulting value."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-31"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "bf29232455947e0e3c9505ba1f9bb318"
+  contradicted: 0
+  attempts: 0
+  hash: "2320ac07f455772432b809ca4aefc6e3"
 ---
 
 ## What's changing
@@ -150,7 +154,7 @@ The feature does not change who may use video. That stays with the meeting polic
 
 ### Before rollout
 - Check the **Mode for IP video** value in the meeting policies assigned to iOS users (Teams admin center > Meetings > Meeting policies), since camera choice only matters where video is allowed.
-- Decide whether iOS users should be limited to video over Wi-Fi, and if so set a Teams mobility policy with `IPVideoMobileMode` set to `WifiOnly`.
+- Confirm the resulting `IPVideoMobileMode` policy value before relying on Wi-Fi-only mobile video enforcement; the current Set-CsTeamsMobilityPolicy example contradicts its parameter description.
 
 ### At rollout
 - Tell iOS users, through your usual Teams adoption channel, that they can choose an internal or external camera or keep video off before joining.
@@ -169,7 +173,7 @@ The feature does not change who may use video. That stays with the meeting polic
 <tbody>
 <tr><td data-label="Control"><strong>Which camera, internal or external, a Teams user on iOS may select</strong><br><small>User</small><br><small class="controls__note">Microsoft Learn documents no admin setting for camera selection at the time of writing (December 2026); the roadmap describes it as the user's choice.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a user can turn on and view video in meetings and group calls</strong><br><small>User</small><br><small class="controls__note">Per-user and per-organiser; the most restrictive policy applies. Not available in GCC, GCC High or DoD. Governs all video, not which camera is used.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Audio &amp; video › Mode for IP video <a href="https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -IPVideoMode Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether mobile users can use video over a cellular data connection</strong><br><small>User</small><br><small class="controls__note">WifiOnly prohibits enabling video in meetings on the mobile device while on cellular data. Does not govern camera choice.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMobilityPolicy -Identity &lt;policy name&gt; -IPVideoMobileMode WifiOnly</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether mobile users can use video over a cellular data connection</strong><br><small>User</small><br><small class="controls__note">WifiOnly prohibits mobile meeting video on cellular data; not camera choice. The reference's Example 1 says this command will not set WifiOnly, contrary to its parameter description: confirm the resulting value.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMobilityPolicy -Identity &lt;policy name&gt; -IPVideoMobileMode WifiOnly</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -189,10 +193,4 @@ The feature does not change who may use video. That stays with the meeting polic
 risk: Low. The roadmap describes a camera-source choice, and the Mode for IP video meeting policy controls whether users can turn on or view meeting video.
 cost: Low. The Teams service description says all supported Teams plans can use the mobile apps; no licence or meter specific to camera selection is published, so the only known cost is service desk time.
 impact: Low. Only Teams users on iOS notice it, and mainly those who connect an external camera; the roadmap describes an additional camera choice.
--->
-
-<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api; Governance controls: mobility policy row; Governance guidance: Before rollout / command: Set-CsTeamsMobilityPolicy -Identity <policy name> -IPVideoMobileMode WifiOnly can be relied on to set the policy to Wi-Fi-only mobile video. | Found: This SalesPolicy will not have IPVideoMobileMode equal to "WifiOnly". | Fix: Keep the documented call, but append to controls[2].note and its rendered row: 'The current cmdlet reference is internally inconsistent: Example 1 says this WifiOnly command will not set WifiOnly, although the syntax and parameter description document that value. Confirm the resulting policy value before relying on enforcement.' Replace the Before rollout mobility bullet with: 'If Wi-Fi-only mobile video is required, confirm the resulting IPVideoMobileMode policy value before relying on enforcement; the current Set-CsTeamsMobilityPolicy example contradicts its parameter description.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy for this qualification; do not infer that the cmdlet is broken or report the API as undocumented. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy
 -->

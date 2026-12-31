@@ -97,18 +97,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 6 of 68 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-30"
+  status: "held"
+  date: "2026-12-31"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 68
+  confirmed: 61
+  unconfirmed: 1
+  contradicted: 6
+  attempts: 1
   hash: "837838642a6c21939af1f6d34158e465"
 ---
 
@@ -205,8 +207,17 @@ cost: Low. Network analytics already depends on Viva Engage Premium licensing (V
 impact: Medium. The dashboard and metric tables are redesigned for the roles that use network analytics: network admins and corporate communicators. Other users are not the audience for this dashboard.
 -->
 
-<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing / absence: Microsoft Learn does not describe the new parts yet, so their behaviour is known only from the roadmap. | Found: Organizational Data Filters is a Viva Engage premium feature that enables users to filter analytics by employee attributes including: - Country - Department - Job title - Role - Manager | Fix: Replace the first two sentences of the second paragraph with: 'Learn now lists Country, Department, Job title, Role and Manager as Organizational Data Filters. The roadmap additionally describes direct-report and full-hierarchy views, expanded search and redesigned dashboards.' Keep the roadmap's In development status and target alongside the documented behaviour. | Source: https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering
+- [unsupported, blocker] What's changing: All filters panel / admin-path: Date Range is an option inside the All filters panel. | Found: Searched: "Viva Engage" "All filters" "Date Range" network analytics. Opened Learn filtering and analytics, and Microsoft Support Track engagement in Viva Engage with analytics; found date selection and All filters, but no text placing Date Range inside that panel. | Fix: Remove 'Date Range' from the list of categories in the All filters panel. If retaining date-selection guidance, say 'Choose a preset date range or a custom date range; custom date ranges require Viva Engage Premium' and cite https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895.
+- [contradicted, blocker] What's changing: filtering page names no people-manager filter / absence: The filtering page names no people-manager filter. | Found: employee attributes including: - Country - Department - Job title - Role - Manager | Fix: Replace 'That page names no people-manager filter and no custom date range' with 'That page now names Manager as an organisational filter, but does not describe the direct-report and full-hierarchy modes in the roadmap.' | Source: https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering
+- [contradicted, blocker] What's changing: refresh interval / behaviour: The Learn analytics page says most analytics data refreshes every 24 hours. | Found: Most analytics data refreshes every 2 hours. | Fix: Replace 'most analytics data refreshes every 24 hours' with 'most analytics data refreshes every 2 hours'. | Source: https://learn.microsoft.com/viva/engage/analytics
+- [contradicted, blocker] front matter: defaultState; Why it matters / default: The default is unknown, including whether the new filters are enabled by default. | Found: By default, the Organizational Data Filters feature is enabled in your network. | Fix: Set defaultState to 'on' for the documented organisational filtering capability. Replace the first sentence of the second Why it matters paragraph with: 'Learn lists Manager among Organizational Data Filters, which are enabled by default. It does not state rollout defaults for the redesigned dashboard or custom date ranges.' | Source: https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering
+- [contradicted, blocker] Why it matters; Governance controls prose; Open questions / absence: Microsoft has not stated whether the existing Organizational Data Filters toggle covers manager filtering. | Found: Go to the Network Analytics section to access the Organizational Data Filters toggle. When you enable it, users can filter their analytics by employee attributes. | Fix: Replace the prose caveat with: 'Learn lists Manager among the employee attributes governed by Organizational Data Filters. It does not say this toggle controls custom date ranges or refresh frequency.' Narrow the first Open question to: 'Are custom date ranges or refresh frequency controlled by an administrator setting? Watch the Learn filtering page.' | Source: https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering
+- [contradicted, blocker] Data exposure; Open questions: minimum-of-10-users grouping / absence: Microsoft has not described privacy protections applicable to manager filters. | Found: Any attributes with fewer than 10 users are also grouped into the Other category to maintain user privacy. | Fix: Replace 'Microsoft has not described privacy protections for them' and the request to confirm whether the generic grouping applies with: 'Learn lists Manager among Organizational Data Filters and states that attributes with fewer than 10 users are grouped under Other to maintain privacy.' Remove the minimum-of-10 applicability question; the separate question about possible individual inference may remain. | Source: https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user. | Found: Create a new engagementRoleMember object that assigns a Viva Engage role to a user. POST /employeeExperience/roles/{engagementRoleId}/members userId | String | The Microsoft Entra ID of the user who has the role assigned. | Fix: Keep the call unchanged. Add to controls[1].note and the matching rendered note: 'The request body supplies an engagementRoleMember; userId identifies the assignee by Microsoft Entra ID.' The v1.0 reference documents this property at https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0
+- [supported, minor] controls[0].note; Governance controls table note / applicability: The correctly documented general filter control is not stated to cover the new people-manager filters. | Found: Organizational Data Filters is a Viva Engage premium feature that enables users to filter analytics by employee attributes including: - Country - Department - Job title - Role - Manager | Fix: Under the rule for an outdated caveat beside a correctly documented general control, keep the path and replace the caveat in controls[0].note and the rendered note with: 'Verified Admins and Network Admins. Covers the documented Country, Department, Job title, Role and Manager organisational filters.' | Source: https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering
+- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user. | Found: Create a new engagementRoleMember object that assigns a Viva Engage role to a user. POST /employeeExperience/roles/{engagementRoleId}/members userId | String | The Microsoft Entra ID of the user who has the role assigned. | Fix: Keep the call unchanged. Add to controls[1].note and the matching rendered note: 'The request body supplies an engagementRoleMember; userId identifies the assignee by Microsoft Entra ID.' | Source: https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0
 -->
