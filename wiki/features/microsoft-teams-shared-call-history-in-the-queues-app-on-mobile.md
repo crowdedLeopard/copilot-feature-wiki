@@ -111,10 +111,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-30"
+  date: "2026-12-31"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -225,8 +227,8 @@ cost: Low. Learn requires a Teams Premium licence for every Queues app user, and
 impact: Medium. Only representatives and supervisors in call queues with shared call history see the change, but they can edit missed-call statuses that every queue member with access then sees.
 -->
 
-<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: first paragraph / record: Microsoft's notice describes the feature as extending the existing desktop experience to mobile. | Found: By extending the existing desktop experience to mobile, we are helping teams coordinate customer follow-ups, avoid duplicate callbacks, and manage calls more efficiently while working away from their desks. | Fix: Add: 'Microsoft's supported-configurations table still marks Shared Call History unsupported on Teams Mobile App, while MC1556098 describes its December mobile rollout.' Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queues. The table's Shared Call History row reads '| Shared Call History | Y | N | N | N | N | N | See Note 15 |' under Teams Desktop, Teams Web, Teams Mobile App and the remaining device columns.
+- [supported, minor] What's changing: first paragraph / record: Microsoft's notice describes the mobile feature as extending the existing desktop experience. | Found: By extending the existing desktop experience to mobile, we are helping teams coordinate customer follow-ups, avoid duplicate callbacks, and manage calls more efficiently while working away from their desks. | Fix: Add: 'Microsoft's supported-configurations table still marks Shared Call History unsupported on Teams Mobile App, while MC1556098 describes its December mobile rollout.' Cite https://learn.microsoft.com/microsoftteams/aa-cq-reference-limits-supported-configurations#call-queues, whose device table lists Shared Call History as Y for Teams Desktop and N for Teams Mobile App.
 -->

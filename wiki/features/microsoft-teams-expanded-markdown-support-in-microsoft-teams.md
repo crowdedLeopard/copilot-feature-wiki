@@ -90,15 +90,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
 version: 8
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2026-12-31"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
+  claims: 50
+  confirmed: 49
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -193,8 +195,8 @@ cost: Low. The only cost the sources show is admin and service desk time; Teams 
 impact: Low. Nothing changes for a user until they select Format in Markdown, so mainly people who choose to write in Markdown will notice; the choice is then remembered across chats and channels.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support; Open questions / record: The rollout dates have moved several times. | Found: Searched: MC1562278 Microsoft Teams expanded Markdown compose rollout timeline updates December 2026 November 2026. Read supplied MC1562278 and Learn search excerpts from Teams admin release notes and developer announcements; no repeated-revision history found. | Fix: In Change & support, replace 'The rollout has moved several times' with 'The notice gives revised rollout dates'. In Open questions, remove ', given the notice's dates have moved several times'. The supplied MC1562278 supports a revision, not the number of revisions.
+- [unsupported, major] Risk assessment: Change & support; Open questions / behaviour: The rollout dates have moved several times. | Found: Searched: "MC1562278" "timeline". Read supplied MC1562278 and Learn search results; the notice gives previous dates but no repeated-revision history establishing how many times the rollout changed. | Fix: In Change & support, replace 'The rollout has moved several times; the notice now gives general availability from early February 2027 to late March 2027, so time user communications to the notice.' with 'The notice gives revised general availability dates from early February 2027 to late March 2027, so time user communications to the notice.' In Open questions, replace 'Will the late March 2027 completion of general availability hold, given the notice's dates have moved several times?' with 'Will the late March 2027 completion of general availability hold?'
 -->

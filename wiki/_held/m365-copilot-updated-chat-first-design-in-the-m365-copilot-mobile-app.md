@@ -46,6 +46,9 @@ sources:
   - title: "2025 Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes"
     kind: "learn"
+  - title: "Microsoft 365 Copilot release notes"
+    url: "https://learn.microsoft.com/copilot/improve/release-notes#august-25,-2026"
+    kind: "learn"
 videos: []
 related: ["m365-copilot-simplified-design-for-the-m365-copilot-app","m365-copilot-app-navigation-pane-update","outlook-copilot-chat-sheet-ux-update-for-mobile","m365-app-new-copilot-notebooks-design-in-the-m365-copilot-app-android","app-management"]
 controls:
@@ -56,7 +59,7 @@ controls:
     note: "Microsoft documents no such setting; app-wide blocks remove Copilot entirely and are covered in the notes."
 confidence: "low"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-31"
 roadmapModified: "2026-06-03T23:00:57"
 changes:
   - date: "2026-12-04"
@@ -69,19 +72,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 36 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-31"
+    note: "Corrected the impact rationale so it no longer says every mobile user sees the new layout, and cited the release notes that list the separate web and desktop roadmap item."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 39 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-31"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 35
+  claims: 39
+  confirmed: 38
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "f4470955471452899bf3b1272ae536c1"
+  attempts: 2
+  hash: "5f4a1b02914fc526858d3043eeef25e9"
 ---
 
 ## What's changing
@@ -168,14 +175,11 @@ The levers Microsoft documents act on Copilot as a whole. Microsoft's [Manage Co
 <!-- rationale
 risk: Low. Microsoft describes an interface change only (design language and navigation for starting and managing chats); no new data access or action is documented.
 cost: Low. Copilot Chat in the app comes with an eligible Microsoft 365 subscription; the only cost the sources show is help desk and communications time for a changed layout.
-impact: Medium. Everyone who uses the Microsoft Copilot mobile app on iOS or Android sees a new layout; desktop and web users are not covered by this roadmap item.
+impact: Medium. The roadmap describes a layout change for the mobile app on iOS and Android; desktop and web users are not covered by this roadmap item.
 -->
 
 <!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] rationale: impact; front matter: defaultState; Why it matters / consistency: The impact rationale says every mobile app user sees the new layout, although the default is unknown and the body says universal automatic receipt is not established. | Found: Microsoft has not stated whether the design reaches every user automatically or how it is staged within a tenant. / Everyone who uses the Microsoft Copilot mobile app on iOS or Android sees a new layout | Fix: Replace the impact rationale with: 'Medium. The roadmap describes a layout change for the mobile app on iOS and Android; desktop and web users are not covered by this roadmap item.' This removes the universal receipt claim that conflicts with defaultState unknown and the body.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Integrated Apps blocking / applicability: Manage Copilot Chat says Integrated Apps blocking blocks Copilot in the Microsoft Copilot app, Teams, Outlook and the web for all users. | Found: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. | Fix: After the quotation add: 'Microsoft's Apps for Microsoft 365 that work across application hosts guidance says the app is blocked only in the Microsoft Copilot application and Outlook, while Teams continues to honor settings in the Teams admin center; the two pages disagree about Teams coverage.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365#how-to-block-an-app. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
-- [supported, minor] Scope: Platforms / availability: The web and desktop redesign is a separate roadmap item. | Found: Simplified design for the Microsoft 365 Copilot app [Windows, Mac, Web] ... Roadmap ID: 561488 | Fix: Add https://learn.microsoft.com/copilot/improve/release-notes#august-25,-2026 to sources, titled 'Microsoft 365 Copilot release notes', to support the separate web and desktop roadmap item. | Source: https://learn.microsoft.com/copilot/improve/release-notes#august-25,-2026
+- [contradicted, blocker] Why it matters: first paragraph / absence: Microsoft has not stated how the design is staged within a tenant. | Found: Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization. | Fix: Replace 'Microsoft has not stated whether the design reaches every user automatically or how it is staged within a tenant.' with 'Microsoft has not stated whether the design reaches every user automatically.' The cited release notes already describe the general within-tenant staging model; the specific automatic default remains unstated. | Source: https://learn.microsoft.com/copilot/improve/release-notes
 -->

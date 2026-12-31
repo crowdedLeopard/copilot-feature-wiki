@@ -116,15 +116,17 @@ changes:
     note: "Corrected: added the tenant-wide Set-CsTeamsMessagingConfiguration -Communities parameter, which Microsoft says has no effect yet, and removed the unsupported public preview label for communities in Teams."
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-25"
+  status: "verified-with-gaps"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -227,4 +229,10 @@ The two Teams toggles remove whole Engage experiences from Teams, which is far b
 risk: Low. The roadmap describes a feed of trending Engage posts shown after a user opens a notification in Teams; it describes no new data store, permission or action, though Microsoft has not said whether network mutes apply to it.
 cost: Low. The feed is part of Viva Engage experiences in Teams, which need a Microsoft 365 licence, a Teams licence and access to Viva Engage; the only cost the sources show is admin and communication time.
 impact: Medium. Users who open Engage notifications in Teams on Android or iOS notice extra posts; communicators and community admins see their popular posts reach more people.
+-->
+
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].note; controls[2].note; scope fields / applicability: Teams messaging settings support an org-wide default and custom policies for users and groups, including Viva Engage experiences. | Found: You can use the global (Org-wide default) policy that's created automatically or create and assign custom messaging policies. ... Viva Engage experiences in Teams - Turn this setting on ... to integrate Viva Engage experiences, like Storyline, into their chats. | Fix: Add https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams (Manage messaging policies in Teams) to sources for the Viva Engage messaging-policy scope stated in the two Teams control notes. | Source: https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams
 -->

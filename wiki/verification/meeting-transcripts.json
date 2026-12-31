@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Meeting transcripts: who can create them, where they live and who can read them",
   "status": "verified",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,32 +15,87 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 115,
-    "confirmed": 115,
+    "claims": 124,
+    "confirmed": 124,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The page passes: Microsoft's documentation supports its controls, defaults, licensing statements and transcript lifecycle guidance. The changed compliance page still supports distinguishing expiration from compliance retention, and the page already identifies the relevant disagreements between Microsoft's guides and PowerShell references.",
+  "summary": "The page passes: Microsoft's documentation supports the transcription controls, storage, licensing and access rules it describes. The updated meeting-configuration reference supports all three transcript-access parameters, and the page already identifies the discrepancies between other guides and their cmdlet references.",
   "claims": [
     {
       "n": 1,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "Teams admin center > Meetings > Meeting policies > policy > Transcription controls transcription for users with the meeting policy.",
+      "where": "summary",
+      "type": "behaviour",
+      "claim": "A Teams meeting transcript is a saved written record of a meeting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Toggle Transcription On or Off. This setting is On by default for new policies.",
+      "quote": "Transcription creates a real-time written record of what was said during a meeting or event. Participants can view the transcript after the meeting along with timestamps and speaker attribution.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "summary",
+      "type": "applicability",
+      "claim": "Administrators control whether users can create transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "As an admin, you can manage whether your users can use and access transcripts and captions for Teams meetings and events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary",
+      "type": "applicability",
+      "claim": "Administrators can configure how long transcripts are kept.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
+      "quote": "After turning on Recordings and transcriptions automatically expire, you'll get the option to set the Default expiration time, measured in days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary",
+      "type": "applicability",
+      "claim": "Administrators can manage how transcripts are used with Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
+      "quote": "With a Teams admin policy or meeting template, you can manage how meeting transcripts are used with Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary",
+      "type": "applicability",
+      "claim": "Administrators control transcript access by apps and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
+      "quote": "You can use the Teams admin center or PowerShell to control whether agents and apps can access Teams meeting transcripts through Microsoft Graph APIs, and whether the transcripts include speaker attribution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Meeting-policy transcription is at Teams admin center > Meetings > Meeting policies > policy > Transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "go to Meetings > Meeting policies. ... Select the policy that you want to edit or create a new one. ... Toggle Transcription On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "controls[0].api",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true enables transcription for the meeting policy.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true allows transcription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
@@ -48,140 +103,19 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Teams admin center > Meetings > Events policies > policy > Transcription for events up to 1k attendees controls transcription for those events.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Turn the Transcription for events up to 1k attendees toggle On or Off. This setting is On by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "The transcription guide documents Set-CsTeamsEventsPolicy -Identity <policy name> -TranscriptionForWebinar $true to allow transcription in events up to 1,000 attendees.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Set-CsTeamsEventsPolicy -Identity <policy name> -TranscriptionForWebinar $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "The Copilot control is at Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
-      "quote": "go to Meetings > Meeting policies. 2. Select an existing policy or create a new one. 3. Go to the Recording & transcription section and find the Copilot setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot EnabledWithTranscriptDefaultOn sets the organizer's default to During and after the meeting while allowing changes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
-      "quote": "Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot EnabledWithTranscriptDefaultOn",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "Automatic expiration is controlled at Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Recordings and transcriptions automatically expire.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
-      "quote": "You can turn off the Recordings and transcriptions automatically expire setting in the Teams admin center under Meetings > Meeting policies > Recording & transcription.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
-      "where": "controls[3].api",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -NewMeetingRecordingExpirationDays <days> sets the expiration time.",
+      "where": "controls[0].scope",
+      "type": "applicability",
+      "claim": "Meeting-policy transcription controls users' transcription in meetings and group calls.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
-      "quote": "Set-CsTeamsMeetingPolicy -Identity <policy name> -NewMeetingRecordingExpirationDays <days>",
+      "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
+      "quote": "Meeting policies: These policies control user permissions for recording and transcription in Teams meetings and group calls.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "controls[4].ui",
-      "type": "admin-path",
-      "claim": "Tenant Graph transcript access is controlled at Teams admin center > Meetings > Meeting settings > Transcript API access > Microsoft Graph access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "go to Meetings > Meeting settings. 2. Under Transcript API access, turn the Microsoft Graph access toggle On to allow apps and agents to access meeting transcripts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "controls[4].api",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingConfiguration -Identity Global -EnableGraphTranscriptAccess $true enables tenant Graph transcript access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "-EnableGraphTranscriptAccess: When set to true, agents and apps can access meeting transcripts through Graph APIs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "controls[5].ui",
-      "type": "admin-path",
-      "claim": "Graph speaker attribution is controlled at Teams admin center > Meetings > Meeting settings > Transcript API access > Microsoft Graph access > Configure > Include speaker attribution.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "Select Configure, and then do the following: - To include speaker attribution in transcripts accessed through Graph API, turn the Include speaker attribution toggle On.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "controls[5].api",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingConfiguration -Identity Global -EnableAttributedTranscripts $true enables speaker attribution for Graph transcript access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "-EnableAttributedTranscripts: When set to true, transcripts accessed through Graph APIs include speaker attribution.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[6].ui",
-      "type": "admin-path",
-      "claim": "Real-time Work IQ transcript access is controlled at Teams admin center > Meetings > Meeting settings > Transcript API access > WorkIQ access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "In the Teams admin center, go to Meetings > Meeting settings. Under Transcript API access, turn the WorkIQ access toggle On.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "controls[6].api",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingConfiguration -Identity Global -EnableWorkIQTranscriptAccess $true enables tenant Work IQ real-time transcript access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "Set-CsTeamsMeetingConfiguration -EnableWorkIQTranscriptAccess $true -Identity Global",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[0].note; What it is",
+      "where": "controls[0].note",
       "type": "default",
       "claim": "Transcription is on by default for new meeting policies.",
       "status": "supported",
@@ -191,19 +125,19 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "controls[0].note; What it is",
+      "n": 10,
+      "where": "controls[0].note",
       "type": "applicability",
-      "claim": "The meeting or event organizer must have transcription enabled for the meeting or event to include a transcript.",
+      "claim": "The organizer must have transcription enabled for the meeting to include a transcript.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "For meetings and events to include transcripts, the organizer must have this setting turned on.",
+      "quote": "Transcription is both a per-organizer and per-user policy setting. For meetings and events to include transcripts, the organizer must have this setting turned on.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "controls[0].note; What it is",
+      "n": 11,
+      "where": "controls[0].note",
       "type": "applicability",
       "claim": "The user starting the transcript must also have transcription enabled.",
       "status": "supported",
@@ -213,32 +147,65 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 12,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The event transcription toggle is at Teams admin center > Meetings > Events policies > policy > Transcription for events up to 1k attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "go to Meetings > Events policies. ... Select the policy that you want to edit or create a new one. ... Turn the Transcription for events up to 1k attendees toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "The transcription guide documents Set-CsTeamsEventsPolicy -Identity <policy name> -TranscriptionForWebinar $true.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Set-CsTeamsEventsPolicy -Identity <policy name> -TranscriptionForWebinar $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[1].scope",
+      "type": "applicability",
+      "claim": "The events-up-to-1,000 transcription policy applies to users attending and organizing those events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "this policy controls whether users can start transcription when attending these events and whether transcription can be enabled for the events they organize.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "controls[1].note",
       "type": "command",
-      "claim": "Large-audience event transcription uses the TranscriptionForTownhall parameter of Set-CsTeamsEventsPolicy.",
+      "claim": "Large-audience event transcription uses -TranscriptionForTownhall.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "To manage transcription for events optimized for large audiences by using PowerShell, use the -TranscriptionForTownhall parameter in Set-CsTeamsEventsPolicy.",
+      "quote": "Set-CsTeamsEventsPolicy -Identity <policy name> -TranscriptionForTownhall $true",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
+      "n": 16,
       "where": "controls[1].note",
       "type": "default",
-      "claim": "Transcription for events up to 1,000 attendees defaults to On, represented as Enabled in the events policy reference.",
+      "claim": "Transcription for events up to 1,000 attendees is on by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "The default value for the -TranscriptionForWebinar parameter is Enabled.",
+      "quote": "Turn the Transcription for events up to 1k attendees toggle On or Off. This setting is On by default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 17,
       "where": "controls[1].note",
       "type": "default",
-      "claim": "Transcription for large-audience events is on by default.",
+      "claim": "Large-audience event transcription is on by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "Turn the Transcription for events optimized for a large audience toggle On or Off. This setting is On by default.",
@@ -246,10 +213,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 18,
       "where": "controls[1].note",
       "type": "availability",
-      "claim": "The Set-CsTeamsEventsPolicy reference describes the policy as preview.",
+      "claim": "The events-policy cmdlet reference marks the policy as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps",
       "quote": "This cmdlet allows you to configure options for customizing Teams events experiences. Note that this policy is currently still in preview.",
@@ -257,21 +224,65 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 19,
       "where": "controls[1].note",
       "type": "command",
-      "claim": "The events policy reference types the transcription parameters as String, unlike the guide's Boolean examples.",
+      "claim": "The events-policy reference types TranscriptionForWebinar as String rather than the guide's Boolean example.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps",
-      "quote": "| Type: | String |",
+      "quote": "### -TranscriptionForWebinar ... | Type: | String |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note",
+      "type": "default",
+      "claim": "The reference gives Enabled as the transcription parameter's default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps",
+      "quote": "| Type: | String |\n| --- | --- |\n| Default value: | Enabled |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Copilot is at Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "go to Meetings > Meeting policies. 2. Select an existing policy or create a new one. 3. Go to the Recording & transcription section and find the Copilot setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot EnabledWithTranscriptDefaultOn sets the changeable saved-transcript default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "To set the organizer's default Copilot option to During and after the meeting and allow them to change it, use the following script:\n\nSet-CsTeamsMeetingPolicy -Identity <policy name> -Copilot EnabledWithTranscriptDefaultOn",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "controls[2].note; Risks and limits",
+      "where": "controls[2].scope",
+      "type": "applicability",
+      "claim": "The Copilot meeting policy applies to organizers with the assigned policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "quote": "When organizers with this policy create meetings and events, Copilot's default value in their meeting options is During and after the meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].note",
       "type": "default",
-      "claim": "The default Copilot policy value is EnabledWithTranscript, displayed as On with saved transcript required.",
+      "claim": "EnabledWithTranscript, displayed as On with saved transcript required, is the default Copilot policy value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
       "quote": "| On with saved transcript required | EnabledWithTranscript | This is the default value.",
@@ -279,19 +290,19 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "controls[2].note; Risks and limits",
+      "n": 25,
+      "where": "controls[2].note",
       "type": "behaviour",
       "claim": "The default saved-transcript-required Copilot option is enforced and organizers cannot change it per meeting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
-      "quote": "Copilot's default value in their meeting options is During and after the meeting. This option is enforced; organizers can't change this value.",
+      "quote": "This option is enforced; organizers can't change this value.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[2].note; Cost and licensing",
+      "n": 26,
+      "where": "controls[2].note",
       "type": "licensing",
       "claim": "Copilot in Teams meetings requires an add-on Microsoft Copilot license for intended users.",
       "status": "supported",
@@ -301,21 +312,54 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
       "where": "controls[2].note",
       "type": "command",
-      "claim": "The Copilot parameter's cmdlet reference lists only Enabled and EnabledWithTranscript.",
+      "claim": "The meeting-policy cmdlet reference lists only Enabled and EnabledWithTranscript for Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
-      "quote": "Possible values are: - Enabled - EnabledWithTranscript",
+      "quote": "### -Copilot\n\nThis setting allows the admin to choose whether Copilot will be enabled with a persisted transcript or a non-persisted transcript.\n\nPossible values are:\n\n- Enabled\n- EnabledWithTranscript",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[3].note; Risks and limits",
+      "n": 28,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Automatic expiry is at Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Recordings and transcriptions automatically expire.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
+      "quote": "You can turn off the Recordings and transcriptions automatically expire setting in the Teams admin center under Meetings > Meeting policies > Recording & transcription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -NewMeetingRecordingExpirationDays <days> sets the expiry time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity <policy name> -NewMeetingRecordingExpirationDays <days>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[3].scope",
+      "type": "applicability",
+      "claim": "The expiry control is configured in a meeting policy applicable to assigned users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
+      "quote": "The following policies in the Teams admin center manage the recording lifecycle:\n\n- Recordings automatically expire determines if meeting recordings and transcripts are automatically deleted after a specified time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[3].note",
       "type": "default",
-      "claim": "Meeting recordings and transcripts have a general default expiration time of 120 days.",
+      "claim": "The general default expiration time for meeting recordings and transcripts is 120 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
       "quote": "Meeting recordings and transcripts have a default expiration time of 120 days.",
@@ -323,9 +367,9 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "controls[3].note; Risks and limits",
-      "type": "default",
+      "n": 32,
+      "where": "controls[3].note",
+      "type": "behaviour",
       "claim": "The maximum default expiration time for A1 users is 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
@@ -334,8 +378,8 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[3].note; Risks and limits",
+      "n": 33,
+      "where": "controls[3].note",
       "type": "default",
       "claim": "Published Teams event recordings expire after 30 days.",
       "status": "supported",
@@ -345,10 +389,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[3].note; Risks and limits",
+      "n": 34,
+      "where": "controls[3].note",
       "type": "behaviour",
-      "claim": "The expiration of published Teams event recordings can be extended to 90 days.",
+      "claim": "Published Teams event recording expiration can be extended to 90 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
       "quote": "Published recordings for Teams events have an expiration of 30 days that's extendable to 90 days.",
@@ -356,21 +400,21 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[3].note; Risks and limits",
+      "n": 35,
+      "where": "controls[3].note",
       "type": "behaviour",
-      "claim": "Changes to the expiration setting affect only newly created recordings and transcripts.",
+      "claim": "Expiration policy changes affect only newly created recordings and transcripts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
-      "quote": "Any changes to this setting only affect newly created recordings and transcripts.",
+      "quote": "Any changes to this setting only affect newly created recordings and transcripts. You can't change the expiration time on existing meeting recordings and transcripts.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 36,
       "where": "controls[3].note",
       "type": "command",
-      "claim": "An expiration value of -1 makes recordings and transcripts never expire.",
+      "claim": "The PowerShell-only expiration value -1 makes recordings and transcripts never expire.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
       "quote": "-1 (PowerShell only) so the recordings and transcripts never expire",
@@ -378,19 +422,41 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[3].note",
+      "n": 37,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Graph transcript access is at Teams admin center > Meetings > Meeting settings > Transcript API access > Microsoft Graph access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
+      "quote": "go to Meetings > Meeting settings. 2. Under Transcript API access, turn the Microsoft Graph access toggle On to allow apps and agents to access meeting transcripts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingConfiguration -Identity Global -EnableGraphTranscriptAccess $true enables Graph transcript access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
+      "quote": "Set-CsTeamsMeetingConfiguration -EnableGraphTranscriptAccess $true -EnableAttributedTranscripts $true -Identity Global",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[4].scope",
       "type": "applicability",
-      "claim": "The -1 never-expire value is PowerShell-only.",
+      "claim": "EnableGraphTranscriptAccess is a tenant-level setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
-      "quote": "-1 (PowerShell only) so the recordings and transcripts never expire",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration?view=teams-ps",
+      "quote": "Determines whether transcripts can be accessed via Microsoft Graph API in the tenant. Set this to TRUE to allow Microsoft Graph API access to transcripts, and FALSE to block all Microsoft Graph API access to transcripts in the tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[4].note; What it is; Why it matters",
+      "n": 40,
+      "where": "controls[4].note",
       "type": "default",
       "claim": "Microsoft Graph transcript access is off by default.",
       "status": "supported",
@@ -400,10 +466,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[4].note; Risks and limits",
+      "n": 41,
+      "where": "controls[4].note",
       "type": "applicability",
-      "claim": "Individual apps' transcript access is allowed or blocked through API permissions in the Microsoft Entra admin center.",
+      "claim": "Individual apps and agents are allowed or blocked through API permissions in Microsoft Entra admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "To allow or block individual apps and agents from accessing transcripts, use the link to the Microsoft Entra admin center to manage API permissions for each app.",
@@ -411,10 +477,43 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 42,
+      "where": "controls[5].ui",
+      "type": "admin-path",
+      "claim": "Graph speaker attribution is under Meetings > Meeting settings > Transcript API access > Microsoft Graph access > Configure > Include speaker attribution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
+      "quote": "Select Configure, and then do the following:\n\n- To include speaker attribution in transcripts accessed through Graph API, turn the Include speaker attribution toggle On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[5].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingConfiguration -Identity Global -EnableAttributedTranscripts $true enables Graph speaker attribution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
+      "quote": "-EnableAttributedTranscripts: When set to true, transcripts accessed through Graph APIs include speaker attribution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[5].scope",
+      "type": "applicability",
+      "claim": "EnableAttributedTranscripts governs Graph speaker attribution at tenant scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration?view=teams-ps",
+      "quote": "Determines whether transcripts accessed via Microsoft Graph API can include speaker attribution in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "controls[5].note",
       "type": "default",
-      "claim": "The Include speaker attribution setting is off by default.",
+      "claim": "Graph speaker attribution is off by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "turn the Include speaker attribution toggle On. By default, this setting is off.",
@@ -422,10 +521,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 46,
       "where": "controls[5].note",
       "type": "applicability",
-      "claim": "The Include speaker attribution setting applies only to Microsoft Graph.",
+      "claim": "Include speaker attribution applies only to Microsoft Graph, not Work IQ.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "The Include speaker attribution setting applies only to Microsoft Graph.",
@@ -433,19 +532,52 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 47,
       "where": "controls[5].note",
       "type": "behaviour",
-      "claim": "Real-time transcripts received through Work IQ include speaker names.",
+      "claim": "Work IQ real-time transcripts include speaker names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "Real-time transcripts that apps receive through Work IQ include speaker names.",
+      "quote": "Speaker names are included. Real-time transcripts that apps receive through Work IQ include speaker names.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[6].note; What it is; Why it matters",
+      "n": 48,
+      "where": "controls[6].ui",
+      "type": "admin-path",
+      "claim": "Work IQ transcript access is at Teams admin center > Meetings > Meeting settings > Transcript API access > WorkIQ access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
+      "quote": "In the Teams admin center, go to Meetings > Meeting settings. Under Transcript API access, turn the WorkIQ access toggle On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[6].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingConfiguration -Identity Global -EnableWorkIQTranscriptAccess $true enables Work IQ real-time transcript access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
+      "quote": "Set-CsTeamsMeetingConfiguration -EnableWorkIQTranscriptAccess $true -Identity Global",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[6].scope",
+      "type": "applicability",
+      "claim": "EnableWorkIQTranscriptAccess controls real-time transcript access at tenant scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration?view=teams-ps",
+      "quote": "Determines whether WorkIQ can access real-time transcript data in the tenant. Set this to TRUE to allow WorkIQ to request real-time transcript data, as long as all other applicable requirements are met.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[6].note",
       "type": "default",
       "claim": "Work IQ transcript access is off by default.",
       "status": "supported",
@@ -455,10 +587,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[6].note; Risks and limits",
+      "n": 52,
+      "where": "controls[6].note",
       "type": "behaviour",
-      "claim": "Work IQ transcript access is independent of Microsoft Graph transcript access.",
+      "claim": "Work IQ access and Microsoft Graph access are independent settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Turning off Work IQ access doesn't turn off transcription or change Microsoft Graph access.",
@@ -466,10 +598,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[6].note; Risks and limits",
+      "n": 53,
+      "where": "controls[6].note",
       "type": "applicability",
-      "claim": "The meeting organizer's organization's Work IQ access setting applies.",
+      "claim": "The meeting organizer's organization supplies the applicable Work IQ access setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Work IQ uses the setting of the organization that organized the meeting, not the setting of the app's organization or of the user the app acts for.",
@@ -477,7 +609,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 54,
       "where": "controls[6].note",
       "type": "command",
       "claim": "EnableWorkIQTranscriptAccess requires the latest Teams PowerShell module.",
@@ -488,32 +620,21 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "summary; What it is",
+      "n": 55,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "A Teams meeting transcript is the saved written record of what was said in a meeting or event.",
+      "claim": "Teams transcription records what was said in meetings and events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Transcription creates a real-time written record of what was said during a meeting or event. Participants can view the transcript after the meeting",
+      "quote": "Transcription creates a real-time written record of what was said during a meeting or event.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 56,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Teams transcripts include timestamps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Participants can view the transcript after the meeting along with timestamps and speaker attribution.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Teams transcripts include speaker attribution.",
+      "claim": "Meeting transcripts include timestamps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "Participants can view the transcript after the meeting along with timestamps and speaker attribution.",
@@ -521,21 +642,21 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 57,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Meeting transcripts are stored files in OneDrive and SharePoint.",
+      "claim": "Meeting transcripts include speaker attribution.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/tmr-meeting-recording-change",
-      "quote": "When users in your organization record and transcribe Teams meetings, the recordings and transcripts are stored in either OneDrive for work or school and SharePoint.",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Participants can view the transcript after the meeting along with timestamps and speaker attribution.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 58,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Transcripts are stored alongside meeting recordings.",
+      "claim": "Transcripts are stored alongside meeting recordings in OneDrive and SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "Transcripts are stored together with meeting recordings in OneDrive and SharePoint storage.",
@@ -543,8 +664,8 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "What it is: Storage follows the recording",
+      "n": 59,
+      "where": "What it is > How it is made and stored",
       "type": "behaviour",
       "claim": "Meeting and event recordings normally save to the organizer's OneDrive.",
       "status": "supported",
@@ -554,10 +675,10 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "What it is: Storage follows the recording",
+      "n": 60,
+      "where": "What it is > How it is made and stored",
       "type": "behaviour",
-      "claim": "The normal organizer-OneDrive storage rule still applies if the organizer did not attend.",
+      "claim": "The organizer need not attend for the recording to save to their OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/tmr-meeting-recording-change",
       "quote": "the recording saves to the organizer's OneDrive, even if the organizer didn't attend the meeting or event.",
@@ -565,10 +686,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "What it is: Storage follows the recording",
+      "n": 61,
+      "where": "What it is > How it is made and stored",
       "type": "behaviour",
-      "claim": "Channel meeting recordings are stored in the channel's SharePoint site.",
+      "claim": "Channel meeting recordings save to a Recordings folder in the channel's SharePoint site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/tmr-meeting-recording-change",
       "quote": "For Channel meetings, the recording is stored in the SharePoint Teams site documentation library in a folder named Recordings.",
@@ -576,19 +697,8 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "What it is: Storage follows the recording",
-      "type": "behaviour",
-      "claim": "The normal channel recording folder is named Recordings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/tmr-meeting-recording-change",
-      "quote": "For Channel meetings, the recording is stored in the SharePoint Teams site documentation library in a folder named Recordings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "What it is: Live captions are not transcripts",
+      "n": 62,
+      "where": "What it is > How it is made and stored",
       "type": "behaviour",
       "claim": "Live captions provide real-time subtitles.",
       "status": "supported",
@@ -598,8 +708,8 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "What it is: Live captions are not transcripts",
+      "n": 63,
+      "where": "What it is > How it is made and stored",
       "type": "behaviour",
       "claim": "Teams does not save live captions.",
       "status": "supported",
@@ -609,32 +719,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].governs; What it is",
+      "n": 64,
+      "where": "What it is > How it is made and stored",
       "type": "applicability",
-      "claim": "Meeting policies govern transcription in meetings and group calls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
-      "quote": "Meeting policies: These policies control user permissions for recording and transcription in Teams meetings and group calls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "What it is: Meetings, events and calls have separate policies",
-      "type": "applicability",
-      "claim": "Events have separate transcription settings in events policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
-      "quote": "Events policies: These policies control user permissions for recording and transcription in Teams events. Events have their own separate recording and transcription policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "What it is: Meetings, events and calls have separate policies",
-      "type": "applicability",
-      "claim": "Voice calling policies govern 1:1 calls.",
+      "claim": "Voice calling policies control 1:1 calls, separately from meeting and events policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
       "quote": "Voice calling policies: These policies control user permissions for 1:1 calls, including both internal and external native Teams calls and Public Switched Telephone Network (PSTN) calls.",
@@ -642,21 +730,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "What it is: Who else reads a transcript",
-      "type": "applicability",
-      "claim": "The Copilot meeting policy changes how Copilot works with meeting transcripts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
-      "quote": "With a Teams admin policy or meeting template, you can manage how meeting transcripts are used with Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "What it is: Who else reads a transcript",
+      "n": 65,
+      "where": "What it is > Who else reads a transcript",
       "type": "behaviour",
-      "claim": "Intelligent recap features depend on transcript availability.",
+      "claim": "Intelligent recap depends on transcript availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
       "quote": "Intelligent recap: AI-generated meeting or call recap features that depend on transcript availability and licensing.",
@@ -664,21 +741,21 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "What it is: Who else reads a transcript",
+      "n": 66,
+      "where": "What it is > Who else reads a transcript",
       "type": "behaviour",
-      "claim": "Apps and agents can read meeting transcripts through Microsoft Graph.",
+      "claim": "Apps and agents can read transcripts through Microsoft Graph.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "You can use the Teams admin center or PowerShell to control whether agents and apps can access Teams meeting transcripts through Microsoft Graph APIs",
+      "quote": "-EnableGraphTranscriptAccess: When set to true, agents and apps can access meeting transcripts through Graph APIs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "What it is: Who else reads a transcript",
+      "n": 67,
+      "where": "What it is > Who else reads a transcript",
       "type": "behaviour",
-      "claim": "Work IQ can provide apps and agents a transcript while the meeting is in progress.",
+      "claim": "Work IQ can deliver transcripts to apps and agents while the meeting is in progress.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Work IQ lets agents and apps, including ones your organization builds, receive the transcript of a Teams meeting or call while it's in progress.",
@@ -686,21 +763,21 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "What it is: Who else reads a transcript",
+      "n": 68,
+      "where": "What it is > Who else reads a transcript",
       "type": "applicability",
-      "claim": "Transcript API access controls are separate from transcription itself.",
+      "claim": "Transcript API access settings are separate from transcription creation settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "Turning off Work IQ access doesn't turn off transcription or change Microsoft Graph access.",
+      "quote": "Transcription is running. Work IQ doesn't start transcription.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 69,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Transcription makes the meeting conversation searchable text.",
+      "claim": "Saved meeting transcripts are searchable text.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "After the meeting, users can find the searchable transcription stored with the meeting recording.",
@@ -708,10 +785,10 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Why it matters; Risks and limits",
+      "n": 70,
+      "where": "Why it matters",
       "type": "default",
-      "claim": "Recording and transcription are on by default in the global meeting policy.",
+      "claim": "Recording is on by default in the global meeting policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
       "quote": "In the global policy for both meetings and events, recording and transcription are on by default.",
@@ -719,10 +796,10 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Why it matters; Risks and limits",
+      "n": 71,
+      "where": "Why it matters",
       "type": "default",
-      "claim": "Recording and transcription are on by default in the global events policy.",
+      "claim": "Transcription is on by default in the global meeting policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
       "quote": "In the global policy for both meetings and events, recording and transcription are on by default.",
@@ -730,10 +807,32 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Why it matters; Risks and limits",
+      "n": 72,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "Recording is on by default in the global events policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
+      "quote": "In the global policy for both meetings and events, recording and transcription are on by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "Transcription is on by default in the global events policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
+      "quote": "In the global policy for both meetings and events, recording and transcription are on by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Why it matters",
       "type": "applicability",
-      "claim": "Restricting recording and transcription through a calling policy does not also restrict meetings or events.",
+      "claim": "A restriction in a calling policy does not also restrict meetings, group calls or events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
       "quote": "The finance team can record and transcribe meetings, group calls, and events, but not 1:1 calls, because you didn't assign a custom meeting or event policy.",
@@ -741,19 +840,19 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Cost and licensing; Open questions",
+      "n": 75,
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The transcription admin page names Teams Premium for specific features but states no license requirement for the base Transcription policy setting itself.",
+      "claim": "The transcription admin page labels specific premium features but states no license for the base Transcription policy setting itself.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Transcription policy setting base license requirement meeting-transcription-captions; read microsoftteams/meeting-transcription-captions in full, including Live transcription, Meetings, licensing-marked translated features and PowerShell; no base-setting license is stated there.",
+      "quote": "Searched: Teams Transcription policy setting base license requirement transcription Teams Premium; opened https://learn.microsoft.com/microsoftteams/meeting-transcription-captions in full. Its Meetings and PowerShell transcription sections state no license for the base policy setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Cost and licensing: Live translated transcription",
+      "n": 76,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The organizer needs Teams Premium for attendees to use live translated transcription.",
       "status": "supported",
@@ -763,10 +862,10 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Cost and licensing: Intelligent recap",
+      "n": 77,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Users with a Teams Premium or Microsoft Copilot license automatically have access to intelligent recap.",
+      "claim": "Intelligent recap is available to users with Teams Premium or Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
       "quote": "Users with a Teams Premium or Microsoft Copilot license automatically have access to this feature.",
@@ -774,8 +873,19 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Cost and licensing: Intelligent recap",
+      "n": 78,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Appropriately licensed users automatically get access to intelligent recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
+      "quote": "Users with a Teams Premium or Microsoft Copilot license automatically have access to this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Cost and licensing",
       "type": "applicability",
       "claim": "The transcription policy also controls intelligent recap.",
       "status": "supported",
@@ -785,10 +895,10 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Cost and licensing: Enforcing who can record and transcribe",
+      "n": 80,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The sensitive-meetings table lists the sensitivity-label and template control over who can record and transcribe against a Teams Premium/Copilot license.",
+      "claim": "The sensitive-meetings table lists Teams Premium/Copilot for controlling who can record and transcribe through labels or templates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
       "quote": "| Who can record and transcribe (Teams Premium/Copilot license) | No | Yes | Yes | Yes |",
@@ -796,10 +906,10 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Cost and licensing: Enforcing who can record and transcribe",
+      "n": 81,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The recording overview instead describes that label and template control for organizers with Teams Premium.",
+      "claim": "The recording overview describes label and template enforcement of who can record and transcribe for organizers with Teams Premium.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/recording-transcription-overview",
       "quote": "Use sensitivity labels or a meeting template to control who can record and transcribe meetings created by organizers with a Teams Premium license.",
@@ -807,8 +917,8 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Cost and licensing: Storage",
+      "n": 82,
+      "where": "Cost and licensing",
       "type": "cost",
       "claim": "Meeting recording files count toward OneDrive and SharePoint quotas.",
       "status": "supported",
@@ -818,8 +928,8 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Cost and licensing: Storage",
+      "n": 83,
+      "where": "Cost and licensing",
       "type": "behaviour",
       "claim": "Microsoft gives 400 MB as the size of a one-hour recording.",
       "status": "supported",
@@ -829,21 +939,21 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Cost and licensing: Charges for apps and agents",
+      "n": 84,
+      "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Charges associated with consuming Work IQ context through apps and agents follow the consuming experience.",
+      "claim": "Charges for apps and agents consuming transcript context depend on the consuming products and access route.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/understand-costs",
-      "quote": "Other supported agents and services: To identify the applicable treatment, review the billing guidance for the consuming experience, including Copilot Studio.",
+      "quote": "Coding agents or custom integrations that call Work IQ directly: Consumption through that connection appears under Work IQ API. The coding agent's own subscription or consumption charges are separate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
-      "where": "Risks and limits; Governance controls",
+      "n": 85,
+      "where": "Risks and limits > Policies do not line up across meetings and calls",
       "type": "applicability",
-      "claim": "Users without a custom policy assignment are covered by the corresponding global policy.",
+      "claim": "Users without a custom policy assignment keep the applicable global policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "To apply changes to all users in your organization who don't have an existing policy assignment, use the Global policy.",
@@ -851,10 +961,10 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Risks and limits: Expiry is not retention",
+      "n": 86,
+      "where": "Risks and limits > Expiry is not retention",
       "type": "behaviour",
-      "claim": "Recordings and transcripts reaching their expiration date are moved to the recycle bin.",
+      "claim": "Expired recordings and transcripts move to the recycle bin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-expiration-policy",
       "quote": "OneDrive and SharePoint automatically monitor the expiration settings for all recordings and transcripts, moving them to the recycle bin once they reach their expiration date.",
@@ -862,10 +972,10 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "Risks and limits: Expiry is not retention",
+      "n": 87,
+      "where": "Risks and limits > Expiry is not retention",
       "type": "behaviour",
-      "claim": "Moving a recording from its original location stops the expiration setting affecting it.",
+      "claim": "Moving a recording from its original location stops the expiration setting from affecting it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
       "quote": "If a meeting recording is moved from its original location, the expiration setting no longer affects it.",
@@ -873,10 +983,10 @@
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Risks and limits: Expiry is not retention",
+      "n": 88,
+      "where": "Risks and limits > Expiry is not retention",
       "type": "applicability",
-      "claim": "Teams expiration does not enforce compliance requirements.",
+      "claim": "The expiration feature does not enforce compliance requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
       "quote": "The expiration feature removes old recordings and transcripts to save storage space, but doesn't enforce compliance requirements.",
@@ -884,21 +994,21 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "Risks and limits: Expiry is not retention",
+      "n": 89,
+      "where": "Risks and limits > Expiry is not retention",
       "type": "applicability",
-      "claim": "Purview retention can protect a meeting recording from permanent deletion beyond its Teams expiration date.",
+      "claim": "Microsoft Purview retention policies can address recording retention and deletion compliance requirements.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-teams-recording-compliance",
-      "quote": "A Teams meeting recording expiration policy can't delete a Teams meeting recording with a Purview retention policy until after the retention period is completed.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
+      "quote": "If you have meeting recording retention and deletion compliance requirements, consider storing them in a SharePoint library where you can apply Microsoft Purview retention policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
-      "where": "Risks and limits: Turning Copilot off turns transcription off",
+      "n": 90,
+      "where": "Risks and limits > Turning Copilot off turns transcription off",
       "type": "behaviour",
-      "claim": "When an organizer turns Copilot off for a meeting, recording is also turned off.",
+      "claim": "An organizer turning Copilot off for a meeting also turns recording off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
       "quote": "When organizers turn off Copilot for their meeting or event, recording and transcription are also turned off.",
@@ -906,10 +1016,10 @@
       "fix": null
     },
     {
-      "n": 81,
-      "where": "Risks and limits: Turning Copilot off turns transcription off",
+      "n": 91,
+      "where": "Risks and limits > Turning Copilot off turns transcription off",
       "type": "behaviour",
-      "claim": "When an organizer turns Copilot off for a meeting, transcription is also turned off.",
+      "claim": "An organizer turning Copilot off for a meeting also turns transcription off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
       "quote": "When organizers turn off Copilot for their meeting or event, recording and transcription are also turned off.",
@@ -917,10 +1027,10 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "Risks and limits: Graph access is all-or-nothing at tenant level",
+      "n": 92,
+      "where": "Risks and limits > Graph access is all-or-nothing at tenant level",
       "type": "applicability",
-      "claim": "Disabling tenant Microsoft Graph transcript access blocks apps and agents regardless of their app-level permissions.",
+      "claim": "Turning Graph access off blocks apps and agents from reading meeting transcripts regardless of their app permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "By default, Microsoft Graph access is off, so agents and apps can't access meeting transcripts, regardless of app-level permissions.",
@@ -928,10 +1038,10 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "Risks and limits: Work IQ changes are not immediate",
+      "n": 93,
+      "where": "Risks and limits > Work IQ changes are not immediate and do not cut live transcripts",
       "type": "behaviour",
-      "claim": "Work IQ transcript access changes can take time to apply.",
+      "claim": "A Work IQ access change may take time to apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Changes aren't immediate. It can take some time before a change applies to new requests.",
@@ -939,10 +1049,10 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Risks and limits: Work IQ changes are not immediate",
+      "n": 94,
+      "where": "Risks and limits > Work IQ changes are not immediate and do not cut live transcripts",
       "type": "behaviour",
-      "claim": "Turning Work IQ access off does not stop transcripts that apps are already receiving.",
+      "claim": "Turning off Work IQ access does not stop transcripts apps are already receiving.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Turning off Work IQ access doesn't stop transcripts that apps are already receiving. They continue until the meeting or call ends. New requests are denied.",
@@ -950,10 +1060,10 @@
       "fix": null
     },
     {
-      "n": 85,
-      "where": "Risks and limits: Work IQ access is not a transcription switch",
+      "n": 95,
+      "where": "Risks and limits > Work IQ access is not a transcription switch",
       "type": "behaviour",
-      "claim": "Turning Work IQ access off does not turn off transcription.",
+      "claim": "Turning off Work IQ access does not turn off transcription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Turning off Work IQ access doesn't turn off transcription or change Microsoft Graph access.",
@@ -961,10 +1071,10 @@
       "fix": null
     },
     {
-      "n": 86,
-      "where": "Risks and limits: Work IQ access is not a transcription switch",
+      "n": 96,
+      "where": "Risks and limits > Work IQ access is not a transcription switch",
       "type": "behaviour",
-      "claim": "Copilot continues working as configured when Work IQ access is turned off.",
+      "claim": "Microsoft 365 Copilot keeps working as configured when Work IQ access is turned off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Microsoft AI experiences in Teams, such as Microsoft 365 Copilot, Facilitator, and intelligent recap, keep working as configured.",
@@ -972,10 +1082,10 @@
       "fix": null
     },
     {
-      "n": 87,
-      "where": "Risks and limits: Work IQ access is not a transcription switch",
+      "n": 97,
+      "where": "Risks and limits > Work IQ access is not a transcription switch",
       "type": "behaviour",
-      "claim": "Facilitator continues working as configured when Work IQ access is turned off.",
+      "claim": "Facilitator keeps working as configured when Work IQ access is turned off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Microsoft AI experiences in Teams, such as Microsoft 365 Copilot, Facilitator, and intelligent recap, keep working as configured.",
@@ -983,10 +1093,10 @@
       "fix": null
     },
     {
-      "n": 88,
-      "where": "Risks and limits: Work IQ access is not a transcription switch",
+      "n": 98,
+      "where": "Risks and limits > Work IQ access is not a transcription switch",
       "type": "behaviour",
-      "claim": "Intelligent recap continues working as configured when Work IQ access is turned off.",
+      "claim": "Intelligent recap keeps working as configured when Work IQ access is turned off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Microsoft AI experiences in Teams, such as Microsoft 365 Copilot, Facilitator, and intelligent recap, keep working as configured.",
@@ -994,10 +1104,10 @@
       "fix": null
     },
     {
-      "n": 89,
-      "where": "Risks and limits: Participants may not know",
+      "n": 99,
+      "where": "Risks and limits > Participants may not know",
       "type": "default",
-      "claim": "The recording and transcription audio announcement policy defaults to Disabled.",
+      "claim": "The recording and transcription audio-announcement policy defaults to Disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
       "quote": "The default value is Disabled. Set it to Enabled to turn on announcements, or Disabled to turn them off.",
@@ -1005,10 +1115,10 @@
       "fix": null
     },
     {
-      "n": 90,
-      "where": "Risks and limits: Participants may not know",
+      "n": 100,
+      "where": "Risks and limits > Participants may not know",
       "type": "applicability",
-      "claim": "The audio announcement policy does not control PSTN users.",
+      "claim": "This audio-announcement policy does not control PSTN users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
       "quote": "This policy doesn't control audio announcements for PSTN users or for Teams users in 1:1 calls between Teams and PSTN.",
@@ -1016,10 +1126,10 @@
       "fix": null
     },
     {
-      "n": 91,
-      "where": "Risks and limits: Participants may not know",
+      "n": 101,
+      "where": "Risks and limits > Participants may not know",
       "type": "applicability",
-      "claim": "The audio announcement policy does not control Teams users in 1:1 Teams-to-PSTN calls.",
+      "claim": "This policy does not control Teams users' announcements in 1:1 Teams-to-PSTN calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
       "quote": "This policy doesn't control audio announcements for PSTN users or for Teams users in 1:1 calls between Teams and PSTN.",
@@ -1027,8 +1137,8 @@
       "fix": null
     },
     {
-      "n": 92,
-      "where": "Risks and limits: Participants may not know",
+      "n": 102,
+      "where": "Risks and limits > Participants may not know",
       "type": "default",
       "claim": "Audio announcements for PSTN users are enabled by default.",
       "status": "supported",
@@ -1038,8 +1148,8 @@
       "fix": null
     },
     {
-      "n": 93,
-      "where": "Risks and limits: Participants may not know",
+      "n": 103,
+      "where": "Risks and limits > Participants may not know",
       "type": "default",
       "claim": "Audio announcements for Teams users in 1:1 Teams-to-PSTN calls are enabled by default.",
       "status": "supported",
@@ -1049,10 +1159,21 @@
       "fix": null
     },
     {
-      "n": 94,
-      "where": "Governance controls: Policies take effect for users through assignment",
+      "n": 104,
+      "where": "Governance controls > Policy assignment",
       "type": "applicability",
-      "claim": "Custom transcription policies can be assigned to individual users or groups.",
+      "claim": "Custom policies can be assigned to specific users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "To specific users: Select your policy, select Manage users > Assign users, enter the names of specific users in the search bar, select Add, and then select Apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 105,
+      "where": "Governance controls > Policy assignment",
+      "type": "applicability",
+      "claim": "Custom policies can be assigned to groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "To groups: Select the Group policy assignment tab, select Add, enter the group name, select the policy name, and then select Apply.",
@@ -1060,21 +1181,21 @@
       "fix": null
     },
     {
-      "n": 95,
-      "where": "Governance controls: These controls sit on the same Microsoft pages",
+      "n": 106,
+      "where": "Governance controls > Additional controls",
       "type": "command",
-      "claim": "ExplicitRecordingConsent Enabled in Set-CsTeamsMeetingPolicy requires participants to consent to recording or transcription.",
+      "claim": "The meeting-policy parameter -ExplicitRecordingConsent Enabled requires consent to recording or transcription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-      "quote": "To require participants to give their explicit consent to be recorded or transcribed in any meeting that organizers with this policy create, run the following command:",
+      "quote": "To require participants to give their explicit consent to be recorded or transcribed in any meeting that organizers with this policy create, run the following command:\n\nSet-CsTeamsMeetingPolicy -Identity <policy name> -ExplicitRecordingConsent Enabled",
       "severity": null,
       "fix": null
     },
     {
-      "n": 96,
-      "where": "Governance controls: These controls sit on the same Microsoft pages",
+      "n": 107,
+      "where": "Governance controls > Additional controls",
       "type": "command",
-      "claim": "The sensitive-meetings guide documents RecordingAndTranscriptionAudioNotification Enabled in Set-CsTeamsMeetingPolicy to enable audio announcements.",
+      "claim": "The sensitive-meetings guide documents -RecordingAndTranscriptionAudioNotification Enabled in meeting policies for audio announcements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
       "quote": "Set-CsTeamsMeetingPolicy -Identity Global -RecordingAndTranscriptionAudioNotification Enabled",
@@ -1082,10 +1203,10 @@
       "fix": null
     },
     {
-      "n": 97,
-      "where": "Governance controls: These controls sit on the same Microsoft pages",
+      "n": 108,
+      "where": "Governance controls > Additional controls",
       "type": "command",
-      "claim": "The sensitive-meetings guide documents RecordingAndTranscriptionAudioNotification Enabled in Set-CsTeamsCallingPolicy to enable audio announcements.",
+      "claim": "The sensitive-meetings guide documents -RecordingAndTranscriptionAudioNotification Enabled in calling policies for audio announcements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
       "quote": "Set-CsTeamsCallingPolicy -Identity Global -RecordingAndTranscriptionAudioNotification Enabled",
@@ -1093,10 +1214,10 @@
       "fix": null
     },
     {
-      "n": 98,
-      "where": "Governance controls: These controls sit on the same Microsoft pages",
+      "n": 109,
+      "where": "Governance controls > Additional controls",
       "type": "command",
-      "claim": "ChannelRecordingDownload Block saves channel recordings and transcripts in a view-only folder.",
+      "claim": "The meeting-policy setting -ChannelRecordingDownload Block saves channel recordings and transcripts to a view-only folder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
       "quote": "Block - Channel meeting recordings and transcripts are saved to a Recordings\\View only folder in the channel's SharePoint site.",
@@ -1104,43 +1225,21 @@
       "fix": null
     },
     {
-      "n": 99,
-      "where": "Governance controls: These controls sit on the same Microsoft pages",
-      "type": "applicability",
-      "claim": "A per-organizer admin setting permits organizers to restrict participants from copying or forwarding transcripts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "you can choose whether organizers in your organization can restrict participants from copying or forwarding meeting chat messages, live captions, transcripts, and AI-generated insights in the meeting recaps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 100,
-      "where": "Governance controls: These controls sit on the same Microsoft pages",
+      "n": 110,
+      "where": "Governance controls > Additional controls",
       "type": "default",
-      "claim": "The per-organizer setting allowing copying and forwarding restrictions is on by default.",
+      "claim": "A per-organizer setting allowing organizers to prevent copying or forwarding transcripts is on by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "By default, this per-organizer setting is set On.",
+      "quote": "organizers in your organization can restrict participants from copying or forwarding meeting chat messages, live captions, transcripts, and AI-generated insights in the meeting recaps. ... By default, this per-organizer setting is set On.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 101,
-      "where": "Governance controls: As of December 2026",
-      "type": "behaviour",
-      "claim": "The sensitive-meetings guide describes the audio announcement commands as operational.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
-      "quote": "You can enable audio announcements to notify users when recording or transcription starts in Teams meetings and VoIP calls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 102,
-      "where": "Governance controls: As of December 2026",
+      "n": 111,
+      "where": "Governance controls > Audio-announcement reference discrepancy",
       "type": "availability",
-      "claim": "The meeting policy reference says the audio announcement feature is not fully released and its setting has no effect.",
+      "claim": "The meeting-policy reference says the audio-announcement feature is not fully released and its setting has no effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
       "quote": "This feature has not been fully released yet, so the setting will have no effect.",
@@ -1148,10 +1247,10 @@
       "fix": null
     },
     {
-      "n": 103,
-      "where": "Governance controls: As of December 2026",
+      "n": 112,
+      "where": "Governance controls > Audio-announcement reference discrepancy",
       "type": "availability",
-      "claim": "The calling policy reference also says the audio announcement feature is not fully released and its setting has no effect.",
+      "claim": "The calling-policy reference says the audio-announcement feature is not fully released and its setting has no effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
       "quote": "This feature has not been fully released yet, so the setting will have no effect.",
@@ -1159,21 +1258,21 @@
       "fix": null
     },
     {
-      "n": 104,
-      "where": "Governance controls: For Work IQ, turning the setting on is not enough",
+      "n": 113,
+      "where": "Governance controls > Work IQ prerequisites",
       "type": "applicability",
       "claim": "AI must be allowed in the meeting for apps to receive real-time transcripts through Work IQ.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "An app receives a real-time transcript only when these conditions are also met: - AI is allowed in the meeting, as shown in the following table.",
+      "quote": "An app receives a real-time transcript only when these conditions are also met:\n\n- AI is allowed in the meeting, as shown in the following table.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 105,
-      "where": "Governance controls: For Work IQ, turning the setting on is not enough",
+      "n": 114,
+      "where": "Governance controls > Work IQ prerequisites",
       "type": "applicability",
-      "claim": "Transcription must be running for apps to receive real-time transcripts through Work IQ.",
+      "claim": "Transcription must be running for Work IQ apps to receive a transcript.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Transcription is running. Work IQ doesn't start transcription.",
@@ -1181,8 +1280,8 @@
       "fix": null
     },
     {
-      "n": 106,
-      "where": "Governance controls: For Work IQ, turning the setting on is not enough",
+      "n": 115,
+      "where": "Governance controls > Work IQ prerequisites",
       "type": "behaviour",
       "claim": "Work IQ does not start transcription.",
       "status": "supported",
@@ -1192,10 +1291,10 @@
       "fix": null
     },
     {
-      "n": 107,
-      "where": "Governance controls: For Work IQ, turning the setting on is not enough",
+      "n": 116,
+      "where": "Governance controls > Work IQ prerequisites",
       "type": "applicability",
-      "claim": "An app receiving Work IQ real-time transcripts must act on behalf of a signed-in user.",
+      "claim": "The Work IQ app must act on behalf of a signed-in user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "The app acts on behalf of a signed-in user and has the permissions it needs in Microsoft Entra ID.",
@@ -1203,10 +1302,10 @@
       "fix": null
     },
     {
-      "n": 108,
-      "where": "Governance controls: For Work IQ, turning the setting on is not enough",
+      "n": 117,
+      "where": "Governance controls > Work IQ prerequisites",
       "type": "applicability",
-      "claim": "An app receiving Work IQ real-time transcripts must have the necessary Microsoft Entra ID permissions.",
+      "claim": "The Work IQ app must have the necessary Microsoft Entra ID permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "The app acts on behalf of a signed-in user and has the permissions it needs in Microsoft Entra ID.",
@@ -1214,52 +1313,52 @@
       "fix": null
     },
     {
-      "n": 109,
-      "where": "Governance controls: To find transcripts",
+      "n": 118,
+      "where": "Governance controls > Finding and deleting transcripts",
       "type": "applicability",
-      "claim": "Administrators can find transcript files through eDiscovery in the Microsoft Purview portal.",
+      "claim": "eDiscovery in the Microsoft Purview portal can find recording and transcript files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-      "quote": "To find your users' recording and transcript files by using eDiscovery, follow these steps: 1. Go to the Microsoft Purview portal.",
+      "quote": "To find your users' recording and transcript files by using eDiscovery, follow these steps:\n\n1. Go to the Microsoft Purview portal.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 110,
-      "where": "Governance controls: To delete them",
+      "n": 119,
+      "where": "Governance controls > Finding and deleting transcripts",
       "type": "applicability",
-      "claim": "An auto-apply retention label policy can identify and delete Teams meeting recordings and their accompanying transcripts.",
+      "claim": "An auto-apply retention label policy can identify and delete Teams recordings and accompanying transcripts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/tmr-meeting-recording-change",
-      "quote": "You can choose to delete Teams meeting recordings along with their accompanying transcripts by using an auto-apply retention label policy",
+      "quote": "You can choose to delete Teams meeting recordings along with their accompanying transcripts by using an auto-apply retention label policy that identifies these files from OneDrive and SharePoint transcript or OneDrive transcript.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 111,
-      "where": "Governance controls: To delete them",
+      "n": 120,
+      "where": "Governance controls > Finding and deleting transcripts",
       "type": "behaviour",
-      "claim": "Microsoft states a minimum retention period of one day for the retention label policy.",
+      "claim": "The documented minimum retention period for this retention label policy is one day.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/tmr-meeting-recording-change",
-      "quote": "When you create a retention label policy in Microsoft Purview, the minimum retention period is one day.",
+      "quote": "When you create a retention label policy in Microsoft Purview, the minimum retention period is one day. The recordings and accompanying transcripts are deleted after one day.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 112,
-      "where": "Governance controls: To check why a user cannot transcribe",
+      "n": 121,
+      "where": "Governance controls > Transcription diagnostic",
       "type": "applicability",
-      "claim": "The Teams transcripts diagnostic in the Microsoft 365 admin center checks a user's transcription requirements.",
+      "claim": "The Teams transcripts diagnostic in the Microsoft 365 admin center checks whether a user meets meeting transcription requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "You can run the Teams transcripts diagnostic tool in the Microsoft 365 admin center to verify if a user's account meets the requirements to transcribe a Teams meeting.",
+      "quote": "You can run the Teams transcripts diagnostic tool in the Microsoft 365 admin center to verify if a user’s account meets the requirements to transcribe a Teams meeting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 113,
-      "where": "Governance controls: To check why a user cannot transcribe",
+      "n": 122,
+      "where": "Governance controls > Transcription diagnostic",
       "type": "availability",
       "claim": "The Microsoft 365 admin center diagnostic is unavailable for Microsoft 365 Government.",
       "status": "supported",
@@ -1269,8 +1368,8 @@
       "fix": null
     },
     {
-      "n": 114,
-      "where": "Governance controls: To check why a user cannot transcribe",
+      "n": 123,
+      "where": "Governance controls > Transcription diagnostic",
       "type": "availability",
       "claim": "The Microsoft 365 admin center diagnostic is unavailable for Microsoft 365 operated by 21Vianet.",
       "status": "supported",
@@ -1280,8 +1379,8 @@
       "fix": null
     },
     {
-      "n": 115,
-      "where": "Governance controls: To check why a user cannot transcribe",
+      "n": 124,
+      "where": "Governance controls > Transcription diagnostic",
       "type": "availability",
       "claim": "The Microsoft 365 admin center diagnostic is unavailable for Microsoft 365 Germany.",
       "status": "supported",
@@ -1292,7 +1391,7 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-30T05:43:37.532Z",
+    "at": "2026-12-31T06:27:44.701Z",
     "summary": {
       "links": 19,
       "unreachable": 0,
@@ -1603,6 +1702,12 @@
     },
     {
       "date": "2026-12-25",
+      "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-30",
       "status": "verified",
       "version": 3,
       "model": "gpt-6.1-sol"

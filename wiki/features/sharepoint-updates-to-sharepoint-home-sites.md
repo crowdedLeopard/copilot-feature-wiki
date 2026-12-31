@@ -150,15 +150,17 @@ changes:
     note: "Corrected: removed the claim that home site audiences and order are set in the SharePoint admin center, replaced the 24-hour audience note with Microsoft's statement on status and rank order changes, and dropped the MC1457839 reference."
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-30"
+  date: "2026-12-31"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0

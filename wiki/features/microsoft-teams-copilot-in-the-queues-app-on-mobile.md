@@ -156,15 +156,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 8
 verification:
-  status: "verified"
-  date: "2026-12-30"
+  status: "verified-with-gaps"
+  date: "2026-12-31"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -267,4 +269,10 @@ The Teams calling policy **Copilot** setting is documented for one-to-one and gr
 risk: Low. Copilot works on call recordings that users can already open in shared call history, and Microsoft's notice says how recordings are created, stored and accessed does not change.
 cost: Medium. Microsoft's notice says users need a Teams Premium licence for the Queues app and a Microsoft 365 Copilot licence for Copilot, so each agent or supervisor who wants it needs both.
 impact: Low. Only calling reps and supervisor leads in call queues, with both licences and recorded calls, see it; most Teams users are unaffected.
+-->
+
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[3].note; Risk assessment: Change & support; Governance controls explanation / applicability: Turning off Queues through the org-wide Microsoft apps setting also turns off other Microsoft apps such as Insights and Tasks. | Found: You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks. | Fix: Append to controls[3].note and the Governance controls explanation: 'Under app-centric management, org-wide app settings do not override individually saved app availability.' Add https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability to sources: it says org-wide settings do not apply to apps individually saved as Specific users and groups, Everyone or No one, qualifying the Queues app page's broader statement. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
 -->

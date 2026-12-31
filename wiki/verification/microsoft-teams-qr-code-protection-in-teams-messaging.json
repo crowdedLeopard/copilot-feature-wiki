@@ -3,7 +3,7 @@
   "roadmapId": 570439,
   "title": "Microsoft Teams: QR code images from external senders are blurred by default",
   "status": "verified",
-  "date": "2026-12-25",
+  "date": "2026-12-31",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 49,
-    "confirmed": 49,
+    "claims": 51,
+    "confirmed": 51,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: Microsoft documentation supports default QR code blurring, the user reveal action and the absence of an administrator enable/disable control. The external-domain controls, Teams licensing statement and rollout details agree with their cited sources.",
+  "summary": "The briefing agrees with the roadmap, the supplied Microsoft notice and the Microsoft Learn pages checked. The updated messaging-policy reference still documents no QR code parameter; the default state, licensing description and external-domain controls remain supported.",
   "claims": [
     {
       "n": 1,
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Why it matters; Governance guidance; rationale: risk",
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "Selecting Reveal QR code lets the recipient view or scan the image.",
+      "claim": "Selecting Reveal QR code lets the recipient view or scan the obscured QR code.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/qr-code-obscuring-teams-messages",
       "quote": "Users can select **Reveal QR code** to view or scan the QR code.",
@@ -48,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "What's changing; Risk assessment",
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Microsoft describes obscuring as precautionary protection encouraging deliberate interaction with QR content.",
+      "claim": "Microsoft describes obscuring as precautionary protection encouraging deliberate interaction with QR content that can be used in phishing and fraud.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/qr-code-obscuring-teams-messages",
       "quote": "This precautionary protection helps increase user awareness and encourages more deliberate interaction with QR code content, which can be used in phishing and fraud attempts.",
@@ -59,20 +59,9 @@
     },
     {
       "n": 4,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
       "type": "behaviour",
-      "claim": "QR code content can be used for phishing and fraud.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/qr-code-obscuring-teams-messages",
-      "quote": "QR code content, which can be used in phishing and fraud attempts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "A blurred image does not mean Teams determined that the QR code is malicious.",
+      "claim": "A blurred QR image does not mean Teams identified the code as malicious, as both Learn and the supplied notice state.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/qr-code-obscuring-teams-messages",
       "quote": "A blurred QR code doesn't mean that Teams identified the QR code as malicious.",
@@ -80,10 +69,21 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: defaultState; title; summary; What's changing; Scope; controls[0].note",
+      "n": 5,
+      "where": "front matter: defaultState; summary; What's changing; Scope; controls[0].note",
       "type": "default",
-      "claim": "QR code obscuring is enabled by default.",
+      "claim": "QR code obscuring is on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/qr-code-obscuring-teams-messages",
+      "quote": "This experience is enabled by default, and there are no admin controls to enable or disable it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "controls[0].ui; controls[0].api; summary; Risk assessment; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "Learn states there are no admin controls to enable or disable QR code obscuring, so both control surfaces are undocumented.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/qr-code-obscuring-teams-messages",
       "quote": "This experience is enabled by default, and there are no admin controls to enable or disable it.",
@@ -92,20 +92,20 @@
     },
     {
       "n": 7,
-      "where": "controls[0].ui; controls[0].api; summary; Risk assessment; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "There are no administrator UI or automation controls to enable or disable QR code obscuring.",
+      "where": "What's changing; Risk assessment: Security & identity; Scope",
+      "type": "availability",
+      "claim": "Learn documents QR code obscuring on Teams desktop clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/qr-code-obscuring-teams-messages",
-      "quote": "This experience is enabled by default, and there are no admin controls to enable or disable it.",
+      "quote": "This experience is supported on Teams desktop, web, and mobile clients.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "where": "What's changing; Risk assessment: Security & identity; Scope",
       "type": "availability",
-      "claim": "QR code obscuring is supported on Teams desktop clients.",
+      "claim": "Learn documents QR code obscuring on Teams web clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/qr-code-obscuring-teams-messages",
       "quote": "This experience is supported on Teams desktop, web, and mobile clients.",
@@ -114,9 +114,9 @@
     },
     {
       "n": 9,
-      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "where": "What's changing; Risk assessment: Security & identity; Scope",
       "type": "availability",
-      "claim": "QR code obscuring is supported on Teams web clients.",
+      "claim": "Learn documents QR code obscuring on Teams mobile clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/qr-code-obscuring-teams-messages",
       "quote": "This experience is supported on Teams desktop, web, and mobile clients.",
@@ -125,19 +125,8 @@
     },
     {
       "n": 10,
-      "where": "What's changing; Risk assessment; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "QR code obscuring is supported on Teams mobile clients.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/qr-code-obscuring-teams-messages",
-      "quote": "This experience is supported on Teams desktop, web, and mobile clients.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
       "where": "What's changing; Risk assessment: Change & support; Open questions",
-      "type": "availability",
+      "type": "behaviour",
       "claim": "For users in China on Teams mobile, obscuring applies to both internal and external senders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/qr-code-obscuring-teams-messages",
@@ -146,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -157,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
@@ -168,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -179,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -190,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platforms are Android, Desktop, iOS, Mac and Web.",
@@ -201,13 +190,24 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: previewDate",
+      "n": 16,
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap record was modified on 15 December 2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"modified\": \"2026-12-15T00:07:57\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied notice MC1470410 was last updated on 3 November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1470410",
+      "quote": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience.",
       "severity": null,
       "fix": null
     },
@@ -215,18 +215,7 @@
       "n": 18,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1470410 was last updated on 3 November 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1470410",
-      "quote": "Updated November 3, 2026: We have updated the timeline.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1470410 schedules Targeted Release to begin in mid-October 2026.",
+      "claim": "The notice schedules Targeted Release to begin in mid-October 2026.",
       "status": "supported",
       "source": "Message Center post MC1470410",
       "quote": "Targeted Release: Beginning in mid-October 2026 (previously early October)",
@@ -234,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 19,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1470410 expects Targeted Release to complete in mid-October 2026.",
+      "claim": "The notice expects Targeted Release to complete in mid-October 2026.",
       "status": "supported",
       "source": "Message Center post MC1470410",
       "quote": "expected to complete in mid-October 2026 (previously early October)",
@@ -245,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 20,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1470410 schedules Worldwide General Availability to begin in late October 2026.",
+      "claim": "The notice schedules General Availability (Worldwide) to begin in late October 2026.",
       "status": "supported",
       "source": "Message Center post MC1470410",
       "quote": "General Availability (Worldwide): Beginning in late October 2026 (previously mid-October)",
@@ -256,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Scope",
+      "n": 21,
+      "where": "What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "MC1470410 expects Worldwide General Availability to complete by end of November 2026.",
+      "claim": "The notice expects General Availability to complete by end of November 2026.",
       "status": "supported",
       "source": "Message Center post MC1470410",
       "quote": "expected to complete by end of November 2026 (previously late October)",
@@ -267,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 22,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1470410 sets no administrator act-by date.",
+      "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1470410",
       "quote": "Act by: none",
@@ -278,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 23,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1470410 says no administrator action is required before rollout.",
+      "claim": "Microsoft says no admin action is required before rollout.",
       "status": "supported",
       "source": "Message Center post MC1470410",
       "quote": "No admin action is required before rollout.",
@@ -289,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Cost and licensing",
+      "n": 24,
+      "where": "Why it matters; Cost and licensing",
       "type": "record",
-      "claim": "MC1470410 says no administrator configuration or policy changes are required.",
+      "claim": "The notice says no administrator configuration or policy changes are required.",
       "status": "supported",
       "source": "Message Center post MC1470410",
       "quote": "No administrator configuration or policy changes are required.",
@@ -300,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Why it matters; Scope",
+      "n": 25,
+      "where": "Why it matters; Scope: Rollout",
       "type": "record",
-      "claim": "The protection arrives automatically as part of rollout without an administrator enabling it.",
+      "claim": "Protection is applied automatically to QR code images received from external senders.",
       "status": "supported",
       "source": "Message Center post MC1470410",
       "quote": "The protection is applied automatically to QR code images received from external senders.",
@@ -311,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Why it matters; Governance guidance",
+      "n": 26,
+      "where": "Why it matters",
       "type": "record",
-      "claim": "Microsoft recommends informing users that QR code images from external senders may appear blurred.",
+      "claim": "Microsoft recommends informing users that QR code images from external senders may appear blurred by default.",
       "status": "supported",
       "source": "Message Center post MC1470410",
       "quote": "Inform users that QR code images from external senders may appear blurred by default.",
@@ -322,8 +311,8 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Why it matters; Governance guidance",
+      "n": 27,
+      "where": "Why it matters; Governance guidance: Before rollout",
       "type": "record",
       "claim": "Microsoft recommends reminding users to verify the sender before revealing or scanning QR codes.",
       "status": "supported",
@@ -333,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 28,
       "where": "Why it matters",
       "type": "record",
-      "claim": "Microsoft recommends reviewing phishing, QR code safety and external collaboration education materials.",
+      "claim": "Microsoft recommends reviewing user education on phishing, QR code safety and external collaboration.",
       "status": "supported",
       "source": "Message Center post MC1470410",
       "quote": "Review existing user education materials related to phishing awareness, QR code safety, and external collaboration.",
@@ -344,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Why it matters; Cost and licensing; Governance guidance; rationale: cost",
+      "n": 29,
+      "where": "Why it matters; Cost and licensing; rationale: cost",
       "type": "record",
-      "claim": "Microsoft recommends updating internal help desk documentation for the new user experience.",
+      "claim": "Microsoft recommends updating internal help desk documentation for the changed user experience.",
       "status": "supported",
       "source": "Message Center post MC1470410",
       "quote": "Update internal help desk documentation to reflect the new user experience.",
@@ -355,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 30,
       "where": "Scope: Who is affected",
       "type": "record",
-      "claim": "The notice identifies organisations allowing external Teams communication as affected.",
+      "claim": "The notice lists organizations allowing Teams communication with external users as affected.",
       "status": "supported",
       "source": "Message Center post MC1470410",
       "quote": "Organizations that allow communication with external users in Microsoft Teams.",
@@ -366,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 31,
       "where": "Scope: Who is affected",
       "type": "record",
-      "claim": "The notice identifies users receiving Teams messages from external senders as affected.",
+      "claim": "The notice lists users receiving Teams messages from external senders as affected.",
       "status": "supported",
       "source": "Message Center post MC1470410",
       "quote": "Users who receive Teams messages from external senders.",
@@ -377,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 32,
       "where": "Scope: Who is affected",
       "type": "record",
-      "claim": "The notice identifies Teams administrators and support teams managing external collaboration policies as affected.",
+      "claim": "The notice lists Teams administrators and support teams managing external collaboration policies as affected.",
       "status": "supported",
       "source": "Message Center post MC1470410",
       "quote": "Teams administrators and support teams that manage external collaboration policies.",
@@ -388,10 +377,21 @@
       "fix": null
     },
     {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Except for anonymous meeting participation, each user in the organization needs a Teams license before using Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 34,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is included under the product-level Teams licence requirement.",
+      "claim": "The licensing model is included under the product's Teams license requirement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-access",
       "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
@@ -401,52 +401,74 @@
     {
       "n": 35,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Except for anonymous meeting participation, each user in the organisation needs a Teams licence to use Teams.",
+      "type": "absence",
+      "claim": "No licensing requirement specific to QR code obscuring is published at the time of writing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"QR code\" \"license\"; \"QR code obscuring\" licensing data access automatic actions. Opened Microsoft Learn's QR code obscuring in Microsoft Teams and Manage Teams licenses; neither gives a feature-specific license requirement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft has not published a licensing requirement specific to QR code obscuring as of December 2026.",
+      "claim": "The sources describe no new data access for this display protection.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams QR code obscuring license pricing add-on requirement. Opened QR code obscuring in Microsoft Teams and Manage Teams licenses; read licensing search results. No feature-specific licence requirement found.",
+      "quote": "Searched: \"QR code obscuring\" licensing data access automatic actions. Read QR code obscuring in Microsoft Teams and supplied MC1470410 in full; neither describes new data access.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "The external-domain blocking path is Teams admin center > Users > External access > Teams and Skype for Business users in external organizations > Block only specific external domains > Block external domains.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Viewing or scanning the obscured code requires the user's choice to reveal it rather than automatic revealing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-      "quote": "In the Teams admin center, go to **Users** > **External access**. Next to **Teams and Skype for Business users in external organizations**, choose **Block only specific external domains**. Select **Block external domains**.",
+      "source": "https://learn.microsoft.com/microsoftteams/qr-code-obscuring-teams-messages",
+      "quote": "Users must explicitly reveal the image before they can view or scan the QR code.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "MicrosoftTeams PowerShell supports Set-CsTenantFederationConfiguration -BlockedDomains <domain list> to set the organisation's blocked-domain list.",
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not describe the mechanism Teams uses to detect a QR code in an image.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-cstenantfederationconfiguration",
-      "quote": "[-BlockedDomains <List>]\nIf the AllowedDomains property has been set to AllowAllKnownDomains, then users will be allowed to communicate with users from any domain except domains that appear in the blocked domains list.",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"QR code obscuring\" \"detect\". Read QR code obscuring in Microsoft Teams in full; it describes blurring and revealing, not a detection algorithm. Other detection results concern HoloLens or scanner APIs, not this protection.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "controls[1].governs; Risk assessment; Governance guidance; Governance controls",
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The domain-blocking UI is Teams admin center > Users > External access > Teams and Skype for Business users in external organizations > Block only specific external domains > Block external domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "go to **Users** &gt; **External access**. ... Next to **Teams and Skype for Business users in external organizations**, choose **Block only specific external domains**. ... Select **Block external domains**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTenantFederationConfiguration -BlockedDomains <domain list> sets the organization's blocked-domain list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-cstenantfederationconfiguration",
+      "quote": "$list = New-Object Collections.Generic.List[String]\n$list.add(\"contoso.com\")\n$list.add(\"fabrikam.com\")\nSet-CsTenantFederationConfiguration -BlockedDomains $list",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].governs; controls[1].scope; Risk assessment; Governance controls",
       "type": "applicability",
-      "claim": "The organisation-level external-domain list governs which external organisations users can communicate with.",
+      "claim": "The organization-level external domain list controls which external organizations users can communicate with through Teams external access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
       "quote": "You can allow or block certain domains in order to define which organizations your organization trusts for external meetings and chat.",
@@ -454,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 42,
       "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "A user's custom external-access policy domain setting takes precedence over the organisation-level domain list.",
+      "type": "behaviour",
+      "claim": "An assigned custom external access policy's domain setting takes precedence over organization settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
       "quote": "**Custom policy assigned to user**: The value for **Allow or block external domains** setting in the custom policy takes precedence over organization settings.",
@@ -465,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 43,
       "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "A user with no custom external-access policy inherits the organisation settings.",
+      "type": "behaviour",
+      "claim": "Users without an assigned custom policy inherit the organization settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
       "quote": "**No custom policy assigned**: The user inherits the organization settings",
@@ -476,68 +498,46 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 44,
       "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Custom external-access policies can inherit the organisation's domain list or define different lists for assigned users.",
+      "type": "behaviour",
+      "claim": "Custom external access policies can inherit the organization's domain list or define different lists for specific users and groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
-      "quote": "Unlike organization settings that apply to everyone, these policies can either inherit the organization's domain list or define completely different domain lists for specific users and groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The external-domain list does not change the QR image display behaviour for an allowed external sender.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/qr-code-obscuring-teams-messages",
-      "quote": "When an external user sends a message that contains an image with a QR code, Teams blurs the image.\nThis experience is enabled by default, and there are no admin controls to enable or disable it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The Set-CsTeamsMessagingPolicy reference lists no QR code parameter as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams QR code obscuring PowerShell admin disable allowlist detection guests Set-CsTeamsMessagingPolicy. Opened the Set-CsTeamsMessagingPolicy reference and searched its full fetched text for QR, Qr and qr; no matches.",
+      "quote": "these policies can either inherit the organization's domain list or define completely different domain lists for specific users and groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft describes no new data access for this feature.",
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The external-domain list does not switch off QR code obscuring for messages from allowed external senders.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"QR code obscuring\" \"data\" \"automatic actions\". Read the complete QR code obscuring in Microsoft Teams page, the roadmap description and MC1470410; these describe image display, not new data access.",
+      "source": "https://learn.microsoft.com/microsoftteams/qr-code-obscuring-teams-messages",
+      "quote": "This experience is enabled by default, and there are no admin controls to enable or disable it. ... This experience applies to QR codes in Teams messages sent by external users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "No autonomous action beyond the described image protection is documented; revealing the image is the user's choice.",
+      "claim": "The Set-CsTeamsMessagingPolicy reference lists no QR code parameter at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"QR code obscuring\" \"data\" \"automatic actions\". Read QR code obscuring in Microsoft Teams and MC1470410: automatic blurring and user-selected reveal are described, with no autonomous follow-on action.",
+      "quote": "Searched: \"Teams\" \"QR code\" \"Set-CsTeamsMessagingPolicy\". Opened the cited Set-CsTeamsMessagingPolicy reference, read its full syntax and searched its text for QR, qr, obscur and blur; no QR code parameter appears.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Risk assessment: Security & identity; Open questions",
+      "where": "Open questions",
       "type": "absence",
-      "claim": "Microsoft does not describe the QR detection mechanism or the treatment of unrecognised QR images.",
+      "claim": "Learn documents no trusted-sender or trusted-domain allow list exempting QR images from obscuring.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com Teams QR code obscuring admin control PowerShell licensing detection guests; \"Teams\" \"QR code obscuring\" \"detection\" \"guests\" \"allow list\". Read the complete QR obscuring page; no detection mechanism is specified.",
+      "quote": "Searched: \"QR code obscuring\" admin controls allow list PowerShell; \"Teams\" \"QR code\" \"Set-CsTeamsMessagingPolicy\". Opened QR code obscuring in Microsoft Teams and Set-CsTeamsMessagingPolicy; neither documents a trusted-sender or domain exemption.",
       "severity": null,
       "fix": null
     },
@@ -545,10 +545,10 @@
       "n": 48,
       "where": "Open questions",
       "type": "absence",
-      "claim": "The QR obscuring page and MC1470410 do not define whether external users includes tenant guests.",
+      "claim": "The feature's Learn page and MC1470410 do not define whether external users includes guests in the recipient's tenant.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams\" \"QR code obscuring\" \"detection\" \"guests\" \"allow list\". Read the complete QR code obscuring in Microsoft Teams page and supplied MC1470410; neither defines external users or addresses tenant guests.",
+      "quote": "Searched: \"Teams\" \"QR code obscuring\" \"guests\". Read QR code obscuring in Microsoft Teams and supplied MC1470410 in full; both say external users or external senders without defining guest coverage.",
       "severity": null,
       "fix": null
     },
@@ -556,16 +556,38 @@
       "n": 49,
       "where": "Open questions",
       "type": "absence",
-      "claim": "Microsoft documents no QR obscuring administrator allow list for trusted senders or domains as of December 2026.",
+      "claim": "The Learn page does not say what happens to QR images Teams fails to recognize.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams QR code obscuring PowerShell admin disable allowlist detection guests Set-CsTeamsMessagingPolicy; \"Teams\" \"QR code obscuring\" \"detection\" \"guests\" \"allow list\". Opened the QR obscuring page and messaging-policy reference; no QR allow list found.",
+      "quote": "Searched: \"Teams\" \"QR code obscuring\" \"detect\". Read QR code obscuring in Microsoft Teams in full; it does not discuss unrecognized QR images or detection failures.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record lists no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Teams as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T02:38:23.689Z",
+    "at": "2026-12-31T06:27:44.311Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -667,6 +689,12 @@
     },
     {
       "date": "2026-12-15",
+      "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified",
       "version": 4,
       "model": "gpt-6.1-sol"

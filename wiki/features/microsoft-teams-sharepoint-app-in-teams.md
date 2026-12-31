@@ -108,15 +108,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-30"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 52
+  confirmed: 51
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -213,11 +215,11 @@ cost: Low. The SharePoint app in Teams comes with Enterprise, Frontline or Acade
 impact: High. The default opening behaviour for SharePoint page and news links changes for Teams mobile users who have access to the SharePoint app in Teams.
 -->
 
-<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Risk assessment: Change & support / behaviour: Frontline users with the tailored apps experience have the SharePoint app in Teams pinned first. | Found: Frontline users who see the tailored app experience have the SharePoint app in Teams pinned in the first position in the Teams left-side app bar on both mobile and desktop. | Fix: Add https://learn.microsoft.com/sharepoint/homesites/edit-sharepoint-app-in-teams to sources for the frontline pinning statement. | Source: https://learn.microsoft.com/sharepoint/homesites/edit-sharepoint-app-in-teams
-- [supported, minor] Scope: Roles; Governance controls / role: Teams administrator permissions are needed to manage pinning in the Teams admin center. | Found: A Teams Administrator or an admin with a higher role can manage these policies. | Fix: Replace the attribution to the setup page with 'Microsoft's app setup policy guidance requires a Teams Administrator or higher role to manage pinning policies.' Cite https://learn.microsoft.com/microsoftteams/teams-app-setup-policies in sources and use the same attribution in Governance controls. | Source: https://learn.microsoft.com/microsoftteams/teams-app-setup-policies
-- [supported, minor] Scope: Roles / role: SharePoint administrator permissions cover managing home sites and establishing app experiences. | Found: The SharePoint admin center admin will set up the initial experience, add audiences, designate owners who can edit and customize each SharePoint app in Teams experience | Fix: Replace the SharePoint role clause with 'SharePoint admin permissions are required to access the SharePoint admin center, where the initial home site and app experience are established.' Add https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-setup-overview to sources. | Source: https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-setup-overview
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's instruction to check or allow the app in Integrated apps has a corresponding control row. | Found: check the Integrated apps page in the Microsoft 365 admin center as well. The table gives Teams admin center app controls and a Teams mobility PowerShell policy, but no Integrated apps control row. | Fix: Remove 'If your organisation is not migrated to unified app management, check the Integrated apps page in the Microsoft 365 admin center as well.' from the first Before rollout bullet and remove the second bullet's final sentence. Keep the cross-centre prerequisite in Why it matters and the control notes.
+- [supported, minor] Scope: Roles; Governance controls: final sentence / role: Teams administrator permissions are needed to manage pinning policies in Teams admin center. | Found: A Teams Administrator or an admin with a higher role can manage these policies. | Fix: Replace the setup-page attribution in Scope and Governance controls with 'Microsoft's app setup policy guidance requires a Teams Administrator or higher role to manage pinning policies.' Add https://learn.microsoft.com/microsoftteams/teams-app-setup-policies to sources. | Source: https://learn.microsoft.com/microsoftteams/teams-app-setup-policies
+- [supported, minor] Scope: Roles / role: SharePoint administrator permissions cover establishing home sites and app experiences. | Found: You must have SharePoint admin permissions to access the SharePoint admin center where you create and establish a communication site as a SharePoint home site. | Fix: Replace the SharePoint role clause with 'SharePoint admin permissions are required to access the SharePoint admin center, where the initial home site and app experience are established.' Add https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-setup-overview to sources. | Source: https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-setup-overview
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's Integrated apps checks and configuration instructions have a corresponding control row. | Found: check the Integrated apps page in the Microsoft 365 admin center as well. ... allow the app in both Teams admin center and Integrated apps in Microsoft 365 admin center. The table gives Teams admin center controls and a mobility policy, but no Integrated apps row. | Fix: Remove 'If your organisation is not migrated to unified app management, check the Integrated apps page in the Microsoft 365 admin center as well.' from the first Before rollout bullet. Remove the second bullet's final sentence. Keep the cross-centre prerequisite in Why it matters and the control notes.
 -->
