@@ -112,15 +112,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -221,8 +223,8 @@ cost: Low. The roadmap item ties applying a brand kit to a Microsoft 365 Copilot
 impact: Medium. Android users who make posters, infographics or images in Copilot Chat see new choices, and the people your organisation names as brand managers gain a publishing role.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Indirect costs; Scope: Prerequisites for brand kits / behaviour: Microsoft's brand-kit prerequisites include creating an organisation assets library in SharePoint. | Found: Search excerpt: Before users can create and publish brand kits, complete the following prerequisites: ... Create an organization assets library to connect to Copilot. | Fix: Remove 'Microsoft's prerequisites include creating an organisation assets library in SharePoint.' from Cost and licensing and remove 'an organisation assets library,' from Scope's prerequisites bullet. Search returned older supporting excerpts, but the current page fetched twice no longer lists this prerequisite. Its separate library-connection section should not be presented as a general brand-kit requirement. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
+- [supported, minor] Cost and licensing: Indirect costs; Scope: Prerequisites for brand kits / behaviour: Microsoft's prerequisites for brand kits include creating an organisation assets library in SharePoint. | Found: Before users can create and publish brand kits, complete the following prerequisites: ... Create an organization assets library to connect to Copilot. | Fix: Remove 'Microsoft's prerequisites include creating an organisation assets library in SharePoint.' from Cost and licensing, and 'an organisation assets library,' from Scope's prerequisites bullet. Search excerpts support this wording, but two current fetches omit it from prerequisites and discuss library connection separately. The SharePoint page https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot also presents linking an existing library as an option, not a general requirement. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
 -->

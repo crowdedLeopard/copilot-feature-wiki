@@ -139,15 +139,17 @@ changes:
     note: "Corrected: the MCP prerequisites are now stated under Scope (the Dynamics 365 ERP Model Context Protocol server feature, on by default, and the Finance Agent (Sydney) client allowed in Allowed MCP clients) instead of being an open question."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 111 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-24"
+  status: "verified-with-gaps"
+  date: "2026-12-31"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 111
-  confirmed: 111
+  claims: 101
+  confirmed: 101
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -255,4 +257,11 @@ The two finance and operations rows are automated through the Data management pa
 risk: Low. Nothing changes until an administrator activates the agent and enables the feature. After opt-in, the agent can change ERP records within the user's permissions and asks for approval before each change.
 cost: Variable. The 10 December 2026 announcement says ERP MCP calls move to usage-based billing from 4 to 31 January 2027, at 0.1 Copilot Credits per call, including previously included premium-licence usage; confirm the embedded agent's transition treatment before rollout. Microsoft 365 content grounding also needs an eligible Microsoft 365 Copilot entitlement.
 impact: Medium. Finance and operations users who are given access notice a new Copilot switcher and pane; other Microsoft 365 users are not affected unless the agent is deployed to them.
+-->
+
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].api; Governance controls / command: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage can import a prepared Feature management package to enable the pane. | Found: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage | Fix: Append to controls[1].note: 'The request body uses packageUrl for the prepared Feature management data package and execute set to True to run the target step; the package sets Enabled to Yes.' These details are already stated in the prose below the table. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage
+- [supported, minor] controls[3].api; Governance controls / command: POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage can import a prepared security configuration package for pane access. | Found: Use the **ImportFromPackage** API to start an import from the data package you upload to the Blob storage associated with your implementation. | Fix: Append to controls[3].note: 'The request body uses packageUrl for the prepared security configuration data package and execute set to True to run the target step.' These details are already stated in the prose below the table. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage
 -->

@@ -49,6 +49,9 @@ sources:
   - title: "Manage site creation in SharePoint"
     url: "https://learn.microsoft.com/sharepoint/manage-site-creation"
     kind: "learn"
+  - title: "Data protection and auditing for Microsoft Copilot"
+    url: "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing"
+    kind: "learn"
   - title: "Whether users can create SharePoint sites, which Create sites with AI requires (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant"
     kind: "learn"
@@ -97,7 +100,7 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Cost management > Add spending policy > Agents and services > Advanced work in SharePoint"
+      path: "Copilot > Cost management > Add spending policy > Access scope > all users or specific security groups > Agents and services > Advanced work in SharePoint > Limits and alerts"
       docs: "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started"
     api:
       kind: "graph"
@@ -106,7 +109,7 @@ controls:
     note: "Request body sets serviceSettings, periodLimit and perUserLimit; the reference does not show the serviceId for SharePoint. Availability in GCC High not yet published."
 confidence: "medium"
 created: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-31"
 roadmapModified: "2026-12-11T00:03:07"
 changes:
   - date: "2026-12-11"
@@ -119,26 +122,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 99 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-31"
+    note: "Corrected the date the preview PowerShell controls stopped being honoured (November 1, 2026), completed the spending-policy path, noted the get-started page's preview label and removed an unsupported reporting step."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 96 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-31"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 99
-  confirmed: 97
-  unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "92efbc21f44ad4d170bfdaf1700cdf8f"
+  claims: 96
+  confirmed: 95
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 2
+  hash: "e46319e9c4255313d84cffe198817c55"
 ---
 
 ## What's changing
 
 Microsoft plans to bring AI in SharePoint to GCC High tenants. The roadmap item describes a multi-turn experience in which users describe what they want in natural language and move to working solutions, covering site, page, list and library creation, configuration and consumption.
 
-The roadmap item links to no documentation. The matching Microsoft Learn documentation is for Copilot in SharePoint, which "brings agentic capabilities into SharePoint so teams can ask questions, run workflows, and create sites, pages, interactive reports, and Office files from their SharePoint content by using natural language". This briefing reads the item against those pages; Microsoft has not said which Copilot in SharePoint capabilities the GCC High release includes. Worldwide, the [Create sites with AI](https://learn.microsoft.com/sharepoint/create-sites-with-ai) page (still marked preview) describes Copilot proposing a plan of pages, lists and libraries, creating nothing until the user selects **Confirm**, then building the site with sample data in up to 15 minutes.
+The roadmap item links to no documentation. The matching Microsoft Learn documentation is for Copilot in SharePoint, which "brings agentic capabilities into SharePoint so teams can ask questions, run workflows, and create sites, pages, interactive reports, and Office files from their SharePoint content by using natural language". The get-started page still labels Copilot in SharePoint as public preview and says general availability begins rolling out on September 30, 2026. This briefing reads the item against those pages; Microsoft has not said which Copilot in SharePoint capabilities the GCC High release includes. Worldwide, the [Create sites with AI](https://learn.microsoft.com/sharepoint/create-sites-with-ai) page (still marked preview) describes Copilot proposing a plan of pages, lists and libraries, creating nothing until the user selects **Confirm**, then building the site with sample data in up to 15 minutes.
 
 The roadmap item is **In development**, release phase General Availability, on the web, for GCC High, with a target of **February CY2027**. Microsoft lists the same feature under roadmap item 583086 for GCC, targeted January CY2027. Two Learn pages say Copilot in SharePoint is not yet in GCC High: the Microsoft Copilot service description marks it "Not currently available" for GCCH, and the get-started page says GCC High doesn't currently support it.
 
@@ -211,7 +218,6 @@ Microsoft has not stated what happens on arrival in GCC High. Worldwide, the Lea
 
 ### After rollout
 
-- Run `Start-SPORestrictedContentDiscoverabilityReport` to list restricted sites and confirm the list still matches the sites under review.
 - Review new sites built with AI for leftover sample documents and list items.
 - Remove Restricted Content Discovery from sites once their permissions review is complete.
 
@@ -226,11 +232,11 @@ Microsoft has not stated what happens on arrival in GCC High. Worldwide, the Lea
 <tr><td data-label="Control"><strong>Whether Copilot in SharePoint and AI actions appear on a site, and whether its content is discoverable by Copilot</strong><br><small>Site</small><br><small class="controls__note">Needs a Copilot licence and SharePoint Advanced Management; listed for Microsoft Copilot (GCC-H). Affects discoverability, not permissions.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Sites › Active sites › site › Settings › Restrict content from Microsoft Copilot <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSite -Identity &lt;site-url&gt; -RestrictContentOrgWideSearch $true</code> <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which agent opens from the global header, and whether site visitors see the Copilot button</strong><br><small>Site</small><br><small class="controls__note">Site-owner panel. Owners can also enable advanced document processing for the site.</small></td><td data-label="Admin UI"><strong>SharePoint site (site owner)</strong><br>Settings › Site AI <a href="https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether users can create SharePoint sites, which Create sites with AI requires</strong><br><small>Tenant</small><br><small class="controls__note">SharePoint Administrator or above. Does not stop users creating teams or Microsoft 365 groups, each of which comes with a team site.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › Site creation › Control site creation from tools <a href="https://learn.microsoft.com/sharepoint/manage-site-creation" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -SelfServiceSiteCreationDisabled $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Who may use advanced work in SharePoint, and its Copilot Credit limits</strong><br><small>User</small><br><small class="controls__note">Request body sets serviceSettings, periodLimit and perUserLimit; the reference does not show the serviceId for SharePoint. Availability in GCC High not yet published.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management › Add spending policy › Agents and services › Advanced work in SharePoint <a href="https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/costManagement/spendingPolicies</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who may use advanced work in SharePoint, and its Copilot Credit limits</strong><br><small>User</small><br><small class="controls__note">Request body sets serviceSettings, periodLimit and perUserLimit; the reference does not show the serviceId for SharePoint. Availability in GCC High not yet published.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management › Add spending policy › Access scope › all users or specific security groups › Agents and services › Advanced work in SharePoint › Limits and alerts <a href="https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/costManagement/spendingPolicies</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no tenant-wide on or off setting for Copilot in SharePoint after the preview PowerShell controls retire (December 2026); the get-started page names Site AI settings and Restricted Content Discovery as the way to manage availability. Site AI settings are a site-owner panel, so a central administrator cannot assume they have been set.
+Microsoft Learn documents no replacement tenant-wide on or off setting for Copilot in SharePoint after November 1, 2026, when existing preview PowerShell settings ceased to be honoured; the get-started page names Site AI settings and Restricted Content Discovery as the way to manage availability. Site AI settings are a site-owner panel, so a central administrator cannot assume they have been set.
 
 Restricted Content Discovery is a SharePoint administrator control by default. `Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true` lets site administrators manage it for their own sites, and they must then give a justification for each change. Enabling, disabling and justifications are recorded in Microsoft Purview audit.
 
@@ -253,10 +259,7 @@ impact: Medium. Copilot-licensed SharePoint users in GCC High tenants notice it,
 <!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: paragraph after table / date: The paragraph after the controls table dates retirement of the preview PowerShell controls to December 2026. | Found: Existing PowerShell settings remain in effect until **November 1, 2026**. - After November 1, 2026, manage availability by using Site AI settings and Restricted Content Discovery. | Fix: Replace the first sentence after the table with: 'Microsoft Learn documents no replacement tenant-wide on or off setting for Copilot in SharePoint after November 1, 2026, when existing preview PowerShell settings ceased to be honored; the get-started page names Site AI settings and Restricted Content Discovery as the way to manage availability.' | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
+- [unsupported, blocker] Governance guidance: At rollout, first bullet / applicability: Restricted sites should show neither the Copilot button nor site creation from prompts. | Found: Searched: "Restricted Content Discovery" "create sites" "AI". Read restricted-content-discovery, get-started and create-sites-with-ai. They document hiding site Copilot/AI actions and Create pages with AI, not hiding new-site creation from prompts. | Fix: Replace the first At rollout bullet with: 'Test with a Copilot-licensed pilot user whether the Copilot button and site creation from prompts appear. On sites with Restricted Content Discovery, verify that Copilot in SharePoint and AI actions do not appear.' See https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started and https://learn.microsoft.com/sharepoint/create-sites-with-ai.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: matching Learn documentation / behaviour: Copilot in SharePoint supports natural-language questions about SharePoint content. | Found: teams can ask questions ... from their SharePoint content by using natural language. ... Copilot in SharePoint is currently in public preview. General availability begins rolling out on September 30, 2026. | Fix: After introducing the matching Learn documentation, add: 'The get-started page still labels Copilot in SharePoint as public preview and says general availability begins rolling out on September 30, 2026.' The current preview qualification names only Create sites with AI. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Copilot respects users' existing SharePoint permissions rather than granting broader content access. | Found: Copilot respects existing SharePoint and OneDrive permissions. If content is already overshared, Copilot can surface it to anyone who has access. | Fix: Add https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing to sources for the existing-permissions statement. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
-- [supported, minor] controls[4].ui; Governance controls table; Cost and licensing: Spend controls / admin-path: The advanced-work spending-policy path is Microsoft 365 admin center > Copilot > Cost management > Add spending policy > Agents and services > Advanced work in SharePoint. | Found: Under **Access scope**, choose whether the policy applies to all users or to specific security groups. ... Under **Agents and services**, select **Advanced work in SharePoint**. ... Set **Limits and alerts** for the policy | Fix: Complete the path as 'Copilot > Cost management > Add spending policy > Access scope > all users or specific security groups > Agents and services > Advanced work in SharePoint > Limits and alerts'. The printed steps are correct but omit audience selection and stop before the limits control. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The reporting instruction in the governance checklist has a corresponding controls-table row. | Found: Checklist: 'Run `Start-SPORestrictedContentDiscoverabilityReport` to list restricted sites'. The five rows cover the tenant switch, site restriction, Site AI, site creation and advanced-work spending; none covers reporting. | Fix: Remove the After rollout bullet beginning 'Run `Start-SPORestrictedContentDiscoverabilityReport`' so the checklist agrees with the existing controls table. Do not add a control row.
+- [supported, minor] What's changing; Scope / record: Roadmap item 583086 covers the same AI in SharePoint feature for GCC. | Found: "id": 583086, "title": "Microsoft Copilot (Microsoft 365): AI in SharePoint", "clouds": ["GCC"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=583086 to sources for the GCC comparison.
 -->

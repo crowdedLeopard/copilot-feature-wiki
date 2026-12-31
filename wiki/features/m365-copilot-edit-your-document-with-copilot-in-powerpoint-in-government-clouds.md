@@ -102,10 +102,12 @@ changes:
     note: "Corrected the brand kit prerequisites: the governance page lists mail-enabled security groups for brand managers and users, not an organisation assets library; cited the licence options page for government plans."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -205,8 +207,9 @@ cost: Medium. Microsoft documents Microsoft Copilot as an add-on licence in DoD 
 impact: Medium. Licensed Copilot users in DoD tenants who build or revise decks will notice it; users without the add-on licence will not.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: One prompt can request changes across multiple slides, including deck-wide branded formatting. | Found: Complex reasoning and audience adaptation: "Update slides 4-6 for a UK audience." ... Ask it to reformat your presentation to match the branded template style, applying consistent colors, fonts, and layouts throughout | Fix: Add the source 'Edit with Copilot in PowerPoint' at https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 for the sentence about a single prompt changing multiple slides. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
+- [supported, minor] Risk assessment: Data exposure / behaviour: Copilot uses the context and content of the open presentation when editing it. | Found: It understands document context, can perform multi-step tasks, and generates or edits content directly within PowerPoint | Fix: Cite 'Edit with Copilot in PowerPoint' at https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 for the sentence about reading and rewriting the open deck. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: A single prompt can request changes across multiple slides, including deck-wide branded formatting. | Found: Complex reasoning and audience adaptation: "Update slides 4-6 for a UK audience." ... Ask it to reformat your presentation to match the branded template style, applying consistent colors, fonts, and layouts throughout | Fix: Cite 'Edit with Copilot in PowerPoint' at https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 for the sentence about one prompt changing multiple slides. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
 -->

@@ -125,15 +125,17 @@ changes:
     note: "Removed the organization assets library from the brand kit prerequisites in Scope and Before rollout; the brand kit governance page lists only the two mail-enabled security groups."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-31"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 78
+  claims: 72
+  confirmed: 71
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -241,10 +243,10 @@ cost: Medium. The service description says a Microsoft 365 Copilot licence is re
 impact: Medium. Licensed Copilot users in GCC High who build or revise decks will notice it; users without the licence will not, and Microsoft has not stated what happens on arrival.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: After rollout / admin-path: Licences can be removed through Billing > Licenses > product > Unassign licenses. | Found: Select a product. Select the check boxes of the users or groups for whom you want to unassign licenses. Select Unassign licenses. | Fix: Replace the removal path with 'Billing > Licenses > product > users or groups > Unassign licenses', making the target selection explicit as documented at https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
-- [supported, minor] controls[1].note; Governance guidance; Governance controls; rationale: risk / applicability: Turning off content-analyzing connected experiences removes Copilot features in Excel, OneNote, Outlook, PowerPoint and Word on Windows, Mac, iOS and Android. | Found: If you turn off connected experiences that analyze your content ... Microsoft Copilot features won't be available ... Excel ... OneNote ... Outlook ... PowerPoint ... Word. This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add 'when running the most current version of these apps' to controls[1].note and the corresponding Governance controls sentence, preserving the qualification at https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist's instruction to create the two mail-enabled security groups has no corresponding group-management row in the controls table. | Found: Before rollout: 'Create the two mail-enabled security groups the brand kit page lists, if brand kits are wanted.' The five table rows cover licence assignment, connected experiences, an editing-only switch and the two brand kit policies, not group creation. | Fix: Remove 'Create the two mail-enabled security groups the brand kit page lists, if brand kits are wanted.' from Before rollout. Keep the supported group prerequisites in Scope; do not add a control row as part of this correction.
+- [supported, minor] controls[1].note; Governance guidance: Before rollout; Governance controls; rationale: risk / applicability: Disabling content-analyzing connected experiences removes Copilot features in Excel, OneNote, Outlook, PowerPoint and Word on Windows, Mac, iOS and Android. | Found: If you turn off connected experiences that analyze your content ... Microsoft Copilot features won't be available ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add 'when running the most current version of these apps' to controls[1].note and the corresponding Governance controls sentence, as qualified at https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
+- [supported, minor] Governance guidance: After rollout / admin-path: Licences can be unassigned through Billing > Licenses > product > Unassign licenses. | Found: Select a product. Select the check boxes of the users or groups for whom you want to unassign licenses. Select Unassign licenses. | Fix: Replace the removal path with 'Billing > Licenses > product > users or groups > Unassign licenses', including the target selection documented at https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The instruction to create two mail-enabled security groups has no corresponding group-management control row. | Found: Before rollout: 'Create the two mail-enabled security groups the brand kit page lists, if brand kits are wanted.' The controls table covers licensing, connected experiences, an editing-only switch and brand-kit policies, not group creation. | Fix: Remove 'Create the two mail-enabled security groups the brand kit page lists, if brand kits are wanted.' from Before rollout. Retain the supported group prerequisites in Scope; do not add a control row for this correction.
 -->

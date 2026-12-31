@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "unknown"
+defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "included"
@@ -106,19 +106,23 @@ changes:
     note: "Corrected after the independent check: the delegation setting's rollout default is now Not stated, since the cmdlet reference gives no default; removed the Defender-tab checklist steps that had no control row."
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-31"
+    note: "Corrected after the independent check: the delegation setting is disabled by default (cmdlet reference, Example 17), so the default state is now admin opt-in and the risk rationale says so."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-31"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 1
-  attempts: 3
-  hash: "0f23b2b73b31d7d86146a5309da72ab7"
+  contradicted: 0
+  attempts: 0
+  hash: "135cc191f68a9dd2426cd1b8637a6f7d"
 ---
 
 ## What's changing
@@ -133,7 +137,7 @@ The roadmap item is marked Launched, General Availability, with a target of Febr
 
 This lets delegated security operations staff manage shared Teams block lists in the Defender portal, where they already block email senders. That shortens the time from spotting a malicious tenant to stopping its chats and calls. It also lets a Security Operator change shared organisation-level Teams block lists without the Teams owners being involved.
 
-Microsoft has not stated the delegation setting's rollout default. The decision for Teams and security owners is whether to turn delegation on, and who signs off a block on a domain the business works with.
+Delegation is disabled by default; a Teams administrator must enable it. The decision for Teams and security owners is whether to turn delegation on, and who signs off a block on a domain the business works with.
 
 ## Risk assessment
 
@@ -210,13 +214,7 @@ The Exchange Online cmdlet `New-TenantAllowBlockListItems` lists FileHash, Sende
 - Will Microsoft add a Teams list type to `New-TenantAllowBlockListItems`, so Defender-side entries can be scripted from Exchange Online PowerShell? Watch the cmdlet reference.
 
 <!-- rationale
-risk: Low. This control governs existing Teams block lists; its rollout default is not stated, so this assessment assumes today's behaviour continues.
+risk: Low. This control governs existing Teams block lists, and delegation is disabled by default.
 cost: Low. The roadmap and the Teams page tie it to Defender for Office 365 Plan 1 or Plan 2, while the Defender page says all organisations with Teams and cloud mailboxes; the known cost is admin time.
 impact: Low. Teams and security administrators see the change; users notice only when an organisation they work with is blocked.
--->
-
-<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState; Why it matters; rationale: risk / default: The delegation default is unknown because Microsoft has not stated it. | Found: Example 17 shows how you let your security operations team edit the blocked domains and blocked users lists from Defender for Office 365 (default value is Disabled). | Fix: Set defaultState to admin-opt-in. Replace "Microsoft has not stated the delegation setting's rollout default" with "Delegation is disabled by default; a Teams administrator must enable it." Replace the risk rationale with "Low. This control governs existing Teams block lists, and delegation is disabled by default." Example 17 of https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration explicitly states the default; the parameter-properties table's None does not establish an unpublished tenant default. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration
 -->

@@ -113,15 +113,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 84
+  claims: 92
+  confirmed: 91
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -218,8 +220,9 @@ cost: Low. Microsoft says synced connector indexing costs nothing extra for tena
 impact: Low. Only administrators are involved until a connection is deployed; after that, support staff and others granted access see Zendesk tickets in Copilot and search results.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist asks readers to choose indexed properties, but the controls table has no Manage properties row. | Found: Checklist: "Agree with the support team's data owner whether ticket data may enter the Microsoft 365 index and which properties may be indexed." Controls table: creation, access permissions, identity mapping and staged rollout; no Manage properties row. | Fix: Replace the first Before rollout bullet with: "Agree with the support team's data owner whether ticket data may enter the Microsoft 365 index."
+- [supported, minor] summary; What's changing; Governance controls / behaviour: This is a prebuilt Microsoft connector deployed through the Microsoft 365 admin center. | Found: Microsoft-built connectors gallery | Zendesk Ticket (preview) | Microsoft | Enables integration with Zendesk's customer service ticketing system. | Zendesk Ticket connector | | Fix: Append to the final paragraph of What's changing: "Microsoft's Microsoft-built connectors gallery still labels Zendesk Ticket as preview, although the roadmap record marks the item Launched." Add https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft to sources. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's instruction to decide which properties may be indexed has a corresponding control row. | Found: Checklist: "Agree with the support team's data owner whether ticket data may enter the Microsoft 365 index and which properties may be indexed." The table covers connection creation, access permissions, identity mapping and staged rollout, but not Manage properties. | Fix: Replace the first Before rollout bullet with: "Agree with the support team's data owner whether ticket data may enter the Microsoft 365 index."
 -->
