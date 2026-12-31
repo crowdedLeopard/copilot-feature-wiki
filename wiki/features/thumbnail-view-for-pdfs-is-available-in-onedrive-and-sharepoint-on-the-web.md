@@ -77,15 +77,17 @@ changes:
     note: "Corrected the Targeted release retirement dates (January 2027 for commercial clouds, February 2027 for government clouds) in Scope and the controls note, and reworded the Autonomy & actions risk bullet."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -187,8 +189,8 @@ cost: Low. Users need a licence that includes SharePoint or OneDrive; no licence
 impact: Low. People who read PDFs in OneDrive or SharePoint on the web gain a panel they choose to open; the roadmap describes no change to existing viewer behaviour.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Government admins reach selected-user Targeted release via Settings > Org settings > Organization profile > Release preferences > Targeted release for selected users. | Found: To enable Targeted release for some people in your organization, select Targeted release for selected users, then select Save. 6. Choose Select users to add users one at a time, or Upload users to add them in bulk. | Fix: Extend controls[1].ui.path and its table rendering to 'Settings > Org settings > Organization profile > Release preferences > Targeted release for selected users > Select users'. The cited page continues from enabling selected-user release to choosing the users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Government admins reach selected-user Targeted release through Settings > Org settings > Organization profile > Release preferences > Targeted release for selected users in the Microsoft 365 admin center. | Found: To enable Targeted release for some people in your organization, select Targeted release for selected users, then select Save. 6. Choose Select users to add users one at a time, or Upload users to add them in bulk. | Fix: Extend controls[1].ui.path and the rendered table path to 'Settings > Org settings > Organization profile > Release preferences > Targeted release for selected users > Select users'. The cited page continues to Select users to choose who receives updates early. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365
 -->

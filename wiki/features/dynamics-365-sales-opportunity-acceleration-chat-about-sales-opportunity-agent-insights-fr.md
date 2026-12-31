@@ -59,7 +59,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-sales-copilot/access-settings"
     kind: "learn"
 videos: []
-related: ["m365-copilot-discover-and-act-on-recommended-lead-and-opportunity-actions-in-sales-agent","dynamics-365-sales-an-agentic-home-for-all-sales-ai","m365-copilot-enable-semantic-model-in-sales-agent","m365-copilot-use-dataverse-business-skills-in-sales-agent"]
+related: ["dynamics-365-sales-an-agentic-home-for-all-sales-ai","m365-copilot-enable-semantic-model-in-sales-agent","m365-copilot-use-dataverse-business-skills-in-sales-agent"]
 controls:
   - governs: "Which users and apps can use Sales agent, including in Microsoft 365 Copilot"
     scope: "tenant"
@@ -79,7 +79,7 @@ controls:
     note: "For built-in Dynamics 365 roles, System Administrator or System Customizer includes Sales agent administration privileges. Turning it off keeps Sales agent visible but removes Sales data from answers."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-12-26"
+updated: "2026-12-31"
 roadmapModified: "2026-10-16T19:09:24"
 changes:
   - date: "2026-11-21"
@@ -116,19 +116,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-31"
+    note: "Corrected after the independent check: Dynamics 365 Sales agent capabilities are now described as consuming Copilot Credits, not billed in Copilot Studio messages, in Cost and licensing and the cost rationale."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-31"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 87
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "bfa7b4fd32c506ab7cf6bc99d9a1dff6"
+  contradicted: 0
+  attempts: 0
+  hash: "894c4a17cd8286bd08e025a70bd1a636"
 ---
 
 ## What's changing
@@ -166,7 +170,7 @@ The roadmap describes this capability as enabled by admins/makers/marketers for 
 
 **Licence.** Sales agent needs one of two options, per Learn: a Microsoft 365 Copilot licence and access to Dynamics 365 Sales or Salesforce (CRM data plus Microsoft 365 Graph grounding), or Dynamics 365 Sales Enterprise or Premium access without a Microsoft 365 Copilot licence (CRM data only). A Microsoft 365 Copilot licence is required for Sales agent to access Graph-grounded data such as Outlook emails and Teams meetings. The Sales agent FAQ still says a Microsoft 365 Copilot licence is required, whereas the use and setup pages list the CRM-only Enterprise or Premium option.
 
-**Meter.** Sales Opportunity Agent uses the capacity assigned to the tenant, as prepaid capacity or pay-as-you-go. Its consumption scales with the number of opportunities in scope and how often insights are refreshed, and Learn says narrowing the opportunity scope and the refresh frequency in the agent configuration settings manages usage. Dynamics 365 Sales bills these agent capabilities in Copilot Studio messages and says that when quota is depleted, the AI capability is unavailable until more capacity is added. A rate for questions about research in Sales agent chat is not yet published.
+**Meter.** Sales Opportunity Agent uses the capacity assigned to the tenant, as prepaid capacity or pay-as-you-go. Its consumption scales with the number of opportunities in scope and how often insights are refreshed, and Learn says narrowing the opportunity scope and the refresh frequency in the agent configuration settings manages usage. Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits, and Learn says that when quota is depleted, the AI capability is unavailable until more capacity is added. A rate for questions about research in Sales agent chat is not yet published.
 
 **Indirect cost.** For Dynamics 365, Sales agent uses Dataverse search, and Learn says enabling it can increase storage usage because indexes are created for searchable tables.
 
@@ -217,12 +221,6 @@ Microsoft Learn documents no API for either access setting at the time of writin
 
 <!-- rationale
 risk: Low. The questions are asked in Sales agent, which Learn says surfaces only information the user has permission to access, and the related research tool is documented as read-only.
-cost: Variable. Sales Opportunity Agent uses prepaid or pay-as-you-go tenant capacity billed in Copilot Studio messages; a rate specific to asking about research in Sales agent chat is not yet published.
+cost: Variable. Sales Opportunity Agent uses prepaid or pay-as-you-go tenant capacity billed in Copilot Credits; a rate specific to asking about research in Sales agent chat is not yet published.
 impact: Medium. Sellers who use Sales agent in Microsoft 365 Copilot notice it; admins are affected only through access settings, licensing and agent capacity.
--->
-
-<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Meter; rationale: cost / cost: Dynamics 365 Sales bills these agent capabilities in Copilot Studio messages. | Found: Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits for AI interactions and tasks, such as retrieving information and responding to prompts. Each feature has its own consumption rate, so one interaction can consume multiple credits. | Fix: In Cost and licensing, replace 'Dynamics 365 Sales bills these agent capabilities in Copilot Studio messages' with 'Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits'. In the cost rationale, replace 'billed in Copilot Studio messages' with 'billed in Copilot Credits'. Keep the variable cost rating. Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
 -->

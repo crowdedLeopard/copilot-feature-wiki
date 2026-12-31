@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "consumption"
-  notes: "The setup page lists a Copilot Studio licence as a prerequisite, and the agent draws on tenant capacity, prepaid or pay-as-you-go. A rate or licence specific to multiple agents is not yet published."
+  notes: "The setup page lists a Copilot Studio licence as a prerequisite, and the agent uses Copilot Studio capacity, prepaid or pay-as-you-go. Dynamics 365 Sales agents and other services using the environment's capacity can consume the same Copilot Credit capacity. A rate or licence specific to multiple agents is not yet published."
 audiences: ["power-platform-admin","service-owner","finops","change-adoption"]
 tags: ["dynamics-365","agents","autonomous-agents","copilot-studio","usage-based-billing","power-platform-admin-center","sales-qualification-agent"]
 sources:
@@ -52,7 +52,7 @@ sources:
   - title: "Monitor leads handled by the Sales Qualification Agent"
     url: "https://learn.microsoft.com/dynamics365/sales/monitor-leads-by-sales-qualification-agent"
     kind: "learn"
-  - title: "Manage consumption-based billing"
+  - title: "Manage consumption-based billing for agent capabilities"
     url: "https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing"
     kind: "learn"
   - title: "Import an agent into a target environment"
@@ -102,7 +102,7 @@ controls:
     note: "Page describes the dashboard for the Sales Qualification Agent; it does not describe a cross-agent view."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-12-19"
+updated: "2026-12-31"
 roadmapModified: "2026-10-23T22:46:11"
 changes:
   - date: "2026-11-19"
@@ -139,19 +139,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 106 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2026-12-31"
+    note: "Correction: billing now follows the Sales billing page: Copilot Credits as the unit, Copilot Credit packs, billing configured on the hosting Power Platform environment, Azure budgets as alerts only, and capacity shared by services using the environment's capacity."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 109 statements confirmed"
+version: 7
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-31"
-  version: 6
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 106
-  confirmed: 101
+  claims: 109
+  confirmed: 109
   unconfirmed: 0
-  contradicted: 5
-  attempts: 1
-  hash: "4f31136affe30e647087536a237ea938"
+  contradicted: 0
+  attempts: 0
+  hash: "1bae5874174fb541888987b1648debb4"
 ---
 
 ## What's changing
@@ -168,7 +172,7 @@ The roadmap record gives the status as Launched, with a preview date of August C
 
 Multi-agent turns lead qualification from one rule set into several. The administrator becomes responsible for how leads are split between agents, what each agent is allowed to say, and which capacity pays for the work. The routing decision matters most: the roadmap says a fallback agent takes leads that match nothing else, and Learn warns that a segment overlapping seller work-assignment segments sends leads to sellers instead of the agent, so the segments need to be designed together with sales leadership rather than agent by agent.
 
-If nobody acts, no source says existing single-agent set-ups change. Learn documents an administrator creating and starting an agent, so the exposure comes from the decision to add agents, not from the feature arriving. Because every agent draws on the same tenant capacity, spend and the risk of outreach errors grow with the number of agents started.
+If nobody acts, no source says existing single-agent set-ups change. Learn documents an administrator creating and starting an agent, so the exposure comes from the decision to add agents, not from the feature arriving. Dynamics 365 Sales agents and other services using the environment's capacity can consume the same Copilot Credit capacity, so spend and the risk of outreach errors grow with the number of agents started.
 
 ## Risk assessment
 
@@ -191,15 +195,15 @@ If nobody acts, no source says existing single-agent set-ups change. Learn docum
 
 - The manage page says that once an agent is configured and started it cannot be deleted; deletion goes through Microsoft Support. Plan agent names and segments before starting them.
 - Edits to an agent apply to new leads; leads already processed on earlier settings are not reprocessed, so a routing change does not fix leads already handled.
-- The billing page says Copilot Studio capacity on the Power Platform environment is consumed by Dynamics 365 Sales environments and other Microsoft services on the tenant, so a heavy agent can use capacity others need.
+- The billing page says Dynamics 365 Sales agents and other services using the environment's capacity can consume the same Copilot Credit capacity, so a heavy agent can use capacity others need.
 
 ## Cost and licensing
 
-**Licence.** The setup page lists "You have a Copilot Studio license" among the Sales Qualification Agent prerequisites and links to Copilot Studio licensing. The overview says the agent uses the capacity assigned to your tenant to process leads and generate insights.
+**Licence.** The setup page lists "You have a Copilot Studio license" among the Sales Qualification Agent prerequisites and links to Copilot Studio licensing. The overview says the agent uses Copilot Studio capacity to process leads and generate insights; allocate Copilot Credits to the environment or configure pay-as-you-go billing.
 
-**Meter.** The billing page says selected Copilot and agent capabilities in Dynamics 365 Sales use consumption-based billing, charging per use, with Microsoft Copilot Studio messages as the billing unit. The Sales billing page calls the units messages; [Copilot Studio licensing](https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing) calls the common currency Copilot Credits. You can use prepaid capacity (Copilot Studio message packs) or pay-as-you-go. Both models need the Dynamics 365 Sales environment linked to a Power Platform environment, and prepaid capacity is consumed first. The page points to the Power Platform Licensing Guide for billing and rates.
+**Meter.** Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits for AI interactions and tasks. Each feature has its own consumption rate, so one interaction can consume multiple credits. You can use prepaid capacity (Copilot Credit packs) or pay-as-you-go. Configure billing for the Power Platform environment that hosts your Dynamics 365 Sales apps; prepaid capacity is consumed first. The page points to the Power Platform Licensing Guide for billing and rates.
 
-**Limits.** For depleted quota, the page says the AI capability is unavailable until more capacity is added, and that Dynamics 365 Sales sends in-app notifications when quota is low or depleted. For pay-as-you-go, it points to Microsoft Cost Management in the Azure portal to view usage and adjust spending limits (budgets).
+**Limits.** For depleted quota, the page says the AI capability is unavailable until more capacity is added, and that Dynamics 365 Sales sends in-app notifications when quota is low or depleted. For pay-as-you-go, use Microsoft Cost Management in the Azure portal to view billed usage. Azure budgets provide spending alerts; increasing a budget does not allocate Copilot Credits.
 
 **Indirect costs.** Research and engage mode also needs a shared mailbox and server-side synchronisation between Dynamics 365 Sales and Exchange, plus admin time for each agent's profile, selection criteria, email instructions, handoff criteria and assignment rules.
 
@@ -262,16 +266,4 @@ Learn documents no setting that is specific to multi-agent routing, such as the 
 risk: Medium. In Research and engage mode an agent emails leads on its own, and several agents multiply that; Learn documents an admin creating and starting each agent, so nothing runs until someone sets it up.
 cost: Variable. The agent uses Copilot Studio capacity, prepaid or pay-as-you-go; a rate or licence specific to running several agents is not yet published.
 impact: Medium. Sales teams, sellers and supervisors using the agents see leads routed, handed over and reassigned; users outside sales qualification do not.
--->
-
-<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] licensing.notes; Why it matters; Risk assessment: Change & support; Cost and licensing: Licence / cost: The overview and billing pages describe the agents as drawing on the same tenant-wide capacity shared with Dynamics 365 Sales environments and other Microsoft services on the tenant. | Found: Dynamics 365 Sales agents and other services that use the environment's capacity can consume Copilot Credit capacity. | Fix: Qualify the shared-capacity statements in licensing.notes, Why it matters and Change & support as: 'Dynamics 365 Sales agents and other services using the environment's capacity can consume the same Copilot Credit capacity.' Replace the overview attribution in Licence with: 'The overview says the agent uses Copilot Studio capacity to process leads and generate insights; allocate Copilot Credits to the environment or configure pay-as-you-go billing.' Sources: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing and https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
-- [contradicted, blocker] Cost and licensing: Meter / cost: The Sales billing page says Microsoft Copilot Studio messages are the billing unit and still calls the units messages. | Found: Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits for AI interactions and tasks | Fix: Replace the first two sentences under Meter with: 'Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits for AI interactions and tasks. Each feature has its own consumption rate, so one interaction can consume multiple credits.' Keep the Sales billing source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
-- [contradicted, blocker] Cost and licensing: Meter / licensing: The current prepaid capacity offering is described as Copilot Studio message packs. | Found: With prepaid capacity, you purchase Copilot Credit packs and allocate credits to your environment. | Fix: Change 'prepaid capacity (Copilot Studio message packs)' to 'prepaid capacity (Copilot Credit packs)' under Meter, following https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
-- [contradicted, blocker] Cost and licensing: Meter / cost: Both billing models require linking the Dynamics 365 Sales environment to a Power Platform environment. | Found: Configure billing for the Power Platform environment that hosts your Dynamics 365 Sales apps. | Fix: Replace 'Both models need the Dynamics 365 Sales environment linked to a Power Platform environment' with 'Configure billing for the Power Platform environment that hosts your Dynamics 365 Sales apps', as stated at https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. Retain the separate statement that prepaid capacity is consumed first. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
-- [contradicted, blocker] Cost and licensing: Limits / cost: Azure budgets are spending limits that the billing page tells administrators to adjust. | Found: Azure budgets provide spending alerts; increasing a budget doesn't allocate Copilot Credits. Review your billing plan and any configured agent consumption limits if usage is blocked. | Fix: Replace the pay-as-you-go sentence under Limits with: 'For pay-as-you-go, use Microsoft Cost Management in the Azure portal to view billed usage. Azure budgets provide spending alerts; increasing a budget does not allocate Copilot Credits.' Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: row 2 / admin-path: Stop agent is reached through Sales Hub > Change area > App Settings > General settings > Dynamics 365 AI hub > Agent manager > Create and manage agent > agent > Stop agent. | Found: Go to the agent settings page. ... On the agent settings page, select Stop agent. | Fix: Keep the path: its entry is confirmed at https://learn.microsoft.com/dynamics365/sales/open-sales-qualification-agent-settings. Add to row 2's note: 'The Open the Sales Qualification Agent settings page calls the entry Create and manage agent; the common prerequisites page calls it Create and manage agents.' The differing label is at https://learn.microsoft.com/dynamics365/sales/prerequisites-for-all-agents. | Source: https://learn.microsoft.com/dynamics365/sales/manage-sales-qualification-agent
 -->

@@ -115,15 +115,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 6
 verification:
-  status: "verified"
-  date: "2026-12-23"
+  status: "verified-with-gaps"
+  date: "2026-12-31"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -229,4 +231,10 @@ A user's personal choice overrides both rows unless the maker has set **Display 
 risk: Low. The change adjusts layout density and touches no data; the documented default value is Comfortable, so the exposure is confusion or support questions, not data.
 cost: Low. The Learn page and the roadmap item name no licence or meter for display density, so the only known cost is admin and maker time to choose a default and tell users. Additional licensing specific to display density is not yet published.
 impact: Low. The documented default is Comfortable, so most users see a difference only if an environment or app default is changed or they pick Cozy or Compact themselves in Personal settings.
+-->
+
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The licensing FAQ says every user running a model-driven app needs Power Apps premium use rights. | Found: Every user who runs a model-driven app needs a license that provides Power Apps premium use rights. | Fix: Keep the FAQ requirement, but append: "Microsoft's sharing guide separately says users assigned the Environment Maker security role don't require licences to use model-driven apps; that statement conflicts with the licensing FAQ." Cite https://learn.microsoft.com/power-apps/maker/model-driven-apps/share-model-driven-app, whose licensing section states: "Users who have the Environment Maker security role assigned don't require licenses to use model-driven apps." | Source: https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq
 -->

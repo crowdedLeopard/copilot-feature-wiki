@@ -75,15 +75,17 @@ changes:
     note: "Corrected: the spending policy's Advanced work in SharePoint selection is now stated to cover multistep AI workflows, replacing the caveat that coverage was unconfirmed; rollout wording notes the page's public preview label."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-23"
+  date: "2026-12-31"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0

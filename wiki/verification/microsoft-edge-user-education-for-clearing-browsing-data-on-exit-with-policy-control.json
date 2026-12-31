@@ -2,105 +2,31 @@
   "slug": "microsoft-edge-user-education-for-clearing-browsing-data-on-exit-with-policy-control",
   "roadmapId": 583416,
   "title": "Microsoft Edge: warnings and notices for users when clear browsing data on exit is required, with a policy to turn them off",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-31",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
-  "notes": [
-    "claim 49: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-31",
-    "reasons": [
-      "10 blocking findings (claims 13, 14, 15, 36, 43, 44, 45, 46, 47, 48)"
-    ]
-  },
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 49,
-    "confirmed": 38,
-    "unconfirmed": 1,
-    "contradicted": 10,
-    "blocker": 10,
+    "claims": 51,
+    "confirmed": 51,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "Hold: Microsoft now documents the new policy, including its Group Policy setting, registry value and enabled-by-default messages, but the briefing reports these as unpublished. The documentation also answers the version, platform and password-notice questions, and contradicts the statement that exempting passwords does not affect the messages.",
+  "summary": "The briefing passes: the roadmap facts, documented default, policy paths and registry settings are supported. Microsoft Learn confirms the message exceptions and password-policy interactions; independent searches found no published licensing or meter for this feature.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
-      "type": "record",
-      "claim": "This roadmap change concerns Microsoft Edge.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Edge\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "What's changing; summary",
-      "type": "record",
-      "claim": "The roadmap describes a warning when Edge closes where an organisation requires clearing browsing data on exit.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Microsoft Edge shows a warning when the browser closes, a notice in the password save and update bubble, and a banner on the Passwords settings page when an organization requires clear browsing data on exit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing; summary; Governance guidance",
-      "type": "record",
-      "claim": "The roadmap describes a notice in the password save and update bubble.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "a notice in the password save and update bubble",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing; summary; Governance guidance",
-      "type": "record",
-      "claim": "The roadmap describes a banner on the Passwords settings page.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "a banner on the Passwords settings page",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; controls[0].governs; Risk assessment; Governance guidance",
-      "type": "record",
-      "claim": "Administrators can turn the messages on or off with ClearBrowsingDataOnExitEducationEnabled.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Administrators can turn these messages on or off with the new ClearBrowsingDataOnExitEducationEnabled policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The education policy does not change what ClearBrowsingDataOnExit deletes.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This policy does not change what ClearBrowsingDataOnExit deletes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "front matter: status; What's changing; Scope; Governance controls",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
@@ -110,10 +36,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: targetDate; What's changing; Scope",
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope; Governance controls",
       "type": "record",
-      "claim": "The roadmap target is January CY2027.",
+      "claim": "The roadmap target is January CY2027, not a committed release date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -121,40 +47,7 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
+      "n": 3,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap gives no preview date.",
@@ -165,54 +58,208 @@
       "fix": null
     },
     {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products; title; summary",
+      "type": "record",
+      "claim": "This roadmap change concerns Microsoft Edge.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Edge\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: created",
+      "type": "record",
+      "claim": "The item dates from 23 December 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"created\": \"2026-12-23T00:15:15\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-12-23T00:15:15.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-23T00:15:15\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Why it matters; Scope",
+      "type": "record",
+      "claim": "Microsoft plans a browser-close warning when an organisation requires clearing browsing data on exit.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge shows a warning when the browser closes, a notice in the password save and update bubble, and a banner on the Passwords settings page when an organization requires clear browsing data on exit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "The planned messages include a notice in the password save and update bubble.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "a notice in the password save and update bubble",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The planned messages include a banner on the Passwords settings page.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "a banner on the Passwords settings page",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 13,
-      "where": "What's changing; controls[0].note; Governance controls; Governance guidance: At rollout",
-      "type": "absence",
-      "claim": "Microsoft Learn has no page describing ClearBrowsingDataOnExitEducationEnabled in December 2026.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
-      "quote": "The following table lists the new policies for Microsoft Edge version 161.\nClearBrowsingDataOnExitEducationEnabled | Show user education about clearing browsing data when Microsoft Edge closes",
-      "severity": "blocker",
-      "fix": "Replace the statements that the page has not appeared with 'Microsoft Learn documents ClearBrowsingDataOnExitEducationEnabled for Edge 161 and later; the roadmap still lists In development with a January CY2027 target.' Add https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled to sources. Replace the At rollout instruction to wait for the page with 'Read the documented default and supported versions before deciding whether to configure ClearBrowsingDataOnExitEducationEnabled.'"
+      "where": "title; What's changing; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "Administrators can turn the messages on or off with the new ClearBrowsingDataOnExitEducationEnabled policy.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Administrators can turn these messages on or off with the new ClearBrowsingDataOnExitEducationEnabled policy.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 14,
-      "where": "controls[0].ui; controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "Neither a Group Policy setting nor registry automation is documented for the education policy.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
-      "quote": "GP name: Show user education about clearing browsing data when Microsoft Edge closes\nGP path (Mandatory): Administrative Templates/Microsoft Edge\nValue name: ClearBrowsingDataOnExitEducationEnabled\nValue type: REG_DWORD",
-      "severity": "blocker",
-      "fix": "Populate the existing controls[0] row: ui.surface 'Group Policy (Administrative Templates)', ui.path 'Administrative Templates > Microsoft Edge > Show user education about clearing browsing data when Microsoft Edge closes'; api.kind 'other', api.call 'Registry value ClearBrowsingDataOnExitEducationEnabled (REG_DWORD) under SOFTWARE\\Policies\\Microsoft\\Edge'. Set both docs URLs to https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled. Replace its note with 'Enabled or unconfigured shows messages when ClearBrowsingDataOnExit requires deletion; Disabled suppresses them.' Update the rendered row and remove the prose claiming these surfaces are undocumented."
+      "where": "What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The new education policy changes messages, not what ClearBrowsingDataOnExit deletes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This policy does not change what ClearBrowsingDataOnExit deletes.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: defaultState; What's changing; Why it matters; Scope; Open questions",
+      "where": "front matter: defaultState; What's changing; Why it matters; Scope; controls[0].note; rationale: impact",
       "type": "default",
-      "claim": "Microsoft has not stated whether messages appear when the education policy is unconfigured.",
-      "status": "contradicted",
+      "claim": "The messages default to on for eligible users when ClearBrowsingDataOnExit requires deletion and the education policy is unconfigured.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
       "quote": "If you enable or don't configure this policy, these messages are shown when the ClearBrowsingDataOnExit policy requires data to be deleted.",
-      "severity": "blocker",
-      "fix": "Set defaultState to 'on'. Replace the claims that Microsoft has not stated the default with 'When ClearBrowsingDataOnExit requires deletion, messages are shown if ClearBrowsingDataOnExitEducationEnabled is enabled or unconfigured; disabling it suppresses them.' Remove the first Open questions bullet, which is now answered. Cite https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled."
+      "severity": null,
+      "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing: roadmap default statement",
-      "type": "record",
-      "claim": "The roadmap record itself does not say what happens when the new policy is unconfigured.",
+      "where": "What's changing; Why it matters; Scope; controls[0].note; Risk assessment; rationale: impact",
+      "type": "behaviour",
+      "claim": "Enabling the education policy shows the messages when ClearBrowsingDataOnExit requires deletion, subject to the stated exceptions.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Administrators can turn these messages on or off with the new ClearBrowsingDataOnExitEducationEnabled policy. This policy does not change what ClearBrowsingDataOnExit deletes.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
+      "quote": "If you enable or don't configure this policy, these messages are shown when the ClearBrowsingDataOnExit policy requires data to be deleted.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing; controls[1].governs",
+      "where": "What's changing; Why it matters; Scope; controls[0].note",
       "type": "behaviour",
-      "claim": "The ClearBrowsingDataOnExit reference says enabling the policy deletes all browsing data whenever Edge closes.",
+      "claim": "Disabling the education policy suppresses the messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
+      "quote": "If you disable this policy, these messages aren't shown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope: New policy; Governance controls; change note",
+      "type": "availability",
+      "claim": "Learn documents the new policy on Windows from Edge 161.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
+      "quote": "Supported versions\n- Windows: ≥ 161",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope: New policy; Governance controls; change note",
+      "type": "availability",
+      "claim": "Learn documents the new policy on macOS from Edge 161.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
+      "quote": "macOS: ≥ 161",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Scope: New policy",
+      "type": "availability",
+      "claim": "The new policy is not supported on Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
+      "quote": "Android: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Scope: New policy",
+      "type": "availability",
+      "claim": "The new policy is not supported on iOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
+      "quote": "iOS: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Why it matters; controls[1].governs; Risk assessment",
+      "type": "behaviour",
+      "claim": "Enabling ClearBrowsingDataOnExit deletes all browsing data whenever Edge closes, subject to the exemption policies described on the page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
       "quote": "If you enable this policy, all browsing data is deleted each time Microsoft Edge closes.",
@@ -220,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Browsing data includes information entered in forms.",
@@ -231,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing",
+      "n": 24,
+      "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "Browsing data includes passwords.",
+      "claim": "Saved passwords are among the browsing data subject to deletion on exit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
       "quote": "Browsing data includes information entered in forms, passwords, and even the websites visited.",
@@ -242,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 25,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Browsing data includes websites visited.",
+      "claim": "Browsing data includes the websites visited.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
       "quote": "Browsing data includes information entered in forms, passwords, and even the websites visited.",
@@ -253,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Why it matters; Risk assessment; controls[2].governs",
+      "n": 26,
+      "where": "What's changing; Why it matters; Risk assessment; controls[2].governs; Governance guidance",
       "type": "behaviour",
-      "claim": "Enabling PasswordDeleteOnBrowserCloseEnabled exempts Edge Password Manager passwords from deletion on close.",
+      "claim": "Enabling PasswordDeleteOnBrowserCloseEnabled exempts passwords saved with Edge Password Manager from deletion when the browser closes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passworddeleteonbrowsercloseenabled",
       "quote": "When this policy is enabled, the passwords saved with Edge Password Manager are exempted from deletion when the browser closes.",
@@ -264,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 27,
       "where": "controls[2].note; Governance controls",
       "type": "applicability",
-      "claim": "PasswordDeleteOnBrowserCloseEnabled is only effective when ClearBrowsingDataOnExit is enabled.",
+      "claim": "PasswordDeleteOnBrowserCloseEnabled is effective only when ClearBrowsingDataOnExit is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passworddeleteonbrowsercloseenabled",
       "quote": "This policy is only effective when the ClearBrowsingDataOnExit policy is enabled.",
@@ -275,87 +322,65 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Why it matters; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "In organisations enforcing clear-on-exit without exempting passwords, saved passwords are subject to deletion when Edge closes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
-      "quote": "If you enable this policy, all browsing data is deleted each time Microsoft Edge closes.\nTo exclude passwords from being deleted on exit, configure the PasswordDeleteOnBrowserCloseEnabled policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "behaviour",
-      "claim": "The change concerns showing messages, rather than taking new autonomous actions or changing data deletion.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Administrators can turn these messages on or off with the new ClearBrowsingDataOnExitEducationEnabled policy. This policy does not change what ClearBrowsingDataOnExit deletes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Clear browsing data when Microsoft Edge closes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
-      "quote": "GP name: Clear browsing data when Microsoft Edge closes\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "ClearBrowsingDataOnExit is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: ClearBrowsingDataOnExit\nValue type: REG_DWORD",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[1].note; Scope",
-      "type": "applicability",
-      "claim": "ClearBrowsingDataOnExit applies per profile.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
-      "quote": "Per Profile: Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 28,
-      "where": "controls[1].note; Scope",
+      "where": "controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "ClearBrowsingDataOnExit requires a browser restart to take effect.",
+      "claim": "Configuring PasswordDeleteOnBrowserCloseEnabled to keep passwords suppresses the password-bubble notice and Passwords settings banner.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
-      "quote": "Dynamic Policy Refresh: No - Requires browser restart",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
+      "quote": "The notice in the password bubble and on the Passwords settings page is only shown when saved passwords are deleted, so it isn't shown if you configure the PasswordDeleteOnBrowserCloseEnabled policy to keep passwords.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[1].note",
-      "type": "command",
-      "claim": "The macOS preference key for the existing deletion policy is ClearBrowsingDataOnExit.",
+      "where": "Risk assessment: Change & support; rationale: impact",
+      "type": "behaviour",
+      "claim": "The education messages are never shown in Microsoft Edge kiosk mode.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
-      "quote": "Mac information and settings\nPreference Key name: ClearBrowsingDataOnExit",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
+      "quote": "These messages are never shown in Microsoft Edge kiosk mode.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
+      "where": "Risk assessment: Change & support; rationale: impact",
+      "type": "behaviour",
+      "claim": "Profiles deleted when the browser closes do not show the exit warning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
+      "quote": "The warning when the browser closes isn't shown for profiles that are deleted when the browser closes, such as when the ForceEphemeralProfiles policy is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support; rationale: impact",
+      "type": "behaviour",
+      "claim": "Users can stop the exit warning from appearing again by selecting Don't show again.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
+      "quote": "Users can stop the warning when the browser closes from appearing again by selecting \"Don't show again\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support; rationale: impact",
+      "type": "behaviour",
+      "claim": "Password-bubble and Passwords-page notices appear only when saved passwords are deleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
+      "quote": "The notice in the password bubble and on the Passwords settings page is only shown when saved passwords are deleted",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Scope: Existing policy",
       "type": "availability",
-      "claim": "ClearBrowsingDataOnExit is supported on Windows from version 78.",
+      "claim": "ClearBrowsingDataOnExit supports Windows from version 78.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
       "quote": "Windows: ≥ 78",
@@ -363,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 34,
       "where": "Scope: Existing policy",
       "type": "availability",
-      "claim": "ClearBrowsingDataOnExit is supported on macOS from version 78.",
+      "claim": "ClearBrowsingDataOnExit supports macOS from version 78.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
       "quote": "macOS: ≥ 78",
@@ -374,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 35,
       "where": "Scope: Existing policy",
       "type": "availability",
       "claim": "ClearBrowsingDataOnExit is not supported on Android.",
@@ -385,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 36,
       "where": "Scope: Existing policy",
       "type": "availability",
       "claim": "ClearBrowsingDataOnExit is not supported on iOS.",
@@ -396,43 +421,109 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 37,
+      "where": "Scope: Existing policy; controls[1].note",
+      "type": "applicability",
+      "claim": "ClearBrowsingDataOnExit applies per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
+      "quote": "Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: Existing policy; controls[1].note",
+      "type": "behaviour",
+      "claim": "Changes to ClearBrowsingDataOnExit require a browser restart.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
+      "quote": "Dynamic Policy Refresh: No - Requires browser restart",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The macOS preference key is ClearBrowsingDataOnExit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
+      "quote": "Mac information and settings\n- Preference Key name: ClearBrowsingDataOnExit",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The education control is at Group Policy (Administrative Templates) > Administrative Templates > Microsoft Edge > Show user education about clearing browsing data when Microsoft Edge closes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
+      "quote": "Group Policy (ADMX) info\n- GP unique name: ClearBrowsingDataOnExitEducationEnabled\n- GP name: Show user education about clearing browsing data when Microsoft Edge closes\n- GP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "The registry control is the ClearBrowsingDataOnExitEducationEnabled REG_DWORD value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\n- Path (Recommended): N/A\n- Value name: ClearBrowsingDataOnExitEducationEnabled\n- Value type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The deletion control is at Group Policy (Administrative Templates) > Administrative Templates > Microsoft Edge > Clear browsing data when Microsoft Edge closes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
+      "quote": "Group Policy (ADMX) info\n- GP unique name: ClearBrowsingDataOnExit\n- GP name: Clear browsing data when Microsoft Edge closes\n- GP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "The registry control is the ClearBrowsingDataOnExit REG_DWORD value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\n- Path (Recommended): SOFTWARE\\Policies\\Microsoft\\Edge\\Recommended\n- Value name: ClearBrowsingDataOnExit\n- Value type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
       "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "The password-exemption Group Policy setting is under Administrative Templates > Microsoft Edge > Password manager and protection, with the printed Prevent passwords label.",
+      "claim": "The password exemption is at Group Policy (Administrative Templates) > Administrative Templates > Microsoft Edge > Password manager and protection > Prevent passwords from being deleted if any Edge settings is enabled to delete browsing data when Microsoft Edge closes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passworddeleteonbrowsercloseenabled",
-      "quote": "GP name: Prevent passwords from being deleted if any Edge settings is enabled to delete browsing data when Microsoft Edge closes\nGP path (Mandatory): Administrative Templates/Microsoft Edge/Password manager and protection",
+      "quote": "GP name: Prevent passwords from being deleted if any Edge settings is enabled to delete browsing data when Microsoft Edge closes\n- GP path (Mandatory): Administrative Templates/Microsoft Edge/Password manager and protection",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 45,
       "where": "controls[2].api",
       "type": "command",
-      "claim": "PasswordDeleteOnBrowserCloseEnabled is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "claim": "The registry control is the PasswordDeleteOnBrowserCloseEnabled REG_DWORD value under SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/passworddeleteonbrowsercloseenabled",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: PasswordDeleteOnBrowserCloseEnabled\nValue type: REG_DWORD",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\n- Path (Recommended): SOFTWARE\\Policies\\Microsoft\\Edge\\Recommended\n- Value name: PasswordDeleteOnBrowserCloseEnabled\n- Value type: REG_DWORD",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[2].note; Governance controls: the two existing policies govern deletion, not messages",
-      "type": "applicability",
-      "claim": "PasswordDeleteOnBrowserCloseEnabled does not control the messages.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
-      "quote": "The notice in the password bubble and on the Passwords settings page is only shown when saved passwords are deleted, so it isn't shown if you configure the PasswordDeleteOnBrowserCloseEnabled policy to keep passwords.",
-      "severity": "blocker",
-      "fix": "Replace 'Does not control the messages' and the blanket prose claim that the existing policies do not govern messages with 'Keeping passwords through PasswordDeleteOnBrowserCloseEnabled also suppresses the password-bubble notice and Passwords page banner.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled and update the rendered note."
-    },
-    {
-      "n": 37,
-      "where": "Governance controls: closing paragraph",
+      "n": 46,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Enabled ClearBrowsingDataOnExit takes precedence over DefaultCookiesSetting.",
+      "claim": "When enabled, ClearBrowsingDataOnExit takes precedence over DefaultCookiesSetting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexit",
       "quote": "Note that if you enable this policy, it takes precedence over how you configured DefaultCookiesSetting",
@@ -440,8 +531,8 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Governance controls: closing paragraph",
+      "n": 47,
+      "where": "Governance controls",
       "type": "behaviour",
       "claim": "SaveCookiesOnExit can exclude cookies from deletion on exit.",
       "status": "supported",
@@ -451,141 +542,69 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 48,
       "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not published a licensing requirement for this education policy.",
+      "claim": "Licensing for this feature is not yet published, so the model is unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: ClearBrowsingDataOnExitEducationEnabled license price; Microsoft Edge browser group policies licensing requirements subscription free. Read the education policy, Edge policy reference and Microsoft Edge for Business; no licence requirement for this policy was stated.",
+      "quote": "Searched: Microsoft Edge for Business browser group policy licensing cost license required; \"Microsoft Edge\" \"licensing\" \"Group Policy\". Opened Microsoft Edge for Business, Microsoft Edge - Policies and all three cited policy references; no entitlement for this feature was stated.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap record names no licence.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Administrators can turn these messages on or off with the new ClearBrowsingDataOnExitEducationEnabled policy. This policy does not change what ClearBrowsingDataOnExit deletes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "The cited Microsoft Edge for Business page names no licence for Edge policies.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge browser group policies licensing requirements subscription free. Opened Microsoft Edge for Business in full; it describes enterprise controls and MAM prerequisites but states no licence requirement for Edge policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No meter is documented for this feature at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge clear browsing data exit education policy licensing price meter; ClearBrowsingDataOnExitEducationEnabled license price. Opened the education policy, Edge policy reference and Edge for Business; no meter for this feature was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Scope: New policy; Open questions: Edge version",
-      "type": "absence",
-      "claim": "Microsoft has not published the Edge version adding ClearBrowsingDataOnExitEducationEnabled.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
-      "quote": "Supported versions\nWindows: ≥ 161\nmacOS: ≥ 161",
-      "severity": "blocker",
-      "fix": "Replace the version-unknown statement with 'ClearBrowsingDataOnExitEducationEnabled is supported on Windows and macOS from Edge version 161.' Remove the answered version question. Cite https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled."
-    },
-    {
-      "n": 44,
-      "where": "Scope: New policy; Open questions: macOS",
-      "type": "absence",
-      "claim": "Microsoft has not published the new policy's supported platforms or whether it applies on macOS.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
-      "quote": "Windows: ≥ 161\nmacOS: ≥ 161\nAndroid: Not supported\niOS: Not supported",
-      "severity": "blocker",
-      "fix": "Replace the platform-unknown statement with 'The new policy supports Windows and macOS from Edge 161; Android and iOS are not supported.' Remove the answered macOS question. Cite https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled."
-    },
-    {
-      "n": 45,
-      "where": "Open questions: password notices",
-      "type": "absence",
-      "claim": "Whether password notices still appear when passwords are exempted from deletion remains undocumented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
-      "quote": "The notice in the password bubble and on the Passwords settings page is only shown when saved passwords are deleted, so it isn't shown if you configure the PasswordDeleteOnBrowserCloseEnabled policy to keep passwords.",
-      "severity": "blocker",
-      "fix": "Remove this answered Open questions bullet. The correction to controls[2].note states the documented answer: keeping passwords suppresses the password-bubble notice and Passwords page banner."
-    },
-    {
-      "n": 46,
-      "where": "Open questions: per-profile applicability",
-      "type": "absence",
-      "claim": "Whether the education policy applies per profile remains undocumented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
-      "quote": "Per Profile: Yes",
-      "severity": "blocker",
-      "fix": "Remove 'Does the policy apply per profile' from the final Open questions bullet: the policy reference explicitly says 'Per Profile: Yes'."
-    },
-    {
-      "n": 47,
-      "where": "Open questions: recommended policy",
-      "type": "absence",
-      "claim": "Whether the education policy can be recommended so users can override it remains undocumented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
-      "quote": "Can be mandatory: Yes\nCan be recommended: No",
-      "severity": "blocker",
-      "fix": "Remove the rest of the final Open questions bullet: Microsoft states that the policy cannot be recommended. This does not mean users cannot dismiss the exit warning; that is separately documented."
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment: Change & support; rationale: impact",
-      "type": "behaviour",
-      "claim": "Users in organisations enforcing clear-on-exit will see an exit warning and password notices without exceptions.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
-      "quote": "These messages are never shown in Microsoft Edge kiosk mode. The warning when the browser closes isn't shown for profiles that are deleted when the browser closes, such as when the ForceEphemeralProfiles policy is enabled.",
-      "severity": "blocker",
-      "fix": "Replace the unqualified user-visibility sentences in Change & support and the impact rationale with 'Eligible users see messages when ClearBrowsingDataOnExit requires deletion and the education policy is enabled or unconfigured. Kiosk mode shows none; ephemeral profiles do not show the exit warning, which users can also dismiss with Don't show again. Password notices appear only when saved passwords are deleted.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled."
     },
     {
       "n": 49,
-      "where": "rationale: impact",
-      "type": "behaviour",
-      "claim": "All other tenants see nothing from the change.",
-      "status": "unsupported",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The Microsoft Edge for Business page names no licence for Edge policies.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: ClearBrowsingDataOnExitEducationEnabled messages ClearBrowsingDataOnExit disabled unconfigured organizations affected. Read the roadmap, education policy and deletion policy; they describe the required-deletion case, not every other tenant configuration.",
-      "severity": "minor",
-      "fix": "Replace 'other tenants see nothing' with 'the roadmap does not describe other tenants as affected', matching the narrower statement in Why it matters."
+      "quote": "Searched: Microsoft Edge for Business browser group policy licensing cost license required. Opened the full Microsoft Edge for Business article, including prerequisites and FAQ; it names no licence for Edge policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The roadmap item names no licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read the complete supplied roadmap record, including description and descriptionHtml, for licence or entitlement requirements; none is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is documented for this feature as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge ClearBrowsingDataOnExitEducationEnabled licensing license price meter Edge policies; \"ClearBrowsingDataOnExitEducationEnabled\" \"price\" \"license\". Opened its policy reference, the two related policy references and Microsoft Edge for Business; no feature meter was stated.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-31T01:46:42.927Z",
+    "at": "2026-12-31T02:57:31.112Z",
     "summary": {
-      "links": 5,
+      "links": 6,
       "unreachable": 0,
-      "uiPaths": 2,
+      "uiPaths": 3,
       "uiPathsWithMissingWords": 0,
-      "apiCalls": 2,
+      "apiCalls": 3,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=583416",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
         "ok": true,
         "status": 200
       },
@@ -611,6 +630,28 @@
       }
     ],
     "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Edge shows the clear-on-exit warning, password bubble notice and Passwords page banner",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Show user education about clearing browsing data when Microsoft Edge closes"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Edge shows the clear-on-exit warning, password bubble notice and Passwords page banner",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/clearbrowsingdataonexiteducationenabled",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
       {
         "index": 1,
         "side": "ui",
@@ -669,6 +710,12 @@
     {
       "date": "2026-12-30",
       "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-31",
+      "status": "held",
       "version": 1,
       "model": "gpt-6.1-sol"
     }

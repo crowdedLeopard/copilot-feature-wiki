@@ -3856,3 +3856,12 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-31 lint: 1970 briefings ok, 0 errors (0 quarantined), 32 warnings, 2341 notes; 2083 checked, 0 awaiting correction, 18 held
 - 2026-12-31 index: 1949 briefings, 21 archived, 113 concepts indexed
 - 2026-12-31 digest: 2026-w53 written (102 updated briefings)
+- 2026-12-31 message-center: 775 posts read (federated credential (GitHub Actions OIDC)), 519 in scope and published, 0 new, 0 changed, 233 outside the topics, 23 withheld by the tenant screen (12 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 5 guid); 807 in the ledger, 26 with an act-by date ahead (4s)
+- 2026-12-31 ingest: 2426 roadmap items fetched, 1870 in scope, 0 new, 0 changed, 14 queued for compile (copilot-studio 4, power-platform 2, governance 2, m365-copilot 5, modern-work 1; 0 review due; 0 refresh after a Message Center post), 268 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 0 archived, 95 briefed item(s) missing from the feed (1s)
+- 2026-12-31 source watch: 800 of 4652 Microsoft pages cited by 2062 live pages re-read in 164s (770 read earlier today), 1 read for the first time, 0 changed, 3082 not reached (SOURCE_WATCH_LIMIT)
+- 2026-12-31 compile: 6 briefings written, 0 rejected by schema, 0 not reached, 6 attempted (copilot, claude-opus-5.5, 538 AI credits)
+- 2026-12-31 verify: 30 checked (14 verified, 14 verified with gaps, 2 held, 0 not reached, 2 live page(s) held on re-check (check-expired 2; blockers: consistency 1)) on copilot gpt-6.1-sol; 14 page(s) held in total
+- 2026-12-31 spend: 1,866 AI credits this run (538 writing, 1,328 checking); 3,424 of 15,000 today over 2 runs; next run starts when this one finishes
+- 2026-12-31 lint: 1974 briefings ok, 0 errors (0 quarantined), 28 warnings, 2314 notes; 2087 checked, 0 awaiting correction, 14 held
+- 2026-12-31 index: 1953 briefings, 21 archived, 113 concepts indexed
+- 2026-12-31 digest: 2026-w53 written (108 updated briefings)

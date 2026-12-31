@@ -61,15 +61,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 33 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
-  confirmed: 32
+  claims: 41
+  confirmed: 40
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -160,8 +162,8 @@ cost: Low. The feature is part of the Outlook mobile app, which commercial users
 impact: Medium. Everyone who writes email in Outlook for iOS or Android sees the updated toolbar; administrators and desktop-only users see nothing.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: A medium impact rating fits a toolbar update that reaches users as a change to default behaviour. | Found: impact: "medium" impact: Medium. Everyone who writes email in Outlook for iOS or Android sees the updated toolbar; administrators and desktop-only users see nothing. | Fix: Set impact to "high", matching the standard's definition for a change to default behaviour. Replace the impact rationale with: "High. The updated toolbar reaches people composing email in Outlook for iOS or Android without an administrator enabling it."
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: Medium impact fits an updated toolbar that reaches people composing email in Outlook mobile without administrator enablement. | Found: impact: "medium"; "Everyone who writes email in Outlook for iOS or Android sees the updated toolbar". The standard defines high impact as "most users, or a change to default behaviour". | Fix: Set impact to "high". Replace the impact rationale with: "High. The updated toolbar reaches people composing email in Outlook for iOS or Android without an administrator enabling it."
 -->

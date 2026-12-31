@@ -88,7 +88,7 @@ controls:
     note: "Sales agent Home requires recommended actions enabled for Sales Qualification Agent, Sales Opportunity Agent, or both in the connected Dynamics 365 environment. The request body sets msdyn_isrecommendedactionagentenabled."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-12-04"
+updated: "2026-12-31"
 roadmapModified: "2026-11-13T19:37:39"
 changes:
   - date: "2026-11-16"
@@ -127,19 +127,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-31"
+    note: "Corrected after the independent check: the billing unit is now given as Copilot Credits, as the Dynamics 365 Sales billing guide states, and the claim that two pages use different units is removed."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-31"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "84d1d861e4acb3e314d0f3f1559422c5"
+  contradicted: 0
+  attempts: 0
+  hash: "572fadd9581fa32ed7efef5d007a3a18"
 ---
 
 ## What's changing
@@ -156,7 +160,7 @@ Microsoft Learn documents recommended actions on the Home tab of Sales agent, co
 
 For Dynamics 365 Sales users whose connected environment already has recommended actions enabled for a supported source agent, Home requires no separate sign-up, so the first notice may be a seller asking why Sales agent is now ranking their leads. Enabling Sales agent alone does not enable recommended actions, and Salesforce-connected users do not see Home. Service owners need to know who sees it, what it can trigger and what it consumes.
 
-The larger gap is spend. The Recommended Actions overview links to Sales agent Home and meters actions evaluated and prioritised by its engine. The billing guide calls its units Copilot Studio messages, while the custom-agent guide calls them Copilot credits. Finance and capacity owners should check which capacity is charged now rather than find out from a bill or a depleted quota.
+The larger gap is spend. The Recommended Actions overview links to Sales agent Home and meters actions evaluated and prioritised by its engine. The billing guide specifies Copilot Credits, with prepaid capacity or pay-as-you-go billing.
 
 ## Risk assessment
 
@@ -185,7 +189,7 @@ Sales agent in Microsoft 365 Copilot has two licensing options on its setup page
 
 Another page says access to either Dynamics 365 Sales Enterprise or Dynamics 365 Sales Premium can make a user eligible for Sales agent and automatic distribution, and that additional Microsoft 365 licences or entitlements might be required for Microsoft 365-grounded features.
 
-For the meter, the Dynamics 365 Sales recommended actions overview says the system "charges for recommended actions based on the number of actions the prioritization engine processes", and lists Sales Opportunity Agent and Sales Qualification Agent as charged. The Recommended Actions overview includes the Sales agent home page and states that each action evaluated and prioritised by the engine counts toward usage. The billing page says these capabilities use Microsoft Copilot Studio messages, with prepaid capacity or pay-as-you-go, and that when quota is depleted "the AI capability is unavailable until more capacity is added". The Dynamics 365 Sales page on connecting a custom agent to Recommended Actions instead says "Recommended Actions uses Copilot credits", so the two pages use different terms. A rate per action for recommended actions is not yet published.
+For the meter, the Dynamics 365 Sales recommended actions overview says the system "charges for recommended actions based on the number of actions the prioritization engine processes", and lists Sales Opportunity Agent and Sales Qualification Agent as charged. The Recommended Actions overview includes the Sales agent home page and states that each action evaluated and prioritised by the engine counts toward usage. The billing page says these capabilities use Copilot Credits, with prepaid capacity or pay-as-you-go, and that when quota is depleted "the AI capability is unavailable until more capacity is added". A rate per action for recommended actions is not yet published.
 
 ## Scope
 
@@ -234,19 +238,11 @@ The Dynamics 365 toggle is documented for the Recommended Actions agent in Dynam
 
 ## Open questions
 
-- Will Microsoft publish a rate per action for recommended actions processed for Sales agent Home, and will the billing pages settle on Copilot Studio messages or Copilot credits as the unit? Watch the Dynamics 365 billing pages.
+- Will Microsoft publish a rate per action for recommended actions processed for Sales agent Home? Watch the Dynamics 365 billing pages.
 - Will suggested CRM updates, which Learn says are not on Home in this release, be added later, and will they need a seller's confirmation? Watch the Work with recommended actions in Sales agent page.
 
 <!-- rationale
 risk: Medium. The roadmap item says recommended actions will be on by default, and sellers act on CRM leads and opportunities, but the documented Sales agent access settings and CRM privileges still apply. Recommended actions for Home depend on the source agents' Recommended Actions toggles in the connected Dynamics 365 environment.
-cost: Variable. The underlying Recommended Actions engine charges for each action it evaluates and prioritises, and its overview includes the Sales agent home page. The Dynamics 365 billing guide calls the units Copilot Studio messages; the custom-agent guide calls them Copilot credits.
+cost: Variable. The underlying Recommended Actions engine charges for each action it evaluates and prioritises, and its overview includes the Sales agent home page. The Dynamics 365 billing guide specifies Copilot Credits, with prepaid capacity or pay-as-you-go billing.
 impact: Medium. Dynamics 365 Sales sellers see Home with no separate sign-up where recommended actions are already enabled for a supported source agent; enabling Sales agent alone does not enable them, and Salesforce-connected users do not see Home.
--->
-
-<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Cost and licensing; Open questions; rationale: cost / cost: The Dynamics 365 billing guide calls the billing units Copilot Studio messages, unlike the custom-agent guide's Copilot credits terminology. | Found: Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits for AI interactions and tasks, such as retrieving information and responding to prompts. | Fix: In Why it matters, replace the sentences about different units and checking which capacity is charged with 'The billing guide specifies Copilot Credits, with prepaid capacity or pay-as-you-go billing.' In Cost and licensing, replace 'Microsoft Copilot Studio messages' with 'Copilot Credits' and remove the sentence claiming the two pages use different terms. In Open questions, remove 'and will the billing pages settle on Copilot Studio messages or Copilot credits as the unit'. In rationale: cost, replace the final sentence with 'The Dynamics 365 billing guide specifies Copilot Credits, with prepaid capacity or pay-as-you-go billing.' The current source is https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance; Governance controls / admin-path: Sales agent administrator settings > Tenant > Access settings > Allow access to Sales agent > Microsoft 365 Copilot reaches the application access toggle and its group settings. | Found: If you turn on access, expand the application and, under **Who can use this feature?**, select one of the following options: | Fix: Keep the existing path to the application toggle. Add to controls[0].note and the rendered row note: 'For security groups, expand Microsoft 365 Copilot, then select Who can use this feature? > Set access restrictions > Allow access or Restrict access.' This supplies the remaining steps at https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps. | Source: https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps
 -->

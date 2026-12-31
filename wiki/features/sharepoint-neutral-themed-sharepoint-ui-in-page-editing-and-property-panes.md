@@ -91,15 +91,17 @@ changes:
     note: "Corrected Targeted release dates: retirement is January 2027 for commercial and February 2027 for government clouds, with government enrollment changes frozen from January 2027; Deferred release in government clouds time-bound to February 2027; 'toolbars' narrowed to editing surfaces."
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-23"
+  date: "2026-12-31"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
+  claims: 55
+  confirmed: 54
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -200,8 +202,8 @@ cost: Low. It sits inside the SharePoint licence users already need; the only co
 impact: Medium. Everyone who edits SharePoint pages on the web notices the changed editing surfaces and property panes; readers of published pages are not the target.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The visual change introduces no new data access. | Found: Searched: SharePoint neutral theme page editing data access permissions unchanged. Read roadmap, New SharePoint Experience and property pane theming guidance; these describe visual changes without affirmatively stating that data access is unchanged. | Fix: Replace 'The roadmap item describes a visual change to editing surfaces with no new data access' with 'The roadmap item describes a visual change to editing surfaces and names no new data access'.
+- [unsupported, minor] rationale: risk / behaviour: The visual change introduces no new data access. | Found: Searched: "neutral" "page editing" "data access". Read the roadmap, New SharePoint Experience and Property pane control theming implementation; none affirmatively states that data access is unchanged. | Fix: Replace 'The roadmap item describes a visual change to editing surfaces with no new data access' with 'The roadmap item describes a visual change to editing surfaces and names no new data access'.
 -->

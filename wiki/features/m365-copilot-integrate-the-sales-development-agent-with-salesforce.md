@@ -88,7 +88,7 @@ controls:
     note: "Blocks the Copilot package whose id is passed; the API page does not name this agent. Does not necessarily revoke the Salesforce connection."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-12-05"
+updated: "2026-12-31"
 roadmapModified: "2026-10-12T23:01:05"
 changes:
   - date: "2026-11-21"
@@ -125,19 +125,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 94 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-31"
+    note: "Corrected after the independent check: the Dynamics 365 Sales consumption billing page no longer lists Sales Close Agent, so the Meter paragraph now names Sales Qualification Agent, Sales Opportunity Agent and Recommended Actions Agent."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-31"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 93
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "801ef1316a384ad4b45d5cdc5f9d587c"
+  contradicted: 0
+  attempts: 0
+  hash: "3e1da2fe4680290c65473bfa6229d9c0"
 ---
 
 ## What's changing
@@ -182,7 +186,7 @@ Nothing in the sources says the integration connects on its own. The agent has t
 
 **Salesforce.** The integration page says that, like other users, the agent user needs a licence to access Salesforce, and that the Salesforce organisation needs API access, which it says is typically available with Enterprise and Unlimited editions, or with Professional edition and the API add-on. That is a cost on the Salesforce side.
 
-**Meter.** Microsoft's consumption billing page for Dynamics 365 Sales names Sales Qualification Agent, Sales Opportunity Agent, Sales Close Agent and Recommended Actions Agent as the sales agents whose consumption you can monitor. Microsoft lists Sales Development Agent public preview availability for Frontier customers as December 7, 2026, with consumption billing beginning when the product becomes available. The published Copilot Credit billing is 100 Copilot Credits per agent per month for the agent account, email address and persistent Microsoft 365 resources, plus consumption billing for agent activity. The person responsible for the agent must have consumption billing enabled ([Microsoft 365 Resources for Agents](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents)).
+**Meter.** Microsoft's consumption billing page for Dynamics 365 Sales names Sales Qualification Agent, Sales Opportunity Agent and Recommended Actions Agent as the sales agents whose consumption you can monitor. Microsoft lists Sales Development Agent public preview availability for Frontier customers as December 7, 2026, with consumption billing beginning when the product becomes available. The published Copilot Credit billing is 100 Copilot Credits per agent per month for the agent account, email address and persistent Microsoft 365 resources, plus consumption billing for agent activity. The person responsible for the agent must have consumption billing enabled ([Microsoft 365 Resources for Agents](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents)).
 
 ## Scope
 
@@ -238,10 +242,4 @@ The Graph package calls need a Microsoft Agent 365 licence and are beta APIs. Th
 risk: High. The agent runs autonomously once launched and, through the Salesforce MCP server, can change Lead status and owner and create Task records; the integration is documented as a preview.
 cost: Variable. Microsoft publishes Copilot Credit billing for Sales Development Agent resources beginning December 7, 2026, including 100 Copilot Credits per agent per month plus consumption billing for agent activity; Salesforce licensing is also required.
 impact: Low. Only the sales managers who create agent instances and the Salesforce users who authorise the connection work with it directly; admins notice it through activation and blocking.
--->
-
-<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Meter / cost: The Dynamics 365 Sales billing page names Sales Close Agent among the agents whose consumption can be monitored. | Found: After a sales agent (Sales Qualification Agent, Sales Opportunity Agent, or Recommended Actions Agent) is published, monitor the capacity it consumes and how much capacity remains. | Fix: Replace the first sentence under Meter with: "Microsoft's consumption billing page for Dynamics 365 Sales names Sales Qualification Agent, Sales Opportunity Agent and Recommended Actions Agent as the sales agents whose consumption you can monitor." The current cited page no longer includes Sales Close Agent. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
 -->

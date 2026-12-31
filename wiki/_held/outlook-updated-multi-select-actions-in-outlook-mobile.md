@@ -53,18 +53,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 33 statements not yet confirmed"
   - date: "2026-12-23"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 43 statements contradicted, 3 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-23"
+  status: "held"
+  date: "2026-12-31"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 38
-  unconfirmed: 1
+  claims: 43
+  confirmed: 40
+  unconfirmed: 3
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "a9664e9c1f3f8b01eefd222c005eaeb5"
 ---
 
@@ -155,8 +157,10 @@ cost: Low. The toolbar comes with the Outlook for iOS app under the subscription
 impact: Medium. Outlook for iOS users who select several emails at once see a changed toolbar; Android, desktop and web users are not named in the roadmap item.
 -->
 
-<!-- verifier-findings (2026-12-23, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: opening sentence / behaviour: The existing iOS batch-selection experience supports the stated set of operations: delete, move, archive and mark. | Found: Searched: 'Outlook iOS select multiple messages delete move archive mark read'; 'Outlook iOS "select multiple" "move" "archive" "mark" -site:learn.microsoft.com/answers'. Read FAQ and release-note selection passages; Delete is documented, but the complete set was not established. | Fix: Replace the opening sentence of Why it matters with: 'This changes the toolbar users see when selecting several emails at once.'
+- [unsupported, major] Why it matters: opening sentence; Governance guidance: Before rollout / behaviour: The existing Outlook for iOS batch-selection experience lets users move the selected emails. | Found: Searched: 'Outlook iOS select multiple messages delete move archive mark read'; 'Outlook iOS "multiple messages" "move"'. Read FAQ and release-note selection passages; results about desktop MAPI or individual-message moves do not establish this iOS batch action. | Fix: Replace the opening sentence of Why it matters with 'This changes the toolbar users see when selecting several emails at once.' In Governance guidance, replace 'bulk delete, move or archive' with 'multi-email selection'.
+- [unsupported, major] Why it matters: opening sentence; Governance guidance: Before rollout / behaviour: The existing Outlook for iOS batch-selection experience lets users archive the selected emails. | Found: Searched: 'Outlook iOS "multiple" "archive"'; 'Outlook iOS "select multiple" "move" "archive" "mark" -site:learn.microsoft.com/answers'. Read FAQ and release notes; general mobile archiving documentation does not establish an archive action on a multi-email selection. | Fix: Replace the opening sentence of Why it matters with 'This changes the toolbar users see when selecting several emails at once.' In Governance guidance, replace 'bulk delete, move or archive' with 'multi-email selection'.
+- [unsupported, major] Why it matters: opening sentence / behaviour: The existing Outlook for iOS batch-selection experience lets users mark the selected emails. | Found: Searched: 'Outlook iOS "multiple" "mark as read"'; 'Outlook iOS select multiple messages delete move archive mark read'. Read FAQ and release notes; desktop marking instructions and an Android single-message fix do not establish marking an iOS batch. | Fix: Replace the opening sentence of Why it matters with 'This changes the toolbar users see when selecting several emails at once.'
 -->

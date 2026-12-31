@@ -76,15 +76,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-30"
+  date: "2026-12-31"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
+  claims: 47
+  confirmed: 46
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -186,8 +188,8 @@ cost: Low. The only cost the sources show is admin time to brief users and check
 impact: Medium. Users on battery-powered devices see the icon whenever energy saver is active, and can switch energy saver off for a while from it.
 -->
 
-<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, second bullet; Governance controls table / consistency: The checklist instructs administrators to inspect three older policies that have no controls-table rows. | Found: Checklist: 'Check whether the older EfficiencyMode, EfficiencyModeEnabled or EfficiencyModeOnPowerEnabled policies are still deployed'. The table covers mandatory and recommended BatterySaverModeAvailability and an undocumented icon control, not these three policies. | Fix: Remove the Before rollout bullet beginning 'Check whether the older EfficiencyMode'. Retain the precedence and deprecation explanation in Governance controls; do not add control rows.
+- [contradicted, minor] Governance guidance: Before rollout, second bullet; Governance controls table / consistency: The checklist asks administrators to inspect three older policies that have no controls-table rows. | Found: Checklist: 'Check whether the older EfficiencyMode, EfficiencyModeEnabled or EfficiencyModeOnPowerEnabled policies are still deployed'. The table covers mandatory and recommended BatterySaverModeAvailability and an undocumented icon control, not these three policies. | Fix: Remove the Before rollout bullet beginning 'Check whether the older EfficiencyMode'. Retain the precedence and deprecation explanation in Governance controls; do not add control rows.
 -->

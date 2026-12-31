@@ -90,7 +90,7 @@ controls:
     note: "Research and engage mode only. The request body sets msdyn_iscomplianceenabled, msdyn_complianceprofile, msdyn_purpose and msdyn_topic; the latter three contain the corresponding record IDs."
 confidence: "high"
 created: "2026-11-19"
-updated: "2026-12-19"
+updated: "2026-12-31"
 roadmapModified: "2026-10-23T22:46:12"
 changes:
   - date: "2026-11-19"
@@ -111,19 +111,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 78 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-31"
+    note: "Corrected the billing paragraph and cost rationale: the meter is Copilot Credits (prepaid Copilot Credit packs or pay-as-you-go), configured for the Power Platform environment that hosts the Sales apps."
+  - date: "2026-12-31"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-31"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 74
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "abe4ca443e19349e49110970f9a1f5c5"
+  contradicted: 0
+  attempts: 0
+  hash: "8f88f4df78c622829ab52b6257beee11"
 ---
 
 ## What's changing
@@ -161,11 +165,11 @@ Two things follow for a service owner. Guidance is free text, so it can carry co
 
 ## Cost and licensing
 
-Learn states that selected Copilot and agent capabilities in Dynamics 365 Sales use consumption-based billing, charging per use, and that these capabilities use Microsoft Copilot Studio messages as the billing unit. Two billing models are supported, prepaid capacity (Copilot Studio message packs) and pay-as-you-go. The Sales Qualification Agent overview adds that the agent uses the capacity assigned to your tenant. Both models require the Dynamics 365 Sales environment to be linked to a Power Platform environment.
+Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits; each feature has its own consumption rate and one interaction can consume multiple credits. Two billing models are supported, prepaid capacity (Copilot Credit packs) and pay-as-you-go. The Sales Qualification Agent overview adds that the agent uses the capacity assigned to your tenant. Configure billing for the Power Platform environment that hosts your Dynamics 365 Sales apps. Allocate prepaid Copilot Credits to that environment, or link an active Azure subscription to it for pay-as-you-go billing.
 
 Setting up the Sales Qualification Agent lists a Copilot Studio licence among its prerequisites.
 
-On the email settings page, choosing a fixed email template means the agent does not use generative AI or the configured knowledge sources to draft the content. The AI personalisation option is the generative route. Microsoft Learn publishes no rate or message count specific to personalised outreach emails at the time of writing (November 2026), and its pages use both "messages" and "Copilot credits" for the meter.
+On the email settings page, choosing a fixed email template means the agent does not use generative AI or the configured knowledge sources to draft the content. The AI personalisation option is the generative route. Microsoft Learn publishes no rate or message count specific to personalised outreach emails at the time of writing (November 2026), and its current billing pages identify the meter as Copilot Credits.
 
 ## Scope
 
@@ -215,15 +219,13 @@ Microsoft Learn documents no API operation for the email guidance at the time of
 
 <!-- rationale
 risk: Medium. Admin-written guidance steers emails that the agent sends to prospects, and Learn calls its length and formatting settings targets rather than rigid constraints, so a length or formatting preference is not a guaranteed block.
-cost: Variable. Sales agent capabilities bill per use through Copilot Studio messages (prepaid capacity or pay-as-you-go). No rate specific to this feature is published.
+cost: Variable. Sales agent capabilities bill per use through Copilot Credits (prepaid capacity or pay-as-you-go). No rate specific to this feature is published.
 impact: Medium. Sales admins write the guidance, and the roadmap says it is enabled by admins, makers or marketers for end users; leads the agent emails receive text shaped by it.
 -->
 
-<!-- verifier-findings (2026-12-31, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: first paragraph; rationale: cost / cost: Dynamics 365 Sales agent capabilities use Copilot Studio messages as their billing unit. | Found: Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits for AI interactions and tasks ... Each feature has its own consumption rate, so one interaction can consume multiple credits. | Fix: Replace the billing-unit sentence with 'Selected Copilot and agent capabilities in Dynamics 365 Sales consume Copilot Credits; each feature has its own consumption rate and one interaction can consume multiple credits.' In the cost rationale, replace 'Copilot Studio messages' with 'Copilot Credits'. Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
-- [contradicted, blocker] Cost and licensing: first paragraph / cost: The prepaid capacity is purchased as Copilot Studio message packs. | Found: With prepaid capacity, you purchase Copilot Credit packs and allocate credits to your environment. | Fix: Replace 'prepaid capacity (Copilot Studio message packs)' with 'prepaid capacity (Copilot Credit packs)' as documented at https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
-- [contradicted, blocker] Cost and licensing: first paragraph / licensing: Both billing models require linking the Dynamics 365 Sales environment to a Power Platform environment. | Found: Configure billing for the Power Platform environment that hosts your Dynamics 365 Sales apps. ... Then, you link the subscription to your Power Platform environment | Fix: Replace 'Both models require the Dynamics 365 Sales environment to be linked to a Power Platform environment.' with 'Configure billing for the Power Platform environment that hosts your Dynamics 365 Sales apps. Allocate prepaid Copilot Credits to that environment, or link an active Azure subscription to it for pay-as-you-go billing.' Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing
-- [contradicted, blocker] Cost and licensing: final sentence / cost: The cited Learn pages use both messages and Copilot credits as names for the billing meter. | Found: *Copilot Credits* are the unit that measures agent usage. You calculate the total cost based on the sum of the Copilot Credits your organization uses. | Fix: Replace 'and its pages use both "messages" and "Copilot credits" for the meter' with 'and its current billing pages identify the meter as Copilot Credits'. The Dynamics 365 Sales billing article now uses Copilot Credits too: https://learn.microsoft.com/dynamics365/sales/copilot-consumption-based-billing. | Source: https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing; front matter: licensing.notes / cost: The agent draws on tenant capacity, attributed in the body to the Sales Qualification Agent overview. | Found: When you purchase a Copilot Studio license, you get a specific number of billed Copilot Credits. You pool this capacity across the entire tenant. | Fix: The tenant-pool fact is supported by Billing rates and management, but the current overview describes environment capacity instead. Replace 'The Sales Qualification Agent overview adds that the agent uses the capacity assigned to your tenant.' with 'The Sales Qualification Agent overview adds that the agent uses Copilot Studio capacity to process leads and generate insights.' See https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent. | Source: https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management
+- [supported, minor] controls[0].ui / admin-path: After the shared Sales Hub opening route, Email instructions > AI-generated personalization > Email guidance reaches the personalization control. | Found: In the **Email instructions** section, select the **AI-generated personalization** option. ... In the **Email guidance** field, select the pencil icon to open the text editor. | Fix: Include the non-selectable Outreach emails heading documented in https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-instruction-validation. Set the path to 'Change Area > App Settings > General settings > Dynamics 365 AI hub > Agent manager > Create and manage agent > Email instructions > Outreach emails > AI-generated personalization > Email guidance'. The existing steps and cited control page are correct. | Source: https://learn.microsoft.com/dynamics365/sales/sales-qualification-agent-email-personalization
 -->
