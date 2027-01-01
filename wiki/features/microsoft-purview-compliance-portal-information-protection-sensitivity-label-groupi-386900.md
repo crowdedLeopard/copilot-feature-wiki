@@ -107,15 +107,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 81
+  claims: 87
+  confirmed: 86
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -212,8 +214,8 @@ cost: Low. Sensitivity labels already need per-user licences; Microsoft publishe
 impact: Low. Learn says label groups look and behave the same to users; the people who notice are the admins who configure labels and label policies.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: Every control the governance checklist tells readers to use is represented in the controls table. | Found: After rollout: "use **Move into group** rather than sublabels." The controls table covers migration, creating a group, publishing labels and role-group membership, but not moving labels into groups. | Fix: Remove 'and to use **Move into group** rather than sublabels' from the last After rollout bullet. Retain the instruction to create groups with **+ Create** > **Label group**. Do not add a control row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: Every control the governance checklist tells administrators to use is represented in the controls table. | Found: After rollout: 'use Move into group rather than sublabels.' The table covers migration, creating a label group, publishing labels and role-group membership, but has no control for moving labels into groups. | Fix: Remove 'and to use **Move into group** rather than sublabels' from the final After rollout bullet. Keep the instruction to create groups with **+ Create** > **Label group**. Do not add a control row.
 -->

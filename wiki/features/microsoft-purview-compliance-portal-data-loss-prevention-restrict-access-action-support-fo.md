@@ -107,15 +107,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -216,10 +218,10 @@ cost: Variable. Microsoft documents that DLP evaluation for Fabric affects capac
 impact: Low. Security and compliance admins configure it; policy matches can remove user access or show owners policy tips.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / record: MC937920 says lakehouse preview began rolling out in mid-April 2025. | Found: For Fabric lakehouse, public preview of restrict access will begin rollout mid-April 2025 and is expected to complete by late April 2025. | Fix: Replace 'lakehouse preview began rolling out in mid-April 2025' with 'lakehouse preview was scheduled to begin rolling out in mid-April 2025'. The supplied notice describes a plan, not confirmation that the rollout began.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview policy-creation route reaches the restrict access action for Fabric DLP. | Found: The Define policy settings page appears. Choose Create or customize advanced DLP rules ... On the Customize advanced DLP rules page ... Select Create rule. | Fix: Use the full route 'Data loss prevention > Policies > + Create policy > Custom > Custom policy > Assign admin units > Fabric and Power BI workspaces > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Actions > Restrict access or encrypt the content in Microsoft 365 locations > Block users from receiving email, or accessing shared SharePoint, OneDrive, and Teams files, and Power BI items.' Keep the note explaining that Assign admin units is skipped with Next and that the final choice is everyone or outsiders. The omitted wizard headings and stopping at the section containing the control are minor under the verification standard. | Source: https://learn.microsoft.com/fabric/governance/data-loss-prevention-configure
-- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: New-DlpCompliancePolicy with PowerBIDlpLocation All, PowerBIDlpLocationException and Mode Enable creates an enabled policy with a workspace exclusion. | Found: The PowerBIDlpLocationException parameter specifies the Power BI workspace IDs to exclude from the DLP policy when you use the value All for the PowerBIDlpLocation parameter. Only workspaces hosted in Premium Gen2 capacities are permitted. | Fix: Keep the call. Add to controls[1].note: 'The PowerShell reference limits these workspace parameters to Premium Gen2 capacities, whereas the Fabric configuration page documents Fabric or Premium capacities.' Both pages are already cited; this records their differing capacity qualifications without asserting broader PowerShell support. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Purview portal creation route reaches the section containing Fabric DLP's restrict access control. | Found: The Define policy settings page appears. Choose Create or customize advanced DLP rules to begin defining your policy. | Fix: Use 'Data loss prevention > Policies > + Create policy > Custom > Custom policy > Assign admin units > Fabric and Power BI workspaces > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > Create rule > Actions > Restrict access or encrypt the content in Microsoft 365 locations > Block users from receiving email, or accessing shared SharePoint, OneDrive, and Teams files, and Power BI items.' Keep the note about naming the policy, passing Assign admin units with Next, and choosing everyone or outsiders. The omitted wizard headings and stopping at the section containing the control are minor, not an incorrect route. | Source: https://learn.microsoft.com/fabric/governance/data-loss-prevention-configure
+- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: New-DlpCompliancePolicy with PowerBIDlpLocation All, a workspace-ID exception and Mode Enable creates an enabled policy with that workspace excluded. | Found: The PowerBIDlpLocationException parameter specifies the Power BI workspace IDs to exclude from the DLP policy when you use the value All for the PowerBIDlpLocation parameter. Only workspaces hosted in Premium Gen2 capacities are permitted. | Fix: Keep the call. Add to controls[1].note: 'The PowerShell reference limits these workspace parameters to Premium Gen2 capacities, whereas the Fabric configuration page documents Fabric or Premium capacities.' This records the differing qualifications of the two cited pages without claiming broader PowerShell support. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy
+- [supported, minor] What's changing / record: MC937920 gives mid-April 2025 as the beginning of lakehouse restrict access preview rollout. | Found: For Fabric lakehouse, public preview of restrict access will begin rollout mid-April 2025 and is expected to complete by late April 2025. | Fix: Replace 'lakehouse preview began rolling out in mid-April 2025' with 'lakehouse preview was scheduled to begin rolling out in mid-April 2025'. The supplied notice states a schedule, not confirmation that rollout began.
 -->

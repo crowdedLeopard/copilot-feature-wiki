@@ -119,15 +119,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 62 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 62 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 68 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 60
+  claims: 68
+  confirmed: 66
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -232,12 +234,12 @@ cost: Low. Learn says review and HTML export of Loop content need a Premium eDis
 impact: Low. Only eDiscovery managers, administrators and reviewers notice. End users see nothing change in Loop or Copilot Pages.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: missing-evidence paragraph / behaviour: Adding Pages to a review set without conversion produces no keyword hits in those files. | Found: Searched: eDiscovery Loop Pages HTML conversion administrator enable disable tenant switch without conversion keyword indexing. Read Copilot Pages eDiscovery, add-to-review-set and advanced-indexing guidance; none states that unconverted Pages produce no keyword hits. | Fix: Replace 'a team that doesn't know about the option may add Pages to a review set without conversion and get no keyword hits in them' with 'a team that does not know about the option may miss the documented conversion workflow that indexes Page content for keyword search'.
+- [unsupported, major] Why it matters: missing-evidence paragraph / behaviour: Adding Pages to a review set without conversion produces no keyword hits in those files. | Found: Searched: eDiscovery Loop Pages HTML conversion administrator enable disable tenant switch without conversion keyword indexing. Read Copilot Pages eDiscovery, add-to-review-set and advanced-indexing guidance; none states that unconverted Pages yield no keyword hits. | Fix: Replace 'a team that doesn't know about the option may add Pages to a review set without conversion and get no keyword hits in them' with 'a team that does not know about the option may miss the documented conversion workflow that indexes Page content for keyword search'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: The stated Purview route through Cases, Review sets, All items, Action, Export and Export items with item report reaches the HTML conversion option. | Found: Select the review set that you want to export and select the All items tab. ... In the review set, select the items to export. ... Select Action > Export on the command bar. | Fix: Include the item-selection step in controls[1].ui and its rendered row: 'eDiscovery > Cases > case > Review sets > review set > All items > items > Action > Export > Export type > Export items with item report > Convert supported file formats to HTML'. Source: https://learn.microsoft.com/purview/edisc-review-set-export. | Source: https://learn.microsoft.com/purview/edisc-review-set-export
-- [supported, minor] Risk assessment: Data exposure / applicability: When the tenant uses Customer Key, review-set content at rest is encrypted with the customer-managed key. | Found: Yes. If your tenant is configured with Customer Key, review set content at rest is encrypted with the customer-managed key. | Fix: Append: 'The Learn search-export page's CMK direct-export preview section differs: it says, "Data at rest in an eDiscovery review set isn't included at this time." Confirm the applicable protection before relying on it.' Cite https://learn.microsoft.com/purview/edisc-search-export#enable-cmk-customer-managed-key-for-direct-exports-preview. | Source: https://learn.microsoft.com/purview/edisc-search-add-to-review-set
-- [unsupported, minor] rationale: impact / behaviour: Only eDiscovery managers, administrators and reviewers notice the change, and end users see nothing change in Loop or Copilot Pages. | Found: Searched: eDiscovery HTML conversion billing separate charge Loop Pages end user experience. Read Copilot Pages eDiscovery, Loop compliance summary and conversion instructions; none states an exhaustive unchanged end-user experience. | Fix: Replace the impact rationale with 'Low. The documented conversion options are in eDiscovery add-to-review-set and review-set export workflows.'
+- [supported, minor] Risk assessment: Data exposure / applicability: When the tenant is configured with Customer Key, review-set content at rest is encrypted with the customer-managed key. | Found: Yes. If your tenant is configured with Customer Key, review set content at rest is encrypted with the customer-managed key. | Fix: Append: 'The Learn search-export page's CMK direct-export preview section differs: it says, "Data at rest in an eDiscovery review set isn't included at this time." Confirm the applicable protection before relying on it.' Cite https://learn.microsoft.com/purview/edisc-search-export#enable-cmk-customer-managed-key-for-direct-exports-preview. | Source: https://learn.microsoft.com/purview/edisc-search-add-to-review-set
+- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: The stated Purview route through Review sets, All items, Action, Export and Export items with item report reaches HTML conversion. | Found: Select the review set that you want to export and select the All items tab. ... In the review set, select the items to export. ... Select Action > Export on the command bar. | Fix: Set controls[1].ui.path and its rendered path to 'eDiscovery > Cases > case > Review sets > review set > All items > items > Action > Export > Export type > Export items with item report > Convert supported file formats to HTML', adding the documented item selection. Source: https://learn.microsoft.com/purview/edisc-review-set-export. | Source: https://learn.microsoft.com/purview/edisc-review-set-export
+- [unsupported, minor] rationale: impact / behaviour: End users see nothing change in Loop or Copilot Pages. | Found: Searched: eDiscovery HTML conversion billing separate charge Loop Pages end user experience. Read Copilot Pages eDiscovery, Loop compliance summary and conversion instructions; none guarantees an entirely unchanged end-user experience. | Fix: Replace the impact rationale with 'Low. The documented conversion options are in eDiscovery add-to-review-set and review-set export workflows.'
 -->

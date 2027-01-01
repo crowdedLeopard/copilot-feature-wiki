@@ -91,15 +91,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 54
+  confirmed: 53
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -194,9 +196,9 @@ cost: Low. Endpoint DLP is listed as included in Microsoft 365 E5/A5/G5 and the 
 impact: Medium. Users who work with Azure RMS protected Office files on onboarded Windows devices are the ones who may see new policy tips or blocks.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Roadmap item 503780 covers the same classification capability for GCC, GCC High and DoD. | Found: 503780: "Endpoint DLP can now classify Office files stored in Windows devices that have Azure RMS protection applied." "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=503780 to sources for the government-cloud statement.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist instructs administrators to confirm device onboarding, but the controls table has no corresponding row. | Found: Checklist: "Confirm that the Windows devices where protected Office files are used are onboarded". Table rows cover JIT monitoring, JIT fallback, Windows path exclusions and a separate RMS-classification switch, not onboarding. | Fix: Remove the At rollout bullet beginning 'Confirm that the Windows devices where protected Office files are used are onboarded'; retain the onboarding prerequisite in Scope.
+- [supported, minor] What's changing: final paragraph; Scope: Cloud / record: Roadmap item 503780 describes the same classification capability for GCC, GCC High and DoD. | Found: 503780: "Endpoint DLP can now classify Office files stored in Windows devices that have Azure RMS protection applied." "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=503780 to sources for the government-cloud statement.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist asks administrators to confirm device onboarding, but there is no corresponding control row. | Found: Checklist: "Confirm that the Windows devices where protected Office files are used are onboarded". Control rows cover JIT monitoring, JIT fallback, Windows path exclusions and a separate RMS-classification switch, not onboarding. | Fix: Remove the At rollout bullet beginning 'Confirm that the Windows devices where protected Office files are used are onboarded'; retain the onboarding prerequisite in Scope.
 -->

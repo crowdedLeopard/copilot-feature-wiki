@@ -112,15 +112,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 85
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -235,10 +237,11 @@ cost: Variable. Microsoft requires pay-as-you-go billing on an Azure subscriptio
 impact: Low. Compliance and security administrators set it up and work with the data.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Collection policy creation starts at Microsoft Purview portal > Data loss prevention > Classifiers > Collection policies > + Create policy. | Found: Open the **Data loss prevention** solution and navigate to **Classifiers** > **Collection policies**. 3. Select **+ Create policy**. | Fix: Keep the documented entry path and extend the row's note to say: 'Choose the Enterprise AI data source and its user/group scope. To capture full prompts and responses, enable Content capture for AI interactions and set Content contains classifiers to All.' These settings are documented at https://learn.microsoft.com/purview/collection-policies-policy-reference. | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
-- [supported, minor] controls[2].ui; Governance guidance; Governance controls table / admin-path: New customers can start linking pay-as-you-go billing from Microsoft Purview portal > Settings > Account details. | Found: This can also be done from **Settings** > **Account details**. 3. Select your active Azure subscription from the list. | Fix: Keep the new-customer route and extend its note with: 'From Settings > Account details, select the active Azure subscription and then the resource group to complete billing association.' The remaining selections are documented at https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement. | Source: https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement
-- [supported, minor] Cost and licensing: Usage center / behaviour: The Purview portal Usage center shows pay-as-you-go usage. | Found: The **Usage center** in the Microsoft Purview portal helps you understand and manage your usage for both billing models. You can view your pay-as-you-go billing usage and your per-user licensing usage for Microsoft Purview capabilities. | Fix: Replace the sentence's Usage center clause with 'the preview Usage center in the Purview portal shows pay-as-you-go usage', and cite https://learn.microsoft.com/purview/purview-billing-usage, adding that URL to sources. | Source: https://learn.microsoft.com/purview/purview-billing-usage
+- [supported, minor] Cost and licensing: Usage center / behaviour: The Usage center in the Purview portal displays pay-as-you-go usage. | Found: The Microsoft Purview **Usage center** feature is in preview. ... You can view your pay-as-you-go billing usage and your per-user licensing usage for Microsoft Purview capabilities. | Fix: Replace the Usage center clause with 'the preview Usage center in the Purview portal shows pay-as-you-go usage', and cite https://learn.microsoft.com/purview/purview-billing-usage, adding that URL to sources. | Source: https://learn.microsoft.com/purview/purview-billing-usage
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Collection policy creation starts at Microsoft Purview portal > Data loss prevention > Classifiers > Collection policies > + Create policy. | Found: Open the **Data loss prevention** solution and navigate to **Classifiers** > **Collection policies**. 3. Select **+ Create policy**. | Fix: Keep the documented entry path and extend the row's note with: 'Choose the Enterprise AI data source and its user/group scope. To capture full prompts and responses, enable Content capture for AI interactions and set Content contains classifiers to All.' These settings are documented at https://learn.microsoft.com/purview/collection-policies-policy-reference. | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
+- [supported, minor] controls[2].ui; Governance guidance: Before rollout; Governance controls table / admin-path: For new customers, Microsoft Purview portal > Settings > Account details starts the pay-as-you-go subscription association. | Found: This can also be done from **Settings** > **Account details**. 3. Select your active Azure subscription from the list. | Fix: Keep the new-customer route and extend its note with: 'From Settings > Account details, select the active Azure subscription and then the resource group to complete billing association.' The remaining selections are documented at https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement. | Source: https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement
+- [supported, minor] Why it matters / applicability: The retention, eDiscovery and conduct-control solutions available for captured ChatGPT Enterprise conversations also support Microsoft 365 Copilot. | Found: | Communication compliance | **✓** | | eDiscovery | **✓** | | Data Lifecycle Management | **✓** | | Fix: Add https://learn.microsoft.com/purview/ai-m365-copilot to sources and cite it beside the comparison with Microsoft 365 Copilot in Why it matters. | Source: https://learn.microsoft.com/purview/ai-m365-copilot
 -->

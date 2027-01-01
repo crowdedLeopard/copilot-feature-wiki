@@ -87,16 +87,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 85 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
-  unconfirmed: 0
+  claims: 85
+  confirmed: 84
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "8ac8fa414f3977ad9c7f0839536156d1"
@@ -184,8 +186,12 @@ cost: Low. Microsoft's notice MC1472592 says no per-GB consumption charge is int
 impact: Low. Administrators and the users with the largest archives notice it; no new workflow or user interface is introduced, and mailboxes without an eligible licence are unaffected.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Change & support / behaviour: The folder-deletion and inactive-mailbox recovery and restoration limitations are not new. | Found: Searched: auto-expanding archiving inactive mailbox recover restore cannot; read learn.microsoft.com/purview/autoexpanding-archiving, /enable-autoexpanding-archiving and the /inactive-mailboxes-in-office-365 search excerpt. These establish current restrictions, not when they were introduced. | Fix: Replace 'These limits are not new, but they apply to more content as archives grow.' with 'These limits apply to more content as archives grow.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: final bullet / behaviour: The roadmap describes an inoperative mailbox while Learn describes archive storage stopping, leaving the connection as an open question. | Found: Should the main archive also reaches its quota, no more data will be stored there, which can result in the primary mailbox also reaching its quota. Then, processing can stop for sending or receiving email and other items. | Fix: Remove the final Open questions bullet. The cited https://learn.microsoft.com/purview/autoexpanding-archiving explains that archive storage stopping can lead to the main archive and primary mailbox also reaching their quotas, after which sending or receiving can stop. | Source: https://learn.microsoft.com/purview/autoexpanding-archiving
+- [supported, minor] Risk assessment: Change & support / behaviour: An inactive mailbox configured with an auto-expanding archive cannot be recovered. | Found: An inactive mailbox that's configured with an auto-expanding archive can't be recovered or restored. | Fix: Add https://learn.microsoft.com/purview/inactive-mailboxes-in-office-365 to sources for the inactive-mailbox recovery restriction. | Source: https://learn.microsoft.com/purview/inactive-mailboxes-in-office-365
+- [supported, minor] Risk assessment: Change & support / behaviour: An inactive mailbox configured with an auto-expanding archive cannot be restored. | Found: An inactive mailbox that's configured with an auto-expanding archive can't be recovered or restored. | Fix: Add https://learn.microsoft.com/purview/inactive-mailboxes-in-office-365 to sources for the inactive-mailbox restoration restriction. | Source: https://learn.microsoft.com/purview/inactive-mailboxes-in-office-365
+- [supported, minor] Open questions: final bullet / behaviour: The roadmap describes inoperative mailboxes while Learn describes archive storage stopping, presented as an unresolved question about the user experience. | Found: Should the main archive also reaches its quota, no more data will be stored there, which can result in the primary mailbox also reaching its quota. Then, processing can stop for sending or receiving email and other items. | Fix: Remove the final Open questions bullet. The cited https://learn.microsoft.com/purview/autoexpanding-archiving already explains how archive storage stopping can lead to primary-mailbox quota exhaustion and sending or receiving stopping. | Source: https://learn.microsoft.com/purview/autoexpanding-archiving
 -->

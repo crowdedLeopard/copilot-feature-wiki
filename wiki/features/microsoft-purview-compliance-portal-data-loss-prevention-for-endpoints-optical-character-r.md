@@ -104,15 +104,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 78 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 79 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 78 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 77
+  claims: 78
+  confirmed: 76
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -211,9 +213,9 @@ cost: Variable. OCR is billed through document processing pay-as-you-go at $0.00
 impact: Medium. Users on onboarded devices in OCR scope may see new DLP matches on Office, archive and PDF files; tenants without device OCR see nothing.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The endpoint embedded-image OCR extension makes no change to identity. | Found: Searched: Purview OCR identity actions scanning policy enforcement endpoint. Read roadmap record, ocr-learn-about, syntex-azure-billing and endpoint-dlp-learn-about; none confirms unchanged identity for the embedded-image extension. | Fix: Remove 'No change to identity:' and retain the following statement about the documented OCR and billing administrator roles.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: OCR itself takes no action. | Found: Searched: Purview OCR identity actions scanning policy enforcement endpoint. Read ocr-learn-about and endpoint-dlp-learn-about; they describe scanning and policy enforcement but do not state this unrestricted negative. | Fix: Remove 'OCR itself takes no action.' Retain the following sentence about existing DLP policies acting on the results.
+- [unsupported, major] Risk assessment: Security & identity / behaviour: The endpoint embedded-image extension makes no change to identity. | Found: Searched: Purview OCR identity actions scanning policy enforcement endpoint. Read the roadmap record, ocr-learn-about, syntex-azure-billing and endpoint-dlp-learn-about; none states that the extension leaves identity unchanged. | Fix: Remove 'No change to identity:' and retain the following statement about the documented OCR and billing administrator roles.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: OCR itself takes no action. | Found: Searched: Purview OCR identity actions scanning policy enforcement endpoint. Read ocr-learn-about and endpoint-dlp-learn-about; they describe scanning and policy enforcement but do not state this unrestricted assurance. | Fix: Remove 'OCR itself takes no action.' Retain the following sentence about existing device DLP policies acting on OCR results.
 -->
