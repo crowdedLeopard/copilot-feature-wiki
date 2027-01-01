@@ -131,15 +131,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
+  claims: 102
+  confirmed: 102
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -247,8 +249,10 @@ cost: Low. The only cost the sources show is admin time; Learn lists the Microso
 impact: Low. The controls are used by admins and by developers who register servers; users notice only when a server, plugin or tool they rely on is blocked or not approved.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note; Governance guidance: Before rollout / behaviour: The MCP management guide names Microsoft, the organization and certified external publishers as installation categories. | Found: Under the installation settings, choose which publisher categories users can access: Microsoft, your organization, or certified external publishers. | Fix: Add to controls[3].note: 'The Agent settings guide describes external publishers without the certification restriction: it allows non-Microsoft agents and plugins built by external developers (https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings).' The existing alternate label does not explain the difference in documented reach. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
+- [supported, minor] controls[3].api; controls[3].note; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can apply publisher-category access through a preview applyOnce baseline. | Found: Create a new configurationMonitor object ... applies a desired-state baseline once in applyOnce mode. ... POST /admin/configurationManagement/configurationMonitors | Fix: Keep the call. Append to controls[3].note: 'Set mode=applyOnce and baseline.resources resourceType=microsoft.agent.allowedagenttypes, resourceVersion=1; properties.valueObject sets areMicrosoftAppsAllowed, areTenantScopedAppsAllowed, areISVAppsAllowed and areMicrosoftCertifiedThirdPartyAppsAllowed.' These fields are documented at https://learn.microsoft.com/graph/utcm-agent-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[4].api; controls[4].note; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can apply User access for everyone or noOne through preview applyOnce. | Found: Create a new configurationMonitor object ... applies a desired-state baseline once in applyOnce mode. ... POST /admin/configurationManagement/configurationMonitors | Fix: Keep the call. Append to controls[4].note: 'Set mode=applyOnce and baseline.resources resourceType=microsoft.agent.useraccess, resourceVersion=1; properties.valueObject.userAssignmentCategory is everyone or noOne.' These fields are documented at https://learn.microsoft.com/graph/utcm-agent-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[3].note; Governance guidance: Before rollout / behaviour: The MCP management guide describes the external publisher installation category as certified external publishers. | Found: Under the installation settings, choose which publisher categories users can access: Microsoft, your organization, or certified external publishers. | Fix: Append to controls[3].note: 'The Agent settings guide describes external publishers without the certification restriction: it allows non-Microsoft agents and plugins built by external developers (https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings).' The current alternate label alone does not explain the difference in documented reach. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers
 -->

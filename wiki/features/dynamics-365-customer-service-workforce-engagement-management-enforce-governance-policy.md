@@ -101,15 +101,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 80
+  confirmed: 79
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -205,9 +207,9 @@ cost: Variable. Learn lists Microsoft Copilot credits setup as a prerequisite an
 impact: Medium. Service representatives and supervisors who send email, and anyone running autonomous email agents, notice warnings or blocks once policies are published; other users do not.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; title; summary; Why it matters / behaviour: Learn says each drafted email is checked against active policies before sending. | Found: The system checks each email drafted by a service representative or an AI agent against published policies. | Fix: Replace the quoted sentence in What's changing with: Microsoft Learn says the system checks "each email drafted by a service representative or an AI agent against published policies". The current source says published, not active. | Source: https://learn.microsoft.com/dynamics365/customer-service/administer/configure-governance-policies
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's instruction involving Policy strictness has no corresponding control in the table. | Found: Re-test policies when you change strictness ... Table: Whether governance is turned on for the environment; Creation of governance policy records ... How strictly to enforce | Fix: Replace the After rollout bullet with: "Review simulation results for false positives after rollout." Policy strictness is separate from How strictly to enforce and is not covered by the controls table; do not add a control row.
+- [supported, minor] What's changing; title; summary; Why it matters / behaviour: Learn says each email drafted by a representative or AI agent is checked before sending against active policies. | Found: The system checks each email drafted by a service representative or an AI agent against published policies. | Fix: Replace the quoted sentence in What's changing with: Microsoft Learn says the system checks "each email drafted by a service representative or an AI agent against published policies". | Source: https://learn.microsoft.com/dynamics365/customer-service/administer/configure-governance-policies
+- [contradicted, minor] Governance guidance: After rollout / consistency: The instruction to re-test when changing strictness refers to a setting not covered by either control row. | Found: Re-test policies when you change strictness ... Controls: Whether governance is turned on for the environment; Creation of governance policy records ... How strictly to enforce. | Fix: Replace the After rollout bullet with: "Review simulation results for false positives after rollout." Policy strictness is separate from How strictly to enforce and has no matching control row; do not add a row.
 -->

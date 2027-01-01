@@ -122,15 +122,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -224,8 +226,8 @@ cost: Medium. Voice notes require the Microsoft 365 Copilot entitlement, availab
 impact: Medium. Licensed users on Android and iOS notice it, and each user chooses whether to use Record from the Copilot Chat prompt box.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope / absence: The scope paragraph reports no additional administrative roles or technical prerequisites specific to voice notes as published. | Found: Searched: Microsoft 365 Copilot Record voice notes prerequisites administrator role. Opened Record release notes, requirements and Copilot settings. Record explicitly requires a Copilot licence; no additional Record-specific administrative role or technical prerequisite was found. | Fix: Replace 'No roles or prerequisites specific to voice notes are published.' with 'No additional administrative roles or technical prerequisites specific to voice notes are published beyond the Microsoft 365 Copilot licence already noted.' This avoids appearing to deny the published licence prerequisite.
+- [supported, minor] Scope / absence: No roles or prerequisites specific to voice notes are published beyond the licence already described. | Found: Searched: "Record" "voice notes" "admin" prerequisites permissions. Opened Record release notes, Copilot requirements and admin-center settings; Record explicitly names a Copilot licence, but no additional Record-specific role or technical prerequisite. | Fix: Replace 'No roles or prerequisites specific to voice notes are published.' with 'No additional administrative roles or technical prerequisites specific to voice notes are published beyond the Microsoft 365 Copilot licence already noted.'
 -->

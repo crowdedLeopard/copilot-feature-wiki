@@ -193,15 +193,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 128 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 120 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 143 statements not yet confirmed"
 version: 13
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 13
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 120
-  confirmed: 120
+  claims: 143
+  confirmed: 143
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -309,8 +311,8 @@ cost: Medium. The preview needs at least 50 assigned Copilot licences, and viewi
 impact: Medium. Executives, general managers, managers whose teams meet the minimum team size of 10 people and who have a Viva Insights service plan, and global admins are the audience, not most users.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui; Governance controls row 5 / admin-path: Manage > Configurations > Privacy > Minimum group size reaches the section containing the group-size control. | Found: In Business Analytics, on the left under Manage, select Configurations, and then select the Privacy tab. Under Minimum group size, in People per group, enter a number. | Fix: Extend controls[4].ui.path and its rendered table path to 'Manage > Configurations > Privacy > Minimum group size > People per group'. The cited configurations page supports the section; the already-cited access guide names the input field. | Source: https://learn.microsoft.com/a365-business-analytics/manage/access
+- [supported, minor] controls[4].ui; Governance controls row 5 / admin-path: Manage > Configurations > Privacy > Minimum group size reaches the section containing the group-size control. | Found: In Business Analytics, on the left under Manage, select Configurations, and then select the Privacy tab. Under Minimum group size, in People per group, enter a number. It must be at least 5. | Fix: Extend controls[4].ui.path and the rendered row 5 path to 'Manage > Configurations > Privacy > Minimum group size > People per group', as documented at https://learn.microsoft.com/a365-business-analytics/manage/access. Keep the existing configurations citation, which supports the control's section. | Source: https://learn.microsoft.com/a365-business-analytics/manage/access
 -->

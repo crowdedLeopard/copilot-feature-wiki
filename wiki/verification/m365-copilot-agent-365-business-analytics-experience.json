@@ -3,7 +3,7 @@
   "roadmapId": 577548,
   "title": "Microsoft 365 Copilot: Agent 365 Business Analytics for AI spend, usage and value",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2027-01-01",
   "version": 13,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,76 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 120,
-    "confirmed": 120,
+    "claims": 143,
+    "confirmed": 143,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing's roadmap facts, preview licensing, default access and governance controls are supported. The permission-set path uses two documented alternative settings, not an invented label. One minor improvement is to extend the minimum-group-size path to the input field.",
+  "summary": "The briefing passes: its roadmap facts, preview access, licensing and governance controls are supported. The minimum-group-size path reaches the correct section but should also name the People per group field.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing",
+      "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "Agent 365 Business Analytics brings AI spend, usage and value together.",
+      "claim": "Agent 365 Business Analytics brings AI spend, usage and value together for leaders.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Agent 365 Business Analytics brings AI spend, usage, and value together in one place",
+      "quote": "Agent 365 Business Analytics brings AI spend, usage, and value together in one place, helping leaders understand where AI investment is going, what value it’s delivering, and where to invest next.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing",
+      "where": "summary; front matter: targetDate; What's changing; Why it matters; Open questions",
       "type": "record",
-      "claim": "The roadmap describes exploring cost across services, models, agents and users.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Explore cost across services, models, agents, and users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes understanding the business use cases AI supports and their value.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "understand the business use cases AI supports and the value it creates",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes forecasting future spend to inform investment decisions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "forecast future spend to make more informed investment decisions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "summary; front matter: targetDate; What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap target is January CY2027, presented as a target rather than a commitment.",
+      "claim": "The roadmap targets January CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -91,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 3,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is November CY2026.",
@@ -102,54 +58,109 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 4,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The current roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "quote": "\"Worldwide (Standard Multi-Tenant)\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists the Web platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"platforms\": [ \"Web\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are Microsoft Viva and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [ \"Microsoft Viva\", \"Microsoft Copilot (Microsoft 365)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes exploring cost across services, models, agents and users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Explore cost across services, models, agents, and users",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: products",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap associates this feature with Microsoft Viva and Microsoft Copilot (Microsoft 365).",
+      "claim": "The roadmap describes understanding the business use cases AI supports and their value.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Viva\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "understand the business use cases AI supports and the value it creates",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing; Scope; Open questions",
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes forecasting future spend.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "forecast future spend to make more informed investment decisions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope; Open questions; controls notes",
       "type": "availability",
-      "claim": "Microsoft Learn documents Business Analytics as part of the Frontier preview program.",
+      "claim": "Microsoft Learn documents Business Analytics as a Frontier preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
       "quote": "This feature is part of the Frontier preview program.",
@@ -157,9 +168,20 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
+      "claim": "Frontier provides early access to Microsoft's AI innovations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "Frontier connects you directly with Microsoft's latest AI innovations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "availability",
       "claim": "The preview's availability and capabilities might change over time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
@@ -168,32 +190,32 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 16,
       "where": "What's changing; rationale: impact",
       "type": "behaviour",
       "claim": "Business Analytics is a dedicated app for business decision makers and general managers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
-      "quote": "Business Analytics is a dedicated app for business decision makers and general managers (GMs)",
+      "quote": "Business Analytics is a dedicated app for business decision makers and general managers (GMs) to view and track the cost and usage of their organization's Microsoft AI services in one place.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The app has Overview, Use cases, Cost & forecast, Users & groups and service pages.",
+      "claim": "The app has an Overview page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
-      "quote": "Overview; Use cases; Cost & forecast; Users & groups; Services pages (Microsoft Copilot, GitHub Copilot, and Agents)",
+      "quote": "Overview | How is my organization using AI, what is it costing, and what needs my attention?",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The app combines licensed Microsoft 365 Copilot with usage-based services such as Cowork, agents and GitHub Copilot.",
+      "claim": "The app includes insights for licensed Microsoft 365 Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
       "quote": "brings insights for licensed Microsoft 365 Copilot and usage-based AI services, such as Copilot Cowork, agents, and GitHub Copilot, together in a single experience.",
@@ -201,54 +223,98 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: defaultState; summary; rationale: risk",
-      "type": "default",
-      "claim": "The default state is on for the qualifying audience in the documented preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "The list is refreshed weekly, and those leaders receive the Chief Officer access policy with no action from you.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Data exposure; Scope",
-      "type": "default",
-      "claim": "Leaders in the top three organizational layers receive tenant-level access by default.",
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The app includes usage-based Copilot Cowork insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
-      "quote": "Access by default | - Leaders in the top three layers of your organization, with tenant-level access",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Data exposure; Scope; rationale: impact",
-      "type": "default",
-      "claim": "Managers whose teams meet the default minimum team size of 10 get access to their own organization.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "By default, every manager is assigned to it. In Access management, you can narrow it to specific managers and set the minimum team size. The default is 10 and it can't be lower than 5.",
+      "quote": "usage-based AI services, such as Copilot Cowork, agents, and GitHub Copilot",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing; Risk assessment: Data exposure; Scope; rationale: impact",
-      "type": "licensing",
-      "claim": "Managers also need a Viva Insights service plan to see team insights.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The app includes usage-based agent insights.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "If a manager says they can't see their team, check three things in this order: ... 3. They have a Viva Insights service plan",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "usage-based AI services, such as Copilot Cowork, agents, and GitHub Copilot",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing; Risk assessment: Data exposure; Scope; rationale: impact",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The app includes GitHub Copilot insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "usage-based AI services, such as Copilot Cowork, agents, and GitHub Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "summary; front matter: defaultState; What's changing; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "Global admins have access by default.",
+      "claim": "The documented preview gives qualifying leaders, managers and global admins access by default, supporting defaultState on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "Access by default | - Leaders in the top three layers of your organization, with tenant-level access - Managers whose teams meet the minimum team size of 10 people - Global admins",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment: Data exposure; Scope; rationale: impact",
+      "type": "role",
+      "claim": "Leaders in the top three organisational layers receive tenant-level access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "The top three layers in the organization (CEO, their direct reports, and their next level of reports) get tenant-level access to the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment: Data exposure; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "The documented default minimum team size for manager access is 10 people.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "Under Set minimum team size, enter the smallest team that produces manager insights. The default is 10 and it can't be lower than 5.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment: Data exposure; Scope; rationale: impact",
+      "type": "licensing",
+      "claim": "A manager needs a Viva Insights service plan to receive team insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "They have a Viva Insights service plan",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure; Scope",
+      "type": "applicability",
+      "claim": "Managers' insights cover their own organisation rather than the entire company.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "The Manager access policy gives managers insights about their own team (everyone who reports to them directly or indirectly), on the Global partition with the Manager permission set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope; rationale: impact",
+      "type": "role",
+      "claim": "Microsoft 365 global admins have access by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
       "quote": "Microsoft 365 global admins have access by default.",
@@ -256,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Scope",
-      "type": "behaviour",
-      "claim": "Existing Copilot Analytics or Viva Insights access and admin settings carry over by default.",
+      "n": 28,
+      "where": "What's changing",
+      "type": "applicability",
+      "claim": "Access and admin settings already configured in Copilot Analytics or Viva Insights apply to Business Analytics by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/introduction",
       "quote": "If you've configured access or other admin settings in Copilot Analytics or Viva Insights, those settings will also apply by default to the Business Analytics app.",
@@ -267,7 +333,73 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 29,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "Existing Viva Insights role assignments and their organisational scope transfer without reassignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "Users inherit the access and organizational scope of their existing roles from Viva Insights; role assignments don't need to be renewed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "Existing tenant minimum-group-size settings carry over from Viva Insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "existing tenant-level settings such as minimum group size carry over from Viva Insights, which continue to hide aggregated insights for groups smaller than your configured thresholds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "Consumption insights are on by default for GMs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "Consumption insights are on by default for GMs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "For business leaders, an admin must turn consumption insights on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "For business leaders, an admin must turn them on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "default",
+      "claim": "The updated access guide requires an admin to enable managers' Cost insights through the Manager access policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "Usage insights are on for managers by default. Cost insights (spend and billing measures for usage-based billing services) are turned on by an admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published what changes for Business Analytics at general availability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Agent 365 Business Analytics\" \"general availability\" changes. Opened introduction, access, configurations and Agent 365 service description; all describe Business Analytics as Frontier preview, not its GA changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "What's changing; Cost and licensing",
       "type": "cost",
       "claim": "Cost & forecast focuses on usage-based billing.",
@@ -278,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Cost and licensing: Meter",
+      "n": 36,
+      "where": "What's changing; Cost and licensing",
       "type": "cost",
-      "claim": "Microsoft Copilot user subscription license costs are excluded from Cost & forecast.",
+      "claim": "Microsoft Copilot user subscription licence costs are excluded from Cost & forecast.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/cost-forecast",
       "quote": "Microsoft Copilot user subscription license costs aren't included.",
@@ -289,43 +421,54 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "summary; What's changing; Governance guidance: At rollout",
+      "n": 37,
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The app offers forecasts that are estimates rather than guarantees.",
+      "claim": "The page provides estimated future spending forecasts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/cost-forecast",
-      "quote": "Forecast values are estimates and aren't a guarantee of future cost.",
+      "quote": "Projected cost estimates the user-based cost at the end of the selected time period, based on recent usage.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 38,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Forecast scenarios can model a spend cap or a model mix.",
+      "claim": "Forecast scenarios can estimate the impact of a monthly spend cap.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/cost-forecast",
-      "quote": "Spend cap: Estimate the impact of applying a monthly spending cap; Model mix: Estimate the impact of shifting usage between models or providers",
+      "quote": "Spend cap: Estimate the impact of applying a monthly spending cap",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 39,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "A scenario changes only the forecast comparison, not live policies or user limits.",
+      "claim": "Forecast scenarios can estimate the impact of changing the model mix.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/cost-forecast",
-      "quote": "A scenario changes only the forecast comparison. It doesn't modify live access, model routing, spending policies, budgets, or user limits.",
+      "quote": "Model mix: Estimate the impact of shifting usage between models or providers",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Why it matters; Governance controls; rationale: risk",
+      "n": 40,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The app's reporting budget target does not configure a spending policy or enforce a spending limit.",
+      "claim": "The app lets users create a reporting budget target.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/cost-forecast",
+      "quote": "If no reporting budget has been configured, the Add a budget card lets you create a budget target for the organizational scope you can access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Creating a reporting budget target neither configures a spending policy nor enforces a limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/cost-forecast",
       "quote": "A reporting budget target helps you analyze spending. Creating the target doesn't configure a spending policy or enforce a spending limit. IT admins manage spending policies.",
@@ -333,131 +476,54 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 42,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "A scenario changes only the forecast comparison, not live policies, access or user limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/cost-forecast",
+      "quote": "A scenario changes only the forecast comparison. It doesn't modify live access, model routing, spending policies, budgets, or user limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "What's changing; Why it matters; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "AI value is an estimate.",
+      "claim": "AI value is an estimate documented for Cowork.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/reference/ai-value",
-      "quote": "AI value is an estimate of the labor value associated with AI's contribution.",
+      "quote": "This entire article applies to Cowork assisted hours and value, including customization.\nAI value translates AI assisted hours into an estimated monetary value using an hourly labor rate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing",
-      "type": "applicability",
-      "claim": "The cited AI value methodology is documented for Cowork.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/reference/ai-value",
-      "quote": "This entire article applies to Cowork assisted hours and value, including customization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
+      "n": 44,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "AI value does not represent realized cost savings.",
+      "claim": "Microsoft says AI value does not represent realised cost savings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/reference/ai-value",
-      "quote": "It doesn't represent realized cost savings, increased revenue, or a guaranteed return on investment.",
+      "quote": "AI value is an estimate of the labor value associated with AI's contribution. It doesn't represent realized cost savings, increased revenue, or a guaranteed return on investment.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Data exposure",
-      "type": "default",
-      "claim": "The introduction says consumption insights are on by default for GMs.",
+      "n": 45,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Cost reporting can be analysed by service, model, organisation and group.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
-      "quote": "Consumption insights are on by default for GMs.",
+      "source": "https://learn.microsoft.com/a365-business-analytics/cost-forecast",
+      "quote": "Depending on the data available for your scope, cards can include: - Job function - Model - Service - Organization - Group",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Data exposure",
-      "type": "default",
-      "claim": "An admin must turn consumption insights on for business leaders.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
-      "quote": "For business leaders, an admin must turn them on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "default",
-      "claim": "The updated access guide requires an admin to enable managers' Cost insights through the Manager access policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "Cost insights (spend and billing measures for usage-based billing services) are turned on by an admin. ... In the Edit 'Manager access' policy panel, turn on Scoped access to Cost insights",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
+      "n": 46,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Chief Officer access, Manager access and Analyst access are system-defined policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "The system-defined policies (Chief Officer access, Manager access and Analyst access)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Each system-defined policy uses its respective Chief Officer, Manager or Analyst permission set.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "Three permission sets are created for you, one for each default access policy: Chief Officer, Manager, and Analyst.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Each system-defined policy uses the Global partition containing the organizational population.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "Each one uses the Global partition, which includes everyone in your organizational data, and its own permission set.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[0]; Risk assessment: Data exposure; Governance guidance",
-      "type": "applicability",
-      "claim": "Identifiability controls identifiable employee information, where privacy settings permit it, versus de-identified data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "Identifiability | See identifiable employee information, such as names, where your privacy settings allow it. When it's off, people see de-identified data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[0]; Risk assessment: Data exposure; Governance guidance",
-      "type": "applicability",
-      "claim": "User-level export and insights controls user-level data exports and insights.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "User-level export and insights | Export user-level data, and see user-level insights on specific cards and in Interactive insights. When it's off, the export option is unavailable.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The Cost & forecast Users tab lists people with an assigned usage limit.",
+      "claim": "The Users tab lists people who have assigned usage limits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/cost-forecast",
       "quote": "The Users tab shows people who have an assigned usage limit.",
@@ -465,21 +531,21 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 47,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The Users tab includes users' cost and limit.",
+      "claim": "The Users table includes each person's cost and limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/cost-forecast",
-      "quote": "The table includes: User; Services; Cost; Limit; Percentage of limit; Status",
+      "quote": "The table includes: - User - Services - Cost - Limit - Percentage of limit - Status",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 48,
       "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The Users tab appears only when the viewer's role permits access.",
+      "type": "applicability",
+      "claim": "The Users tab is available only when the viewer's role permits access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/cost-forecast",
       "quote": "The Users tab under Spending limits appears when user limits are assigned and your role permits access.",
@@ -487,10 +553,87 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 49,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Chief Officer access uses the Chief Officer permission set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "The Chief Officer access policy gives a company-wide view (the Global partition) with the Chief Officer permission set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Manager access uses the Manager permission set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "The Manager access policy gives managers insights about their own team (everyone who reports to them directly or indirectly), on the Global partition with the Manager permission set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Analyst access uses the Analyst permission set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "Analyst access | Global | Analyst: the dashboard capabilities plus advanced analysis, custom queries and Power BI reports | People with the Insights Analyst role",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The three system-defined policies use the Global partition, which includes the eligible organisational population.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "Each one uses the Global partition, which includes everyone in your organizational data, and its own permission set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Data exposure; controls[0].note; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Identifiability controls whether viewers see identifiable employee information where privacy settings allow it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "Identifiability | See identifiable employee information, such as names, where your privacy settings allow it. When it's off, people see de-identified data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Data exposure; controls[0]; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "User-level export and insights controls export of user-level data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "User-level export and insights | Export user-level data, and see user-level insights on specific cards and in Interactive insights. When it's off, the export option is unavailable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Data exposure; controls[0]",
+      "type": "applicability",
+      "claim": "User-level export and insights also controls access to user-level insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "Export user-level data, and see user-level insights on specific cards and in Interactive insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "A user's effective access combines the permission sets from their assignments.",
+      "claim": "Effective access combines all a user's assignments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
       "quote": "They get the combination of all their permission sets. If a capability is turned on in any one of their permission sets, they have it.",
@@ -498,54 +641,65 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 57,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "One assignment never removes access granted by another, including overlapping custom policies and security-group assignments.",
+      "claim": "One assignment never removes access granted by another.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "One assignment never takes away access that another assignment gives. For example, a person might get access through a ready-made policy, a custom access policy, and a security group at the same time.",
+      "quote": "One assignment never takes away access that another assignment gives.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 58,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Within each partition, a delegate never receives more access than the leader.",
+      "claim": "Within each partition a delegate never receives more access than the leader.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "Within each partition, including custom partitions, a delegate never receives more access than the leader",
+      "quote": "Within each partition, including custom partitions, a delegate never receives more access than the leader, and when the leader's access changes, the delegate's access follows automatically.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 59,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Default access follows the Microsoft Entra ID manager hierarchy, which uploaded organizational data can replace.",
+      "claim": "Default access uses the Microsoft Entra ID manager hierarchy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
-      "quote": "Default access is based on the manager hierarchy in your organization's Microsoft Entra ID data, though can be replaced by organizational data you upload, if you choose to do so.",
+      "quote": "Default access is based on the manager hierarchy in your organization's Microsoft Entra ID data",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 60,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Configurations includes a Manager hierarchy tab for validating data and troubleshooting manager access.",
+      "claim": "Uploaded organisational data can replace Entra ID hierarchy data for default access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
-      "quote": "Use the Manager hierarchy tab to look up a manager ... This tool can help you validate organizational data and troubleshoot a manager's access to team or organization insights.",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "though can be replaced by organizational data you upload, if you choose to do so.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 61,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Configurations has a Manager hierarchy tab for validating data and troubleshooting access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
+      "quote": "Use the Manager hierarchy tab to look up a manager and review the reporting structure and licensing information associated with that manager. This tool can help you validate organizational data and troubleshoot a manager's access to team or organization insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
       "where": "Why it matters; Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Spending policies must be set up for usage-based services and their cost insights.",
+      "claim": "Usage-based cost insights require spending policies to be set up.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
       "quote": "Spending policies for usage-based services must be set up for users to use these services and get cost insights.",
@@ -553,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "n": 63,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "An admin must turn on billing in the Microsoft 365 admin center to see usage-based services and agent metrics.",
+      "claim": "Billing must be enabled in the Microsoft 365 admin center for usage-based services and agent metrics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
       "quote": "The admin must turn on billing in the Microsoft 365 admin center for users to see usage-based services and agents metrics.",
@@ -564,10 +718,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Risk assessment: Change & support",
+      "n": 64,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The Spending limits section appears only when at least one user limit or spending policy applies to the selected scope.",
+      "claim": "Spending limits appears only when a user limit or spending policy applies to the selected scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/cost-forecast",
       "quote": "The Spending limits section appears only when at least one user limit or spending policy applies to the selected scope.",
@@ -575,10 +729,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 65,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Calculator configurations apply tenant-wide.",
+      "claim": "Calculator configuration changes apply tenant-wide.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
       "quote": "Calculator configurations apply at the tenant level.",
@@ -586,10 +740,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 66,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Calculator changes affect dependent metrics.",
+      "claim": "Calculator changes affect dependent metrics and historical trends.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
       "quote": "The changes also apply to dependent metrics and historical trends.",
@@ -597,21 +751,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 67,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Calculator changes affect historical trends.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
-      "quote": "The changes also apply to dependent metrics and historical trends.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Some privacy changes wait for a data refresh and can take up to one week.",
+      "claim": "Some privacy changes take effect after the next refresh, which can take up to one week.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
       "quote": "Some changes don't appear until the next data refresh and can take up to one week.",
@@ -619,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Risk assessment: Change & support; Why it matters; Governance guidance: At rollout",
+      "n": 68,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "AI value calculations depend on administrator-configurable time assumptions.",
+      "claim": "Administrators can configure time assumptions used in AI value calculations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/reference/ai-value",
       "quote": "Time per use case | Estimated time a person would need to complete the use case without AI. Administrators can adjust this estimate to reflect their organization's workflows and expected effort.",
@@ -630,10 +773,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Risk assessment: Change & support; Why it matters; Governance guidance: At rollout",
+      "n": 69,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "AI value calculations depend on administrator-configurable hourly rates.",
+      "claim": "Administrators can configure hourly-rate assumptions used in AI value calculations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/reference/ai-value",
       "quote": "Hourly rate | Estimated hourly labor cost used to calculate AI value. Administrators can adjust this value to reflect their organization's labor-cost assumptions.",
@@ -641,10 +784,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "n": 70,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; Open questions; rationale: cost",
       "type": "licensing",
-      "claim": "The Frontier preview requires at least 50 assigned Copilot licenses in the tenant.",
+      "claim": "The Frontier preview requires at least 50 assigned Copilot licences in the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
       "quote": "The tenant must have at least 50 Copilot licenses assigned.",
@@ -652,21 +795,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 71,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "An Agent 365 license is not required to access the app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
-      "quote": "An Agent 365 license is not required to access the app",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "licensing",
-      "claim": "An Agent 365 license is required to view third-party agent data.",
+      "claim": "An Agent 365 licence is not required to access the app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
       "quote": "An Agent 365 license is not required to access the app but is required to view data on third party agents.",
@@ -674,10 +806,76 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 72,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "An Agent 365 licence is required to view third-party agent data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "An Agent 365 license is not required to access the app but is required to view data on third party agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Agent 365 service description lists Microsoft-service Business Analytics capabilities as core, included with a Microsoft cloud subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
+      "quote": "Export Microsoft service data via CSV or data connectors to Fabric, Power BI, data warehouses and MCP | Agent 365 Business Analytics (Frontier public preview) | Yes | Yes | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists non-Microsoft Business Analytics capabilities as premium rather than core.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
+      "quote": "Build custom or use pre-built reports for non-Microsoft services | Agent 365 Business Analytics (Frontier public preview) | No | Yes | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Agent 365 is available as a standalone subscription for eligible Microsoft 365 subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
+      "quote": "Microsoft Agent 365 is available as a stand-alone subscription for use with eligible Microsoft 365 subscriptions and is also included with Microsoft 365 E7.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Agent 365 is included with Microsoft 365 E7.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
+      "quote": "is also included with Microsoft 365 E7.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Licensing terms specific to Business Analytics general availability have not yet been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Agent 365 Business Analytics general availability licensing prerequisites. Opened app introduction and Agent 365 service description; Business Analytics terms are labelled Frontier preview. Results about Agent 365 GA concern the parent product, not Business Analytics GA.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The mixed licensing model reflects the Copilot preview prerequisite and additional Agent 365 entitlement for third-party agent data.",
+      "claim": "The mixed licensing model reflects the Copilot prerequisite and separate Agent 365 entitlement for third-party data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
       "quote": "The tenant must have at least 50 Copilot licenses assigned. An Agent 365 license is not required to access the app but is required to view data on third party agents.",
@@ -685,65 +883,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Agent 365 service description lists Microsoft-service Business Analytics capabilities as core capabilities included with a Microsoft cloud subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Core capability included with Microsoft cloud subscription ... Export Microsoft service data via CSV or data connectors to Fabric, Power BI, data warehouses and MCP | Agent 365 Business Analytics (Frontier public preview) | Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The service description lists non-Microsoft Business Analytics capabilities as premium rather than core.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Core capability included with Microsoft cloud subscription | Premium capability ... Detailed dashboards to monitor 3P AI spend, forecasts and optimization opportunities | Agent 365 Business Analytics (Frontier public preview) | No | Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Agent 365 is available as a stand-alone subscription with eligible Microsoft 365 subscriptions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Microsoft Agent 365 is available as a stand-alone subscription for use with eligible Microsoft 365 subscriptions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Agent 365 is included with Microsoft 365 E7.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "and is also included with Microsoft 365 E7.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Cost and licensing: Licence; Open questions",
-      "type": "absence",
-      "claim": "Licensing terms specifically for Business Analytics general availability are not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Agent 365 Business Analytics\" \"general availability\" licensing prerequisites; opened the introduction and Agent 365 service description. Results document Business Analytics preview terms and Agent 365 product licensing, not Business Analytics GA terms.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Cost and licensing: Meter",
+      "n": 79,
+      "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The app reports usage-based spend as monetary cost or Copilot Credits.",
+      "claim": "The app can display usage-based spend as monetary cost or Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/cost-forecast",
       "quote": "At the top right of the card, select Total cost or Total credits to switch between monetary cost and Copilot Credits.",
@@ -751,10 +894,10 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Cost and licensing: Meter; Governance controls; rationale: cost",
+      "n": 80,
+      "where": "Why it matters; Cost and licensing; Governance controls; rationale: cost",
       "type": "applicability",
-      "claim": "Monthly Copilot Credits spending limits are configured in Microsoft 365 admin center spending policies rather than the app's reporting budget.",
+      "claim": "Actual Copilot Credits spending limits are configured in Microsoft 365 admin center spending policies, not app reporting targets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
       "quote": "Use the Cost Management dashboard in the Microsoft 365 admin center to enable usage-based billing, activate the default spending policy, create identity-based and resource-based spending policies.",
@@ -762,8 +905,8 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Cost and licensing: Meter",
+      "n": 81,
+      "where": "Cost and licensing",
       "type": "cost",
       "claim": "The default spending policy offers Limit monthly spending.",
       "status": "supported",
@@ -773,10 +916,10 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Cost and licensing: Meter",
+      "n": 82,
+      "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Don't limit monthly spending permits unrestricted credit use against the organization's billing method.",
+      "claim": "Don't limit monthly spending allows unrestricted credit use against the organisation's billing method.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
       "quote": "Don't limit monthly spending - Allows the policy to use credits against the organization's billing method without restrictions.",
@@ -784,8 +927,8 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Cost and licensing: Meter",
+      "n": 83,
+      "where": "Cost and licensing",
       "type": "cost",
       "claim": "Additional spending policies have independent limits and do not inherit the tenant-level limit.",
       "status": "supported",
@@ -795,21 +938,21 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 84,
       "where": "Scope; Open questions",
       "type": "availability",
-      "claim": "The service description marks Business Analytics Frontier public preview capabilities as unavailable in GCC, differing from the roadmap listing.",
+      "claim": "The Agent 365 service description marks Business Analytics Frontier public preview capabilities as unavailable in GCC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "GCC Availability ... Team-level AI spend dashboard for leaders to monitor 1P spend, forecasts and savings | Agent 365 Business Analytics (Frontier public preview) | Yes | Yes | No",
+      "quote": "Team-level AI spend dashboard for leaders to monitor 1P spend, forecasts and savings | Agent 365 Business Analytics (Frontier public preview) | Yes | Yes | No",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
-      "where": "controls[1].note; Scope",
+      "n": 85,
+      "where": "Scope; controls[1].note",
       "type": "availability",
-      "claim": "Viva feature access management controls are not available in GCC High or DoD.",
+      "claim": "Viva feature access controls are not available in GCC High or DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/feature-access-management",
       "quote": "The access controls described in this document aren't available in GCC-High or DoD.",
@@ -817,10 +960,10 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 86,
       "where": "Scope",
       "type": "role",
-      "claim": "Insights analysts, Insights admins and leaders or GMs not automatically detected need access assigned by a Global admin.",
+      "claim": "Insights analysts, Insights admins and other leaders or GMs not detected automatically require Global-admin-assigned access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
       "quote": "Access assigned by a Global admin | - Insights analysts - Insights admins - Other leaders or GMs who aren't detected automatically",
@@ -828,7 +971,7 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 87,
       "where": "Scope",
       "type": "role",
       "claim": "Leaders can assign delegates.",
@@ -839,10 +982,10 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 88,
       "where": "controls[0].note; Scope; Governance controls",
       "type": "role",
-      "claim": "Global administrators, AI administrators and Viva Insights administrators can manage Business Analytics access.",
+      "claim": "Global, AI and Viva Insights administrators can manage Business Analytics access policies, permission sets and partitions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
       "quote": "To manage access in Business Analytics, you need to be a Global administrator, AI administrator, or Viva Insights administrator.",
@@ -850,76 +993,98 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 89,
       "where": "controls[0].ui; Governance controls row 1",
       "type": "admin-path",
-      "claim": "The permission-set path is Business Analytics > Manage > Access management > Permission sets > Manage > System-defined permission sets > permission set > Edit permission set > User-level export and insights or Identifiability.",
+      "claim": "Manage > Access management > Permission sets > Manage > System-defined permission sets > permission set > Edit permission set > User-level export and insights or Identifiability reaches the documented controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "On the Access management page, under Permission sets, select Manage. Under System-defined permission sets, under Manager, select Edit permission set. Turn User-level export and insights, Identifiability or the Report settings on or off.",
+      "quote": "Under System-defined permission sets, under Manager, select Edit permission set.\nTurn User-level export and insights, Identifiability or the Report settings on or off.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
-      "where": "controls[0].api; Governance controls row 1",
+      "n": 90,
+      "where": "controls[0].api; Governance controls row 1; Governance controls final paragraph",
       "type": "absence",
-      "claim": "Microsoft has not documented PowerShell or API automation for the Business Analytics permission-set export and identifiability settings.",
+      "claim": "Microsoft documents no API or PowerShell operation for editing Business Analytics permission sets.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Agent 365 Business Analytics\" \"permission sets\" PowerShell API export Identifiability; read access and identification guides and VFAM reference. Results document UI permission sets and separate VFAM switches, not permission-set automation.",
+      "quote": "Searched: Agent 365 Business Analytics access policies permission sets Graph API PowerShell automation; \"Business Analytics\" \"permission sets\" \"API\" Microsoft Graph. Opened access guide and Viva feature-management references; no permission-set write operation was documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
+      "n": 91,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Editing a permission set affects every access policy that uses it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "A change to a permission set applies to everyone in every policy that uses it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
       "where": "controls[1].ui; Governance controls row 2",
       "type": "admin-path",
-      "claim": "The cited Viva policy path is Settings > Viva > Settings > Manage feature access > Create a policy > app > feature > Access setting.",
+      "claim": "Settings > Viva > Settings > Manage feature access > Create a policy > app > feature > Access setting is the documented Microsoft 365 admin center policy route.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "select Viva from the settings menu. Select the Settings tab and select Manage feature access. Select Create a policy. Name the policy and select the app and feature ... Select the Access setting option",
+      "quote": "Select the Settings tab and select Manage feature access. Select Create a policy. Name the policy and select the app and feature for which you'd like to set the policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
+      "n": 93,
       "where": "controls[1].api; Governance controls row 2",
       "type": "command",
-      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId \"Viva Insights web app\" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables the web app tenant-wide.",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId \"Viva Insights web app\" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables web-app access tenant-wide.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Example: Turn off the Viva Insights web app for all users in your tenant ... ModuleId : VivaInsights; FeatureId : Viva Insights web app; Name : DisableFeatureForAll; IsFeatureEnabled : false; Everyone",
+      "quote": "Example: Turn off the Viva Insights web app for all users in your tenant\nModuleId : VivaInsights\nFeatureId : Viva Insights web app\nName : DisableFeatureForAll\nIsFeatureEnabled : false\nEveryone",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
+      "n": 94,
+      "where": "controls[1].api; Governance controls row 2",
+      "type": "command",
+      "claim": "The web-app policy command's cmdlet and named parameters exist in Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy?view=exchange-ps",
+      "quote": "Add-VivaModuleFeaturePolicy\n    -FeatureId <String>\n    -IsFeatureEnabled <Boolean>\n    -ModuleId <String>\n    -Name <String>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
       "where": "controls[1].note",
       "type": "role",
-      "claim": "The Viva settings page assigns web-app enablement to the AI Administrator.",
+      "claim": "The settings guide permits AI administrators to control web-app access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Enable or disable the Viva Insights web app ... Applies to: AI Administrator",
+      "quote": "Applies to: AI Administrator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 81,
-      "where": "controls[1].note",
-      "type": "role",
-      "claim": "The Viva feature table lists Global admin for managing Viva Insights web-app access.",
+      "n": 96,
+      "where": "controls[1]; Governance controls",
+      "type": "applicability",
+      "claim": "The Viva Insights web-app switch can apply to the tenant, groups or users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "Viva Insights web app | No | Global admin | Viva Insights",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level",
       "severity": null,
       "fix": null
     },
     {
-      "n": 82,
+      "n": 97,
       "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
       "type": "applicability",
-      "claim": "The Viva Insights web app is Business Analytics' master switch, and access policies, roles or delegation cannot override it being off for someone.",
+      "claim": "The Viva Insights web app is Business Analytics' master switch; when off for someone, no role, access policy or delegation restores access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
       "quote": "Viva Insights web app | Master switch for the Business Analytics app. If it's off for someone, no access policy, role or delegation can give them access. | On. Tenant, group or person.",
@@ -927,98 +1092,65 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "Governance controls",
-      "type": "default",
-      "claim": "The Viva Insights web app is on by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "The Viva Insights web app is on by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Turning the Viva Insights web-app control off disables the entire app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Turning this control off disables the entire app, which includes the Microsoft Copilot Dashboard, Copilot Analytics reports, and advanced analysis and admin tools.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
+      "n": 98,
       "where": "controls[2].ui; Governance controls row 3",
       "type": "admin-path",
-      "claim": "The default spending-policy limit is reached through Copilot > Cost Management > Get Started > Activate the default spending policy for your organization > Set the monthly spending limit for this policy > Limit monthly spending.",
+      "claim": "Copilot > Cost Management > Get Started > Activate the default spending policy for your organization > Set the monthly spending limit for this policy > Limit monthly spending reaches the policy limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
-      "quote": "go to Copilot and then the Cost Management node. ... select Get Started. A side-panel with the title Activate the default spending policy for your organization opens. ... In the Set the monthly spending limit for this policy section ... Limit monthly spending",
+      "quote": "In the Set the monthly spending limit for this policy section, select one of the options.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
+      "n": 99,
       "where": "controls[2].api; Governance controls row 3",
       "type": "command",
       "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates a spending policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b",
+      "quote": "APIs under the /beta version are subject to change.\nPATCH /copilot/costManagement/spendingPolicies/{id}",
       "severity": null,
       "fix": null
     },
     {
-      "n": 87,
-      "where": "controls[2].note; Governance controls row 3",
-      "type": "command",
-      "claim": "periodLimit and perUserLimit are updatable request-body properties.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
+      "n": 100,
       "where": "controls[2].note; Governance controls",
       "type": "role",
-      "claim": "Global administrators or Billing administrators can activate the default spending policy using the documented setup.",
+      "claim": "Global or Billing administrators can perform the documented default spending-policy setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
-      "quote": "Sign in to the Microsoft 365 admin center with one of the following administrator roles: Global administrator; Billing administrator",
+      "quote": "Sign in to the Microsoft 365 admin center with one of the following administrator roles: - Global administrator - Billing administrator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 89,
-      "where": "controls[2].note; Governance controls row 3",
-      "type": "availability",
-      "claim": "The spending-policy API is a beta API.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 90,
+      "n": 101,
       "where": "controls[3].ui; Governance controls row 4",
       "type": "admin-path",
-      "claim": "The Cowork toggle is reached through Manage > Configurations > Metric calculators > Cowork assisted hours and value > Edit calculator > Value calculator > Value metrics.",
+      "claim": "Manage > Configurations > Metric calculators > Cowork assisted hours and value > Edit calculator > Value calculator > Value metrics reaches the Cowork toggle.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
-      "quote": "go to Configurations > Metric calculators. Under Cowork assisted hours and value, select Edit calculator. Select the Value calculator tab. On the right, use the Value metrics toggle",
+      "quote": "Under Cowork assisted hours and value, select Edit calculator. Select the Value calculator tab. On the right, use the Value metrics toggle to turn AI value metrics on or off for your organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 91,
+      "n": 102,
+      "where": "controls[3].api; Governance controls row 4; Governance controls final paragraph",
+      "type": "absence",
+      "claim": "Microsoft documents no API or PowerShell operation for Business Analytics calculators or the Cowork value toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Agent 365 Business Analytics calculators privacy minimum group size API PowerShell; \"Business Analytics\" \"calculators\" \"PowerShell\". Opened configurations and access guides; returned automation concerns VFAM, not calculator settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 103,
       "where": "controls[3].note; Governance guidance: At rollout",
       "type": "default",
-      "claim": "The Cowork Value metrics setting is off by default.",
+      "claim": "The Cowork Value metrics toggle is off by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
       "quote": "This setting applies across the tenant and is turned off by default.",
@@ -1026,18 +1158,7 @@
       "fix": null
     },
     {
-      "n": 92,
-      "where": "controls[3].note; Governance controls row 4",
-      "type": "applicability",
-      "claim": "The Cowork Value metrics toggle controls visibility across the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
-      "quote": "Administrators can control whether AI value metrics for Cowork are displayed to users in their organization. This setting applies across the tenant",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 93,
+      "n": 104,
       "where": "controls[3].note; Governance controls",
       "type": "role",
       "claim": "Viva Insights admins can configure Cowork value metrics.",
@@ -1048,54 +1169,43 @@
       "fix": null
     },
     {
-      "n": 94,
-      "where": "controls[3].api; Governance controls row 4; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented PowerShell or API automation for the Business Analytics Cowork value toggle or calculators.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Agent 365 Business Analytics\" \"Value metrics\" PowerShell API calculator; read configurations, AI value and access guides. Results describe UI calculators and the toggle, not calculator or Cowork-toggle automation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 95,
+      "n": 105,
       "where": "controls[4].ui; Governance controls row 5",
       "type": "admin-path",
       "claim": "Manage > Configurations > Privacy > Minimum group size reaches the section containing the group-size control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "In Business Analytics, on the left under Manage, select Configurations, and then select the Privacy tab. Under Minimum group size, in People per group, enter a number.",
+      "quote": "In Business Analytics, on the left under Manage, select Configurations, and then select the Privacy tab. Under Minimum group size, in People per group, enter a number. It must be at least 5.",
       "severity": "minor",
-      "fix": "Extend controls[4].ui.path and its rendered table path to 'Manage > Configurations > Privacy > Minimum group size > People per group'. The cited configurations page supports the section; the already-cited access guide names the input field."
+      "fix": "Extend controls[4].ui.path and the rendered row 5 path to 'Manage > Configurations > Privacy > Minimum group size > People per group', as documented at https://learn.microsoft.com/a365-business-analytics/manage/access. Keep the existing configurations citation, which supports the control's section."
     },
     {
-      "n": 96,
+      "n": 106,
+      "where": "controls[4].api; Governance controls row 5; Governance controls final paragraph",
+      "type": "absence",
+      "claim": "Microsoft documents no API or PowerShell operation for Business Analytics privacy or minimum-group-size settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Agent 365 Business Analytics calculators privacy minimum group size API PowerShell; \"Business Analytics\" \"privacy\" \"minimum group size\" \"Graph\". Opened configurations, access and Viva settings guides; no write operation for these settings was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 107,
       "where": "controls[4].note; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Minimum group size must be at least 5.",
+      "type": "applicability",
+      "claim": "Minimum group size hides aggregated insights for groups below the threshold.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
-      "quote": "Minimum group size is the minimum number of people that must be in a group before aggregated insights are shown. Enter a value of at least 5.",
+      "quote": "Minimum group size is the minimum number of people that must be in a group before aggregated insights are shown.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 97,
+      "n": 108,
       "where": "controls[4].note; Governance controls row 5",
       "type": "applicability",
-      "claim": "Minimum group size does not apply to nonaggregated user-level insights.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
-      "quote": "It doesn't apply to user-level insights that aren't aggregated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 98,
-      "where": "controls[4].note; Governance controls row 5",
-      "type": "applicability",
-      "claim": "The privacy settings also apply to Advanced Analysis in Viva Insights.",
+      "claim": "Business Analytics privacy settings also apply to Advanced Analysis in Viva Insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
       "quote": "Changes made here apply to Business Analytics on the web and in Teams, and to Advanced Analysis in Viva Insights.",
@@ -1103,62 +1213,18 @@
       "fix": null
     },
     {
-      "n": 99,
-      "where": "controls[4].api; Governance controls row 5; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented PowerShell or Graph automation for Business Analytics privacy settings, including minimum group size.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Agent 365 Business Analytics\" \"minimum group size\" PowerShell Graph privacy; read configurations, access and Viva settings guides. Results give UI privacy settings and distinct VFAM operations, not a privacy-setting API or cmdlet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 100,
+      "n": 109,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "System-defined access policies cannot be renamed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "The system-defined policies (Chief Officer access, Manager access and Analyst access) can't be renamed",
+      "quote": "The system-defined policies (Chief Officer access, Manager access and Analyst access) can't be renamed, deleted, or pointed at a different permission set or partition.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 101,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "System-defined access policies cannot be deleted.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "The system-defined policies (Chief Officer access, Manager access and Analyst access) can't be renamed, deleted",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 102,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "System-defined access policies cannot be pointed at a different permission set or partition.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "or pointed at a different permission set or partition.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 103,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Editing the underlying permission set changes what users can do in every policy using it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "A change to a permission set applies to everyone in every policy that uses it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 104,
+      "n": 110,
       "where": "Governance controls",
       "type": "role",
       "claim": "Configuring Copilot value metrics requires both Viva Insights admin and Chief officer roles, or Global admin.",
@@ -1169,7 +1235,172 @@
       "fix": null
     },
     {
-      "n": 105,
+      "n": 111,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "The Viva Insights web app is on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "The Viva Insights web app is on by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 112,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "AutoCxoIdentification is enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "Automatic identification is on by default and is controlled in VFAM by the Copilot Dashboard Auto Enablement control (feature ID AutoCxoIdentification)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 113,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The app has a Use cases page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "Use cases | What do people use Microsoft AI services for?",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 114,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The app has a Cost & forecast page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "Cost & forecast | How is AI cost tracking against budget, and where is it likely to land?",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 115,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The app has a Users & groups page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "Users & groups | Who is using AI services, and how intensely?",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 116,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The app has individual pages for AI services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
+      "quote": "Single entry point per service. Each AI service has one dedicated page, so you can easily move from a summary to service-specific insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 117,
+      "where": "controls[1].note",
+      "type": "role",
+      "claim": "The general Viva feature table lists Global admin for the Viva Insights web-app control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Viva Insights web app | No | Global admin | Viva Insights",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 118,
+      "where": "controls[3].note; Governance controls row 4",
+      "type": "applicability",
+      "claim": "The Cowork Value metrics display setting applies tenant-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
+      "quote": "This setting applies across the tenant and is turned off by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 119,
+      "where": "controls[4].note; Governance controls row 5",
+      "type": "applicability",
+      "claim": "Minimum group size does not apply to unaggregated user-level insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
+      "quote": "It doesn't apply to user-level insights that aren't aggregated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 120,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "System-defined access policies cannot be deleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "The system-defined policies (Chief Officer access, Manager access and Analyst access) can't be renamed, deleted, or pointed at a different permission set or partition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 121,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "System-defined access policies cannot be assigned a different permission set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "can't be renamed, deleted, or pointed at a different permission set or partition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 122,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "System-defined access policies cannot be assigned a different partition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "can't be renamed, deleted, or pointed at a different permission set or partition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 123,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Administrators change the capabilities of default-policy members by editing the underlying permission set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "To change what members of a default policy can do, edit its permission set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 124,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off the Viva Insights web-app control disables the entire app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "Turning this control off disables the entire app, which includes the Microsoft Copilot Dashboard, Copilot Analytics reports, and advanced analysis and admin tools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 125,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "AutoCxoIdentification supports tenant-level policies only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "It works at tenant level only; user and group policies for it are ignored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 126,
       "where": "Governance controls",
       "type": "applicability",
       "claim": "AutoCxoIdentification controls automatic chief officer identification in Business Analytics.",
@@ -1180,32 +1411,10 @@
       "fix": null
     },
     {
-      "n": 106,
-      "where": "Governance controls",
-      "type": "default",
-      "claim": "AutoCxoIdentification is enabled by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Default state: Enabled, meaning that eligible users will be auto-enabled for access to the dashboard based on the identification criteria.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 107,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "AutoCxoIdentification supports only tenant-level policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "This control supports tenant-level policies only, not user or group-level policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 108,
+      "n": 127,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Turning AutoCxoIdentification off stops automatic chief officer assignment.",
+      "claim": "Turning off AutoCxoIdentification stops automatic chief officer assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
       "quote": "When it's off, you choose every chief officer yourself.",
@@ -1213,10 +1422,10 @@
       "fix": null
     },
     {
-      "n": 109,
+      "n": 128,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "People added manually retain access when automatic identification is disabled.",
+      "claim": "Manually added chief officers keep access when automatic identification is disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
       "quote": "People you already added manually keep their access.",
@@ -1224,136 +1433,180 @@
       "fix": null
     },
     {
-      "n": 110,
+      "n": 129,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The older Identification in Copilot Analytics guide describes identification as governed by a dedicated VFAM policy.",
+      "claim": "The Identification in Copilot Analytics page describes a dedicated VFAM policy governing named-user identification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
-      "quote": "Access is governed by a dedicated Viva Feature Access Management (VFAM) policy",
+      "quote": "Access is governed by a dedicated Viva Feature Access Management (VFAM) policy, so administrators decide exactly who in the organization can identify users and view identified outputs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 111,
+      "n": 130,
       "where": "Governance controls",
       "type": "role",
-      "claim": "That identification guide permits Global Administrators or AI Administrators to manage policies in the admin center or PowerShell.",
+      "claim": "The identification page permits Global or AI administrators to manage identification policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
-      "quote": "Only a Microsoft 365 Global Administrator or an AI Administrator can create and manage identification access policies. Either role can perform every step, in both the Microsoft 365 admin center and PowerShell.",
+      "quote": "Only a Microsoft 365 Global Administrator or an AI Administrator can create and manage identification access policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 112,
-      "where": "Governance controls; controls[1].api",
-      "type": "command",
-      "claim": "Add-VivaModuleFeaturePolicy is an Exchange Online Management command supporting the parameters printed for the web-app control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy?view=exchange-ps",
-      "quote": "Add-VivaModuleFeaturePolicy -FeatureId <String> -IsFeatureEnabled <Boolean> -ModuleId <String> -Name <String> ... [-Everyone] ... $false: The feature is not enabled by the policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 113,
-      "where": "Governance controls",
-      "type": "availability",
-      "claim": "The identification guide lists Consumption Dashboard, Copilot Dashboard and Agent Dashboard features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
-      "quote": "Consumption Dashboard data export and Consumption Dashboard insights; Copilot Dashboard data export (Private Preview); Agent Dashboard data export (Private Preview)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 114,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The older identification guide does not give an identification feature ID.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Identification in Copilot Analytics\" \"feature ID\"; opened and read https://learn.microsoft.com/viva/insights/identification-copilot-analytics. It names Add-VivaModuleFeaturePolicy and links to further guidance but supplies no identification feature ID.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 115,
+      "n": 131,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The updated access guide maps the earlier IdentifiableOutput VFAM control to the Identifiability permission-set setting.",
+      "claim": "The identification page documents management through the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
+      "quote": "Either role can perform every step, in both the Microsoft 365 admin center and PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 132,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The identification page names Add-VivaModuleFeaturePolicy in the Exchange Online Management module for policy automation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
+      "quote": "Scripted control using the Exchange Online Management module (Add-VivaModuleFeaturePolicy) - ideal for automation and repeatable rollouts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 133,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The identification page lists Consumption Dashboard data export and insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
+      "quote": "Consumption Dashboard data export and Consumption Dashboard insights",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 134,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The identification page lists Copilot Dashboard data export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
+      "quote": "Copilot Dashboard data export (Private Preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 135,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The identification page lists Agent Dashboard data export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
+      "quote": "Agent Dashboard data export (Private Preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 136,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The Identification in Copilot Analytics page supplies no identification feature ID.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Read the entire cited Identification in Copilot Analytics page for a feature ID, FeatureId and IdentifiableOutput. It names the identification feature and Add-VivaModuleFeaturePolicy but supplies no feature ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 137,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The updated Business Analytics guide maps the earlier IdentifiableOutput VFAM control to Identifiability in permission sets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "Earlier VFAM control | Permission set setting that replaces it ... IdentifiableOutput (identification of named users) | Identifiability",
+      "quote": "IdentifiableOutput (identification of named users) | Identifiability",
       "severity": null,
       "fix": null
     },
     {
-      "n": 116,
-      "where": "Governance controls; Open questions",
+      "n": 138,
+      "where": "Governance controls final paragraph; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not documented PowerShell or API automation for Business Analytics access policies at the time of writing.",
+      "claim": "Microsoft documents no API or PowerShell operation for Business Analytics access policies.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Agent 365 Business Analytics\" \"access policies\" API PowerShell; read the access guide and VFAM references. Results document Business Analytics UI access policies and separate scripted VFAM policies, not automation for Business Analytics access policies.",
+      "quote": "Searched: Agent 365 Business Analytics access policies permission sets Graph API PowerShell automation. Opened access guide and Viva feature-management references; documented commands manage VFAM feature policies, not Business Analytics access policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 117,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published what changes for Business Analytics at general availability.",
+      "n": 139,
+      "where": "controls[2].note; Governance controls row 3",
+      "type": "availability",
+      "claim": "The spending-policy update API is a beta API.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Agent 365 Business Analytics\" \"general availability\" licensing prerequisites; read introduction and service description. Business Analytics remains documented as Frontier preview; product-level Agent 365 GA material does not state Business Analytics GA changes.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 118,
-      "where": "front matter: roadmapId",
-      "type": "record",
-      "claim": "The briefing corresponds to roadmap item 577548.",
+      "n": 140,
+      "where": "controls[2].note; Governance controls row 3",
+      "type": "command",
+      "claim": "The spending-policy update request body can set periodLimit.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 577548",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 119,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-12-14T17:59:32.",
+      "n": 141,
+      "where": "controls[2].note; Governance controls row 3",
+      "type": "command",
+      "claim": "The spending-policy update request body can set perUserLimit.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-12-14T17:59:32\"",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 120,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The medium cost rating reflects additional Agent 365 licensing for third-party agent data rather than metering the reporting app.",
+      "n": 142,
+      "where": "controls[4].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Minimum group size must be at least five people.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/introduction",
-      "quote": "An Agent 365 license is not required to access the app but is required to view data on third party agents.",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
+      "quote": "Enter a value of at least 5.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 143,
+      "where": "controls[4].scope; Governance controls row 5",
+      "type": "applicability",
+      "claim": "Administrators manage minimum group size at tenant level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
+      "quote": "Admins can manage minimum group size at the tenant level within privacy settings.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T11:38:22.591Z",
+    "at": "2027-01-01T19:40:12.912Z",
     "summary": {
       "links": 17,
-      "unreachable": 0,
+      "unreachable": 10,
       "uiPaths": 5,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 4,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1364,33 +1617,33 @@
       },
       {
         "url": "https://learn.microsoft.com/a365-business-analytics/introduction",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/a365-business-analytics/manage/introduction",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/a365-business-analytics/cost-forecast",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/a365-business-analytics/reference/ai-value",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
@@ -1409,8 +1662,8 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
@@ -1424,8 +1677,8 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
@@ -1434,13 +1687,13 @@
       },
       {
         "url": "https://learn.microsoft.com/a365-business-analytics/manage/access#turn-on-cost-insights-for-managers-teams",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/a365-business-analytics/manage/access#understand-controls-that-moved-to-permission-sets",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1449,7 +1702,7 @@
         "side": "ui",
         "governs": "Whether users can export user-level data and view identifiable employee information",
         "docs": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Access management",
@@ -1461,6 +1714,13 @@
           "User-level export and insights or Identifiability"
         ],
         "missing": [
+          "Manage",
+          "Access management",
+          "Permission sets",
+          "Manage",
+          "System-defined permission sets",
+          "permission set",
+          "Edit permission set",
           "User-level export and insights or Identifiability"
         ]
       },
@@ -1486,16 +1746,16 @@
         "side": "api",
         "governs": "Whether the Viva Insights web app is on, for the tenant, groups or users",
         "docs": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-VivaModuleFeaturePolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Spending limits for Copilot Credits that the app reports on",
         "docs": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Cost Management",
@@ -1504,7 +1764,14 @@
           "Set the monthly spending limit for this policy",
           "Limit monthly spending"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Cost Management",
+          "Get Started",
+          "Activate the default spending policy for your organization",
+          "Set the monthly spending limit for this policy",
+          "Limit monthly spending"
+        ]
       },
       {
         "index": 2,
@@ -1520,7 +1787,7 @@
         "side": "ui",
         "governs": "Whether AI value metrics for Cowork are displayed",
         "docs": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Configurations",
@@ -1530,32 +1797,39 @@
           "Value calculator",
           "Value metrics"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Configurations",
+          "Metric calculators",
+          "Cowork assisted hours and value",
+          "Edit calculator",
+          "Value calculator",
+          "Value metrics"
+        ]
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Minimum group size below which aggregated insights are hidden",
         "docs": "https://learn.microsoft.com/a365-business-analytics/manage/configurations",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Configurations",
           "Privacy",
           "Minimum group size"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Configurations",
+          "Privacy",
+          "Minimum group size"
+        ]
       }
     ],
     "roadmapDrift": []
   },
   "history": [
-    {
-      "date": "2026-11-25",
-      "status": "verified",
-      "version": 8,
-      "model": "gpt-6.1-sol"
-    },
     {
       "date": "2026-11-26",
       "status": "verified",
@@ -1619,6 +1893,12 @@
     {
       "date": "2026-12-17",
       "status": "verified",
+      "version": 13,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
+      "status": "verified-with-gaps",
       "version": 13,
       "model": "gpt-6.1-sol"
     }

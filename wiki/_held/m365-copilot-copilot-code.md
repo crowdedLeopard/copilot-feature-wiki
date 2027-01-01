@@ -153,18 +153,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 122 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 136 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 141 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 10
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-25"
+  status: "held"
+  date: "2027-01-01"
   version: 10
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 136
-  confirmed: 136
+  claims: 141
+  confirmed: 139
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "e5d008a31a193f093fc33439368ca165"
 ---
 
@@ -280,10 +282,13 @@ cost: Variable. Building is billed in Copilot Credits through a spending policy 
 impact: Medium. Makers covered by a spending policy that includes Code notice it, and anyone who opens an app they share needs Power Apps Premium or Copilot Managed Runtime spending policy coverage to run it.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope: Users and licences / availability: The stated work-account scope is accounts with an eligible Microsoft 365 Copilot licence and an enabled spending policy including Code, without a tenant-type restriction. | Found: Copilot Code isn't currently available to Microsoft 365 Education tenants or Government Community Cloud (GCC) tenants, even if a Copilot Credits spending policy that includes Code is configured. | Fix: Replace the first sentence under Scope: Users and licences with: 'Work accounts in supported tenants need an eligible Microsoft 365 Copilot licence and coverage under an enabled spending policy that includes Copilot Code. Copilot Code is not currently available to Microsoft 365 Education or GCC tenants, even when such a spending policy is configured.' Cite https://learn.microsoft.com/copilot/code/code-requirements. | Source: https://learn.microsoft.com/copilot/code/code-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: The printed spending-policy wizard path reaches the page for Code users' monthly credit limits. | Found: In the Microsoft 365 admin center, go to Copilot > Cost Management. Select the Configuration tab and then select + Add spending policy. Select monthly budget limits for users (optional). | Fix: End the path at the per-user control: 'Copilot > Cost Management > Configuration > + Add spending policy > Define the policy scope > Identity > Specific groups > Select agents and services > Copilot Code > Set limits and alerts > Monthly budget limits for users'. The already-cited https://learn.microsoft.com/microsoft-365/admin/manage/apps/licensing-credits corroborates selecting Copilot Code. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
-- [supported, minor] Cost and licensing: Meter / cost: The spending-policy page asks for at least 2,000 credits per user per month. | Found: Monthly budget limit for users: Set at least 2,000 credits per user per month | Fix: Keep the attributed 2,000-credit statement and add: 'Microsoft's Copilot Managed Runtime licensing page separately recommends a runtime baseline of 100 credits per user per month; its runtime guidance differs from the general spending-policy minimum.' Cite the already-listed https://learn.microsoft.com/microsoft-365/admin/manage/apps/licensing-credits, Key steps for admins and Step 2. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
-- [supported, minor] Scope: Users and licences / availability: Personal-account Code supports desktop Local sessions only. | Found: Personal account, Local | Build projects using files on your desktop device and use supported repository workflows. | Desktop only, in preview. | Fix: Replace the sentence's start with 'Personal-account Code is in preview and, on an eligible personal plan, supports desktop Local sessions only'. Keep the existing capability exclusions. Add https://learn.microsoft.com/copilot/code/overview to sources. | Source: https://learn.microsoft.com/copilot/code/overview
+- [supported, minor] Cost and licensing: Meter / cost: The general spending-policy page asks for at least 2,000 credits per user per month. | Found: Monthly budget limit for users: Set at least 2,000 credits per user per month | Fix: Keep the attributed minimum and add: 'The Copilot Managed Runtime licensing page separately recommends a runtime baseline of 100 credits per user per month; its runtime guidance differs from the general spending-policy minimum.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/apps/licensing-credits, Key steps for admins and Step 2. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] Scope: Users and licences / availability: Personal-account Code supports desktop Local sessions only. | Found: Personal account, Local | Build projects using files on your desktop device and use supported repository workflows. | Desktop only, in preview. | Fix: Replace the sentence's start with 'Personal-account Code is in preview and, on an eligible personal plan, supports desktop Local sessions only'. Keep the existing exclusions. Add https://learn.microsoft.com/copilot/code/overview to sources. | Source: https://learn.microsoft.com/copilot/code/overview
+- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: The printed spending-policy path reaches the page for Code access and monthly user credit limits. | Found: In the Microsoft 365 admin center, go to Copilot > Cost Management. Select the Configuration tab and then select + Add spending policy. Define the policy scope; Select agents and services; Set limits and alerts. Select monthly budget limits for users (optional). | Fix: End the path at the user-limit control: 'Copilot > Cost Management > Configuration > + Add spending policy > Define the policy scope > Identity > Specific groups > Select agents and services > Copilot Code > Set limits and alerts > Monthly budget limits for users'. Copilot Code selection is corroborated by the already-cited https://learn.microsoft.com/microsoft-365/admin/manage/apps/licensing-credits. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [contradicted, minor] Governance guidance: After rollout / consistency: The instruction to compare build and run consumption points to a controls row that provides policy configuration, not consumption reporting. | Found: After rollout: 'Compare build consumption with run consumption and size build limits separately from runtime limits (row 1).' Row 1: 'Who can use and build with Copilot Code, and their monthly Copilot Credits limit', with an Add spending policy path and a create-policy POST. | Fix: Replace the first After rollout bullet with 'Size build limits separately from runtime limits (row 1).' This retains the documented advice without a reporting instruction lacking a controls-table row.
 -->

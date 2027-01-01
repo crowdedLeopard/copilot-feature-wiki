@@ -3,7 +3,7 @@
   "roadmapId": 518222,
   "title": "Microsoft 365 Copilot app: redesigned navigation pane with longer chat history and quick create for Notebooks and agents",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2027-01-01",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,95 +14,51 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 72,
-    "confirmed": 72,
+    "claims": 73,
+    "confirmed": 73,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing accurately reports the launched navigation change and the documented Notebook and agent controls, including the preview automation restrictions. The Copilot Chat licensing statement needs an updated citation, but no actionable claim requires holding publication.",
+  "summary": "The briefing passes: the roadmap facts and the documented Notebook and agent controls are supported. One minor correction is needed: attribute the eligible-subscription statement for Copilot Chat to the Copilot overview, not the requirements page.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: risk",
+      "where": "front matter: roadmapId",
       "type": "record",
-      "claim": "The Microsoft 365 Copilot app has a simpler, reorganised navigation pane.",
+      "claim": "This briefing describes roadmap item 518222.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "The Microsoft 365 Copilot app now has a simpler, cleaner navigation.",
+      "quote": "\"id\": 518222",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Why it matters; Governance guidance",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "The navigation change includes expanded chat history.",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Key updates include an expanded chat history",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing; Why it matters; Governance guidance",
-      "type": "record",
-      "claim": "The navigation pane includes quick actions to create new Notebooks.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "quick actions to create new Notebooks and Agents",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "title; summary; What's changing; Why it matters; Risk assessment; Governance guidance",
-      "type": "record",
-      "claim": "The navigation pane includes quick actions to create new agents.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "quick actions to create new Notebooks and Agents",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Governance guidance",
-      "type": "record",
-      "claim": "The roadmap describes feature grouping intended to help users find features faster.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "intuitive feature grouping so users can find what they need faster",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap lists Desktop, Mac and Web as the platforms for this change.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
+      "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is December CY2025.",
@@ -113,7 +69,18 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "General Availability is a listed release phase.",
@@ -124,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "Targeted Release is a listed release phase.",
@@ -135,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
@@ -146,21 +113,54 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: previewDate",
+      "n": 9,
+      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap lists Desktop as a platform for the navigation update.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists Mac as a platform for the navigation update.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists Web as a platform for the navigation update.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-05-18T22:30:51.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-18T22:30:51\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: defaultState; What's changing; rationale: impact",
-      "type": "default",
-      "claim": "The redesigned navigation is part of the app experience without an administrator enabling this change.",
+      "where": "title; summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "The update gives the Microsoft 365 Copilot app a simpler, cleaner navigation.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The Microsoft 365 Copilot app now has a simpler, cleaner navigation.",
@@ -169,119 +169,64 @@
     },
     {
       "n": 14,
-      "where": "summary; What's changing",
+      "where": "title; summary; What's changing; Why it matters; Governance guidance",
       "type": "record",
-      "claim": "The roadmap describes the change as already part of the app and gives no required admin step.",
+      "claim": "The navigation update includes expanded chat history.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "The Microsoft 365 Copilot app now has a simpler, cleaner navigation. Key updates include an expanded chat history, quick actions to create new Notebooks and Agents",
+      "quote": "Key updates include an expanded chat history",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn does not describe roadmap item 518222 itself.",
+      "where": "title; summary; What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "The navigation update includes quick actions to create new Notebooks.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"518222\"; \"518222\" Copilot navigation previous layout admin policy Notebook quick action license meter. Opened previous-year-release-notes, copilot-app-overview and configure-copilot-admin-center; searched the release notes for 518222, with no match.",
+      "source": "roadmap record",
+      "quote": "quick actions to create new Notebooks and Agents",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The cited 2025 release notes describe a related navigation change under roadmap ID 516570, not 518222.",
+      "where": "title; summary; What's changing; Why it matters; Governance guidance; Risk assessment",
+      "type": "record",
+      "claim": "The navigation update includes quick actions to create new agents.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
-      "quote": "Streamlined Copilot chat navigation with expanded history [Windows, Web] ... Roadmap ID: 516570",
+      "source": "roadmap record",
+      "quote": "quick actions to create new Notebooks and Agents",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The related release-note entry is in the December 23, 2025 update.",
+      "where": "What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The update groups features to help users find them faster.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
-      "quote": "December 23, 2025 ... Updates released between December 10, 2025, and December 23, 2025.",
+      "source": "roadmap record",
+      "quote": "intuitive feature grouping so users can find what they need faster and unlock more AI value.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "The related release-note entry lists Windows and Web.",
+      "where": "front matter: defaultState; What's changing; rationale: impact",
+      "type": "default",
+      "claim": "The navigation redesign is on as part of the app's existing experience, rather than an opt-in capability.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
-      "quote": "Streamlined Copilot chat navigation with expanded history [Windows, Web]",
+      "source": "roadmap record",
+      "quote": "The Microsoft 365 Copilot app now has a simpler, cleaner navigation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The related release notes say the navigation pane highlights key agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
-      "quote": "The Copilot navigation pane highlights key agents",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The related release notes say the navigation pane removes clutter.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
-      "quote": "The Copilot navigation pane highlights key agents, removes clutter",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The related release notes say visible chat history expands beyond the previous limit of five recent chats.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
-      "quote": "expands visible chat history beyond the previous limit of five recent chats",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Chat search is more prominent in the related release-note description.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
-      "quote": "Chat search is also more prominent for faster access to specific threads.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft has renamed the Microsoft 365 Copilot app to Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
-      "quote": "The Microsoft 365 Copilot app is now called Microsoft Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: licensing.model; Cost and licensing",
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The navigation redesign belongs to the existing Copilot app entitlement, represented by licensing model included.",
+      "claim": "The redesign is included as a new screen layout inside the licensed Copilot app, with no separate entitlement published.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
       "quote": "The app features available for work or school experiences depend on the Microsoft 365 license(s) assigned to the user. Users with a Copilot license get the full Microsoft Copilot app experience.",
@@ -289,18 +234,18 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 20,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Copilot Chat is available with eligible Microsoft 365 subscriptions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "quote": "**Copilot Chat (Basic)** is the standalone baseline experience included with eligible Microsoft 365 licenses.",
       "severity": "minor",
       "fix": "Replace the attribution and quoted Copilot Chat sentence with 'The Microsoft Copilot overview states that Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.' Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources; retain the requirements citation for the other licensing statements."
     },
     {
-      "n": 26,
+      "n": 21,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Licensed Microsoft Copilot capabilities require a Microsoft Copilot licence.",
@@ -311,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 22,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription.",
@@ -322,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 23,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Users need licences for the Microsoft 365 apps and services where they plan to use Copilot.",
@@ -333,109 +278,219 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 24,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No licence specific to this navigation redesign is published.",
+      "claim": "A licence specific to this navigation redesign has not been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot navigation pane update expanded history quick actions Notebooks pricing meter licence. Opened microsoft-copilot-requirements, copilot-app-overview, copilot-license-options and previous-year-release-notes; no redesign-specific licence stated.",
+      "quote": "Searched: 'Copilot app navigation pane update 518222 licensing price meter expanded chat history create notebook quick action'; opened Copilot requirements, app overview, Copilot overview and 2025 release notes. Found product licensing, not a redesign-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for this navigation redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot app navigation pane update 518222 licensing price meter expanded chat history create notebook quick action'; opened Copilot requirements, app overview, Copilot overview and 2025 release notes. No meter for the layout change was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "summary; What's changing",
+      "type": "absence",
+      "claim": "No administrator enablement step is documented for this already-launched navigation update.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Copilot app navigation pane 518222 disable previous layout default navigation update'; opened Configure Microsoft Copilot settings, app overview and 2025 release notes. The record says the app 'now has' the layout; no enablement step was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not document roadmap item 518222 itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"518222\"' and 'Microsoft Copilot app navigation pane 518222 disable previous layout default navigation update'; searched the opened 2025 release notes for 518222. No matching item was found; navigation results identify other roadmap IDs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The related streamlined-chat-navigation release note is attributed to roadmap item 516570, not 518222.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "**Roadmap ID:**[516570]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The related navigation change appears in the December 23, 2025 release-notes update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "## December 23, 2025\n\nUpdates released between December 10, 2025, and December 23, 2025.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter is documented for the navigation redesign.",
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The related release note lists Windows.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot navigation\" \"meter\"; Copilot navigation pane update expanded history quick actions Notebooks pricing meter licence. Opened pay-as-you-go-meters, copilot-license-options and previous-year-release-notes; no navigation meter stated.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "**Streamlined Copilot chat navigation with expanded history** [Windows, Web]",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "controls[0].ui; Governance controls; Governance guidance",
-      "type": "admin-path",
-      "claim": "The Notebook policy is at Microsoft 365 Apps admin center > Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks.",
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The related release note lists Web.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Select Customization ... Select Policy Management. ... Create a new policy configuration or edit an existing one. ... Choose the scope ... In Configure Settings ... Create and view Copilot Pages and Copilot Notebooks",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "**Streamlined Copilot chat navigation with expanded history** [Windows, Web]",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply the Notebook policy through a preview applyOnce baseline.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The related navigation release note says the pane highlights key agents.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
-      "quote": "Create a new configurationMonitor object ... applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "The Copilot navigation pane highlights key agents",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "controls[0].note; Why it matters; Governance controls",
-      "type": "default",
-      "claim": "Create and view Copilot Pages and Copilot Notebooks is Enabled by default.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The related navigation release note says the pane removes clutter.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Copilot Pages and Copilot Notebooks creation | Cloud Policy: Create and view Copilot Pages and Copilot Notebooks | Enabled",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "The Copilot navigation pane highlights key agents, removes clutter",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[0].note; Governance controls",
-      "type": "default",
-      "claim": "Not configured makes Pages and Notebooks creation and integration available, like Enabled.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The related release note describes visible chat history extending beyond the previous limit of five recent chats.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Not configured: Copilot Pages and Copilot Notebooks creation and integration are available to the users.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "expands visible chat history beyond the previous limit of five recent chats.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "controls[0].scope; controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The Cloud Policy UI can apply the policy to All users or a selected group.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The related release note says chat search is more prominent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "From the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Chat search is also more prominent for faster access to specific threads.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[0].note; Scope",
-      "type": "role",
-      "claim": "Creating Cloud Policy settings for Microsoft 365 apps requires the Office Apps admin role.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft has renamed the Microsoft 365 Copilot app to Microsoft Copilot.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-      "quote": "creating Cloud Policy settings for Microsoft 365 apps requires the Office Apps admin role",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
+      "quote": "**The Microsoft 365 Copilot app is now called Microsoft Copilot**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Users whose OneDrive creation is disabled cannot create Copilot Pages or Copilot Notebooks regardless of this policy.",
+      "where": "controls[0].ui; Governance controls; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Notebooks creation control is reached in the Microsoft 365 Apps admin center through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "If your organization disabled the creation of OneDrive, regardless of the setting noted here, these people in your organization can't create Copilot Pages or Copilot Notebooks.",
+      "quote": "Select **Customization** from the left pane.\n3. Select **Policy Management**.\n4. Create a new policy configuration or edit an existing one.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[0].governs; Risk assessment; Open questions; Governance controls",
-      "type": "behaviour",
-      "claim": "Disabling creation with this policy hides the Notebooks module in the Copilot app.",
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply the Notebook policy through the documented preview applyOnce baseline mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
+      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note; Why it matters; Governance controls",
+      "type": "default",
+      "claim": "Create and view Copilot Pages and Copilot Notebooks defaults to Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "**Copilot Pages and Copilot Notebooks creation** | Cloud Policy: *Create and view Copilot Pages and Copilot Notebooks* | Enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].note; Why it matters; Governance controls",
+      "type": "default",
+      "claim": "Not configured leaves Pages and Notebooks creation available, like Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "**Not configured**: Copilot Pages and Copilot Notebooks creation and integration are available to the users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].scope and note; Governance controls",
+      "type": "applicability",
+      "claim": "The Cloud Policy UI can scope this setting to All users or a selected group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "From the **Choose the scope** dropdown list, choose either **All users** or select the group for which you want to apply the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Creating Microsoft 365 apps Cloud Policy settings requires the Office Apps admin role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "creating Cloud Policy settings for Microsoft 365 apps requires the **Office Apps admin** role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].governs; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling Notebooks creation through Cloud Policy hides the Notebooks module in the Copilot app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "When creation is disabled, users are unable to create new Copilot Pages or Notebooks. The Pages module is visible in the Microsoft Copilot app, but the Notebooks module is hidden",
@@ -443,164 +498,21 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment; Open questions",
-      "type": "absence",
-      "claim": "The behaviour of this item's create-Notebook quick action when the policy is disabled is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"create-Notebook\" \"quick action\" Copilot disabled; \"Copilot Notebooks\" \"quick actions\" \"disabled\". Opened cpcn-admin-configuration and previous-year-release-notes; the policy page describes the module, not this item's shortcut.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[1].ui; Risk assessment; Governance guidance; Governance controls",
-      "type": "admin-path",
-      "claim": "Agent and plugin user access is managed at Microsoft 365 admin center > Agents > Settings > User access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access",
-      "quote": "Select Agents > Settings > User access to manage your organization's agents and plugins.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply agent user access through a preview applyOnce baseline.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
-      "quote": "Create a new configurationMonitor object ... applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].note; Why it matters; Governance controls",
-      "type": "default",
-      "claim": "All users is the default User access option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "All users - This option is the default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "No users is an option that denies users access to agents and plugins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "No users - This option means that no users in the organization can access agents and plugins.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 44,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Specific users or groups is a User access option.",
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The applyOnce Notebook baseline uses microsoft.copilot.copilotpagesnotebooks with value 0 or 1.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Specific users or groups - This option lets you select specific users or groups in your organization to have access to agents and plugins.",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "Allows or prevents creating and viewing Copilot Pages and Copilot Notebooks through Microsoft 365 Copilot Chat and Copilot Actions. `0` disables the setting; `1` enables the setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "The default All users agent access remains subject to existing app policies and user assignments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "all users in the organization can access agents and plugins, subject to the existing app policies and user assignments",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[1].note; Risk assessment",
-      "type": "applicability",
-      "claim": "User access does not control Agent Builder creation independently.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/agent-builder-share-manage-agents",
-      "quote": "This setting controls agent and plugin access, not Agent Builder creation independently.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[2]; Risk assessment; Governance controls",
-      "type": "absence",
-      "claim": "There is no separate control to disable Agent Builder creation while keeping agents enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/agent-builder-share-manage-agents",
-      "quote": "Admins can't disable agent creation in Agent Builder separately while keeping agents enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment",
-      "type": "behaviour",
-      "claim": "Creating agents in Agent Builder is a core Copilot capability when agents are enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/agent-builder-share-manage-agents",
-      "quote": "Creating agents in Agent Builder is a core Copilot capability when agents are enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether this item's create-agent shortcut opens Agent Builder.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"create-agent\" \"navigation\" \"Agent Builder\"; \"Copilot\" \"quick actions\" \"Agent Builder\". Opened agent-builder-share-manage-agents and previous-year-release-notes; neither connects item 518222's shortcut to Agent Builder.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[3]; What's changing; Risk assessment; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no tenant-wide UI or API switch to keep the previous navigation layout.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot app navigation pane revert old layout Graph policy; \"Copilot\" \"previous layout\"; \"Copilot app\" \"navigation pane\" \"disable\" \"Graph\". Opened configure-copilot-admin-center, copilotPolicySetting, utcm-copilot-resources and copilot-app-overview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[3].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The documented app experience controls cover Search, Chat, Agents, Pages and Notebooks, Create and the Copilot key rather than a layout-preservation control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-      "quote": "App feature | How to manage it ... Search ... Chat ... Agents ... Pages and Notebooks ... Create ... Copilot key",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[0].note; controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "TCM remediation and applyOnce for the Notebook and agent resources are preview Microsoft Graph beta capabilities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-      "quote": "Tenant Configuration Management (TCM) drift remediation and applyOnce monitors change workload configuration on behalf of the signed-in administrator. These capabilities are available in preview through Microsoft Graph beta.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
       "where": "controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "Notebook policy automation supports tenant-level policies only.",
+      "claim": "TCM Notebook policy automation supports tenant-level policies only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
@@ -608,117 +520,150 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 46,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "TCM operations fail for a Notebook setting configured in any group-level policy.",
+      "claim": "TCM Notebook policy automation fails if the target setting is configured in any group-level policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "ensure that the target setting isn't configured in any group-level policy ... If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
+      "quote": "ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and `applyOnce` fail for that resource.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].ui; Risk assessment; Governance guidance; Governance controls",
+      "type": "admin-path",
+      "claim": "Agent and plugin user access is managed in Microsoft 365 admin center > Agents > Settings > User access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access",
+      "quote": "Select **Agents** > **Settings** > **User access** to manage your organization's agents and plugins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply agent user access through the documented preview applyOnce baseline mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
+      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].note; Why it matters; Governance controls",
+      "type": "default",
+      "claim": "All users is the default for agent and plugin user access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access",
+      "quote": "**All users** - This option is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "No users is an agent user-access option that prevents organization users from accessing agents and plugins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access",
+      "quote": "**No users** - This option means that no users in the organization can access agents and plugins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Specific users or groups is an agent user-access option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access",
+      "quote": "**Specific users or groups** - This option lets you select specific users or groups in your organization to have access to agents and plugins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Why it matters; controls[1].governs; Governance controls",
+      "type": "applicability",
+      "claim": "All users agent access remains subject to existing app policies and user assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access",
+      "quote": "all users in the organization can access agents and plugins, subject to the existing app policies and user assignments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The agent user-access baseline uses microsoft.agent.useraccess and userAssignmentCategory values everyone or noOne.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | `everyone`, `noOne`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Specific users or groups is not a documented value for the TCM agent user-access resource.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched the opened Supported Agent resources for Tenant Configuration Management page: useraccess, AgentUserAccessValueObject, userAssignmentCategory and Specific users or groups. The allowed values are everyone and noOne only.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "The Notebook baseline resource is microsoft.copilot.copilotpagesnotebooks and its value accepts 0 or 1.",
+      "where": "controls[2]; controls[1].note; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "Administrators cannot disable Agent Builder creation separately while keeping agents enabled; User access does not independently control creation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "\"resourceType\": \"microsoft.copilot.copilotpagesnotebooks\" ... value | Write | String ... 0 disables the setting; 1 enables the setting.",
+      "source": "https://learn.microsoft.com/plugins/agent-builder-share-manage-agents",
+      "quote": "Creating agents in Agent Builder is a core Copilot capability when agents are enabled. Admins can't disable agent creation in Agent Builder separately while keeping agents enabled.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "controls[1].note; Governance controls",
-      "type": "command",
-      "claim": "The agent baseline resource microsoft.agent.useraccess uses userAssignmentCategory values everyone or noOne.",
+      "where": "controls[3]; What's changing; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant-wide UI or API switch to retain the previous navigation layout.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "\"resourceType\": \"microsoft.agent.useraccess\" ... userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne",
+      "source": null,
+      "quote": "Searched: 'Microsoft Copilot app navigation pane 518222 disable previous layout default navigation update' and '\"Copilot\" \"previous navigation\" \"setting\"'; opened Configure Microsoft Copilot settings, app overview, copilotPolicySetting and TCM Copilot resources. No layout-retention switch found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "Specific users or groups is not among the documented values of the agent user access baseline resource.",
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The documented Copilot app experience controls cover Search, Chat, Agents, Pages and Notebooks, Create and the Copilot key.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "**Search** ... **Chat** ... **Agents** ... **Pages and Notebooks** ... **Create** ... **Copilot key**",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "A configurationMonitor periodically detects drift in monitorOnly mode.",
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "An appropriate role such as AI Administrator can manage Copilot settings in the Microsoft 365 admin center.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
-      "quote": "runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "To manage Copilot settings in the Microsoft 365 admin center, use an appropriate admin role, such as **AI Administrator**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "applyOnce mode applies a desired-state baseline once rather than periodically monitoring it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
-      "quote": "applies a desired-state baseline once in applyOnce mode ... An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "The calling app needs delegated ConfigurationMonitoring.ReadWrite.All permission for applyOnce.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
-      "quote": "Creating an applyOnce monitor supports delegated permissions only. In addition to the calling app's delegated ConfigurationMonitoring.ReadWrite.All permission",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "The TCM service principal needs delegated CopilotPolicySettings.ReadWrite permission for these applyOnce resources.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
-      "quote": "microsoft.copilot.copilotpagesnotebooks | CopilotPolicySettings.ReadWrite | AI Administrator ... microsoft.agent.useraccess | CopilotPolicySettings.ReadWrite | AI Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "AI Administrator is the required least-privileged signed-in user role for applyOnce on these resources.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
-      "quote": "AI Administrator is the least-privileged role for the signed-in user for remediation and applyOnce; don't assign that user-role requirement to the service principal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Managing Copilot settings in the Microsoft 365 admin center uses an appropriate role such as AI Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-      "quote": "To manage Copilot settings in the Microsoft 365 admin center, use an appropriate admin role, such as AI Administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Cloud Policy changes take up to 90 minutes to be reflected when policy configurations already existed.",
@@ -729,7 +674,7 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 60,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Cloud Policy changes take up to 24 hours to be reflected when no policy configurations previously existed.",
@@ -740,65 +685,87 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 61,
       "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The preview copilotPolicySetting API updates only tenant-level settings and lists Chat pinning, open-content access, image generation, web search and Admin Copilot, not Notebooks or agent access.",
+      "type": "behaviour",
+      "claim": "The beta copilotPolicySetting API updates tenant-level policy settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
-      "quote": "only tenant-level policies are supported ... copilotchatpinning ... blockaccesstoopenfiles ... imagegeneration ... allowwebsearch ... allowinadmincenters",
+      "quote": "only tenant-level policies are supported. User-level and group-level policies aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The copilotPolicySetting supported identifiers cover Chat pinning, open-content access, image generation, web search and Admin Copilot, not Notebooks or agent access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "`microsoft.copilot.copilotchatpinning` ... `microsoft.copilot.blockaccesstoopenfiles` ... `microsoft.copilot.imagegeneration` ... `microsoft.copilot.allowwebsearch` ... `microsoft.copilot.allowinadmincenters`",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A configurationMonitor periodically detects drift in monitorOnly mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
+      "quote": "runs periodically in the background at a scheduled frequency to detect configuration drift in `monitorOnly` mode",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[0].note; controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Graph beta preview applyOnce mode applies a baseline once and supports the Notebook and agent user-access resources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "Tenant Configuration Management (TCM) drift remediation and `applyOnce` monitors change workload configuration on behalf of the signed-in administrator. These capabilities are available in preview through Microsoft Graph beta.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The calling app needs delegated ConfigurationMonitoring.ReadWrite.All for applyOnce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
+      "quote": "Creating an `applyOnce` monitor supports delegated permissions only. In addition to the calling app's delegated `ConfigurationMonitoring.ReadWrite.All` permission",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The TCM service principal needs delegated CopilotPolicySettings.ReadWrite for applyOnce on these Copilot and Agent resources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "[microsoft.copilot.copilotpagesnotebooks](utcm-copilot-resources#copilotpagesnotebooks-resource-type) | `CopilotPolicySettings.ReadWrite` | AI Administrator",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap describes navigation and chat-history changes rather than new data access.",
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The signed-in administrator needs the AI Administrator role for applyOnce on the Notebook and agent user-access resources.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Key updates include an expanded chat history, quick actions to create new Notebooks and Agents, and intuitive feature grouping so users can find what they need faster",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "[microsoft.agent.useraccess](utcm-agent-resources#useraccess-resource-type) | `CopilotPolicySettings.ReadWrite` | AI Administrator",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "No new sign-in mechanism is described for this navigation update.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The Microsoft 365 Copilot app now has a simpler, cleaner navigation. Key updates include an expanded chat history, quick actions to create new Notebooks and Agents, and intuitive feature grouping",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "No new identity mechanism is described for this navigation update.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The Microsoft 365 Copilot app now has a simpler, cleaner navigation. Key updates include an expanded chat history, quick actions to create new Notebooks and Agents, and intuitive feature grouping",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "No new permission is described for this navigation update.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The Microsoft 365 Copilot app now has a simpler, cleaner navigation. Key updates include an expanded chat history, quick actions to create new Notebooks and Agents, and intuitive feature grouping",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
       "where": "Scope: Users",
       "type": "licensing",
-      "claim": "The Copilot app features available to a user depend on their licence.",
+      "claim": "The Copilot app features available to work or school users depend on their licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
       "quote": "The app features available for work or school experiences depend on the Microsoft 365 license(s) assigned to the user.",
@@ -806,26 +773,70 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Scope: Users; rationale: risk",
-      "type": "applicability",
-      "claim": "Tenant settings for agents and Notebooks affect users' access to those features in the app.",
+      "n": 69,
+      "where": "Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "The documentation does not identify whether this item's create-agent quick action opens Agent Builder or how it appears when agent access is restricted.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-      "quote": "Agents | Use the Agents controls described under Data access. ... Pages and Notebooks | Use the applicable Cloud Policy settings to manage whether users can create and view Copilot Pages and Copilot Notebooks.",
+      "source": null,
+      "quote": "Searched: 'Copilot navigation create agent quick action Agent Builder User access hidden'; opened Share and manage agents built in Agent Builder, Agent settings, app overview and 2025 release notes. Found general access and creation guidance, not this item's shortcut behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "The documentation does not specify how this item's create-Notebook quick action appears when Notebook creation is disabled.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot navigation create Notebook quick action hidden disabled policy'; opened Admin policies for Copilot Pages and Copilot Notebooks and 2025 release notes. The policy page documents a hidden Notebooks module, not this item's quick action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap describes navigation changes, not new data access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Key updates include an expanded chat history, quick actions to create new Notebooks and Agents, and intuitive feature grouping so users can find what they need faster and unlock more AI value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "No new sign-in, identity or permission is described for the navigation update.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The Microsoft 365 Copilot app now has a simpler, cleaner navigation. Key updates include an expanded chat history, quick actions to create new Notebooks and Agents, and intuitive feature grouping so users can find what they need faster and unlock more AI value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Users whose OneDrive creation is disabled cannot create Copilot Pages or Copilot Notebooks, regardless of the creation policy setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "If your organization [disabled the creation of OneDrive](/en-us/sharepoint/manage-user-profiles#disable-onedrive-creation-for-some-users), regardless of the setting noted here, these people in your organization can't create Copilot Pages or Copilot Notebooks.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T11:38:23.229Z",
+    "at": "2027-01-01T19:40:13.294Z",
     "summary": {
       "links": 16,
-      "unreachable": 0,
+      "unreachable": 11,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -841,13 +852,13 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
@@ -856,33 +867,33 @@
       },
       {
         "url": "https://learn.microsoft.com/plugins/agent-builder-share-manage-agents",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-agent-resources",
@@ -896,18 +907,18 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&amp;preserve-view=true",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -916,7 +927,7 @@
         "side": "ui",
         "governs": "Whether users can create and view Copilot Notebooks, and so whether the Notebooks module shows in the Copilot app",
         "docs": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Customization",
           "Policy Management",
@@ -925,38 +936,49 @@
           "Configure Settings",
           "Create and view Copilot Pages and Copilot Notebooks"
         ],
-        "missing": []
+        "missing": [
+          "Customization",
+          "Policy Management",
+          "policy configuration",
+          "Choose the scope",
+          "Configure Settings",
+          "Create and view Copilot Pages and Copilot Notebooks"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether users can create and view Copilot Notebooks, and so whether the Notebooks module shows in the Copilot app",
         "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/admin/configurationManagement",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which users or groups can access and install agents and plugins",
         "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings#user-access",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Agents",
           "Settings",
           "User access"
         ],
-        "missing": []
+        "missing": [
+          "Agents",
+          "Settings",
+          "User access"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users or groups can access and install agents and plugins",
         "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/admin/configurationManagement",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -989,6 +1011,12 @@
     {
       "date": "2026-12-17",
       "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
+      "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"
     }

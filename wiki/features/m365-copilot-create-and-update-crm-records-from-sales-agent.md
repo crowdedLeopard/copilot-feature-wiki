@@ -151,15 +151,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-25"
+  status: "verified-with-gaps"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 87
+  claims: 93
+  confirmed: 93
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -261,4 +263,11 @@ Access setting changes can take up to 15 minutes to take effect, and security gr
 risk: Low. The roadmap item states that record creation, updates and deletion are off by default and must be enabled by an administrator for each environment; once on, changes follow each seller's existing CRM permissions.
 cost: Low. Microsoft has published no licence or meter specific to record changes; Sales agent already needs Microsoft 365 Copilot plus Dynamics 365 Sales or Salesforce access, or Dynamics 365 Sales Enterprise or Premium. The known cost is admin time.
 impact: Medium. Sellers using Sales agent with Dynamics 365 Sales notice it, and only in environments where an administrator turns it on.
+-->
+
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: Another licensing option is Dynamics 365 Sales Enterprise or Premium access without a Microsoft 365 Copilot licence. | Found: Dynamics 365 Sales Enterprise or Premium access, without a Microsoft 365 Copilot license | Fix: Keep the licensing options and add: 'The Sales agent FAQ separately says a Microsoft 365 Copilot licence is required to access Sales agent; this differs from the CRM-only option in the use and setup pages.' Cite https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq#sales-agent-in-microsoft-365-copilot, whose licence-error answer states: 'You must have a Microsoft 365 Copilot license to access Sales agent.' | Source: https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat
+- [supported, minor] controls[1].note; Governance controls / behaviour: With environment Sales Chat access off, users can still ask questions and get responses, but those responses contain no Sales data. | Found: They can still ask questions and get responses, but the responses will not include any Sales data. | Fix: Keep the cited access-settings behaviour and add: 'The Sales agent FAQ's access-error answer instead says users will not receive responses when Sales Chat is disabled, although its administrator answer agrees that responses remain available without Sales data.' Cite https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq#sales-agent-in-microsoft-365-copilot. | Source: https://learn.microsoft.com/microsoft-sales-copilot/access-settings
 -->

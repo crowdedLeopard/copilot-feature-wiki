@@ -3,7 +3,7 @@
   "roadmapId": 498640,
   "title": "Microsoft Copilot mobile app: capture voice notes",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2027-01-01",
   "version": 6,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,65 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 55,
-    "confirmed": 55,
+    "claims": 69,
+    "confirmed": 69,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing's roadmap facts, Record instructions, storage statements and licence-assignment controls are supported. Searches confirmed the narrowly stated gaps around recording permissions and a separate voice-notes switch. The scope wording should distinguish unpublished additional prerequisites from the Copilot licence that Microsoft explicitly requires.",
+  "summary": "The briefing passes: Microsoft documents Record, its OneDrive storage, the licence requirement and both licence-assignment routes. Searches confirmed the narrowly stated documentation gaps; the scope sentence should clarify that its prerequisites gap excludes the already documented Copilot licence.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; summary; Risk assessment",
-      "type": "record",
-      "claim": "Voice notes transform offline discussions into structured, actionable and searchable content in Copilot.",
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Users can capture in-person discussions and voice notes in the Copilot mobile app.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "With a Microsoft 365 Copilot license, transform offline discussions into structured, actionable, and searchable content with voice notes in Copilot.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "With a Microsoft 365 Copilot license, users can use Record in the Microsoft 365 Copilot mobile app to capture in-person conversations or voice notes",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing; licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap requires a Microsoft 365 Copilot licence for voice notes.",
+      "claim": "The roadmap describes the resulting content as structured.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "transform offline discussions into structured, actionable, and searchable content with voice notes in Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes the resulting content as actionable.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "transform offline discussions into structured, actionable, and searchable content with voice notes in Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap describes the resulting content as searchable.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "transform offline discussions into structured, actionable, and searchable content with voice notes in Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing; Scope",
+      "type": "record",
+      "claim": "The roadmap names a Microsoft 365 Copilot licence as the prerequisite for voice notes.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "With a Microsoft 365 Copilot license, transform offline discussions into structured, actionable, and searchable content with voice notes in Copilot.",
@@ -47,18 +80,29 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 6,
       "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The roadmap lists Android and iOS.",
+      "claim": "Android is a platform listed for this feature.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "quote": "\"platforms\": [ \"Android\", \"iOS\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
+      "n": 7,
+      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "iOS is a platform listed for this feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Android\", \"iOS\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: status; summary; What's changing; Scope; Governance guidance",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -69,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 9,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The general availability target is August CY2026.",
+      "claim": "The roadmap general availability target is August CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"August CY2026\"",
@@ -80,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 10,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The preview target is July CY2026.",
+      "claim": "The roadmap preview target is July CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"July CY2026\"",
@@ -91,29 +135,40 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 11,
       "where": "front matter: releasePhase; What's changing; Risk assessment; Scope",
       "type": "record",
       "claim": "The roadmap lists General Availability and Preview as release phases.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
+      "n": 12,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed, and no US Government cloud is listed.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
+      "n": 13,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The roadmap record lists no US Government cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
       "claim": "The roadmap record was last modified on 12 October 2026.",
@@ -124,8 +179,8 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "title; What's changing; Scope",
+      "n": 15,
+      "where": "What's changing; Scope",
       "type": "behaviour",
       "claim": "The Microsoft 365 Copilot app is now named Microsoft Copilot.",
       "status": "supported",
@@ -135,21 +190,32 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 16,
       "where": "What's changing",
       "type": "date",
-      "claim": "Microsoft's 15 December 2026 release notes document voice-note capture as Record in the Microsoft 365 Copilot mobile app.",
+      "claim": "Microsoft documents Record in its 15 December 2026 release notes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "December 15, 2026; Record in the Microsoft 365 Copilot mobile app [Android, iOS]",
+      "quote": "December 15, 2026\nUpdates released between December 2, 2026, and December 15, 2026.\nRecord in the Microsoft 365 Copilot mobile app",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 17,
+      "where": "What's changing; summary",
+      "type": "behaviour",
+      "claim": "Microsoft calls the mobile voice-note capability Record.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Record in the Microsoft 365 Copilot mobile app [Android, iOS]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "What's changing; Why it matters; rationale: impact",
       "type": "admin-path",
-      "claim": "Users can start Record from the plus (+) menu in the Copilot Chat prompt box.",
+      "claim": "Users start Record through the plus (+) menu in the Copilot Chat prompt box.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Tap the plus (+) button in the Copilot Chat prompt box and select Record, or long-press the Dictate button.",
@@ -157,43 +223,54 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 19,
       "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Users can also start Record by long-pressing the Dictate button.",
+      "type": "admin-path",
+      "claim": "Users can also start Record by long-pressing Dictate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Users can access Record from the plus (+) menu in the Copilot Chat prompt box or by long-pressing the Dictate button.",
+      "quote": "Tap the plus (+) button in the Copilot Chat prompt box and select Record, or long-press the Dictate button.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 20,
       "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "Stopping Record produces an AI-generated transcript in Copilot Chat.",
+      "claim": "Record generates an AI-generated transcript in Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "With a Microsoft 365 Copilot license, users can use Record in the Microsoft 365 Copilot mobile app to capture in-person conversations or voice notes and get an AI-generated transcript and summary in Copilot Chat. Stop the recording to get a transcript and summary in Copilot Chat",
+      "quote": "get an AI-generated transcript and summary in Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 21,
       "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Stopping Record also produces an AI-generated summary in Copilot Chat.",
+      "claim": "Record generates an AI-generated summary in Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "With a Microsoft 365 Copilot license, users can use Record in the Microsoft 365 Copilot mobile app to capture in-person conversations or voice notes and get an AI-generated transcript and summary in Copilot Chat. Stop the recording to get a transcript and summary in Copilot Chat",
+      "quote": "get an AI-generated transcript and summary in Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Stopping the recording produces the transcript and summary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Stop the recording to get a transcript and summary in Copilot Chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "summary; What's changing; Why it matters; Risk assessment; Cost and licensing; rationale: risk",
       "type": "behaviour",
-      "claim": "Recordings are uploaded to the user's OneDrive for Business before Copilot generates the transcript and summary.",
+      "claim": "Recordings are uploaded to the user's OneDrive for Business.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Recordings are uploaded to the user's OneDrive for Business before Copilot generates a transcript and summary in Copilot Chat.",
@@ -201,19 +278,30 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Risk assessment; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft does not state the permissions a recording receives when Record saves it to OneDrive for Business.",
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The OneDrive upload precedes generation of the transcript and summary.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"Record\" \"recordings\" \"permissions\". Opened Record release notes, September 2026 Copilot blog, data protection and auditing, and content-sharing documentation; none states Record's initial recording permissions.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Recordings are uploaded to the user's OneDrive for Business before Copilot generates a transcript and summary in Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Risk assessment",
+      "n": 25,
+      "where": "What's changing; Risk assessment; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft does not state the permissions assigned when Record saves a recording to OneDrive for Business.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot Record voice notes OneDrive recording permissions sensitivity label Intune app protection prerequisites. Opened Record release notes, data protection and auditing, and content sharing; none states recording-creation permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Microsoft documents sharing complete Copilot conversations through links.",
       "status": "supported",
@@ -223,8 +311,8 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Risk assessment",
+      "n": 27,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Microsoft documents sharing individual Copilot responses through links.",
       "status": "supported",
@@ -234,19 +322,30 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Risk assessment",
+      "n": 28,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Recipients can open a shared Copilot conversation or response.",
+      "claim": "Recipients can open a shared Copilot conversation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/microsoft-copilot-manage-content-sharing",
-      "quote": "When a recipient opens a shared session, they see a snapshot of the conversation as it existed when it was shared. Response sharing lets users share a single Copilot response along with the prompt that generated it.",
+      "quote": "When a recipient opens a shared session, they see a snapshot of the conversation as it existed when it was shared.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Risk assessment",
+      "n": 29,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Recipients can open and continue from a shared response.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/microsoft-copilot-manage-content-sharing",
+      "quote": "Response sharing lets users share a single Copilot response along with the prompt that generated it. Like session sharing, a recipient can continue working from the shared response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "applicability",
       "claim": "Sharing a Copilot conversation or response does not grant access to referenced Microsoft 365 files.",
       "status": "supported",
@@ -256,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "n": 31,
+      "where": "What's changing; Scope; Risk assessment: Change & support; Governance guidance",
       "type": "availability",
-      "claim": "Copilot features roll out gradually to a subset of users within a tenant before expanding, so colleagues may receive the feature at different times.",
+      "claim": "Microsoft introduces Copilot features gradually to a subset of users in a tenant before expanding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
@@ -267,10 +366,21 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Why it matters; Risk assessment",
+      "n": 32,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "availability",
+      "claim": "Gradual rollout can make the capability available to some licensed colleagues before others.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "gradually rolling out to a subset of users within a tenant before expanding across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Microsoft documents that all files stored in OneDrive sites can be retained through a retention policy or retention label.",
+      "claim": "All files in OneDrive sites, including the uploaded recordings, can be retained with a retention policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-policies-sharepoint",
       "quote": "All files stored in SharePoint (and SharePoint Embedded) or OneDrive sites can be retained by applying a retention policy or retention label.",
@@ -278,131 +388,131 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Risk assessment",
-      "type": "behaviour",
-      "claim": "A hidden folder in the user's mailbox stores Copilot prompts and responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
-      "quote": "The user's mailbox (Exchange Online): A hidden folder in the user's mailbox stores user prompts and Copilot responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Why it matters; Risk assessment",
-      "type": "applicability",
-      "claim": "Microsoft documents eDiscovery searches for stored Copilot prompts and responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
-      "quote": "A hidden folder in the user's mailbox stores user prompts and Copilot responses. You can search this content by using eDiscovery, monitor it by using Communication Compliance, and manage it by using retention policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment",
-      "type": "applicability",
-      "claim": "Microsoft documents Communication Compliance monitoring for stored Copilot prompts and responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
-      "quote": "You can search this content by using eDiscovery, monitor it by using Communication Compliance, and manage it by using retention policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Why it matters; Risk assessment",
-      "type": "applicability",
-      "claim": "Microsoft documents retention policies for stored Copilot prompts and responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
-      "quote": "You can search this content by using eDiscovery, monitor it by using Communication Compliance, and manage it by using retention policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not document whether Record applies a sensitivity label to its recording or summary.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"Record\" \"Intune\" \"sensitivity\". Opened Record release notes, September 2026 blog and data-protection documentation; general label inheritance is qualified by support and does not establish Record's labelling behavior.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0].governs and note; Why it matters; Risk assessment; Governance controls",
-      "type": "applicability",
-      "claim": "Licence assignment governs entitlement to licensed Copilot capabilities rather than voice notes separately.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Microsoft Copilot license: Required for licensed Microsoft Copilot capabilities",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Microsoft documents blocking the Copilot app across web, desktop and mobile.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-microsoft-365-mobile",
-      "quote": "If you wish to restrict usage of Copilot in your organization, use the Integrated Apps settings to block it across web, desktop, and mobile.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Microsoft also documents blocking only the Copilot mobile app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-microsoft-365-mobile",
-      "quote": "Alternatively, block the Microsoft Copilot mobile app to restrict access to Copilot on mobile only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment",
-      "type": "applicability",
-      "claim": "The Microsoft Copilot Android app supports Intune app protection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/ref-protected-apps",
-      "quote": "Intune protected apps are enabled with a rich set of mobile application protection policies. | Microsoft Copilot | Android |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment",
-      "type": "applicability",
-      "claim": "The Microsoft Copilot iOS app supports Intune app protection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/ref-protected-apps",
-      "quote": "Intune protected apps are enabled with a rich set of mobile application protection policies. | Microsoft Copilot | iOS |",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 34,
-      "where": "Risk assessment; Open questions",
-      "type": "absence",
-      "claim": "Feature-specific Intune handling of voice-note recordings and output is not documented.",
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "All files in OneDrive sites can be retained with a retention label.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"Record\" \"Intune\" \"sensitivity\". Opened Intune Protected Apps, configure-microsoft-365-mobile and Record release notes. The app is protected, but none describes Record-specific recording or output handling.",
+      "source": "https://learn.microsoft.com/purview/retention-policies-sharepoint",
+      "quote": "All files stored in SharePoint (and SharePoint Embedded) or OneDrive sites can be retained by applying a retention policy or retention label.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A hidden folder in the user's mailbox stores Copilot prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "A hidden folder in the user's mailbox stores user prompts and Copilot responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A hidden folder in the user's mailbox stores Copilot responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "A hidden folder in the user's mailbox stores user prompts and Copilot responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Copilot prompts and responses can be searched with eDiscovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "You can search this content by using eDiscovery, monitor it by using Communication Compliance, and manage it by using retention policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Copilot prompts and responses can be monitored with Communication Compliance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "You can search this content by using eDiscovery, monitor it by using Communication Compliance, and manage it by using retention policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Retention policies can manage Copilot prompts and responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "You can search this content by using eDiscovery, monitor it by using Communication Compliance, and manage it by using retention policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether Record applies a sensitivity label to its recording.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot Record voice notes OneDrive recording permissions sensitivity label Intune app protection prerequisites. Opened Record release notes and data protection and auditing; general label inheritance does not specify Record audio.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure; Open questions; Governance guidance",
+      "type": "absence",
+      "claim": "Microsoft does not state whether Record applies a sensitivity label to its summary.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot Record voice notes OneDrive recording permissions sensitivity label Intune app protection prerequisites. Opened Record release notes, data protection and auditing, and content sharing; none specifies Record summary labeling.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Microsoft documents Intune app protection for Microsoft Copilot on Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/ref-protected-apps",
+      "quote": "These apps support the core App Protection Policy settings\nMicrosoft Copilot | Android | ✔",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Microsoft documents Intune app protection for Microsoft Copilot on iOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/ref-protected-apps",
+      "quote": "These apps support the core App Protection Policy settings\nMicrosoft Copilot | iOS | ✔",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Feature-specific Intune handling of Record recordings and output is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot Record voice notes OneDrive recording permissions sensitivity label Intune app protection prerequisites. Opened Intune Protected Apps, configure-microsoft-365-mobile, and Record release notes; no Record-specific handling stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap description describes capturing and structuring discussions, not automatic actions in other apps.",
+      "claim": "The roadmap description does not describe automatic actions in other apps.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "With a Microsoft 365 Copilot license, transform offline discussions into structured, actionable, and searchable content with voice notes in Copilot.",
@@ -410,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "licensing.notes; Cost and licensing",
+      "n": 46,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Microsoft's service description calls Microsoft 365 Copilot an add-on plan with specific licensing prerequisites.",
+      "claim": "An add-on Microsoft 365 Copilot plan is a documented route to the required entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
@@ -421,10 +531,21 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description calls Microsoft 365 Copilot a plan with specific licensing prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft's requirements page says Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription.",
+      "claim": "Microsoft says a Microsoft Copilot licence can be purchased without a qualifying Microsoft 365 subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription.",
@@ -432,7 +553,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 49,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Users need licences for the Microsoft 365 apps and services where they plan to use Copilot.",
@@ -443,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible plans.",
+      "claim": "Microsoft Copilot is also available with Microsoft 365 E7.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
       "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
@@ -454,62 +575,73 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A price specific to voice notes is not published.",
+      "n": 51,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft's licence-options page also describes an add-on for eligible plans.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"voice notes\" \"price\" \"license\"; Microsoft 365 Copilot Record voice notes spending billing meter Copilot Credits. Opened licence options, service description, Record release notes, meters and usage-based billing overview; no voice-notes price.",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no price specific to voice notes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot Record voice notes price meter Copilot Credits spending limit. Opened Record release notes, licence options, service description, Copilot pay-as-you-go meters, and usage-based billing FAQ; no voice-notes-specific price stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "A meter specific to voice notes is not published.",
+      "claim": "Microsoft publishes no meter specific to voice notes.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot Record voice notes spending billing meter Copilot Credits. Opened Record release notes, Meters for Microsoft Copilot pay-as-you-go services and usage-based billing overview; neither billing page identifies a Record meter.",
+      "quote": "Searched: Microsoft Copilot Record voice notes price meter Copilot Credits spending limit. Opened Record release notes, Copilot pay-as-you-go meters, and usage-based billing FAQ; no voice-note meter documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 54,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "A Copilot Credits rate specific to voice notes is not published.",
+      "claim": "Microsoft publishes no Copilot Credits rate specific to voice notes.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot Record voice notes spending billing meter Copilot Credits. Opened Record release notes, pay-as-you-go meters and usage-based billing overview; read billing search excerpts. No rate identifies Record or voice notes.",
+      "quote": "Searched: Microsoft Copilot Record voice notes price meter Copilot Credits spending limit. Read billing-rate search excerpts and opened Record release notes, pay-as-you-go meters, and usage-based billing FAQ; no Record credit rate stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 55,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft does not document a spending control applying to voice notes.",
+      "claim": "Microsoft documents no spending control as applying to voice notes.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot Record voice notes spending billing meter Copilot Credits. Opened Copilot settings, pay-as-you-go meters and usage-based billing overview; spending policies cover supported metered services, but Record is not identified as one.",
+      "quote": "Searched: Microsoft Copilot Record voice notes price meter Copilot Credits spending limit. Opened Record release notes, pay-as-you-go meters and usage-based billing FAQ; spending policies cover eligible metered experiences, with no Record applicability stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 56,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Recordings stored in a user's OneDrive for Business use that account's storage allocation.",
+      "claim": "The recordings saved in a user's OneDrive for Business use that account's storage allocation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/set-default-storage-space",
-      "quote": "For most subscription plans, the default storage space for each user's OneDrive is 1 TB. Next to \"Storage used,\" look at the max value (for example, 3 GB of 1024 GB).",
+      "quote": "For most subscription plans, the default storage space for each user's OneDrive is 1 TB.\nNext to \"Storage used,\" look at the max value (for example, 3 GB of 1024 GB).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 57,
       "where": "controls[0].note; Scope; Governance controls",
       "type": "role",
       "claim": "Assigning licences requires at least the License Administrator or User Administrator role.",
@@ -520,125 +652,147 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "The scope paragraph reports no additional administrative roles or technical prerequisites specific to voice notes as published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Copilot Record voice notes prerequisites administrator role. Opened Record release notes, requirements and Copilot settings. Record explicitly requires a Copilot licence; no additional Record-specific administrative role or technical prerequisite was found.",
-      "severity": "minor",
-      "fix": "Replace 'No roles or prerequisites specific to voice notes are published.' with 'No additional administrative roles or technical prerequisites specific to voice notes are published beyond the Microsoft 365 Copilot licence already noted.' This avoids appearing to deny the published licence prerequisite."
-    },
-    {
-      "n": 47,
-      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "n": 58,
+      "where": "controls[0].ui; Governance controls; Governance guidance",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses reaches the user's licence-assignment control.",
+      "claim": "Licence assignment is reached in Microsoft 365 admin center at Users > Active users > user > Licenses and Apps > Licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section, select the boxes for the licenses that you want to assign, then select Save changes.",
+      "quote": "In the admin center, go to the Users > Active users page.\nSelect the row of the user that you want to assign a license to.\nIn the right pane, select Licenses and Apps.\nExpand the Licenses section",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[0].api; Governance controls table",
+      "n": 59,
+      "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the specified licence using Microsoft Graph PowerShell.",
+      "claim": "Microsoft Graph PowerShell assigns a licence with Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @().",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[1].ui and api; summary; Governance controls; Governance guidance; Open questions",
+      "n": 60,
+      "where": "controls[0].note; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "Licence assignment governs access to licensed Copilot capabilities as a whole rather than only voice notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot license | Required for licensed Microsoft Copilot capabilities | Not required for eligible users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[1].ui; controls[1].api; summary; Governance controls; Governance guidance",
       "type": "absence",
-      "claim": "A separate tenant or group switch for voice notes is not documented on either the admin UI or automation surface.",
+      "claim": "Microsoft documents no separate tenant or group switch for voice notes on either the admin UI or automation surface.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot\" \"Record\" \"voice notes\" \"admin\"; Microsoft 365 Copilot mobile voice notes Record disable Microsoft Graph policy PowerShell. Opened Copilot settings, Intune mobile configuration, Record release notes and September blog; no separate switch or API.",
+      "quote": "Searched: Microsoft Copilot Record voice notes admin disable tenant groups Graph PowerShell setting. Opened Record release notes, Copilot admin-center settings and Intune mobile configuration; no separate Record UI setting or automation operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 62,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn's Copilot admin-center settings page lists no voice-notes setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot Record voice notes admin disable tenant groups Graph PowerShell setting. Opened and read Configure Microsoft Copilot settings in the Microsoft 365 admin center; no voice-notes or Record setting listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
       "where": "Governance controls",
       "type": "licensing",
       "claim": "Removing the Copilot licence removes entitlement to licensed Copilot capabilities rather than only voice notes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Microsoft Copilot license: Required for licensed Microsoft Copilot capabilities",
+      "quote": "Microsoft Copilot license | Required for licensed Microsoft Copilot capabilities | Not required for eligible users",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Governance controls",
-      "type": "licensing",
-      "claim": "Eligible users can still access Copilot Chat without a Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Microsoft Copilot license: Not required for eligible users. A Microsoft Copilot license isn't required for Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "The Copilot licence is the only entitlement named in the roadmap record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "With a Microsoft 365 Copilot license, transform offline discussions into structured, actionable, and searchable content with voice notes in Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Governance controls",
+      "n": 64,
+      "where": "Scope",
       "type": "absence",
-      "claim": "The Copilot settings documentation lists no voice-notes-specific setting.",
+      "claim": "No roles or prerequisites specific to voice notes are published beyond the licence already described.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot\" \"Record\" \"voice notes\" \"admin\". Opened and read Configure Microsoft Copilot settings in the Microsoft 365 admin center, including user access, data access, actions and app settings; no Record or voice-notes setting is listed.",
-      "severity": null,
-      "fix": null
+      "quote": "Searched: \"Record\" \"voice notes\" \"admin\" prerequisites permissions. Opened Record release notes, Copilot requirements and admin-center settings; Record explicitly names a Copilot licence, but no additional Record-specific role or technical prerequisite.",
+      "severity": "minor",
+      "fix": "Replace 'No roles or prerequisites specific to voice notes are published.' with 'No additional administrative roles or technical prerequisites specific to voice notes are published beyond the Microsoft 365 Copilot licence already noted.'"
     },
     {
-      "n": 54,
+      "n": 65,
       "where": "front matter: defaultState; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "Record is user-opt-in: licensed mobile users choose whether to invoke it.",
+      "claim": "Record is user-opt-in: licensed users choose whether to start recording.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Users can access Record from the plus (+) menu in the Copilot Chat prompt box or by long-pressing the Dictate button.",
+      "quote": "Tap the plus (+) button in the Copilot Chat prompt box and select Record, or long-press the Dictate button.\nSearched: Microsoft Copilot Record voice notes admin disable tenant groups Graph PowerShell setting; no separate admin switch found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "front matter: licensing.model; licensing.notes; rationale: cost",
-      "type": "licensing",
-      "claim": "The add-on licensing model describes the Copilot entitlement, with the notes also identifying Microsoft 365 E7 as an entitlement route.",
+      "n": 66,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Microsoft documents blocking the Copilot app across web, desktop and mobile.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-microsoft-365-mobile",
+      "quote": "If you wish to restrict usage of Copilot in your organization, use the Integrated Apps settings to block it across web, desktop, and mobile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Microsoft also documents blocking only the Copilot mobile app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-microsoft-365-mobile",
+      "quote": "Alternatively, block the Microsoft Copilot mobile app to restrict access to Copilot on mobile only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls",
+      "type": "licensing",
+      "claim": "Eligible users can still access Copilot Chat without the Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "A Microsoft Copilot license isn't required for Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The record lists Microsoft 365 and Microsoft Copilot (Microsoft 365) as its products.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [ \"Microsoft 365\", \"Microsoft Copilot (Microsoft 365)\" ]",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T04:46:38.478Z",
+    "at": "2027-01-01T19:40:13.476Z",
     "summary": {
       "links": 14,
-      "unreachable": 0,
+      "unreachable": 12,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -649,8 +803,8 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
@@ -659,58 +813,58 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/app-management/ref-protected-apps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/intune/app-management/configuration/configure-microsoft-365-mobile",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/retention-policies-sharepoint",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/set-default-storage-space",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/manage/microsoft-copilot-manage-content-sharing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -719,23 +873,28 @@
         "side": "ui",
         "governs": "Which users hold the Microsoft 365 Copilot licence the roadmap names as the prerequisite",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Users",
           "Active users",
           "Licenses and Apps",
           "Licenses"
         ],
-        "missing": []
+        "missing": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which users hold the Microsoft 365 Copilot licence the roadmap names as the prerequisite",
         "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-MgUserLicense",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -798,6 +957,12 @@
     {
       "date": "2026-12-16",
       "status": "verified",
+      "version": 6,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
+      "status": "verified-with-gaps",
       "version": 6,
       "model": "gpt-6.1-sol"
     }

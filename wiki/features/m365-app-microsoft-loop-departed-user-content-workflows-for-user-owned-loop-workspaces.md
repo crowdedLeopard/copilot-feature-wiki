@@ -136,15 +136,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 79
+  claims: 82
+  confirmed: 81
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -242,9 +244,11 @@ cost: Low. The cost shown is admin time for a manual offboarding step, and retai
 impact: Low. SharePoint Embedded administrators and the custodians they nominate (typically a departed user's manager) are the people who notice.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; Why it matters; Scope / behaviour: Each user has one SharePoint Embedded container holding their Copilot Pages, Copilot Notebooks and Loop My workspace content. | Found: User-owned: A single container per user that holds their Copilot Pages, Copilot Notebooks, and Loop My workspace content. | Fix: Acknowledge the conflicting cited storage article at https://learn.microsoft.com/microsoft-365/loop/cpcn-storage: 'The grant-access, requirements and Loop storage articles describe Pages and Notebooks in the shared personal container. The Copilot storage article instead says current Pages and Notebooks are in OneDrive for Business; those created before November 2025 remain in SharePoint Embedded. This briefing covers content in user-owned containers.' Change the title to 'Microsoft Loop: departed-user handoff for content in user-owned containers'. Start the summary 'For content in a departed user's user-owned Loop container, the OneDrive deletion schedule applies, but access and notification require a manual handoff.' Qualify Scope as 'container-held Copilot Pages, Copilot Notebooks and Loop My workspace', and qualify the general Pages/Notebooks statements about manual handoff, rebuilding and SharePoint quota with that same container-held scope. | Source: https://learn.microsoft.com/microsoft-365/loop/grant-access
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist's instruction to assign the SharePoint Embedded Administrator role has no corresponding role-assignment control row. | Found: Assign the SharePoint Embedded Administrator role to the people who run offboarding Controls: retention, custodian access, automatic manager access, principal owner reassignment, recovery; no administrator-role assignment row. | Fix: Remove the Before rollout bullet 'Assign the SharePoint Embedded Administrator role to the people who run offboarding, so they can add custodians and transfer containers.' Keep the documented role requirements in Scope and the existing control notes; do not add a new row.
+- [supported, minor] title; summary; What's changing; Why it matters; Scope / behaviour: Each user has one SharePoint Embedded container holding their Copilot Pages, Copilot Notebooks and Loop My workspace content. | Found: User-owned: A single container per user that holds their Copilot Pages, Copilot Notebooks, and Loop My workspace content. | Fix: Acknowledge the disagreement with the cited https://learn.microsoft.com/microsoft-365/loop/cpcn-storage: 'The grant-access, requirements and Loop storage pages describe a shared user-owned container. The Copilot storage page says Pages and Notebooks created before November 2025 remain in SharePoint Embedded; newer Pages and Notebooks use OneDrive for Business. This briefing covers content in user-owned containers.' Change the title to 'Microsoft Loop: departed-user handoff for content in user-owned containers'. Replace the summary with 'For content in a departed user's user-owned Loop container, the OneDrive deletion schedule applies, but access and notification require a manual handoff. Admins can add a custodian or reassign the container.' Qualify the general Pages/Notebooks statements about manual handoff, copying, rebuilding and SharePoint quota as applying to container-held content, and change Scope to 'container-held Copilot Pages, Copilot Notebooks and Loop My workspace'. | Source: https://learn.microsoft.com/microsoft-365/loop/grant-access
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist instructs administrators to assign the SharePoint Embedded Administrator role, but the controls table has no role-assignment row. | Found: Assign the SharePoint Embedded Administrator role to the people who run offboarding. Controls: retention, custodian access, automatic manager access, principal owner reassignment and recovery; no role-assignment row. | Fix: Remove the Before rollout bullet 'Assign the SharePoint Embedded Administrator role to the people who run offboarding, so they can add custodians and transfer containers.' Retain the role requirements in Scope and existing control notes; do not add a row.
+- [supported, minor] Governance guidance: Before rollout / admin-path: SharePoint admin center > Settings > Retention reaches the page on which the tenant retention value is checked. | Found: Select the Retention setting. Enter a value from 30 through 3650 in the Days to retain files a deleted user's OneDrive box. | Fix: Complete the checklist path as 'SharePoint admin center > Settings > Retention > Days to retain files a deleted user's OneDrive', matching the existing controls[0].ui. | Source: https://learn.microsoft.com/sharepoint/set-retention
+- [supported, minor] Why it matters / behaviour: Copilot Pages are a place where users keep AI-generated work. | Found: Once Copilot generates the content, you can edit and refine it directly within the page. Your pages will be saved unless you delete them. You can revisit and reuse the content for future projects or assessments. | Fix: Add the supporting source 'Introduction to Microsoft Copilot Pages' at https://techcommunity.microsoft.com/blog/nonprofittechies/introduction-to-microsoft-copilot-pages/4421413 to sources, or remove 'AI-generated' from the introductory sentence. | Source: https://techcommunity.microsoft.com/blog/nonprofittechies/introduction-to-microsoft-copilot-pages/4421413
 -->

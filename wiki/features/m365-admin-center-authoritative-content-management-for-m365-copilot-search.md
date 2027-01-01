@@ -96,15 +96,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -209,8 +211,8 @@ cost: Low. The SharePoint page for this feature names a Microsoft Copilot licenc
 impact: Low. Admins configure it, and users see an effect only for sites an admin designates, such as a 'From your organization' label and, per the roadmap, better ranking in Copilot Search.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / Licence; Scope; Governance guidance / Before rollout / licensing: The SharePoint Advanced Management prerequisites grant supporting capabilities when at least one tenant user has a Microsoft Copilot licence. | Found: At least one user in your organization is assigned a Microsoft Copilot license. (The user doesn't need to be a SharePoint administrator.) | Fix: After the tenant-level licensing statement, add: "The Set-SPOSite reference describes designation by 'an admin with a Copilot license', whereas the SharePoint Advanced Management prerequisites say the licensed user need not be a SharePoint administrator." Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps#-isauthoritative for the first clause and retain the prerequisites citation. | Source: https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites
+- [supported, minor] Cost and licensing; Scope; Governance guidance: Before rollout / licensing: Supporting SharePoint Advanced Management capabilities are available when at least one tenant user has a Microsoft Copilot licence. | Found: At least one user in your organization is assigned a Microsoft Copilot license. (The user doesn't need to be a SharePoint administrator.) | Fix: After the tenant-level licensing statement, add: "The Set-SPOSite reference describes designation by 'an admin with a Copilot license', whereas the SharePoint Advanced Management prerequisites say the licensed user need not be a SharePoint administrator." Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps#-isauthoritative and retain the prerequisites citation. | Source: https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-prerequisites
 -->
