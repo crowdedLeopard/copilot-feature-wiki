@@ -120,18 +120,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 94 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 6
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-30"
+  status: "held"
+  date: "2027-01-01"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 94
+  confirmed: 93
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "37ae429bbe4636f4d959cdc2780ff2e1"
 ---
 
@@ -228,8 +230,10 @@ cost: Low. The only cost the sources show is admin and communication time; Micro
 impact: Medium. Meeting organisers see a changed Record and transcribe automatically menu, and the setting disappears where both policies block it. It arrives without admin action.
 -->
 
-<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: enforcement routes / licensing: Automatic recording can be enforced with a meeting template or sensitivity label, with the Teams Premium qualification stated only for templates. | Found: With a Teams Premium license, you can use Meeting templates or Sensitivity labels to enforce a value for this setting. | Fix: Replace 'Learn also says automatic recording can be enforced with a meeting template or a sensitivity label' with 'With a Teams Premium license, automatic recording can be enforced with a meeting template or a sensitivity label'. Cite https://learn.microsoft.com/microsoftteams/recording-transcription-overview for this qualification. Keep the existing sentence about organisers needing Teams Premium to use assigned templates. | Source: https://learn.microsoft.com/microsoftteams/recording-transcription-overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls table / applicability: The documented visibility policy is caveated as not confirmed to interact with the new options. | Found: You can control whether organizers have access to the Record and transcribe automatically setting in meeting options, webinars, and town halls. | Fix: Replace 'Not confirmed to interact with the new options.' in controls[0].note and the rendered table note with 'Controls whether organisers have access to Record and transcribe automatically in Meeting options.' Keep the narrower open question about how individual new choices interact with the policy. | Source: https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording
+- [supported, minor] controls[0].note; Governance controls table / applicability: The documented visibility policy is caveated as not confirmed to interact with the new options. | Found: You can control whether organizers have access to the Record and transcribe automatically setting in meeting options, webinars, and town halls. | Fix: Replace 'Not confirmed to interact with the new options.' in controls[0].note and the rendered table note with 'Controls whether organisers have access to Record and transcribe automatically in Meeting options.' Retain the narrower question about how the individual new choices interact with the policy. | Source: https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording
 -->

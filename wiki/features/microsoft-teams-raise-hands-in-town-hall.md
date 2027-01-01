@@ -109,15 +109,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2027-01-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -217,8 +219,9 @@ cost: Medium. Costs include producer briefing time and Attendee Capacity Pack ad
 impact: Medium. Town hall organisers, presenters and producers get a new way to run audience participation, and attendees of their town halls see the raise hand option.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: An attendee brought on screen who shares camera and microphone is seen and heard by the whole audience. | Found: When you bring an attendee on screen, they'll have access to turn on their mic and camera. If they do, they’ll be seen and heard by everyone at the event. | Fix: Cite https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams for the statement that attendees brought on screen can be seen and heard by everyone, and add that page to sources. | Source: https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: An attendee brought on screen who turns on their camera is seen by everyone at the event. | Found: When you bring an attendee on screen, they'll have access to turn on their mic and camera. If they do, they’ll be seen and heard by everyone at the event. | Fix: Cite https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams for the whole-audience visibility statement and add that page to sources. | Source: https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: An attendee brought on screen who turns on their microphone is heard by everyone at the event. | Found: When you bring an attendee on screen, they'll have access to turn on their mic and camera. If they do, they’ll be seen and heard by everyone at the event. | Fix: Cite https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams for the whole-audience audibility statement and add that page to sources. | Source: https://support.microsoft.com/teams/meetings/host-a-town-hall-in-microsoft-teams
 -->

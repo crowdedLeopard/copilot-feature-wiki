@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 95 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 83 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 93
+  claims: 83
+  confirmed: 81
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -193,11 +195,11 @@ cost: Low. Interpreter comes with the Microsoft Copilot licence and Microsoft sa
 impact: Medium. Users who turn on Interpreter in multilingual meetings and calls notice the new voices, cues and feedback prompts; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; rationale: impact / behaviour: The new in-product feedback appears as feedback prompts. | Found: Searched: Teams Interpreter feedback prompts in-product feedback mechanism activation audio notification. Read interpreter-agent-teams and teams-admin; the roadmap says feedback mechanisms, not prompts, and no feature-specific passage establishes prompts. | Fix: Replace 'feedback prompts' with 'in-product feedback mechanisms' in Why it matters and the impact rationale; the roadmap establishes mechanisms, not how they are presented.
+- [unsupported, major] Why it matters; rationale: impact / behaviour: The new in-product feedback appears as feedback prompts. | Found: Searched: "Interpreter" "feedback prompts"; Teams Interpreter in-product feedback prompts shimmer effects activation notification other participants. Read interpreter-agent-teams, teams-admin and the support page; feedback buttons are documented, not new prompts. | Fix: Replace 'feedback prompts' with 'in-product feedback mechanisms' in Why it matters and the impact rationale.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Languages / availability: The language list presents the nine languages documented on the Interpreter admin page without mentioning the release notes' additional language support. | Found: Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish. | Fix: Prefix the list with 'The Interpreter admin page lists' and append: 'The Teams admin release notes for May 20, 2026 also state that Traditional Chinese is officially supported.' Cite https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [unsupported, minor] rationale: impact / behaviour: Users who do not turn on Interpreter see no change. | Found: Searched: Teams Interpreter simultaneous enhancements shimmer effects only Interpreter users other participants no change. Read interpreter-agent-teams and teams-admin; neither guarantees no change for others. The roadmap makes no blanket no-change statement. | Fix: Remove '; other users see no change' from the impact rationale. Retain the description of the new voices, activation cues and in-product feedback for Interpreter users.
+- [supported, minor] Scope: Languages / availability: The language list is Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish. | Found: Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish. | Fix: Replace the bullet with: 'The Interpreter admin page lists Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish. The Teams admin release notes for May 20, 2026 also state that Traditional Chinese is officially supported.' Cite https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [unsupported, minor] rationale: impact / behaviour: People who do not turn on Interpreter see no change from the enhancements. | Found: Searched: "Interpreter" "shimmer" "participants"; Teams Interpreter in-product feedback prompts shimmer effects activation notification other participants. Read interpreter-agent-teams, teams-admin and the support page; none establishes no change for non-users. | Fix: Remove '; other users see no change' from the impact rationale.
 -->

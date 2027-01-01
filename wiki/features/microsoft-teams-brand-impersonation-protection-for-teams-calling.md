@@ -114,15 +114,17 @@ changes:
     note: "Corrected: removed Set-CsTeamsCallingPolicy -ReportCall as the automation for call reporting; the reference documents it only as showing or hiding the Report call toggle, and says it currently has no effect."
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2027-01-01"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 59
+  confirmed: 58
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -223,9 +225,9 @@ cost: Low. The only cost the sources show is admin and communication time; licen
 impact: Low. Per the roadmap item, only users of Teams on desktop and Mac who receive a first-contact call from an external user are in scope.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The cited Teams Calling reporting page gives Teams admin center > Voice > Calling policies > policy > Report call to enable reporting. | Found: go to Voice > Calling policies. Select a policy. Turn on the setting: Report call. | Fix: Keep the cited path and add to row 3's note: 'The User reported settings in Microsoft Teams page instead gives Teams admin center > Calling settings > General > Report a call (https://learn.microsoft.com/defender-office-365/submissions-teams).' | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist tells administrators to review user-reported calls in Defender, but the controls table has no monitoring row for that review. | Found: After rollout: 'review calls users report as security concerns in the Microsoft Defender portal'. The table contains only the protection-setting gap, external-domain blocking and enabling user call reporting. | Fix: Remove the After rollout bullet 'For non-government tenants, review calls users report as security concerns in the Microsoft Defender portal, where reporting is enabled.' It names a monitoring control with no table row; do not add a row.
+- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The cited preview reporting page gives Teams admin center > Voice > Calling policies > policy > Report call to enable reporting. | Found: # End user reporting for Teams Calling (Preview) In the left navigation ... go to **Voice > Calling policies**. ... Select a policy. ... Turn on the setting: **Report call**. | Fix: Keep the path and its Preview qualifier. Add to controls[2].note: 'The User reported settings in Microsoft Teams page instead gives Teams admin center > Calling settings > General > Report a call (https://learn.microsoft.com/defender-office-365/submissions-teams).' | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist instructs administrators to review user-reported calls in Defender without a corresponding monitoring row in the controls table. | Found: After rollout: 'review calls users report as security concerns in the Microsoft Defender portal'. The table has only the protection-setting gap, external-domain blocking and enabling user call reporting. | Fix: Remove the After rollout bullet 'For non-government tenants, review calls users report as security concerns in the Microsoft Defender portal, where reporting is enabled.' It names a monitoring control without a table row; do not add a row.
 -->

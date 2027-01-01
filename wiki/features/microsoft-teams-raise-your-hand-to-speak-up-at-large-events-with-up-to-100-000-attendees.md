@@ -166,15 +166,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2027-01-01"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -283,10 +285,10 @@ cost: Medium. Events above 3,000 attendees with engagement features need an Atte
 impact: Medium. Noticed by the organisers, producers and audiences of events above 20,000 attendees, such as all-company town halls, rather than by most users.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].api; Governance controls / command: POST /v1.0/users/{id}/assignLicense is the general Microsoft Graph user-license assignment operation shown for attendee pack automation. | Found: Add or remove licenses for the user ... POST /users/{id | userPrincipalName}/assignLicense ... addLicenses ... licenses to add ... removeLicenses ... skuIds that identify the licenses to remove. | Fix: Append to controls[3].note and its rendered note: 'The request body uses addLicenses to specify licences to add and removeLicenses to specify skuIds to remove.' These properties are documented at https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0 and already described in the prose. | Source: https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0
-- [supported, minor] controls[3].note; Scope: Admin roles; Governance controls / role: Assigning attendee packs requires Global Administrator. | Found: You must be assigned the Global Administrator role to access the License Management section and manage all licensing capabilities in the Teams admin center. | Fix: In Scope and the prose after the controls table, replace the unqualified role assertion with 'Assigning attendee packs in the Teams admin center requires Global Administrator.' The cited Graph reference supports delegated assignment by Directory Writers, License Administrator and User Administrator; keep the existing UI-specific control note. | Source: https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage
-- [supported, minor] controls[4].api; Governance controls / command: The reactions how-to gives Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions Disabled to set the default to Off. | Found: To set the default value for meeting reactions to Off for organizers with the policy ... Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions Disabled | Fix: Replace the call in controls[4].api and its rendered table with 'Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions $false'. The cited reference https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps says 'Set to false' and defines Boolean. Retain the prose explaining the disagreement with the how-to. | Source: https://learn.microsoft.com/microsoftteams/manage-reactions-meetings
+- [supported, minor] controls[3].api and .note; Governance controls: Graph assignment / command: POST /v1.0/users/{id}/assignLicense is the general Graph user-license assignment call used for attendee pack automation. | Found: Add or remove licenses for the user ... POST /users/{id | userPrincipalName}/assignLicense ... addLicenses ... specify the licenses to add ... removeLicenses ... skuIds that identify the licenses to remove. | Fix: Append to controls[3].note and the rendered note: 'The request body uses addLicenses to specify licences to add and removeLicenses to specify skuIds to remove.' These properties are documented at https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0 and already described in the prose. | Source: https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0
+- [supported, minor] controls[3].note; Scope: Admin roles; Governance controls: assignment role / role: Assigning attendee packs requires Global Administrator. | Found: You must be assigned the Global Administrator role to access the License Management section and manage all licensing capabilities in the Teams admin center. | Fix: In Scope and the prose after the table, replace the unqualified assertion with 'Assigning attendee packs in the Teams admin center requires Global Administrator.' Keep the UI-specific control note. The Graph reference at https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0 also supports Directory Writers, License Administrator and User Administrator in delegated scenarios. | Source: https://learn.microsoft.com/microsoftteams/attendee-capacity-pack-manage
+- [supported, minor] controls[4].api; Governance controls: reactions command / command: The reactions how-to gives Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions Disabled to set the default to Off. | Found: To set the default value for meeting reactions to Off for organizers with the policy ... Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions Disabled | Fix: Replace controls[4].api.call and its rendered call with 'Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions $false'. The reference at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps defines Boolean and says 'Set to false'. Retain the prose explaining the disagreement with the cited how-to. | Source: https://learn.microsoft.com/microsoftteams/manage-reactions-meetings
 -->

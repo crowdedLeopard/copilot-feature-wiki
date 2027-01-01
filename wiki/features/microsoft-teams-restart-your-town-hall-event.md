@@ -81,15 +81,17 @@ changes:
     note: "Corrected: restart behaviour is now documented. Attendees return to the join screen to rejoin, recordings and attendance reports are split per segment, Q&A and chat carry over, and the roles that can restart are named."
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-26"
+  status: "verified-with-gaps"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -179,4 +181,10 @@ Microsoft Learn documents no setting that turns restart on or off: the Teams eve
 risk: Low. Restart is a manual action by a town hall producer on an event that is already running; Microsoft describes no new data access or automation.
 cost: Low. Microsoft documents no meter or add-on for restart; the known cost is briefing producers and the help desk. A licence specific to restart is not yet published.
 impact: Low. Town hall producers notice it, and attendees only when a producer restarts an event they are watching.
+-->
+
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].api; Governance controls / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers with that policy from creating events optimised for large audiences. | Found: To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled | Fix: Append to controls[0].note: 'The Set-CsTeamsEventsPolicy reference currently labels the events policy as preview.' The reference at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy states 'Note that this policy is currently still in preview.' This does not change the roadmap's Launched status for restart. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
 -->

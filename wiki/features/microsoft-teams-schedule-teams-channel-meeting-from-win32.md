@@ -102,16 +102,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
   - date: "2026-12-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-28"
+  status: "verified-with-gaps"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 46
-  confirmed: 46
-  unconfirmed: 0
+  confirmed: 45
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "3be19d94d04b2e195cd02c3da4e09bb7"
@@ -203,4 +205,10 @@ Both rows are per-user Teams meeting policy settings and can be changed by a Tea
 risk: Low. Channel meetings already exist in Teams under the Channel meeting scheduling policy; this adds a place to create them, so the main exposure is a meeting posted to a wider channel than the organiser meant.
 cost: Low. The Teams service description lists meetings and standard channels in Teams Business and Enterprise plans, and no separate licence or meter is published for this option. The cost is admin time and user communication.
 impact: Medium. Meeting organisers who work in classic Outlook see a new scheduling choice, and channel members start seeing meetings created from Outlook in their channels.
+-->
+
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on its own in this feature. | Found: Searched: Teams channel meetings classic Outlook identity permissions automatic scheduling. Opened roadmap record, Teams admin release notes and add-in requirements. They describe users scheduling meetings but do not state the absolute absence of autonomous actions. | Fix: Replace the Autonomy & actions bullet with: 'The roadmap describes users scheduling channel meetings from classic Outlook; it does not describe autonomous actions.'
 -->

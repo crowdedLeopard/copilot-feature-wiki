@@ -122,15 +122,17 @@ changes:
     note: "Corrected the storage statement: Microsoft documents mailbox storage, eDiscovery and retention for Copilot prompts and responses generally, but not where the summary copy delivered to the receiving colleague is stored; narrowed the open question to match."
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2027-01-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -231,8 +233,9 @@ cost: Low. It uses the add-on Microsoft Copilot licence that Copilot in Teams ca
 impact: Medium. Noticed by licensed users who transfer calls, such as receptionists and service desk staff, and by the colleagues who receive those calls.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Why it matters; Risk assessment; Governance guidance; controls[1-2].governs / behaviour: Teams phone transfer summaries depend on transcription or recording being turned on. | Found: Copilot doesn't generate a summary if transcription or recording isn't turned on. | Fix: After the dependency sentence in What's changing, add: "However, the Teams device release notes for May 26, 2025 state: 'Transcription needs to be enabled in Calling policies for both transferor and transferee.'" Cite https://learn.microsoft.com/microsoftteams/devices/devices-release-notes#may-26,-2025 and add that page to sources, preserving the cited Teams phones page's transcription-or-recording statement. | Source: https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones
+- [supported, minor] summary; What's changing; Why it matters; Risk assessment; controls[1-2].governs; Governance guidance / behaviour: Teams phone transfer summaries depend on transcription or recording being turned on. | Found: Copilot doesn't generate a summary if transcription or recording isn't turned on. | Fix: After the dependency sentence in What's changing, add: "However, the Teams device release notes for May 26, 2025 state: 'Transcription needs to be enabled in Calling policies for both transferor and transferee.'" Cite https://learn.microsoft.com/microsoftteams/devices/devices-release-notes#may-26,-2025 and add that page to sources. Preserve the cited Teams phones page's transcription-or-recording statement. | Source: https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones
+- [supported, minor] Governance guidance: Before rollout, second bullet / admin-path: Teams admin center > Voice > Calling policies reaches the policies containing the Copilot value the checklist asks administrators to check. | Found: Under Voice, select Calling policies. Either select an existing policy or create a new one. From the dropdown for the Copilot setting, select On, On with saved transcript required, or Off. | Fix: In the second Before rollout bullet, replace the parenthetical path with "Teams admin center > Voice > Calling policies > policy > Copilot". | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription
 -->

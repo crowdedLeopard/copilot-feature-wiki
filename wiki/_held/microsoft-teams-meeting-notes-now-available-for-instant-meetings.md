@@ -100,18 +100,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-30"
+  status: "held"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 60
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "51af536104ba2df7e5c26f9f7201fc7a"
 ---
 
@@ -207,8 +209,8 @@ cost: Low. Loop's requirements page asks only for a OneDrive or SharePoint licen
 impact: Medium. People who start instant meetings with Meet now from the calendar get a Notes option they did not have there before; administrators see no new setting.
 -->
 
-<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].scope, note; Why it matters; Governance controls; rationale: risk / applicability: The SharePoint IsCollabMeetingNotesFluidEnabled property applies tenant-wide and cannot be configured per user. | Found: This property controls the collaborative meeting notes creation and integration in Microsoft Teams. It applies to the entire tenant and can't be configured at the user level. | Fix: Keep the scope of the SharePoint property unchanged. After the tenant-wide SharePoint properties paragraph, add: "Separate Teams guidance says shared meeting notes can be turned off for people and groups using meeting policies in the Teams admin center (https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings#options-for-meetings-without-chat)." | Source: https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].ui; Governance controls: first row / absence: No admin UI is documented for controlling whether users can create collaborative meeting notes in Teams. | Found: go to **Meetings** > **Meeting policies**. Select the policy that you want to edit. Go to the **Content sharing** section. This setting controls whether a user can create and share notes in a meeting. | Fix: Narrow controls[0].governs and its rendered row label to 'The tenant-wide SharePoint property for collaborative meeting notes creation and integration in Teams', so the null UI describes that property rather than all meeting-notes controls. Keep its tenant scope and SharePoint command. Add after the table: 'Teams separately documents a per-user Shared notes policy at Teams admin center > Meetings > Meeting policies > policy > Content sharing > Shared notes. Its content-sharing guidance describes the Meeting Notes tab as supported only in meetings with fewer than 20 participants.' Cite https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing and https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings#options-for-meetings-without-chat; these describe a distinct policy, not a per-user version of the SharePoint property. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing
 -->

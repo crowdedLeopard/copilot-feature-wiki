@@ -108,15 +108,17 @@ changes:
     note: "Corrected the licence requirement: audio recap needs a Microsoft Copilot licence plus either a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams licence."
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -215,10 +217,11 @@ cost: Low. Microsoft Learn says audio recap needs a Microsoft Copilot licence; n
 impact: Medium. Copilot-licensed users who hold meetings in the eight listed languages notice it; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Meetings; controls[1].note; Governance guidance / behaviour: Learn describes audio recap as available for transcribed (or recorded) scheduled meetings. | Found: Users can generate and listen to audio recaps for transcribed (or recorded) scheduled meetings on Teams desktop and mobile clients. | Fix: After the first occurrence, add: 'Microsoft Support is more restrictive: it says only meetings with transcripts can generate audio recaps (https://support.microsoft.com/office/04bd2828-5c4e-4132-ac86-a87b9ec28984).' | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope: Users; controls[2]; rationale: cost / licensing: The cited Learn feature page requires a Microsoft Copilot license for audio recap. | Found: For audio recap, you must assign a Microsoft Copilot license. | Fix: Add to Cost and licensing: 'Microsoft Learn's AI overview lists audio recap under features included with Teams Premium, unlike the feature-specific prerequisite that requires Microsoft Copilot (https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview#ai-features-included-with-teams-premium).' Keep the feature-specific prerequisite. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
-- [supported, minor] summary; What's changing / behaviour: Copilot generates the audio recap. | Found: Select the Generate button, and Copilot will generate an audio recap. | Fix: Add 'Listen to audio recaps of your meetings' at https://support.microsoft.com/office/04bd2828-5c4e-4132-ac86-a87b9ec28984 to sources; it explicitly documents Copilot generating the audio recap. | Source: https://support.microsoft.com/office/04bd2828-5c4e-4132-ac86-a87b9ec28984
+- [supported, minor] summary; What's changing / behaviour: Copilot generates the audio recap. | Found: Select the Generate button, and Copilot will generate an audio recap. | Fix: Add 'Listen to audio recaps of your meetings' at https://support.microsoft.com/office/04bd2828-5c4e-4132-ac86-a87b9ec28984 to sources. | Source: https://support.microsoft.com/office/04bd2828-5c4e-4132-ac86-a87b9ec28984
+- [supported, minor] What's changing; Scope: Meetings; controls[1].note; Governance guidance / behaviour: Learn describes audio recap as available for transcribed (or recorded) scheduled meetings. | Found: Users can generate and listen to audio recaps for transcribed (or recorded) scheduled meetings on Teams desktop and mobile clients. | Fix: After the first occurrence, add: 'Microsoft Support is more restrictive: it says only meetings with transcripts can generate audio recaps (https://support.microsoft.com/office/04bd2828-5c4e-4132-ac86-a87b9ec28984).' The Support page states: 'Only meetings that have transcripts can be used to generate audio recaps.' | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope: Users; controls[2]; rationale: cost / licensing: The cited Learn feature page requires a Microsoft Copilot licence for audio recap. | Found: For audio recap, you must assign a Microsoft Copilot license. | Fix: Add to Cost and licensing: 'Microsoft Learn's AI overview lists audio recap under features included with Teams Premium, unlike the feature-specific prerequisite that requires Microsoft Copilot (https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview#ai-features-included-with-teams-premium).' Keep the feature-specific prerequisite. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
+- [supported, minor] controls[0].governs; Why it matters; Governance guidance; Governance controls / applicability: Meeting policies control intelligent recap, whose documented features include audio recap, for meetings created by assigned organisers. | Found: As an admin, you use Teams meeting policies to control intelligent recap for meetings created by organizers who are assigned the policy. | Fix: Add after the first Governance controls paragraph: 'The Teams Premium overview still lists the intelligent meeting recap on/off control as "No, contact support for assistance", unlike the dedicated meeting-policy guidance above (https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#intelligent-meeting-features).' Keep the documented policy paths and commands. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
 -->
