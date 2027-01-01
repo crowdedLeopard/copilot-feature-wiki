@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -194,9 +196,10 @@ cost: Low. The card is part of Outlook for iOS and Android, which commercial use
 impact: Medium. Outlook for iOS and Android users who open a colleague's profile card notice the new panels and the loss of the Events panel; desktop and web clients are not named in the roadmap item.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: first prose paragraph / availability: The cited Graph overview describes the PowerShell commands for pronouns as available only in beta. | Found: The PowerShell commands for pronouns settings are only available in beta. Switch to the beta experience before you run the following commands. | Fix: Replace 'the Microsoft Graph PowerShell equivalent, Update-MgBetaAdminPeoplePronoun -IsEnabledInOrganization:$false, is available only in beta' with 'the cited Graph overview shows Update-MgBetaAdminPeoplePronoun -IsEnabledInOrganization:$false, but the stable PowerShell reference also documents Update-MgAdminPeoplePronoun with the IsEnabledInOrganization parameter'. Cite https://learn.microsoft.com/powershell/module/microsoft.graph.identity.directorymanagement/update-mgadminpeoplepronoun?view=graph-powershell-1.0, which states 'Update the properties of a pronounsSettings object in an organization' and lists that parameter. | Source: https://learn.microsoft.com/graph/pronouns-configure-pronouns-availability
-- [supported, minor] Governance controls: paragraph beginning LocationDetailsInFreeBusy / behaviour: The cited Teams article says users must opt in to work-location sharing by setting up their work locations. | Found: Users must opt in to location sharing by manually setting up their work locations. By opting in, users enable anyone in their organization to view this information. | Fix: Replace 'Separately, users choose whether to share a work location at all: Learn says users must opt in by setting up their work locations.' with 'Separately, users choose whether to share their work location.' Cite https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location alongside the Teams article: it also documents administrator-enabled automatic check-in with Inform mode, in which location is shared unless users opt out, subject to operating-system location permission. | Source: https://learn.microsoft.com/microsoftteams/user-work-location-in-teams
+- [supported, minor] title; summary; What's changing; Governance guidance; rationale: impact / record: The roadmap states that the Events panel will be replaced with the calendar in Outlook mobile. | Found: Events panel will be replaced with the calendar in Outlook mobile. | Fix: Add to What's changing: 'The roadmap plans this replacement, while Microsoft's Profile cards in Microsoft 365 support page still describes an Events section in Outlook mobile showing upcoming calendar events users have in common.' The support page is already cited: https://support.microsoft.com/office/profile-cards-in-microsoft-365-e80f931f-5fc4-4a59-ba6e-c1e35a85b501.
+- [supported, minor] Governance controls: LocationDetailsInFreeBusy paragraph / behaviour: The cited Teams article says users must opt in to work-location sharing by setting up their work locations. | Found: Users must opt in to location sharing by manually setting up their work locations. By opting in, users enable anyone in their organization to view this information. | Fix: Replace 'Separately, users choose whether to share a work location at all: Learn says users must opt in by setting up their work locations.' with 'Separately, users choose whether to share their work location. The Teams work-location article describes manual opt-in, while the workplace check-in article also documents administrator-enabled Inform mode, in which location is shared unless users opt out, subject to operating-system location permission.' Add https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location to sources. | Source: https://learn.microsoft.com/microsoftteams/user-work-location-in-teams
+- [supported, minor] Governance controls: first prose paragraph / availability: The cited Graph overview describes pronouns PowerShell commands as available only in beta. | Found: The PowerShell commands for pronouns settings are only available in beta. Switch to the beta experience before you run the following commands. | Fix: Replace 'the Microsoft Graph PowerShell equivalent, Update-MgBetaAdminPeoplePronoun -IsEnabledInOrganization:$false, is available only in beta' with 'the cited Graph overview shows Update-MgBetaAdminPeoplePronoun -IsEnabledInOrganization:$false, but the stable PowerShell reference also documents Update-MgAdminPeoplePronoun with the IsEnabledInOrganization parameter'. Add https://learn.microsoft.com/powershell/module/microsoft.graph.identity.directorymanagement/update-mgadminpeoplepronoun?view=graph-powershell-1.0 to sources; it states 'Update the properties of a pronounsSettings object in an organization' and lists that parameter. | Source: https://learn.microsoft.com/graph/pronouns-configure-pronouns-availability
 -->

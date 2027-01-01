@@ -58,15 +58,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 42 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 45 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 43 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 43
+  claims: 43
+  confirmed: 41
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -158,10 +160,10 @@ cost: Low. It sits inside Outlook, which users already need a licence for; the o
 impact: Low. Only users who flag messages and choose to add a description notice it; no source says existing flags or follow-up behaviour change.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Governance controls: TasksEnabled / behaviour: TasksEnabled governs access to the Tasks folder rather than custom flag descriptions. | Found: This parameter is functional only in on-premises Exchange. The TasksEnabled parameter specifies whether Tasks folder is available in Outlook Web App. | Fix: Replace 'its -TasksEnabled parameter governs access to the Tasks folder, not flags' with 'its -TasksEnabled parameter governs access to the Tasks folder in Outlook Web App and is functional only in on-premises Exchange, not a control for custom flag descriptions'. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy
-- [unsupported, minor] rationale: risk / behaviour: The custom flag description feature moves no data. | Found: Searched: "new Outlook" "custom flag" descriptions data automatic actions. Read roadmap, supported-account-types, new Outlook release notes and returned action excerpts; none guarantees that this feature moves no data. | Fix: Replace 'it moves no data' with 'the roadmap describes no new data movement'.
-- [unsupported, minor] rationale: risk / behaviour: The custom flag description feature acts on nothing by itself. | Found: Searched: "new Outlook" "custom flag" descriptions data automatic actions. Read roadmap, new Outlook release notes and returned Outlook action excerpts; none establishes the absence of automatic actions for this planned feature. | Fix: Replace 'acts on nothing by itself' with 'describes no automatic action'. Together with the preceding correction, the clause becomes 'the roadmap describes no new data movement and describes no automatic action'.
+- [unsupported, minor] rationale: risk / behaviour: The custom flag description feature moves no data. | Found: Searched: new Outlook flag descriptions cleared complete To Do mobile automatic data; Outlook custom flag descriptions licensing price meter default rollout storage delegates. Read roadmap, supported-account-types and release notes; none guarantees no data movement. | Fix: Replace 'it moves no data' with 'the roadmap describes no new data movement'.
+- [unsupported, minor] rationale: risk / behaviour: The custom flag description feature acts on nothing by itself. | Found: Searched: new Outlook flag descriptions cleared complete To Do mobile automatic data; read roadmap and release notes. No source establishes that the planned feature performs no automatic action; older flagging APIs do not establish its behaviour. | Fix: Replace 'acts on nothing by itself' with 'describes no automatic action'. With the preceding correction, use 'the roadmap describes no new data movement and describes no automatic action'.
 -->

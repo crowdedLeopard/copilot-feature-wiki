@@ -126,17 +126,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-24"
+  status: "verified-with-gaps"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 92
+  confirmed: 89
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 3
   attempts: 0
   hash: "32a0578d7e9965cd3cf429e32d26f35d"
 ---
@@ -230,4 +232,12 @@ Removing a user and their messages cannot be reversed, and Erase this user canno
 risk: Low. The module does nothing until an Engage, Verified or Network admin selects a removal option, but removing a user and their messages cannot be reversed, and Erase this user cannot be undone after 14 days, so the exposure is who holds those roles.
 cost: Low. The known indirect cost is administrator time to update DSR runbooks and perform exports. Microsoft's roles page says Global and Engage administrators need no Viva Engage Core or premium licence to access the Engage admin center.
 impact: Low. The change is to an admin centre module used by Viva Engage administrators who handle data subject requests.
+-->
+
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instructs readers to delete SharePoint-stored files from Viva Engage, but no controls row covers file deletion. | Found: At rollout: Delete files stored in SharePoint from Viva Engage itself. Controls: Removing or erasing a Viva Engage user; Who holds the Engage Administrator role; Who holds the Verified Admin role; Who holds the Network Admin role. | Fix: The At rollout file-deletion bullet has no corresponding controls row. Remove that checklist bullet; retain the same supported advice under Risk assessment > Data exposure. Do not add a new controls row in this correction.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist instructs readers to delete the user's Microsoft Entra account, but no controls row covers directory account deletion. | Found: At rollout: Delete the user's Microsoft Entra account as a separate step. The only Microsoft Entra control row governs who holds the Engage Administrator role, not deleting user accounts. | Fix: The At rollout Microsoft Entra account-deletion bullet has no corresponding controls row. Remove that checklist bullet; retain the supported statement that directory deletion is separate under Risk assessment > Security & identity. Do not add a new row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs readers to monitor Viva Engage Inbox notifications, but no controls row covers that monitoring surface. | Found: After rollout: Watch the Viva Engage Inbox of network and verified admins for the notification sent when Erase User is used. The controls table contains deletion and administrator-role assignment rows, but no Inbox monitoring row. | Fix: The After rollout Inbox-monitoring bullet has no corresponding controls row. Remove that checklist bullet rather than adding an unverified controls row; the factual Inbox notification premise in Open questions can remain.
 -->

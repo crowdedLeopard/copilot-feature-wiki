@@ -55,15 +55,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
+  claims: 59
+  confirmed: 58
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -161,10 +163,10 @@ cost: Low. Microsoft's notice MC1568699 says the feature is available to seeded 
 impact: Medium. Corporate communications teams and people who publish SharePoint news get a new way to organise and distribute posts; other users see the resulting news in channels they already use.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Autonomy & actions / behaviour: The feature does not act on its own: a person has to create a campaign and publish. | Found: Searched: 'SharePoint site campaigns publishing automatic autonomous scheduled'. Read roadmap, MC1568699 and Amplify setup; user creation is described, but categorical exclusion of autonomous publishing is not. | Fix: Replace 'The feature does not act on its own: a person has to create a campaign and publish.' with 'MC1568699 describes users creating site campaigns and publishing news posts; it describes no autonomous behaviour.' In Risk assessment, retain 'No autonomous behaviour is described' and remove ': campaigns are created and published by people'.
+- [unsupported, major] Why it matters; Risk assessment: Autonomy & actions / behaviour: The feature does not act on its own: a person has to create a campaign and publish; campaigns are created and published by people. | Found: Searched: '"site campaigns" "automatic" "SharePoint"'; read roadmap, MC1568699 and Amplify setup. User creation is described, but autonomous publishing is not categorically excluded. | Fix: Replace 'The feature does not act on its own: a person has to create a campaign and publish.' with 'MC1568699 describes users creating site campaigns and publishing news posts; it describes no autonomous behaviour.' In Risk assessment, replace 'No autonomous behaviour is described: campaigns are created and published by people.' with 'No autonomous behaviour is described.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing; Scope: Rollout / record: The notice expects rollout completion by the end of November 2026, shortened to 'completing' in Scope. | Found: expect to complete by end of November 2026. | Fix: In Scope, replace 'completing by the end of November 2026 according to MC1568699' with 'with completion expected by the end of November 2026 according to MC1568699'.
 -->

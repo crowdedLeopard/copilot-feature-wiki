@@ -98,15 +98,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-24"
+  status: "verified-with-gaps"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -211,4 +213,10 @@ The Learn page for the Exchange admin center says you need assigned permissions 
 risk: Medium. Delegate access gives another person access to mailbox or folder content, and the roadmap plans for users to grant it from the new Outlook; Learn documents Cloud Policy restrictions on folder-permission changes, but the default is not stated.
 cost: Low. The only cost the sources show is admin time to review delegate permissions; a licence or meter specific to this item is not yet published, and the new Outlook for Windows licence requirement on Learn applies as it does today.
 impact: Medium. Mailbox owners who share with assistants or colleagues, and the delegates themselves, are the people who would notice; the roadmap does not say the change affects other users.
+-->
+
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Security & identity; Governance guidance: At rollout / behaviour: Microsoft Support says new Outlook and Outlook on the web automatically assign Folder visible where parent folders lack permissions. | Found: If these parent folders already have permissions assigned, Outlook preserves them. If not, it automatically assigns the minimum required permission ("Folder visible"). | Fix: Add after the automatic-permissions statement: "The February 27, 2026 release notes also describe new Outlook checking whether the recipient needs access to a parent folder and prompting the owner to share it when necessary." Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new#february-27-2026. Keep the existing attribution to Microsoft Support; the two sources describe the interaction differently. | Source: https://support.microsoft.com/office/share-and-access-another-person-s-mailbox-or-folder-in-outlook-a909ad30-e413-40b5-a487-0ea70b763081
 -->

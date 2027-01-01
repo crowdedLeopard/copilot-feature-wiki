@@ -101,15 +101,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -206,8 +208,8 @@ cost: Low. The only cost the sources show is admin and user-communication time; 
 impact: Medium. People who save labelled email as PDF in Outlook for Windows desktop notice it, most of all in tenants with mandatory labelling, where Print to PDF is blocked.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; Open questions / behaviour: The Office-apps Learn page says Outlook does not currently support PDF attachments inheriting encryption from a labelled message. | Found: Outlook doesn't currently support PDF attachments inheriting encryption from a labeled message. [Message encryption FAQ:] If enabled in Exchange Online, PDF encryption allows you to protect sensitive PDF documents attached to emails. | Fix: Replace the attachment-encryption sentence with: "The Office-apps Learn page says Outlook does not currently support PDF attachments inheriting encryption from a labelled message, while the Message encryption FAQ documents Exchange Online PDF attachment encryption for new Outlook and other listed clients. Neither passage documents encryption inheritance for Create PDF in classic Outlook." Cite https://learn.microsoft.com/purview/ome-faq alongside the existing source. In Open questions, retain the export-encryption question without using attachment inheritance as evidence about export. | Source: https://learn.microsoft.com/purview/sensitivity-labels-office-apps
+- [supported, minor] Risk assessment: Data exposure; Open questions / behaviour: The Office-apps Learn page says Outlook does not currently support PDF attachments inheriting encryption from a labeled message. | Found: Outlook doesn't currently support PDF attachments inheriting encryption from a labeled message. | Fix: Replace the attachment-encryption sentence with: "The Office-apps Learn page says Outlook does not currently support PDF attachments inheriting encryption from a labelled message, while the Message encryption FAQ documents Exchange Online PDF attachment encryption for new Outlook and other listed clients. Neither passage documents encryption inheritance for Create PDF in classic Outlook." Cite https://learn.microsoft.com/purview/ome-faq alongside the existing source. In Open questions, replace the first question with: "Does Create PDF in classic Outlook carry encryption from the label into the PDF?" The FAQ says: "If enabled in Exchange Online, PDF encryption allows you to protect sensitive PDF documents attached to emails" and lists Outlook (new) Desktop, Outlook on the web, Outlook for Mac, Outlook for iOS and Outlook for Android. | Source: https://learn.microsoft.com/purview/sensitivity-labels-office-apps
 -->

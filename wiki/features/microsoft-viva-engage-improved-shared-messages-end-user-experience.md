@@ -70,15 +70,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 62 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 64 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 72 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 62
+  claims: 72
+  confirmed: 70
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -177,10 +179,10 @@ cost: Low. The only cost the sources show is admin time to inform users and upda
 impact: Medium. Anyone who views shared messages in Viva Engage sees different previews and a new dialog, though the notice says sharing workflows stay as they are.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions; rationale: risk / behaviour: The change introduces no new action because its dialog actions are all things users already do in the feed. | Found: Searched: "Viva Engage" "shared message" "new data" "actions"; Viva Engage home feed react reply share conversations. Read MC1539003, roadmap, Core APIs, storyline and returned excerpts; none establishes the exhaustive no-new-action assurance or all prior feed behaviour. | Fix: Replace the Autonomy & actions bullet with: 'The notice describes users reacting, replying and sharing from the conversation dialog.' Remove 'with no new data source or action' from the risk rationale.
+- [unsupported, major] Autonomy & actions; rationale: risk / behaviour: The improved shared message experience introduces no new action. | Found: Searched: "Viva Engage" "shared messages" "data source" "new action"; "Viva Engage" "shared message" "new data" "actions" sign-in roles permissions. Read MC1539003, roadmap, storyline, Core APIs and search excerpts; none gives an exhaustive no-new-action assurance. | Fix: Replace the Autonomy & actions bullet with 'The notice describes users reacting, replying and sharing from the conversation dialog.' Remove 'or action' from the risk rationale's no-new-data-source-or-action assurance.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The improved shared message experience introduces no new data source. | Found: Searched: "Viva Engage" "shared message" "new data" "actions"; "Viva Engage" "shared message" "preview" "private". Read MC1539003, roadmap, conversation settings, storyline and returned Engage excerpts; none states that this change introduces no new data source. | Fix: Replace the risk rationale with: 'Low. Microsoft's notice describes a display change to messages users already share; it does not say how previews treat recipients who cannot view the original post.'
+- [unsupported, minor] rationale: risk / behaviour: The improved shared message experience introduces no new data source. | Found: Searched: "Viva Engage" "shared messages" "data source" "new action"; "Viva Engage" "shared message" "new data" "actions" sign-in roles permissions. Read MC1539003, roadmap, conversation settings, storyline, Core APIs and search excerpts; no statement excludes every new data source. | Fix: Replace the risk rationale with 'Low. Microsoft's notice describes a display change to messages users already share; it does not say how previews treat recipients who cannot view the original post.'
 -->

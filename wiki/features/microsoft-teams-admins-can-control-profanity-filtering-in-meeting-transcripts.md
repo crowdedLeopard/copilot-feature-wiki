@@ -94,15 +94,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
   - date: "2026-12-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-27"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 53
+  claims: 56
+  confirmed: 54
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -204,10 +206,10 @@ cost: Low. The only cost the sources show is admin and communication time; Micro
 impact: Low. Nothing changes for users while the default holds; only people in meetings run by organisers whose policy turns filtering off would see unmasked words.
 -->
 
-<!-- verifier-findings (2026-12-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Licensing is unknown because Microsoft publishes no licence requirement specific to the filtering setting. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to included. Replace licensing.notes and the first Cost and licensing paragraph with: 'Except for joining Teams meetings anonymously, each user in the organisation needs a Teams licence to use Teams. Microsoft has not published a licence requirement specific to this filtering setting, or a separate price or meter for it.' Add https://learn.microsoft.com/microsoftteams/user-access to sources. Keep only the feature-specific licensing gap in Open questions and the cost rationale. | Source: https://learn.microsoft.com/microsoftteams/user-access
-- [contradicted, minor] Governance guidance: Before rollout, At rollout, After rollout; controls / consistency: The checklist instructions to inventory, assign and review policy assignments have corresponding controls-table coverage. | Found: identify which organisers each is assigned to / Assign that policy only to named users or groups / Review membership of any filtering-off policy; the table covers filtering, transcription, caption preferences and overrides, not policy assignment. | Fix: Remove 'and identify which organisers each is assigned to' from Before rollout. Remove the At rollout bullet beginning 'Assign that policy only to named users or groups' and the After rollout bullet beginning 'Review membership of any filtering-off policy'. Do not add a control row.
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing / licensing: Licensing is unknown because no licence requirement specific to this filtering setting is published. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to included. Replace licensing.notes and the first Cost and licensing paragraph with: 'Except for joining Teams meetings anonymously, each user in the organisation needs a Teams licence to use Teams. Microsoft has not published a licence requirement specific to this filtering setting, or a separate price or meter for it.' Add https://learn.microsoft.com/microsoftteams/user-access to sources. Keep only the feature-specific licensing gap in Open questions and the cost rationale. | Source: https://learn.microsoft.com/microsoftteams/user-access
+- [contradicted, minor] Governance guidance: Before rollout, At rollout, After rollout; controls / consistency: The checklist's policy-assignment inventory, assignment and membership-review instructions have corresponding controls-table coverage. | Found: identify which organisers each is assigned to / Assign that policy only to named users or groups / Review membership of any filtering-off policy; the table covers filtering, transcription, caption preferences and overrides, not policy assignment. | Fix: Remove 'and identify which organisers each is assigned to' from Before rollout. Remove the At rollout bullet beginning 'Assign that policy only to named users or groups' and the After rollout bullet beginning 'Review membership of any filtering-off policy'. Do not add a control row.
 - [contradicted, minor] Governance controls: paragraph after table; controls / consistency: The claimed absence of a tenant-wide master switch is represented by a null-sided controls-table row. | Found: Microsoft documents no tenant-wide master switch for it and no organiser-level or per-meeting override; the Global policy is the nearest tenant default. / The table has an override row but no tenant-wide master-switch row. | Fix: Replace 'Microsoft documents no tenant-wide master switch for it and no organiser-level or per-meeting override; the Global policy is the nearest tenant default.' with 'Microsoft documents no organiser-level or per-meeting override; the Global policy is the nearest tenant default.' Do not add a control row.
 -->

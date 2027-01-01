@@ -97,18 +97,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-24"
+  status: "held"
+  date: "2027-01-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 65
+  confirmed: 63
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "439d55a0ca3526cf4c6ea0dc46cb780a"
 ---
 
@@ -207,11 +209,12 @@ cost: Medium. Microsoft's service description lists Capacity view as available w
 impact: Medium. Microsoft's notice says it appears by default for users with a Planner Plan 3 licence, so team leads and plan owners notice it; users without that licence do not see it.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: documentation-gap paragraph / absence: Microsoft Learn had no page about Capacity view itself at the time of writing in November 2026. | Found: Searched: Planner Capacity view documentation permissions rows edit tasks start finish dates. Read Microsoft Planner feature details (updated December 11, 2026) and Use Capacity View. Current pages do not establish the absence of documentation in November. | Fix: Replace the documentation-gap paragraph with: "The Planner service description lists Capacity view as currently available only in unified plans. Microsoft also describes the view in Microsoft Planner feature details and Use Capacity View in Microsoft Planner." Cite https://learn.microsoft.com/planner/microsoft-planner-feature-details and https://support.microsoft.com/planner/use-capacity-view-microsoft-planner.
+- [unsupported, major] What's changing: documentation-gap paragraph / absence: Microsoft Learn had no page about Capacity view itself at the time of writing in November 2026. | Found: Searched: Planner Capacity view documentation permissions rows edit tasks admin disable UI PowerShell licensing price. Read Planner feature details, updated December 11, 2026, and Capacity View help; these current pages do not establish the claimed November absence. | Fix: Replace the paragraph with: "The Planner service description lists Capacity view as currently available only in unified plans. Microsoft also describes the view in Microsoft Planner feature details and Use Capacity View in Microsoft Planner." Cite https://learn.microsoft.com/planner/microsoft-planner-feature-details and https://support.microsoft.com/planner/use-capacity-view-microsoft-planner.
+- [contradicted, blocker] Risk assessment: Data exposure; Open questions: plan membership / absence: Microsoft Learn does not describe who within a plan can see its Capacity view rows or whether visibility follows plan membership. | Found: Within Planner, each Plan is inside a container, and access to the plan is defined by the container. For example, if the Plan is inside a Modern Group, then the members of the Group can see the contents of the Plan. | Fix: Replace the documentation-gap sentence with: "Microsoft documents that access to a Planner plan is defined by its container; for a plan in a Modern Group, group members can see the plan's contents." Cite https://learn.microsoft.com/planner/planner-security-privacy-compliance. Remove the open question asking whether visibility follows plan membership. | Source: https://learn.microsoft.com/planner/planner-security-privacy-compliance
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters; Risk assessment: Change & support / record: The notice says tasks missing assignees or start and finish dates are not represented reliably in the timeline. | Found: Tasks missing either will not be represented reliably in the timeline. | Fix: Keep the notice attribution and add: "Microsoft's newer Capacity View help says tasks without start or finish dates stay in the unscheduled work pane until scheduled." Cite https://support.microsoft.com/planner/use-capacity-view-microsoft-planner.
-- [supported, minor] Risk assessment: Autonomy & actions / absence: The notice does not specify whether tasks can be edited from Capacity view. | Found: Searched: "Capacity view" "edit" "Planner". Read MC1474110 and Use Capacity View. The notice omits editing; the newer help documents scheduling unscheduled work and moving tasks between weeks without leaving the view. | Fix: Replace the bullet with: "The notice describes a timeline built from existing Planner task data. Microsoft's Capacity View help documents scheduling unscheduled tasks and moving tasks between weeks without leaving the view." Cite https://support.microsoft.com/planner/use-capacity-view-microsoft-planner.
+- [supported, minor] What's changing; Why it matters; Risk assessment: Change & support / record: The notice says tasks missing assignees or start and finish dates will not be represented reliably in the timeline. | Found: Tasks missing either will not be represented reliably in the timeline. | Fix: Keep the notice attribution and add: "Microsoft's Capacity View help says tasks without start or finish dates stay in the unscheduled work pane until scheduled." Cite https://support.microsoft.com/planner/use-capacity-view-microsoft-planner.
+- [supported, minor] Risk assessment: Autonomy & actions / absence: MC1474110 does not specify whether users can edit tasks from Capacity view. | Found: Searched: Planner Capacity view documentation permissions rows edit tasks admin disable UI PowerShell licensing price. Read MC1474110 and Capacity View help; the notice omits editing, while the help documents scheduling work and moving it between weeks. | Fix: Replace the bullet with: "The notice describes a timeline built from existing Planner task data. Microsoft's Capacity View help documents scheduling unscheduled tasks and moving tasks between weeks without leaving the view." Cite https://support.microsoft.com/planner/use-capacity-view-microsoft-planner.
 -->
