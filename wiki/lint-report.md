@@ -1,11 +1,11 @@
 # Lint report
 
-Generated 2027-01-01T08:13:17.927Z. 1975 briefings, 113 concepts, 0 quarantined.
-Independent check: 622 verified, 1466 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 13 held and not published.
+Generated 2027-01-01T09:11:14.775Z. 1976 briefings, 113 concepts, 0 quarantined.
+Independent check: 621 verified, 1468 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 12 held and not published.
 
 ## Errors (0)
 
-## Warnings (27)
+## Warnings (26)
 - _held/agent-365-control-plane-for-agents.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 30, 71, 73, 75)
 - _held/copilot-studio-computer-use-for-web-browsing-on-microsoft-copilot-harness.md: held (parked since 2026-11-16, 6 attempts): 5 blocking findings (claims 28, 48, 64, 66, 73)
 - _held/copilot-studio-mcp-tools-in-agents.md: held (parked since 2026-11-16, 6 attempts): 6 blocking findings (claims 20, 50, 51, 52, 68, 72)
@@ -14,7 +14,6 @@ Independent check: 622 verified, 1466 verified with gaps, 0 awaiting correction 
 - _held/m365-admin-center-cross-tenant-orchestrated-migration.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 25, 53, 59, 70)
 - _held/microsoft-copilot-studio-conversational-configuration-of-connectors-in-copilot-studio.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 28, 70)
 - _held/microsoft-purview-integration-with-entra-gsa-internet-access-to-enable-sensitive-file-filt.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 68, 73)
-- _held/microsoft-teams-external-group-chat-policy-enforcements-for-max-two-orgs.md: held (failed since 2027-01-01, 1 attempt): 1 blocking finding (claim 21)
 - _held/planner-support-for-microsoft-information-protection-mip-content-sensitivity-labels.md: held (parked since 2026-12-03, 5 attempts): 3 blocking findings (claims 25, 45, 54)
 - _held/power-apps-manage-model-driven-app-ai-features-from-consolidated-settings.md: held (parked since 2026-11-18, 6 attempts): 8 blocking findings (claims 24, 26, 27, 28, 29, 80, 81, 82)
 - _held/retention.md: held (parked since 2026-11-18, 4 attempts): 4 blocking findings (claims 71, 73, 77, 115)
@@ -34,7 +33,7 @@ Independent check: 622 verified, 1466 verified with gaps, 0 awaiting correction 
 - concepts/sensitivity-labels.md: body link to missing concepts/retention
 - concepts/version-history.md: body link to missing concepts/retention
 
-## Info (2369)
+## Info (2364)
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: last checked 7 days ago (re-check due)
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: control "Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes" has neither an admin UI nor an API documented
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: low confidence, roadmap text only
@@ -784,7 +783,6 @@ Independent check: 622 verified, 1466 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-customize-the-screen-in-teams-town-halls-through-manage-what-attendees-see.md: last checked 7 days ago (re-check due)
 - features/microsoft-teams-customize-the-screen-in-teams-town-halls-through-manage-what-attendees-see.md: control "Admin switch for town hall screen customisation (layouts, backgrounds, name tags)" has neither an admin UI nor an API documented
 - features/microsoft-teams-cvi-support-for-townhall-and-webinar-presenters.md: control "A switch for CVI in town halls separate from CVI in meetings" has neither an admin UI nor an API documented
-- features/microsoft-teams-decline-a-call-with-a-message-on-mobile.md: last checked 7 days ago (re-check due)
 - features/microsoft-teams-decline-a-call-with-a-message-on-mobile.md: control "Switch for the decline-with-message option on mobile" has neither an admin UI nor an API documented
 - features/microsoft-teams-decorate-your-background-for-gcc-and-gcc-high-environments-premium.md: control "Switch for Decorate my background on its own, for the tenant or by policy" has neither an admin UI nor an API documented
 - features/microsoft-teams-delete-meeting-generated-content-in-recap.md: control "Tenant or policy switch for the recap delete button" has neither an admin UI nor an API documented
@@ -842,7 +840,6 @@ Independent check: 622 verified, 1466 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-improved-organization-for-muted-and-meeting-chats.md: control "Tenant-wide switch for the Muted chats and Meeting chats sections" has neither an admin UI nor an API documented
 - features/microsoft-teams-improved-visibility-and-control-for-downloads.md: control "Tenant switch for the Teams download manager" has neither an admin UI nor an API documented
 - features/microsoft-teams-improved-visibility-and-control-for-downloads.md: low confidence, roadmap text only
-- features/microsoft-teams-improvements-in-call-transfer-experience-on-teams-phone-devices.md: last checked 7 days ago (re-check due)
 - features/microsoft-teams-improvements-in-call-transfer-experience-on-teams-phone-devices.md: control "Whether the new transfer flow is available, or the earlier flow kept, for a tenant or user" has neither an admin UI nor an API documented
 - features/microsoft-teams-inline-preview-of-files-shared.md: last checked 7 days ago (re-check due)
 - features/microsoft-teams-inline-preview-of-files-shared.md: control "Whether users can preview shared files inline in Teams chats and channels" has neither an admin UI nor an API documented
@@ -898,7 +895,6 @@ Independent check: 622 verified, 1466 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-open-message-links-in-new-window.md: last checked 7 days ago (re-check due)
 - features/microsoft-teams-open-message-links-in-new-window.md: control "Whether users can open message links in a new window (tenant or per-user switch)" has neither an admin UI nor an API documented
 - features/microsoft-teams-open-message-links-in-new-window.md: low confidence, roadmap text only
-- features/microsoft-teams-opening-calls-in-a-small-window-in-teams.md: last checked 7 days ago (re-check due)
 - features/microsoft-teams-opening-calls-in-a-small-window-in-teams.md: control "Admin setting for showing incoming Teams calls in a small window" has neither an admin UI nor an API documented
 - features/microsoft-teams-organize-important-resources-in-chats-and-channels.md: control "Whether users get the pinned resources and folders experience in chats and channels" has neither an admin UI nor an API documented
 - features/microsoft-teams-organize-important-resources-in-chats-and-channels.md: low confidence, roadmap text only
@@ -925,7 +921,6 @@ Independent check: 622 verified, 1466 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-private-channels-increased-limits-and-transition-to-group-compliance.md: control "Tenant-wide switch to defer or opt out of the private channel migration" has neither an admin UI nor an API documented
 - features/microsoft-teams-pro-management-portal-analytics-and-reports-design-refresh.md: control "Delaying or opting out of the refreshed Analytics & Reports experience" has neither an admin UI nor an API documented
 - features/microsoft-teams-qr-code-protection-in-teams-messaging.md: control "Whether QR code obscuring in Teams messages from external users is on" has neither an admin UI nor an API documented
-- features/microsoft-teams-queues-app-historical-reporting-supports-45-days-of-data.md: last checked 7 days ago (re-check due)
 - features/microsoft-teams-queues-app-historical-reporting-supports-45-days-of-data.md: control "Length of the Queues app historical reporting window" has neither an admin UI nor an API documented
 - features/microsoft-teams-queues-app-on-teams-mobile.md: control "Queues app on Teams mobile separately from desktop" has neither an admin UI nor an API documented
 - features/microsoft-teams-quick-access-to-read-items-from-unread-only-view.md: control "Admin setting for the read-items list in the unread-only view" has neither an admin UI nor an API documented
@@ -2091,6 +2086,7 @@ Independent check: 622 verified, 1466 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-enhancements-to-channel-agents.md: orphan (no inbound related links)
 - features/microsoft-teams-enhancements-to-interpreter-quality-and-support-for-traditional-chinese.md: orphan (no inbound related links)
 - features/microsoft-teams-explicit-consent-now-covers-copilot-for-phone-participants-pstn.md: orphan (no inbound related links)
+- features/microsoft-teams-external-group-chat-policy-enforcements-for-max-two-orgs.md: orphan (no inbound related links)
 - features/microsoft-teams-facilitator-follow-up-mode.md: orphan (no inbound related links)
 - features/microsoft-teams-forward-messages-with-app-cards.md: orphan (no inbound related links)
 - features/microsoft-teams-front-of-room-view-control-for-town-hall-in-teams-rooms-on-android.md: orphan (no inbound related links)
@@ -2146,7 +2142,6 @@ Independent check: 622 verified, 1466 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-shared-tab-in-channel.md: orphan (no inbound related links)
 - features/microsoft-teams-sharing-recap-access.md: orphan (no inbound related links)
 - features/microsoft-teams-short-meeting-url.md: orphan (no inbound related links)
-- features/microsoft-teams-simplified-controls-to-manage-external-collaboration.md: orphan (no inbound related links)
 - features/microsoft-teams-simplified-teams-app-bar-to-create-a-cleaner-and-more-focused-experience.md: orphan (no inbound related links)
 - features/microsoft-teams-spoken-language-detection-is-now-automatic.md: orphan (no inbound related links)
 - features/microsoft-teams-sql-like-commands-in-the-search-bar.md: orphan (no inbound related links)
@@ -2393,7 +2388,6 @@ Independent check: 622 verified, 1466 verified with gaps, 0 awaiting correction 
 - concepts/data-subject-requests.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/ediscovery.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/enterprise-data-protection.md: related "retention" is held and not published (the link is dropped from the page until it returns)
-- concepts/external-access.md: related "microsoft-teams-external-group-chat-policy-enforcements-for-max-two-orgs" is held and not published (the link is dropped from the page until it returns)
 - concepts/file-upload.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/insider-risk-management.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/intelligent-recap.md: related "retention" is held and not published (the link is dropped from the page until it returns)

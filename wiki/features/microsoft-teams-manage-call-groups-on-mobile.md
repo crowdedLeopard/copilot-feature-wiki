@@ -112,15 +112,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-31"
+  date: "2027-01-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -216,9 +218,9 @@ cost: Low. Microsoft's notice names a Teams Phone licence as the requirement and
 impact: Medium. Users with a Teams Phone licence who rely on call groups for backup cover will notice a new Manage call group screen in Calling settings on their phones.
 -->
 
-<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls table / applicability: Calling policies can be assigned to users or groups. | Found: Assigns a specific Teams Calling Policy to a user, a group of users, or sets the Global policy instance. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy?view=teams-ps to sources for 'Assign the policy to users or groups.' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy?view=teams-ps
-- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: After rollout / admin-path: Users > Manage users > user > Voice > Call answering rules > Ring user's devices > Also allow > Group call pickup > Manage call group reaches the user's group-management screen. | Found: Select Manage call group and select Add people to add the appropriate users to the call group. ... From the dropdown, select the appropriate call group order. | Fix: Set controls[1].ui.path and its rendered table path to 'Users > Manage users > user > Voice > Call answering rules > Ring user's devices > Also allow > Group call pickup > Manage call group > Add people'. Append to the note: 'In Manage call group, select the appropriate call group order from the dropdown.' Keep the After rollout review path unchanged. | Source: https://learn.microsoft.com/microsoftteams/call-sharing-and-group-call-pickup
+- [supported, minor] controls[0].note; Governance controls table / applicability: Calling policies can be assigned to groups. | Found: Assigns a specific Teams Calling Policy to a user, a group of users, or sets the Global policy instance. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy?view=teams-ps to sources for 'Assign the policy to users or groups.' The cited calling-policy overview qualifies group assignment by policy-type support; this reference confirms it for calling policies. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy?view=teams-ps
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: After rollout / admin-path: Users > Manage users > user > Voice > Call answering rules > Ring user's devices > Also allow > Group call pickup > Manage call group reaches the user's group-management screen. | Found: go to Users > Manage users and select a user. ... go to the Voice tab. ... Ring user's devices ... Group call pickup from the Also allow dropdown. ... Select Manage call group and select Add people ... From the dropdown, select the appropriate call group order. | Fix: Set controls[1].ui.path and its rendered table path to 'Users > Manage users > user > Voice > Call answering rules > Ring user's devices > Also allow > Group call pickup > Manage call group > Add people'. Append to controls[1].note and the rendered note: 'In Manage call group, select the appropriate call group order from the dropdown.' Keep the After rollout review path unchanged. | Source: https://learn.microsoft.com/microsoftteams/call-sharing-and-group-call-pickup
 -->

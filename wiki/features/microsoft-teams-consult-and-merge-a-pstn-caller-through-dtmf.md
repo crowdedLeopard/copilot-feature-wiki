@@ -106,15 +106,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-31"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -207,8 +209,8 @@ cost: Variable. Meeting dial-out draws on the tenant's Audio Conferencing pool o
 impact: Medium. Meeting organisers who bring phone participants into meetings see a new consult and dial pad option in the Participants panel.
 -->
 
-<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Watching spend / admin-path / admin-path: Teams admin center > Analytics & reports > Usage reports > PSTN minute pools shows use against the Zone A pool. | Found: In the left navigation, go to Analytics & reports > Usage reports, and then select PSTN minute pools. The Zone A dial-out minute pool is labeled in the report as "Outbound Calls to Zone A Countries and Regions." | Fix: Replace the route with 'Teams admin center > Analytics & reports > Usage reports > View reports > Report > PSTN minute pools' and cite https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/pstn-minute-pools-report. That guide gives the intervening View reports tab and Report selector, then says to select Run report. | Source: https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out
+- [supported, minor] Cost and licensing: Watching spend / admin-path: Teams admin center > Analytics & reports > Usage reports > PSTN minute pools shows use against the Zone A pool. | Found: In the left navigation, go to Analytics & reports > Usage reports, and then select PSTN minute pools. The Zone A dial-out minute pool is labeled in the report as "Outbound Calls to Zone A Countries and Regions." | Fix: Replace the route with 'Teams admin center > Analytics & reports > Usage reports > View reports > Report > PSTN minute pools' and cite https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/pstn-minute-pools-report. That guide says: 'On the View reports tab, under Report, select PSTN minute pools, and then select Run report.' | Source: https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out
 -->

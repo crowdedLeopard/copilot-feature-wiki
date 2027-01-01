@@ -82,15 +82,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 74 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 70 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 70
+  confirmed: 69
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -182,9 +184,9 @@ cost: Low. The roadmap says it is available with Teams Rooms Pro, the licence th
 impact: Low. Only administrators who use the Teams Rooms Pro Management portal notice it. The roadmap describes no change to meetings or room devices.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: Portal role assignment follows Settings > Roles > role > Assignments > Add assignment > General settings > Members > Scope. | Found: expand **Settings** > **Roles**. Select the role you want to assign. select **Assignments** > **Add assignment**. On the **Scope** page, in the **Search for room or room group** box | Fix: Extend controls[0].ui.path and the rendered table path to 'Settings > Roles > role > Assignments > Add assignment > General settings > Members > Scope > Search for room or room group'. The cited https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac documents this scope-selection field. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
-- [unsupported, minor] rationale: risk / behaviour: The room builder makes no change to meetings or user data. | Found: Searched: "room builder" "Teams"; "Teams room builder" permissions default hide export purchase billing license meter. Read roadmap, June 17 release entry and Standards and Room planner; none affirmatively guarantees no change to meetings or user data. | Fix: Replace the first risk-rationale sentence with 'Low. The roadmap describes an admin design tool inside the Pro Management portal.' This removes the unsupported guarantee without changing the rating.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Portal role assignment follows Settings > Roles > role > Assignments > Add assignment > General settings > Members > Scope. | Found: expand Settings > Roles. ... Select the role you want to assign. ... select Assignments > Add assignment. ... On the General settings page ... On the Members page ... On the Scope page, in the Search for room or room group box | Fix: Extend controls[0].ui.path and its rendered table path to 'Settings > Roles > role > Assignments > Add assignment > General settings > Members > Scope > Search for room or room group', as documented at https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
+- [unsupported, minor] rationale: risk / behaviour: The room builder makes no change to meetings or user data. | Found: Searched: "room builder" "Teams"; "room builder" "Teams" "data" "meetings". Read roadmap, June 17 release entry and Standards and Room planner; they describe an admin design tool but do not guarantee no change to meetings or user data. | Fix: Replace the first risk-rationale sentence with 'Low. The roadmap describes an admin design tool inside the Pro Management portal.' Keep the following sentence about the open purchase-authority question.
 -->

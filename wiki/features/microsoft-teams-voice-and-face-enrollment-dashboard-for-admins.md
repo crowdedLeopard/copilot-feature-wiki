@@ -111,16 +111,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 72 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-26"
+  status: "verified-with-gaps"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 72
-  confirmed: 72
-  unconfirmed: 0
+  confirmed: 71
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "6bdddd7a15e479b04845c9ff702e4796"
@@ -210,4 +212,10 @@ The controls above decide what the dashboard will show, because they govern whet
 risk: Low. Microsoft Learn says the capability does not change default availability or enrolment behaviour; the one new power is an administrator deleting a user's voice and face profiles, which forces re-enrolment.
 cost: Low. The only cost the sources show is admin time to review the dashboard; Teams requires a Teams licence and Microsoft has not published a dashboard-specific licence requirement.
 impact: Low. Only Teams administrators see the dashboard; users notice it when an administrator deletes their profile and they must enrol again.
+-->
+
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] What's changing; Why it matters / behaviour: The dashboard provides metrics showing how many people have enrolled voice or face profiles. | Found: Searched: Teams enrollment dashboard count; Teams voice face enrollment dashboard admin center navigation delete profiles PowerShell Graph enrollment status. Read the roadmap, officeupdates/teams-admin and voice-and-face-recognition: enrollment metrics are documented, but person counts are not. | Fix: In What's changing, replace 'showing how many people in the organisation have enrolled a voice or face profile, with metrics over time' with 'showing voice and face profile enrollment metrics over time'. In Why it matters, replace 'shows how many staff hold a profile' with 'provides enrollment metrics'.
 -->

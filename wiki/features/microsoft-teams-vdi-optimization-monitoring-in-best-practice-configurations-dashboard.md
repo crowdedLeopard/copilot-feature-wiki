@@ -97,15 +97,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-30"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 67
+  confirmed: 66
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -200,9 +202,11 @@ cost: Low. The only cost the sources show is admin time to investigate and fix u
 impact: Low. Only Teams and virtual desktop administrators see the dashboard; Microsoft has not stated what happens on arrival, and no source says existing user behaviour changes.
 -->
 
-<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Security & identity; Why it matters; rationale: risk / role: Teams Reader is a read-only role. | Found: Teams Reader ... Read settings and administrative information in the Teams admin center, but not perform any management actions | Fix: Add https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference to sources, titled 'Microsoft Entra built-in roles', to support the read-only descriptions of Teams Reader and Global Reader. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference
+- [supported, minor] Risk assessment: Security & identity; Why it matters; rationale: risk / role: Global Reader is a read-only role. | Found: Global Reader is the read-only counterpart to Global Administrator. | Fix: Add https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference to sources, titled 'Microsoft Entra built-in roles', to support the read-only descriptions of Teams Reader and Global Reader. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference
 - [supported, minor] Governance controls: final sentence / behaviour: CQD's Second Client VDI Is Optimized dimension shows whether a user was optimised, introduced as a source of per-call detail. | Found: CQD isn't focused on solving individual call issues, but on identifying problems and solutions that apply to many users. ... The dimension 'Second Client VDI Is Optimized' is the accurate way to display if the user was optimized or not | Fix: Replace the final sentence with: "For aggregate optimisation reporting, CQD's 'Second Client VDI Is Optimized' dimension shows whether a user was optimised." | Source: https://learn.microsoft.com/microsoftteams/vdi-2
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's Teams client health monitoring step is represented in the controls table. | Found: "Use the VDI optimization failure errors on the Teams client health page" appears in After rollout; the controls table contains only the Best practice configurations view, VDI2Optimization and DisableCallsAndMeetings. | Fix: Remove the After rollout bullet "Use the VDI optimization failure errors on the Teams client health page to find the cause for users the dashboard lists." It has no matching controls-table row; do not add a row as part of this correction.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's Teams client health monitoring step has a corresponding controls-table row as the standard requires. | Found: "Use the VDI optimization failure errors on the Teams client health page" appears in After rollout; the table contains only the Best practice configurations view, VDI2Optimization and DisableCallsAndMeetings. | Fix: Remove the After rollout bullet "Use the VDI optimization failure errors on the Teams client health page to find the cause for users the dashboard lists." It has no matching controls-table row; do not add a row as part of this correction.
 -->

@@ -172,15 +172,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-31"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 87
+  claims: 94
+  confirmed: 93
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -288,8 +290,8 @@ cost: Medium. Every Queues app user needs a Teams Premium licence, a per-user Te
 impact: Medium. Call queue agents and leads notice it: the app reaches users who hold both Teams Premium and Teams Phone, are voice enabled and belong to a call queue.
 -->
 
-<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: Every control the governance checklist asks administrators to check appears in the controls table. | Found: The first Before rollout bullet asks administrators to check users "also hold Teams Phone and are voice enabled". The table covers licensing, authorized users, policy permissions and Microsoft apps, but has no voice-enablement control. | Fix: Remove "and are voice enabled" from the first Before rollout checklist bullet. Keep the documented voice-enabled prerequisite elsewhere unchanged.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: Every control the governance checklist asks administrators to check appears in the controls table. | Found: The checklist asks administrators to check users "also hold Teams Phone and are voice enabled". The table covers license assignment, authorized users, policy permissions and Microsoft apps, but contains no voice-enablement control. | Fix: Remove "and are voice enabled" from the first Before rollout checklist bullet. Keep the documented voice-enabled prerequisite elsewhere unchanged.
 -->

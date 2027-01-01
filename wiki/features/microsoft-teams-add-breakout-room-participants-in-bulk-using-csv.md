@@ -79,15 +79,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -180,8 +182,8 @@ cost: Low. Breakout rooms are part of Teams meetings, which the Teams service de
 impact: Low. The roadmap describes a convenience for organisers setting up breakout rooms using a CSV file.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: first paragraph / behaviour: CSV assignment provides an alternative to assigning participants to rooms manually. | Found: If you chose to manually or randomly assign participants to rooms, they’ll join the open rooms right away unless you turn off the Automatically move people to rooms toggle in breakout room settings. | Fix: Add 'Manage breakout rooms in Microsoft Teams' to sources at https://support.microsoft.com/office/use-breakout-rooms-in-microsoft-teams-meetings-7de1f48a-da07-466c-a5ab-4ebace28e461 to support the existing manual-assignment alternative. | Source: https://support.microsoft.com/office/use-breakout-rooms-in-microsoft-teams-meetings-7de1f48a-da07-466c-a5ab-4ebace28e461
+- [supported, minor] What's changing: first paragraph; Why it matters / behaviour: CSV assignment provides an alternative to assigning participants to rooms manually. | Found: If you chose to manually or randomly assign participants to rooms, they’ll join the open rooms right away unless you turn off the Automatically move people to rooms toggle in breakout room settings. | Fix: Add 'Manage breakout rooms in Microsoft Teams' to sources at https://support.microsoft.com/office/use-breakout-rooms-in-microsoft-teams-meetings-7de1f48a-da07-466c-a5ab-4ebace28e461 to support the existing manual-assignment alternative. | Source: https://support.microsoft.com/office/use-breakout-rooms-in-microsoft-teams-meetings-7de1f48a-da07-466c-a5ab-4ebace28e461
 -->

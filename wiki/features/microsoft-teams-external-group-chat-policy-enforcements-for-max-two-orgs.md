@@ -34,6 +34,9 @@ sources:
   - title: "IT Admins - Manage external meetings and chat with people and organizations using Microsoft identities"
     url: "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat"
     kind: "learn"
+  - title: "Set-CsTenantFederationConfiguration"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration"
+    kind: "learn"
   - title: "Chat, teams, channels, & apps in Microsoft Teams"
     url: "https://learn.microsoft.com/microsoftteams/deploy-chat-teams-channels-microsoft-teams-landing-page"
     kind: "learn"
@@ -76,12 +79,12 @@ controls:
       docs: "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat"
     api:
       kind: "powershell"
-      call: "Set-CsTenantFederationConfiguration -AllowFederatedUsers $true"
+      call: "Set-CsTenantFederationConfiguration -AllowFederatedUsers $true -AllowedDomains <allowed-domain object>"
       docs: "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat"
-    note: "Organisation-wide external access setting. The bilateral chat policy requires external access to be set up and turned on."
+    note: "Organisation-wide external access setting. The bilateral chat policy requires external access to be set up and turned on. The AllowedDomains value must be an object created with New-CsEdgeAllowList, not a domain string."
 confidence: "high"
 created: "2026-12-03"
-updated: "2026-12-17"
+updated: "2027-01-01"
 roadmapModified: "2025-06-03T23:15:26"
 changes:
   - date: "2026-12-03"
@@ -100,19 +103,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
   - date: "2027-01-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 38 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2027-01-01"
+    note: "Corrected the PowerShell call for the external access row to include -AllowedDomains, noted that its value must be a New-CsEdgeAllowList object, and removed two checklist steps that had no control row."
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2027-01-01"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 35
+  claims: 42
+  confirmed: 42
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "454bcd763806eca620cb8c6e58e8b458"
+  contradicted: 0
+  attempts: 0
+  hash: "afdb5fd8fd99e8f5c899f24b3a4e3511"
 ---
 
 ## What's changing
@@ -162,13 +169,12 @@ The cost is admin time: deciding which users need the restriction, creating an e
 
 ### Before rollout
 - Identify the users or distribution lists who must only chat with one external organisation, and the partner organisation each works with.
-- Confirm tenant-wide external access is turned on and the effective domain settings allow the partner: check the custom policy when assigned, otherwise the organisation settings.
+- Confirm tenant-wide external access is turned on (row 3).
 - Tell the users concerned that they will be removed from existing external group chats that include more than two organisations.
 
 ### At rollout
 - Create an external access policy with **Communication with Teams and Skype for Business users from trusted organizations in group chats is limited to two orgs max** turned on, or run New-CsExternalAccessPolicy with -FederatedBilateralChats $True.
 - Assign the policy to the chosen users with Assign users, or with Grant-CsExternalAccessPolicy.
-- Check each assignment with Get-CsUserPolicyAssignment.
 
 ### After rollout
 - Review support tickets from assigned users who lost access to partner group chats, and move those conversations to a chat with one external organisation.
@@ -183,7 +189,7 @@ The cost is admin time: deciding which users need the restriction, creating an e
 <tbody>
 <tr><td data-label="Control"><strong>Whether users under an external access policy are limited to external group chats with at most two organisations</strong><br><small>User</small><br><small class="controls__note">Applies only to users assigned the policy. Does not apply to meetings, meeting chats or channels. Default value of -FederatedBilateralChats is False.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>External access › Policies › Add › Communication with Teams and Skype for Business users from trusted organizations in group chats is limited to two orgs max <a href="https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-CsExternalAccessPolicy -Identity &lt;policy name&gt; -FederatedBilateralChats $True</code> <a href="https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users the bilateral chat policy applies to</strong><br><small>User</small><br><small class="controls__note">The PowerShell steps assign the policy to a user or distribution list. Assigned users are removed from existing external group chats with more than two organisations.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>External access › Policies › policy › Assign users <a href="https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Grant-CsExternalAccessPolicy -PolicyName &lt;policy name&gt; -Identity &lt;email address&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/bilateral-chat-enforcement" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether users can chat and meet with other Teams organisations, and which domains (external access, the prerequisite)</strong><br><small>Tenant</small><br><small class="controls__note">Organisation-wide external access setting. The bilateral chat policy requires external access to be set up and turned on.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations › Allow only specific external domains › Add external domains <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -AllowFederatedUsers $true</code> <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can chat and meet with other Teams organisations, and which domains (external access, the prerequisite)</strong><br><small>Tenant</small><br><small class="controls__note">Organisation-wide external access setting. The bilateral chat policy requires external access to be set up and turned on. The AllowedDomains value must be an object created with New-CsEdgeAllowList, not a domain string.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations › Allow only specific external domains › Add external domains <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -AllowFederatedUsers $true -AllowedDomains &lt;allowed-domain object&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -204,11 +210,8 @@ cost: Low. The only cost the sources show is admin time to create and assign ext
 impact: Low. Only users assigned the policy notice it, but they are removed from existing external group chats that span more than two organisations.
 -->
 
-<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api; Governance controls: row 3 / command: Set-CsTenantFederationConfiguration -AllowFederatedUsers $true is the automation equivalent for the row's control over whether users can chat and meet externally and which domains they can use. | Found: | Allow or prevent meetings and chat with other Teams organizations and Skype for Business | -AllowFederatedUsers | | Specify allowed domains | -AllowedDomains | | Specify blocked domains | -BlockedDomains | | Fix: Replace controls[2].api.call and the rendered row's call with 'Set-CsTenantFederationConfiguration -AllowFederatedUsers $true -AllowedDomains <allowed-domain object>'. Add to that row's note: 'The AllowedDomains value must be an object created with New-CsEdgeAllowList, not a domain string.' The object requirement is documented at https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration#-alloweddomains; add that source. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The assignment-verification checklist step has no corresponding controls-table row. | Found: Checklist: Check each assignment with Get-CsUserPolicyAssignment. Table row 2: Which users the bilateral chat policy applies to; Grant-CsExternalAccessPolicy -PolicyName <policy name> -Identity <email address>. | Fix: Remove the At rollout bullet 'Check each assignment with Get-CsUserPolicyAssignment.' It names an assignment-verification control with no table row.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The custom-policy domain-check checklist step has no corresponding controls-table row. | Found: Checklist: check the custom policy when assigned, otherwise the organisation settings. Table row 3: Organisation-wide external access setting; scope tenant. | Fix: Replace the second Before rollout bullet with 'Confirm tenant-wide external access is turned on (row 3).' The custom-policy domain-check step has no table row.
+- [supported, minor] Risk assessment: Data exposure / applicability: Meeting chats have their own controls outside the bilateral setting. | Found: The Meeting chat setting controls whether participants in your users' meetings can read and send chat messages. This setting doesn't apply to channel meetings and is a per-user and per-organizer policy. | Fix: Add 'Manage chat in Microsoft Teams meetings', https://learn.microsoft.com/microsoftteams/manage-meeting-chat, to sources to support the existing statement that meeting chats stay governed by their own settings. | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-chat
 -->

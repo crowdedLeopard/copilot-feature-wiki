@@ -3,7 +3,7 @@
   "roadmapId": 577543,
   "title": "Microsoft Teams: keypad consent for recording and transcription in one-to-one PSTN calls",
   "status": "verified",
-  "date": "2026-12-28",
+  "date": "2027-01-01",
   "version": 7,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,29 +14,183 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 67,
-    "confirmed": 67,
+    "claims": 64,
+    "confirmed": 64,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing matches the roadmap and Microsoft's tenant notice, and its controls are supported by the cited documentation. It accurately reports the documentation's conflicting audit guidance and distinguishes the automatic PSTN extension from the existing consent setting, which remains disabled by default.",
+  "summary": "The briefing passes: its rollout facts, controls and licensing statements are supported. The changed cmdlet reference still carries the unreleased-feature warning that the briefing reports, and the briefing accurately distinguishes the automatic keypad extension from the disabled-by-default consent policy.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products, roadmapId; What's changing",
-      "type": "record",
-      "claim": "Roadmap item 577543 concerns Microsoft Teams explicit consent for recording and transcription in one-to-one PSTN calls.",
+      "where": "controls[0].ui; Governance controls; Governance guidance",
+      "type": "admin-path",
+      "claim": "The consent setting is at Teams admin center > Voice > Calling policies > policy > Edit > Require participant agreement for recording and transcription.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 577543, \"title\": \"Microsoft Teams: Explicit consent for recording & transcription in one-to-one PSTN calls\"",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "select Voice > Calling policies. ... Select the policy or policies that you want to modify, and then select Edit. ... Require participant agreement for recording and transcription",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell documents Set-CsTeamsCallingPolicy -Identity <policy name> -ExplicitRecordingConsent <string> for the existing consent setting, with the reported release caveat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "Set-CsTeamsCallingPolicy ... [-Identity] <string> ... [-ExplicitRecordingConsent <string>] ... This setting controls whether users must provide or obtain explicit consent before recording a 1:1 PSTN or Teams call.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "controls[1]; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no separate PSTN-only or keypad-only consent switch on either admin UI or automation surfaces.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams PSTN-only keypad-only explicit recording consent policy setting. Read calling policies, call recording, Set-CsTeamsCallingPolicy and Audio Conferencing results; none documents a separate one-to-one PSTN keypad switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The recording permission is at Teams admin center > Voice > Calling policies > policy > Cloud recording for calling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "In the Microsoft Teams admin center, select Voice > Calling policies. ... Select the policy that you want to edit. ... Turn Cloud recording for calling to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "controls[2].api; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsCallingPolicy -Identity Global -AllowCloudRecordingForCalls $true enables call recording for the global policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "For example, this script enables call recording for the global policy: Set-CsTeamsCallingPolicy -Identity Global -AllowCloudRecordingForCalls $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "controls[3].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The transcription permission is at Teams admin center > Voice > Calling policies > policy > Transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "In the Microsoft Teams admin center, select Voice > Calling policies. ... Select the policy you want to modify. ... Turn Transcription to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "controls[3].api; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsCallingPolicy -Identity Global -AllowTranscriptionForCalling $true enables transcription for the global policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "For example, this script enables transcription for the global policy: Set-CsTeamsCallingPolicy -Identity Global -AllowTranscriptionForCalling $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "controls[4].ui; Governance controls; Governance guidance",
+      "type": "admin-path",
+      "claim": "Audit search criteria are available at Microsoft Purview portal > Audit > Search > Activities - friendly names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Sign in to the Microsoft Purview portal. ... Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable: ... Activities - friendly names",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[4].api; Governance controls",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog -StartDate <start date> -EndDate <end date> -Operations CallParticipantDetail searches the documented call-participant operation, with the audit-routing discrepancy noted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+      "quote": "Search-UnifiedAuditLog -EndDate <ExDateTime> -StartDate <ExDateTime> ... [-Operations <String[]>] ... The Operations parameter filters the log entries by operation. ... see Audited activities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Default state on describes the keypad extension arriving without new configuration for policies already requiring consent, not the existing policy becoming enabled by default.",
+      "status": "supported",
+      "source": "Message Center post MC1530950",
+      "quote": "This capability uses the existing explicit consent setting in Teams calling policies. It does not introduce a new admin policy setting. ... No new policy configuration is required if your existing explicit consent configuration meets your organization's requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "Included denotes an extension inside the already licensed Teams Phone product, while feature-specific licensing remains unpublished.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-phone-licensing",
+      "quote": "The Teams Phone licensing entitles a Teams user to use Microsoft 365 Phone System application and its enhanced calling capabilities, and access to the PSTN solution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams Phone licensing is required for Teams PSTN calling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-phone-licensing",
+      "quote": "All users who require their own telephone number to make and receive telephone calls must be assigned with licensing that includes the Microsoft Teams and Microsoft 365 Phone System applications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "A PSTN solution is also required for Teams PSTN calling and is separate from the Teams Phone licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-phone-licensing",
+      "quote": "Another key prerequisite is integrating your tenant with a Public Switched Telephone Network (PSTN) solution. ... A PSTN solution is separate from a Teams Phone license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Feature-specific licensing terms or a meter for this one-to-one PSTN keypad extension are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams one-to-one PSTN recording explicit consent keypad license price meter. Read Teams Phone licensing, calling policies, call recording and recording-policy search results; none publishes separate keypad-extension licensing or a meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Cost and licensing; controls[0].note",
+      "type": "record",
+      "claim": "The capability extends the existing Teams calling policy for explicit consent to one-to-one PSTN calls.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This capability extends the existing Teams calling policy for explicit consent to one-to-one PSTN calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -47,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 17,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is December CY2026.",
+      "claim": "The roadmap target is December CY2026, presented as a target rather than a completion commitment.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"December CY2026\"",
@@ -58,98 +212,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC High.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: platforms; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap lists Android.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"iOS\", \"Mobile\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: platforms; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap lists iOS.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"iOS\", \"Mobile\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: platforms; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap lists Mobile.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"iOS\", \"Mobile\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
+      "n": 18,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -157,21 +223,76 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 19,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Android, iOS and Mobile.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\", \"Mobile\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-12-04T23:17:43.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-04T23:17:43\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The planned keypad consent capability applies to PSTN participants in one-to-one calls where explicit consent is required.",
+      "claim": "The change concerns PSTN participants in one-to-one Teams calls where explicit recording or transcription consent is required.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Microsoft Teams will support explicit consent for participants connected through the public switched telephone network (PSTN) in one-to-one calls.",
+      "source": "Message Center post MC1530950",
+      "quote": "PSTN participants in applicable one-to-one Teams calls where explicit consent for recording or transcription is required",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 25,
       "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "When consent is required, the PSTN participant hears an audio prompt when recording starts.",
+      "claim": "When explicit consent is required, PSTN participants hear an audio prompt when recording or transcription starts.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When explicit consent is required, PSTN participants will hear an audio prompt when recording or transcription is started.",
@@ -179,21 +300,21 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Why it matters",
+      "n": 26,
+      "where": "title; What's changing; Risk assessment: Security & identity",
       "type": "record",
-      "claim": "When consent is required, the PSTN participant hears an audio prompt when transcription starts.",
+      "claim": "PSTN participants can consent or decline using their phone keypad.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When explicit consent is required, PSTN participants will hear an audio prompt when recording or transcription is started.",
+      "quote": "They can use their phone keypad to consent or decline.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Change & support",
+      "n": 27,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support",
       "type": "record",
-      "claim": "A PSTN participant who declines consent can remain in the call.",
+      "claim": "A PSTN participant who declines may remain in the call.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Participants who decline can remain in the call but stay muted.",
@@ -201,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 28,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "A PSTN participant who declines consent remains muted while the consent requirement applies.",
+      "claim": "A PSTN participant who declines remains muted while the consent requirement applies.",
       "status": "supported",
       "source": "Message Center post MC1530950",
       "quote": "Update internal guidance so users understand that PSTN participants who decline consent remain muted while the consent requirement applies.",
@@ -212,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "summary; What's changing; Governance guidance: Before rollout",
+      "n": 29,
+      "where": "summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "The participant presses 1 to consent.",
+      "claim": "The notice says participants press 1 to consent.",
       "status": "supported",
       "source": "Message Center post MC1530950",
       "quote": "Participants can press 1 to consent or 2 to decline.",
@@ -223,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "summary; What's changing; Governance guidance: Before rollout",
+      "n": 30,
+      "where": "summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "The participant presses 2 to decline.",
+      "claim": "The notice says participants press 2 to decline.",
       "status": "supported",
       "source": "Message Center post MC1530950",
       "quote": "Participants can press 1 to consent or 2 to decline.",
@@ -234,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 31,
       "where": "summary; What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The PSTN participant's audio is excluded from recording and transcription before consent.",
+      "claim": "The PSTN participant's audio is excluded from the recording or transcript before consent is given.",
       "status": "supported",
       "source": "Message Center post MC1530950",
       "quote": "The PSTN participant's audio will not be included in the recording or transcript before consent is provided.",
@@ -245,31 +366,20 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; licensing.notes; Cost and licensing; rationale: risk",
+      "n": 32,
+      "where": "summary; What's changing; controls[1].note; Governance controls; rationale: risk",
       "type": "record",
-      "claim": "The capability extends the existing explicit consent setting in Teams calling policies.",
+      "claim": "The notice says the extension introduces no new admin policy setting.",
       "status": "supported",
       "source": "Message Center post MC1530950",
-      "quote": "This capability uses the existing explicit consent setting in Teams calling policies.",
+      "quote": "This capability uses the existing explicit consent setting in Teams calling policies. It does not introduce a new admin policy setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "summary; What's changing; controls[1].note; Governance controls",
+      "n": 33,
+      "where": "controls[0].note; What's changing; Why it matters; Scope; rationale: risk",
       "type": "record",
-      "claim": "The capability introduces no new admin policy setting.",
-      "status": "supported",
-      "source": "Message Center post MC1530950",
-      "quote": "It does not introduce a new admin policy setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; controls[0].note; Why it matters; Scope; rationale: risk",
-      "type": "default",
       "claim": "The existing explicit consent setting is disabled by default.",
       "status": "supported",
       "source": "Message Center post MC1530950",
@@ -278,10 +388,21 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 34,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "This update does not change compliance recording.",
+      "claim": "The notice says the update does not change compliance recording.",
+      "status": "supported",
+      "source": "Message Center post MC1530950",
+      "quote": "This update applies to one-to-one PSTN calls. It does not change compliance recording or the existing consent experience for meetings and group calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The notice says the existing meeting consent experience does not change.",
       "status": "supported",
       "source": "Message Center post MC1530950",
       "quote": "It does not change compliance recording or the existing consent experience for meetings and group calls.",
@@ -289,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 36,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "This update does not change the existing meeting consent experience.",
+      "claim": "The notice says the existing group-call consent experience does not change.",
       "status": "supported",
       "source": "Message Center post MC1530950",
       "quote": "It does not change compliance recording or the existing consent experience for meetings and group calls.",
@@ -300,21 +421,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "This update does not change the existing group-call consent experience.",
-      "status": "supported",
-      "source": "Message Center post MC1530950",
-      "quote": "It does not change compliance recording or the existing consent experience for meetings and group calls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 37,
       "where": "What's changing; Scope; Risk assessment: Change & support; Governance guidance",
       "type": "record",
-      "claim": "The notice schedules Worldwide General Availability beginning in early December 2026.",
+      "claim": "The notice schedules General Availability for Worldwide beginning in early December 2026.",
       "status": "supported",
       "source": "Message Center post MC1530950",
       "quote": "General Availability (Worldwide): Beginning in early December 2026",
@@ -322,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 38,
       "where": "What's changing",
       "type": "record",
-      "claim": "The supplied notice has Microsoft's end date of 30 June 2027.",
+      "claim": "Microsoft's end date for the notice is 30 June 2027, not a stated rollout completion date.",
       "status": "supported",
       "source": "Message Center post MC1530950",
       "quote": "Microsoft's end date 2027-06-30",
@@ -333,8 +443,8 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing",
+      "n": 39,
+      "where": "What's changing; front matter: action",
       "type": "record",
       "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
@@ -344,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "front matter: defaultState",
-      "type": "default",
-      "claim": "The PSTN extension arrives without new admin action for the audience whose existing policies require consent.",
+      "n": 40,
+      "where": "summary; What's changing; Governance controls",
+      "type": "record",
+      "claim": "No new policy configuration is required when the existing explicit consent configuration meets the organization's requirements.",
       "status": "supported",
       "source": "Message Center post MC1530950",
       "quote": "No new policy configuration is required if your existing explicit consent configuration meets your organization's requirements.",
@@ -355,43 +465,32 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[0].ui; Governance controls; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The consent setting is at Teams admin center > Voice > Calling policies > policy > Edit > Require participant agreement for recording and transcription.",
+      "n": 41,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The Learn documentation checked does not describe the new keypad prompt specifically for one-to-one PSTN calls.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "select Voice > Calling policies. ... Select the policy or policies that you want to modify, and then select Edit. ... Require participant agreement for recording and transcription",
+      "source": null,
+      "quote": "Searched: Teams one-to-one PSTN recording explicit consent keypad audit CallParticipantDetail. Read call recording and participant agreement; keypad search results describe Audio Conferencing meetings, not this extension.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -ExplicitRecordingConsent <string> configures explicit consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "Set-CsTeamsCallingPolicy ... [-Identity] <string> ... [-ExplicitRecordingConsent <string>] ... This setting controls whether users must provide or obtain explicit consent before recording a 1:1 PSTN or Teams call.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[0].note; Governance controls",
+      "n": 42,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The cmdlet reference marks ExplicitRecordingConsent as not yet released and ineffective when enabled or disabled.",
+      "claim": "Learn describes a Yes or No consent prompt when a call participant tries to unmute, enable their camera or share content.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "This feature has not been released yet and will have no changes if it is enabled or disabled.",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "When a participant decides to un-mute, turn on their camera, or share content, they're asked to respond 'Yes' or 'No' to consent to be included in the recording and transcription.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing; Governance controls",
+      "n": 43,
+      "where": "What's changing; Scope; Governance controls",
       "type": "applicability",
-      "claim": "The explicit consent parameter covers both one-to-one VoIP and PSTN calls.",
+      "claim": "The calling-policy ExplicitRecordingConsent parameter covers both Teams one-to-one VoIP and PSTN calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
       "quote": "This parameter manages recording consent for Teams 1:1 VoIP and PSTN calls.",
@@ -399,120 +498,21 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Audio Conferencing consent is managed by Teams Meeting Policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "Audio conferencing and group calls are managed by Teams Meeting Policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Group-call consent is managed by Teams Meeting Policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "Audio conferencing and group calls are managed by Teams Meeting Policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1]; Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no separate PSTN-only or keypad-only consent switch on either admin surface.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams PSTN one-to-one keypad explicit recording consent audit CallParticipantDetail licensing price switch; read Calling policies in Teams, Configure call recording, transcription, and captions in Teams, and Set-CsTeamsCallingPolicy. No separate consent switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[2].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Cloud recording for calling is at Teams admin center > Voice > Calling policies > policy > Cloud recording for calling.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "In the Microsoft Teams admin center, select Voice > Calling policies. ... Select the policy that you want to edit. ... Turn Cloud recording for calling to On.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[2].api; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsCallingPolicy -Identity Global -AllowCloudRecordingForCalls $true enables recording for the global policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "For example, this script enables call recording for the global policy: ... Set-CsTeamsCallingPolicy -Identity Global -AllowCloudRecordingForCalls $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[2].governs, note; Governance controls",
-      "type": "applicability",
-      "claim": "Cloud recording for calling controls recording permission for one-to-one Teams and PSTN calls, separately from consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "Determines whether cloud recording is allowed in a user's 1:1 Teams or PSTN calls. Set this to True to allow the user to be able to record 1:1 calls. Set this to False to prohibit the user from recording 1:1 calls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[3].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Transcription is at Teams admin center > Voice > Calling policies > policy > Transcription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "In the Microsoft Teams admin center, select Voice > Calling policies. ... Select the policy you want to modify. ... Turn Transcription to On.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[3].api; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsCallingPolicy -Identity Global -AllowTranscriptionForCalling $true enables transcription for the global policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "For example, this script enables transcription for the global policy: ... Set-CsTeamsCallingPolicy -Identity Global -AllowTranscriptionForCalling $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[3].governs, note; Governance controls",
-      "type": "applicability",
-      "claim": "Call transcription permission is a separate setting from participant consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "With PowerShell, you can configure the -AllowTranscriptionForCalling parameter ... Use the Teams admin center or the -ExplicitRecordingConsent parameter ... to manage recording consent for Teams calls.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 44,
-      "where": "Risk assessment: Data exposure",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn says each call participant's consent choice is visible to an admin.",
+      "claim": "The participant-agreement Learn page still lists PSTN endpoints in one-to-one calls as automatically consented, a difference the briefing reports.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "The consent choice for each participant is visible by the admin and is included in the Purview audit log for the call.",
+      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
+      "quote": "The following user types are auto consented for recording and transcription without any participant interaction. ... PSTN endpoints in 1:1 calls",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Risk assessment: Data exposure; Governance controls",
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Learn says call consent choices are included in the Purview audit log.",
+      "claim": "Learn says each call participant's consent choice is visible to the administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
       "quote": "The consent choice for each participant is visible by the admin and is included in the Purview audit log for the call.",
@@ -521,174 +521,53 @@
     },
     {
       "n": 46,
-      "where": "controls[4].note; Governance guidance: After rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "The call-recording page directs admins to Added information about call participants to view consent data.",
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Learn says each call participant's consent choice is included in the Purview audit log for the call.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "You can view consent data using the Added information about call participants filter in the Teams calling audit logs in Purview.",
+      "quote": "The consent choice for each participant is visible by the admin and is included in the Purview audit log for the call.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "controls[4].ui; Governance guidance: After rollout; Governance controls",
-      "type": "admin-path",
-      "claim": "Audit searches are configured in Microsoft Purview portal > Audit > Search > Activities - friendly names.",
+      "where": "Risk assessment: Data exposure; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The documentation does not state how the new PSTN keypad choice is logged or whether it uses the same audit activity.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "Sign in to the Microsoft Purview portal. ... Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable: ... Activities - friendly names",
+      "source": null,
+      "quote": "Searched: Teams one-to-one PSTN recording explicit consent keypad audit CallParticipantDetail. Read call recording, participant agreement and audit activities; none specifies the new keypad choice's audit mapping.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "controls[4].api; Governance controls",
-      "type": "command",
-      "claim": "Search-UnifiedAuditLog -StartDate <start date> -EndDate <end date> -Operations CallParticipantDetail searches the specified activity in Exchange Online PowerShell.",
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The notice describes responding by phone keypad and does not describe a sign-in step.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
-      "quote": "The Operations parameter filters the log entries by operation. ... For a list of the available values for this parameter, see Audited activities.",
+      "source": "Message Center post MC1530950",
+      "quote": "PSTN participants will hear an audio prompt requesting consent when recording or transcription starts. ... Participants can press 1 to consent or 2 to decline.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Governance controls; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "CallParticipantDetail is the operation name for Added information about call participants.",
+      "where": "Risk assessment: Security & identity; Why it matters; Scope",
+      "type": "default",
+      "claim": "Disabled does not require obtaining explicit recording consent, so the new conditional prompt is not described as reaching policies left disabled.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "| Added information about call participants ^10, 11, 12^ | CallParticipantDetail | Teams added information about the participants of a call",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "Disabled: Users are not required to obtain explicit consent before recording starts. ... Default value: Disabled",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "controls[4].note; Governance guidance: After rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "The audit activities reference says recorded or transcribed calls are included in MeetingParticipantDetail.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "^12^ Calls that are recorded or transcribed are included in MeetingParticipantDetail.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Data exposure; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The cited documentation does not specify whether the new PSTN keypad choice appears under the same call-consent audit filter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PSTN\" \"keypad\" \"consent\" \"audit\"; Teams PSTN keypad consent 1 2 audit log licensing explicit consent separate policy setting. Read call-recording-transcription-captions and the Teams rows and footnotes of audit-log-activities; no keypad-specific audit mapping found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The extension belongs to the existing Teams Phone entitlement, with feature-specific terms distinguished as unpublished.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-phone-licensing",
-      "quote": "The Teams Phone licensing entitles a Teams user to use Microsoft 365 Phone System application and its enhanced calling capabilities, and access to the PSTN solution.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Teams PSTN calling requires Teams Phone licensing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-phone-licensing",
-      "quote": "All users who require their own telephone number to make and receive telephone calls must be assigned with licensing that includes the Microsoft Teams and Microsoft 365 Phone System applications.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Teams PSTN calling also requires a PSTN solution.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-phone-licensing",
-      "quote": "Assigning necessary licenses to an account is one prerequisite to setting up Teams Phone. Another key prerequisite is integrating your tenant with a Public Switched Telephone Network (PSTN) solution.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published licensing terms specific to this keypad extension.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PSTN\" \"keypad\" \"consent\" \"license\"; Teams PSTN one-to-one keypad explicit recording consent audit CallParticipantDetail licensing price switch. Read Teams Phone licensing, Calling policies in Teams and the call-recording page; no keypad-specific licence found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a meter for this keypad extension.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams PSTN one-to-one keypad explicit recording consent audit CallParticipantDetail licensing price switch; \"PSTN\" \"keypad\" \"consent\" \"license\". Read Teams Phone licensing and call-recording-transcription-captions; no keypad-specific price or meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The calling policies page describes the consent setting without naming a licence for it.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams PSTN one-to-one keypad explicit recording consent audit CallParticipantDetail licensing price switch. Read Calling policies in Teams in full, including its calling policy settings; it names no licence for Require participant agreement for recording and transcription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The call-recording Learn page describes a Yes or No consent response when participants try to unmute, enable their camera or share content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "When a participant decides to un-mute, turn on their camera, or share content, they're asked to respond 'Yes' or 'No' to consent to be included in the recording and transcription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The participant-agreement Learn page still lists PSTN endpoints in one-to-one calls as auto-consented.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-      "quote": "The following user types are auto consented for recording and transcription without any participant interaction. ... PSTN endpoints in 1:1 calls",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The Learn documentation does not yet describe the keypad prompt for one-to-one PSTN calls.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams PSTN keypad consent 1 2 audit log licensing explicit consent separate policy setting; \"PSTN\" \"keypad\" \"consent\" \"audit\". Read call-recording-transcription-captions and participant-agreement-recording-transcription; neither describes this keypad prompt.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
       "where": "Risk assessment: Autonomy & actions",
       "type": "applicability",
-      "claim": "Explicit consent is not supported for call queue calls.",
+      "claim": "Learn says explicit consent is not supported for call queue calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
       "quote": "Explicit consent is not supported for call queue calls.",
@@ -696,43 +575,98 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The notice describes phone-keypad responses and describes no sign-in step.",
-      "status": "supported",
-      "source": "Message Center post MC1530950",
-      "quote": "PSTN participants will hear an audio prompt when recording or transcription starts and can use their phone keypad to consent or decline.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The described capability involves participant consent rather than autonomous actions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "They can use their phone keypad to consent or decline. Participants who decline can remain in the call but stay muted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[0].scope, note; Risk assessment: Change & support; Governance controls",
+      "n": 51,
+      "where": "Scope",
       "type": "applicability",
-      "claim": "Calling policies apply to users, so consent configuration can differ between users.",
+      "claim": "Group-call recording consent is managed through Teams Meeting Policy rather than the one-to-one calling policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "Audio conferencing and group calls are managed by Teams Meeting Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "Audio Conferencing recording consent is managed through Teams Meeting Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "Audio conferencing and group calls are managed by Teams Meeting Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Set-CsTeamsCallingPolicy reference still marks ExplicitRecordingConsent as unreleased and ineffective if enabled or disabled, while the briefing also reports the other sources' existing-setting description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "### -ExplicitRecordingConsent ... This feature has not been released yet and will have no changes if it is enabled or disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[4].note; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "The call-recording Learn page directs administrators to the Added information about call participants filter to view consent data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "You can view consent data using the Added information about call participants filter in the Teams calling audit logs in Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[4].api; Governance controls",
+      "type": "behaviour",
+      "claim": "The audit activities reference maps Added information about call participants to CallParticipantDetail.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Added information about call participants ^10, 11, 12^ | CallParticipantDetail | Teams added information about the participants of a call",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[4].note; Governance controls; Governance guidance",
+      "type": "behaviour",
+      "claim": "The audit activities reference says recorded or transcribed calls are included in MeetingParticipantDetail, a discrepancy the briefing explicitly preserves.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "^12^ Calls that are recorded or transcribed are included in MeetingParticipantDetail.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls; controls[4].api",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog is available in Exchange Online PowerShell as an alternative to Purview portal audit searches.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+      "quote": "The Search-UnifiedAuditLog cmdlet is available in Exchange Online PowerShell. You can also view events from the unified auditing log by using the Microsoft Purview compliance portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[0].scope; Governance controls; Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Calling-policy settings govern assigned users, using the global policy or custom policies, rather than a separate per-PSTN-participant configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "You can assign a policy directly to users, either individually or at scale through a batch assignment (if supported for the policy type), or to a group that the users are members of (if supported for the policy type).",
+      "quote": "calling policies control which calling and call forwarding features are available to users. ... You can use the global (Org-wide default) policy that's created automatically or create and assign custom policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 59,
       "where": "Scope; Open questions",
       "type": "record",
-      "claim": "The supplied notice gives no rollout schedule for GCC, GCC High or DoD.",
+      "claim": "The supplied notice gives no rollout dates for GCC, GCC High or DoD; its rollout schedule names only Worldwide.",
       "status": "supported",
       "source": "Message Center post MC1530950",
       "quote": "[Rollout schedule] - General Availability (Worldwide): Beginning in early December 2026",
@@ -740,37 +674,70 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "summary; Why it matters; rationale: risk, impact",
-      "type": "record",
-      "claim": "Existing consent configurations need no new policy configuration, but users with consent already enabled need preparation for the new experience.",
+      "n": 60,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The calling-policies Learn page describes the consent setting without naming a licence for that setting.",
       "status": "supported",
-      "source": "Message Center post MC1530950",
-      "quote": "If explicit consent is already enabled, prepare users and support teams for the new PSTN keypad consent experience.",
+      "source": null,
+      "quote": "Searched: Teams calling policies ExplicitRecordingConsent Set-CsTeamsCallingPolicy Require participant agreement recording transcription. Read the complete Calling policies in Teams page; it describes the consent setting without naming a licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Risk assessment: Security & identity; Why it matters; Scope",
-      "type": "default",
-      "claim": "Disabled does not require users to obtain explicit consent, so the new consent prompt is not imposed by this extension on policies left disabled.",
+      "n": 61,
+      "where": "controls[2].governs; Governance controls",
+      "type": "applicability",
+      "claim": "Cloud recording for calling determines whether a user's one-to-one Teams or PSTN calls may be recorded.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "Disabled: Users are not required to obtain explicit consent before recording starts.",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "Use the Microsoft Teams admin center or PowerShell to set a Teams calling policy to control whether a user's 1:1 Teams call or Public Switched Telephone Network (PSTN) call can be recorded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[3].governs; Governance controls",
+      "type": "applicability",
+      "claim": "Transcription controls permission to transcribe calls, including the one-to-one and PSTN calls covered by the calling policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "Users can record, transcribe, and view captions in Teams calls. ... To turn on call transcription for users: ... select Voice > Calling policies. ... Turn Transcription to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "Cloud recording for calling controls recording permission rather than the separate participant-consent requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "To allow call recordings: ... Turn Cloud recording for calling to On. ... Use the Teams admin center or the -ExplicitRecordingConsent parameter ... to manage recording consent for Teams calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[3].note; Governance controls",
+      "type": "applicability",
+      "claim": "Transcription controls transcription permission rather than the separate participant-consent requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "To turn on call transcription for users: ... Turn Transcription to On. ... Use the Teams admin center or the -ExplicitRecordingConsent parameter ... to manage recording consent for Teams calls.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-28T08:53:10.466Z",
+    "at": "2027-01-01T08:42:15.951Z",
     "summary": {
       "links": 10,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 4,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -786,23 +753,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-search",
@@ -821,8 +788,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-phone-licensing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -831,80 +798,67 @@
         "side": "ui",
         "governs": "Whether participants must agree to recording and transcription in 1:1 calls, including PSTN",
         "docs": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Calling policies",
           "Edit",
           "Require participant agreement for recording and transcription"
         ],
-        "missing": [
-          "Voice",
-          "Calling policies",
-          "Edit",
-          "Require participant agreement for recording and transcription"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether participants must agree to recording and transcription in 1:1 calls, including PSTN",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsCallingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether users can record 1:1 and PSTN calls at all",
         "docs": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Calling policies",
           "Cloud recording for calling"
         ],
-        "missing": [
-          "Voice",
-          "Calling policies",
-          "Cloud recording for calling"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether users can record 1:1 and PSTN calls at all",
         "docs": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsCallingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Whether users can transcribe 1:1 and PSTN calls at all",
         "docs": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Calling policies",
           "Transcription"
         ],
-        "missing": [
-          "Voice",
-          "Calling policies",
-          "Transcription"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Whether users can transcribe 1:1 and PSTN calls at all",
         "docs": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsCallingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 4,
@@ -932,12 +886,6 @@
     "roadmapDrift": []
   },
   "history": [
-    {
-      "date": "2026-11-16",
-      "status": "held",
-      "version": 1,
-      "model": "none"
-    },
     {
       "date": "2026-11-16",
       "status": "held",
@@ -1000,6 +948,12 @@
     },
     {
       "date": "2026-12-25",
+      "status": "verified",
+      "version": 7,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-28",
       "status": "verified",
       "version": 7,
       "model": "gpt-6.1-sol"
