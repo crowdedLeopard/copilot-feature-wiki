@@ -4,7 +4,7 @@ slug: "power-apps-new-view-layout-in-model-driven-apps"
 roadmapId: 575294
 topic: "power-platform"
 products: ["Power Apps"]
-summary: "The roadmap plans calendar and card layouts, configured by makers in the model-driven app designer, as alternatives to the default grid. Not yet available."
+summary: "The roadmap plans calendar and card layouts, configured by makers in the model-driven app designer, as alternatives to the default grid. The roadmap lists this as in development, with a February CY2027 release target and a December CY2026 preview target."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -70,7 +70,7 @@ controls:
     note: "The roadmap says makers configure the layouts in the model-driven app designer."
 confidence: "low"
 created: "2026-11-14"
-updated: "2026-11-19"
+updated: "2027-01-01"
 roadmapModified: "2026-11-11T00:51:09"
 changes:
   - date: "2026-11-14"
@@ -97,19 +97,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
   - date: "2027-01-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 41 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2027-01-01"
+    note: "Correction: the summary no longer says the layouts are not yet available; it gives the roadmap's in-development status and its February CY2027 release and December CY2026 preview targets."
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2027-01-01"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 40
-  unconfirmed: 1
+  claims: 42
+  confirmed: 42
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "e2f85ac5390e62d82bac29683d2975aa"
+  attempts: 0
+  hash: "0e56158465a68caabb4725f7892f73cc"
 ---
 
 ## What's changing
@@ -187,10 +191,8 @@ cost: Low. The only cost the sources show is app review, accessibility checking 
 impact: Low. Affects makers and the users of apps where makers choose the layouts.
 -->
 
-<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary / availability: The new layouts are not yet available. | Found: Searched: "Power Apps" "new view layout" preview availability December 2026 February 2027; "model-driven" "new view layout". Read roadmap record, create-edit-views and app-properties. In-development status and a December CY2026 preview target do not establish present unavailability. | Fix: Replace "Not yet available." with "The roadmap lists this as in development, with a February CY2027 release target and a December CY2026 preview target." Neither target confirms actual availability as of January 2027.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Model-driven apps require a licence providing Power Apps premium use rights. | Found: Every user who runs a model-driven app needs a license that provides Power Apps premium use rights. | Fix: Keep the FAQ requirement and append: "Microsoft's Share a model-driven app page separately says users assigned the Environment Maker security role don't require licences to use model-driven apps, which conflicts with the licensing FAQ." Cite https://learn.microsoft.com/power-apps/maker/model-driven-apps/share-model-driven-app#app-sharing-privilege-and-licensing-requirements, which states: "Users who have the Environment Maker security role assigned don't require licenses to use model-driven apps." | Source: https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Model-driven apps require a licence providing Power Apps premium use rights. | Found: FAQ: Every user who runs a model-driven app needs a license that provides Power Apps premium use rights. Share a model-driven app: Users who have the Environment Maker security role assigned don't require licenses to use model-driven apps. | Fix: Keep the requirement and add: 'Microsoft's Share a model-driven app page separately says users assigned the Environment Maker security role do not require licences to use model-driven apps; this differs from the licensing FAQ's every-user requirement.' Cite https://learn.microsoft.com/power-apps/maker/model-driven-apps/share-model-driven-app. | Source: https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq
 -->

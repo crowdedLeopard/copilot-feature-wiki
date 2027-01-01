@@ -125,14 +125,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 134 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 138 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 144 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 138
-  confirmed: 137
+  claims: 144
+  confirmed: 143
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -230,11 +232,11 @@ Microsoft lists the Office 365 and Microsoft 365 subscriptions that support unif
 - Does the Security page option really apply a new Dataverse retention period to existing logs, given that ApplyRetentionToExistingLogs is documented as ignored?
 - What does pay-as-you-go audit for non-Microsoft AI applications cost per record, and are records ingested and records processed the same count?
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance controls: What they do not do / behaviour: These auditing controls do not restrict the activity itself. | Found: Searched: Microsoft Purview Audit auditing controls record retain search "does not" "prevent" activity. Read audit-solutions-overview, audit-search, audit-log-enable-disable, audit-log-retention-policies and manage-dataverse-auditing; none explicitly states this nonrestriction. | Fix: Remove 'They do not restrict the activity itself'; retain the description that the controls decide what is recorded, kept and searchable and the link to Data policies.
+- [unsupported, major] Governance controls: What they do not do / behaviour: These auditing controls do not restrict the activity itself. | Found: Searched: Microsoft Purview Audit auditing retention search controls do not restrict prevent activity. Read audit-solutions-overview, audit-search, audit-log-enable-disable, audit-log-retention-policies and manage-dataverse-auditing; none states this nonrestriction. | Fix: Remove 'They do not restrict the activity itself'; retain the description that the controls decide what is recorded, kept and searchable and the link to Data policies.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui; Governance controls / admin-path: Dataverse auditing and retention are configured at Security > Compliance > Auditing > environment > Set up auditing > Turn on auditing. | Found: Select Set up auditing. In the Auditing pane, select Turn on auditing. ... Review and update the Event log retention by selecting the dropdown menu. | Fix: For retention, extend the path in the front matter and rendered table to 'Security > Compliance > Auditing > environment > Set up auditing > Turn on auditing > Event log retention'. The existing path reaches the correct pane but stops before its retention selector. | Source: https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing
-- [supported, minor] Cost and licensing: Pay-as-you-go / licensing: Microsoft applications, including Security Copilot, Fabric Copilot and custom apps built with Copilot Studio and Foundry, are included in Audit (Standard). | Found: All Microsoft applications, including Microsoft Copilots like Microsoft Security Copilot, Copilot in Microsoft Fabric, and custom applications built using Microsoft Copilot Studio and Microsoft Foundry are included in Audit Standard. | Fix: After this sentence add: 'Microsoft documentation disagrees: the getting-started page says auditing non-Microsoft 365 AI data requires pay-as-you-go and explicitly includes Fabric, Security Copilot and Copilot Studio (https://learn.microsoft.com/purview/audit-get-started). Confirm the applicable billing treatment before relying on the exemption.' | Source: https://learn.microsoft.com/purview/audit-copilot
+- [supported, minor] controls[4].ui / admin-path: Dataverse auditing and retention are configured at Power Platform admin center > Security > Compliance > Auditing > environment > Set up auditing > Turn on auditing. | Found: Select Set up auditing. In the Auditing pane, select Turn on auditing. ... Review and update the Event log retention by selecting the dropdown menu. | Fix: For retention, extend the path in the front matter and rendered table to 'Security > Compliance > Auditing > environment > Set up auditing > Turn on auditing > Event log retention'. The printed route reaches the correct pane but omits its retention selector. | Source: https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing
+- [supported, minor] Cost and licensing: Pay-as-you-go / licensing: Microsoft applications, including Security Copilot, Fabric Copilot and custom applications built using Copilot Studio and Foundry, are included in Audit (Standard). | Found: All Microsoft applications, including Microsoft Copilots like Microsoft Security Copilot, Copilot in Microsoft Fabric, and custom applications built using Microsoft Copilot Studio and Microsoft Foundry are included in Audit Standard. | Fix: After this sentence add: 'Microsoft documentation disagrees: the getting-started page says auditing non-Microsoft 365 AI data requires pay-as-you-go and explicitly includes Fabric, Security Copilot and Copilot Studio (https://learn.microsoft.com/purview/audit-get-started). Confirm the applicable billing treatment before relying on the exemption.' | Source: https://learn.microsoft.com/purview/audit-copilot
 -->

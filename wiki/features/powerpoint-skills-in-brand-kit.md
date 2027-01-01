@@ -12,7 +12,7 @@ platforms: ["Desktop"]
 targetDate: "October CY2026"
 previewDate: null
 risk: "medium"
-cost: "low"
+cost: "medium"
 impact: "medium"
 defaultState: "user-opt-in"
 action: "review"
@@ -78,7 +78,7 @@ controls:
     note: "No setting specific to skills in Brand Kit is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-12-10"
+updated: "2027-01-01"
 roadmapModified: "2026-12-10T00:09:47"
 changes:
   - date: "2026-11-27"
@@ -103,19 +103,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2027-01-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2027-01-01"
+    note: "Corrected: cost rating raised to medium because Brand Kits require Microsoft Copilot Premium; removed the organisation assets library from the Brand Kit prerequisites, as the governance page no longer lists it."
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2027-01-01"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
+  claims: 65
   confirmed: 65
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "f8c090c734eb891d674e5fa6150a3f13"
+  contradicted: 0
+  attempts: 0
+  hash: "3658b2a39ed88793ea5e54d4cac7976d"
 ---
 
 ## What's changing
@@ -159,7 +163,7 @@ Microsoft documents skills in Brand Kit as something a user chooses: a skill is 
 - **Platforms:** Desktop, as the roadmap record lists it.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
 - **Release phase:** General Availability, target October CY2026; status Launched.
-- **Prerequisites for brand kits:** the governance page lists an organisation assets library, an administrator with privileges to manage groups and policy configurations, and two mail-enabled security groups (brand managers, and users who can create personal brand kits).
+- **Prerequisites for brand kits:** the governance page lists an administrator with privileges to manage groups and policy configurations, and two mail-enabled security groups (brand managers, and users who can create personal brand kits).
 - **Roles:** the Cloud Policy overview recommends the Office Apps Administrator role for managing Cloud Policy; Security Administrator and Global Administrator are also supported.
 - Feature-specific rollout mechanics are not published. Adding a skill requires a Brand Kit you own or have shared editing access to; Microsoft supports .md and .zip uploads and links to its custom-skill format guidance.
 
@@ -199,14 +203,6 @@ The two brand kit policies are Cloud Policy settings in the Microsoft 365 Apps a
 
 <!-- rationale
 risk: Medium. A skill is a file of instructions that is available to everyone who has shared access to the brand kit holding it; adding one requires ownership or shared editing access to the kit, and only brand managers can edit official kits.
-cost: Low. Beyond the licence, the cost the sources show is admin time to set the brand kit policies and review skill content. Brand Kits require Copilot Premium; budget for licences where intended users do not already have them.
+cost: Medium. Brand Kits require Microsoft Copilot Premium; budget for Copilot add-on licences for intended users who do not already have them, alongside admin time to set policies and review skill content.
 impact: Medium. Brand managers and the people who build presentations with Copilot in PowerPoint on desktop notice it; other users are unaffected.
--->
-
-<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The low cost rating is consistent with the documented licence requirement and the page's budgeting rationale. | Found: cost: "low"; rationale: "Brand Kits require Copilot Premium; budget for licences where intended users do not already have them." The schema defines low as indirect cost only and medium as add-on licences for a subset of users. | Fix: Set cost to 'medium'. Replace the cost rationale with: 'Medium. Brand Kits require Microsoft Copilot Premium; budget for Copilot add-on licences for intended users who do not already have them, alongside admin time to set policies and review skill content.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Prerequisites for brand kits / behaviour: The governance page lists an organisation assets library as a prerequisite for brand kits. | Found: Indexed excerpt: Before users can create and publish brand kits, complete the following prerequisites: Create an organization assets library ... to connect to Copilot. The current fetched prerequisites omit this entry. | Fix: Remove 'an organisation assets library, ' from the Scope prerequisites bullet. The current fetched governance page no longer lists it as a Brand Kit prerequisite, although indexed excerpts still return the older list. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
 -->

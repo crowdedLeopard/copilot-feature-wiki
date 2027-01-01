@@ -3,7 +3,7 @@
   "roadmapId": 577801,
   "title": "Dynamics 365 Contact Center: customer-first direct callback with callback profiles",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2027-01-01",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 76,
-    "confirmed": 76,
+    "claims": 77,
+    "confirmed": 77,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "Pass with minor wording clarifications; the roadmap details, controls and licensing model are supported. Clarify that a phone-platform mismatch leaves the callback request open initially before it eventually closes, and qualify the legacy-callback warning for the separately documented in-queue scenario.",
+  "summary": "The briefing passes: the roadmap facts, administrator controls, documented API operations and licensing statements are supported. Two qualifications need clarification: a phone-platform mismatch leaves the request open initially, and Microsoft's overflow documentation separately describes a legacy callback fallback without a profile.",
   "claims": [
     {
       "n": 1,
-      "where": "title; What's changing; Governance controls",
+      "where": "title; What's changing",
       "type": "record",
-      "claim": "Customer-first direct callback is configurable through callback profiles in the Copilot Service admin center.",
+      "claim": "This feature is Dynamics 365 Contact Center customer-first direct callback managed through callback profiles.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Customer-first direct callback introduces a configurable, AI-powered experience managed through \"callback profiles\" in the Copilot Service admin center.",
@@ -37,83 +37,17 @@
     },
     {
       "n": 2,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "The feature is admin-opt-in and does not start until an administrator enables it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "You can't enable the feature until you create at least one callback profile.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Customer-first direct callback calls the customer before connecting a representative.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "With customer-first direct callback, the system calls the customer first when the callback request reaches the front of the queue.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "summary; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "An AI agent can verify customers before a representative joins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "An AI agent can engage the customer, collect information, or perform verification.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "summary; controls[0].note; Why it matters; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "Customer-first direct callback cannot be disabled after enablement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "After you enable customer-first direct callback, you can't disable the feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "summary; licensing.notes; Why it matters; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "AI agent use for customer-first direct callback can consume available Copilot or Microsoft service credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "Customer-first direct callback uses AI agents. AI agent use can consume available Copilot or Microsoft service credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is August CY2026.",
@@ -124,10 +58,76 @@
       "fix": null
     },
     {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 10,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record has no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -136,42 +136,20 @@
     },
     {
       "n": 11,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "claim": "The roadmap product list contains Microsoft Copilot (Microsoft 365) and Dynamics 365 Contact Center.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "quote": "\"products\": [ \"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Contact Center\" ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap lists Microsoft Copilot (Microsoft 365) and Dynamics 365 Contact Center as products.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Contact Center\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Scope: Who configures it",
-      "type": "record",
-      "claim": "The roadmap describes enablement by admins, makers or marketers for end users.",
+      "claim": "The roadmap describes the feature as enabled by admins, makers or marketers for end users.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enabled by admins/makers/marketers for end users",
@@ -179,494 +157,21 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing: classic experience",
-      "type": "behaviour",
-      "claim": "Classic direct callback assigns the request to a representative before calling the customer.",
+      "n": 13,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Customer-first direct callback requires administrator enablement and is admin-opt-in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "In the classic direct callback experience, the system assigns a callback request to a representative before it calls the customer.",
+      "quote": "You can't enable the feature until you create at least one callback profile. ... After you save the first profile, the system enables customer-first direct callback and makes the profile available for queue configuration.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing: classic experience",
-      "type": "behaviour",
-      "claim": "In the classic experience the representative waits while the call attempt completes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "If the customer doesn't answer, the call reaches voicemail, or the number is unavailable, the representative waits while the call attempt completes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The system calls the customer when the callback request reaches the front of the queue.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "When the callback request reaches the front of the queue and at least one representative is available, the system initiates the callback.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing: customer-first sequence",
-      "type": "behaviour",
-      "claim": "A representative is connected only after the customer answers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "After the customer answers and completes any required verification, the system connects the customer to an available representative.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing: customer-first sequence",
-      "type": "behaviour",
-      "claim": "Any required verification is completed before connection to a representative.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "After the customer answers and completes any required verification, the system connects the customer to an available representative.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0].ui; Governance controls; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The onboarding path is Copilot Service admin center > Routing > Callback management > Copilot AI agent for callback management > Customer-first direct callback.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "go to Routing > Callback management. ... Enable Copilot AI agent for callback management. ... After provisioning completes, select the Customer-first direct callback toggle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[0].api; Governance controls: config-record qualification",
-      "type": "absence",
-      "claim": "No API is documented for the complete irreversible onboarding sequence, including Callback Agent provisioning, despite a writable Dataverse config record.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"callback\" \"provision\" \"API\" \"customer-first\"; customer-first direct callback Callback Agent onboarding enable msdyn_proactive_callback_config Dataverse API provisioning. Read configure-customer-first-callback and msdyn_proactive_callback_config; no complete API sequence found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].note; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "At least one callback profile must be created before the feature can be enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "Create your first callback profile. You can't enable the feature until you create at least one callback profile.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[0].note; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Enable Copilot AI agent for callback management and wait for Callback Agent provisioning before selecting Customer-first direct callback.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "Wait for the system to provision Callback Agent and verify that it provisions the agent without errors. ... After provisioning completes, select the Customer-first direct callback toggle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Saving the first profile enables customer-first direct callback.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "After you save the first profile, the system enables customer-first direct callback and makes the profile available for queue configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Why it matters; Risk assessment: Change & support; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "During initial setup the first callback profile automatically applies to existing direct-callback overflow queues.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "During initial setup, the first callback profile automatically applies to queues that already use direct callback as an overflow action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Why it matters: cannot revert to direct callback",
-      "type": "behaviour",
-      "claim": "Microsoft says that after customer-first direct callback is enabled, administrators cannot revert to direct callback.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/voice-channel-direct-callback",
-      "quote": "If you enable customer-first direct callback, it becomes the default callback experience and you can't revert to direct callback.",
-      "severity": "minor",
-      "fix": "Keep the enablement warning, but append: \"Microsoft's overflow documentation separately says that an in-queue playbook uses legacy representative-first direct callback if no callback profile is configured; it does not describe this as reversing feature enablement.\" Cite https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow, whose Offer direct callback action states: \"If no callback profile is configured, the system uses legacy representative-first direct callback.\""
-    },
-    {
-      "n": 27,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The profile wizard path is Copilot Service admin center > Routing > Callback management > Create new direct callback profile > Dialing > Behaviors > Retry Settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "On Create new direct callback profile, enter the following details: ... On the Dialing page ... On the Behaviors page, in Retry Settings, select the retry options",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "POST /msdyn_proactive_callback_profiles creates a callback profile with configurable profile settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_proactive_callback_profile",
-      "quote": "Configuration entity for callback profiles used in direct and scheduled callback scenarios. ... Create ... POST /msdyn_proactive_callback_profiles",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[1].note; Governance controls",
-      "type": "command",
-      "claim": "The profile creation request body can set msdyn_number_of_retries.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_proactive_callback_profile",
-      "quote": "Writable columns/attributes ... msdyn_number_of_retries ... The number of reattempts allowed for a callback delivery.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[1].note; Governance controls",
-      "type": "command",
-      "claim": "The profile creation request body can set msdyn_fallback_action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_proactive_callback_profile",
-      "quote": "Writable columns/attributes ... msdyn_fallback_action ... Determines the action to take when the callback bot fails. Hangup ends the call, Escalate transfers to a representative.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing; controls[1].governs; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "A callback profile configures the callback offer message.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "Initial callback offer: Edit the default message that the system plays when customer opts for a callback.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing: profile settings",
-      "type": "behaviour",
-      "claim": "A callback profile can ask the customer for an alternate callback number.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "Ask for alternate number: Select to call customers at a number of their choice.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing; controls[1].governs; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "A callback profile defines a callback offering window.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "Callback offering window: Turn on the toggle to define when the system can offer callback requests.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What's changing; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "A callback profile configures duplicate prevention.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "Duplicate prevention: Choose the setting for the system to check for duplicates to prevent customers from creating multiple callback requests",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
-      "type": "behaviour",
-      "claim": "Queue allocation sets the maximum number of active callback requests a queue can hold.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "Queue allocation: Specify the maximum number of active callback requests that a queue can hold.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What's changing; Risk assessment: Security & identity; Governance guidance",
-      "type": "behaviour",
-      "claim": "The callback uses the outbound number configured on the profile.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "On the Dialing page, in Callback number, select one of the following options to determine the number from which callback is offered.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What's changing; controls[1].governs; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The profile selects a Copilot Studio agent to engage the customer after the callback connects.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "AI agent: Select the Copilot Studio agent that handles customer engagement after the callback connects.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "behaviour",
-      "claim": "When the AI agent cannot engage the customer, the profile's fallback action is prompt and hang up or prompt and escalate.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "Fallback action: Select one of the following options and customize the prompt and prompt message if agent is unable to engage with the customer: ... Prompt and hang up ... Prompt and escalate",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "What's changing; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Profile rules delay new callback attempts when average callback wait time exceeds the configured target.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "The system continuously monitors recently dialed callbacks and, when the average wait time exceeds the configured threshold, automatically delays new callback attempts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "What's changing; controls[1].governs; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Profiles have retry settings for no-answer outcomes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "On the Behaviors page, in Retry Settings, select the retry options to configure the behavior for the following triggers: ... No answer",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "What's changing; controls[1].governs; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Profiles have retry settings for failed outcomes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "On the Behaviors page, in Retry Settings, select the retry options to configure the behavior for the following triggers: ... Failed",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "What's changing; controls[1].governs; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Profiles have retry settings for answering-machine outcomes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "On the Behaviors page, in Retry Settings, select the retry options to configure the behavior for the following triggers: ... Answering machine",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "What's changing; controls[2].note; Scope; Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "A callback profile is selected on a voice queue where Direct callback is the overflow action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "for a voice queue, select Direct callback as the overflow action for any of the conditions. ... In Callback profile, select a callback profile.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "What's changing; Governance controls",
-      "type": "behaviour",
-      "claim": "One callback profile can be configured per overflow condition for a single queue.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "You can configure one callback profile per overflow condition for a single queue.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "What's changing: automatic closure",
-      "type": "behaviour",
-      "claim": "The system automatically closes direct callback requests after seven days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "The system automatically closes direct callback requests after seven days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Duplicate detection uses the customer's phone number to identify existing callback requests.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "The system performs duplicate detection only when the overflow action triggers a direct callback experience. It uses the customer phone number to identify existing callback requests.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Customer verification is optional and can differ between profiles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "For example, a profile can require customer verification before the call is connected, while another profile can play an informational message before the transfer.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Microsoft's example allows a profile to play an informational message before transfer rather than requiring customer verification.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "a profile can require customer verification before the call is connected, while another profile can play an informational message before the transfer.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Inbound and outbound callback numbers must use the same phone platform, Azure Communication Services or Microsoft Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "For customer-first direct callback, configure inbound calls and outbound callbacks to use the same phone platform: both Azure Communication Services or both Microsoft Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "A phone-platform mismatch prevents the system from starting the callback.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "If the platforms don't match, the system can't run the callback, and the customer isn't dialed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "When inbound and outbound phone platforms differ, the callback request closes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "The callback request stays open initially and eventually closes; it doesn't close immediately.",
-      "severity": "minor",
-      "fix": "Replace the mismatch sentence in Security & identity with: \"Microsoft states that if inbound and outbound use different phone platforms (for example an Azure Communication Services number in and a Microsoft Teams number out), the customer is not dialled; the callback request stays open initially and eventually closes, not immediately.\" In Before rollout, replace \"since a mismatch closes the callback request\" with \"since a mismatch prevents dialling and leaves the callback request open initially before it eventually closes\". Retain the existing configure-customer-first-callback citation."
-    },
-    {
-      "n": 52,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "At least one representative must be available when the system initiates the callback.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "When the callback request reaches the front of the queue and at least one representative is available, the system initiates the callback.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Risk assessment: Change & support; Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft warns against editing or deleting the AI agent configured for alternate-number capture because this might break callbacks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "Avoid editing or deleting the AI agent that's configured for taking the alternative number. Any changes to the agent might result in callback not working as expected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "When queue allocation reaches its limit, customers continue through the standard queue experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "When the queue reaches the configured limit: ... The system stops offering callbacks. ... Customers continue through the standard queue experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[2].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The queue path is Customer support > Queues > Advanced queues > queue > Overflow handling > Add condition-action pair > Before work items are queued > Add condition-action pair > Condition > Action > Direct callback > Callback profile.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback#use-callback-profile-in-overflow-action",
-      "quote": "for a voice queue, select Direct callback as the overflow action ... Learn more in Manage overflow of work items in queues. ... In Callback profile, select a callback profile.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[2].api; Governance controls",
-      "type": "command",
-      "claim": "PATCH /msdyn_overflowactionconfigs(msdyn_overflowactionconfigid) updates the overflow action configuration used to attach a callback profile.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_overflowactionconfig",
-      "quote": "Update ... PATCH /msdyn_overflowactionconfigs(msdyn_overflowactionconfigid)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[2].note; Governance controls",
-      "type": "command",
-      "claim": "The Customer Service extension documents the writable msdyn_proactive_callback_profileId lookup for the overflow action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_overflowactionconfig",
-      "quote": "Writable columns/attributes ... msdyn_proactive_callback_profileId ... Lookup to the Callback Profile associated with overflow action config",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Dynamics 365 Contact Center has licensing requirements for each channel user using voice, chat and digital messaging.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/implement/system-requirements-contact-center",
-      "quote": "Specific licensing requirements apply for each channel user to use voice, chat, and digital messaging in Dynamics 365 Contact Center",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
+      "n": 14,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is mixed, combining channel-user licensing requirements with possible AI-agent credit consumption.",
+      "claim": "Licensing is mixed, combining channel-user licensing requirements with possible AI-agent credit consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
       "quote": "AI agent use can consume available Copilot or Microsoft service credits. ... Licensing and usage requirements that apply to other AI agents also apply to callback agents.",
@@ -674,7 +179,29 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Specific licensing requirements apply for each channel user using voice, chat and digital messaging in Dynamics 365 Contact Center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/implement/system-requirements-contact-center",
+      "quote": "Specific licensing requirements apply for each channel user to use voice, chat, and digital messaging in Dynamics 365 Contact Center with Dynamics 365 Customer Service or with the customer relationship management (CRM) solution of your choice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; licensing.notes; Why it matters; Cost and licensing; front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "Callback AI-agent use can consume Copilot or Microsoft service credits, supporting the variable cost rating.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "Customer-first direct callback uses AI agents. AI agent use can consume available Copilot or Microsoft service credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The licensing and usage requirements for other AI agents also apply to callback agents.",
@@ -685,21 +212,406 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 18,
       "where": "licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "A price or credit rate specific to this callback feature is not yet published.",
+      "claim": "A price or credit rate specific to customer-first callback agents is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"callback agents\" \"price\" \"rate\"; Dynamics 365 Contact Center customer-first callback agents licensing price Copilot Credits rate callback. Read feature, system requirements, Copilot Credits overview and Copilot Studio billing rates; no callback-specific rate found.",
+      "quote": "Searched: customer-first direct callback callback agents licensing price Copilot Credits rate. Opened configure-customer-first-callback, system-requirements-contact-center, usage-based-billing-overview-copilot-credits, billing-licensing and requirements-messages-management; no callback-specific rate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Classic direct callback assigns the request to a representative before calling the customer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "In the classic direct callback experience, the system assigns a callback request to a representative before it calls the customer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "In the classic experience the representative waits while the call attempt completes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "If the customer doesn't answer, the call reaches voicemail, or the number is unavailable, the representative waits while the call attempt completes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Customer-first direct callback calls the customer first when the request reaches the front of the queue.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "With customer-first direct callback, the system calls the customer first when the callback request reaches the front of the queue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The system initiates the callback when the request is at the front and at least one representative is available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "When the callback request reaches the front of the queue and at least one representative is available, the system initiates the callback.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "The system connects a representative after the customer answers and completes required verification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "After the customer answers and completes any required verification, the system connects the customer to an available representative.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "summary; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "An AI agent can verify customers before transfer to a representative.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "An AI agent can engage the customer, collect information, or perform verification. ... The system transfers the customer to an available representative.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "An AI agent can collect customer information before transfer to a representative.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "An AI agent can engage the customer, collect information, or perform verification. ... The system transfers the customer to an available representative.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Administrators configure the experience through callback profiles in Copilot Service admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "Callback profiles control how callbacks are handled for customers. Create multiple profiles and apply them to different queues or overflow scenarios to meet specific business requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; controls[1]; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "A callback profile lets administrators edit the callback offer message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "Initial callback offer: Edit the default message that the system plays when customer opts for a callback.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A callback profile controls whether to ask for an alternate number.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "Ask for alternate number: Select to call customers at a number of their choice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; controls[1]; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "A callback profile can define a callback offering window.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "Callback offering window: Turn on the toggle to define when the system can offer callback requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "A callback profile configures duplicate prevention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "Duplicate prevention: Choose the setting for the system to check for duplicates to prevent customers from creating multiple callback requests:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Queue allocation sets a maximum number of active callback requests a queue can hold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "Queue allocation: Specify the maximum number of active callback requests that a queue can hold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The profile controls the number from which the callback is offered.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "On the Dialing page, in Callback number, select one of the following options to determine the number from which callback is offered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; controls[1]; Governance guidance",
+      "type": "behaviour",
+      "claim": "The profile selects the Copilot Studio agent that engages the customer after the callback connects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "AI agent: Select the Copilot Studio agent that handles customer engagement after the callback connects.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; controls[1]; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The profile specifies a fallback action if the AI agent cannot engage the customer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "Fallback action: Select one of the following options and customize the prompt and prompt message if agent is unable to engage with the customer:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Profile rules delay new callback attempts when average callback wait time exceeds the configured threshold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "The system continuously monitors recently dialed callbacks and, when the average wait time exceeds the configured threshold, automatically delays new callback attempts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; controls[1]; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Profile retry settings cover the No answer trigger.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "On the Behaviors page, in Retry Settings, select the retry options to configure the behavior for the following triggers: No answer; Failed; Answering machine",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing; controls[1]; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Profile retry settings cover the Failed trigger.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "On the Behaviors page, in Retry Settings, select the retry options to configure the behavior for the following triggers: No answer; Failed; Answering machine",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing; controls[1]; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Profile retry settings cover the Answering machine trigger.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "On the Behaviors page, in Retry Settings, select the retry options to configure the behavior for the following triggers: No answer; Failed; Answering machine",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Scope; controls[2].note; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "A callback profile is selected for a voice queue using Direct callback as its overflow action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback#use-callback-profile-in-overflow-action",
+      "quote": "In Copilot Service admin center, for a voice queue, select Direct callback as the overflow action for any of the conditions. ... In Callback profile, select a callback profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "One callback profile can be configured per overflow condition for a single queue.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "You can configure one callback profile per overflow condition for a single queue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The system automatically closes direct callback requests after seven days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "The system automatically closes direct callback requests after seven days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "summary; Why it matters; controls[0].note; Risk assessment; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Customer-first direct callback enablement cannot be undone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "After you enable customer-first direct callback, you can't disable the feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: Before rollout; rationale: risk",
+      "type": "behaviour",
+      "claim": "During initial setup the first callback profile automatically applies to existing direct-callback overflow queues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "During initial setup, the first callback profile automatically applies to queues that already use direct callback as an overflow action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Why it matters: cannot revert to direct callback",
+      "type": "behaviour",
+      "claim": "Microsoft says administrators cannot revert to direct callback after enabling customer-first direct callback.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/voice-channel-direct-callback",
+      "quote": "If you enable customer-first direct callback, it becomes the default callback experience and you can't revert to direct callback.",
+      "severity": "minor",
+      "fix": "Keep the enablement warning, but append: \"Microsoft's overflow documentation separately says that an in-queue playbook uses legacy representative-first direct callback if no callback profile is configured; it does not describe this as reversing feature enablement.\" Cite https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow, which states: \"If no callback profile is configured, the system uses legacy representative-first direct callback.\""
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Duplicate detection uses the customer's phone number to identify existing callback requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "The system performs duplicate detection only when the overflow action triggers a direct callback experience. It uses the customer phone number to identify existing callback requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Customer verification is optional depending on the callback profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "For example, a profile can require customer verification before the call is connected, while another profile can play an informational message before the transfer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft's example contrasts a verification profile with one that plays an informational message before transfer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "For example, a profile can require customer verification before the call is connected, while another profile can play an informational message before the transfer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "A mismatch between inbound and outbound phone platforms prevents the callback from being dialled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "For customer-first direct callback, configure inbound calls and outbound callbacks to use the same phone platform: both Azure Communication Services or both Microsoft Teams. ... If the platforms don't match, the system can't run the callback, and the customer isn't dialed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "When inbound and outbound phone platforms differ, the callback request closes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "The callback request stays open initially and eventually closes; it doesn't close immediately.",
+      "severity": "minor",
+      "fix": "Replace the mismatch sentence in Security & identity with: \"Microsoft states that if inbound and outbound use different phone platforms (for example an Azure Communication Services number in and a Microsoft Teams number out), the customer is not dialled; the callback request stays open initially and eventually closes, not immediately.\" In Before rollout, replace \"since a mismatch closes the callback request\" with \"since a mismatch prevents dialling and leaves the callback request open initially before it eventually closes\". Retain the configure-customer-first-callback citation."
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Prompt and hang up is a fallback action when the AI agent cannot engage the customer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "Fallback action: Select one of the following options and customize the prompt and prompt message if agent is unable to engage with the customer: Prompt and hang up; Prompt and escalate",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Prompt and escalate is the other documented fallback action when the AI agent cannot engage the customer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "Fallback action: Select one of the following options and customize the prompt and prompt message if agent is unable to engage with the customer: Prompt and hang up; Prompt and escalate",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft warns that editing or deleting the alternate-number capture AI agent might stop callbacks working as expected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "Avoid editing or deleting the AI agent that's configured for taking the alternative number. Any changes to the agent might result in callback not working as expected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "When the queue allocation limit is reached, customers continue through the standard queue experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "When the queue reaches the configured limit: The system stops offering callbacks. Customers continue through the standard queue experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "Cost and licensing; Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "A Microsoft Copilot Studio agent must be provisioned in the environment.",
+      "claim": "Microsoft lists provisioning a Microsoft Copilot Studio agent in the environment as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
       "quote": "Provision the Microsoft Copilot Studio agent in your environment.",
@@ -707,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 55,
       "where": "Cost and licensing; Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Phone numbers must have outbound calling enabled.",
+      "claim": "Microsoft lists phone numbers with outbound calling enabled as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
       "quote": "Configure phone numbers with outbound calling enabled.",
@@ -718,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Cost and licensing; Scope: Prerequisites; Governance guidance",
+      "n": 56,
+      "where": "Cost and licensing; Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Any Copilot Studio agents intended for verification or information collection must be created.",
+      "claim": "Microsoft lists creating the Copilot Studio agents intended for verification or information collection as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
       "quote": "Create any Copilot Studio agents that you plan to use for customer verification or information collection.",
@@ -729,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 57,
       "where": "Scope: Who configures it",
       "type": "role",
-      "claim": "The Customer Service admin-center prerequisites give System Administrator access to edit all site map entries.",
+      "claim": "The general Copilot Service admin center prerequisites give System Administrator access to edit all site map entries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/implement/cs-admin-center",
       "quote": "System Administrator: To access and edit all the site map entries.",
@@ -740,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 58,
       "where": "Scope: Who configures it",
       "type": "role",
-      "claim": "The Customer Service admin-center prerequisites give System Customizer access to edit all site map entries.",
+      "claim": "The general Copilot Service admin center prerequisites give System Customizer access to edit all site map entries.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/implement/cs-admin-center",
       "quote": "System Customizer: To access and edit all the site map entries.",
@@ -751,21 +663,10 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Scope: Who configures it",
-      "type": "absence",
-      "claim": "The callback configuration page names no narrower callback-specific role.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 customer-first direct callback management security role permissions; \"customer-first\" \"callback\" \"role\". Read configure-customer-first-callback and both cs-admin-center and cc-admin-center prerequisites; callback page names no narrower role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
+      "n": 59,
       "where": "Scope: Who configures it",
       "type": "role",
-      "claim": "The Contact Center-specific admin-center page requires the System administrator role.",
+      "claim": "The Contact Center-specific admin-center page instead requires the System administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/cc-admin-center",
       "quote": "You must have the System administrator role.",
@@ -773,103 +674,213 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[1].scope; controls[2].scope",
-      "type": "applicability",
-      "claim": "Callback-profile and queue-overflow configuration are environment-scoped Dynamics 365 configuration.",
+      "n": 60,
+      "where": "Scope: Who configures it; Open questions",
+      "type": "absence",
+      "claim": "The callback feature page names no narrower configuration role.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: callback management customer-first callback security role administrator permissions. Opened configure-customer-first-callback, cs-admin-center and cc-admin-center; read role-persona-mapping search excerpts. The callback page's prerequisites name no role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[0].note; Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "At least one callback profile must be created before customer-first direct callback can be enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "Provision the Microsoft Copilot Studio agent in your environment. ... Create multiple profiles and apply them to different queues or overflow scenarios",
+      "quote": "Create your first callback profile. You can't enable the feature until you create at least one callback profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[0].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Administrators enable Copilot AI agent for callback management and wait for Callback Agent provisioning before selecting Customer-first direct callback.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "Enable Copilot AI agent for callback management. ... Wait for the system to provision Callback Agent and verify that it provisions the agent without errors. ... After provisioning completes, select the Customer-first direct callback toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[0].ui; Governance controls; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Copilot Service admin center > Routing > Callback management > Copilot AI agent for callback management > Customer-first direct callback reaches the documented onboarding controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "In the site map of Copilot Service admin center, go to Routing > Callback management. ... Enable Copilot AI agent for callback management. ... After provisioning completes, select the Customer-first direct callback toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No API is documented for the complete irreversible onboarding sequence, including Callback Agent provisioning.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: customer-first direct callback enable onboarding Callback Agent provisioning Dataverse API msdyn_proactive_callback_config. Opened configure-customer-first-callback and msdyn_proactive_callback_config reference; record PATCH exists, but no complete onboarding operation is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Copilot Service admin center > Routing > Callback management > Create new direct callback profile > Dialing > Behaviors > Retry Settings follows the documented profile wizard to retry controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
+      "quote": "go to Routing > Callback management. ... On Create new direct callback profile, enter the following details: ... On the Dialing page ... On the Behaviors page, in Retry Settings, select the retry options",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "POST /msdyn_proactive_callback_profiles creates a callback profile record with its configurable settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_proactive_callback_profile",
+      "quote": "Configuration entity for callback profiles used in direct and scheduled callback scenarios. ... Create ... POST /msdyn_proactive_callback_profiles",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The callback profile request body can set msdyn_number_of_retries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_proactive_callback_profile",
+      "quote": "Writable columns/attributes ... These columns/attributes return true for either IsValidForCreate or IsValidForUpdate (usually both). ... msdyn_number_of_retries",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The callback profile request body can set msdyn_fallback_action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_proactive_callback_profile",
+      "quote": "Writable columns/attributes ... These columns/attributes return true for either IsValidForCreate or IsValidForUpdate (usually both). ... msdyn_fallback_action",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The queue path through Customer support > Queues > Advanced queues > queue > Overflow handling > Add condition-action pair > Before work items are queued > Add condition-action pair > Condition > Action > Direct callback > Callback profile reaches the control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback#use-callback-profile-in-overflow-action",
+      "quote": "for a voice queue, select Direct callback as the overflow action for any of the conditions. Learn more in Manage overflow of work items in queues. ... In Callback profile, select a callback profile.",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
-      "where": "Governance controls: Proactive Callback Config reference",
+      "where": "controls[2].api; Governance controls",
       "type": "command",
-      "claim": "The Proactive Callback Config reference documents PATCH /msdyn_proactive_callback_configs(msdyn_proactive_callback_configid).",
+      "claim": "PATCH /msdyn_overflowactionconfigs(msdyn_overflowactionconfigid) updates the overflow configuration record that holds the callback-profile association.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_proactive_callback_config",
-      "quote": "Update ... PATCH /msdyn_proactive_callback_configs(msdyn_proactive_callback_configid)",
+      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_overflowactionconfig",
+      "quote": "Overflow action configurations. ... Update ... PATCH /msdyn_overflowactionconfigs(msdyn_overflowactionconfigid)",
       "severity": null,
       "fix": null
     },
     {
       "n": 71,
-      "where": "Governance controls: Proactive Callback Config reference",
+      "where": "controls[2].note; Governance controls",
       "type": "command",
-      "claim": "msdyn_enabled is a writable Proactive Callback Config property.",
+      "claim": "The Customer Service table extension documents the writable msdyn_proactive_callback_profileId lookup.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_proactive_callback_config",
-      "quote": "Writable columns/attributes ... msdyn_enabled ... LogicalName ... msdyn_enabled ... Type ... Boolean",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_overflowactionconfig",
+      "quote": "Writable columns/attributes ... msdyn_proactive_callback_profileId ... Description: Lookup to the Callback Profile associated with overflow action config ... LogicalName: msdyn_proactive_callback_profileid",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "Governance controls: Proactive Callback Config reference",
+      "where": "Governance controls: Proactive Callback Config notes",
       "type": "command",
-      "claim": "msdyn_callback_type is a writable Proactive Callback Config property.",
+      "claim": "The Proactive Callback Config reference documents PATCH /msdyn_proactive_callback_configs(msdyn_proactive_callback_configid).",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_proactive_callback_config",
-      "quote": "Writable columns/attributes ... msdyn_callback_type ... LogicalName ... msdyn_callback_type ... Type ... Picklist",
+      "quote": "Configuration entity for proactive callback settings and defaults. ... Update ... PATCH /msdyn_proactive_callback_configs(msdyn_proactive_callback_configid)",
       "severity": null,
       "fix": null
     },
     {
       "n": 73,
-      "where": "Governance controls: Proactive Callback Config reference",
+      "where": "Governance controls: Proactive Callback Config notes",
       "type": "command",
-      "claim": "The msdyn_callback_type choice value 192350000 means Direct Callback.",
+      "claim": "The Proactive Callback Config table documents writable msdyn_enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_proactive_callback_config",
-      "quote": "msdyn_callback_type Choices/Options ... 192350000 ... Direct Callback",
+      "quote": "Writable columns/attributes ... These columns/attributes return true for either IsValidForCreate or IsValidForUpdate (usually both). ... msdyn_enabled",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The minimum wait before a retry is five minutes.",
+      "where": "Governance controls: Proactive Callback Config notes",
+      "type": "command",
+      "claim": "The Proactive Callback Config table documents writable msdyn_callback_type.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "Wait time: Select the duration in minutes or hours to wait before retrying. The minimum duration is five minutes.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_proactive_callback_config",
+      "quote": "Writable columns/attributes ... These columns/attributes return true for either IsValidForCreate or IsValidForUpdate (usually both). ... msdyn_callback_type",
       "severity": null,
       "fix": null
     },
     {
       "n": 75,
-      "where": "Scope: Who is affected; rationale: impact",
-      "type": "applicability",
-      "claim": "The changed callback flow affects callers on direct-callback voice queues and the representatives receiving those callbacks, rather than other users.",
+      "where": "Governance controls: Proactive Callback Config notes",
+      "type": "command",
+      "claim": "The msdyn_callback_type choice value 192350000 means Direct Callback.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "When a customer selects the callback option from an overflowing queue: ... The system transfers the customer to an available representative. ... for a voice queue, select Direct callback as the overflow action",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_proactive_callback_config",
+      "quote": "msdyn_callback_type Choices/Options ... 192350000 | Direct Callback",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Variable cost is appropriate because callback AI agent use can consume Copilot Credits.",
+      "where": "Governance controls: Proactive Callback Config notes",
+      "type": "absence",
+      "claim": "The cited pages do not map the config-record PATCH to the complete irreversible onboarding sequence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: customer-first direct callback enable onboarding Callback Agent provisioning Dataverse API msdyn_proactive_callback_config. Read configure-customer-first-callback and the config table Messages and writable columns; neither equates record PATCH with provisioning and complete onboarding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The minimum wait before retrying is five minutes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-      "quote": "AI agent use can consume available Copilot or Microsoft service credits.",
+      "quote": "Wait time: Select the duration in minutes or hours to wait before retrying. The minimum duration is five minutes.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T01:43:37.048Z",
+    "at": "2027-01-01T14:25:05.842Z",
     "summary": {
       "links": 12,
-      "unreachable": 0,
+      "unreachable": 11,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -880,58 +891,58 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/customer-service/administer/voice-channel-direct-callback",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/contact-center/implement/system-requirements-contact-center",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/customer-service/implement/cs-admin-center",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/contact-center/administer/cc-admin-center",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_overflowactionconfig",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_proactive_callback_profile",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_proactive_callback_config",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_overflowactionconfig",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback#use-callback-profile-in-overflow-action",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -940,21 +951,26 @@
         "side": "ui",
         "governs": "Complete irreversible customer-first callback onboarding, including Callback Agent provisioning",
         "docs": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Routing",
           "Callback management",
           "Copilot AI agent for callback management",
           "Customer-first direct callback"
         ],
-        "missing": []
+        "missing": [
+          "Routing",
+          "Callback management",
+          "Copilot AI agent for callback management",
+          "Customer-first direct callback"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Callback profile settings (offer message, window, dialling, retries, AI agent)",
         "docs": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Routing",
           "Callback management",
@@ -963,23 +979,30 @@
           "Behaviors",
           "Retry Settings"
         ],
-        "missing": []
+        "missing": [
+          "Routing",
+          "Callback management",
+          "Create new direct callback profile",
+          "Dialing",
+          "Behaviors",
+          "Retry Settings"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Callback profile settings (offer message, window, dialling, retries, AI agent)",
         "docs": "https://learn.microsoft.com/dynamics365/customer-service/develop/reference/entities/msdyn_proactive_callback_profile",
-        "reachable": true,
+        "reachable": false,
         "token": "POST /msdyn_proactive_callback_profiles",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which callback profile a queue uses for each overflow condition",
         "docs": "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback#use-callback-profile-in-overflow-action",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Customer support",
           "Queues",
@@ -996,11 +1019,17 @@
         ],
         "missing": [
           "Customer support",
+          "Queues",
           "Advanced queues",
+          "queue",
           "Overflow handling",
           "Add condition-action pair",
           "Before work items are queued",
-          "Add condition-action pair"
+          "Add condition-action pair",
+          "Condition",
+          "Action",
+          "Direct callback",
+          "Callback profile"
         ]
       },
       {
@@ -1008,9 +1037,9 @@
         "side": "api",
         "governs": "Which callback profile a queue uses for each overflow condition",
         "docs": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_overflowactionconfig",
-        "reachable": true,
+        "reachable": false,
         "token": "PATCH /msdyn_overflowactionconfigs(msdyn_overflowactionconfigid)",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1060,6 +1089,12 @@
     },
     {
       "date": "2026-12-24",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

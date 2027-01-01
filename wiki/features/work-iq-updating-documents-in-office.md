@@ -107,16 +107,18 @@ changes:
     note: "Correction: the Copilot Studio Work IQ Sources path now runs through Build > Plugins, as the Learn page gives it, instead of Build > Tools."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 80 statements not yet confirmed"
 version: 6
 verification:
-  status: "verified"
-  date: "2026-12-24"
+  status: "verified-with-gaps"
+  date: "2027-01-01"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
-  unconfirmed: 0
+  claims: 80
+  confirmed: 79
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "9c3b759c126fa431fa337460874cd5c0"
@@ -211,4 +213,12 @@ For supported tool types, the Tools page in the Microsoft 365 admin center lists
 risk: Medium. The roadmap says agents will edit documents, which is a write action; Learn says Work IQ MCP blocks mutation operations by default, and the documented preview uses Work IQ MCP do_action requests.
 cost: Variable. Learn says Work IQ usage is billed through usage-based billing and consumes Copilot Credits; no rate for document creation or editing is yet published.
 impact: Low. The roadmap lists the Developer platform, so builders of agents and the admins who govern Work IQ notice first; no user-facing rollout is stated.
+-->
+
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Cost and licensing / behaviour: Word, Excel, and PowerPoint Agents are a different product from this feature. | Found: Searched: Office Document Tools Work IQ generate_artifact edit_artifact pricing rate credits storage approval audit Word Excel PowerPoint agents. Read office-agent-iq and wordexcelppt-agents; they document separate experiences but do not establish different products. | Fix: Remove 'that is a different product, and' from the final sentence of Cost and licensing; retain 'Microsoft has not said it applies here.'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Scope / default: Copilot Studio adds Work IQ by default to every new agent using the Microsoft Copilot harness. | Found: [This article is prerelease documentation and is subject to change.] Work IQ is generally available in Microsoft Copilot Studio and is added by default to every new agent that uses the Microsoft Copilot harness. | Fix: Add 'The cited Copilot Studio Work IQ article is prerelease documentation and is subject to change.' before the final sentence of Scope, so its default and workload limits are not presented as final. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 -->

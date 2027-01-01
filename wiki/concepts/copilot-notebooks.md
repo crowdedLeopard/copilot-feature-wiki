@@ -71,14 +71,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -158,10 +160,10 @@ The setting does not delete content, and it does not set sensitivity labels, ret
 - Does Microsoft intend to add settings for individual notebook features, such as audio overview or new reference types, beyond the creation policy?
 - How will future changes to Copilot Notebooks affect its policy and storage?
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is > Where the content lives, first paragraph / behaviour: Microsoft's storage page places current Pages and Notebooks in OneDrive for Business. | Found: Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live. | Fix: Replace the sentence about the admin policies and requirements pages with: 'The admin policies, requirements and compliance summary pages still describe SharePoint Embedded storage; the compliance summary also lists no end-user recycle bin, while the storage page documents OneDrive storage and recycling for newer items.' The differing compliance page is https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary and does not limit those statements to legacy items. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
-- [supported, minor] Why it matters, first paragraph / applicability: Notebook content stored in OneDrive or SharePoint Embedded is governed through those stores' sharing mechanisms. | Found: SharePoint and OneDrive provide a rich collaboration environment where people inside and outside your organization can work together, coauthoring documents. | Fix: Add https://learn.microsoft.com/sharepoint/introduction to sources for the general OneDrive sharing premise. Also add https://learn.microsoft.com/purview/create-retention-policies to sources for the separate SharePoint-sites and OneDrive-accounts retention locations used in the retention correction. The already-cited SharePoint Embedded security page supports its consuming-tenant governance and container guest-sharing mechanisms. | Source: https://learn.microsoft.com/sharepoint/introduction
-- [supported, minor] Governance controls: Watching / applicability: Retention policies configured for all SharePoint sites are enforced for Notebooks. | Found: Retention policies from Microsoft Purview Data Lifecycle Management configured for all SharePoint sites are enforced for all Copilot Pages and Copilot Notebooks. | Fix: Replace the retention sentence with: 'The Copilot compliance summary says retention policies configured for all SharePoint sites are enforced for all Notebooks. Microsoft's retention-policy setup documentation lists SharePoint sites and OneDrive accounts as separate locations, so check the location appropriate to the notebook's storage.' Cite https://learn.microsoft.com/purview/create-retention-policies alongside the existing compliance summary. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary
+- [supported, minor] What it is > Where the content lives, first paragraph / behaviour: The admin policies page still describes SharePoint Embedded rather than the newer OneDrive storage. | Found: Copilot Pages (`.page` files) and Copilot Notebooks are stored in the same user-owned SharePoint Embedded container used by Loop My workspace. | Fix: Replace the sentence about the admin policies and requirements pages with: 'The admin policies, requirements and compliance summary pages still describe SharePoint Embedded storage; the compliance summary also lists no end-user recycle bin, while the storage page documents OneDrive storage and recycling for newer items.' The differing compliance guidance is at https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary and explicitly describes its capabilities as applicable to all storage types. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
+- [supported, minor] Why it matters, first paragraph / applicability: Notebook content follows its OneDrive or SharePoint Embedded store's sharing mechanisms. | Found: SharePoint and OneDrive provide a rich collaboration environment where people inside and outside your organization can work together, coauthoring documents. | Fix: Add https://learn.microsoft.com/sharepoint/introduction to sources for the OneDrive sharing premise. Add https://learn.microsoft.com/purview/create-retention-policies for the separate SharePoint-sites and OneDrive-accounts locations used in the retention qualification. The existing SharePoint Embedded security source documents consuming-tenant governance and container guest-sharing controls. These are the additional pages relied on but not cited. | Source: https://learn.microsoft.com/sharepoint/introduction
+- [supported, minor] Governance controls: Watching / applicability: The Copilot compliance summary says retention policies configured for all SharePoint sites are enforced for all Notebooks. | Found: from Microsoft Purview Data Lifecycle Management configured for all SharePoint sites are enforced for all Copilot Pages and Copilot Notebooks. | Fix: Replace the retention sentence with: 'The Copilot compliance summary says retention policies configured for all SharePoint sites are enforced for all Notebooks. Microsoft's retention-policy setup documentation lists SharePoint sites and OneDrive accounts as separate locations, so check the location appropriate to the notebook's storage.' Cite https://learn.microsoft.com/purview/create-retention-policies alongside the existing compliance summary. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary
 -->

@@ -121,14 +121,16 @@ changes:
     note: "Corrected: the Anthropic controls are now scoped to models operating as Microsoft subprocessors, with Anthropic models with Data Retention noted as outside the DPA; web-search identifiers and client IP clarified; tenant Anthropic path completed."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 102 statements confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 109 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 102
-  confirmed: 102
+  claims: 109
+  confirmed: 109
   unconfirmed: 0
   contradicted: 0
   attempts: 0

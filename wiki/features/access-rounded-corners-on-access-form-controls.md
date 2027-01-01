@@ -72,15 +72,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 3 of 41 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 3 of 44 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 3 of 42 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 40
+  claims: 42
+  confirmed: 38
   unconfirmed: 3
   contradicted: 1
   attempts: 0
@@ -168,12 +170,12 @@ cost: Low. Access is part of Microsoft 365 Apps, and no feature-specific licence
 impact: Low. Only people who design or use Access desktop forms would notice a rounded control; administrators have nothing to configure in a documented admin centre.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support; Governance guidance: Before rollout; Governance controls / behaviour: A device's update channel affects when it can receive new features such as the planned CornerRadius property. | Found: You can control how often the users in your organization get these new features by specifying the update channel. | Fix: Cite https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels. Replace the final Governance controls sentence with 'Microsoft Learn says the update channel controls how often users receive new Microsoft 365 Apps features; the roadmap lists Current Channel and Preview for this planned property.' | Source: https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels
-- [unsupported, minor] rationale: risk / behaviour: CornerRadius adds no data access. | Found: Searched: "CornerRadius" "Access" "data access" "identity" "automation". Read roadmap, Access Object model and both channel notes. The roadmap omits data access; no source states that CornerRadius adds none. | Fix: Replace 'it adds no data access, identity or automation' with 'the roadmap mentions no new data access, identity behaviour or automated actions'.
-- [unsupported, minor] rationale: risk / behaviour: CornerRadius adds no identity behaviour. | Found: Searched: "CornerRadius" "Access" "data access" "identity" "automation". Read roadmap, Access Object model and both channel notes. The roadmap omits identity behaviour; no source states that CornerRadius adds none. | Fix: Replace 'it adds no data access, identity or automation' with 'the roadmap mentions no new data access, identity behaviour or automated actions'.
-- [unsupported, minor] rationale: risk / behaviour: CornerRadius adds no automation. | Found: Searched: "CornerRadius" "Access" "data access" "identity" "automation". Read roadmap, Access Object model and both channel notes. The roadmap describes no automated action; no source states that CornerRadius adds no automation. | Fix: Replace 'it adds no data access, identity or automation' with 'the roadmap mentions no new data access, identity behaviour or automated actions'.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks readers to check an update-channel control that has no corresponding controls-table row. | Found: Checklist: 'Check which update channel the Microsoft 365 Apps devices of those users are on'. Only table row: 'Administrator switch for rounded corners on Access form controls'. | Fix: Remove the Before rollout bullet beginning 'Check which update channel the Microsoft 365 Apps devices'. Do not add a controls-table row.
+- [supported, minor] Risk assessment: Change & support; Governance guidance: Before rollout; Governance controls / behaviour: A device's update channel affects when users receive new Microsoft 365 Apps features such as the planned property. | Found: You can control how often the users in your organization get these new features by specifying the update channel. | Fix: Cite https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels. Replace the final Governance controls sentence with 'Microsoft Learn says the update channel controls how often users receive new Microsoft 365 Apps features; the roadmap lists Current Channel and Preview for this planned property.' | Source: https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels
+- [unsupported, minor] rationale: risk / behaviour: CornerRadius adds no data access. | Found: Searched: "Access" "CornerRadius" "data access" "identity" "automation". Read roadmap and Access Object model; searched both channel notes. No passage states that CornerRadius adds no data access; omission from the roadmap is not that assurance. | Fix: Replace 'it adds no data access, identity or automation' with 'the roadmap mentions no new data access, identity behaviour or automated actions'.
+- [unsupported, minor] rationale: risk / behaviour: CornerRadius adds no identity behaviour. | Found: Searched: "Access" "CornerRadius" "data access" "identity" "automation". Read roadmap and Access Object model; searched both channel notes. No passage states that CornerRadius adds no identity behaviour. | Fix: Replace 'it adds no data access, identity or automation' with 'the roadmap mentions no new data access, identity behaviour or automated actions'.
+- [unsupported, minor] rationale: risk / behaviour: CornerRadius adds no automation. | Found: Searched: "Access" "CornerRadius" "data access" "identity" "automation". Read roadmap and Access Object model; searched both channel notes. No passage establishes the absence of automation; the roadmap describes only the visual capability. | Fix: Replace 'it adds no data access, identity or automation' with 'the roadmap mentions no new data access, identity behaviour or automated actions'.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks readers to check an update-channel control that has no controls-table row. | Found: Checklist: 'Check which update channel the Microsoft 365 Apps devices of those users are on'. The only controls-table row is 'Administrator switch for rounded corners on Access form controls'. | Fix: Remove the Before rollout bullet beginning 'Check which update channel the Microsoft 365 Apps devices'. Do not add a controls-table row.
 -->

@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Microsoft Purview Audit: what the unified audit log records, how long it keeps it and what it costs",
   "status": "verified-with-gaps",
-  "date": "2026-12-24",
+  "date": "2027-01-01",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,54 +15,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 138,
-    "confirmed": 137,
+    "claims": 144,
+    "confirmed": 143,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 2
   },
-  "summary": "The documented controls, commands, retention periods and search limits are supported. One descriptive statement about auditing not restricting activity remains unconfirmed; the page should also acknowledge Microsoft's conflicting AI billing guidance and finish the Dataverse retention path.",
+  "summary": "The audit controls, commands, licensing and retention limits are supported by Microsoft documentation. One descriptive statement about auditing not restricting activity remains unsupported; the Dataverse retention path stops early, and Microsoft's conflicting guidance on billing for Microsoft AI applications should be acknowledged.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What it is",
-      "type": "behaviour",
-      "claim": "Microsoft Purview Audit records user and admin operations across Microsoft services in the unified audit log.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
-      "quote": "Your organization's unified audit log captures, records, and retains thousands of user and admin operations performed in dozens of Microsoft services and solutions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "summary; What it is: Copilot and agent records",
-      "type": "applicability",
-      "claim": "Purview Audit records Copilot and agent activity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "AgentId | Unique identifier for an agent. The string can also include details about the category of agent involved in the interaction.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What it is: Copilot and agent records; What to check",
-      "type": "behaviour",
-      "claim": "AccessedResources identifies files, emails and other resources Copilot accessed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "AccessedResources | References to all resources (files, documents, emails, etc.) which Copilot accessed in response to the user's request.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "controls[0].ui; Governance controls",
+      "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "Auditing can be enabled in the Microsoft Purview portal at Audit > Start recording user and admin activity.",
+      "claim": "Unified audit logging can be enabled at Microsoft Purview portal > Audit > Start recording user and admin activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
       "quote": "Select the Audit solution card. ... Select the Start recording user and admin activity banner.",
@@ -70,30 +37,30 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "controls[0].api; Governance controls",
+      "n": 2,
+      "where": "controls[0].api",
       "type": "command",
-      "claim": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true turns on auditing in Exchange Online PowerShell.",
+      "claim": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true turns on unified audit logging.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Run the following PowerShell command to turn on auditing.\nSet-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
+      "quote": "Run the following PowerShell command to turn on auditing. ... Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
       "severity": null,
       "fix": null
     },
     {
-      "n": 6,
-      "where": "controls[1].ui; Governance controls",
+      "n": 3,
+      "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "Audit searches are configured in the Microsoft Purview portal at Audit > Search.",
+      "claim": "Audit records are searched at Microsoft Purview portal > Audit > Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable:",
+      "quote": "Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
-      "where": "controls[1].api; Governance controls",
+      "n": 4,
+      "where": "controls[1].api",
       "type": "command",
       "claim": "Search-UnifiedAuditLog accepts StartDate, EndDate, RecordType and Operations to search audit records.",
       "status": "supported",
@@ -103,41 +70,41 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "controls[2].ui; Governance controls",
+      "n": 5,
+      "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "The portal equivalent of programmatic audit search is Audit > Search in Microsoft Purview.",
+      "claim": "The portal counterpart to programmatic audit search is Microsoft Purview portal > Audit > Search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable:",
+      "quote": "Sign in to the Microsoft Purview portal. ... Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "controls[2].api; Governance controls; What it is",
+      "n": 6,
+      "where": "controls[2].api",
       "type": "command",
-      "claim": "POST /v1.0/security/auditLog/queries is the Microsoft Graph operation for creating an audit search query.",
+      "claim": "POST /v1.0/security/auditLog/queries creates an audit log query through Microsoft Graph.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries",
-      "quote": "POST https://graph.microsoft.com/v1.0/security/auditLog/queries",
+      "quote": "Create a new auditLogQuery object. ... POST https://graph.microsoft.com/v1.0/security/auditLog/queries",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
-      "where": "controls[3].ui; Governance controls",
+      "n": 7,
+      "where": "controls[3].ui",
       "type": "admin-path",
-      "claim": "Audit retention policies are created in the Microsoft Purview portal at Audit > Create audit retention policy.",
+      "claim": "Audit retention policies are created at Microsoft Purview portal > Audit > Create audit retention policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
-      "quote": "Select the Audit solution card. ... Select Create audit retention policy, and then complete the following fields on the flyout page:",
+      "quote": "Select the Audit solution card. ... Select Create audit retention policy, and then complete the following fields on the flyout page",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
-      "where": "controls[3].api; Governance controls",
+      "n": 8,
+      "where": "controls[3].api",
       "type": "command",
       "claim": "New-UnifiedAuditLogRetentionPolicy accepts Name, RecordTypes, RetentionDuration and Priority to create a retention policy.",
       "status": "supported",
@@ -147,21 +114,21 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "controls[4].ui; Governance controls",
+      "n": 9,
+      "where": "controls[4].ui",
       "type": "admin-path",
-      "claim": "Dataverse auditing and retention are configured at Security > Compliance > Auditing > environment > Set up auditing > Turn on auditing.",
+      "claim": "Dataverse auditing and retention are configured at Power Platform admin center > Security > Compliance > Auditing > environment > Set up auditing > Turn on auditing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
       "quote": "Select Set up auditing. In the Auditing pane, select Turn on auditing. ... Review and update the Event log retention by selecting the dropdown menu.",
       "severity": "minor",
-      "fix": "For retention, extend the path in the front matter and rendered table to 'Security > Compliance > Auditing > environment > Set up auditing > Turn on auditing > Event log retention'. The existing path reaches the correct pane but stops before its retention selector."
+      "fix": "For retention, extend the path in the front matter and rendered table to 'Security > Compliance > Auditing > environment > Set up auditing > Turn on auditing > Event log retention'. The printed route reaches the correct pane but omits its retention selector."
     },
     {
-      "n": 13,
-      "where": "controls[4].api; Governance controls",
+      "n": 10,
+      "where": "controls[4].api",
       "type": "command",
-      "claim": "PATCH [Organization URI]/api/data/v9.2/organizations([Organization ID]) updates organization auditing settings.",
+      "claim": "PATCH [Organization URI]/api/data/v9.2/organizations([Organization ID]) changes the organization's Dataverse audit settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
       "quote": "Change the column values in the organization table to change how auditing works for the environment. ... PATCH [Organization URI]/api/data/v9.2/organizations([Organization ID]) HTTP/1.1",
@@ -169,10 +136,21 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "controls[0].note; Governance controls",
+      "n": 11,
+      "where": "controls[0].note",
       "type": "command",
-      "claim": "Setting UnifiedAuditLogIngestionEnabled to $false turns auditing off, documented through PowerShell.",
+      "claim": "The auditing enablement command runs in Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+      "quote": "Complete the following steps to turn on auditing by using Exchange Online PowerShell",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "Setting UnifiedAuditLogIngestionEnabled to $false turns auditing off, a procedure documented only in PowerShell on the cited page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
       "quote": "Use Exchange Online PowerShell to turn off auditing. ... Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $false",
@@ -180,10 +158,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "controls[0].note; Governance controls",
+      "n": 13,
+      "where": "controls[0].note",
       "type": "behaviour",
-      "claim": "The start-recording banner appears when auditing is off.",
+      "claim": "The portal's start-recording banner appears when auditing is off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
       "quote": "If auditing isn't turned on for your organization, a banner is displayed prompting you to start recording user and admin activity.",
@@ -191,7 +169,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 14,
       "where": "controls[0].note; Governance controls: Roles",
       "type": "role",
       "claim": "Turning auditing on or off requires the Audit Logs role in Exchange Online.",
@@ -202,10 +180,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 15,
       "where": "controls[1].note; Governance controls: Roles",
       "type": "role",
-      "claim": "Searching or exporting audit logs requires Audit Logs or View-Only Audit Logs in the Microsoft Purview portal.",
+      "claim": "Searching or exporting audit records requires Audit Logs or View-Only Audit Logs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-get-started",
       "quote": "Admins and members of investigation teams must be assigned the View-Only Audit Logs or Audit Logs role in the Microsoft Purview portal to search or export the audit log.",
@@ -213,10 +191,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 16,
       "where": "controls[1].note; Risks and limits: Administrative units",
       "type": "behaviour",
-      "claim": "Restricted administrators can search and export only user-generated audit logs within their assigned administrative units.",
+      "claim": "A restricted administrator can search and export only user-generated audit logs within their assigned administrative units.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "A restricted admin can only search and export user-generated audit logs within the scope of their assigned administrative units.",
@@ -224,10 +202,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "controls[2].note; Governance controls",
+      "n": 17,
+      "where": "controls[2].note",
       "type": "behaviour",
-      "claim": "The Graph POST creates an audit log query.",
+      "claim": "The Graph operation creates an audit log query.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries",
       "quote": "Create a new auditLogQuery object.",
@@ -235,21 +213,21 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "controls[2].note; Governance controls",
+      "n": 18,
+      "where": "controls[2].note",
       "type": "role",
-      "claim": "AuditLogsQuery-Entra.Read.All is listed as the least privileged Graph permission for this operation.",
+      "claim": "AuditLogsQuery-Entra.Read.All is the least privileged permission listed for the Graph query operation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries",
-      "quote": "Delegated (work or school account) | AuditLogsQuery-Entra.Read.All",
+      "quote": "Delegated (work or school account) | AuditLogsQuery-Entra.Read.All ... Application | AuditLogsQuery-Entra.Read.All",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "controls[2].note; Governance controls",
+      "n": 19,
+      "where": "controls[2].note",
       "type": "role",
-      "claim": "AuditLogsQuery.Read.All is a higher privileged permission for the operation.",
+      "claim": "AuditLogsQuery.Read.All is a higher privileged permission for the Graph query operation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries",
       "quote": "Higher privileged permissions ... AuditLogsQuery-CRM.Read.All, AuditLogsQuery-Endpoint.Read.All, AuditLogsQuery-Exchange.Read.All, AuditLogsQuery-OneDrive.Read.All, AuditLogsQuery-SharePoint.Read.All, AuditLogsQuery.Read.All",
@@ -257,8 +235,8 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "controls[3].note; Governance controls",
+      "n": 20,
+      "where": "controls[3].note",
       "type": "command",
       "claim": "Audit retention policy cmdlets run in Security & Compliance PowerShell.",
       "status": "supported",
@@ -268,10 +246,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 21,
       "where": "controls[3].note; Governance controls: Roles",
       "type": "role",
-      "claim": "Creating or modifying audit retention policies requires Organization Configuration.",
+      "claim": "Creating or modifying an audit retention policy requires Organization Configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
       "quote": "You need the Organization Configuration role in the Microsoft Purview portal to create or modify an audit retention policy.",
@@ -279,8 +257,8 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "controls[3].note; Governance controls",
+      "n": 22,
+      "where": "controls[3].note",
       "type": "behaviour",
       "claim": "An organization can have up to 50 audit log retention policies.",
       "status": "supported",
@@ -290,10 +268,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[3].note; Governance controls",
+      "n": 23,
+      "where": "controls[3].note",
       "type": "behaviour",
-      "claim": "The default audit log retention policy cannot be modified.",
+      "claim": "The default audit retention policy cannot be modified.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
       "quote": "Audit (Premium) in Microsoft Purview provides a default audit log retention policy for all organizations. You can't modify this policy.",
@@ -301,29 +279,29 @@
       "fix": null
     },
     {
+      "n": 24,
+      "where": "controls[4].note",
+      "type": "command",
+      "claim": "The Dataverse request body can set isauditenabled to control environment auditing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
+      "quote": "IsAuditEnabled isauditenabled Is Auditing Enabled | Boolean | Whether auditing is enabled for the environment ... Change the column values in the organization table to change how auditing works for the environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[4].note",
+      "type": "command",
+      "claim": "The Dataverse request body can set auditretentionperiodv2 to control retention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
+      "quote": "AuditRetentionPeriodV2 auditretentionperiodv2 Audit Retention Period Settings | Integer | The number of days to retain audit log records ... Change the column values in the organization table to change how auditing works for the environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 26,
-      "where": "controls[4].note; Governance controls",
-      "type": "command",
-      "claim": "The organization column isauditenabled controls whether auditing is enabled for the environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
-      "quote": "IsAuditEnabled isauditenabled Is Auditing Enabled | Boolean | Whether auditing is enabled for the environment",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[4].note; Governance controls",
-      "type": "command",
-      "claim": "The organization column auditretentionperiodv2 controls the number of days audit records are retained.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
-      "quote": "AuditRetentionPeriodV2 auditretentionperiodv2 Audit Retention Period Settings | Integer | The number of days to retain audit log records",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
       "where": "controls[4].note; Governance controls: Roles",
       "type": "role",
       "claim": "Changing Dataverse audit settings requires System Administrator or System Customizer.",
@@ -334,35 +312,57 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[4].note; Governance controls",
+      "n": 27,
+      "where": "controls[4].note",
       "type": "behaviour",
-      "claim": "Dataverse table and column auditing are configured separately from organization auditing.",
+      "claim": "Dataverse table and column auditing are configured separately from environment auditing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
-      "quote": "When you enable auditing for the organization, tables that have auditing enabled write audit data for all columns that have auditing enabled.",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
+      "quote": "You can configure auditing at three levels: environment, table, and column. First, turn on auditing at the environment level. To log data changes in a table, turn on auditing for the table and for the column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Microsoft Purview Audit records user and administrator operations across Microsoft services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
+      "quote": "Your organization's unified audit log captures, records, and retains thousands of user and admin operations performed in dozens of Microsoft services and solutions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "summary; What it is: Copilot and agent records",
+      "type": "applicability",
+      "claim": "Purview Audit records Copilot and agent-related interactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "The system automatically generates audit logs when a user interacts with Copilot, Cowork, or an AI application. ... AgentId | Unique identifier for an agent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What it is",
+      "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "An audited user or admin activity generates an audit record.",
+      "claim": "The unified audit log provides one store for audited operations across services.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "When a user or admin performs an audited activity, the system generates an audit record and stores it in the audit log for your organization.",
+      "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
+      "quote": "Your organization's unified audit log captures, records, and retains thousands of user and admin operations performed in dozens of Microsoft services and solutions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "What it is; controls[1].api",
-      "type": "command",
-      "claim": "Search-UnifiedAuditLog is an Exchange Online PowerShell cmdlet.",
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "An audited activity generates an audit record.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "The underlying cmdlet used to search the audit log is an Exchange Online cmdlet, which is Search-UnifiedAuditLog. ... You have to run this cmdlet in Exchange Online PowerShell.",
+      "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
+      "quote": "When a user or admin performs an audited activity, the system generates an audit record and stores it in the audit log for your organization.",
       "severity": null,
       "fix": null
     },
@@ -370,54 +370,54 @@
       "n": 32,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Microsoft recommends the Office 365 Management Activity API for programmatic audit downloads, including SIEM integration.",
+      "claim": "Authorized personnel can search the unified audit log.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
-      "quote": "A third method for accessing and retrieving audit records is to use the Office 365 Management Activity API. This method lets organizations retain auditing data for longer periods than the default 180 days and lets them import their auditing data to a SIEM solution.",
+      "quote": "You only need to assign the necessary permissions to access the audit log search tool (and the corresponding cmdlet)",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "What it is: Two tiers",
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Audit (Standard) retains records for 180 days.",
+      "claim": "The Audit search tool in the Microsoft Purview portal provides access to audit records.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
-      "quote": "In Audit (Standard), the system retains records for 180 days, which means you can search for activities that occurred within the past six months.",
+      "quote": "Use the Audit log search tool in the portal to search for audit records.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "What it is: Two tiers",
-      "type": "behaviour",
-      "claim": "Audit (Premium) supports retention up to one year.",
+      "where": "What it is",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog in Exchange Online PowerShell provides access to audit records.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
-      "quote": "Create customized audit log retention policies to retain audit records for longer periods, up to one year (and up to 10 years for users with the required add-on license).",
+      "quote": "You can also use the Search-UnifiedAuditLog cmdlet in Exchange Online PowerShell (the underlying cmdlet for the search tool) to search for audit events or to use in a script.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "What it is: Two tiers; Cost and licensing",
-      "type": "licensing",
-      "claim": "Ten-year retention requires an additional per-user 10-Year Audit Log Retention add-on alongside the Premium entitlement.",
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "The Audit Search Graph API provides programmatic access to audit search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
-      "quote": "In addition to the required licensing for Audit (Premium) (described in the next section), a user must be assigned a 10-Year Audit Log Retention add-on license to retain their audit records for 10 years.",
+      "quote": "The Audit Search Graph API allows you to programmatically access the audit search experience through Microsoft Graph.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "What it is: Two tiers",
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Audit (Standard) does not include audit log retention policies.",
+      "claim": "Microsoft recommends the Office 365 Management Activity API for programmatically downloading audit data, including SIEM integration.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
-      "quote": "Audit (Premium) builds on the capabilities of Audit (Standard) by providing audit log retention policies, longer retention of audit records, high-value intelligent insights, and higher bandwidth access to the Office 365 Management Activity API.",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "To programmatically download data from the audit log, use the Office 365 Management Activity API instead of a PowerShell script.",
       "severity": null,
       "fix": null
     },
@@ -425,10 +425,10 @@
       "n": 37,
       "where": "What it is: Two tiers",
       "type": "behaviour",
-      "claim": "Audit (Premium) includes audit log retention policies.",
+      "claim": "Audit (Standard) retains audit records for 180 days.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
-      "quote": "Audit log retention policies are part of the new Microsoft Purview Audit (Premium) capabilities.",
+      "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
+      "quote": "In Audit (Standard), the system retains records for 180 days",
       "severity": null,
       "fix": null
     },
@@ -436,40 +436,84 @@
       "n": 38,
       "where": "What it is: Two tiers",
       "type": "behaviour",
-      "claim": "Audit (Standard) does not include intelligent insights.",
+      "claim": "Audit (Premium) supports retention up to one year without the long-term retention add-on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
-      "quote": "Audit (Premium) builds on the capabilities of Audit (Standard) by providing audit log retention policies, longer retention of audit records, high-value intelligent insights, and higher bandwidth access to the Office 365 Management Activity API.",
+      "quote": "Create customized audit log retention policies to retain audit records for longer periods, up to one year (and up to 10 years for users with the required add-on license).",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
       "where": "What it is: Two tiers",
-      "type": "behaviour",
-      "claim": "Audit (Premium) includes intelligent insights.",
+      "type": "licensing",
+      "claim": "Audit (Premium) supports retention up to 10 years with the required add-on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
-      "quote": "Audit (Premium) intelligent insights. Audit records for intelligent insights can help your organization conduct forensic and compliance investigations",
+      "quote": "a user must be assigned a 10-Year Audit Log Retention add-on license to retain their audit records for 10 years.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
       "where": "What it is: Two tiers",
-      "type": "behaviour",
-      "claim": "Audit (Standard) provides baseline Office 365 Management Activity API bandwidth.",
+      "type": "licensing",
+      "claim": "Audit log retention policies are not an Audit (Standard) capability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
-      "quote": "Although all organizations (that have Audit (Standard) or Audit (Premium)) initially receive a baseline of 2,000 requests per minute, this limit dynamically increases depending on an organization's seat count and their licensing subscription.",
+      "quote": "Capability | Audit (Standard) | Audit (Premium) ... Audit log retention policies | | Supported",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
       "where": "What it is: Two tiers",
+      "type": "licensing",
+      "claim": "Audit log retention policies are an Audit (Premium) capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
+      "quote": "Audit log retention policies are part of the new Microsoft Purview Audit (Premium) capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What it is: Two tiers",
+      "type": "licensing",
+      "claim": "Intelligent insights are not an Audit (Standard) capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
+      "quote": "Capability | Audit (Standard) | Audit (Premium) ... Intelligent insights | | Supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What it is: Two tiers",
+      "type": "licensing",
+      "claim": "Audit (Premium) provides intelligent insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
+      "quote": "Audit (Premium) builds on the capabilities of Audit (Standard) by providing audit log retention policies, longer retention of audit records, high-value intelligent insights",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What it is: Two tiers",
       "type": "behaviour",
-      "claim": "Audit (Premium) receives about twice the Office 365 Management Activity API bandwidth of Standard.",
+      "claim": "Audit (Standard) has baseline Office 365 Management Activity API bandwidth.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
+      "quote": "all organizations (that have Audit (Standard) or Audit (Premium)) initially receive a baseline of 2,000 requests per minute",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What it is: Two tiers",
+      "type": "behaviour",
+      "claim": "Audit (Premium) organizations receive about twice the Management Activity API bandwidth of Audit (Standard) organizations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
       "quote": "This change results in organizations with Audit (Premium) getting about twice the bandwidth as organizations with Audit (Standard).",
@@ -477,10 +521,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 46,
       "where": "What it is: Copilot and agent records",
-      "type": "behaviour",
-      "claim": "User interactions with Copilot, Cowork and AI applications are logged automatically as part of Audit (Standard).",
+      "type": "applicability",
+      "claim": "Interactions with Copilot, Cowork and AI applications are logged automatically as part of Audit (Standard), subject to the non-Microsoft pay-as-you-go enablement described later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "The system automatically logs these activities as part of Audit (Standard). ... The system automatically generates audit logs when a user interacts with Copilot, Cowork, or an AI application.",
@@ -488,10 +532,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 47,
       "where": "What it is: Copilot and agent records",
       "type": "behaviour",
-      "claim": "Once organization auditing is enabled, no extra configuration is needed for Copilot and AI application auditing support.",
+      "claim": "With auditing enabled, no additional configuration is needed for the documented Copilot and AI auditing support.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "If your organization enables auditing, you don't need to take extra steps to configure auditing support for Copilot and AI applications.",
@@ -499,57 +543,13 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "What it is: Copilot and agent records",
-      "type": "behaviour",
-      "claim": "Copilot audit records identify the interacting user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "These audit records contain details about which user interacted with Copilot, when the interaction took place, and where it occurred.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "What it is: Copilot and agent records",
-      "type": "behaviour",
-      "claim": "Copilot audit records identify when the interaction occurred.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "These audit records contain details about which user interacted with Copilot, when the interaction took place, and where it occurred.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "What it is: Copilot and agent records",
-      "type": "behaviour",
-      "claim": "Copilot audit records identify where the interaction occurred.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "These audit records contain details about which user interacted with Copilot, when the interaction took place, and where it occurred.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "What it is: Copilot and agent records",
-      "type": "behaviour",
-      "claim": "AgentId uniquely identifies the agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "AgentId | Unique identifier for an agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 48,
-      "where": "What it is: Copilot and agent records; What to check",
+      "where": "What it is: Copilot and agent records",
       "type": "behaviour",
-      "claim": "AgentName provides the agent's readable name.",
+      "claim": "Copilot audit records identify the user who interacted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "AgentName | A friendly readable name of the agent.",
+      "quote": "These audit records contain details about which user interacted with Copilot",
       "severity": null,
       "fix": null
     },
@@ -557,10 +557,10 @@
       "n": 49,
       "where": "What it is: Copilot and agent records",
       "type": "behaviour",
-      "claim": "AgentVersion identifies the agent's version.",
+      "claim": "Copilot audit records state when the interaction occurred.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "AgentVersion | The version number or version ID of the agent involved.",
+      "quote": "These audit records contain details about which user interacted with Copilot, when the interaction took place, and where it occurred.",
       "severity": null,
       "fix": null
     },
@@ -568,21 +568,21 @@
       "n": 50,
       "where": "What it is: Copilot and agent records",
       "type": "behaviour",
-      "claim": "Administrative activity related to Copilot settings is audited.",
+      "claim": "Copilot audit records state where the interaction occurred.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "The system generates audit logs when an administrator performs activities related to Copilot settings, plugins, promptbooks, or workspaces.",
+      "quote": "These audit records contain details about which user interacted with Copilot, when the interaction took place, and where it occurred.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "What it is: Copilot and agent records",
+      "where": "summary; What it is: Copilot and agent records; What to check",
       "type": "behaviour",
-      "claim": "Administrative activity related to plugins is audited.",
+      "claim": "AccessedResources lists files, emails and other resources accessed by Copilot in response to a user request.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "The system generates audit logs when an administrator performs activities related to Copilot settings, plugins, promptbooks, or workspaces.",
+      "quote": "AccessedResources | References to all resources (files, documents, emails, etc.) which Copilot accessed in response to the user's request.",
       "severity": null,
       "fix": null
     },
@@ -590,18 +590,40 @@
       "n": 52,
       "where": "What it is: Copilot and agent records",
       "type": "behaviour",
-      "claim": "Administrative activity related to promptbooks is audited.",
+      "claim": "AgentId identifies the agent involved.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "The system generates audit logs when an administrator performs activities related to Copilot settings, plugins, promptbooks, or workspaces.",
+      "quote": "AgentId | Unique identifier for an agent. The string can also include details about the category of agent involved in the interaction.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
+      "where": "What it is: Copilot and agent records; What to check",
+      "type": "behaviour",
+      "claim": "AgentName gives a readable agent name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "AgentName | A friendly readable name of the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "What it is: Copilot and agent records",
       "type": "behaviour",
-      "claim": "Administrative activity related to workspaces is audited.",
+      "claim": "AgentVersion gives the agent's version number or identifier.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "AgentVersion | The version number or version ID of the agent involved.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "What it is: Copilot and agent records",
+      "type": "applicability",
+      "claim": "Administrative activity relating to Copilot settings generates audit logs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "The system generates audit logs when an administrator performs activities related to Copilot settings, plugins, promptbooks, or workspaces.",
@@ -609,10 +631,43 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 56,
+      "where": "What it is: Copilot and agent records",
+      "type": "applicability",
+      "claim": "Administrative activity relating to Copilot plugins generates audit logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "The system generates audit logs when an administrator performs activities related to Copilot settings, plugins, promptbooks, or workspaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "What it is: Copilot and agent records",
+      "type": "applicability",
+      "claim": "Administrative activity relating to Copilot promptbooks generates audit logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "The system generates audit logs when an administrator performs activities related to Copilot settings, plugins, promptbooks, or workspaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "What it is: Copilot and agent records",
+      "type": "applicability",
+      "claim": "Administrative activity relating to Copilot workspaces generates audit logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "The system generates audit logs when an administrator performs activities related to Copilot settings, plugins, promptbooks, or workspaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "What it is: Dataverse auditing is a separate log",
       "type": "behaviour",
-      "claim": "Dataverse auditing records changes to records in an environment with a Dataverse database.",
+      "claim": "Dataverse auditing logs changes to customer records in an environment with a Dataverse database.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
       "quote": "Dataverse auditing logs changes that you make to customer records in an environment with a Dataverse database.",
@@ -620,10 +675,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 60,
       "where": "What it is: Dataverse auditing is a separate log",
       "type": "behaviour",
-      "claim": "Dataverse auditing also records user access.",
+      "claim": "Dataverse auditing also logs user access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
       "quote": "Dataverse auditing also logs user access through an app or through the SDK in an environment.",
@@ -631,21 +686,21 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 61,
       "where": "What it is: Dataverse auditing is a separate log",
       "type": "behaviour",
       "claim": "Dataverse stores its audit logs separately in Dataverse log storage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-      "quote": "This delay happens because audit logs are stored in the Dataverse log storage and no longer in the database storage.",
+      "quote": "Dataverse stores audit logs ... audit logs are stored in the Dataverse log storage and no longer in the database storage.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 62,
       "where": "What it is: Dataverse auditing is a separate log; Cost and licensing",
       "type": "cost",
-      "claim": "Dataverse audit logs consume Dataverse log storage capacity.",
+      "claim": "Dataverse audit logs consume log storage capacity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
       "quote": "Dataverse stores audit logs and they consume log storage capacity.",
@@ -653,10 +708,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 63,
       "where": "What it is: Dataverse auditing is a separate log",
       "type": "applicability",
-      "claim": "Dataverse user access or activity logging is sent to Purview only for production environments.",
+      "claim": "Dataverse user access or activity logging is sent to Purview for production environments only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
       "quote": "User access or activity logging is sent to Purview for production environments only.",
@@ -664,10 +719,21 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 64,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Availability of audit search results depends on unified audit ingestion being enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+      "quote": "When you turn off auditing, searches of the audit log in Microsoft Purview return no results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
       "where": "Why it matters; Cost and licensing",
       "type": "licensing",
-      "claim": "The acting user's licence affects how long an audit record is retained.",
+      "claim": "The license assigned to the user performing the activity affects how long the audit record is retained.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "The length of time that an audit record is retained (and searchable in the audit log) depends on your Office 365 or Microsoft 365 Enterprise subscription, and specifically the type of the license that is assigned to specific users.",
@@ -675,7 +741,7 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 66,
       "where": "Why it matters",
       "type": "default",
       "claim": "Auditing is not enabled by default for Microsoft 365 Business Basic.",
@@ -686,7 +752,7 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 67,
       "where": "Why it matters",
       "type": "default",
       "claim": "Auditing is not enabled by default for Microsoft 365 Business Standard.",
@@ -697,7 +763,7 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 68,
       "where": "Why it matters",
       "type": "default",
       "claim": "Auditing is not enabled by default for Microsoft 365 Business Premium.",
@@ -708,18 +774,18 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 69,
       "where": "Why it matters",
       "type": "default",
-      "claim": "Unmanaged tenants using free enterprise licence trials do not have auditing enabled by default.",
+      "claim": "Unmanaged tenants using free trials of enterprise licenses do not have auditing enabled by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Additionally, unmanaged tenants that use free trials of enterprise licenses don't have auditing enabled by default.",
+      "quote": "unmanaged tenants that use free trials of enterprise licenses don't have auditing enabled by default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 70,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Purview audit searches return no results when auditing is off.",
@@ -730,7 +796,7 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 71,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Search-UnifiedAuditLog returns no results when auditing is off.",
@@ -741,10 +807,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 72,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "The Office 365 Management Activity API cannot access organization audit data when auditing is off.",
+      "claim": "The Office 365 Management Activity API cannot access the organization's audit data when auditing is off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
       "quote": "If you turn off auditing in Microsoft 365, you can't use the Office 365 Management Activity API or Microsoft Sentinel to access auditing data or logs for your organization.",
@@ -752,10 +818,10 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 73,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft Sentinel cannot access organization audit data when auditing is off.",
+      "claim": "Microsoft Sentinel cannot access the organization's audit data when auditing is off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
       "quote": "If you turn off auditing in Microsoft 365, you can't use the Office 365 Management Activity API or Microsoft Sentinel to access auditing data or logs for your organization.",
@@ -763,10 +829,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 74,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft points to aka.ms/M365EnterprisePlans for subscriptions supporting unified audit logging.",
+      "claim": "Microsoft directs readers to aka.ms/M365EnterprisePlans for subscriptions supporting unified audit logging.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "For a list of Office 365 and Microsoft 365 subscriptions that support unified audit logging, see the subscription requirements for Audit (Standard) and Audit (Premium).",
@@ -774,10 +840,10 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 75,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Users with other non-E5 Office 365 or Microsoft 365 licences have 180-day audit retention.",
+      "claim": "Users with other non-E5 Office 365 or Microsoft 365 licenses have 180-day audit retention.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "For users assigned any other (non-E5) Office 365 or Microsoft 365 license, the system retains audit records for 180 days.",
@@ -785,7 +851,7 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 76,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Guest users' audit records are retained for 180 days.",
@@ -796,10 +862,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 77,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Office 365 E5 users qualify for retention up to one year.",
+      "claim": "Office 365 E5 or Microsoft 365 E5 users qualify for retention longer than 180 days and up to one year.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
       "quote": "To retain an audit log for longer than 180 days (and up to 1 year), the user who generates the audit log ... must have an Office 365 E5 or Microsoft 365 E5 license",
@@ -807,43 +873,43 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 78,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 E5 users qualify for retention up to one year.",
+      "claim": "Microsoft Purview Suite, formerly Microsoft 365 E5 Compliance, is a qualifying add-on for retention up to one year.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
-      "quote": "To retain an audit log for longer than 180 days (and up to 1 year), the user who generates the audit log ... must have an Office 365 E5 or Microsoft 365 E5 license",
+      "quote": "must have an Office 365 E5 or Microsoft 365 E5 license or a Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance) or E5 eDiscovery and Audit add-on license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 79,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Purview Suite, formerly Microsoft 365 E5 Compliance, is an alternative qualifying licence for up-to-one-year retention.",
+      "claim": "The E5 eDiscovery and Audit add-on is a qualifying license for retention up to one year.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
-      "quote": "or a Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance) or E5 eDiscovery and Audit add-on license.",
+      "quote": "must have an Office 365 E5 or Microsoft 365 E5 license or a Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance) or E5 eDiscovery and Audit add-on license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
+      "n": 80,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "E5 eDiscovery and Audit is an alternative qualifying add-on for up-to-one-year retention.",
+      "claim": "Ten-year retention additionally requires the per-user 10-Year Audit Log Retention add-on.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
-      "quote": "or a Microsoft Purview Suite (formerly known as Microsoft 365 E5 Compliance) or E5 eDiscovery and Audit add-on license.",
+      "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
+      "quote": "Retaining audit logs for 10 years requires an additional per-user add-on license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
+      "n": 81,
       "where": "Cost and licensing: Pay-as-you-go",
       "type": "licensing",
-      "claim": "The enterprise subscription does not include audit logs for interactions with non-Microsoft AI applications.",
+      "claim": "Audit logs for user interactions with non-Microsoft AI applications are not included in the enterprise subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "Your enterprise subscription doesn't include audit logs for this type of user interaction. Instead, it falls under pay-as-you-go billing.",
@@ -851,10 +917,10 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 82,
       "where": "Cost and licensing: Pay-as-you-go",
       "type": "cost",
-      "claim": "Audit logs for non-Microsoft AI applications use pay-as-you-go billing.",
+      "claim": "Audit logs for non-Microsoft AI applications use Purview pay-as-you-go billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "Audit logs for non-Microsoft AI applications use pay-as-you-go billing.",
@@ -862,7 +928,7 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 83,
       "where": "Cost and licensing: Pay-as-you-go",
       "type": "behaviour",
       "claim": "These non-Microsoft AI audit logs are retained for 180 days.",
@@ -873,10 +939,10 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 84,
       "where": "Cost and licensing: Pay-as-you-go",
       "type": "behaviour",
-      "claim": "Enabling pay-as-you-go features turns on these non-Microsoft AI audit logs.",
+      "claim": "Enabling pay-as-you-go features turns on the non-Microsoft AI application audit logs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "You need to enable pay-as-you-go features to turn on these logs.",
@@ -884,10 +950,10 @@
       "fix": null
     },
     {
-      "n": 79,
+      "n": 85,
       "where": "Cost and licensing: Pay-as-you-go; Open questions",
       "type": "cost",
-      "claim": "The Copilot audit article describes consumption as audit records ingested.",
+      "claim": "The Copilot audit page describes consumption as the number of audit records ingested.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "Consumption is charged based on the number of audit records ingested for user interactions with these non-Microsoft AI applications.",
@@ -895,10 +961,10 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 86,
       "where": "Cost and licensing: Pay-as-you-go; Open questions",
       "type": "cost",
-      "claim": "The billing models article describes the unit as audit records processed.",
+      "claim": "The Purview billing models page names the Audit unit as the number of audit records processed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "Audit solutions | Audit logs for user interactions with non-Microsoft generative AI applications | Number of audit records processed",
@@ -906,7 +972,7 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 87,
       "where": "Cost and licensing: Pay-as-you-go",
       "type": "cost",
       "claim": "Purview pay-as-you-go billing is Azure based.",
@@ -917,10 +983,10 @@
       "fix": null
     },
     {
-      "n": 82,
+      "n": 88,
       "where": "Cost and licensing: Pay-as-you-go",
       "type": "cost",
-      "claim": "An Azure bill is generated at the end of the month.",
+      "claim": "An Azure bill is generated at the end of the month for pay-as-you-go charges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "An Azure bill is generated at the end of the month for the total number of pay-as-you-go charges across all Microsoft solutions.",
@@ -928,10 +994,10 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 89,
       "where": "Cost and licensing: Pay-as-you-go",
       "type": "licensing",
-      "claim": "The tenant must be associated with an active Azure subscription.",
+      "claim": "The Microsoft 365 tenant must be associated with an active Azure subscription for pay-as-you-go billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "The billing mechanisms are Azure based, so you must associate your Microsoft 365 tenant with an active Azure subscription.",
@@ -939,10 +1005,10 @@
       "fix": null
     },
     {
-      "n": 84,
+      "n": 90,
       "where": "Cost and licensing: Pay-as-you-go",
       "type": "licensing",
-      "claim": "Microsoft applications, including Security Copilot, Fabric Copilot and custom apps built with Copilot Studio and Foundry, are included in Audit (Standard).",
+      "claim": "Microsoft applications, including Security Copilot, Fabric Copilot and custom applications built using Copilot Studio and Foundry, are included in Audit (Standard).",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "All Microsoft applications, including Microsoft Copilots like Microsoft Security Copilot, Copilot in Microsoft Fabric, and custom applications built using Microsoft Copilot Studio and Microsoft Foundry are included in Audit Standard.",
@@ -950,32 +1016,32 @@
       "fix": "After this sentence add: 'Microsoft documentation disagrees: the getting-started page says auditing non-Microsoft 365 AI data requires pay-as-you-go and explicitly includes Fabric, Security Copilot and Copilot Studio (https://learn.microsoft.com/purview/audit-get-started). Confirm the applicable billing treatment before relying on the exemption.'"
     },
     {
-      "n": 85,
+      "n": 91,
       "where": "Cost and licensing: Pay-as-you-go",
       "type": "absence",
-      "claim": "The cited audit articles give no per-record rate.",
+      "claim": "The cited audit pages publish no per-record price for auditing non-Microsoft AI applications.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com/purview audit-copilot audit-get-started \"audit records\" \"price\" \"rate\". Read audit-copilot, audit-get-started, audit-solutions-overview and purview-billing-models; these articles give no numerical per-record audit rate.",
+      "quote": "Searched: Microsoft Purview audit non Microsoft AI applications audit records ingested processed price per record. Read audit-copilot, audit-solutions-overview, audit-get-started and purview-billing-models; these give billing terms or pricing links, not a per-record rate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
+      "n": 92,
       "where": "Cost and licensing: Pay-as-you-go",
       "type": "cost",
-      "claim": "The billing models article links to Microsoft's Purview pricing page.",
+      "claim": "The Purview billing models page links to Microsoft's Purview pricing page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
-      "quote": "Cost estimator tools\nUnderstand pricing and estimate your expected monthly costs for pay-as-you-go capabilities:\n- Microsoft pay-as-you-go pricing",
+      "quote": "Cost estimator tools ... Microsoft pay-as-you-go pricing (https://azure.microsoft.com/pricing/details/purview/)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 87,
+      "n": 93,
       "where": "Risks and limits: Checking in the wrong shell",
       "type": "behaviour",
-      "claim": "UnifiedAuditLogIngestionEnabled is always False in Security & Compliance PowerShell, so the status check must use Exchange Online PowerShell.",
+      "claim": "UnifiedAuditLogIngestionEnabled always reports False in Security & Compliance PowerShell, even when auditing is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
       "quote": "Although the Get-AdminAuditLogConfig cmdlet is also available in Security & Compliance PowerShell, the UnifiedAuditLogIngestionEnabled property is always False, even when auditing is turned on.",
@@ -983,10 +1049,10 @@
       "fix": null
     },
     {
-      "n": 88,
+      "n": 94,
       "where": "Risks and limits: E5 does not lengthen every record",
       "type": "behaviour",
-      "claim": "The default one-year Premium retention policy covers Exchange Online, SharePoint, OneDrive and Microsoft Entra records.",
+      "claim": "The default one-year Audit (Premium) policy covers Exchange Online, SharePoint, OneDrive and Microsoft Entra audit records.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
       "quote": "It retains all Exchange Online, SharePoint, OneDrive, and Microsoft Entra audit records for one year.",
@@ -994,10 +1060,10 @@
       "fix": null
     },
     {
-      "n": 89,
+      "n": 95,
       "where": "Risks and limits: E5 does not lengthen every record",
       "type": "behaviour",
-      "claim": "Other user activities, including Copilot interactions, have 180-day default retention unless covered by a custom policy.",
+      "claim": "Other user activities, including Copilot interactions, default to 180-day retention unless a custom retention policy changes it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
       "quote": "Audit records for all other activities are retained for 180 days by default or you can change the retention to a different duration using a custom retention policy.",
@@ -1005,21 +1071,10 @@
       "fix": null
     },
     {
-      "n": 90,
-      "where": "Risks and limits: A custom policy can shorten retention; Governance controls",
-      "type": "behaviour",
-      "claim": "Custom audit retention policies take priority over the default policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
-      "quote": "All custom audit log retention policies (created by your organization) take priority over the default retention policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 91,
+      "n": 96,
       "where": "Risks and limits: A custom policy can shorten retention",
       "type": "behaviour",
-      "claim": "A custom Exchange mailbox policy shorter than one year shortens retention for matching mailbox audit records.",
+      "claim": "A custom policy with less than one year of retention can shorten retention for Exchange mailbox activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
       "quote": "if you create an audit log retention policy for Exchange mailbox activity that has a retention period that's shorter than one year, audit records for Exchange mailbox activities are retained for the shorter duration specified by the custom policy.",
@@ -1027,10 +1082,21 @@
       "fix": null
     },
     {
-      "n": 92,
+      "n": 97,
+      "where": "Risks and limits: A custom policy can shorten retention; Governance controls: How they interact",
+      "type": "behaviour",
+      "claim": "All custom audit retention policies take precedence over the default policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
+      "quote": "All custom audit log retention policies (created by your organization) take priority over the default retention policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
       "where": "Risks and limits: Retention is fixed when a record is written",
       "type": "behaviour",
-      "claim": "Audit item lifetime is determined when the data enters the auditing pipeline.",
+      "claim": "An audit item's lifetime is determined when it enters the auditing pipeline.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
       "quote": "The audit item lifetime for data is determined when you add it to the auditing pipeline and is based on the licensing defaults or applicable retention policies.",
@@ -1038,10 +1104,10 @@
       "fix": null
     },
     {
-      "n": 93,
+      "n": 99,
       "where": "Risks and limits: Retention is fixed when a record is written",
       "type": "behaviour",
-      "claim": "Licence or applicable retention policy changes do not update previously committed audit items.",
+      "claim": "License and retention-policy changes do not update previously committed audit items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
       "quote": "Any changes to licensing or applicable retention policies change the expiration time of the audit data after updating. These changes don't update any previously committed items.",
@@ -1049,10 +1115,10 @@
       "fix": null
     },
     {
-      "n": 94,
+      "n": 100,
       "where": "Risks and limits: Retention is fixed when a record is written",
       "type": "behaviour",
-      "claim": "Ten-year audit retention policies are not retroactive.",
+      "claim": "A ten-year audit retention policy is not retroactive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
       "quote": "This policy isn't retroactive and can't retain audit logs that were generated before the 10-year audit log retention policy was created.",
@@ -1060,10 +1126,10 @@
       "fix": null
     },
     {
-      "n": 95,
+      "n": 101,
       "where": "Risks and limits: Non-user records get one year",
       "type": "behaviour",
-      "claim": "Service principal actions, system events and application activities have fixed one-year audit retention.",
+      "claim": "Audit records generated by service principals, system events and application activities are retained for one year.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
       "quote": "Audit records generated by non-user entities (such as service principal actions, system events, and application activities) are retained for a fixed period of one year.",
@@ -1071,29 +1137,29 @@
       "fix": null
     },
     {
-      "n": 96,
+      "n": 102,
       "where": "Risks and limits: Non-user records get one year",
       "type": "behaviour",
-      "claim": "The non-user audit retention period is not configurable.",
+      "claim": "The fixed retention period for non-user audit records is not configurable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
-      "quote": "This retention period isn't configurable and custom audit log retention policies don't apply to these records.",
+      "quote": "This retention period isn't configurable",
       "severity": null,
       "fix": null
     },
     {
-      "n": 97,
+      "n": 103,
       "where": "Risks and limits: Non-user records get one year",
       "type": "applicability",
       "claim": "Custom audit retention policies do not apply to non-user audit records.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
-      "quote": "This retention period isn't configurable and custom audit log retention policies don't apply to these records.",
+      "quote": "custom audit log retention policies don't apply to these records.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 98,
+      "n": 104,
       "where": "Risks and limits: Records are not immediate",
       "type": "behaviour",
       "claim": "Core-service audit records typically become available 60 to 90 minutes after an event.",
@@ -1104,10 +1170,10 @@
       "fix": null
     },
     {
-      "n": 99,
+      "n": 105,
       "where": "Risks and limits: Records are not immediate",
       "type": "behaviour",
-      "claim": "Microsoft does not guarantee a specific audit record availability time.",
+      "claim": "Microsoft does not commit to a specific audit record availability time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "Microsoft doesn't guarantee a specific time after an event occurs for the corresponding audit record to be returned in the results of an audit log search.",
@@ -1115,10 +1181,10 @@
       "fix": null
     },
     {
-      "n": 100,
+      "n": 106,
       "where": "Risks and limits: Records are not immediate",
       "type": "behaviour",
-      "claim": "Broad searches in large tenants may take up to 48 hours.",
+      "claim": "Broadly scoped search jobs in large tenants can take up to 48 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "In large tenants with a high number of users, broadly-scoped Search jobs may take up to 48 hours to complete.",
@@ -1126,10 +1192,10 @@
       "fix": null
     },
     {
-      "n": 101,
+      "n": 107,
       "where": "Risks and limits: Search has ceilings",
       "type": "behaviour",
-      "claim": "The portal search date range cannot exceed 180 days.",
+      "claim": "A portal audit search can cover at most a 180-day date range.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "The maximum date range that you can specify is 180 days. An error is displayed if the selected date range is greater than 180 days.",
@@ -1137,10 +1203,21 @@
       "fix": null
     },
     {
-      "n": 102,
+      "n": 108,
       "where": "Risks and limits: Search has ceilings",
       "type": "behaviour",
-      "claim": "Each user can run up to 10 audit search jobs concurrently.",
+      "claim": "Each user can run up to ten portal audit search jobs concurrently.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Each admin Audit account user can have up to 10 search jobs running at the same time",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 109,
+      "where": "Risks and limits: Search has ceilings",
+      "type": "behaviour",
+      "claim": "Only one concurrent portal audit search job per user may be unfiltered.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "Each admin Audit account user can have up to 10 search jobs running at the same time, with a limit of one unfiltered search job.",
@@ -1148,21 +1225,10 @@
       "fix": null
     },
     {
-      "n": 103,
+      "n": 110,
       "where": "Risks and limits: Search has ceilings",
       "type": "behaviour",
-      "claim": "Each user can run only one unfiltered audit search job at a time.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "Each admin Audit account user can have up to 10 search jobs running at the same time, with a limit of one unfiltered search job.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 104,
-      "where": "Risks and limits: Search has ceilings",
-      "type": "behaviour",
-      "claim": "Audit (Standard) search exports support up to 50,000 rows.",
+      "claim": "Audit (Standard) portal export supports up to 50,000 rows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "Export supports results up to 50,000 rows for Audit (Standard) and up to 1,000,000 rows for Audit (Premium).",
@@ -1170,10 +1236,10 @@
       "fix": null
     },
     {
-      "n": 105,
+      "n": 111,
       "where": "Risks and limits: Search has ceilings",
       "type": "behaviour",
-      "claim": "Audit (Premium) search exports support up to 1,000,000 rows.",
+      "claim": "Audit (Premium) portal export supports up to 1,000,000 rows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-search",
       "quote": "Export supports results up to 50,000 rows for Audit (Standard) and up to 1,000,000 rows for Audit (Premium).",
@@ -1181,9 +1247,9 @@
       "fix": null
     },
     {
-      "n": 106,
+      "n": 112,
       "where": "Risks and limits: Search has ceilings",
-      "type": "command",
+      "type": "behaviour",
       "claim": "Search-UnifiedAuditLog ResultSize has a maximum of 5,000 results per call.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
@@ -1192,10 +1258,10 @@
       "fix": null
     },
     {
-      "n": 107,
+      "n": 113,
       "where": "Risks and limits: Search has ceilings",
-      "type": "command",
-      "claim": "Search-UnifiedAuditLog paging with ReturnLargeSet supports at most 50,000 results.",
+      "type": "behaviour",
+      "claim": "Search-UnifiedAuditLog paging with ReturnLargeSet can access at most 50,000 results.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
       "quote": "ReturnLargeSet: This value causes the cmdlet to return unsorted data. By using paging, you can access a maximum of 50,000 results.",
@@ -1203,29 +1269,29 @@
       "fix": null
     },
     {
-      "n": 108,
+      "n": 114,
       "where": "Risks and limits: Dataverse auditing misses reads",
       "type": "behaviour",
       "claim": "Dataverse auditing does not support retrieve operations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-      "quote": "Furthermore, auditing doesn't support retrieve operations or export operations.",
+      "quote": "auditing doesn't support retrieve operations or export operations.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 109,
+      "n": 115,
       "where": "Risks and limits: Dataverse auditing misses reads",
       "type": "behaviour",
       "claim": "Dataverse auditing does not support export operations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-      "quote": "Furthermore, auditing doesn't support retrieve operations or export operations.",
+      "quote": "auditing doesn't support retrieve operations or export operations.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 110,
+      "n": 116,
       "where": "Risks and limits: Dataverse auditing misses reads",
       "type": "behaviour",
       "claim": "Dataverse auditing does not support table or column definition changes.",
@@ -1236,10 +1302,10 @@
       "fix": null
     },
     {
-      "n": 111,
+      "n": 117,
       "where": "Risks and limits: Dataverse auditing misses reads",
       "type": "behaviour",
-      "claim": "Dataverse auditing does not support authentication auditing.",
+      "claim": "Dataverse auditing is not supported during authentication.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
       "quote": "Auditing isn't supported on table or column definition changes or during authentication.",
@@ -1247,10 +1313,10 @@
       "fix": null
     },
     {
-      "n": 112,
+      "n": 118,
       "where": "Risks and limits: Dataverse auditing misses reads",
       "type": "behaviour",
-      "claim": "Dataverse and model-driven app activity logging can record retrieve operations.",
+      "claim": "Dataverse and model-driven apps activity logging can log data retrieve operations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
       "quote": "you can turn on Dataverse and model-driven apps activity logging to log data retrieve operations and export operations.",
@@ -1258,10 +1324,10 @@
       "fix": null
     },
     {
-      "n": 113,
+      "n": 119,
       "where": "Risks and limits: Dataverse auditing misses reads",
       "type": "behaviour",
-      "claim": "Dataverse and model-driven app activity logging can record export operations.",
+      "claim": "Dataverse and model-driven apps activity logging can log export operations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
       "quote": "you can turn on Dataverse and model-driven apps activity logging to log data retrieve operations and export operations.",
@@ -1269,10 +1335,10 @@
       "fix": null
     },
     {
-      "n": 114,
+      "n": 120,
       "where": "Risks and limits: Dataverse retention is stamped on each record",
       "type": "behaviour",
-      "claim": "Dataverse audit logs are stamped with the active retention period.",
+      "claim": "Each Dataverse audit log is stamped with the active retention period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
       "quote": "Each audit log is stamped with the currently active retention period.",
@@ -1280,21 +1346,21 @@
       "fix": null
     },
     {
-      "n": 115,
+      "n": 121,
       "where": "Risks and limits: Dataverse retention is stamped on each record",
       "type": "behaviour",
-      "claim": "Changing the Dataverse environment retention period does not change existing records' stamped retention.",
+      "claim": "Changing the Dataverse environment retention period does not change already existing records.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-      "quote": "Changing the retention period here doesn't change the retention period for already existing records. The new retention period applies to all new records created after the retention policy change.",
+      "quote": "Changing the retention period here doesn't change the retention period for already existing records.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 116,
+      "n": 122,
       "where": "Risks and limits: Dataverse retention is stamped on each record; Open questions",
       "type": "behaviour",
-      "claim": "The admin guide says the Security page auditing option can apply retention to existing logs.",
+      "claim": "The Dataverse admin guide says the Security page auditing option can apply retention to existing logs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
       "quote": "Use the Security page auditing option to set the retention policy. This option provides the flexibility to apply the retention policy to existing logs.",
@@ -1302,10 +1368,10 @@
       "fix": null
     },
     {
-      "n": 117,
+      "n": 123,
       "where": "Risks and limits: Dataverse retention is stamped on each record; Open questions",
       "type": "behaviour",
-      "claim": "The developer reference describes ApplyRetentionToExistingLogs as ignored.",
+      "claim": "The developer reference says ApplyRetentionToExistingLogs is ignored.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
       "quote": "ApplyRetentionToExistingLogs | Apply new retention policy to existing audit records. | No, is ignored.",
@@ -1313,10 +1379,10 @@
       "fix": null
     },
     {
-      "n": 118,
+      "n": 124,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Audit Reader and Audit Manager have the audit search roles by default.",
+      "claim": "Audit Reader and Audit Manager role groups hold audit search permissions by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-get-started",
       "quote": "By default, the Microsoft Purview portal Role groups page assigns these roles to the Audit Reader and Audit Manager role groups.",
@@ -1324,21 +1390,21 @@
       "fix": null
     },
     {
-      "n": 119,
+      "n": 125,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Audit cmdlet access needs Audit Logs or View-Only Audit Logs in the Exchange admin center.",
+      "claim": "Access to audit cmdlets requires Audit Logs or View-Only Audit Logs in the Exchange admin center.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-get-started",
-      "quote": "Use the existing Audit Logs and View-Only Audit Logs roles in Exchange admin center to grant access to audit cmdlets.",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 120,
+      "n": 126,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Compliance Management and Organization Management hold the Exchange Audit Logs role by default.",
+      "claim": "Compliance Management and Organization Management hold the Audit Logs role by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
       "quote": "By default, the Compliance Management and Organization Management role groups on the Permissions page in the Exchange admin center have this role.",
@@ -1346,10 +1412,10 @@
       "fix": null
     },
     {
-      "n": 121,
+      "n": 127,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Anyone can view Dataverse auditing configuration.",
+      "claim": "Anyone can view the Dataverse audit configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
       "quote": "Anyone can view the configuration, but you must have the System Administrator or System Customizer role to change the settings.",
@@ -1357,29 +1423,18 @@
       "fix": null
     },
     {
-      "n": 122,
+      "n": 128,
       "where": "Governance controls: How they interact",
       "type": "behaviour",
-      "claim": "Audit retention policy priorities range from 1 to 10000.",
+      "claim": "Audit retention policy priorities range from 1, highest, to 10000, lowest.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
-      "quote": "Valid priorities are numerical values between 1 and 10000.",
+      "quote": "Valid priorities are numerical values between 1 and 10000. A value of 1 is the highest priority, and a value of 10000 is the lowest priority.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 123,
-      "where": "Governance controls: How they interact",
-      "type": "behaviour",
-      "claim": "Priority 1 is the highest audit retention policy priority.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
-      "quote": "A value of 1 is the highest priority, and a value of 10000 is the lowest priority.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 124,
+      "n": 129,
       "where": "Governance controls: How they interact",
       "type": "behaviour",
       "claim": "The retention policy dashboard does not display the default policy.",
@@ -1390,10 +1445,10 @@
       "fix": null
     },
     {
-      "n": 125,
+      "n": 130,
       "where": "Governance controls: How they interact",
       "type": "command",
-      "claim": "Get-UnifiedAuditLogRetentionPolicy does not return the default policy.",
+      "claim": "Get-UnifiedAuditLogRetentionPolicy does not return the default retention policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
       "quote": "The Get-UnifiedAuditLogRetentionPolicy cmdlet doesn't return the default audit log retention policy for your organization.",
@@ -1401,10 +1456,10 @@
       "fix": null
     },
     {
-      "n": 126,
-      "where": "Governance controls: How they interact; What to check",
+      "n": 131,
+      "where": "Governance controls: How they interact",
       "type": "behaviour",
-      "claim": "Turning auditing on or off generates audit records.",
+      "claim": "Changes to the unified auditing status are themselves audited.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
       "quote": "Your organization audits changes to the auditing status. Audit records are logged when auditing is turned on or turned off.",
@@ -1412,10 +1467,10 @@
       "fix": null
     },
     {
-      "n": 127,
+      "n": 132,
       "where": "Governance controls: Pay-as-you-go",
       "type": "role",
-      "claim": "Only a Global Administrator can enable the described pay-as-you-go model.",
+      "claim": "Only a Global Administrator can enable the documented Purview pay-as-you-go model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
       "quote": "Only an account in the Global Administrator role can enable the pay-as-you-go model",
@@ -1423,21 +1478,21 @@
       "fix": null
     },
     {
-      "n": 128,
+      "n": 133,
       "where": "Governance controls: Pay-as-you-go",
       "type": "behaviour",
-      "claim": "The described enablement associates the tenant with an Azure subscription and resource group.",
+      "claim": "The documented enablement flow associates the Purview tenant with an Azure subscription and resource group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
-      "quote": "The enablement flow requires you to associate your Microsoft Purview tenant to an Azure subscription. ... Select the resource group.",
+      "quote": "The enablement flow requires you to associate your Microsoft Purview tenant to an Azure subscription. ... Select your active Azure subscription from the list. ... Select the resource group.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 129,
+      "n": 134,
       "where": "Governance controls: Pay-as-you-go",
       "type": "admin-path",
-      "claim": "The pay-as-you-go enablement flow is reachable from Settings > Account details in Microsoft Purview.",
+      "claim": "The Purview pay-as-you-go enablement flow is also reachable through Settings > Account details.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
       "quote": "Select Get Started in the ribbon menu to start the process. This can also be done from Settings > Account details.",
@@ -1445,10 +1500,10 @@
       "fix": null
     },
     {
-      "n": 130,
+      "n": 135,
       "where": "Governance controls: Pay-as-you-go",
       "type": "availability",
-      "claim": "Microsoft marks this pay-as-you-go enablement feature as preview.",
+      "claim": "Microsoft marks this Purview pay-as-you-go enablement flow as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
       "quote": "This featue is in preview.",
@@ -1456,30 +1511,41 @@
       "fix": null
     },
     {
-      "n": 131,
+      "n": 136,
+      "where": "Governance controls: What they do not do",
+      "type": "behaviour",
+      "claim": "The listed auditing controls govern recording, retention and searching.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-solutions-overview",
+      "quote": "Your organization's unified audit log captures, records, and retains thousands of user and admin operations ... investigators in your organization can search audit records for these events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 137,
       "where": "Governance controls: What they do not do",
       "type": "behaviour",
       "claim": "These auditing controls do not restrict the activity itself.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Microsoft Purview Audit auditing controls record retain search \"does not\" \"prevent\" activity. Read audit-solutions-overview, audit-search, audit-log-enable-disable, audit-log-retention-policies and manage-dataverse-auditing; none explicitly states this nonrestriction.",
+      "quote": "Searched: Microsoft Purview Audit auditing retention search controls do not restrict prevent activity. Read audit-solutions-overview, audit-search, audit-log-enable-disable, audit-log-retention-policies and manage-dataverse-auditing; none states this nonrestriction.",
       "severity": "major",
       "fix": "Remove 'They do not restrict the activity itself'; retain the description that the controls decide what is recorded, kept and searchable and the link to Data policies."
     },
     {
-      "n": 132,
-      "where": "What to check",
+      "n": 138,
+      "where": "What to check: Run Get-AdminAuditLogConfig",
       "type": "command",
-      "claim": "Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled checks the organization auditing status in Exchange Online PowerShell.",
+      "claim": "Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled checks audit status in Exchange Online PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "To verify that auditing is turned on for your organization, run the following command in Exchange Online PowerShell:\nGet-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled",
+      "quote": "To verify that auditing is turned on for your organization, run the following command in Exchange Online PowerShell: Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled",
       "severity": null,
       "fix": null
     },
     {
-      "n": 133,
-      "where": "What to check",
+      "n": 139,
+      "where": "What to check: Run Get-AdminAuditLogConfig",
       "type": "behaviour",
       "claim": "A True UnifiedAuditLogIngestionEnabled value means auditing is on.",
       "status": "supported",
@@ -1489,43 +1555,43 @@
       "fix": null
     },
     {
-      "n": 134,
-      "where": "What to check",
+      "n": 140,
+      "where": "What to check: Search for Set-AdminAuditLogConfig",
       "type": "command",
-      "claim": "Get-UnifiedAuditLogRetentionPolicy lists custom retention policies and their priorities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
-      "quote": "Get-UnifiedAuditLogRetentionPolicy | Sort-Object -Property Priority -Descending | FL Priority,Name,Description,RecordTypes,Operations,UserIds,RetentionDuration",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 135,
-      "where": "What to check",
-      "type": "command",
-      "claim": "Searching the Set-AdminAuditLogConfig operation reveals auditing-status changes and the administrator who made them.",
+      "claim": "Searching for the Set-AdminAuditLogConfig operation identifies changes to auditing status and the administrator who changed it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Search-UnifiedAuditLog -Operations Set-AdminAuditLogConfig\nAudit records for turning auditing on or off contain information about when the auditing status was changed, the admin who changed it, and the IP address of the computer that was used to make the change.",
+      "quote": "Search-UnifiedAuditLog -Operations Set-AdminAuditLogConfig ... Audit records for turning auditing on or off contain information about when the auditing status was changed, the admin who changed it",
       "severity": null,
       "fix": null
     },
     {
-      "n": 136,
-      "where": "What to check",
+      "n": 141,
+      "where": "What to check: Compare your users' licences",
+      "type": "command",
+      "claim": "Get-UnifiedAuditLogRetentionPolicy lists custom audit retention policies and their priorities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-retention-policies",
+      "quote": "The following command displays the settings for all audit log retention policies in your organization. ... Get-UnifiedAuditLogRetentionPolicy | Sort-Object -Property Priority -Descending | FL Priority,Name,Description,RecordTypes,Operations,UserIds,RetentionDuration",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 142,
+      "where": "What to check: Search a recent CopilotInteraction record",
       "type": "behaviour",
-      "claim": "CopilotInteraction is a record type for user interactions with Microsoft-developed Copilot applications.",
+      "claim": "CopilotInteraction is the audit operation and record type for user interactions with Copilot or Cowork.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "CopilotInteraction refers to scenarios where a user interacted with a Microsoft-developed Copilot application such as Microsoft 365 Copilot, Cowork, Security Copilot, and others.",
+      "quote": "For user interactions with Copilot or Cowork, this property contains CopilotInteraction. ... CopilotInteraction refers to scenarios where a user interacted with a Microsoft-developed Copilot application such as Microsoft 365 Copilot, Cowork, Security Copilot",
       "severity": null,
       "fix": null
     },
     {
-      "n": 137,
+      "n": 143,
       "where": "Open questions: Default Dataverse audit retention",
       "type": "default",
-      "claim": "The Dataverse admin guide gives Forever as the default audit retention.",
+      "claim": "The Dataverse administrator guide gives Forever as the default audit retention setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
       "quote": "Set the retention policy for these logs | Default: Forever",
@@ -1533,19 +1599,19 @@
       "fix": null
     },
     {
-      "n": 138,
+      "n": 144,
       "where": "Open questions: Default Dataverse audit retention",
       "type": "default",
-      "claim": "The developer reference for organization auditing settings gives 30 days as the default.",
+      "claim": "The developer documentation for organization audit settings gives a default retention value of 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
-      "quote": "AuditRetentionPeriodV2 ... The number of days to retain audit log records The default value is 30.",
+      "quote": "AuditRetentionPeriodV2 auditretentionperiodv2 Audit Retention Period Settings | Integer | The number of days to retain audit log records The default value is 30.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-24T04:39:55.864Z",
+    "at": "2027-01-01T14:24:55.385Z",
     "summary": {
       "links": 12,
       "unreachable": 0,
@@ -1756,6 +1822,12 @@
     },
     {
       "date": "2026-12-13",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-24",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

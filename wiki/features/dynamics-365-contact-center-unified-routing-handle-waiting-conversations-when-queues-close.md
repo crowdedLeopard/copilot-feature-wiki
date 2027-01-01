@@ -85,17 +85,19 @@ changes:
     note: "Corrected the prequeue overflow path to start at Customer support > Queues > Advanced queues in Copilot Service admin center, as Learn gives it."
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 79
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "feea14b63f44afa07d54ce9e7271362b"
 ---
@@ -194,9 +196,10 @@ cost: Variable. Learn says conversation orchestration consumes Copilot credits w
 impact: Low. Contact centre administrators build the playbook and only customers in the queues it covers see a different outcome; a draft playbook is not active, so nothing changes until one is published.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: At rollout / admin-path: The overflow template is reached in Copilot Service admin center through Customer support > Conversation Orchestration > Prompt gallery > Overflow handling > Manage overflow of incoming conversations using advanced conditions. | Found: In Copilot Service admin center, go to Customer support > Conversation Orchestration. ... select Prompt gallery. ... select a scenario category, and then select a playbook template. | Fix: Keep the path, which reaches the correct editor. Append to controls[0].note: 'In the playbook editor, use Queues > Edit to select the channel and queue scope, then configure the template conditions and actions.' Apply the same note to the rendered table. The cited page documents these remaining steps. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration
-- [supported, minor] controls[0].api; Governance controls table and prose / command: PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid) updates the CC User Prompt playbook record, without claiming to publish it. | Found: Update ... PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid) ... Writable columns/attributes ... msdyn_prompt | Fix: Keep the call and publishing caveat. Append to controls[0].note and the rendered table note: 'The request body sets msdyn_prompt (Prompt) to update the prompt record.' The cited table reference lists msdyn_prompt among its writable columns. | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: At rollout / admin-path: The overflow template is reached in Copilot Service admin center through Customer support > Conversation Orchestration > Prompt gallery > Overflow handling > Manage overflow of incoming conversations using advanced conditions. | Found: In Copilot Service admin center, go to Customer support > Conversation Orchestration. ... select Prompt gallery. ... select a scenario category, and then select a playbook template. ... Select Queues > Edit to open the queues pane. | Fix: Keep the path, which reaches the correct playbook editor. Append to controls[0].note and the rendered table note: 'In the playbook editor, use Queues > Edit to select the channel and queue scope, then configure the template conditions and actions.' | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration
+- [supported, minor] controls[0].api; Governance controls table and prose / command: PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid) updates the CC User Prompt record, without asserting that it publishes a playbook. | Found: Update ... PATCH /msdyn_ccuserprompts(msdyn_ccuserpromptid) ... Writable columns/attributes ... msdyn_prompt ... DisplayName ... Prompt | Fix: Keep the call and publishing caveat. Append to controls[0].note and the rendered table note: 'The request body sets msdyn_prompt (Prompt) to update the prompt record.' | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt
+- [contradicted, minor] front matter: risk; rationale: risk / consistency: Medium is the appropriate risk rating for this change before any administrator opts in. | Found: risk: "medium" ... defaultState: "admin-opt-in" ... a playbook has no effect until it is published. ... Medium. A published playbook can transfer, end or redirect live customer conversations on its own | Fix: Set risk to 'low' and replace the risk rationale with: 'Low. Nothing changes until an administrator publishes a playbook; after publication, its configured actions can transfer, end or redirect live customer conversations.' The assessment scale rates the change before anyone acts and explicitly places admin-opt-in changes in low risk.
 -->

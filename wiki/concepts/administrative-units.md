@@ -143,14 +143,16 @@ changes:
     note: "Corrected restricted management units: the cross-tenant synchronization service is exempt in app-only flows and can delete protected users or change protected security-group membership. Graph application permissions alone grant no access; an application needs a role scoped to the unit."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 117 statements confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 131 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 117
-  confirmed: 117
+  claims: 131
+  confirmed: 131
   unconfirmed: 0
   contradicted: 0
   attempts: 0

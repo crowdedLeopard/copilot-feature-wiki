@@ -3,7 +3,7 @@
   "roadmapId": 478926,
   "title": "Access: design forms and reports wider than the former 22-inch limit",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2027-01-01",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 42,
-    "confirmed": 40,
+    "claims": 44,
+    "confirmed": 42,
     "unconfirmed": 2,
     "contradicted": 0,
     "blocker": 0,
     "major": 2,
     "minor": 0
   },
-  "summary": "The briefing passes: the roadmap details, update-channel controls and product licensing are supported. Two descriptive statements overstate the evidence: Microsoft does not explicitly say that database permissions remain unchanged or that nothing acts automatically. Narrow those statements to what the release note describes.",
+  "summary": "The roadmap details, update-channel controls and product licensing are supported; all five Learn pages flagged by the pre-check opened successfully. Two descriptive assurances need narrowing: Microsoft does not explicitly promise unchanged data access or permissions, or that nothing acts automatically.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "The change removes the former 22-inch size constraint on Access forms and reports.",
+      "claim": "Access removes the former 22-inch size constraint on forms and reports.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Access: Design Access forms and reports without 22-inch size constraints",
@@ -39,15 +39,48 @@
       "n": 2,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Microsoft describes displaying more data, flexible layouts and better use of large, wide and high-resolution monitors.",
+      "claim": "Microsoft describes the change as allowing Access apps to take advantage of larger monitors.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "With the removal of the 22-inch limit, your apps can now take full advantage of today’s larger monitors. You can display more data, create flexible layouts, and deliver a better experience on wide and high-resolution screens.",
+      "quote": "With the removal of the 22-inch limit, your apps can now take full advantage of today’s larger monitors.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
+      "where": "What's changing: quoted description",
+      "type": "record",
+      "claim": "Microsoft says the change allows more data to be displayed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can display more data, create flexible layouts, and deliver a better experience on wide and high-resolution screens.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing: quoted description",
+      "type": "record",
+      "claim": "Microsoft says the change allows flexible layouts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can display more data, create flexible layouts, and deliver a better experience on wide and high-resolution screens.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing: quoted description",
+      "type": "record",
+      "claim": "Microsoft describes a better experience on wide and high-resolution screens.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can display more data, create flexible layouts, and deliver a better experience on wide and high-resolution screens.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -58,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -69,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Desktop as the platform.",
@@ -80,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
@@ -91,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 10,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is June CY2026.",
@@ -102,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 11,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is June CY2026.",
@@ -113,186 +146,175 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-06-23T23:15:39.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-06-23T23:15:39\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Scope; Cost and licensing; rationale: cost",
-      "type": "availability",
-      "claim": "The feature is listed under Access feature updates in Current Channel (Preview), Version 2605, Build 20026.20038.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/current-channel-preview",
-      "quote": "Version 2605 (Build 20026.20038)\n### Feature updates\n### Access\n- **Design Access forms and reports without 22-inch size constraints:**",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "That Current Channel (Preview) entry is dated May 07.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/current-channel-preview",
-      "quote": "## Version 2605: May 07\n\n*Version 2605 (Build 20026.20038)*",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
-      "where": "Scope: Rollout",
-      "type": "behaviour",
-      "claim": "Microsoft says it often rolls out Current Channel (Preview) features over a period of time.",
+      "where": "What's changing; Scope; Cost and licensing; changes",
+      "type": "availability",
+      "claim": "The Current Channel (Preview) release notes list the Access feature under Version 2605.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/current-channel-preview",
-      "quote": "We often roll out features to Current Channel (Preview) over a period of time. This allows us to ensure that things are working smoothly before releasing the feature to a wider audience.",
+      "quote": "Version 2605: May 07\nVersion 2605 (Build 20026.20038)\nFeature updates\nAccess\nDesign Access forms and reports without 22-inch size constraints",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "controls[0]; summary; What's changing; Risk assessment; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no tenant or device UI setting or automation switch specifically enabling or disabling the wider design surface.",
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The preview release-note entry is for Build 20026.20038.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Access \"22-inch\" forms reports admin setting disable policy enable; Access forms reports 22 inch limit registry policy. Opened Current Channel (Preview), Current Channel, change-update-channels and Report.Width; no feature switch found.",
+      "source": "https://learn.microsoft.com/officeupdates/current-channel-preview",
+      "quote": "Version 2605: May 07\nVersion 2605 (Build 20026.20038)",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The default state is user-opt-in: designers choose to use the extra design width, with no documented admin enablement switch.",
+      "where": "What's changing: second paragraph",
+      "type": "date",
+      "claim": "The preview release-note entry is dated May 07.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Design Access forms and reports without 22-inch size constraints. With the removal of the 22-inch limit, your apps can now take full advantage of today’s larger monitors.",
+      "source": "https://learn.microsoft.com/officeupdates/current-channel-preview",
+      "quote": "Version 2605: May 07",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "where": "Scope: Rollout",
       "type": "behaviour",
-      "claim": "A designer can choose to widen a form or report.",
+      "claim": "Microsoft says features are often rolled out to Current Channel (Preview) over a period of time.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office/vba/api/access.report.width",
-      "quote": "Microsoft Access automatically sets the Width property when you create or size a control or when you size a window in form Design view or report Design view.",
+      "source": "https://learn.microsoft.com/officeupdates/current-channel-preview",
+      "quote": "We often roll out features to Current Channel (Preview) over a period of time.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
+      "where": "controls[0]; summary; What's changing; Risk assessment; Governance controls",
       "type": "absence",
-      "claim": "Microsoft does not describe changes to existing forms and reports caused by this feature.",
+      "claim": "Microsoft Learn documents no tenant or device UI or automation switch for enabling or disabling the wider design surface.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Access \"22-inch\" forms reports existing forms permissions data access automatic; \"Access\" \"22-inch\" \"existing\". Read the feature passage in Current Channel (Preview) and the roadmap; neither describes modifying existing objects.",
+      "quote": "Searched: Design Access forms reports without 22 inch size constraints admin disable policy; Access \"22-inch\" \"policy\" \"disable\" settings VBA. Read Current Channel (Preview), Report.Width and Beta Channel search excerpt; no feature switch found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No dedicated Microsoft Learn feature page beyond release notes was found.",
+      "where": "front matter: defaultState; Why it matters: If nobody acts",
+      "type": "default",
+      "claim": "The default is user-opt-in: designers choose to use the extra width on builds that include the change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Design Access forms and reports without 22-inch size constraints\". Results include Beta Channel and Current Channel (Preview) release notes, but no dedicated feature article; opened the cited preview notes and Report.Width.",
+      "quote": "Searched: Design Access forms reports without 22 inch size constraints admin disable policy. Read Current Channel (Preview) and Report.Width: designers can create flexible layouts; no admin switch found. This meets the schema's designer-capability rule for user-opt-in.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "Why it matters: first paragraph",
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: impact",
       "type": "behaviour",
-      "claim": "Microsoft describes no change to data access or database permissions.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Access \"22-inch\" forms reports existing forms permissions data access automatic; \"Access\" \"22-inch\" \"permissions\". The roadmap and preview release note describe layouts and monitors, not an assurance that access or permissions remain unchanged.",
-      "severity": "major",
-      "fix": "Replace 'Microsoft describes a wider design surface and no change to data access or database permissions' with 'Microsoft describes a wider design surface; the release note does not discuss data access or database permissions'."
+      "claim": "A designer can use the additional width when sizing a form or report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/current-channel-preview",
+      "quote": "Design Access forms and reports without 22-inch size constraints: With the removal of the 22-inch limit, your apps can now take full advantage of today’s larger monitors.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 19,
-      "where": "Why it matters; Risk assessment: Change & support; Governance guidance; Open questions",
+      "where": "What's changing: second paragraph",
       "type": "absence",
-      "claim": "Microsoft has not documented how wider objects behave when opened in an older Access build or older Access Runtime installation.",
+      "claim": "Microsoft does not describe the change automatically modifying existing forms or reports.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Access \"22-inch\" forms reports Runtime older versions compatibility maximum width; \"Access\" \"wider\" \"forms\" \"Runtime\"; \"Access\" \"22-inch\" \"Runtime\". Opened preview notes and Report.Width; no compatibility account found.",
+      "quote": "Searched: Access forms reports 22 inch limit removal permissions automated existing layouts. Read roadmap, Current Channel (Preview), Beta Channel excerpt and Report.Width; none describes this update modifying existing objects.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "Risk assessment: Data exposure; rationale: risk",
+      "where": "What's changing: second paragraph",
       "type": "absence",
-      "claim": "Microsoft's description does not mention new data sources, sharing or storage.",
+      "claim": "Microsoft Learn provides release-note descriptions rather than a dedicated feature documentation page.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Access \"22-inch\" forms reports existing forms permissions data access automatic. Read the roadmap description and Current Channel (Preview) feature passage: they discuss more data on screen, flexible layouts and larger monitors, not new sources, sharing or storage.",
+      "quote": "Searched: Access \"22-inch\" \"2605\" forms reports; Design Access forms reports without 22 inch size constraints admin disable policy. Read preview release notes and Beta Channel search excerpt; results supplied release notes and general Width references, not a feature guide.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "Risk assessment: Security & identity",
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft describes no change to data access or database permissions.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Access forms reports 22 inch limit removal permissions automated existing layouts; Access \"22-inch\" \"permissions\" \"automatic\" existing forms data. Read roadmap, preview release note and Report.Width; they do not assure unchanged data access or permissions.",
+      "severity": "major",
+      "fix": "Replace 'Microsoft describes a wider design surface and no change to data access or database permissions' with 'Microsoft describes a wider design surface; the release note does not discuss data access or database permissions'."
+    },
+    {
+      "n": 22,
+      "where": "summary; Why it matters; Risk assessment: Change & support; Governance guidance; Open questions",
       "type": "absence",
-      "claim": "The release note and roadmap do not describe changes to sign-in, permissions or trust settings.",
+      "claim": "Microsoft has not documented how wider objects behave when opened in an older Access build.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Access\" \"22-inch\" \"permissions\"; Access \"22-inch\" forms reports admin setting disable policy enable. Read the roadmap and preview feature passage; neither discusses sign-in, permissions or trust settings.",
+      "quote": "Searched: Access forms reports 22 inch limit removal compatibility runtime maximum width. Read roadmap, preview release note, Report.Width and Form.Width search excerpt; no older-build compatibility behaviour found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Nothing acts on its own as part of this change.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Access\" \"22-inch\" \"automatic\"; Access \"22-inch\" forms reports existing forms permissions data access automatic. Read the roadmap, preview release note and Report.Width; none states this blanket assurance about automation.",
-      "severity": "major",
-      "fix": "Replace 'No change: nothing acts on its own; a designer chooses to widen a form or report' with 'The release note does not describe automated actions; a designer can choose to widen a form or report'."
-    },
-    {
       "n": 23,
-      "where": "Why it matters; controls[1].governs; Governance controls",
-      "type": "applicability",
-      "claim": "A device's Microsoft 365 Apps update channel controls feature availability and when it receives new builds, including Access.",
+      "where": "Why it matters; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented what an older Access Runtime installation displays when opening a wider object.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-      "quote": "You might change channels to adjust feature availability, release timing, or deployment testing. A channel change is completed through the Microsoft 365 Apps update process, so you don't need to uninstall and reinstall the apps.",
+      "source": null,
+      "quote": "Searched: Access forms reports 22 inch limit removal compatibility runtime maximum width; Access \"22-inch\" \"Runtime\" \"maximum\" compatibility. Read roadmap, preview release note and Report.Width; no Runtime rendering behaviour found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The feature's licensing model is included as an option within the licensed Microsoft 365 Apps Access product.",
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft's feature description discusses the larger design surface, not new data sources, sharing or storage.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
-      "quote": "Microsoft 365 Apps is a version of Office that's available through Office 365 plans. It includes familiar apps like Access",
+      "source": null,
+      "quote": "Searched: Access forms reports 22 inch limit removal permissions automated existing layouts. Read roadmap and Current Channel (Preview) feature entry: both describe monitors, displayed data and layouts, not new data sources, sharing or storage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The release note and roadmap describe no change to sign-in, permissions or trust settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access forms reports 22 inch limit removal permissions automated existing layouts. Read the complete roadmap description and preview feature entry; neither discusses sign-in, permissions or trust settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Nothing acts on its own as part of this change.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Access forms reports 22 inch limit removal permissions automated existing layouts; Access \"22-inch\" \"permissions\" \"automatic\" existing forms data. Read roadmap, preview release note and Report.Width; none states this blanket assurance about automation.",
+      "severity": "major",
+      "fix": "Replace 'No change: nothing acts on its own; a designer chooses to widen a form or report' with 'The release note does not describe automated actions; a designer can choose to widen a form or report'."
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing; controls[1].governs",
       "type": "licensing",
-      "claim": "Access is one of the applications included in Microsoft 365 Apps.",
+      "claim": "Microsoft 365 Apps includes Access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
       "quote": "It includes familiar apps like Access, Excel, OneDrive, OneNote, Outlook, PowerPoint, Publisher, Skype for Business, Teams, and Word.",
@@ -300,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft 365 Apps is available through Office 365 plans.",
@@ -311,98 +333,98 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate licence specific to removing the 22-inch constraint.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Access \"22-inch\" forms reports license price meter prerequisites; Access forms reports 22 inch size constraints licensing. Read About Microsoft 365 Apps and the preview feature entry; no feature-specific licence found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate price or charge specific to this change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Access \"22-inch\" forms reports license price meter prerequisites; Access forms reports 22 inch size constraints licensing. Read About Microsoft 365 Apps and Current Channel (Preview); no feature-specific price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter specific to this change.",
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included within the licence already required for Microsoft 365 Apps.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Access \"22-inch\" forms reports license price meter prerequisites. Read About Microsoft 365 Apps and the Current Channel (Preview) feature entry; no feature-specific meter found.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
+      "quote": "To use Microsoft 365 Apps, a user must have a Microsoft 365 account and assigned a license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Low cost reflects indirect testing, administration and support effort rather than a published feature-specific charge.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence specific to the removal of the 22-inch limit.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
-      "quote": "The most significant difference is that Microsoft 365 Apps is updated regularly, as often as monthly, with new features, unlike non-subscription versions of Office.",
+      "source": null,
+      "quote": "Searched: Access forms reports 22 inch limit removal license price prerequisites. Read preview feature entry, Beta Channel excerpt and About Microsoft 365 Apps, including Licensing differences; no feature-specific licence found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Scope: Rollout",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The cited Current Channel release notes contain no matching feature entry at the time of writing.",
+      "claim": "Microsoft publishes no separate price for this change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Design Access forms and reports without 22-inch size constraints\". Opened https://learn.microsoft.com/officeupdates/current-channel and searched its fetched text for 22-inch, size constraints and Design Access forms; no matching entry.",
+      "quote": "Searched: Access forms reports 22 inch limit removal license price prerequisites; Access \"22-inch\" \"license\" pricing prerequisites. Read preview feature entry and About Microsoft 365 Apps; no feature-specific price found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Scope: Prerequisites",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "No feature-specific prerequisites are published beyond using a build containing the feature.",
+      "claim": "Microsoft publishes no meter specific to this change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Access \"22-inch\" forms reports license price meter prerequisites; \"Design Access forms and reports without 22-inch size constraints\". Read the preview feature entry and About Microsoft 365 Apps; no additional feature prerequisite found.",
+      "quote": "Searched: Access forms reports 22 inch limit removal license price prerequisites; Access \"22-inch\" \"license\" pricing prerequisites. Read preview feature entry and About Microsoft 365 Apps; no feature-specific meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Intune route to Update Channel is Devices > Configuration > new policy > Windows 10 and later > Settings catalog > Settings picker > Microsoft Office 2016 (Machine) > Updates > Update Channel.",
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "No feature-specific prerequisites are published beyond a build that includes the change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-      "quote": "go to Devices > Configuration, and create a new policy. ... Select Windows 10 and later as the platform and Settings catalog as the profile type. ... In the Settings picker, select Microsoft Office 2016 (Machine) > Updates ... Update Channel",
+      "source": null,
+      "quote": "Searched: Access forms reports 22 inch limit removal license price prerequisites. Read roadmap, Current Channel (Preview) feature entry and About Microsoft 365 Apps; no additional prerequisites specific to this change found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "The Office Deployment Tool changes the update channel using setup.exe /configure yourconfigfile.xml with the channel specified in that configuration file.",
+      "where": "Scope: Rollout; Open questions",
+      "type": "absence",
+      "claim": "The cited Current Channel release notes have no matching feature entry identifying its release version.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-      "quote": "Create a configuration file that specifies the target update channel. ... Deploy the ODT with the newly created configuration file using your standard software-distribution process.\n- setup.exe /configure yourconfigfile.xml",
+      "source": null,
+      "quote": "Searched: Access \"22-inch\" \"Monthly Enterprise\". Opened Current Channel and Current Channel (Preview) release notes; searched Current Channel text for 22-inch, size constraints and the feature title; no matching entry found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
+      "where": "controls[1].ui; Governance guidance: At rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Intune path reaches the Microsoft Office 2016 (Machine) > Updates > Update Channel setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
+      "quote": "In the Microsoft Intune admin center, go to Devices > Configuration, and create a new policy. Select Windows 10 and later as the platform and Settings catalog as the profile type. In the Settings picker, select Microsoft Office 2016 (Machine) > Updates",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "The Office Deployment Tool command setup.exe /configure yourconfigfile.xml applies the update-channel configuration file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
+      "quote": "Deploy the ODT with the newly created configuration file using your standard software-distribution process.\nsetup.exe /configure yourconfigfile.xml",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "controls[1].note; Governance controls table",
       "type": "command",
-      "claim": "The ODT configuration sets the Updates element's Channel attribute, with Current as a documented example value.",
+      "claim": "The ODT configuration file specifies the channel with the Channel attribute of the Updates element, such as Channel=\"Current\".",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
       "quote": "<Configuration>\n    <Updates Channel=\"Current\" />\n</Configuration>",
@@ -410,21 +432,32 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[1].note; Governance controls",
+      "n": 38,
+      "where": "controls[1].note; Governance controls table and final paragraph",
       "type": "behaviour",
-      "claim": "Cloud Update takes precedence over policy settings, which take precedence over the Office Deployment Tool.",
+      "claim": "Channel-setting precedence puts Cloud Update before policy settings and the Office Deployment Tool.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-      "quote": "1st | Cloud Update | UpdatePath\n2nd | Cloud Update | UpdateBranch\n3rd | Policy Setting | UpdatePath\n4th | Policy Setting | UpdateBranch\n5th | ODT | UpdateUrl",
+      "quote": "Use the ODT when the update channel isn't enforced by a higher-precedence policy management method, such as Cloud Update, Microsoft Intune, or Group Policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Governance controls",
+      "n": 39,
+      "where": "controls[1].governs; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "The Microsoft 365 Apps update channel governs which matching builds devices receive, including the Access app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
+      "quote": "After the policies apply, Microsoft 365 Apps detects the assigned update channel and installs the latest matching build during the next update attempt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "Access Runtime installations on the same device move to the target channel and update with Microsoft 365 Apps.",
+      "claim": "Access Runtime installations on the same device move to the target channel with Microsoft 365 Apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
       "quote": "Visio, Project, and Access Runtime installations on the same device move to the target channel and update in the same pass.",
@@ -432,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Governance controls",
+      "n": 41,
+      "where": "Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "Microsoft recommends Cloud Update, using profile assignments in the Microsoft 365 Apps admin center, to change eligible devices' channels.",
+      "claim": "Microsoft recommends Cloud Update profile assignments in the Microsoft 365 Apps admin center for changing channels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
       "quote": "Microsoft recommends Cloud Update for managing Microsoft 365 Apps. Use Cloud Update profile assignments in the Microsoft 365 Apps admin center to move eligible devices to Current Channel or Monthly Enterprise Channel.",
@@ -443,86 +476,75 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 42,
       "where": "Open questions: new maximum width",
       "type": "absence",
-      "claim": "The release note states that the 22-inch constraint is removed but does not publish a new maximum width.",
+      "claim": "The release note does not specify the new maximum width for forms and reports.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Access \"22-inch\" forms reports Runtime older versions compatibility maximum width; Access forms reports 22 inch size constraints new maximum width. Read preview notes and Report.Width; no new numeric maximum for this feature found.",
+      "quote": "Searched: Access forms reports 22 inch limit removal compatibility runtime maximum width. Read complete preview feature entry and Report.Width, plus Form.Width search excerpt; no replacement maximum is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Open questions: Access Runtime",
+      "n": 43,
+      "where": "Open questions: Access Runtime applicability",
       "type": "absence",
-      "claim": "Microsoft has not stated whether this feature also applies to Access Runtime installations.",
+      "claim": "Microsoft has not stated whether the wider-design feature also applies to Access Runtime.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Access \"22-inch\" forms reports Runtime older versions compatibility maximum width; \"Access\" \"22-inch\" \"Runtime\". Read preview notes, Report.Width and change-update-channels; Runtime channel movement is documented, feature applicability is not.",
+      "quote": "Searched: Access forms reports 22 inch limit removal compatibility runtime maximum width. Read roadmap, preview feature entry and channel-change article; Runtime channel servicing is documented, but applicability of this width feature is not.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Scope: Users",
-      "type": "availability",
-      "claim": "The feature concerns Access desktop installations on a build containing the wider form and report capability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/current-channel-preview",
-      "quote": "Version 2605 (Build 20026.20038)\n### Feature updates\n### Access\n- **Design Access forms and reports without 22-inch size constraints:**",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Open questions: Current Channel and Monthly Enterprise Channel versions",
+      "n": 44,
+      "where": "Open questions: Monthly Enterprise Channel versions",
       "type": "absence",
-      "claim": "The versions containing this feature are not identified by matching entries in the cited Current Channel or Monthly Enterprise Channel release notes.",
+      "claim": "The checked Monthly Enterprise Channel release notes do not identify a version containing this feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Access \"Design Access forms and reports without\" \"Monthly Enterprise\". Opened Current Channel and Monthly Enterprise Channel release notes; searched both fetched texts for 22-inch, size constraints and Design Access forms; no matching entries.",
+      "quote": "Searched: Access \"22-inch\" \"Monthly Enterprise\". Opened Monthly Enterprise Channel release notes and searched the text for 22-inch, size constraints, Design Access forms, and wider forms or reports; no matching entry found.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T05:43:30.233Z",
+    "at": "2027-01-01T14:25:02.178Z",
     "summary": {
       "links": 6,
-      "unreachable": 0,
+      "unreachable": 5,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/officeupdates/current-channel-preview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/current-channel",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office/vba/api/access.report.width",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=478926",
@@ -536,7 +558,7 @@
         "side": "ui",
         "governs": "Which update channel a device's Microsoft 365 Apps, including Access, follow",
         "docs": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Devices",
           "Configuration",
@@ -548,16 +570,26 @@
           "Updates",
           "Update Channel"
         ],
-        "missing": []
+        "missing": [
+          "Devices",
+          "Configuration",
+          "new policy",
+          "Windows 10 and later",
+          "Settings catalog",
+          "Settings picker",
+          "Microsoft Office 2016",
+          "Updates",
+          "Update Channel"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which update channel a device's Microsoft 365 Apps, including Access, follow",
         "docs": "https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels",
-        "reachable": true,
+        "reachable": false,
         "token": "setup.exe /configure",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -609,6 +641,12 @@
       "date": "2026-12-25",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
+      "status": "verified-with-gaps",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

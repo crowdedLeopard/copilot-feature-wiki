@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Dataverse semantic model: what do agents know about your business data, and who tunes it?",
   "status": "verified",
-  "date": "2026-12-24",
+  "date": "2027-01-01",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,21 +15,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 110,
-    "confirmed": 110,
+    "claims": 117,
+    "confirmed": 117,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The page passes. Microsoft documentation supports its controls, permission boundaries, defaults and cost statements; the pre-check warnings are resolved by the cited navigation and API references.",
+  "summary": "The page passes: Microsoft documentation supports its control paths, API calls, permissions and cost descriptions. Targeted searches also confirmed its narrowly stated documentation gaps.",
   "claims": [
     {
       "n": 1,
       "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "The Dataverse semantic model gives agents and Copilot business-aware context for Dataverse data.",
+      "claim": "The Dataverse semantic model gives agents and Copilot shared business context for Dataverse data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
       "quote": "The Dataverse semantic model gives AI agents and Copilot experiences a shared, business-aware understanding of your Dataverse data.",
@@ -38,42 +38,42 @@
     },
     {
       "n": 2,
-      "where": "summary; What it is; Why it matters",
+      "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Administrators and makers can choose the tables covered by a model.",
+      "claim": "Makers and administrators can choose a model's table sources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
-      "quote": "Makers and administrators can then fine-tune each model's table sources and signals, and add domain-specific glossary terms for business language that automatic extraction can't infer.",
+      "quote": "Makers and administrators can then fine-tune each model's table sources and signals",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What it is; Why it matters",
+      "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Administrators and makers can tune the signals included in a model.",
+      "claim": "Makers and administrators can tune a model's signals.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
-      "quote": "You can fine-tune which signals are included and exclude those that introduce noise or are no longer relevant.",
+      "quote": "Makers and administrators can then fine-tune each model's table sources and signals",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "summary; What it is; Why it matters",
+      "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Administrators and makers can add glossary terms to provide business context.",
+      "claim": "Makers and administrators can add business glossary terms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
-      "quote": "Makers and administrators can then fine-tune each model's table sources and signals, and add domain-specific glossary terms for business language that automatic extraction can't infer.",
+      "quote": "and add domain-specific glossary terms for business language that automatic extraction can't infer.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "summary; Why it matters; Risks and limits: Not an access control",
+      "where": "summary; Why it matters; Risks and limits",
       "type": "applicability",
-      "claim": "Model table and signal configuration does not override Dataverse security roles or table, column and record access.",
+      "claim": "Table selection and signal settings do not override or replace Dataverse security roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
       "quote": "They don't override or replace Dataverse security roles, table-, column-, or record-level access controls, or application-level configurations.",
@@ -82,9 +82,42 @@
     },
     {
       "n": 6,
-      "where": "What it is; Why it matters",
+      "where": "summary; Why it matters",
+      "type": "applicability",
+      "claim": "Table selection and signal settings do not override table-level access controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
+      "quote": "They don't override or replace Dataverse security roles, table-, column-, or record-level access controls, or application-level configurations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "summary; Why it matters",
+      "type": "applicability",
+      "claim": "Table selection and signal settings do not override column-level access controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
+      "quote": "They don't override or replace Dataverse security roles, table-, column-, or record-level access controls, or application-level configurations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; Why it matters",
+      "type": "applicability",
+      "claim": "Table selection and signal settings do not override record-level access controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
+      "quote": "They don't override or replace Dataverse security roles, table-, column-, or record-level access controls, or application-level configurations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Enabling Dataverse intelligence automatically provisions semantic models for supported Copilot experiences.",
+      "claim": "The platform automatically provisions models for supported Copilot experiences once Dataverse intelligence is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
       "quote": "Once Dataverse intelligence is enabled, the semantic model is provisioned automatically.",
@@ -92,21 +125,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What it is: Three building blocks",
-      "type": "behaviour",
-      "claim": "The model combines data scope with semantic indexing, system-inferred signals and a glossary.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
-      "quote": "The semantic model combines three building blocks to give agents a complete picture of your Dataverse data: data scope with semantic indexing, system-inferred signals, and a human-curated glossary.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
+      "n": 10,
       "where": "What it is: Data scope",
       "type": "behaviour",
-      "claim": "Data scope defines the Dataverse tables covered by a model.",
+      "claim": "The data scope is the set of Dataverse tables covered by a model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
       "quote": "The data scope defines the set of Dataverse tables covered by the semantic model.",
@@ -114,10 +136,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "What it is: Data scope",
       "type": "behaviour",
-      "claim": "Semantic indexing is applied over the tables within the model's scope.",
+      "claim": "Semantic indexing is applied over the model's tables.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
       "quote": "Semantic indexing is applied over those tables, forming the foundation for agent reasoning within a particular scenario.",
@@ -125,54 +147,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What it is: System-inferred signals",
-      "type": "behaviour",
-      "claim": "Table relationships are a system-inferred signal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
-      "quote": "Table relationships | How records across tables are associated, such as one-to-many and many-to-many relationships.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What it is: System-inferred signals",
-      "type": "behaviour",
-      "claim": "View signals include public views with join conditions and sub-grid views.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
-      "quote": "Views | Public views with join conditions and sub-grid views that define which records and columns are relevant for a scenario.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
       "where": "What it is: System-inferred signals",
       "type": "behaviour",
-      "claim": "Form summaries are a system-inferred signal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
-      "quote": "Forms summaries | Context summarized from forms and form fields.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What it is: System-inferred signals",
-      "type": "behaviour",
-      "claim": "Table summaries are a system-inferred signal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
-      "quote": "Table summaries | Context generated from table descriptions, column headers, and column descriptions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What it is: System-inferred signals",
-      "type": "behaviour",
-      "claim": "Sample data rows are an optional source of model signals.",
+      "claim": "Table relationships are automatically extracted signals.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
       "quote": "The semantic model automatically extracts signals from metadata that already exists in your Dataverse environment: table and column descriptions, table relationships, views, forms, and optionally sample data rows.",
@@ -180,10 +158,65 @@
       "fix": null
     },
     {
+      "n": 13,
+      "where": "What it is: System-inferred signals",
+      "type": "behaviour",
+      "claim": "Public views with join conditions contribute view signals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
+      "quote": "Public views with join conditions and sub-grid views that define which records and columns are relevant for a scenario.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is: System-inferred signals",
+      "type": "behaviour",
+      "claim": "Sub-grid views contribute view signals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
+      "quote": "Public views with join conditions and sub-grid views that define which records and columns are relevant for a scenario.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 15,
+      "where": "What it is: System-inferred signals",
+      "type": "behaviour",
+      "claim": "Form summaries are a signal type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
+      "quote": "Forms summaries | Context summarized from forms and form fields.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is: System-inferred signals",
+      "type": "behaviour",
+      "claim": "Table summaries are a signal type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
+      "quote": "Table summaries | Context generated from table descriptions, column headers, and column descriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What it is: System-inferred signals",
+      "type": "behaviour",
+      "claim": "Sample data rows are an optional signal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
+      "quote": "The semantic model automatically extracts signals from metadata that already exists in your Dataverse environment: table and column descriptions, table relationships, views, forms, and optionally sample data rows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "What it is: Glossary",
       "type": "behaviour",
-      "claim": "The glossary holds terms, acronyms and definitions that system signals cannot infer.",
+      "claim": "The glossary supplies terms, acronyms and definitions that system signals cannot infer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
       "quote": "The glossary allows makers to add domain-specific terms, acronyms, synonyms, and definitions that system signals can't infer.",
@@ -191,10 +224,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 19,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "The semantic model automatically regenerates every 12 hours.",
+      "claim": "The model automatically regenerates every 12 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
       "quote": "The semantic model regenerates automatically every 12 hours to reflect schema changes.",
@@ -202,10 +235,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 20,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Initial model generation can take up to two hours.",
+      "claim": "Initial generation can take up to two hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
       "quote": "Initial generation can take up to two hours, and incremental changes typically take up to 30 minutes.",
@@ -213,7 +246,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 21,
       "where": "What it is",
       "type": "behaviour",
       "claim": "Dataverse intelligence is now part of Business Applications in Work IQ.",
@@ -224,54 +257,54 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What it is",
-      "type": "applicability",
-      "claim": "Copilot in Power Apps consumes the semantic model when configured over Dataverse data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
-      "quote": "The semantic model is automatically provisioned and consumed by the following Copilot and agent experiences when they are set up over Dataverse data:\n\n- Copilot in Power Apps",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What it is",
-      "type": "applicability",
-      "claim": "Microsoft Copilot with Dataverse consumes the semantic model.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-faq",
-      "quote": "The semantic model is automatically consumed by the following experiences:\n\n- Copilot in Power Apps\n- Microsoft Copilot with Dataverse",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What it is",
-      "type": "applicability",
-      "claim": "Sales Agent in Microsoft 365 consumes the semantic model.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
-      "quote": "Sales Agent in Microsoft 365 — Uses Dataverse data to power sales scenarios.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 22,
       "where": "What it is",
       "type": "applicability",
-      "claim": "Copilot Studio agents using Dataverse tables as knowledge consume the semantic model.",
+      "claim": "Copilot in Power Apps consumes the model when set up over Dataverse data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
-      "quote": "Microsoft Copilot Studio agents over Dataverse data — Agents built in Copilot Studio that use Dataverse tables as a knowledge source.",
+      "quote": "The semantic model is automatically provisioned and consumed by the following Copilot and agent experiences when they are set up over Dataverse data: ... Copilot in Power Apps",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
       "where": "What it is",
+      "type": "applicability",
+      "claim": "Microsoft Copilot with Dataverse consumes the model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
+      "quote": "Microsoft Copilot with Dataverse ... Connects Microsoft Copilot to your Dataverse data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What it is",
+      "type": "applicability",
+      "claim": "Sales Agent in Microsoft 365 consumes the model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-faq",
+      "quote": "The semantic model is automatically consumed by the following experiences: ... Sales Agent in Microsoft 365",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What it is",
+      "type": "applicability",
+      "claim": "Copilot Studio agents over Dataverse data consume the model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
+      "quote": "Microsoft Copilot Studio agents over Dataverse data ... Agents built in Copilot Studio that use Dataverse tables as a knowledge source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "A provisioned model's name reflects its provisioning source.",
+      "claim": "A model's name reflects the source that provisioned it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
       "quote": "Semantic models are named based on the source that provisioned them.",
@@ -279,21 +312,43 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 27,
       "where": "What it is; Risks and limits: Shared models change together",
       "type": "behaviour",
-      "claim": "Changes to a shared model affect all associated experiences, including Sales Agent and Dynamics 365 Sales on SalesSpecificQnA.",
+      "claim": "Signal changes affect every app or agent sharing the selected model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-      "quote": "If multiple apps or agents share the same semantic model (for example, Sales Agent and Copilot in Dynamics 365 Sales both use SalesSpecificQnA), changes to that model apply to all experiences associated with it.",
+      "quote": "If multiple apps or agents share the same semantic model ... changes to that model apply to all experiences associated with it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 28,
+      "where": "What it is; Risks and limits: Shared models change together",
+      "type": "behaviour",
+      "claim": "Table changes affect every app or agent sharing the selected model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
+      "quote": "If multiple apps or agents share the same semantic model ... changes to that model apply to all experiences associated with it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What it is; Risks and limits: Shared models change together",
+      "type": "behaviour",
+      "claim": "Glossary changes affect every app or agent sharing the selected model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/manage-semantic-model-glossary",
+      "quote": "Glossary changes apply only to the selected semantic model. If several apps or agents share it, those experiences use the same glossary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "What it is: Custom models",
       "type": "behaviour",
-      "claim": "A custom semantic model can be created for a specific purpose.",
+      "claim": "A custom model can be created for a specific purpose.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
       "quote": "You can also create a custom model for a specific purpose.",
@@ -301,76 +356,98 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 31,
       "where": "What it is: Custom models; controls[1].note",
       "type": "availability",
-      "claim": "Custom semantic model creation is in preview.",
+      "claim": "Custom model creation is in preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-      "quote": "Create a custom semantic model (preview)\n\n[This article is prerelease documentation and is subject to change.]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What it is: Custom models",
-      "type": "behaviour",
-      "claim": "Custom models are currently usable through direct API and action calls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-      "quote": "You can currently use custom models through direct API and action calls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What it is: Custom models",
-      "type": "behaviour",
-      "claim": "Creating a custom model does not automatically connect it to an app or agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-      "quote": "Creating one doesn't automatically connect it to an app or agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What it is: The other meaning",
-      "type": "behaviour",
-      "claim": "A Power BI semantic model in Fabric describes an analytical domain with metrics and business-friendly terminology.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/data-warehouse/semantic-models",
-      "quote": "In Microsoft Fabric, Power BI semantic models are a logical description of an analytical domain, with metrics, business friendly terminology, and representation, to enable deeper analysis.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What it is: The other meaning",
-      "type": "behaviour",
-      "claim": "Power BI semantic models are separate analytical objects managed in Fabric and Power BI.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/fabric/data-warehouse/semantic-models",
-      "quote": "Semantic models are independent items in Fabric and can be managed via REST APIs to enumerate semantic models in a workspace, check for dependencies (reports/dashboards) and model content, and delete unused ones.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Incorrect or misleading context in model signals can negatively affect agent answers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-      "quote": "Views and relationships within a table can be individually disabled when they contain outdated, incorrect, or misleading data that negatively affects agent responses.",
+      "quote": "Create a custom semantic model (preview) ... This is a preview feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
+      "where": "What it is: Custom models",
+      "type": "behaviour",
+      "claim": "Custom models are usable through direct API calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
+      "quote": "Custom models are currently usable through direct API and action calls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What it is: Custom models",
+      "type": "behaviour",
+      "claim": "Custom models are usable through direct action calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
+      "quote": "Custom models are currently usable through direct API and action calls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What it is: Custom models",
+      "type": "behaviour",
+      "claim": "Creating a custom model does not automatically connect it to an app or agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
+      "quote": "creation doesn't automatically associate a model with an app or agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What it is: The other meaning",
+      "type": "behaviour",
+      "claim": "Power BI semantic models in Fabric logically describe an analytical domain.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/data-warehouse/semantic-models",
+      "quote": "In Microsoft Fabric, Power BI semantic models are a logical description of an analytical domain",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What it is: The other meaning",
+      "type": "behaviour",
+      "claim": "Fabric's Power BI semantic models include metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/data-warehouse/semantic-models",
+      "quote": "with metrics, business friendly terminology, and representation, to enable deeper analysis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What it is: The other meaning",
+      "type": "behaviour",
+      "claim": "Fabric's Power BI semantic models include business-friendly terminology.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/data-warehouse/semantic-models",
+      "quote": "with metrics, business friendly terminology, and representation, to enable deeper analysis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What it is: The other meaning",
+      "type": "behaviour",
+      "claim": "The Fabric and Power BI semantic model is a separate object managed in those products.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/fabric/data-warehouse/semantic-models",
+      "quote": "Semantic models are independent items in Fabric and can be managed via REST APIs to enumerate semantic models in a workspace",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Why it matters",
       "type": "default",
-      "claim": "Business Applications in Work IQ is on by default for new public production environments, subject to the stated exceptions.",
+      "claim": "Work IQ is on by default for new public production environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants.",
@@ -378,10 +455,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 40,
       "where": "Why it matters",
       "type": "default",
-      "claim": "Environments provisioned in the EU and EFTA geography are exceptions to default enablement.",
+      "claim": "EU and EFTA environments are exceptions to that default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "European Union (EU) and European Free Trade Association (EFTA) environments: This exception applies to environments provisioned in the EU and EFTA macro region geography.",
@@ -389,10 +466,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 41,
       "where": "Why it matters",
       "type": "default",
-      "claim": "Government-related environments are exceptions to default Work IQ enablement.",
+      "claim": "Government-related environments are exceptions to that default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "Government-related environments: This exception applies to environments provisioned by customers with current or previous government cloud deployments that are likely to depend on FedRAMP security controls.",
@@ -400,10 +477,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 42,
       "where": "Why it matters",
       "type": "default",
-      "claim": "Nonproduction environments are exceptions to default Work IQ enablement.",
+      "claim": "Nonproduction environments are exceptions to that default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "Nonproduction environments: This exception applies to trial, sandbox, and developer environments.",
@@ -411,32 +488,43 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Cost and licensing; Open questions: licence",
-      "type": "absence",
-      "claim": "Microsoft has not published a licence requirement specific to the Dataverse semantic model itself.",
+      "n": 43,
+      "where": "Why it matters; controls[5].governs",
+      "type": "applicability",
+      "claim": "Semantic modeling is a Work IQ capability.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Dataverse semantic model\" \"license\" \"price\"; read semantic-model-overview, configuration, FAQ, Work IQ costs, model-driven app prerequisites and Work IQ API licensing. These document consuming-experience entitlements, not a model-specific licence.",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
+      "quote": "When Work IQ is on, a new environment can use the following capabilities: ... Semantic modeling.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Cost and licensing; Open questions: price",
+      "n": 44,
+      "where": "Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not published a price specific to the semantic model, distinct from storage and consuming experiences.",
+      "claim": "Microsoft's semantic model articles do not publish a licence requirement specific to the model.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Dataverse semantic model\" \"license\" \"price\"; opened semantic model overview, configuration, FAQ, Work IQ understand-costs, Work IQ API overview and capacity-storage. Storage and consuming-experience charges are documented, not a separate model price.",
+      "quote": "Searched: Dataverse semantic model specific license price licensing. Read semantic model overview, configuration, FAQ, Ask model management, Work IQ costs and Work IQ API licensing; no model-specific licence stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 45,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "A price specific to the semantic model is not documented, apart from the separately described related charges.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dataverse semantic model specific license price licensing; Dataverse semantic model license pricing cost semantic modeling index storage audit events. Read model articles, Work IQ costs and Dataverse capacity storage; no separate model price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "Cost and licensing: Storage",
       "type": "cost",
-      "claim": "Semantic modeling is among the Work IQ features that use additional search-index storage.",
+      "claim": "Semantic modeling is among the Work IQ features that use extra search-index storage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "Some features use extra storage for search indexes. These features include semantic modeling and access to Power Apps and Dynamics 365 data through Microsoft 365 Copilot Chat.",
@@ -444,7 +532,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 47,
       "where": "Cost and licensing: Storage",
       "type": "cost",
       "claim": "All Dataverse indexes are reported at the Dataverse database capacity rate.",
@@ -455,10 +543,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 48,
       "where": "Cost and licensing: Storage",
       "type": "cost",
-      "claim": "Dataverse search storage appears as DataverseSearch in environment capacity reporting.",
+      "claim": "Search storage appears as DataverseSearch in environment capacity reporting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/capacity-storage",
       "quote": "Storage consumed by Dataverse search is reported at the environment level as a table called DataverseSearch.",
@@ -466,10 +554,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 49,
       "where": "Cost and licensing: Consumption",
       "type": "cost",
-      "claim": "Business Applications in Work IQ consumption is attributed to the experience used to access business context.",
+      "claim": "Work IQ billing follows the experience used to access business context.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/understand-costs",
       "quote": "For Business Applications in Work IQ, you track cost by the experiences people use rather than by a dedicated business applications category.",
@@ -477,10 +565,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 50,
       "where": "Cost and licensing: Consumption",
-      "type": "cost",
-      "claim": "Microsoft directs administrators to configure the spending policy for the consuming experience.",
+      "type": "behaviour",
+      "claim": "Microsoft advises configuring the spending policy for the consuming experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/understand-costs",
       "quote": "Configure the policy for the consuming experience rather than looking for a separate business applications spending policy.",
@@ -488,10 +576,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 51,
       "where": "Risks and limits: Not an access control",
       "type": "behaviour",
-      "claim": "Removing a table from a semantic model does not delete the Dataverse table.",
+      "claim": "Removing a table from a model does not delete the Dataverse table.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
       "quote": "Removing a table from the model doesn't delete the Dataverse table.",
@@ -499,54 +587,32 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risks and limits: Generated content is read-only",
-      "type": "behaviour",
-      "claim": "Generated summaries cannot be edited directly.",
+      "n": 52,
+      "where": "Risks and limits: Shared models change together",
+      "type": "applicability",
+      "claim": "Sales Agent and Copilot in Dynamics 365 Sales share SalesSpecificQnA.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-      "quote": "Generated summaries, views, and relationships are read-only.",
+      "quote": "Sales Agent and Copilot in Dynamics 365 Sales both use SalesSpecificQnA",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risks and limits: Generated content is read-only",
-      "type": "behaviour",
-      "claim": "Generated views cannot be edited directly.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-      "quote": "Generated summaries, views, and relationships are read-only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Risks and limits: Generated content is read-only",
-      "type": "behaviour",
-      "claim": "Generated relationships cannot be edited directly.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-      "quote": "Generated summaries, views, and relationships are read-only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Risks and limits: Changes are not instant; controls[4].note",
-      "type": "behaviour",
-      "claim": "Saving model configuration and regenerating the model are separate operations, and changes must be saved first.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/regenerate-semantic-model",
-      "quote": "Save pending signal, description, or table-source changes by selecting Save. Regenerate isn't a save command.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
+      "n": 53,
       "where": "Risks and limits: Changes are not instant",
       "type": "behaviour",
-      "claim": "Unsaved edits are not included in a regeneration request.",
+      "claim": "Saving configuration and regenerating the model are separate operations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
+      "quote": "Saving configuration and regenerating the model are separate operations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risks and limits: Changes are not instant; controls[4].note",
+      "type": "behaviour",
+      "claim": "Unsaved edits are not included in a regeneration request, so changes must be saved first.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/regenerate-semantic-model",
       "quote": "Save changes before selecting Regenerate. Unsaved edits aren't included in the request.",
@@ -554,10 +620,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 55,
       "where": "Risks and limits: Changes are not instant",
       "type": "behaviour",
-      "claim": "A regeneration-started confirmation does not mean generation has finished.",
+      "claim": "A message that regeneration started does not mean generation is complete.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/regenerate-semantic-model",
       "quote": "A message that regeneration started successfully confirms that the request was accepted, not that generation has completed.",
@@ -565,7 +631,7 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 56,
       "where": "Risks and limits: Changes are not instant; controls[4].note",
       "type": "behaviour",
       "claim": "Regeneration runs across all semantic models in the environment.",
@@ -576,10 +642,54 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 57,
+      "where": "Risks and limits: Generated content is read-only",
+      "type": "behaviour",
+      "claim": "Generated summaries cannot be edited directly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
+      "quote": "Generated summaries, views, and relationships are read-only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risks and limits: Generated content is read-only",
+      "type": "behaviour",
+      "claim": "Generated views cannot be edited directly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
+      "quote": "Generated summaries, views, and relationships are read-only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risks and limits: Generated content is read-only",
+      "type": "behaviour",
+      "claim": "Generated relationships cannot be edited directly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
+      "quote": "Generated summaries, views, and relationships are read-only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risks and limits: Generated content is read-only",
+      "type": "behaviour",
+      "claim": "Individual generated views and relationships can be switched off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
+      "quote": "Turn the relevant view or relationship On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
       "where": "Risks and limits: Sample data rows; controls[2].note",
       "type": "default",
-      "claim": "The Sample table rows signal is off by default.",
+      "claim": "Sample table rows is off by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
       "quote": "The Sample table rows signal is turned off by default.",
@@ -587,10 +697,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 62,
       "where": "Risks and limits: Sample data rows",
       "type": "behaviour",
-      "claim": "Enabling Sample table rows uses selected row values as context for agents.",
+      "claim": "When enabled, Sample table rows uses a selection of row values as context for agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
       "quote": "When available and enabled, it uses a selection of row values to give agents context about the table's content.",
@@ -598,10 +708,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 63,
       "where": "Risks and limits: Environment copy or move",
       "type": "behaviour",
-      "claim": "The overview says semantic models do not support environment copy or move operations.",
+      "claim": "The overview says semantic models do not currently support environment copy or move.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-overview",
       "quote": "The semantic model currently doesn't support environment copy or move operations.",
@@ -609,7 +719,7 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 64,
       "where": "Risks and limits: Environment copy or move",
       "type": "behaviour",
       "claim": "The overview advises restarting Dataverse Intelligence after an environment copy or move.",
@@ -620,7 +730,7 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 65,
       "where": "Risks and limits: Environment copy or move",
       "type": "behaviour",
       "claim": "The configuration article says semantic models are solution-aware.",
@@ -631,10 +741,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 66,
       "where": "Risks and limits: Environment copy or move",
       "type": "behaviour",
-      "claim": "Semantic model configuration can move between environments through solutions.",
+      "claim": "The configuration article says semantic model configuration can move between environments in solutions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
       "quote": "This capability allows you to move semantic model configuration between environments as part of your deployment process.",
@@ -642,21 +752,21 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 67,
       "where": "Risks and limits: Environment copy or move",
       "type": "behaviour",
-      "claim": "Models with Secondary_model in their name do not carry over during an environment copy or move.",
+      "claim": "Models whose names contain Secondary_model do not carry over when an environment is copied or moved.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-faq",
-      "quote": "Secondary_model is a naming convention that indicates the semantic model isn't ALM-compatible. If you see this term in a model name, the model doesn't carry over when you copy or move the environment.",
+      "quote": "If you see this term in a model name, the model doesn't carry over when you copy or move the environment.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 68,
       "where": "Risks and limits: Cloud availability",
       "type": "availability",
-      "claim": "Business Applications in Work IQ is unavailable in sovereign or government clouds, including DoD, GCC and GCC High.",
+      "claim": "Work IQ is not currently available in sovereign or government clouds, including DoD, GCC and GCC High.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "Business Applications in Work IQ isn't currently available in sovereign or government cloud environments, including Department of Defense (DoD), Government Community Cloud (GCC), and GCC High.",
@@ -664,32 +774,32 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[0].ui; Governance controls: first row",
+      "n": 69,
+      "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "Environment model inventory is at Power Apps > environment > More > Discover all > AI > Semantic models.",
+      "claim": "Models and associated apps or agents can be reviewed in Power Apps at environment > More > Discover all > AI > Semantic models.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-      "quote": "Sign in to Power Apps, and open the environment where Dataverse Intelligence is enabled.\nIn the left navigation pane, select More, and if not in the More list, select Discover all, and then select Semantic models under AI section.",
+      "quote": "In the left navigation pane, select More, and if not in the More list, select Discover all, and then select Semantic models under AI section.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[0].api; Governance controls: first row",
+      "n": 70,
+      "where": "controls[0].api",
       "type": "command",
       "claim": "GET [Organization URI]/api/iq/v1.0/semanticmodel lists models in the current environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/ask/manage-semantic-models",
-      "quote": "The List operation returns semantic models available in the current Dataverse environment.\n\nGET [Organization URI]/api/iq/v1.0/semanticmodel HTTP/1.1",
+      "quote": "The List operation returns semantic models available in the current Dataverse environment. ... GET [Organization URI]/api/iq/v1.0/semanticmodel HTTP/1.1",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[0].note; Governance controls: first row",
+      "n": 71,
+      "where": "controls[0].note",
       "type": "command",
-      "claim": "The include=botinfo query parameter identifies apps and agents using each model.",
+      "claim": "Adding include=botinfo identifies apps and agents using each model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/ask/manage-semantic-models",
       "quote": "Use the optional include=botinfo query parameter to identify app modules, bot components, and agents that use each semantic model.",
@@ -697,131 +807,142 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[1].ui; Governance controls: second row",
-      "type": "admin-path",
-      "claim": "A model table can be removed through Semantic models > model > Configure > Configure table sources > Included in model > table > Remove table.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-      "quote": "Open the model and select Configure.\nUnder Configure table sources, select All tables to find an available table, or Included in model to review the current selection.\nSearch for the table display name and select the table.\nSelect Add table or Remove table, as appropriate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "controls[1].api; controls[1].note; Governance controls: second row",
-      "type": "command",
-      "claim": "POST [Organization URI]/api/iq/v1.0/semanticmodel creates a custom model whose tables property selects Dataverse tables.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/ask/manage-semantic-models",
-      "quote": "POST [Organization URI]/api/iq/v1.0/semanticmodel HTTP/1.1\n\ntables | Array of String | Yes | One or more Dataverse table logical names to associate with the model.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[2].ui; Governance controls: third row",
-      "type": "admin-path",
-      "claim": "Model-wide signals can be toggled through Semantic models > model > Configure > Manage signals > signal > On or Off.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-      "quote": "Open the model and select Configure.\nUnder Manage signals, turn the relevant signal On or Off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[2].api; Governance controls: What they do not enforce",
-      "type": "absence",
-      "claim": "No API or PowerShell operation for the semantic-model signal toggles is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse semantic model signals regenerate API PowerShell dvtablesearch; \"Dataverse\" \"semantic model\" \"signals\" \"PATCH\". Opened manage-semantic-models, dvtablesearch and signal Web API references; none documents the semantic-model signal toggles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[2].note; Governance controls: third row",
-      "type": "behaviour",
-      "claim": "The Configure page also contains per-table signal toggles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-      "quote": "To keep a table in the model but exclude a signal type for that table, select the table, open Table signals, and turn the signal off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[2].note; Risks and limits: Generated content is read-only",
-      "type": "behaviour",
-      "claim": "Individual generated views and relationships can be switched on or off from Configure.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-      "quote": "Open the model, select Configure, and select an included table.\nOpen Views or Relationships to review the generated items.\nTurn the relevant view or relationship On or Off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[3].ui; Governance controls: fourth row",
-      "type": "admin-path",
-      "claim": "Glossary entries can be added through Power Apps > environment > More > Discover all > AI > Semantic models > model > Glossary > Add term.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/manage-semantic-model-glossary",
-      "quote": "Open the semantic models page and select the model you want to update.\nSelect Glossary.\n\nIn Glossary, select Add term.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[3].api; Governance controls: fourth row",
-      "type": "command",
-      "claim": "POST [organization URI]/api/data/v9.2/copilotglossaryterms creates a glossary term.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/copilotglossaryterm",
-      "quote": "Entity set path:\n    - [organization URI]/api/data/v9.2/copilotglossaryterms\n\nOperations supported:\n    - POSTGETPATCHDELETE",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[3].note; Governance controls: fourth row",
-      "type": "command",
-      "claim": "The copilotglossaryterm entity supports POST, GET, PATCH and DELETE.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/copilotglossaryterm",
-      "quote": "Operations supported:\n    - POSTGETPATCHDELETE",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "controls[3].note; Governance controls: fourth row",
-      "type": "command",
-      "claim": "The glossary request property term carries the term.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/copilotglossaryterm",
-      "quote": "term | Edm.String | Display name: Term",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 72,
-      "where": "controls[3].note; Governance controls: fourth row",
-      "type": "command",
-      "claim": "The glossary request property description carries the term's explanation.",
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "A table can be removed in Power Apps at environment > More > Discover all > AI > Semantic models > model > Configure > Configure table sources > Included in model > table > Remove table.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/copilotglossaryterm",
-      "quote": "description | Edm.String | Explanation of the term.",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
+      "quote": "Open the model and select Configure. ... Under Configure table sources, select All tables ... or Included in model ... select the table. ... Select Add table or Remove table, as appropriate.",
       "severity": null,
       "fix": null
     },
     {
       "n": 73,
-      "where": "controls[3].note; What to check: glossary",
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "POST [Organization URI]/api/iq/v1.0/semanticmodel creates a model with a chosen table scope, as qualified by the row's note.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/ask/manage-semantic-models",
+      "quote": "The create operation associates a unique name with one or more Dataverse tables. ... POST [Organization URI]/api/iq/v1.0/semanticmodel HTTP/1.1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The create request's tables property selects the model's Dataverse tables.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/ask/manage-semantic-models",
+      "quote": "tables | Array of String | Yes | One or more Dataverse table logical names to associate with the model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Model-wide signals are toggled in Power Apps at environment > More > Discover all > AI > Semantic models > model > Configure > Manage signals > signal > On or Off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
+      "quote": "Open the model and select Configure. ... Under Manage signals, turn the relevant signal On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[2].note",
       "type": "behaviour",
-      "claim": "System-defined glossary terms and definitions can be edited.",
+      "claim": "The Configure page also contains per-table signal controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-faq",
+      "quote": "In Configure, turn the signal on under Manage signals, then turn it on for the included table under Table signals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "The Configure page also contains controls for individual views and relationships.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
+      "quote": "Open the model, select Configure, and select an included table. ... Open Views or Relationships to review the generated items. ... Turn the relevant view or relationship On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[2].api; Governance controls: What they do not enforce",
+      "type": "absence",
+      "claim": "No Dataverse API or PowerShell cmdlet is documented for the signal settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dataverse semantic model signal configuration API PowerShell dvtablesearch settings; semantic model signals PATCH Dataverse. Read Ask model management, configuration, dvtablesearch Web API reference; searched Power Apps administration cmdlet index. No documented signal-setting operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "A glossary term is added in Power Apps at environment > More > Discover all > AI > Semantic models > model > Glossary > Add term.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/manage-semantic-model-glossary",
+      "quote": "Open the semantic models page and select the model you want to update. ... Select Glossary. ... In Glossary, select Add term.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "POST [organization URI]/api/data/v9.2/copilotglossaryterms creates a glossary term.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/copilotglossaryterm",
+      "quote": "Entity set path: [organization URI]/api/data/v9.2/copilotglossaryterms ... Operations supported: POSTGETPATCHDELETE",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[3].note",
+      "type": "command",
+      "claim": "The copilotglossaryterm entity supports GET.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/copilotglossaryterm",
+      "quote": "Operations supported: POSTGETPATCHDELETE",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[3].note",
+      "type": "command",
+      "claim": "The copilotglossaryterm entity supports PATCH.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/copilotglossaryterm",
+      "quote": "Operations supported: POSTGETPATCHDELETE",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "controls[3].note",
+      "type": "command",
+      "claim": "The copilotglossaryterm entity supports DELETE.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/copilotglossaryterm",
+      "quote": "Operations supported: POSTGETPATCHDELETE",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "System-defined glossary entries can be edited.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/manage-semantic-model-glossary",
       "quote": "You can edit them to better reflect your organization's terminology, but you can't delete them.",
@@ -829,131 +950,131 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "controls[3].note; Governance controls: fourth row",
+      "n": 85,
+      "where": "controls[3].note",
       "type": "behaviour",
       "claim": "System-defined glossary entries cannot be deleted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/manage-semantic-model-glossary",
-      "quote": "The Delete action is disabled for system-defined entries.",
+      "quote": "You can't delete system-defined glossary entries, but you can edit them to update the term or definition.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
-      "where": "controls[4].ui; Governance controls: fifth row",
+      "n": 86,
+      "where": "controls[3].note",
+      "type": "command",
+      "claim": "The glossary API uses term for the term.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/copilotglossaryterm",
+      "quote": "term | Edm.String | Display name: Term",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "controls[3].note",
+      "type": "command",
+      "claim": "The glossary API uses description for the term's explanation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/copilotglossaryterm",
+      "quote": "description | Edm.String | Explanation of the term.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "controls[4].ui",
       "type": "admin-path",
-      "claim": "Regeneration is available through Power Apps > environment > More > Discover all > AI > Semantic models > model > Regenerate.",
+      "claim": "Manual regeneration is available in Power Apps at environment > More > Discover all > AI > Semantic models > model > Regenerate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/regenerate-semantic-model",
-      "quote": "Open the model you want to review from the semantic models page in Power Apps.\n\nSelect Regenerate in the model's command bar.",
+      "quote": "Open the model you want to review from the semantic models page in Power Apps. ... Select Regenerate in the model's command bar.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
+      "n": 89,
       "where": "controls[4].api; Governance controls: What they do not enforce",
       "type": "absence",
-      "claim": "No API or PowerShell operation for semantic-model regeneration is documented.",
+      "claim": "No Dataverse API or PowerShell cmdlet is documented for requesting regeneration.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"semantic model\" \"regenerate\" \"Dataverse\" \"API\"; Dataverse semantic model signals regenerate API PowerShell dvtablesearch. Opened regenerate-semantic-model, manage-semantic-models and dvtablesearch reference; no regeneration API or cmdlet is documented.",
+      "quote": "Searched: Dataverse semantic model regenerate API PowerShell action; semantic model regenerate API Dataverse. Read regeneration, FAQ, Ask model management and dvtablesearch references; searched Power Apps administration cmdlet index. No regeneration operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
-      "where": "controls[5].ui; Governance controls: sixth row",
+      "n": 90,
+      "where": "controls[5].ui",
       "type": "admin-path",
-      "claim": "Environment Work IQ features are controlled at Power Platform admin center > Manage > environment > Settings > Product > Features > Work IQ.",
+      "claim": "The environment Work IQ switch is at Power Platform admin center > Manage > environment > Settings > Product > Features > Work IQ.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation",
-      "quote": "Sign in to the Power Platform admin center.\nSelect Manage, and select the environment.\nSelect Settings > Product > Features.\nLocate Work IQ.\nTurn on Work IQ if it's currently off.",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
+      "quote": "select Manage. ... Select the environment ... select Settings. ... Select Product > Features. ... Find Work IQ, and then turn the setting on or off.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
+      "n": 91,
       "where": "controls[5].api; Governance controls: What they do not enforce",
       "type": "absence",
-      "claim": "No documented automation equivalent for the environment Work IQ switch was found.",
+      "claim": "No API or PowerShell cmdlet is documented for the environment Work IQ switch.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Work IQ\" \"environment\" \"PowerShell\" \"setting\"; \"Work IQ\" \"Power Platform API\" \"PowerShell\" environment settings. Read participation, default-settings, PowerShell search excerpts and Environment Management Settings update reference; no Work IQ property is specified.",
+      "quote": "Searched: Work IQ environment enable disable Power Platform API PowerShell setting; Work IQ PATCH settings tenant environment. Read default settings and manage participation; searched Power Apps administration cmdlet index. No operation for this switch found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
-      "where": "controls[5].note; Governance controls: sixth row",
+      "n": 92,
+      "where": "controls[5].note",
       "type": "role",
-      "claim": "The environment Work IQ setting requires an environment administrator account.",
+      "claim": "The environment-level setting requires an environment administrator account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "Use the environment-level setting to manage business skills, semantic modeling, and access to Dataverse data through Microsoft 365 Copilot Chat, Research, and Agent Builder. You need an environment administrator account.",
+      "quote": "You need an environment administrator account.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
-      "where": "controls[6].ui; Governance controls: seventh row",
+      "n": 93,
+      "where": "controls[6].ui",
       "type": "admin-path",
-      "claim": "The tenant audience setting is at Microsoft 365 admin center > Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot.",
+      "claim": "Tenant access is managed at Microsoft 365 admin center > Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "In the left navigation pane, select Copilot > Settings.\nIn Copilot settings, select View all > Business Applications data in Work IQ available to Copilot.",
+      "quote": "select Copilot > Settings. ... In Copilot settings, select View all > Business Applications data in Work IQ available to Copilot.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 81,
+      "n": 94,
       "where": "controls[6].api; Governance controls: What they do not enforce",
       "type": "absence",
-      "claim": "No documented API or PowerShell equivalent for the tenant Business Applications audience switch was found.",
+      "claim": "No API or PowerShell cmdlet is documented for the tenant Work IQ participation switch.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Business Applications data\" \"Copilot\" \"Graph\" setting; \"Work IQ\" \"tenant\" \"Microsoft Graph\" \"settings\". Read default-settings and returned Graph/Work IQ excerpts; service-principal provisioning and MCP policy do not document this audience switch.",
+      "quote": "Searched: Business Applications data in Work IQ available to Copilot tenant setting Graph PowerShell; Work IQ PATCH settings tenant environment. Read default settings, Dataverse intelligence and participation documentation. No operation for this switch found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 82,
-      "where": "controls[6].note; Governance controls: seventh row",
+      "n": 95,
+      "where": "controls[6].note",
       "type": "behaviour",
-      "claim": "No users turns off tenant audience access for everyone.",
+      "claim": "Tenant access options are No users, All users and Specific groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "To turn off access for everyone, select No users.",
+      "quote": "To turn off access for everyone, select No users. ... To turn on access for everyone, select All users. ... To provide access to a limited audience, select Specific groups",
       "severity": null,
       "fix": null
     },
     {
-      "n": 83,
-      "where": "controls[6].note; Governance controls: seventh row",
-      "type": "behaviour",
-      "claim": "All users turns on tenant audience access for everyone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "To turn on access for everyone, select All users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "controls[6].note; Governance controls: seventh row",
-      "type": "behaviour",
-      "claim": "Specific groups restricts tenant audience availability to chosen groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "To provide access to a limited audience, select Specific groups, and then add or remove groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "controls[6].note; Governance controls: seventh row",
+      "n": 96,
+      "where": "controls[6].note",
       "type": "default",
-      "claim": "All users is the default tenant audience option.",
+      "claim": "All users is the default tenant access option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "To turn on access for everyone, select All users. This option is the default.",
@@ -961,76 +1082,65 @@
       "fix": null
     },
     {
-      "n": 86,
+      "n": 97,
       "where": "controls[6].note; Governance controls: Roles",
       "type": "role",
-      "claim": "The tenant setting requires a tenant administrator account.",
+      "claim": "Managing the tenant setting requires a tenant administrator account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "Use the tenant-level setting to manage whether Power Apps and Dynamics 365 data can be used in Microsoft 365 Copilot Chat across the tenant. You need a tenant administrator account.",
+      "quote": "You need a tenant administrator account.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 87,
+      "n": 98,
       "where": "controls[7].ui; Governance controls: App setting name",
       "type": "admin-path",
-      "claim": "The app option is at Power Apps > Apps > app > Edit > Settings > Features > Enable Microsoft 365 Copilot in model-driven apps in the default-settings article.",
+      "claim": "The app participation setting is at Power Apps > Apps > app > Edit > Settings > Features > Enable Microsoft 365 Copilot in model-driven apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "In the left navigation pane, select Apps.\nFind the app that you want to manage, and then select Edit.\nOn the app navigation bar, select Settings.\nSelect Features.\nSet Enable Microsoft 365 Copilot in model-driven apps to On or Off.",
+      "quote": "select Apps. ... Find the app ... select Edit. ... select Settings. ... Select Features. ... Set Enable Microsoft 365 Copilot in model-driven apps to On or Off.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 88,
-      "where": "controls[7].api; Governance controls: eighth row",
+      "n": 99,
+      "where": "controls[7].api",
       "type": "command",
-      "claim": "POST [Organization URI]/api/data/v9.2/SaveSettingValue creates or updates the app-level setting override.",
+      "claim": "POST [Organization URI]/api/data/v9.2/SaveSettingValue sets the app override using the properties named in the note.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
-      "quote": "SaveSettingValue Action\n\nCreates or updates app/organization level override.",
+      "quote": "Creates or updates app/organization level override. ... SettingName ... Setting definition unique name (Required). ... Value ... Overridden value that needs to be set (Required).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 89,
-      "where": "controls[7].note; Governance controls: eighth row",
+      "n": 100,
+      "where": "controls[7].note",
       "type": "role",
-      "claim": "A maker account is required to manage app-level participation.",
+      "claim": "The app-level participation setting requires a maker account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "Use the app-level setting to manage whether a model-driven app's tables, forms, and views are available in Microsoft 365 Copilot Chat, Research in Microsoft 365 Copilot, and Agent Builder. You need a maker account.",
+      "quote": "You need a maker account.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 90,
-      "where": "controls[7].note; Governance controls: eighth row",
+      "n": 101,
+      "where": "controls[7].note",
       "type": "behaviour",
-      "claim": "App setting changes must be saved.",
+      "claim": "The app must be saved and published after changing the setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "Set Enable Microsoft 365 Copilot in model-driven apps to On or Off.\nSelect Save.\nSelect Publish.",
+      "quote": "Select Save. ... Select Publish.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 91,
-      "where": "controls[7].note; Governance controls: eighth row",
-      "type": "behaviour",
-      "claim": "The app must be published after changing the app setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
-      "quote": "Select Save and then publish the app for the changes to take effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 92,
-      "where": "controls[7].note; Governance controls: eighth row",
+      "n": 102,
+      "where": "controls[7].note",
       "type": "command",
-      "claim": "The app participation setting's unique name for SettingName is m365copilotmodelappenabled.",
+      "claim": "SettingName m365copilotmodelappenabled identifies the app participation setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq",
       "quote": "For the model-driven app, the Enable M365 Copilot in model-driven apps setting (m365copilotmodelappenabled) must be set to Default or On.",
@@ -1038,54 +1148,43 @@
       "fix": null
     },
     {
-      "n": 93,
-      "where": "controls[7].note; Governance controls: eighth row",
+      "n": 103,
+      "where": "controls[7].note",
       "type": "command",
-      "claim": "SaveSettingValue's Value parameter supplies the override value.",
+      "claim": "Value supplies the SaveSettingValue override.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
-      "quote": "Value | Edm.String | False | False | Overridden value that needs to be set (Required).",
+      "quote": "Value | Edm.String ... Overridden value that needs to be set (Required).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 94,
-      "where": "controls[7].note; Governance controls: eighth row",
+      "n": 104,
+      "where": "controls[7].note",
       "type": "command",
-      "claim": "SaveSettingValue's AppUniqueName parameter targets a model-driven app.",
+      "claim": "AppUniqueName targets the model-driven app for SaveSettingValue.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
-      "quote": "AppUniqueName | Edm.String | True | False | Model-driven app unique name (Optional).",
+      "quote": "AppUniqueName | Edm.String ... Model-driven app unique name (Optional).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 95,
+      "n": 105,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "System Administrator is one qualifying role for managing a semantic model.",
+      "claim": "Managing a semantic model requires System Administrator or the combination of Dataverse Search, Semantic Model and Environment Maker.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-      "quote": "You need either of the following security roles to manage the semantic model:\n- System Administrator -or-\n- Dataverse Search, Semantic Model and Environment Maker.",
+      "quote": "You need either of the following security roles to manage the semantic model: ... System Administrator -or- ... Dataverse Search, Semantic Model and Environment Maker.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 96,
+      "n": 106,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "The documented alternative role combination is Dataverse Search, Semantic Model and Environment Maker.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-      "quote": "You need either of the following security roles to manage the semantic model:\n- System Administrator -or-\n- Dataverse Search, Semantic Model and Environment Maker.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 97,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "Power Platform administrators manage environment Work IQ settings.",
+      "claim": "Power Platform administrators manage the environment Work IQ setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation",
       "quote": "Power Platform Administrator role to manage settings and assign other roles.",
@@ -1093,21 +1192,21 @@
       "fix": null
     },
     {
-      "n": 98,
+      "n": 107,
       "where": "Governance controls: How the controls interact",
       "type": "behaviour",
-      "claim": "Work IQ participation controls cascade through tenant, environment and app levels.",
+      "claim": "Work IQ participation settings cascade through tenant, environment and app levels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "You manage Business Applications in Work IQ through a cascading set of settings at three levels:",
+      "quote": "You manage Business Applications in Work IQ through a cascading set of settings at three levels: ... Microsoft 365 admin center (tenant level) ... Power Platform admin center (environment level) ... Power Apps maker portal (app level)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 99,
+      "n": 108,
       "where": "Governance controls: How the controls interact",
-      "type": "applicability",
-      "claim": "Turning off the tenant setting prevents sharing between Microsoft 365 Copilot Chat and Dataverse even when an app is configured to share.",
+      "type": "behaviour",
+      "claim": "Turning the tenant setting off stops Chat-Dataverse data sharing even if an app is configured to share.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "If you turn off this setting, data isn't shared between Microsoft 365 Copilot Chat and Dataverse, even if an app is configured to share data.",
@@ -1115,10 +1214,10 @@
       "fix": null
     },
     {
-      "n": 100,
+      "n": 109,
       "where": "Governance controls: How the controls interact",
       "type": "applicability",
-      "claim": "Turning off environment Work IQ makes semantic modeling unavailable in that environment.",
+      "claim": "Turning the environment Work IQ setting off makes semantic modeling unavailable in that environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
       "quote": "The Work IQ setting turns on business skills, semantic modeling, and access to Dataverse data through Microsoft 365 Copilot Chat, Research, and Agent Builder. If you turn off this setting, these features aren't available in the environment.",
@@ -1126,21 +1225,10 @@
       "fix": null
     },
     {
-      "n": 101,
-      "where": "controls[7].governs; Governance controls: eighth row",
-      "type": "applicability",
-      "claim": "The app-level setting controls app participation in Copilot Chat data sharing and semantic modeling.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "The app-level setting determines which apps share data bidirectionally between Microsoft 365 Copilot Chat and Dataverse and use semantic modeling.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 102,
+      "n": 110,
       "where": "Governance controls: How the controls interact",
       "type": "behaviour",
-      "claim": "Model-wide signal settings take precedence over per-table signal settings.",
+      "claim": "A model-wide signal setting takes precedence over per-table settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-faq",
       "quote": "A model-wide signal setting takes precedence over per-table settings.",
@@ -1148,43 +1236,43 @@
       "fix": null
     },
     {
-      "n": 103,
+      "n": 111,
       "where": "Governance controls: How the controls interact",
       "type": "behaviour",
-      "claim": "The corresponding signal must be enabled at model and table levels to manage individual views or relationships.",
+      "claim": "Managing individual views or relationships requires the signal enabled at model and table levels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-faq",
-      "quote": "To manage individual views or relationships, the corresponding signal must be enabled at both levels.",
+      "quote": "In Configure, turn the signal on under Manage signals, then turn it on for the included table under Table signals. To manage individual views or relationships, the corresponding signal must be enabled at both levels.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 104,
+      "n": 112,
       "where": "Governance controls: New experience",
       "type": "availability",
-      "claim": "Configure-based routes require the new semantic model experience.",
+      "claim": "The Configure interface requires the new semantic model experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-faq",
-      "quote": "These controls belong to the new semantic model experience.",
+      "quote": "Why don't I see Create model or Configure? ... These controls belong to the new semantic model experience.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 105,
-      "where": "Governance controls: New experience",
+      "n": 113,
+      "where": "Governance controls: New experience; Open questions",
       "type": "availability",
-      "claim": "New-experience availability depends on the environment and its Dataverse and installed solution versions.",
+      "claim": "Availability of the new experience depends on the environment and its Dataverse and installed solution versions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-faq",
-      "quote": "The experience also depends on the environment's Dataverse and installed solution versions and whether it's enabled for that environment.",
+      "quote": "The experience also depends on the environment's Dataverse and installed solution versions and whether it's enabled for that environment. Turning on Dataverse intelligence alone doesn't establish that the new experience is available.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 106,
+      "n": 114,
       "where": "Governance controls: App setting name",
       "type": "admin-path",
-      "claim": "The model-driven app setup article labels the option Microsoft Copilot in model-driven apps.",
+      "claim": "The app setup article labels the option Microsoft Copilot in model-driven apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot",
       "quote": "To enable Microsoft Copilot, set Microsoft Copilot in model-driven apps to On. To disable it, set the option to Off.",
@@ -1192,10 +1280,10 @@
       "fix": null
     },
     {
-      "n": 107,
+      "n": 115,
       "where": "Governance controls: What they do not enforce",
       "type": "applicability",
-      "claim": "Work IQ participation settings do not prevent agentic access to environment data.",
+      "claim": "Participation settings do not prevent agentic access to environment data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation",
       "quote": "These participation settings don't prevent agentic access to environment data.",
@@ -1203,48 +1291,37 @@
       "fix": null
     },
     {
-      "n": 108,
+      "n": 116,
       "where": "Governance controls: What they do not enforce",
       "type": "applicability",
-      "claim": "Microsoft directs administrators to App Access controls to manage agentic environment-data access.",
+      "claim": "Microsoft directs administrators to use App Access controls to manage agentic access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation",
-      "quote": "These participation settings don't prevent agentic access to environment data. Use App Access controls to manage that access.",
+      "quote": "Use App Access controls to manage that access.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 109,
-      "where": "Open questions: audit events",
+      "n": 117,
+      "where": "Open questions: Audit events",
       "type": "absence",
-      "claim": "The semantic-model articles list no audit events for changes to model tables, signals or glossary.",
+      "claim": "The semantic model articles list no audit events for changes to tables, signals or glossary.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Dataverse\" \"semantic model\" \"audit\"; Dataverse semantic model license pricing semantic modeling cost audit events. Read model overview, configuration, FAQ, glossary, regeneration and API management; none lists these audit events.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 110,
-      "where": "Open questions: new experience",
-      "type": "absence",
-      "claim": "The documentation does not enumerate which environments receive the new experience beyond its version and enablement qualifications.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Dataverse\" \"new semantic model experience\" availability environments. Read semantic-model-overview, fine-tune-semantic-model-signals and semantic-model-faq; they give Dataverse/solution requirements and environment enablement qualifications, not an environment rollout list.",
+      "quote": "Searched: Dataverse semantic model tables signals glossary audit events. Read semantic model overview, configuration, FAQ, glossary, regeneration and Ask model management. None lists audit events for these changes.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-24T07:01:07.047Z",
+    "at": "2027-01-01T14:25:01.387Z",
     "summary": {
       "links": 18,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 8,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 5,
       "apiCalls": 4,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 4,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1255,13 +1332,13 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/data-platform/semantic-model-faq",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/data-platform/regenerate-semantic-model",
@@ -1275,13 +1352,13 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/ask/manage-semantic-models",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/copilotglossaryterm",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intelligence",
@@ -1305,18 +1382,18 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/capacity-storage",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/fabric/data-warehouse/semantic-models",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq",
@@ -1325,8 +1402,8 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/model-driven-apps/clientapi/get-update-setting-value-using-code",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/use-web-api-actions",
@@ -1345,29 +1422,33 @@
         "side": "ui",
         "governs": "Which semantic models exist in an environment and which apps and agents use them",
         "docs": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "More",
           "Discover all",
           "Semantic models"
         ],
-        "missing": []
+        "missing": [
+          "More",
+          "Discover all",
+          "Semantic models"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which semantic models exist in an environment and which apps and agents use them",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/ask/manage-semantic-models",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/semanticmodel",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which Dataverse tables a model covers",
         "docs": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "More",
           "Discover all",
@@ -1378,23 +1459,32 @@
           "Included in model",
           "Remove table"
         ],
-        "missing": []
+        "missing": [
+          "More",
+          "Discover all",
+          "Semantic models",
+          "model",
+          "Configure",
+          "Configure table sources",
+          "Included in model",
+          "Remove table"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which Dataverse tables a model covers",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/ask/manage-semantic-models",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/semanticmodel",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which signal types, views and relationships feed a model",
         "docs": "https://learn.microsoft.com/power-apps/maker/data-platform/fine-tune-semantic-model-signals",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "More",
           "Discover all",
@@ -1405,7 +1495,16 @@
           "signal",
           "On or Off"
         ],
-        "missing": []
+        "missing": [
+          "More",
+          "Discover all",
+          "Semantic models",
+          "model",
+          "Configure",
+          "Manage signals",
+          "signal",
+          "On or Off"
+        ]
       },
       {
         "index": 3,
@@ -1430,7 +1529,7 @@
         "side": "api",
         "governs": "Glossary terms and definitions agents use",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/copilotglossaryterm",
-        "reachable": true,
+        "reachable": false,
         "token": "POST [organization",
         "found": false
       },
@@ -1501,7 +1600,7 @@
         "side": "api",
         "governs": "Whether a model-driven app takes part in Microsoft 365 Copilot Chat and semantic modeling",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue",
-        "reachable": true,
+        "reachable": false,
         "token": "POST [Organization",
         "found": false
       }
@@ -1547,6 +1646,12 @@
     },
     {
       "date": "2026-12-13",
+      "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-24",
       "status": "verified",
       "version": 3,
       "model": "gpt-6.1-sol"

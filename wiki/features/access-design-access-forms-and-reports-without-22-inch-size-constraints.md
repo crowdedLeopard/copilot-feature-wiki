@@ -88,15 +88,17 @@ changes:
     note: "Corrected: removed the unsupported claims that Access databases are often shared across channels and that the change leaves data access and database permissions unchanged; the page now reports only what Microsoft describes."
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 42 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 44 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 40
+  claims: 44
+  confirmed: 42
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -187,9 +189,9 @@ cost: Low. It ships as a feature update to the Access desktop app in Microsoft 3
 impact: Low. Only Access database designers who choose to build wider forms or reports, and the people who use those databases, will notice.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: Microsoft describes no change to data access or database permissions. | Found: Searched: Access "22-inch" forms reports existing forms permissions data access automatic; "Access" "22-inch" "permissions". The roadmap and preview release note describe layouts and monitors, not an assurance that access or permissions remain unchanged. | Fix: Replace 'Microsoft describes a wider design surface and no change to data access or database permissions' with 'Microsoft describes a wider design surface; the release note does not discuss data access or database permissions'.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on its own as part of this change. | Found: Searched: "Access" "22-inch" "automatic"; Access "22-inch" forms reports existing forms permissions data access automatic. Read the roadmap, preview release note and Report.Width; none states this blanket assurance about automation. | Fix: Replace 'No change: nothing acts on its own; a designer chooses to widen a form or report' with 'The release note does not describe automated actions; a designer can choose to widen a form or report'.
+- [unsupported, major] Why it matters: first paragraph / behaviour: Microsoft describes no change to data access or database permissions. | Found: Searched: Access forms reports 22 inch limit removal permissions automated existing layouts; Access "22-inch" "permissions" "automatic" existing forms data. Read roadmap, preview release note and Report.Width; they do not assure unchanged data access or permissions. | Fix: Replace 'Microsoft describes a wider design surface and no change to data access or database permissions' with 'Microsoft describes a wider design surface; the release note does not discuss data access or database permissions'.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on its own as part of this change. | Found: Searched: Access forms reports 22 inch limit removal permissions automated existing layouts; Access "22-inch" "permissions" "automatic" existing forms data. Read roadmap, preview release note and Report.Width; none states this blanket assurance about automation. | Fix: Replace 'No change: nothing acts on its own; a designer chooses to widen a form or report' with 'The release note does not describe automated actions; a designer can choose to widen a form or report'.
 -->
