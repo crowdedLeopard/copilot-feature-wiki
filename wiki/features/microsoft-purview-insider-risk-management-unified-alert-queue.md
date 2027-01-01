@@ -126,15 +126,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 100
+  claims: 106
+  confirmed: 106
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -229,9 +231,9 @@ cost: Variable. No separate charge for the queue is published, but the Triage Ag
 impact: Medium. Insider Risk Management analysts and investigators get a new alerts page and lose Alert Spotlight and the dashboard toggle; admins decide who sees agent output.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope; Governance guidance: At rollout / admin-path: The unified experience is on the Alerts tab in the left navigation of the Insider Risk Management solution. | Found: To access the unified alert experience, select the **Alerts** tab in the left navigation of the Insider Risk Management solution. | Fix: Keep 'Alerts', as the activities page gives it. Add: 'The user-details page still calls this Alerts (preview), unlike the activities page.' Cite https://learn.microsoft.com/purview/insider-risk-management-users#view-user-details, which says 'select an alert on the Alerts (preview) tab'. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
-- [supported, minor] What's changing; Risk assessment: Change & support; rationale: impact / behaviour: The unified experience removes the toggle between classic and Triage Agent alert dashboards. | Found: The ability to toggle between the Triage Agent and classic alert dashboards is no longer available. Both alert types appear in a single unified view. | Fix: Add: 'The agent setup page still describes a Standard/Triage Agent dashboard toggle, unlike the activities page and MC1430536.' The conflicting text is under Alerts page overview at https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started: 'a new toggle that lets you choose between the Standard view of the alerts page and a Triage Agent view of the alerts page'. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
+- [supported, minor] What's changing; Scope; Governance guidance: At rollout / admin-path: The unified experience is reached through Alerts in the left navigation of the Insider Risk Management solution in Purview. | Found: To access the unified alert experience, select the **Alerts** tab in the left navigation of the Insider Risk Management solution. | Fix: Keep the Alerts label. Add: 'The user-details documentation still describes the unified experience as preview and calls this tab Alerts (preview), unlike the activities page.' Cite https://learn.microsoft.com/purview/insider-risk-management-users#view-user-details, which says 'select an alert on the Alerts (preview) tab'. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
+- [supported, minor] What's changing; Risk assessment: Change & support; rationale: impact / behaviour: The unified experience removes the toggle between the classic and Triage Agent dashboards. | Found: The ability to toggle between the Triage Agent and classic alert dashboards is no longer available. Both alert types appear in a single unified view. | Fix: Add: 'The agent setup documentation still describes a Standard/Triage Agent dashboard toggle, unlike the activities page and MC1430536.' Cite https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started, whose Alerts page overview says 'a new toggle that lets you choose between the Standard view of the alerts page and a Triage Agent view of the alerts page'. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
 -->

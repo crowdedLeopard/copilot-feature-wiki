@@ -125,15 +125,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -235,10 +237,10 @@ cost: Low. Microsoft's Purview service description lists manual sensitivity labe
 impact: Medium. People who create or administer Engage communities get a label choice that sets privacy, and members see the label in the community banner.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] controls[2].ui; Governance controls table / admin-path: Publish labels through Microsoft Purview portal > Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish. | Found: On the Label policies page, select Publish label to start the Create policy configuration. ... On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link. | Fix: Complete the path as 'Solutions > Information Protection > Publishing policies > Label policies > Publish label > Choose sensitivity labels to publish > Choose sensitivity labels to publish', identifying the final repeated label as the link on that page. The current path stops on the correct page. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
-- [supported, minor] controls[4].ui; Governance controls table / admin-path: The guest-access label path ends at Privacy and external user access settings in the Groups & sites wizard. | Found: If you selected Privacy and external user access settings, now configure the following settings: ... External user access: Control whether the owner can add guests to the container | Fix: Complete the path as 'Solutions > Information Protection > Sensitivity labels > + Create > Label > Define the scope for this label > Groups & sites > Define protection settings for groups and sites > Privacy and external user access settings > External user access'. The current path stops on the correct configuration page. | Source: https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites
-- [supported, minor] controls[3].note; Governance controls table / date: Changes to a label already applied to containers take at least 24 hours to replicate. | Found: If you do, remember to wait at least 24 hours for the changes to replicate to all containers that have the label applied. | Fix: After the replication guidance, add: 'The Entra group-labelling page differs: it says published group-setting changes are not automatically applied to labelled groups and recommends manually applying updates with its linked PowerShell script.' Cite https://learn.microsoft.com/entra/identity/users/groups-assign-sensitivity-labels#group-setting-changes-to-published-labels-arent-updated-on-the-groups. | Source: https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites
+- [supported, minor] controls[3].note; Governance controls table / date: Purview says to allow at least 24 hours for changes to a label already applied to containers to replicate. | Found: If you do, remember to wait at least 24 hours for the changes to replicate to all containers that have the label applied. | Fix: After the replication guidance, add: 'The Entra group-labelling documentation differs: changes to group settings for a published label are not automatically applied to labelled groups; it recommends manually applying updates with its linked PowerShell script.' Cite https://learn.microsoft.com/entra/identity/users/groups-assign-sensitivity-labels#group-setting-changes-to-published-labels-arent-updated-on-the-groups. | Source: https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites
+- [supported, minor] controls[4].ui; Governance controls table / admin-path: The modern label route for guest access ends at Privacy and external user access settings in the Groups & sites configuration. | Found: If you selected Privacy and external user access settings, now configure the following settings: ... External user access: Control whether the owner can add guests to the container | Fix: Complete the path as 'Solutions > Information Protection > Sensitivity labels > + Create > Label > Define the scope for this label > Groups & sites > Define protection settings for groups and sites > Privacy and external user access settings > External user access'. The current path stops on the correct configuration page. | Source: https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites
 -->

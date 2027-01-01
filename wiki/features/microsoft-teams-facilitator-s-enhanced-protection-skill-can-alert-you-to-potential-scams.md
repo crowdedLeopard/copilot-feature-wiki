@@ -73,10 +73,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -188,8 +190,8 @@ cost: Low. The only cost the sources show is admin time and user communication; 
 impact: Medium. Users in Facilitator meetings with outside participants may see a warning if a suspected attempt is detected, with options to end the meeting or temporarily restrict information sharing.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits the verified rollout facts on December 24, 2026. | Found: action: "prepare"; risk: "medium"; "the Protection skill is invoked automatically"; "General Availability (Worldwide) beginning in late January 2027"; "Decide, with your security owner, whether to allow or block Facilitator" | Fix: Set action to "act-now": on December 24, 2026 the notice's late-January rollout is within about 60 days, the skill arrives automatically in eligible meetings, risk is medium, and the briefing asks administrators to make a pre-rollout decision.
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits the verified rollout facts on January 1, 2027. | Found: action: "prepare"; risk: "medium"; "the Protection skill is invoked automatically"; "beginning in late January 2027"; "Decide, with your security owner, whether to allow or block Facilitator" | Fix: Set action to "act-now": on January 1, 2027 the notice's late-January rollout is within about 60 days, the skill arrives automatically in eligible meetings, risk is medium, and the briefing asks administrators to make a pre-rollout decision.
 -->

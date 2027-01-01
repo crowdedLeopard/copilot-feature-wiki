@@ -83,16 +83,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
-  unconfirmed: 0
+  claims: 55
+  confirmed: 54
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "aa6bebc9ec97ef69b8f898e7a12f9e0d"
@@ -188,8 +190,9 @@ cost: Low. The roadmap item says it is available in Teams Rooms Pro, so a room o
 impact: Low. Only Teams Rooms on Android devices invited as Town Hall presenters, and the people presenting from them, notice it; the roadmap item says the switch does not impact attendees.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / Who and what / availability: The device feature comparison lists Town Hall presenter support as Available on Teams Rooms on Android. | Found: |  | Features | Windows | Android | |  | Teams event optimized for a large audience (town hall) (Presenter & Attendee) | Available | Available | | Fix: After the first device-comparison sentence, add: 'The Meetings and events feature and capacity comparison also lists Android presenter and attendee support, but its footnote 3 says only Teams Rooms on Windows with a Pro licence are officially supported; Microsoft's pages disagree on that support statement.' Cite https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison. | Source: https://learn.microsoft.com/microsoftteams/rooms/teams-devices-feature-comparison
+- [supported, minor] What's changing; Scope / availability: The Teams Device feature comparison lists Town Hall presenter support as Available on Teams Rooms on Android. | Found: | Teams event optimized for a large audience (town hall) (Presenter & Attendee) | Available | Available | | Fix: After the first device-comparison sentence, add: 'The Meetings and events feature and capacity comparison also lists Android presenter and attendee support, but footnote 3 says only Teams Rooms on Windows with a Pro licence are officially supported to join meetings and events; Microsoft's pages disagree on official support.' Cite https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison. | Source: https://learn.microsoft.com/microsoftteams/rooms/teams-devices-feature-comparison
+- [unsupported, minor] rationale: risk / behaviour: The feature does not introduce a new data connection. | Found: Searched: Teams Rooms front-of-room view control data connection autonomous actions. Read roadmap 500378, rooms-release-note and the cited support article. They describe display views and console controls, but do not state that no new data connection is introduced. | Fix: Replace the risk rationale's final clause with 'it is a room-display behaviour controlled by presenters from the console', removing 'not a new data connection or action'.
 -->

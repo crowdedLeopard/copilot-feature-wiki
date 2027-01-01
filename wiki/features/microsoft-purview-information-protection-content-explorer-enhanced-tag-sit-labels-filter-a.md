@@ -82,16 +82,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
-  unconfirmed: 0
+  claims: 63
+  confirmed: 61
+  unconfirmed: 1
   contradicted: 1
   attempts: 0
   hash: "2680b667e5a8945b9247845dea6243be"
@@ -188,8 +190,10 @@ cost: Low. Content Explorer comes with the E5/A5/G5 licences Microsoft's service
 impact: Low. Only compliance and information protection staff who hold Content Explorer roles use the tool, so end users notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The governance checklist recommends deciding administrative-unit restrictions, but the controls table does not represent that control. | Found: Decide whether investigators should be restricted to administrative units. Table controls: Who can see items in Content Explorer (List viewer) and read their contents (Content viewer); Tenant switch for the enhanced SIT and label filter, or a limit on which types and labels it shows. | Fix: Remove the Before rollout bullet 'Decide whether investigators should be restricted to administrative units (see /features/microsoft-purview-compliance-portal-information-protection-admin-unit-scoping-in-content-e/).' It names a scoping control not represented in the controls table.
+- [supported, minor] controls[0].governs; Risk assessment: Data exposure; Scope; Governance controls / role: Content Explorer Content viewer membership permits viewing item contents. | Found: Membership in this role group allows you to view the contents of each item in the list. ... When a document is encrypted, you can't access the document preview, and download is disabled to mitigate any security risks. | Fix: Replace the opening clause of the first Data exposure bullet with 'Content Explorer Content viewer members can open item contents, except that encrypted documents cannot be previewed or downloaded in Content Explorer (classic)'. Keep the remainder of that bullet. The cited Content Explorer page documents this qualification; it does not change the role needed. | Source: https://learn.microsoft.com/purview/data-classification-content-explorer
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist's administrative-unit restriction decision is represented in the controls table. | Found: Decide whether investigators should be restricted to administrative units. ... Table: Who can see items in Content Explorer (List viewer) and read their contents (Content viewer); Tenant switch for the enhanced SIT and label filter, or a limit on which types and labels it shows. | Fix: Remove the Before rollout bullet 'Decide whether investigators should be restricted to administrative units (see /features/microsoft-purview-compliance-portal-information-protection-admin-unit-scoping-in-content-e/).' That scoping control has no corresponding table row. Do not add a row.
+- [unsupported, minor] rationale: impact / behaviour: Only compliance and information protection staff who hold Content Explorer roles use the tool. | Found: Searched: "Content Explorer" "only" "compliance" "staff" "users". Read Content Explorer (classic), data explorer and the Purview service description; they establish permission requirements and intended administrators, not exclusive actual use by those job functions. | Fix: Replace the impact rationale with 'Low. Content Explorer access is restricted by its roles and role groups, so the expected impact is on administrators and investigators.' This preserves the impact judgement without asserting exclusive actual use by particular job functions.
 -->

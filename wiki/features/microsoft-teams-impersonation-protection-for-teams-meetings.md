@@ -63,15 +63,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 50
+  confirmed: 49
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -176,11 +178,12 @@ cost: Low. The known costs are admin time and user communication; a licence or m
 impact: Medium. Users on Android, desktop, iOS, Mac and web may see impersonation warnings in meetings, and Microsoft asks admins to communicate the change to users and security teams; how often warnings appear is not stated.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Why it matters / record: Microsoft says no admin action is required, described more precisely in the body as no immediate admin action. | Found: No immediate admin action is required. | Fix: In the summary replace 'Microsoft says no admin action is required' with 'Microsoft says no immediate admin action is required'. In Why it matters replace 'Microsoft says needs no switch to be flipped' with 'Microsoft says requires no immediate admin action'. The notice does not establish that no switch exists.
-- [supported, minor] What's changing; Risk assessment: Change & support; Scope: Rollout / record: MC1530613 gives late December 2026 as expected completion, although Scope presents completion as definite. | Found: We will begin rolling out in mid-December 2026 and expect to complete by late December 2026. | Fix: In Scope replace 'MC1530613 says rollout begins in mid-December 2026 and completes by late December 2026' with 'MC1530613 says rollout begins in mid-December 2026 and is expected to complete by late December 2026.'
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing / licensing: The licensing model is unknown because no feature-specific licence requirement is published. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to 'included'. Replace licensing.notes with 'Except for joining Teams meetings anonymously, each user in your organisation needs a Teams licence to use Teams. A licence requirement specific to meeting impersonation protection is not yet published.' Use these sentences in Cost and licensing and cite https://learn.microsoft.com/microsoftteams/user-access. Retain the narrower feature-specific licensing gap in the summary and Scope. | Source: https://learn.microsoft.com/microsoftteams/user-access
-- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist recommends deciding whether to restrict participant renaming, but the controls table has no row for that control. | Found: Decide whether to restrict participant renaming through the ParticipantNameChange meeting policy setting / The only controls row is Tenant or policy switch for meeting impersonation protection. | Fix: Remove the Before rollout bullet beginning 'Decide whether to restrict participant renaming'. Retain the descriptive ParticipantNameChange notes; do not add a control row in this correction.
+- [supported, minor] What's changing; Risk assessment: Change & support; Scope: Rollout / record: MC1530613 gives late December 2026 as completion, with Scope omitting that this is expected. | Found: We will begin rolling out in mid-December 2026 and expect to complete by late December 2026. | Fix: In Scope replace 'MC1530613 says rollout begins in mid-December 2026 and completes by late December 2026' with 'MC1530613 says rollout begins in mid-December 2026 and is expected to complete by late December 2026.'
+- [supported, minor] summary; What's changing; Why it matters / record: Microsoft says no admin action is required, stated more precisely in the body as no immediate admin action. | Found: No immediate admin action is required. | Fix: In the summary replace 'Microsoft says no admin action is required' with 'Microsoft says no immediate admin action is required'. In Why it matters replace 'Microsoft says needs no switch to be flipped' with 'Microsoft says requires no immediate admin action'.
+- [supported, minor] Risk assessment: Security & identity / applicability: Existing lobby and meeting policy settings control meeting admission. | Found: The Teams meeting lobby prevents certain types of participants from joining a meeting until a meeting organizer, co-organizer, or presenter admits them. | Fix: Add 'IT Admins - Manage lobby options in Microsoft Teams' at https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby to sources for the existing lobby and admission-control statement. | Source: https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing / licensing: The licensing model is unknown because no feature-specific licence requirement is published. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to 'included'. Replace licensing.notes with 'Except for joining Teams meetings anonymously, each user in your organisation needs a Teams licence to use Teams. A licence requirement specific to meeting impersonation protection is not yet published.' Use these sentences in Cost and licensing and cite https://learn.microsoft.com/microsoftteams/user-access. Keep the narrower feature-specific licensing gap elsewhere. | Source: https://learn.microsoft.com/microsoftteams/user-access
+- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist recommends deciding whether to restrict participant renaming, but that control has no controls-table row. | Found: Decide whether to restrict participant renaming through the ParticipantNameChange meeting policy setting / The only controls row is Tenant or policy switch for meeting impersonation protection. | Fix: Remove the Before rollout bullet beginning 'Decide whether to restrict participant renaming'. Retain the descriptive ParticipantNameChange notes; do not add a control row in this correction.
 -->

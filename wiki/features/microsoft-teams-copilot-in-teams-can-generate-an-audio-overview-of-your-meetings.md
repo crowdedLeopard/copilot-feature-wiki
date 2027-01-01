@@ -132,15 +132,17 @@ changes:
     note: "Corrected: licensing notes and user scope now give the Teams alternative (a Microsoft 365 (no Teams) subscription with a separate Teams licence); removed the open question on whether OneDrive retention and eDiscovery holds keep audio recap files."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-24"
+  status: "verified-with-gaps"
+  date: "2027-01-01"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -235,4 +237,11 @@ Microsoft Learn documents no switch for audio recap alone at the time of writing
 risk: Medium. Each recap is a new AI-generated audio copy of meeting content in the user's OneDrive, kept for 60 days, which records, legal and privacy teams have to account for in their OneDrive retention and eDiscovery practice.
 cost: Low. Audio recap needs the Microsoft Copilot licence and no separate charge for it is published; the known extra costs are OneDrive storage for the audio files and time spent on communication.
 impact: Medium. Users with a Microsoft Copilot licence who attend transcribed scheduled meetings see the option; other users do not.
+-->
+
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Risk assessment; Scope; Open questions / behaviour: Learn marks audio recap as currently in Public preview, despite the roadmap's launched status. | Found: Audio recap Note This feature is currently in Public preview. | Fix: Replace "Microsoft Learn's admin page" with "The Intelligent recap for Teams calls, meetings, and events page" in What's changing. Use that same page name instead of "the intelligent recap admin page" when describing the preview label or watching for it to change. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
+- [supported, minor] licensing.notes; Cost and licensing; Scope; controls[2]; rationale: cost / licensing: Audio recap requires assignment of a Microsoft Copilot licence. | Found: For audio recap, you must assign a Microsoft Copilot license. | Fix: In Cost and licensing, replace "The Teams intelligent recap admin page" with "The Intelligent recap for Teams calls, meetings, and events page" and link it to https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings. That page, not Manage intelligent recap for Teams meetings, states the quoted licensing requirements. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
 -->

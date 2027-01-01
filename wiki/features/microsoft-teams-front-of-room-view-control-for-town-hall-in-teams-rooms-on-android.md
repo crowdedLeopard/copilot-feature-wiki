@@ -78,15 +78,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -183,8 +185,8 @@ cost: Low. The feature is included in Teams Rooms Pro; for rooms already license
 impact: Medium. Presenters and in-room audiences in Teams Rooms on Android devices that join a Town Hall as a presenter see a different default display; the page does not describe any change for remote attendees.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / record: Item 500378 says the webinar experience was still in development. | Found: That experience is still in development and will be released later in 2026. | Fix: After the sentence reporting the webinar-development note, add: 'The Teams Rooms release notes nevertheless list front-of-room view control for webinars and structured meetings as introduced in Android update 1449/1.0.96.2026129709 (June 2026).' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note, whose June entry says 'Introduced in this update' and names 'Front-of-room view control for Webinar and Structured Meetings in Teams Rooms on Android'.
+- [supported, minor] What's changing / record: Item 500378 describes the webinar experience as still in development. | Found: That experience is still in development and will be released later in 2026. | Fix: After the sentence attributing this note to item 500378, add: 'The Teams Rooms release notes nevertheless list front-of-room view control for webinars and structured meetings as introduced in Android update 1449/1.0.96.2026129709 (June 2026).' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note, whose June 2026 entry lists this feature under 'Introduced in this update'.
 -->

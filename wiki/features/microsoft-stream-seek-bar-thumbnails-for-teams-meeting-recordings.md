@@ -70,15 +70,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -170,8 +172,9 @@ cost: Low. Stream comes with Microsoft 365 plans that include SharePoint and One
 impact: Medium. People who watch Teams meeting recordings in Stream on the web would notice the hover preview; other videos are out of scope according to the roadmap item.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Set-SPOTenant reference / absence: The Set-SPOTenant reference mentions no seek bar thumbnail control. | Found: Searched: 'Set-SPOTenant seek bar thumbnail Stream Clipchamp'; opened the full Set-SPOTenant reference and searched its text for thumbnail, seek, Stream and Clipchamp. No seek bar thumbnail control appears; StreamLaunchConfig says 'Sets the Stream Launch config state.' | Fix: Add https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant to sources because the Governance controls paragraph explicitly relies on that reference.
+- [supported, minor] Governance controls: Set-SPOTenant reference / absence: The Set-SPOTenant reference mentions no seek bar thumbnail control. | Found: Searched: 'Set-SPOTenant Stream seek bar thumbnails configuration tenant site user setting'; fetched the full Set-SPOTenant reference and searched for thumbnail, seek, StreamLaunchConfig and Clipchamp. No seek bar thumbnail setting appears. | Fix: Add https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant to sources because the Governance controls paragraph explicitly relies on that reference.
+- [supported, minor] summary; What's changing; Governance guidance; rationale: impact / behaviour: The player discussed by the roadmap and briefing is identified as Microsoft's Stream video player. | Found: The video player, camera and video homepage used to be branded as Microsoft Stream. The Stream and Clipchamp brands were brought together under the Clipchamp brand. | Fix: Add once in What's changing: 'The player formerly branded Microsoft Stream is now branded Clipchamp.' Cite https://support.microsoft.com/topic/clipchamp-video-player-recorder-homepage-f4ee925b-baac-434f-bbec-064ba2a717ea; retain the roadmap's original item title. | Source: https://support.microsoft.com/topic/clipchamp-video-player-recorder-homepage-f4ee925b-baac-434f-bbec-064ba2a717ea
 -->

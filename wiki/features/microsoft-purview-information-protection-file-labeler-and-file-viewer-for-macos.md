@@ -83,15 +83,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-24"
+  status: "verified-with-gaps"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -186,4 +188,10 @@ The Set-LabelPolicy cmdlet works only in Security & Compliance PowerShell and ne
 risk: Medium. Mac users gain a client that can apply, change and remove sensitivity labels and open protected files, but Microsoft's notice MC1326509 says existing labelling policies continue to govern it.
 cost: Low. The only cost the sources show is admin time to tell Mac users and distribute the download; licensing conditions specific to the macOS clients are not yet published.
 impact: Medium. Mac users who work with labelled or protected files notice it, and so do the admins who manage Information Protection; the client is not pre-installed.
+-->
+
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Data exposure / behaviour: Advanced label-based protection lets those Windows files keep their file name extension. | Found: When a user selects a sensitivity label that applies encryption, the file name extension now doesn't change. ... Only if the user copies or moves the file from the computer, does the file name change: | Fix: Replace 'keep their file name extension' with 'keep their file name extension while on the device; the extension changes when the file is copied or moved off the device', as documented at https://learn.microsoft.com/purview/dlp-learn-about-advanced-label-protection. | Source: https://learn.microsoft.com/purview/dlp-learn-about-advanced-label-protection
 -->

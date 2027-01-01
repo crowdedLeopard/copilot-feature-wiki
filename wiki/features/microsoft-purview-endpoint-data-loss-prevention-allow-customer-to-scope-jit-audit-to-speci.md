@@ -86,15 +86,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 58
+  claims: 62
+  confirmed: 61
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -194,8 +196,8 @@ cost: Low. The only cost the sources show is admin time and client updates; Endp
 impact: Low. Admins who manage Endpoint DLP and just-in-time protection notice first; users in block scope see JIT blocking as before, and out-of-scope users see no change on their device.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The checklist's Activity explorer validation and Advanced hunting or Diagnostics checks have matching controls-table rows. | Found: Checklist: "using the Learn Advanced hunting query or the Diagnostics page" and "Validate in Activity explorer". Table rows: "Whether just-in-time protection audits covered user activities" and "Whether just-in-time protection monitors Devices". | Fix: The Before rollout client-version diagnostic check and Before/After rollout Activity explorer checks name controls with no table row. Do not add rows in this correction; remove 'using the Learn Advanced hunting query or the Diagnostics page' and remove the separate Activity explorer checklist checks, retaining the notice's review and validation recommendations in Why it matters.
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls / consistency: The checklist's Activity explorer and client-version diagnostic checks lack corresponding controls-table rows. | Found: Checklist: "using the Learn Advanced hunting query or the Diagnostics page"; "Validate in Activity explorer". Table: "Whether just-in-time protection audits covered user activities"; "Whether just-in-time protection monitors Devices". | Fix: Remove 'using the Learn Advanced hunting query or the Diagnostics page' from the client-version checklist step. Remove 'in Activity explorer' from the Before rollout review step and remove the separate After rollout Activity explorer validation step. Retain the notice's review and validation recommendations in Why it matters; do not add controls-table rows.
 -->
