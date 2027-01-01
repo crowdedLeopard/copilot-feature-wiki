@@ -3,7 +3,7 @@
   "roadmapId": 534487,
   "title": "Microsoft Teams: autocorrect for commonly misspelled words in the compose box",
   "status": "verified-with-gaps",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 39,
-    "confirmed": 38,
-    "unconfirmed": 1,
+    "claims": 44,
+    "confirmed": 42,
+    "unconfirmed": 2,
     "contradicted": 0,
     "blocker": 0,
-    "major": 1,
+    "major": 2,
     "minor": 0
   },
-  "summary": "The briefing passes: its roadmap facts, licensing model and absence of a documented Teams administrator switch are supported. It overstates the user experience by saying every desktop and Mac user will encounter or notice a correction; Microsoft promises correction of common misspellings, not a visible correction in every user's next message.",
+  "summary": "The briefing passes with two unsupported descriptive details: Microsoft does not promise a visible correction in every user's next message or describe exactly how corrections persist through sending. The roadmap facts, product-level licensing and absence of a documented tenant or messaging-policy autocorrect switch were confirmed; all cited Microsoft pages opened successfully despite the pre-check's rate-limit responses.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "where": "title; front matter: products",
       "type": "record",
-      "claim": "Teams automatically corrects commonly misspelled words in compose as users type.",
+      "claim": "This feature belongs to Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Teams: Autocorrect in Teams compose\"; \"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "Teams automatically corrects commonly misspelled words in the message compose box.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will now have commonly misspelled words automatically corrected in compose.",
@@ -36,18 +47,29 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "front matter: status; What's changing",
+      "n": 3,
+      "where": "front matter: platforms; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap lists Desktop and Mac as the feature's platforms.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"; \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is January CY2026.",
@@ -58,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap publishes no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -69,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The release phases are General Availability and Targeted Release.",
@@ -80,18 +102,7 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: platforms; summary; What's changing; Scope; Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap lists Desktop and Mac as the platforms for this Teams feature.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"], \"platforms\": [\"Desktop\", \"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -102,274 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-02-20T23:15:06.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-02-20T23:15:06\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 9,
-      "where": "front matter: defaultState; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "Autocorrect arrives on without administrators enabling it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
-      "quote": "Autocorrect in Teams compose: Users will now have commonly misspelled words automatically corrected in compose.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is included within the Teams client entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps. Teams is available as part of qualifying Microsoft 365 offerings and as a standalone SKU.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "All supported Teams subscription plans are eligible for the web client, desktop clients and mobile apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Teams is available through qualifying Microsoft 365 offerings or a standalone SKU.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence or add-on specific to Teams autocorrect.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams autocorrect compose licensing price meter prerequisites default; \"Teams\" \"autocorrect\" \"license\". Read Microsoft Teams service description and both release-note pages; no autocorrect-specific licence or add-on was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate meter for Teams autocorrect.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams autocorrect compose licensing price meter prerequisites default. Read Teams service description and release notes; reviewed pricing search results. No autocorrect meter was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[0].ui and controls[0].api; summary; Risk assessment; Scope; Governance guidance; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no tenant-wide or policy-based Teams autocorrect control in an admin UI or automation reference.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams autocorrect tenant admin center setting Graph PowerShell disable; Teams autocorrect compose admin disable policy PowerShell Set-CsTeamsMessagingPolicy spelling. Read messaging policies, both messaging cmdlet references and ADMX_Globalization; no Teams-specific control was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "The documented Teams messaging policy settings list no autocorrect or spelling setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams autocorrect compose admin disable policy PowerShell Set-CsTeamsMessagingPolicy spelling. Read Manage messaging policies in Teams, including all Messaging policy settings; text predictions is listed, but no autocorrect or spelling setting is listed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "Set-CsTeamsMessagingPolicy documents no autocorrect or spelling parameter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams autocorrect compose admin disable policy PowerShell Set-CsTeamsMessagingPolicy spelling. Opened Set-CsTeamsMessagingPolicy and searched its full text for autocorrect and spell; neither occurs, and its complete syntax lists no such parameter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "Set-CsTeamsMessagingConfiguration documents no autocorrect or spelling parameter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams autocorrect compose admin disable policy PowerShell Set-CsTeamsMessagingPolicy spelling. Read the complete Set-CsTeamsMessagingConfiguration reference, including its syntax and parameter descriptions; no autocorrect or spelling parameter is documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The Teams admin release notes list autocorrect under January 28, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
-      "quote": "## January 28, 2026\n- **Autocorrect in Teams compose:** Users will now have commonly misspelled words automatically corrected in compose.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Scope",
-      "type": "date",
-      "claim": "The Government Channel notes list autocorrect for GCC High in the Teams Admin and Teams App: February 11 entry.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
-      "quote": "## Teams Admin and Teams App: February 11\n### GCCH Customers\n- **Autocorrect in Teams compose:** Users will now have commonly misspelled words automatically corrected in Teams compose.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing; Scope",
-      "type": "date",
-      "claim": "The Government Channel notes list autocorrect for DoD in the Teams Admin and Teams App: February 25 entry.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
-      "quote": "## Teams Admin and Teams App: February 25\n### DoD Customers\n- **Autocorrect in Teams compose:** Users will now have commonly misspelled words automatically corrected in Teams compose.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Scope; Open questions",
-      "type": "absence",
-      "claim": "The Government Channel release notes do not list this autocorrect feature for GCC customers.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: autocorrect across the full fetched Release notes for Government Channel releases page. Its only two occurrences are under DoD Customers, February 25, and GCCH Customers, February 11; neither is under GCC Customers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The roadmap and Teams admin release-note description give no administrator step for autocorrect.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"autocorrect\" \"admin\" -site:learn.microsoft.com/answers. Read roadmap description and Teams admin release notes, including every autocorrect occurrence; the feature entry is one sentence and gives no administrator step.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft has not published which words qualify as commonly misspelled for this rollout.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams autocorrect compose undo correction dictionary commonly misspelled words. Read roadmap and both release-note entries; no feature-specific word list or definition was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published the language coverage of this autocorrect rollout.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams autocorrect compose prerequisites supported languages; \"Teams\" \"autocorrect\" \"languages\" -site:learn.microsoft.com/answers. Read both release-note pages; no rollout-specific language coverage was documented. Other-product language lists do not establish it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft has not documented how a user undoes a correction from this rollout.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams autocorrect compose undo correction dictionary commonly misspelled words; Teams autocorrect compose supported languages undo corrections turn off user settings. Read roadmap and both release notes; none states an undo procedure.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Why it matters: first sentence; rationale: impact",
-      "type": "behaviour",
-      "claim": "Every desktop and Mac user will encounter or notice an autocorrection the next time they type a message.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Teams autocorrect compose undo correction dictionary commonly misspelled words. Read roadmap and both release notes; they promise correction of common misspellings, not an observable correction for every user or in every user's next message.",
-      "severity": "major",
-      "fix": "Replace the first sentence of Why it matters with 'This changes typing behaviour in Teams compose on desktop and Mac.' Replace the impact rationale with 'High. It changes default typing behaviour in Teams compose on desktop and Mac.'"
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft's feature description states no new data access or sharing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"autocorrect\". Read the complete roadmap feature description and every autocorrect entry in both release-note pages; these describe correcting misspelled words in compose and say nothing about new data access or sharing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Microsoft's feature description does not identify where corrections are processed.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"autocorrect\". Read the roadmap description and both release-note pages; their autocorrect entries do not identify a processing location or architecture.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft's description names no new sign-in, permission or app for this compose-box correction.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"autocorrect\". Read the complete roadmap description and matching entries in the Teams admin and Government Channel release notes; none names a new sign-in, permission or app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Why it matters; Risk assessment: Change & support",
-      "type": "absence",
-      "claim": "The Teams admin release notes do not document how users turn autocorrect off.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: autocorrect throughout the fetched Teams admin release notes; Teams autocorrect compose supported languages undo corrections turn off user settings. The release-note page contains one autocorrect entry and no disabling procedure.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
       "where": "Scope: Users",
       "type": "record",
-      "claim": "Web and mobile are not listed on the roadmap item.",
+      "claim": "Web and mobile are not listed on this roadmap item.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
@@ -377,88 +124,396 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Scope: Prerequisites",
+      "n": 10,
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The feature is scoped to a Teams client on a listed platform.",
+      "claim": "The roadmap record's modified timestamp is 2026-02-20T23:15:06.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"], \"platforms\": [\"Desktop\", \"Mac\"]",
+      "quote": "\"modified\": \"2026-02-20T23:15:06\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: first paragraph",
+      "type": "absence",
+      "claim": "Neither the roadmap description nor the Teams admin release-note entry mentions an administrator step.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: admin action and autocorrect in the supplied roadmap description and the fetched Teams admin release notes. Both give only 'Users will now have commonly misspelled words automatically corrected in compose.'",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: first and second paragraphs",
+      "type": "behaviour",
+      "claim": "The Teams admin release notes describe autocorrect with the same single sentence as the roadmap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "Autocorrect in Teams compose: Users will now have commonly misspelled words automatically corrected in compose.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: final paragraph",
+      "type": "date",
+      "claim": "The Teams admin release notes list autocorrect in the January 28, 2026 entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "## January 28, 2026\n- Autocorrect in Teams compose: Users will now have commonly misspelled words automatically corrected in compose.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: final paragraph; Scope: Clouds",
+      "type": "date",
+      "claim": "The Government Channel notes list autocorrect for GCC High in the Teams Admin and Teams App: February 11 entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
+      "quote": "## Teams Admin and Teams App: February 11\n### GCCH Customers\n- Autocorrect in Teams compose: Users will now have commonly misspelled words automatically corrected in Teams compose.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: final paragraph; Scope: Clouds",
+      "type": "date",
+      "claim": "The Government Channel notes list autocorrect for DoD in the February 25 entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
+      "quote": "## Teams Admin and Teams App: February 25\n### DoD Customers\n- Autocorrect in Teams compose: Users will now have commonly misspelled words automatically corrected in Teams compose.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: final paragraph; Scope: Clouds; Open questions",
+      "type": "absence",
+      "claim": "The Government Channel release notes do not list this autocorrect feature for GCC customers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: autocorrect throughout the fetched governmentchannel page. Its only two autocorrect entries are under DoD Customers on February 25 and GCCH Customers on February 11; the GCC subsection has no autocorrect entry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The change is on: users receive automatic correction without an administrator enabling it.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will now have commonly misspelled words automatically corrected in compose.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0]: ui and api; summary; Scope: Roles; Governance controls; Governance guidance",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant-wide or messaging-policy Teams autocorrect switch on either the admin UI or automation surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams autocorrect compose admin disable messaging policy PowerShell Graph. Read messaging-policies-in-teams, Set-CsTeamsMessagingPolicy, Set-CsTeamsMessagingConfiguration, graph/utcm-teams-resources and both release notes; no autocorrect switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The documented Teams messaging policy settings list no autocorrect or spelling option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams autocorrect compose admin disable messaging policy PowerShell Graph. Read all Messaging policy settings on messaging-policies-in-teams; Text predictions is listed, but no autocorrect or spelling setting is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "Set-CsTeamsMessagingPolicy has no documented autocorrect or spelling parameter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams autocorrect compose admin disable messaging policy PowerShell Graph; searched autocorrect, spell and SmartCompose in the fetched Set-CsTeamsMessagingPolicy reference. No autocorrect or spelling parameter; AllowSmartCompose documents text predictions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "Set-CsTeamsMessagingConfiguration has no documented autocorrect or spelling parameter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams autocorrect compose admin disable messaging policy PowerShell Graph. Read the complete Set-CsTeamsMessagingConfiguration syntax and parameter reference; neither autocorrect nor spelling is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing: second paragraph",
+      "type": "absence",
+      "claim": "Microsoft has not published which words this autocorrect feature treats as commonly misspelled.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams autocorrect compose languages undo disable user spelling dictionary prerequisites. Read both release notes and Check your spelling in multiple languages in Microsoft Teams; no list of this feature's automatic replacement words.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated which languages this autocorrect rollout covers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams autocorrect compose languages undo disable user spelling dictionary prerequisites. Read both release notes and the Microsoft Support multilingual spelling article; its five-language list covers multi-language proofing, not explicitly this autocorrect rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing: second paragraph",
+      "type": "absence",
+      "claim": "Microsoft has not documented how a user undoes an automatic correction from this rollout.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams autocorrect compose languages undo disable user spelling dictionary prerequisites. Read both release notes and the multilingual spelling Support article; Ignore All concerns spelling suggestions, not undoing an automatic replacement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters: second paragraph; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "The Teams admin release notes do not document how users turn autocorrect off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: autocorrect throughout teams-admin and Teams autocorrect Correct words while typing. The release notes give no disable procedure; a community Q&A discusses a user workaround, but is not a procedure in these release notes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters: first sentence; rationale: impact",
+      "type": "behaviour",
+      "claim": "Every desktop and Mac user encounters or notices an autocorrection the next time they type a message.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams autocorrect compose languages undo disable user spelling dictionary prerequisites. Read roadmap and both release notes: correction of commonly misspelled words is promised, not a visible correction for every user or every next message.",
+      "severity": "major",
+      "fix": "Replace the first sentence of Why it matters with 'This changes typing behaviour in Teams compose on desktop and Mac.' Replace the impact rationale with 'High. It changes default typing behaviour in Teams compose on desktop and Mac.'"
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft's feature description says nothing about new data access, sharing or where corrections are processed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will now have commonly misspelled words automatically corrected in compose.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "Microsoft's description names no new sign-in, permission or app and places the correction in compose.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will now have commonly misspelled words automatically corrected in compose.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Autocorrect changes words automatically rather than asking users to choose a suggested correction.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will now have commonly misspelled words automatically corrected in compose.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "A changed word is sent as changed unless the user spots it.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams autocorrect compose languages undo disable user spelling dictionary prerequisites. Read roadmap, both release notes and the multilingual spelling Support article; none describes persistence through sending or exhaustive conditions for reversal.",
+      "severity": "major",
+      "fix": "Replace 'A changed word in a message that records a decision, a figure or a name is sent as changed unless the user spots it' with 'An unintended correction could alter a message that records a decision, a figure or a name'."
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included because autocorrect is an option inside the Teams desktop and Mac clients covered by Teams subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps. Teams is available as part of qualifying Microsoft 365 offerings and as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "All supported Teams subscription plans are eligible for the Teams web client, desktop clients and mobile apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams subscriptions: All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams is available as part of qualifying Microsoft 365 offerings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Scope: Prerequisites",
-      "type": "absence",
-      "claim": "Microsoft states no other feature-specific prerequisite.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams is available as a standalone SKU.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams autocorrect compose prerequisites supported languages; Teams autocorrect compose licensing price meter prerequisites default. Read roadmap, both release-note pages and Teams service description; no additional autocorrect-specific prerequisite was documented.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Teams messaging policies include Text predictions, which lets a user get text predictions for chat messages.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence specific to Teams compose autocorrect.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
-      "quote": "**Text predictions** - Turn on this setting to let a user get text predictions for chat messages.",
+      "source": null,
+      "quote": "Searched: Teams autocorrect compose license pricing add-on meter. Read teams-service-description, both release notes and Microsoft Teams add-on licenses; none names a separate autocorrect licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Governance controls",
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft does not document Text predictions as a control over this autocorrect feature.",
+      "claim": "Microsoft publishes no autocorrect-specific add-on.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams autocorrect compose admin disable policy PowerShell Set-CsTeamsMessagingPolicy spelling. Read messaging policy settings, Set-CsTeamsMessagingPolicy and both release notes; Text predictions is described as predictions, not autocorrection.",
+      "quote": "Searched: Teams autocorrect compose license pricing add-on meter. Read the complete Overview of all add-on licenses and teams-service-description; neither lists an autocorrect add-on.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Open questions: Windows policy",
-      "type": "behaviour",
-      "claim": "Windows documents a policy named Turn off autocorrect misspelled words at ADMX_Globalization/TurnOffAutocorrectMisspelledWords.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter for Teams compose autocorrect.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-admx-globalization",
-      "quote": "./User/Vendor/MSFT/Policy/Config/ADMX_Globalization/TurnOffAutocorrectMisspelledWords\nThis policy turns off the autocorrect misspelled words option.\nFriendly Name | Turn off autocorrect misspelled words",
+      "source": null,
+      "quote": "Searched: Teams autocorrect compose license pricing add-on meter. Read teams-service-description, Microsoft Teams add-on licenses and both release notes; no autocorrect meter or billing unit is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Open questions: Windows policy",
+      "where": "rationale: cost",
       "type": "absence",
-      "claim": "The Windows policy reference does not mention Teams as an application affected by that policy.",
+      "claim": "Microsoft publishes no separate charge for Teams compose autocorrect.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams in the complete fetched Policy CSP - ADMX_Globalization reference; no occurrences. Read TurnOffAutocorrectMisspelledWords, including its Windows applicability, programmatic-override qualification and ADMX mapping.",
+      "quote": "Searched: Teams autocorrect compose license pricing add-on meter. Read teams-service-description, Microsoft Teams add-on licenses and both release notes; no autocorrect-specific price or charge is published.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "rationale: cost",
+      "where": "Scope: Prerequisites",
       "type": "absence",
-      "claim": "Microsoft publishes no separate charge for autocorrect.",
+      "claim": "Beyond using Teams on a listed platform, Microsoft states no other prerequisite specific to this autocorrect feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams autocorrect compose licensing price meter prerequisites default; \"Teams\" \"autocorrect\" \"license\". Read Teams service description and both release-note pages and reviewed pricing results; no autocorrect-specific charge was published.",
+      "quote": "Searched: Teams autocorrect compose languages undo disable user spelling dictionary prerequisites. Read roadmap, both release notes and teams-service-description; no additional autocorrect-specific prerequisite is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls: notes",
+      "type": "admin-path",
+      "claim": "Text predictions is a messaging policy setting in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+      "quote": "In the left navigation of the Microsoft Teams admin center, go to Messaging policies. ... Text predictions - Turn on this setting to let a user get text predictions for chat messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls: notes",
+      "type": "behaviour",
+      "claim": "The messaging policies page describes Text predictions as letting a user get text predictions for chat messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+      "quote": "Text predictions - Turn on this setting to let a user get text predictions for chat messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls: notes",
+      "type": "absence",
+      "claim": "Microsoft does not state that the Text predictions setting controls autocorrect.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams TurnOffAutocorrectMisspelledWords ADMX_Globalization text predictions autocorrect. Read messaging-policies-in-teams, AllowSmartCompose in Set-CsTeamsMessagingPolicy and graph/utcm-teams-resources; all describe predictions, not autocorrection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Open questions: Windows policy",
+      "type": "behaviour",
+      "claim": "Windows documents Turn off autocorrect misspelled words as ADMX_Globalization/TurnOffAutocorrectMisspelledWords.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-admx-globalization",
+      "quote": "./User/Vendor/MSFT/Policy/Config/ADMX_Globalization/TurnOffAutocorrectMisspelledWords\nThis policy turns off the autocorrect misspelled words option.\nFriendly Name: Turn off autocorrect misspelled words",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Open questions: Windows policy",
+      "type": "absence",
+      "claim": "The Windows policy documentation does not mention Teams or confirm that this policy affects Teams compose.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams TurnOffAutocorrectMisspelledWords ADMX_Globalization text predictions autocorrect; searched Teams and autocorrect in the fetched policy-csp-admx-globalization page. The policy is documented for Windows, with no Teams reference.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-31T07:28:59.773Z",
+    "at": "2027-01-01T07:44:29.324Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
@@ -473,13 +528,13 @@
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/teams-admin",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/governmentchannel",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
@@ -488,23 +543,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/windows/client-management/mdm/policy-csp-admx-globalization",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [],
@@ -537,6 +592,12 @@
     },
     {
       "date": "2026-12-26",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-31",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

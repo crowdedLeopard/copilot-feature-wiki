@@ -85,15 +85,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 43
+  claims: 40
+  confirmed: 39
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -187,10 +189,11 @@ cost: Low. NDI broadcast production is a Teams meeting policy setting; Microsoft
 impact: Low. Only Mac users whose meeting policy allows NDI and SDI broadcast production, typically event producers, notice the change.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Why it matters; Governance guidance: At rollout / record: Mac producers no longer need to install NDI manually. | Found: automatically in Microsoft Teams on MAC devices without any manual process | Fix: After the first paragraph of What's changing, add: 'The roadmap describes automatic installation on Mac, but Microsoft's linked Support article still instructs users to select Download Link to install NDI binaries and repeat these steps after every Teams update.' Cite https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3. Replace 'Retire any internal instructions for installing NDI manually on Mac' with 'Confirm automatic installation works on your managed Macs before retiring internal manual-install instructions.'
-- [supported, minor] What's changing; Governance guidance: At rollout; Governance controls / admin-path: The client route is Settings > App Permissions > Production capabilities. | Found: must turn on Production capabilities from Settings > App Permissions in their specific client | Fix: After the client-path sentence in What's changing, add: 'The Learn admin page calls this Production capabilities; its linked Support article calls the NDI toggle Production tools under Settings > App permissions.' Cite https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3. | Source: https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings
-- [contradicted, minor] front matter: action; Why it matters; Governance guidance: At rollout / consistency: The review action rating fits a change that replaces Mac producers' existing manual NDI installation workflow. | Found: action: "review" For tenants that already allow NDI, this removes a support task: Mac producers no longer need a separate NDI install, and keeping NDI current moves into Teams. | Fix: Set action to "prepare": the assessment standard assigns prepare to an arriving replacement of an existing workflow that needs producer communication, including low-risk changes whose installer default is unknown.
+- [supported, minor] title; summary; What's changing; Why it matters; Governance guidance: At rollout / record: Teams on Mac installs NDI automatically without a manual installation process. | Found: This update now enables users to install and update the Network Device Interface (NDI) automatically in Microsoft Teams on MAC devices without any manual process. | Fix: After the first paragraph of What's changing, add: 'The roadmap describes automatic installation on Mac, but Microsoft's linked Support article still instructs users to select Download Link to install NDI binaries.' Cite https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3. Replace 'Retire any internal instructions for installing NDI manually on Mac' with 'Confirm automatic installation works on your managed Macs before retiring internal manual-install instructions.'
+- [supported, minor] title; summary; What's changing; Why it matters; Risk assessment: Security & identity / record: Teams on Mac updates NDI automatically without a manual update process. | Found: This update now enables users to install and update the Network Device Interface (NDI) automatically in Microsoft Teams on MAC devices without any manual process. | Fix: Add to the Support qualification in What's changing: 'That Support article also says users need to repeat the installation steps after every Teams update.' Cite https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3, whose Important section says 'You'll need to complete these steps after every Teams update.'
+- [supported, minor] What's changing; Governance guidance: At rollout; Governance controls / admin-path: The Teams client route is Settings > App Permissions > Production capabilities. | Found: Users with an enabled Broadcast production with NDI and SDI hardware policy must turn on Production capabilities from Settings > App Permissions in their specific client. | Fix: After the client-path sentence in What's changing, add: 'The Learn admin page calls this Production capabilities; its linked Support article calls the NDI toggle Production tools under Settings > App permissions.' Cite https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3. | Source: https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings
+- [contradicted, minor] front matter: action; Why it matters; Governance guidance: At rollout / consistency: The review action rating fits this replacement of Mac producers' existing manual NDI installation workflow. | Found: action: "review" For tenants that already allow NDI, this removes a support task: Mac producers no longer need a separate NDI install, and keeping NDI current moves into Teams. | Fix: Set action to 'prepare': the assessment scale assigns prepare to an arriving replacement of an existing workflow that needs communication, including low-risk changes whose default state is unknown.
 -->

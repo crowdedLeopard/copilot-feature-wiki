@@ -117,15 +117,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 10
 verification:
-  status: "verified"
-  date: "2026-12-31"
+  status: "verified-with-gaps"
+  date: "2027-01-01"
   version: 10
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -228,4 +230,10 @@ Calling policies are assigned to users, to members of a group or as the Global p
 risk: Low. Microsoft's notice MC1584670 says the feature is off by default and the warning does not end or restrict the call; once enabled, Microsoft has not described where call transcripts are processed.
 cost: Low. Users need the Teams licence they already need for Teams; the only other cost the sources show is admin time and user communication, and no licence or meter specific to this feature is published.
 impact: Medium. Once an admin enables it, users who take inbound one-to-one Teams VoIP calls from outside the organisation may see or hear warnings during the call.
+-->
+
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Security & identity / admin-path: The End user reporting page locates the Report call control in a calling policy under Voice > Calling policies. | Found: In the left navigation of the Teams Admin Center, go to Voice > Calling policies. ... Select a policy. ... Turn on the setting: Report call. | Fix: Expand the parenthetical route to 'Teams admin center > Voice > Calling policies > policy > Report call', as documented at https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
 -->

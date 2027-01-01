@@ -133,15 +133,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-31"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -239,9 +241,9 @@ cost: Variable. Where Communications Credits apply, toll-free Audio Conferencing
 impact: Low. Town hall organisers and the presenters they give a code to notice.
 -->
 
-<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents policy users creating town halls. | Found: To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled | Fix: Append to controls[0].note: "The Set-CsTeamsEventsPolicy reference still labels this policy preview." The reference at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy says: "Note that this policy is currently still in preview." Keep the roadmap release phases unchanged. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
-- [supported, minor] controls[3].note; Scope: Roles; Governance controls / role: The general licence-assignment article requires at least a License or User Administrator to assign licences. | Found: You must be at least a License or User Administrator to assign licenses. | Fix: Qualify the role statements with: "The general licence-assignment page says at least a License or User Administrator; the Teams add-on assignment page instead says 'You must be a User management admin to manage licenses.'" The differing text is at https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [supported, minor] controls[0].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents creation of events optimized for large audiences. | Found: To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled | Fix: Keep the command and its cited guide. Add: 'The Set-CsTeamsEventsPolicy reference still labels the policy as preview, although the scheduling guide documents this control without a preview qualification.' The reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
+- [supported, minor] Risk assessment: Security & identity / record: The roadmap does not specify who promotes the dial-in attendee to presenter. | Found: With these codes, presenters will join as an attendee and promoted to a presenter to join either the green room or the live session. | Fix: Replace the promotion portion of the sentence with: 'The roadmap says the caller joins as an attendee; Microsoft's green-room article now says a presenter joining a town hall by phone remains an attendee until promoted by an organizer.' Retain the separate identity uncertainty. Cite the existing source https://support.microsoft.com/office/green-room-for-teams-meetings-5b744652-789f-42da-ad56-78a68e8460d5, which states 'they'll join as an attendee until they're promoted to presenter by an organizer.'
 -->

@@ -34,6 +34,9 @@ sources:
   - title: "Manage Teams meeting auto recording"
     url: "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording"
     kind: "learn"
+  - title: "Overview- Recording and transcription for Teams meetings, events, and calls"
+    url: "https://learn.microsoft.com/microsoftteams/recording-transcription-overview"
+    kind: "learn"
   - title: "Manage Teams recording policies for meetings and events"
     url: "https://learn.microsoft.com/microsoftteams/meeting-recording"
     kind: "learn"
@@ -59,7 +62,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -AutoRecording Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording"
-    note: "Learn says PowerShell or a meeting template (Teams Premium) is required to manage this setting. Not confirmed to interact with the new options."
+    note: "Learn says PowerShell or a meeting template (Teams Premium) is required to manage this setting. Controls whether organisers have access to Record and transcribe automatically in Meeting options."
   - governs: "Whether users can record meetings, which gates Record only and Record and transcribe"
     scope: "user"
     ui:
@@ -89,7 +92,7 @@ controls:
     note: "None documented at the time of writing (December 2026); Microsoft's notice says the feature is enabled automatically."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-12-23"
+updated: "2027-01-01"
 roadmapModified: "2026-12-23T00:14:11"
 changes:
   - date: "2026-11-16"
@@ -122,19 +125,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2027-01-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 94 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2027-01-01"
+    note: "Correction: the template and sensitivity label enforcement routes now carry the Teams Premium qualification from the recording and transcription overview; the auto recording control note now says what the policy controls."
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
+version: 7
 verification:
-  status: "held"
+  status: "verified"
   date: "2027-01-01"
-  version: 6
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 93
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "37ae429bbe4636f4d959cdc2780ff2e1"
+  contradicted: 0
+  attempts: 0
+  hash: "477c85ba12d3f14816c1dc082f05ff59"
 ---
 
 ## What's changing
@@ -205,7 +212,7 @@ Rollout is Targeted Release then General Availability, with the dates in What's 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether organisers have the Record and transcribe automatically setting at all</strong><br><small>User</small><br><small class="controls__note">Learn says PowerShell or a meeting template (Teams Premium) is required to manage this setting. Not confirmed to interact with the new options.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AutoRecording Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether organisers have the Record and transcribe automatically setting at all</strong><br><small>User</small><br><small class="controls__note">Learn says PowerShell or a meeting template (Teams Premium) is required to manage this setting. Controls whether organisers have access to Record and transcribe automatically in Meeting options.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AutoRecording Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can record meetings, which gates Record only and Record and transcribe</strong><br><small>User</small><br><small class="controls__note">Existing policy. Microsoft has not named this as the recording policy the notice refers to.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting recording <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowCloudRecording $true | $false</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can transcribe meetings, which gates Transcribe only and Record and transcribe</strong><br><small>User</small><br><small class="controls__note">Existing policy. Microsoft has not named this as the transcription policy the notice refers to.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowTranscription $true | $false</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch to turn off the policy-aligned options or Record only</strong><br><small>Tenant</small><br><small class="controls__note">None documented at the time of writing (December 2026); Microsoft's notice says the feature is enabled automatically.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -214,7 +221,7 @@ Rollout is Targeted Release then General Availability, with the dates in What's 
 
 No separate switch for this change is documented: Microsoft's notice says it is enabled automatically. The recording and transcription rows are existing meeting policy settings; Microsoft's notice and release notes refer to the organiser's meeting policies without naming the policy parameters, so mapping `-AllowCloudRecording` and `-AllowTranscription` to the notice's recording and transcription policies is the wiki's reading of Learn.
 
-Learn says there isn't an admin policy for **Record and transcribe automatically** itself; the auto recording policy in PowerShell controls whether organisers have the setting. Learn also says automatic recording can be enforced with a meeting template or a sensitivity label, and that only organisers with a Teams Premium license can use assigned meeting templates. Those enforcement routes are named here and not tabled because their paths were not part of this change, and Microsoft has not said how they interact with the new options. Meeting policies are assigned to users or groups in the Teams admin center.
+Learn says there isn't an admin policy for **Record and transcribe automatically** itself; the auto recording policy in PowerShell controls whether organisers have the setting. With a Teams Premium license, automatic recording can be enforced with a meeting template or a sensitivity label ([recording and transcription overview](https://learn.microsoft.com/microsoftteams/recording-transcription-overview)), and only organisers with a Teams Premium license can use assigned meeting templates. Those enforcement routes are named here and not tabled because their paths were not part of this change, and Microsoft has not said how they interact with the new options. Meeting policies are assigned to users or groups in the Teams admin center.
 
 ## Open questions
 
@@ -228,12 +235,4 @@ Learn says there isn't an admin policy for **Record and transcribe automatically
 risk: Low. The change narrows the automatic choices organisers see to those their meeting policies allow; the only new choice, Record only, appears only where recording is permitted by policy.
 cost: Low. The only cost the sources show is admin and communication time; Microsoft has not published a licence requirement or meter specific to this change at the time of writing (December 2026).
 impact: Medium. Meeting organisers see a changed Record and transcribe automatically menu, and the setting disappears where both policies block it. It arrives without admin action.
--->
-
-<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: enforcement routes / licensing: Automatic recording can be enforced with a meeting template or sensitivity label, with the Teams Premium qualification stated only for templates. | Found: With a Teams Premium license, you can use Meeting templates or Sensitivity labels to enforce a value for this setting. | Fix: Replace 'Learn also says automatic recording can be enforced with a meeting template or a sensitivity label' with 'With a Teams Premium license, automatic recording can be enforced with a meeting template or a sensitivity label'. Cite https://learn.microsoft.com/microsoftteams/recording-transcription-overview for this qualification. Keep the existing sentence about organisers needing Teams Premium to use assigned templates. | Source: https://learn.microsoft.com/microsoftteams/recording-transcription-overview
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls table / applicability: The documented visibility policy is caveated as not confirmed to interact with the new options. | Found: You can control whether organizers have access to the Record and transcribe automatically setting in meeting options, webinars, and town halls. | Fix: Replace 'Not confirmed to interact with the new options.' in controls[0].note and the rendered table note with 'Controls whether organisers have access to Record and transcribe automatically in Meeting options.' Retain the narrower question about how the individual new choices interact with the policy. | Source: https://learn.microsoft.com/microsoftteams/manage-teams-auto-recording
 -->

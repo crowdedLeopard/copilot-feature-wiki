@@ -103,15 +103,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 103
+  confirmed: 103
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -211,8 +213,8 @@ cost: Low. Alternate lines have the same licensing requirements as the user's pr
 impact: Low. Only users an administrator gives alternate lines, and who use a Teams Phone Android device, notice a change.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing; rationale: cost / cost: Telephone numbers are acquired separately through the connectivity provider and are a deployment cost consideration. | Found: Telephone numbers for your tenant are acquired through the service provider that provides your tenant with connectivity and access to the Public Switched Telephone Network (PSTN). | Fix: Add https://learn.microsoft.com/microsoftteams/manage-phone-numbers-landing-page, titled 'Get telephone numbers in Microsoft Teams', to sources for the statement about numbers acquired through the connectivity provider. | Source: https://learn.microsoft.com/microsoftteams/manage-phone-numbers-landing-page
+- [supported, minor] Cost and licensing; rationale: cost / cost: Telephone numbers are acquired through the tenant's connectivity provider and are a deployment cost consideration. | Found: Telephone numbers aren't included with Teams Phone licensing. Telephone numbers for your tenant are acquired through the service provider that provides your tenant with connectivity and access to the Public Switched Telephone Network (PSTN). | Fix: Add https://learn.microsoft.com/microsoftteams/manage-phone-numbers-landing-page, titled 'Get telephone numbers in Microsoft Teams', to sources for the existing statement about acquiring numbers through the connectivity provider. | Source: https://learn.microsoft.com/microsoftteams/manage-phone-numbers-landing-page
 -->

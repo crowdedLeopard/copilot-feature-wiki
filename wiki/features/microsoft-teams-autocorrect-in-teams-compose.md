@@ -75,16 +75,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 43 statements not yet confirmed"
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 44 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-31"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 38
-  unconfirmed: 1
+  claims: 44
+  confirmed: 42
+  unconfirmed: 2
   contradicted: 0
   attempts: 0
   hash: "22e4536f58837660a9d139a4f507d12b"
@@ -174,8 +176,9 @@ cost: Low. It comes with the Teams desktop and Mac clients and Microsoft publish
 impact: High. It changes default typing behaviour for every Teams user on desktop and Mac, who will notice words being changed as they type.
 -->
 
-<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence; rationale: impact / behaviour: Every desktop and Mac user will encounter or notice an autocorrection the next time they type a message. | Found: Searched: Teams autocorrect compose undo correction dictionary commonly misspelled words. Read roadmap and both release notes; they promise correction of common misspellings, not an observable correction for every user or in every user's next message. | Fix: Replace the first sentence of Why it matters with 'This changes typing behaviour in Teams compose on desktop and Mac.' Replace the impact rationale with 'High. It changes default typing behaviour in Teams compose on desktop and Mac.'
+- [unsupported, major] Why it matters: first sentence; rationale: impact / behaviour: Every desktop and Mac user encounters or notices an autocorrection the next time they type a message. | Found: Searched: Teams autocorrect compose languages undo disable user spelling dictionary prerequisites. Read roadmap and both release notes: correction of commonly misspelled words is promised, not a visible correction for every user or every next message. | Fix: Replace the first sentence of Why it matters with 'This changes typing behaviour in Teams compose on desktop and Mac.' Replace the impact rationale with 'High. It changes default typing behaviour in Teams compose on desktop and Mac.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A changed word is sent as changed unless the user spots it. | Found: Searched: Teams autocorrect compose languages undo disable user spelling dictionary prerequisites. Read roadmap, both release notes and the multilingual spelling Support article; none describes persistence through sending or exhaustive conditions for reversal. | Fix: Replace 'A changed word in a message that records a decision, a figure or a name is sent as changed unless the user spots it' with 'An unintended correction could alter a message that records a decision, a figure or a name'.
 -->

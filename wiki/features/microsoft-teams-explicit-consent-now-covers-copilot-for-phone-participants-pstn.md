@@ -154,15 +154,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -267,8 +269,8 @@ cost: Low. Microsoft publishes no separate licence or charge for the consent pro
 impact: Low. Only phone participants in meetings and calls of users whose meeting or calling policy requires consent notice the prompt; in a tenant that has not turned consent on, nobody does.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The Teams Copilot calling guide says PSTN users also need a calling plan. | Found: For Public Switched Telephone Network (PSTN) calls, also assign a Teams Phone license and have a calling plan for your users. | Fix: Qualify the calling-plan wording in the licensing notes and body: 'The Copilot calling guide says to have a calling plan; the Teams Phone licensing page says a Microsoft Calling Plan licence is required when Microsoft provides PSTN access, but not when a different PSTN operator provides it.' Cite https://learn.microsoft.com/microsoftteams/teams-phone-licensing, which states: 'If you elect to use a PSTN operator other than Microsoft, then Microsoft doesn't require other licensing because the PSTN costs are incurred from your preferred operator.' | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The Teams Copilot calling guide says PSTN users also need a calling plan. | Found: For Public Switched Telephone Network (PSTN) calls, also assign a Teams Phone license and have a calling plan for your users. | Fix: Qualify the calling-plan wording in the licensing notes and body: 'The Copilot calling guide says to have a calling plan; the Teams Phone licensing page says a Microsoft Calling Plan licence is required when Microsoft provides PSTN access, but not when a different PSTN operator provides it.' Add https://learn.microsoft.com/microsoftteams/teams-phone-licensing to sources; it states: 'If you elect to use a PSTN operator other than Microsoft, then Microsoft doesn't require other licensing because the PSTN costs are incurred from your preferred operator.' | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription
 -->

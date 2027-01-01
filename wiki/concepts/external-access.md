@@ -156,14 +156,16 @@ changes:
     note: "Corrected: removed the claim that two Microsoft pages disagree on the Global policy default (the Set-CsExternalAccessPolicy reference now also gives EnableFederationAccess a default of True) and its open question; noted the Allow domains button label; added two sources."
   - date: "2026-12-31"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-31"
+  date: "2027-01-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 92
+  confirmed: 92
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -243,8 +245,10 @@ Changes made by a Teams admin through the admin centre or PowerShell are logged 
 - When does the Defender portal option for managing Teams blocked domains leave public preview, and does its licensing prerequisite change?
 - Does the External collaboration section in the Teams admin center replace the Users > External access path for these settings?
 
-<!-- verifier-findings (2026-12-31, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What it is: Two layers that must both allow it; Why it matters / default: Microsoft's admin article states that both organisation settings and user policies are turned on by default. | Found: Both the organization settings and user policies are turned on by default. | Fix: After this default statement, add: "The Grant-CsExternalAccessPolicy reference retains a conflicting initial-setup description saying that Microsoft Teams or Skype for Business Server users initially communicate only within their directory; this page follows the Teams admin article's stated defaults." Both sources are already cited: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat and https://learn.microsoft.com/powershell/module/microsoftteams/grant-csexternalaccesspolicy. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
 - [supported, minor] Risks and limits: Cloud and Skype limits / date: Skype consumer interoperability with Teams has not been supported since 5 May 2025. | Found: Starting May 5, 2025, Skype Consumer Interoperability with Teams is no longer supported and the parameter AllowPublicUsers can no longer be used. | Fix: After the retirement sentence, add: "The Teams admin article still describes configuring chat and calls with Skype users, whereas the Set-CsTenantFederationConfiguration reference states that support ended on 5 May 2025." Both sources are already cited: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat and https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration
+- [supported, minor] controls[0].ui; Governance controls table; What to check / admin-path: The tenant external-domain control is documented at Teams admin center > Users > External access > Teams and Skype for Business users in external organizations. | Found: In the Teams admin center, go to Users > External access. Next to Teams and Skype for Business users in external organizations, choose Allow only specific external domains. | Fix: Keep the cited Users > External access route, but add after the controls table: "Microsoft also documents External Collaboration > External access in the Teams admin center's left rail; it describes External access as the existing federation configuration page." Add https://learn.microsoft.com/microsoftteams/unified-external-collab-settings-management-experience to sources. Replace the second Open questions bullet with "Does the documented Users > External access route remain available alongside External Collaboration > External access?" The new article documents the additional route, not the removal of the old one. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
 -->

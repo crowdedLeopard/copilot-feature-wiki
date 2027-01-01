@@ -46,6 +46,12 @@ sources:
   - title: "Release notes for Microsoft Teams admin features"
     url: "https://learn.microsoft.com/officeupdates/teams-admin#october-12,-2023"
     kind: "learn"
+  - title: "Manage meeting policies for content sharing"
+    url: "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing"
+    kind: "learn"
+  - title: "Manage chat for sensitive Teams meetings"
+    url: "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings#options-for-meetings-without-chat"
+    kind: "learn"
   - title: "Take meeting notes in Microsoft Teams"
     url: "https://support.microsoft.com/office/3eadf032-0ef8-4d60-9e21-0691d317d103"
     kind: "docs"
@@ -55,7 +61,7 @@ sources:
 videos: []
 related: ["microsoft-teams-loop-meeting-notes-stored-in-the-meeting-organizer-s-onedrive","microsoft-teams-sensitivity-label-inheritance-for-loop-meeting-notes","cloud-policy","conditional-access","information-barriers"]
 controls:
-  - governs: "Whether users can create collaborative meeting notes in Teams"
+  - governs: "The tenant-wide SharePoint property for collaborative meeting notes creation and integration in Teams"
     scope: "tenant"
     ui: null
     api:
@@ -81,7 +87,7 @@ controls:
     note: "Loop's page says this does not apply to Teams integration outside Teams New Calendar. Changes take up to 90 minutes, or 24 hours with no earlier policy configurations."
 confidence: "medium"
 created: "2026-12-11"
-updated: "2026-12-23"
+updated: "2027-01-01"
 roadmapModified: "2026-04-03T22:15:57"
 changes:
   - date: "2026-12-11"
@@ -102,19 +108,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2027-01-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2027-01-01"
+    note: "Corrected: the first control row now names the tenant-wide SharePoint property it covers, and the notes under the table add Teams' separate per-user Shared notes meeting policy and its fewer-than-20-participants limit."
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2027-01-01"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "51af536104ba2df7e5c26f9f7201fc7a"
+  contradicted: 0
+  attempts: 0
+  hash: "98038baad2d1ee8935a6c43d33729737"
 ---
 
 ## What's changing
@@ -185,13 +195,15 @@ The SharePoint controls are tenant-wide; Teams New Calendar uses Cloud Policy, w
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create collaborative meeting notes in Teams</strong><br><small>Tenant</small><br><small class="controls__note">SharePoint Online administrator. Tenant-wide; can't be set per user. Loop's page says it does not apply to meeting notes in Teams New Calendar.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -IsCollabMeetingNotesFluidEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>The tenant-wide SharePoint property for collaborative meeting notes creation and integration in Teams</strong><br><small>Tenant</small><br><small class="controls__note">SharePoint Online administrator. Tenant-wide; can't be set per user. Loop's page says it does not apply to meeting notes in Teams New Calendar.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -IsCollabMeetingNotesFluidEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can create Loop components in Teams, which Loop's creation-path table lists for private meeting notes</strong><br><small>Tenant</small><br><small class="controls__note">Also turns off Loop components in Teams chats and channels. Tenant-wide; can't be set per user.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -IsLoopEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can create Loop components in Teams New Calendar, Outlook, OneNote and Whiteboard</strong><br><small>Group</small><br><small class="controls__note">Loop's page says this does not apply to Teams integration outside Teams New Calendar. Changes take up to 90 minutes, or 24 hours with no earlier policy configurations.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Choose the scope › Configure Settings › Create and view Loop files in Microsoft apps that support Loop <a href="https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 All three settings decide whether new Loop content can be created; Loop's admin page says they do not restrict access to existing Loop files. To block access to existing notes, the page points to Conditional Access policies, and to restrict collaboration between groups, to Information Barriers.
+
+Teams separately documents a per-user Shared notes policy at Teams admin center > Meetings > Meeting policies > policy > Content sharing > Shared notes ([Manage meeting policies for content sharing](https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing); see also [Options for meetings without chat](https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings#options-for-meetings-without-chat)). Its content-sharing guidance describes the Meeting Notes tab as supported only in meetings with fewer than 20 participants.
 
 Microsoft's Loop admin page is not consistent about which SharePoint property governs notes in private meetings. Its summary table assigns collaborative meeting notes in Teams to IsCollabMeetingNotesFluidEnabled, while its creation-path table says a Teams private meeting (Teams In Meeting experience and Teams Classic Calendar) checks IsLoopEnabled, and a private meeting in Teams New Calendar checks the Cloud Policy settings. Set all of them if the aim is to turn notes off.
 
@@ -207,10 +219,4 @@ The two SharePoint properties apply to the whole tenant and can't be set per use
 risk: Low. The change extends collaborative meeting notes, which Loop's admin page says default to on, to one more meeting type; the notes stay in OneDrive or SharePoint, with creation governed by tenant-wide SharePoint controls or group-scoped Cloud Policy, depending on the calendar in use.
 cost: Low. Loop's requirements page asks only for a OneDrive or SharePoint licence; the indirect cost is storage, which counts against the organisation's SharePoint quota, and user communication.
 impact: Medium. People who start instant meetings with Meet now from the calendar get a Notes option they did not have there before; administrators see no new setting.
--->
-
-<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui; Governance controls: first row / absence: No admin UI is documented for controlling whether users can create collaborative meeting notes in Teams. | Found: go to **Meetings** > **Meeting policies**. Select the policy that you want to edit. Go to the **Content sharing** section. This setting controls whether a user can create and share notes in a meeting. | Fix: Narrow controls[0].governs and its rendered row label to 'The tenant-wide SharePoint property for collaborative meeting notes creation and integration in Teams', so the null UI describes that property rather than all meeting-notes controls. Keep its tenant scope and SharePoint command. Add after the table: 'Teams separately documents a per-user Shared notes policy at Teams admin center > Meetings > Meeting policies > policy > Content sharing > Shared notes. Its content-sharing guidance describes the Meeting Notes tab as supported only in meetings with fewer than 20 participants.' Cite https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing and https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings#options-for-meetings-without-chat; these describe a distinct policy, not a per-user version of the SharePoint property. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing
 -->

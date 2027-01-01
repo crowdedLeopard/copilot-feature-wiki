@@ -152,15 +152,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-30"
+  date: "2027-01-01"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -271,9 +273,9 @@ cost: Low. Admin time and organiser communication are the only costs the sources
 impact: Medium. Organisers and presenters notice if an admin enforces it: presenters who can record today could lose that ability, and organisers could lose the per-meeting choice.
 -->
 
-<!-- verifier-findings (2026-12-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui; Governance controls table / admin-path: The listed Purview navigation and label-wizard steps reach Settings for Teams meetings and chats. | Found: On the **Settings for Teams meetings and chats** page, choose the following values: ... Select **Control who can record and transcribe** and choose **Organizers and co-organizers** from the dropdown list. | Fix: Replace controls[4].ui.path and the rendered path with 'Solutions > Information protection > Labels > Create a label > Define the scope for this label > Choose protection settings for types of items you selected > Protect Teams meetings and chats > Settings for Teams meetings and chats > Control who can record and transcribe'. The existing path stops on the right page but omits its final control. | Source: https://learn.microsoft.com/microsoftteams/configure-meetings-sensitive-protection
-- [supported, minor] Governance controls: final paragraph / applicability: Learn says preventing recording entirely requires Teams admin center recording policy rather than a template or sensitivity label. | Found: If you need to prevent meetings and events from being recorded entirely, you must use the recording policies in the Teams admin center. ... can't be applied through a meeting template or sensitivity label. | Fix: After this sentence, add: 'Microsoft Learn gives conflicting guidance here: Use Teams meeting templates, sensitivity labels, and admin policies together for sensitive meetings, updated December 29, 2026, says sensitivity labels can enforce automatic recording even if the recording admin policy is Off (https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies).' That page states: 'Can enforce automatic recording even if admin policy for recording is Off.' Keep this attributed as a documentation conflict rather than asserting that either page settles the effective behavior. | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options
+- [supported, minor] controls[4].ui; Governance controls table / admin-path: The printed Purview navigation and label-wizard route reaches Settings for Teams meetings and chats. | Found: On the **Settings for Teams meetings and chats** page, choose the following values: Select **Control who can record and transcribe** and choose **Organizers and co-organizers** from the dropdown list. | Fix: Replace controls[4].ui.path and the rendered path with 'Solutions > Information protection > Labels > Create a label > Define the scope for this label > Choose protection settings for types of items you selected > Protect Teams meetings and chats > Settings for Teams meetings and chats > Control who can record and transcribe'. The current route stops on the correct page but omits the final control. | Source: https://learn.microsoft.com/microsoftteams/configure-meetings-sensitive-protection
+- [supported, minor] Governance controls: final paragraph; controls[1].note / applicability: Learn says preventing recording entirely requires Teams admin center recording policies rather than a template or sensitivity label. | Found: If you need to prevent meetings and events from being recorded entirely, you must use the recording policies in the Teams admin center. This setting applies to the people or groups that you specify, but can't be applied through a meeting template or sensitivity label. | Fix: After this statement in Governance controls, add: 'Microsoft Learn gives conflicting guidance: Use Teams meeting templates, sensitivity labels, and admin policies together for sensitive meetings says sensitivity labels can enforce automatic recording even if the recording admin policy is Off (https://learn.microsoft.com/microsoftteams/meeting-templates-sensitivity-labels-policies).' Keep this attributed as a documentation conflict, rather than asserting which page settles effective behaviour. | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options
 -->

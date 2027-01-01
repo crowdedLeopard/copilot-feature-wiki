@@ -94,15 +94,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 59
+  confirmed: 58
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -209,8 +211,8 @@ cost: Low. Except when joining meetings anonymously, users need a Microsoft Team
 impact: Low. With the setting off by default, nobody notices until an administrator enables it; once enabled, people on affected calls and meetings hear the announcement when recording or transcription starts.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout, first bullet; Governance controls / consistency: The checklist asks administrators to assign a calling policy to a test group, but the controls table documents only meeting-policy assignment. | Found: Set `-RecordingAndTranscriptionAudioNotification Enabled` on a pilot meeting policy and calling policy and assign them to a test group. ... Which groups receive a meeting policy that has the setting enabled | Fix: Replace the first At rollout bullet with: 'Set `-RecordingAndTranscriptionAudioNotification Enabled` on a pilot meeting policy and calling policy; assign the meeting policy to a test group.'
+- [contradicted, minor] Governance guidance: At rollout, first bullet; Governance controls table / consistency: The pilot checklist asks administrators to assign both meeting and calling policies to a group, while the table documents only meeting-policy assignment. | Found: Set `-RecordingAndTranscriptionAudioNotification Enabled` on a pilot meeting policy and calling policy and assign them to a test group. ... Which groups receive a meeting policy that has the setting enabled | Fix: Replace the first At rollout bullet with: 'Set `-RecordingAndTranscriptionAudioNotification Enabled` on a pilot meeting policy and calling policy; assign the meeting policy to a test group.'
 -->
