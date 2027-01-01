@@ -83,15 +83,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,8 +199,8 @@ cost: Low. The only cost the sources show is admin and reviewer time; Communicat
 impact: Low. Communication Compliance admins and the reviewers who receive alert emails are the people who would notice a change.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: The Defender route is Email & collaboration > Policies & rules > Alert policy > policy > Actions > Edit > Edit Policy > Trigger settings. | Found: Select the policy you want to update from the list. In the Actions column, select the three dots then select Edit. ... In the Edit Policy pane ... If applicable, you can also modify the Trigger settings for the policy. | Fix: In controls[0].ui.path and the corresponding rendered route, use 'Email & collaboration > Policies & rules > Alert policy > policy > Actions > three dots > Edit > Edit Policy > Trigger settings'. The cited page explicitly places the three-dot menu before Edit. | Source: https://learn.microsoft.com/defender-xdr/alert-policies
+- [supported, minor] controls[0].ui; controls[0].note; Governance controls: first row / admin-path: The Defender route is Email & collaboration > Policies & rules > Alert policy > policy > Actions > Edit > Edit Policy > Trigger settings. | Found: In the **Actions** column, select the three dots then select **Edit**. ... In the **Edit Policy** pane ... If applicable, you can also modify the **Trigger settings** for the policy. | Fix: Set controls[0].ui.path and its rendered route to 'Email & collaboration > Policies & rules > Alert policy > policy > Actions > three dots > Edit > Edit Policy > Trigger settings'. The cited page includes the three-dot menu before Edit; its omission is minor, not an unsupported route. | Source: https://learn.microsoft.com/defender-xdr/alert-policies
 -->

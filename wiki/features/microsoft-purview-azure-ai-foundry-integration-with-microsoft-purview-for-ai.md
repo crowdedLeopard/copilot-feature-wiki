@@ -134,15 +134,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 88
+  confirmed: 88
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -247,8 +249,8 @@ cost: Variable. Managing policies for Foundry interactions requires Purview pay-
 impact: Low. Compliance and Foundry administrators notice it; developers may need to pass user context for policies to apply.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment; Scope; Governance guidance / applicability: Data security policies also support API calls that explicitly include user context. | Found: Data Security Policies for Microsoft Foundry interactions are supported only for API calls that use Microsoft Entra ID authentication with a user-context token, or for API calls that explicitly include user context. | Fix: After the user-context requirements in Why it matters, add: "Microsoft's pages differ here: the Defender for Cloud onboarding page also permits calls that explicitly include user context, while the Purview Foundry page names only Entra ID user-context tokens and says other authentication scenarios have Audit and Activity Explorer visibility only." Cite https://learn.microsoft.com/azure/defender-for-cloud/ai-onboarding and https://learn.microsoft.com/purview/ai-azure-foundry. | Source: https://learn.microsoft.com/azure/defender-for-cloud/ai-onboarding
+- [supported, minor] Why it matters; Risk assessment; Scope; Governance guidance / applicability: Data security policies also support calls that explicitly include user context. | Found: Data Security Policies for Microsoft Foundry interactions are supported only for API calls that use Microsoft Entra ID authentication with a user-context token, or for API calls that explicitly include user context. | Fix: After the user-context requirements in Why it matters, add: "Microsoft's pages differ here: the Defender for Cloud onboarding page also permits calls that explicitly include user context, while the Purview Foundry page names only Entra ID user-context tokens and says other authentication scenarios have Audit and Activity Explorer visibility only." Cite https://learn.microsoft.com/azure/defender-for-cloud/ai-onboarding and https://learn.microsoft.com/purview/ai-azure-foundry. | Source: https://learn.microsoft.com/azure/defender-for-cloud/ai-onboarding
 -->

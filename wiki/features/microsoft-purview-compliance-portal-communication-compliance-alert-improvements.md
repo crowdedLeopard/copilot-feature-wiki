@@ -107,15 +107,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 59
+  confirmed: 58
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -219,10 +221,10 @@ cost: Low. Communication Compliance is included in the subscriptions the Microso
 impact: Low. Communication Compliance admins and the reviewers who receive alert emails notice the change; Microsoft describes nothing new for the users whose messages are checked.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Autonomy & actions / behaviour: Alert email notifies recipients when policy matches generate an alert. | Found: After the required number of policy matches is met for a particular alert, the alert is created and email is sent to the alert recipient. | Fix: Add https://learn.microsoft.com/purview/communication-compliance-investigate-remediate to sources for the alert-email explanation and the description of reviewer-led remediation. | Source: https://learn.microsoft.com/purview/communication-compliance-investigate-remediate
-- [supported, minor] controls[1].ui; controls[1].note; Governance controls table; Governance guidance / admin-path: The Alert policies page in Microsoft Purview holds the existing activity-count, period and specific-user triggers. | Found: You can change the default settings for triggers on number of activities, period for the activities, and for specific users in alert policies on the **Alert policies** page in Microsoft Purview. | Fix: The cited page names the destination but not its navigation, and its linked guide gives a different portal. Replace the row's UI with surface 'Microsoft Defender portal', path 'Email & collaboration > Policies & rules > Alert policy > policy > Edit > Trigger settings', and docs https://learn.microsoft.com/defender-xdr/alert-policies. Add that source and replace the note with 'Existing control, not the new alerts page. The Communication Compliance page calls this a Microsoft Purview page; the linked alert-policy guide supplies this Microsoft Defender route and says trigger settings can be modified if applicable.' | Source: https://learn.microsoft.com/purview/communication-compliance-policies
-- [unsupported, minor] rationale: risk / behaviour: With the new recipient customization, alerts still go to people working inside Communication Compliance. | Found: Searched: "Communication Compliance" "alert" "recipients" "role". Read MC920304 and opened permissions, planning and investigation pages. They specify roles for reviewing alerts, but do not establish this audience for the newly configurable email recipients. | Fix: Remove 'and alerts still go to people working inside Communication Compliance' from the risk rationale. The body already correctly says MC920304 does not specify recipient-role requirements.
+- [supported, minor] Why it matters; Risk assessment: Autonomy & actions / behaviour: Alert email notifies recipients when policy matches generate an alert. | Found: After the required number of policy matches is met for a particular alert, the alert is created and email is sent to the alert recipient. | Fix: Add https://learn.microsoft.com/purview/communication-compliance-investigate-remediate to sources for the explanation of alert email notifications. | Source: https://learn.microsoft.com/purview/communication-compliance-investigate-remediate
+- [supported, minor] controls[1].ui; controls[1].note; Governance controls table; Governance guidance / admin-path: The existing activity-count, period and specific-user triggers are on the Alert policies page in Microsoft Purview. | Found: You can change the default settings for triggers on number of activities, period for the activities, and for specific users in alert policies on the Alert policies page in Microsoft Purview. | Fix: The cited page supports this destination but omits navigation; its linked guide gives a different portal. Replace controls[1].ui with surface 'Microsoft Defender portal', path 'Email & collaboration > Policies & rules > Alert policy > policy > Edit > Trigger settings', and docs https://learn.microsoft.com/defender-xdr/alert-policies. Add that source. Replace the note with 'Existing control, not the new alerts page. The Communication Compliance page calls this a Microsoft Purview page; the linked alert-policy guide supplies this Microsoft Defender route and says trigger settings can be modified if applicable.' Update the rendered row to match. | Source: https://learn.microsoft.com/purview/communication-compliance-policies
+- [unsupported, minor] rationale: risk / behaviour: With the new recipient customization, alerts still go to people working inside Communication Compliance. | Found: Searched: "Communication Compliance" new alert email recipients role requirements notification content. Read MC920304; opened permissions, planning and investigation pages. Reviewer access requirements do not establish the audience of newly configurable email recipients. | Fix: Remove ', and alerts still go to people working inside Communication Compliance' from the risk rationale. The body already states that MC920304 does not specify recipient-role requirements.
 -->

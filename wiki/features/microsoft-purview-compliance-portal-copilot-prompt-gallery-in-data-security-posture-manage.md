@@ -144,15 +144,17 @@ changes:
     note: "Corrected the overage row: Number of overage units sets the maximum for the selected capacity, not a tenant-wide cap, as SCUs are not shared between workspaces. Noted the FAQ's 0 to 999 overage range and completed the role assignment path."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 93
+  confirmed: 93
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -255,8 +257,8 @@ cost: Variable. DSPM needs Microsoft 365 E5 or Microsoft Purview Suite, and ever
 impact: Low. Only data security staff who hold a DSPM role and Security Copilot access see the gallery; end users notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Meter / cost: Microsoft publishes SCU pricing on its Security Copilot pricing page. | Found: You'll be charged for 4 SCUs (at $4 per provisioned SCU) plus 3.2 SCUs (at $6 per overage SCU), totaling $35.20 for that hour. | Fix: Add https://azure.microsoft.com/pricing/details/microsoft-security-copilot/ to sources with the title 'Microsoft Security Copilot pricing'; no change to the pricing sentence is needed. | Source: https://azure.microsoft.com/pricing/details/microsoft-security-copilot/
+- [supported, minor] Cost and licensing: Meter / cost: Microsoft publishes SCU prices on its Security Copilot pricing page. | Found: You'll be charged for 4 SCUs (at $4 per provisioned SCU) plus 3.2 SCUs (at $6 per overage SCU), totaling $35.20 for that hour. | Fix: Add https://azure.microsoft.com/pricing/details/microsoft-security-copilot/ to sources with the title 'Microsoft Security Copilot pricing'. Leave the pricing sentence unchanged. | Source: https://azure.microsoft.com/pricing/details/microsoft-security-copilot/
 -->

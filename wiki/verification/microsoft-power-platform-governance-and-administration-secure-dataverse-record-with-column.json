@@ -3,7 +3,7 @@
   "roadmapId": 577860,
   "title": "Power Platform: secure Dataverse records with column-based filtering",
   "status": "verified-with-gaps",
-  "date": "2026-12-24",
+  "date": "2027-01-01",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 51,
-    "confirmed": 51,
+    "claims": 46,
+    "confirmed": 46,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 6
   },
-  "summary": "The briefing passes: its roadmap facts, preview access model and documented controls are supported. Minor corrections should identify the API request properties, complete the security-role path, clarify the existing Dataverse licensing entitlement and cite the supporting licensing and deployment documentation.",
+  "summary": "The briefing passes: Microsoft documentation supports the preview access model, configuration paths and API operations, and the roadmap facts match the record. Minor corrections should complete the security-role path, move request-body descriptions into the control notes, and acknowledge the published general Dataverse licensing requirement.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing: first paragraph",
+      "where": "title; summary; What's changing",
       "type": "record",
       "claim": "The enhancement secures Dataverse records using column attribute values rather than traditional ownership.",
       "status": "supported",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing: first paragraph",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Security administrators can define access by business dimensions such as region or department.",
+      "claim": "Security admins can define access by business dimensions such as region or department.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This allows security admins to define access based on business dimensions such as region or department",
@@ -48,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "summary; What's changing: first paragraph",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The enhancement is aimed at reporting and aggregated datasets without natural record ownership.",
+      "claim": "The enhancement suits reporting and aggregated datasets where records have no natural owner.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "making it ideal for scenarios where record ownership does not exist—such as reporting and aggregated datasets.",
@@ -59,18 +59,7 @@
     },
     {
       "n": 4,
-      "where": "Why it matters: first sentence",
-      "type": "record",
-      "claim": "The approach removes artificial ownership or complex sharing models and simplifies administration at scale.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "By eliminating the need for artificial ownership or complex sharing models, this approach simplifies security administration, improves scalability",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: status; What's changing: third paragraph",
+      "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
@@ -80,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "January CY2027 is the roadmap target, not a confirmed general availability date.",
+      "claim": "The roadmap target is January CY2027, not a confirmed general availability date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\", \"status\": \"In development\"",
@@ -91,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap preview target is October CY2026.",
+      "claim": "The roadmap preview date is October CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"October CY2026\"",
@@ -102,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -113,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: platforms",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -124,43 +113,21 @@
       "fix": null
     },
     {
+      "n": 9,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 10,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The roadmap includes General Availability as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The roadmap includes Preview as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Power Platform governance and administration.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Power Platform governance and administration\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing: second paragraph; controls notes; Scope",
-      "type": "availability",
-      "claim": "Microsoft Learn documents filter-based security as a preview.",
+      "where": "What's changing; controls[0].note; controls[1].note; Scope",
+      "type": "behaviour",
+      "claim": "Microsoft Learn documents filter-based security and filtered record ownership as preview features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
       "quote": "This feature is in preview. Preview features aren't meant for production use and may have restricted functionality.",
@@ -168,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing: second paragraph",
+      "n": 11,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Record Filters use FetchXML.",
+      "claim": "Record Filters use FetchXML to define which records qualify for access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
       "quote": "Record Filter: Uses FetchXML to identify records that qualify for access.",
@@ -179,8 +146,8 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing: second paragraph",
+      "n": 12,
+      "where": "What's changing; Governance controls",
       "type": "behaviour",
       "claim": "Entity Record Filters associate Record Filters with Dataverse tables.",
       "status": "supported",
@@ -190,19 +157,19 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Governance guidance: At rollout; controls[1].note",
-      "type": "applicability",
+      "n": 13,
+      "where": "What's changing; Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
       "claim": "Filter privileges are granted through security roles assigned to users or teams.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
+      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security#grant-filter-privileges-in-security-roles",
       "quote": "Select the filter privilege. Grant the privilege to the role. Assign the role to users or teams.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing: second paragraph",
+      "n": 14,
+      "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Filtered record ownership tables have no record owner.",
       "status": "supported",
@@ -212,87 +179,43 @@
       "fix": null
     },
     {
+      "n": 15,
+      "where": "What's changing",
+      "type": "applicability",
+      "claim": "Filter-based security can also be applied to user or team-owned and organisation-owned tables.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
+      "quote": "You can apply filter-based security to user or team, and organization record ownership, and filtered record ownership tables.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "The enhancement removes the need for artificial ownership or complex sharing models.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "By eliminating the need for artificial ownership or complex sharing models",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "The roadmap describes simpler security administration and improved scalability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "this approach simplifies security administration, improves scalability",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 18,
-      "where": "What's changing: second paragraph",
-      "type": "applicability",
-      "claim": "Filters can be added to existing user or team-owned tables.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
-      "quote": "You can also apply filter-based security to existing user or team record ownership tables.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing: second paragraph",
-      "type": "applicability",
-      "claim": "Filters can be added to organization-owned tables.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
-      "quote": "You can also apply filter-based security to organization record ownership tables.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "On user-owned tables, filter privileges add access and do not reduce ownership-based access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
-      "quote": "For user or team record ownership tables, filter privileges add row-level access to ownership-based security. They don't replace or reduce access granted through ownership, sharing, or security role privileges.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Filtered ownership records cannot be shared.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
-      "quote": "Can't be shared with users or teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Filtered ownership records cannot be assigned.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
-      "quote": "Can't be assigned to users or teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Dataverse grants the All records privilege to System Administrator when a filtered ownership table is created.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
-      "quote": "When you create a filtered record ownership table, Dataverse creates a global All records filter privilege and grants it to the System Administrator security role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "This is an access-control model, not an autonomous action capability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
-      "quote": "When a user accesses data, Dataverse evaluates the filters from the user's security roles and team memberships. A matching filter grants the corresponding data access operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Why it matters; Risk assessment: Change & support; rationale: risk",
-      "type": "behaviour",
-      "claim": "Effective filtered access combines the filters authorized through users' roles and team memberships.",
+      "claim": "Effective access combines filters from a user's security roles and team memberships.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
       "quote": "Dataverse combines all authorized filters from the user's security roles and team memberships. A record that matches any authorized filter receives the corresponding access.",
@@ -300,54 +223,142 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Scope; controls[0].note; Governance controls table",
-      "type": "role",
-      "claim": "The System Administrator security role is required to configure the feature in preview.",
+      "n": 19,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout; rationale: risk",
+      "type": "behaviour",
+      "claim": "On user-owned tables, filter privileges add access and do not reduce existing ownership-based access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
-      "quote": "A user with the system administrator security role must configure the feature and security roles.",
+      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security#effective-access",
+      "quote": "For user or team record ownership tables, filter privileges add row-level access to ownership-based security. They don't replace or reduce access granted through ownership, sharing, or security role privileges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Filtered ownership records cannot be shared with users or teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
+      "quote": "Can't be shared with users or teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Filtered ownership records cannot be assigned to users or teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
+      "quote": "Can't be assigned to users or teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Dataverse automatically grants the All records filter privilege to System Administrator when a filtered ownership table is created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
+      "quote": "When you create a filtered record ownership table, Dataverse creates a global All records filter privilege and grants it to the System Administrator security role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature is an access model based on configured filters, rather than an autonomous actor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
+      "quote": "When a user accesses data, Dataverse evaluates the filters from the user's security roles and team memberships. A matching filter grants the corresponding data access operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.model; licensing.notes",
+      "type": "licensing",
+      "claim": "Licensing is classified as unknown although the page acknowledges general Dataverse licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "Accessing an environment with Dataverse requires all users to have a corresponding standalone Power Platform license for each service being utilized.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included'. Set licensing.notes to 'Existing Dataverse licensing applies: a user accessing an app running on Dataverse needs the Power Apps per app or per user plan, depending on the scenario. No licence specific to filter-based security is published as of January 2027.' Add https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq to sources."
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a separate licence or licence change specific to filter-based security.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dataverse filtered record ownership filter-based security licensing price license; \"filtered record ownership\" \"license\" \"pricing\". Opened the feature's admin, maker and developer guides and Power Platform licensing FAQs; no feature-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "General Dataverse licensing applies to apps using these tables.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "a user accessing an app running on Dataverse needs to be licensed by either the Power Apps per app or per user plan depending on the customer scenario.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Power Apps maker path through environment, Solutions, solution, New table and advanced properties reaches Filtered (preview) record ownership.",
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Dataverse storage capacity rules apply to the feature's tables.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership#create-a-filtered-record-ownership-table",
-      "quote": "Select your environment. Go to Solutions, open the solution you want or create a new one. Select New table on the command bar, and then select Table (advanced properties). Enter a table Display name. From the Record ownership list, select Filtered (preview).",
+      "source": "https://learn.microsoft.com/power-platform/admin/capacity-storage",
+      "quote": "All Dataverse tables, including system tables, are included in the storage capacity reports.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[0].note; Governance controls table",
-      "type": "admin-path",
-      "claim": "Within a solution, + New > More > Other > Record Filter creates a Record Filter separately from the table.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "General availability pricing specific to filter-based security has not been published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership#create-a-record-filter",
-      "quote": "Go to Solutions and create a new solution or open an existing solution. Select + New. Select More and Other. Select Record Filter.",
+      "source": null,
+      "quote": "Searched: Dataverse filtered record ownership filter-based security licensing price license; \"filtered record ownership\" \"license\" \"pricing\". Opened admin, maker and developer feature guides, Power Platform licensing FAQs and capacity-storage; no feature-specific GA price found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[0].note; Governance controls table",
-      "type": "admin-path",
-      "claim": "EntityRecordFilter is subsequently created from the solution's + New > More > Other menu.",
+      "where": "Scope; controls[0].note; Governance controls table",
+      "type": "role",
+      "claim": "The System Administrator security role is required to configure the feature and its security roles in the preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership#create-an-entity-record-filter",
-      "quote": "Return to your Solution. Select + New. Select More and Other. Select EntityRecordFilter.",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership#prerequisites",
+      "quote": "A user with the system administrator security role must configure the feature and security roles.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Power Apps (maker) > environment > Solutions > solution > New table > Table (advanced properties) > Record ownership > Filtered (preview) creates a filtered ownership table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership#create-a-filtered-record-ownership-table",
+      "quote": "Go to Solutions, open the solution you want or create a new one. Select New table on the command bar, and then select Table (advanced properties). ... From the Record ownership list, select Filtered (preview).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "controls[0].api; controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "POST [Organization URI]/api/data/v9.2/recordfilters creates a Record Filter with a request body rather than creating a table.",
+      "claim": "POST [Organization URI]/api/data/v9.2/recordfilters creates a Record Filter using a request body, not a table.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership#create-a-record-filter",
       "quote": "Create a recordfilter row. ... POST [Organization URI]/api/data/v9.2/recordfilters HTTP/1.1 ... \"fetchxml\": \"<fetch><entity name=\\\"new_store\\\"><filter type=\\\"and\\\">",
@@ -355,10 +366,10 @@
       "fix": "Remove ', each with a request body' from controls[0].api.call and the rendered call, retaining both POST endpoints. Add to controls[0].note and the rendered note: 'The recordfilters request body sets fetchxml.'"
     },
     {
-      "n": 31,
+      "n": 32,
       "where": "controls[0].api; controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "POST [Organization URI]/api/data/v9.2/entityrecordfilters associates the filter with a table using a request body.",
+      "claim": "POST [Organization URI]/api/data/v9.2/entityrecordfilters creates the association between a Record Filter and a table.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership#associate-the-filter-with-a-table",
       "quote": "Use the RecordFilterId single-valued navigation property to associate the record filter. ... POST [Organization URI]/api/data/v9.2/entityrecordfilters HTTP/1.1 ... \"objecttypecode\": \"new_store\", \"RecordFilterId@odata.bind\": \"/recordfilters(",
@@ -366,29 +377,51 @@
       "fix": "Keep the entityrecordfilters POST endpoint. Add to controls[0].note and the rendered note: 'The entityrecordfilters request body sets objecttypecode to the table logical name and RecordFilterId@odata.bind to the Record Filter.'"
     },
     {
-      "n": 32,
+      "n": 33,
+      "where": "controls[0].note; Governance controls table",
+      "type": "admin-path",
+      "claim": "Inside a Power Apps solution, + New > More > Other > Record Filter opens separate Record Filter creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership#create-a-record-filter",
+      "quote": "Go to Solutions and create a new solution or open an existing solution. Select + New. Select More and Other. Select Record Filter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].note; Governance controls table",
+      "type": "admin-path",
+      "claim": "EntityRecordFilter is created separately through the solution's + New > More > Other menu.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership#create-an-entity-record-filter",
+      "quote": "Return to your Solution. Select + New. Select More and Other. Select EntityRecordFilter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "controls[1].ui; controls[1].note; Governance controls table",
       "type": "admin-path",
-      "claim": "Manage > Environments > environment > Settings > Users + permissions > Security roles > role reaches the role whose filter privileges are configured.",
+      "claim": "Power Platform admin center > Manage > Environments > environment > Settings > Users + permissions > Security roles > role reaches the role whose filter privileges are configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/create-edit-security-role#edit-privileges-of-a-security-role",
       "quote": "Select Manage on the navigation pane. ... select Environments and then select an environment. ... select Settings. Expand Users + permissions and select Security roles. Choose the security role you want to edit.",
       "severity": "minor",
-      "fix": "Complete controls[1].ui.path and the rendered path as 'Manage > Environments > environment > Settings > Users + permissions > Security roles > role > target table > filter privilege'. The last selections are documented at https://learn.microsoft.com/power-platform/admin/filter-based-security#grant-filter-privileges-in-security-roles."
+      "fix": "Complete controls[1].ui.path and the rendered path as 'Manage > Environments > environment > Settings > Users + permissions > Security roles > role > target table > filter privilege'. The final selections are documented at https://learn.microsoft.com/power-platform/admin/filter-based-security#grant-filter-privileges-in-security-roles."
     },
     {
-      "n": 33,
+      "n": 36,
       "where": "controls[1].api; controls[1].note; Governance controls table",
       "type": "command",
-      "claim": "The role-bound AddPrivilegesRole POST adds existing privileges to an existing role through a Privileges collection of RolePrivilege values.",
+      "claim": "The versioned role-bound AddPrivilegesRole POST adds existing privileges to an existing role using a Privileges collection of RolePrivilege values.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/web-api-functions-actions-sample#section-8-bound-action-addprivilegesrole",
       "quote": "Pass the list as the AddPrivilegesRole.Privileges parameter. ... POST [Organization Uri]/api/data/v9.2/roles(44ee44ee-ff55-aa66-bb77-88cc88cc88cc)/Microsoft.Dynamics.CRM.AddPrivilegesRole HTTP/1.1",
       "severity": "minor",
-      "fix": "Set controls[1].api.call and the rendered call to 'POST [Organization URI]/api/data/v9.2/roles(<roleid>)/Microsoft.Dynamics.CRM.AddPrivilegesRole'. Add to the note: 'The request body supplies a Privileges collection of RolePrivilege values.' Add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/web-api-functions-actions-sample#section-8-bound-action-addprivilegesrole to sources for the versioned call. The cited AddPrivilegesRole reference opens and confirms the role binding and Privileges parameter."
+      "fix": "Set controls[1].api.call and the rendered call to 'POST [Organization URI]/api/data/v9.2/roles(<roleid>)/Microsoft.Dynamics.CRM.AddPrivilegesRole'. Add to its note: 'The request body supplies a Privileges collection of RolePrivilege values.' Add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/web-api-functions-actions-sample#section-8-bound-action-addprivilegesrole to sources. The existing AddPrivilegesRole reference confirms the role binding and Privileges parameter."
     },
     {
-      "n": 34,
+      "n": 37,
       "where": "controls[1].note; Governance controls table",
       "type": "command",
       "claim": "RolePrivilege has a RecordFilterId property.",
@@ -399,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 38,
       "where": "controls[1].note; Governance controls table",
       "type": "command",
       "claim": "RolePrivilege has a RecordFilterUniqueName property.",
@@ -410,117 +443,40 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[2].ui; controls[2].api; Governance controls: final paragraph",
-      "type": "absence",
-      "claim": "No tenant-wide availability switch for filter-based security is documented on the UI or automation surface.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"filter-based security\" \"tenant-wide\"; \"filter-based security\" \"tenant\" switch enable Power Platform API PowerShell. Opened tenant-settings and the admin, maker and developer feature guides; no tenant switch documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: defaultState; Governance controls: final paragraph",
-      "type": "default",
-      "claim": "The new access control is admin-opt-in because an administrator must configure filters and grant their privileges through roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
-      "quote": "A user with the system administrator security role must configure the feature and security roles. ... After creating the record filter and entity record filter, grant the filter for the required Create, Read, Write, Delete, Append, or Append to table privileges in a security role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.model; licensing.notes",
-      "type": "licensing",
-      "claim": "Licensing is classified as unknown despite the published general Dataverse licensing requirement and the absence of a feature-specific entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "Accessing an environment with Dataverse requires all users to have a corresponding standalone Power Platform license for each service being utilized.",
-      "severity": "minor",
-      "fix": "Set licensing.model to 'included'. Set licensing.notes to 'Existing Dataverse licensing applies: a user accessing an app running on Dataverse needs the Power Apps per app or per user plan, depending on the scenario. No licence specific to filter-based security is published as of December 2026.' Add https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq to sources."
-    },
-    {
       "n": 39,
-      "where": "Cost and licensing: first sentence; rationale: cost",
+      "where": "controls[2].ui; controls[2].api; controls[2].note; Governance controls",
       "type": "absence",
-      "claim": "Microsoft has not published a separate licence requirement for filter-based security.",
+      "claim": "Microsoft Learn documents no tenant-wide availability switch for filter-based security on the admin UI or API surfaces.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Dataverse filter-based security filtered record ownership licensing price general availability. Opened filter-based-security, both filtered ownership guides, powerapps-flow-licensing-faq and the cited table-licensing link's Dynamics 365 guidance; no separate feature licence found.",
+      "quote": "Searched: \"filter-based security\" \"tenant\" \"switch\" Power Platform API pac admin; Dataverse filter-based security preview tenant enable disable switch rollout default. Read the admin, maker and developer feature guides and pac admin/governance search excerpts; no such switch found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Dataverse product licensing applies.",
+      "where": "Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "Record Filters are solution components.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "Accessing an environment with Dataverse requires all users to have a corresponding standalone Power Platform license for each service being utilized.",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
+      "quote": "All solution components created by the examples are associated with this solution. ... MSCRM.SolutionUniqueName: <Solution Unique Name>",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Cost and licensing: second sentence",
-      "type": "cost",
-      "claim": "Dataverse table storage capacity accounting applies.",
+      "where": "Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "Entity Record Filters are solution components.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/capacity-storage",
-      "quote": "All Dataverse tables, including system tables, are included in the storage capacity reports. ... Database only: All other tables count for your database",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
+      "quote": "All solution components created by the examples are associated with this solution. ... POST [Organization URI]/api/data/v9.2/entityrecordfilters HTTP/1.1 ... MSCRM.SolutionUniqueName: <Solution Unique Name>",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Cost and licensing: final sentence",
-      "type": "absence",
-      "claim": "A general availability price specific to this feature has not been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse filter-based security filtered record ownership licensing price general availability. Opened the preview admin, maker and developer guides, capacity-storage, licensing FAQ and the cited table-licensing redirect; no feature-specific GA price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "What's changing: third paragraph; Open questions: sovereign clouds",
-      "type": "absence",
-      "claim": "Sovereign-cloud availability for this feature is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"filtered record ownership\" \"GCC\"; Dataverse filter-based security tenant enable disable switch preview rollout sovereign GCC column security Managed Environments. Read roadmap and admin, maker and developer feature guides; none states sovereign-cloud availability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "What's changing: third paragraph",
-      "type": "absence",
-      "claim": "The sources do not explicitly confirm that the roadmap item and documented preview are identical.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"577860\" \"filter\". Read roadmap record with no moreInfoLink and Learn admin/filter-based-security, maker/filtered-view-record-ownership and developer/filtered-record-ownership; no explicit cross-reference identifying the preview as this roadmap item found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Governance controls: paragraph after table",
-      "type": "behaviour",
-      "claim": "Record Filters and Entity Record Filters are solution components.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
-      "quote": "An unmanaged solution and its unique name. All solution components created by the examples are associated with this solution. ... POST [Organization URI]/api/data/v9.2/recordfilters ... POST [Organization URI]/api/data/v9.2/entityrecordfilters",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
       "where": "Governance controls: paragraph after table",
       "type": "behaviour",
       "claim": "These solution components can travel with solutions through application lifecycle management deployments.",
@@ -531,70 +487,59 @@
       "fix": "Add https://learn.microsoft.com/power-platform/alm/solution-concepts-alm to sources for the existing ALM deployment statement."
     },
     {
-      "n": 47,
-      "where": "Governance controls: paragraph after table",
-      "type": "behaviour",
-      "claim": "Creating a table or its filters does not by itself grant users filtered access without a security role holding the filter privilege.",
+      "n": 43,
+      "where": "Governance controls; front matter: defaultState",
+      "type": "default",
+      "claim": "The control is admin-opt-in: configuring filters and granting their privileges through security roles is necessary to grant filtered access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
-      "quote": "When you associate a filter with a table, Dataverse creates filter privileges. Assign these privileges through security roles. ... When you create a filtered record ownership table, Dataverse creates a global All records filter privilege and grants it to the System Administrator security role.",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership#grant-access-with-security-roles",
+      "quote": "After creating the record filter and entity record filter, grant the filter for the required Create, Read, Write, Delete, Append, or Append to table privileges in a security role. Assign the role to users or teams.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 44,
       "where": "Governance controls: final paragraph",
       "type": "absence",
-      "claim": "Preview enablement and rollout mechanics beyond the documented configuration procedure are not stated.",
+      "claim": "Microsoft has not stated separate preview enablement or rollout mechanics for this capability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"filtered record ownership\" \"preview\" enable rollout GCC licensing; \"filter-based security\" \"tenant-wide\". Opened the admin, maker and developer feature guides and tenant-settings; no separate preview enrollment or rollout mechanism found.",
+      "quote": "Searched: Dataverse filter-based security preview tenant enable disable switch rollout default; \"Dataverse\" \"filter-based security\" \"default\" \"enable\". Opened the admin, maker and developer feature guides; they document configuration, not a separate preview-enablement or rollout procedure.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Open questions: final bullet",
+      "n": 45,
+      "where": "What's changing",
       "type": "absence",
-      "claim": "The interaction with column-level security remains undocumented in the feature guidance.",
+      "claim": "An explicit identification of roadmap item 577860 with the documented preview is not confirmed.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"filtered record ownership\" \"column-level security\" \"Managed Environments\". Opened the admin, maker and developer feature guides and add-filtered-view-security-ownership-tables; no description of interaction with column-level security found.",
+      "quote": "Searched: \"filter-based security\" \"577860\" \"GCC\" rollout preview enable. Read roadmap record and admin, maker and developer feature guides; none explicitly identifies the documented preview as roadmap item 577860.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Open questions: final bullet",
+      "n": 46,
+      "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "The feature's interaction with Managed Environments remains an open question.",
+      "claim": "Feature-specific sovereign-cloud availability is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"filtered record ownership\" \"column-level security\" \"Managed Environments\". Opened admin/filter-based-security, the maker and developer filtered ownership guides, add-filtered-view-security-ownership-tables and tenant-settings; no feature-specific interaction found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[0].scope; controls[1].scope; Scope",
-      "type": "applicability",
-      "claim": "Tables, filters and their security-role privileges are configured within a selected environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership",
-      "quote": "Select your environment. Go to Solutions and create a new solution or open an existing solution. ... All activated entity record filter security predicates for a table can be granted by an admin to a security role.",
+      "quote": "Searched: \"filter-based security\" \"577860\" \"GCC\" rollout preview enable. Read roadmap record and admin, maker and developer feature guides; the record lists Worldwide only and the guides state no sovereign-cloud availability.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-24T08:07:47.987Z",
+    "at": "2027-01-01T01:44:30.026Z",
     "summary": {
       "links": 13,
-      "unreachable": 12,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -605,63 +550,63 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/filter-based-security",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/create-edit-security-role",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/addprivilegesrole",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/roleprivilege",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-entity-licenses",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/capacity-storage",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership#create-a-filtered-record-ownership-table",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership#create-a-record-filter",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/create-edit-security-role#edit-privileges-of-a-security-role",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/filter-based-security#grant-filter-privileges-in-security-roles",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -670,7 +615,7 @@
         "side": "ui",
         "governs": "Tables with filtered record ownership and their record filters",
         "docs": "https://learn.microsoft.com/power-apps/maker/data-platform/filtered-view-record-ownership#create-a-filtered-record-ownership-table",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Solutions",
           "solution",
@@ -678,29 +623,23 @@
           "Record ownership",
           "Filtered"
         ],
-        "missing": [
-          "Solutions",
-          "solution",
-          "New table",
-          "Record ownership",
-          "Filtered"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Tables with filtered record ownership and their record filters",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/filtered-record-ownership#create-a-record-filter",
-        "reachable": false,
+        "reachable": true,
         "token": "POST [Organization",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Filter privileges in security roles",
         "docs": "https://learn.microsoft.com/power-platform/admin/create-edit-security-role#edit-privileges-of-a-security-role",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -709,21 +648,14 @@
           "Security roles",
           "role"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "Settings",
-          "Users + permissions",
-          "Security roles",
-          "role"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Filter privileges in security roles",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/addprivilegesrole",
-        "reachable": false,
+        "reachable": true,
         "token": "POST [Organization",
         "found": false
       }
@@ -763,6 +695,12 @@
     },
     {
       "date": "2026-12-14",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-24",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

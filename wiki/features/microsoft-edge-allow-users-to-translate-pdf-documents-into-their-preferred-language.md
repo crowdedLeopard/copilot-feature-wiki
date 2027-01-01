@@ -66,15 +66,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 52
+  confirmed: 51
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -174,11 +176,11 @@ cost: Low. The only cost the sources show is admin time to decide on the Transla
 impact: Medium. Anyone who opens PDFs in a language they do not read in Edge's PDF viewer is likely to notice; the roadmap does not say whether it appears for all users on arrival.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance guidance: At rollout / behaviour: The roadmap describes the original PDF remaining in its own tab after translation. | Found: Searched: Microsoft Edge full PDF translation original document stays open tab. Read roadmap, PDF reader, TranslateEnabled and translation troubleshooting; the roadmap says only that the translated document opens in a new tab. | Fix: Replace the bullet with: 'Brief users that the translated PDF opens in a new tab, as the roadmap item describes.'
+- [unsupported, major] Governance guidance: At rollout / behaviour: The roadmap describes the original PDF remaining in its own tab after translation. | Found: Searched: "Edge" "PDF" "translation" "original" "tab". Read roadmap, PDF reader, TranslateEnabled and translation troubleshooting. The roadmap states only that the translated document opens in a new tab; it does not describe the original tab. | Fix: Replace the bullet with: 'Brief users that the translated PDF opens in a new tab, as the roadmap item describes.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope / availability: The TranslateEnabled reference lists Android support from version 30. | Found: Android: ≥ 30 | Fix: Remove the Android version clause. The separate mobile reference instead says 'Microsoft Edge (Android) since version 109': https://learn.microsoft.com/deployedge/microsoft-edge-mobile-policies#additional-policies. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled
-- [supported, minor] Scope / availability: The TranslateEnabled reference lists iOS support from version 84. | Found: iOS: ≥ 84 | Fix: Remove the iOS version clause. The separate mobile reference instead says 'Microsoft Edge (iOS and iPadOS) since version 109': https://learn.microsoft.com/deployedge/microsoft-edge-mobile-policies#additional-policies. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled
+- [supported, minor] Scope / availability: The TranslateEnabled reference lists Android support from version 30. | Found: Android: ≥ 30 | Fix: Remove 'Android (30 or later)' from the supported-versions sentence. The separate mobile reference instead says 'Microsoft Edge (Android) since version 109': https://learn.microsoft.com/deployedge/microsoft-edge-mobile-policies#translateenabled. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled
+- [supported, minor] Scope / availability: The TranslateEnabled reference lists iOS support from version 84. | Found: iOS: ≥ 84 | Fix: Remove 'iOS (84 or later)' from the supported-versions sentence. The separate mobile reference instead says 'Microsoft Edge (iOS and iPadOS) since version 109': https://learn.microsoft.com/deployedge/microsoft-edge-mobile-policies#translateenabled. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/translateenabled
 -->
