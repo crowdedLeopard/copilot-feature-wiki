@@ -87,7 +87,7 @@ controls:
       kind: "powershell"
       call: "Search-UnifiedAuditLog"
       docs: "https://learn.microsoft.com/purview/audit-search"
-    note: "Needs the Audit Logs or View-Only Audit Logs role. Run the cmdlet in Exchange Online PowerShell. This searches records; it does not restrict custom fields."
+    note: "Portal search: Audit Logs or View-Only Audit Logs role in the Microsoft Purview portal. Cmdlet: one of those roles in the Exchange admin center, run in Exchange Online PowerShell. Searches records; does not restrict custom fields."
   - governs: "Whether Planner is available to the organisation (coarse alternative; not specific to custom fields)"
     scope: "tenant"
     ui:
@@ -101,7 +101,7 @@ controls:
     note: "Global admin for the cmdlet. Turns Planner off, not custom fields. The two surfaces have different reach, as described under the table."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-12-24"
+updated: "2027-01-01"
 roadmapModified: "2026-11-06T23:04:41"
 changes:
   - date: "2026-11-22"
@@ -126,19 +126,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
   - date: "2027-01-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2027-01-01"
+    note: "Corrected the audit-search row note: portal searches need the Audit Logs or View-Only Audit Logs role in the Microsoft Purview portal, and the cmdlet needs one of those roles in the Exchange admin center."
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2027-01-01"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 72
+  claims: 86
+  confirmed: 86
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "1846075196f630bd6ab938136e151a7d"
+  contradicted: 0
+  attempts: 0
+  hash: "c02b7236b597aea3d21caf3b63054c6c"
 ---
 
 ## What's changing
@@ -211,7 +215,7 @@ Rollout: Microsoft's notice gives late October 2026 to early November 2026 for t
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide switch for Planner custom fields</strong><br><small>Tenant</small><br><small class="controls__note">MC1492955 says no tenant-level configuration or admin setup is required to enable Custom Fields.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users hold a licence that allows creating and editing custom fields</strong><br><small>User</small><br><small class="controls__note">The UI page covers licence requests after a Planner and Project Plan 3 trial. The Graph call assigns any licence; the request body addLicenses names the SKU.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Requests › request › Select a product <a href="https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{id | userPrincipalName}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/user-assignlicense" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Searching the audit log for custom field edits</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Audit Logs or View-Only Audit Logs role. Run the cmdlet in Exchange Online PowerShell. This searches records; it does not restrict custom fields.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog</code> <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Searching the audit log for custom field edits</strong><br><small>Tenant</small><br><small class="controls__note">Portal search: Audit Logs or View-Only Audit Logs role in the Microsoft Purview portal. Cmdlet: one of those roles in the Exchange admin center, run in Exchange Online PowerShell. Searches records; does not restrict custom fields.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog</code> <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Planner is available to the organisation (coarse alternative; not specific to custom fields)</strong><br><small>Tenant</small><br><small class="controls__note">Global admin for the cmdlet. Turns Planner off, not custom fields. The two surfaces have different reach, as described under the table.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Planner › Block <a href="https://learn.microsoft.com/microsoftteams/manage-planner-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlannerConfiguration -IsPlannerAllowed $false</code> <a href="https://learn.microsoft.com/planner/disable-planner" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -231,12 +235,4 @@ The Planner on/off switches in the last row are blunt tools. They turn Planner o
 risk: Low. Custom fields are optional metadata that users add to tasks; Microsoft's notice MC1492955 says existing plans are unaffected and that audit, eDiscovery, labels and lifecycle processes cover the data.
 cost: Medium. Users who need to create fields need a qualifying licence beyond Microsoft 365 read-only access, so spend depends on how many creators need licensing.
 impact: Medium. Plan owners with a qualifying Planner licence will use the fields; users with only a Microsoft 365 licence will see and export the values but not edit them.
--->
-
-<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].note; Governance controls / role: The audit-search row presents the Audit Logs or View-Only Audit Logs role requirement without qualifying that its cmdlet requires assignment in Exchange. | Found: You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log. To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center. | Fix: Replace the row's permissions note with: "Portal searches require the Audit Logs or View-Only Audit Logs role in the Microsoft Purview portal. The cmdlet requires the Audit Logs or View-Only Audit Logs role in the Exchange admin center and runs in Exchange Online PowerShell. This searches records; it does not restrict custom fields." | Source: https://learn.microsoft.com/purview/audit-search
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; rationale: risk / record: The notice says eDiscovery covers custom field data. | Found: Existing compliance capabilities cover custom field data, including Unified Audit Log, eDiscovery, Microsoft Information Protection through inherited plan-level labels, and Data Lifecycle Management. | Fix: Retain the notice's attribution and add: "Microsoft Learn's general Planner compliance page separately says Purview eDiscovery and history are supported for basic plans contained by groups; premium plans and non-group plans aren't currently supported." Cite https://learn.microsoft.com/planner/planner-security-privacy-compliance.
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 573279,
   "title": "Power Apps: prompt columns can store multiple lines of text output",
   "status": "verified-with-gaps",
-  "date": "2026-12-24",
+  "date": "2027-01-01",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,43 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 63,
-    "confirmed": 63,
+    "claims": 74,
+    "confirmed": 74,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The roadmap facts, credit-based licensing and documented prompt-column controls are supported. The environment-setting path follows Administer AI Builder, but a second cited Microsoft page places the toggle under a differently named heading; note that documentation difference.",
+  "summary": "The briefing passes: the roadmap facts, general prompt column controls and credit consumption are supported. Microsoft documentation still leaves the multi-line output default and configuration details open. A minor clarification should acknowledge that the two cited admin guides use different section headings for the AI prompts setting.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap describes storing multiple lines of prompt output, enabling longer and more detailed AI-generated text in tables.",
+      "claim": "The roadmap plans support for storing multiple lines of text as prompt column output.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Prompt columns can now store multilple lines of text as prompt output, enabling longer and detailed AI-generated insights to be stored in your tables.",
+      "quote": "Prompt columns can now store multilple lines of text as prompt output",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes longer and more detailed AI-generated text being stored in tables.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "enabling longer and detailed AI-generated insights to be stored in your tables.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: products; What's changing",
       "type": "record",
-      "claim": "The record lists Power Apps and Microsoft Dataverse.",
+      "claim": "The roadmap lists Power Apps as a product.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Power Apps\", \"Microsoft Dataverse\"]",
@@ -47,10 +58,21 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
+      "where": "front matter: products; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Dataverse as a product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Power Apps\", \"Microsoft Dataverse\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "Web is the only platform listed in the record.",
+      "claim": "Web is the only platform listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -58,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -69,21 +91,21 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: targetDate; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap target is November CY2026, presented as a target rather than a commitment.",
+      "claim": "November CY2026 is the roadmap target, not a committed availability date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"November CY2026\"",
+      "quote": "\"status\": \"In development\"; \"targetDate\": \"November CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "General Availability is the listed release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -91,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
+      "claim": "Worldwide (Standard Multi-Tenant) is listed in the roadmap cloud scope.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
@@ -102,10 +124,32 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "GCC is listed in the roadmap cloud scope.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "GCC High is listed in the roadmap cloud scope.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The record supplies no preview date.",
+      "claim": "The roadmap record gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -113,21 +157,43 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "A prompt column is a Dataverse data type containing responses to natural-language prompts tied to other table columns.",
+      "n": 13,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-10-15T22:47:30.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "A prompt column is an AI-powered data type in Microsoft Dataverse that enables you to define natural language prompts tied to other columns in your table.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-15T22:47:30\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A prompt column is an AI-powered Dataverse data type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "A prompt column is an AI-powered data type in Microsoft Dataverse",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A prompt column holds the result of a natural language prompt tied to other columns in its table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "enables you to define natural language prompts tied to other columns in your table. The AI model processes these prompts to generate relevant responses based on specified input columns.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "What's changing; Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Generated prompt-column results persist in the table.",
+      "claim": "Prompt column generative AI results are stored persistently in the table.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "The key function is that the prompt column contains generative AI results stored in the table persistently.",
@@ -135,109 +201,98 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Creating a record triggers its prompt.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "A prompt executes when you create a record or update one or more of the columns that the prompt references.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Updating a referenced input column triggers the prompt.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "A prompt executes when you create a record or update one or more of the columns that the prompt references.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The prompt-columns Learn page does not describe the multi-line-output enhancement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse prompt columns multiple lines text output length limit default existing columns rollout licensing; read prompt-column and specialized-columns. Neither describes the multi-line-output enhancement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "How makers select multi-line prompt-column output is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Apps prompt columns multiline output admin setting enable default rollout existing columns licensing credits maximum length; opened prompt-column, settings-features and specialized-columns; no selection procedure found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "The sources do not state whether the multi-line-output enhancement changes existing prompt columns.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse prompt columns multiple lines text output length limit default existing columns rollout licensing; read prompt-column and specialized-columns. Existing-column changes are described for asynchronous execution, not multi-line output.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "A length limit specifically for multi-line prompt-column output is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse prompt columns multiple lines text output length limit default existing columns rollout licensing; read prompt-column and specialized-columns and text-column search excerpts. General text limits do not establish this enhancement's limit.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 17,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The default state on arrival of the multi-line-output enhancement is unknown.",
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "A prompt executes when a record is created.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Apps prompt columns multiline output admin setting enable default rollout existing columns licensing credits maximum length; read roadmap record, prompt-column and settings-features. No multi-line arrival default found.",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "A prompt executes when you create a record or update one or more of the columns that the prompt references.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "summary; Why it matters",
-      "type": "absence",
-      "claim": "No new admin switch specifically for multi-line prompt-column output is documented.",
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "A prompt executes when one or more referenced columns are updated.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Apps prompt columns multiline output admin setting enable default rollout existing columns licensing credits maximum length; opened prompt-column, administer, settings-features and organization reference. No multi-line-specific switch found.",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
+      "quote": "A prompt executes when you create a record or update one or more of the columns that the prompt references.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Scope",
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Rollout mechanics for multi-line prompt-column output are not stated.",
+      "claim": "The cited prompt columns Learn page does not describe the multi-line output enhancement.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Dataverse prompt columns multiple lines text output length limit default existing columns rollout licensing; read roadmap record and prompt-column. Regional rollout notes concern other prompt-column enhancements, not multi-line output.",
+      "quote": "Searched: \"prompt columns\" \"multiple lines\"; \"prompt columns\" \"multi-line\" \"licensing\" \"limit\". Read Prompt columns in full and Types of columns excerpts; neither describes the multi-line prompt output enhancement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "How multi-line prompt output is selected is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Apps prompt column multiline output rollout default administrator disable setting; \"prompt columns\" \"multiple lines\". Read Prompt columns and Manage feature settings; no multi-line selection setting was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Whether the multi-line output enhancement changes existing prompt columns is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dataverse prompt columns multiple lines text output enable default existing columns length limit licensing admin switch. Read Prompt columns; its existing-column upgrade note concerns asynchronous execution, not multi-line output.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "A length limit specific to stored multi-line prompt output is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dataverse prompt columns multiple lines text output enable default existing columns length limit licensing admin switch; \"prompt columns\" \"multi-line\" \"licensing\" \"limit\". Read Prompt columns and text-column excerpts; no prompt-specific multi-line limit was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: defaultState; summary; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state of the multi-line output enhancement is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Apps prompt column multiline output rollout default administrator disable setting. Read roadmap record, Prompt columns, Administer AI Builder and Manage feature settings; general prompt defaults are stated, but no multi-line output default is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "summary; Why it matters",
+      "type": "absence",
+      "claim": "No new admin switch specific to multi-line prompt output is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Apps prompt column multiline output rollout default administrator disable setting; Dataverse prompt columns multiple lines text output enable default existing columns length limit licensing admin switch. Read Prompt columns and Manage feature settings; no separate switch was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap description mentions no new connector, identity or permission.",
+      "claim": "The roadmap item mentions no new connector.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Prompt columns can now store multilple lines of text as prompt output, enabling longer and detailed AI-generated insights to be stored in your tables.",
@@ -245,10 +300,32 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 26,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap item mentions no new identity.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Prompt columns can now store multilple lines of text as prompt output, enabling longer and detailed AI-generated insights to be stored in your tables.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap item mentions no new permission.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Prompt columns can now store multilple lines of text as prompt output, enabling longer and detailed AI-generated insights to be stored in your tables.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Insufficient permission on an input column can cause prompt-column execution to fail.",
+      "claim": "Insufficient permission on a referenced input column is a documented cause of prompt generation failure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "The user doesn't have sufficient permissions on one or more input columns referenced in the prompt column definition.",
@@ -256,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 29,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Learn states that on-demand prompt-column execution is not currently supported.",
+      "claim": "The prompt columns FAQ states that on-demand execution is not currently supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "Prompt columns are triggered automatically on record updates; however, on-demand execution is not currently supported.",
@@ -267,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 30,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Microsoft advises human review before generated content informs a business decision.",
+      "claim": "Microsoft's prompts overview advises human review before generated content informs a business decision.",
       "status": "supported",
       "source": "https://learn.microsoft.com/ai-builder/prompts-overview",
       "quote": "A human should review the content before you post it online, send it to a customer, or use it to inform a business decision.",
@@ -278,40 +355,40 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 31,
       "where": "Risk assessment: Change & support; Governance controls; rationale: risk",
       "type": "behaviour",
       "claim": "Prompt columns are not audited.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Are prompt columns audited?\n\nPrompt columns aren't audited.",
+      "quote": "Are prompt columns audited? Prompt columns aren't audited.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Risk assessment: Change & support; Governance controls: monitoring",
+      "n": 32,
+      "where": "Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
-      "claim": "Each prompt column has a corresponding Status column recording execution status.",
+      "claim": "Each prompt column has a corresponding Status column that records execution status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "When a prompt column is created, the table automatically includes two corresponding columns, Status and Details, for that prompt column.",
+      "quote": "When a prompt column is created, the table automatically includes two corresponding columns, Status and Details, for that prompt column. When prompt execution starts, these columns are populated to record the execution status and any failure details.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Risk assessment: Change & support; Governance controls: monitoring",
+      "n": 33,
+      "where": "Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
-      "claim": "The corresponding Details column records execution failure details.",
+      "claim": "Each prompt column has a corresponding Details column that records failure details.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "When prompt execution starts, these columns are populated to record the execution status and any failure details.",
+      "quote": "When a prompt column is created, the table automatically includes two corresponding columns, Status and Details, for that prompt column. When prompt execution starts, these columns are populated to record the execution status and any failure details.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 34,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Prompt columns use the same licensing model as AI Builder prompts.",
@@ -322,8 +399,8 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: licensing.model; Cost and licensing",
+      "n": 35,
+      "where": "front matter: licensing.model",
       "type": "licensing",
       "claim": "The licensing model is consumption-based.",
       "status": "supported",
@@ -333,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 36,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "The prompts overview lists Copilot Credits as a prerequisite.",
@@ -344,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 37,
       "where": "Cost and licensing; Scope",
       "type": "behaviour",
-      "claim": "The prompts overview requires Dataverse installed on the environment.",
+      "claim": "The prompts overview requires Dataverse to be installed on the environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/ai-builder/prompts-overview",
       "quote": "Microsoft Dataverse is installed on the environment.",
@@ -355,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 38,
       "where": "Cost and licensing; Scope",
       "type": "availability",
       "claim": "The prompts overview requires an environment in an available region.",
@@ -366,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 39,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "Prompt columns support AI Builder credits and Copilot Credits.",
@@ -377,21 +454,21 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 40,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The prompt-columns page says AI Builder credits are retiring soon.",
+      "claim": "The prompt columns page notes that AI Builder credits are retiring soon.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "AI Builder credits are retiring soon.",
+      "quote": "AI Builder credits are retiring soon. For more information, see End of AI Builder credits.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 41,
       "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "AI Builder features in apps and flows first consume AI Builder credits, then Copilot Credits when AI Builder credits are absent or exhausted.",
+      "type": "cost",
+      "claim": "AI Builder features in apps and flows first try to consume AI Builder credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/ai-builder/administer-licensing",
       "quote": "AI Builder features in apps and flows first try to consume AI Builder credits, then if absent or exhausted, they try to consume Copilot Credits.",
@@ -399,10 +476,21 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Why it matters; Cost and licensing; rationale: cost",
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "cost",
-      "claim": "Every executed prompt-column prompt consumes credits.",
+      "claim": "AI Builder features in apps and flows try Copilot Credits when AI Builder credits are absent or exhausted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/ai-builder/administer-licensing",
+      "quote": "AI Builder features in apps and flows first try to consume AI Builder credits, then if absent or exhausted, they try to consume Copilot Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Prompt column execution consumes credits each time a prompt runs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "Prompt columns consume credits every time a prompt is executed.",
@@ -410,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 44,
       "where": "Cost and licensing; Governance guidance: At rollout",
       "type": "cost",
       "claim": "Testing a prompt in the designer is free.",
@@ -421,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 45,
       "where": "Cost and licensing; Governance controls: monitoring",
       "type": "admin-path",
-      "claim": "Prompt-column consumption is visible in Power Automate under Automation center > AI Builder activity.",
+      "claim": "Prompt column credit consumption is viewed in Power Automate through Automation center > AI Builder activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "Sign in to Power Automate. On the left navigation pane, select Automation center, and then select AI Builder activity.",
@@ -432,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 46,
       "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "The report's Estimated consumption column shows credits consumed by each prompt execution.",
+      "type": "cost",
+      "claim": "The AI Builder activity report's Estimated consumption column shows credits consumed per prompt execution.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "Review the Estimated consumption column to see the credits consumed by each prompt execution.",
@@ -443,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 47,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "Prompt-column filters reduce unnecessary executions and help optimise credit consumption.",
+      "claim": "Prompt column filters reduce unnecessary executions and help optimise credit consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "During record creation or update, the prompt column evaluates the filter first and then executes the prompt for eligible records. This approach reduces unnecessary executions and helps optimize Copilot credit consumption.",
@@ -454,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 48,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Prompt-run cost depends on input tokens, output tokens and model version.",
+      "claim": "Input tokens affect prompt-run cost.",
       "status": "supported",
       "source": "https://learn.microsoft.com/ai-builder/licensing-prompt-tokens",
       "quote": "The combination of input tokens, output tokens, and the model version allows you to compute the cost of your prompt run.",
@@ -465,10 +553,32 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 49,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Output tokens affect prompt-run cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/ai-builder/licensing-prompt-tokens",
+      "quote": "The combination of input tokens, output tokens, and the model version allows you to compute the cost of your prompt run.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Model version affects prompt-run cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/ai-builder/licensing-prompt-tokens",
+      "quote": "The combination of input tokens, output tokens, and the model version allows you to compute the cost of your prompt run.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "Scope; Governance controls",
       "type": "applicability",
-      "claim": "Prompt-column prerequisites require the environment's Copilot feature to be on.",
+      "claim": "Prompt columns require the environment's Copilot feature to be on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "Copilot and AI Prompts features turned On in the Features area for the environment settings.",
@@ -476,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Scope; Governance controls",
+      "n": 52,
+      "where": "Scope; controls[0].governs; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Prompt-column prerequisites require the environment's AI Prompts feature to be on.",
+      "claim": "Prompt columns require the environment's AI Prompts feature to be on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "Copilot and AI Prompts features turned On in the Features area for the environment settings.",
@@ -487,7 +597,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 53,
       "where": "Scope",
       "type": "behaviour",
       "claim": "A table can have up to five prompt columns.",
@@ -498,18 +608,29 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 54,
       "where": "Scope",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "Block unmanaged customizations must be disabled to create or edit prompt columns.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "To create or edit Prompt Columns, the‘Block unmanaged customizations’ environment setting must be disabled.",
+      "quote": "To create or edit Prompt Columns, the 'Block unmanaged customizations' environment setting must be disabled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 55,
+      "where": "Scope; controls[0].note; Governance controls: first row",
+      "type": "role",
+      "claim": "Updating environment feature settings requires the System Administrator security role or equivalent permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/settings-features",
+      "quote": "Ensure you have the System Administrator security role or equivalent permissions to update the settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
       "where": "Scope",
       "type": "default",
       "claim": "The general AI prompts feature is enabled by default.",
@@ -520,65 +641,43 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[0].note; Scope; Governance controls: first row",
-      "type": "role",
-      "claim": "Updating the environment feature settings requires System Administrator or equivalent permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/settings-features",
-      "quote": "Ensure you have the System Administrator security role or equivalent permissions to update the settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
+      "n": 57,
       "where": "controls[0].ui; Governance controls: first row",
       "type": "admin-path",
-      "claim": "The environment toggle is at Manage > Environments > environment > Settings > Product > Features > AI Builder > AI prompts.",
+      "claim": "The environment AI prompts toggle is at Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > AI Builder > AI prompts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/ai-builder/administer",
       "quote": "select Environments > [select an environment] > Settings > Product > Features. On the Features settings page under AI Builder, enable or disable the AI prompts toggle.",
       "severity": "minor",
-      "fix": "Append to controls[0].note: 'Administer AI Builder places this toggle under AI Builder; Manage feature settings lists it under AI prompts (https://learn.microsoft.com/power-platform/admin/settings-features#ai-prompts).' Retain the path; Manage feature settings also supports the initial Manage > Environments steps."
+      "fix": "Retain the path. Append to controls[0].note and the rendered row note: 'Administer AI Builder places this toggle under AI Builder; Manage feature settings lists it under AI prompts (https://learn.microsoft.com/power-platform/admin/settings-features#ai-prompts).' The latter cited page also confirms Manage > Environments > environment > Settings > Product > Features."
     },
     {
-      "n": 48,
+      "n": 58,
       "where": "controls[0].api; Governance controls: first row",
       "type": "command",
-      "claim": "PATCH /api/data/v9.2/organizations(<organizationid>) updates the organization record for the environment setting.",
+      "claim": "PATCH /api/data/v9.2/organizations(<organizationid>) updates the organization record that holds the AI prompts setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization?view=dataverse-latest",
-      "quote": "Entity set path: [organization URI]/api/data/v9.2/organizations; Primary key: organizationid; Operations supported: GETPATCH",
+      "quote": "Entity set path: [organization URI]/api/data/v9.2/organizations; Primary key: organizationid; Operations supported: GETPATCH; aipromptsenabled | Edm.Boolean | Indicates whether AI Prompts feature is enabled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 59,
       "where": "controls[0].note; Governance controls: first row",
       "type": "command",
-      "claim": "The request body's Boolean aipromptsenabled property enables or disables AI Prompts.",
+      "claim": "The request body sets the Boolean aipromptsenabled property to enable or disable AI prompts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization?view=dataverse-latest",
-      "quote": "aipromptsenabled | Edm.Boolean | Indicates whether AI Prompts feature is enabled. Display name: Enable AI Prompts.",
+      "quote": "aipromptsenabled | Edm.Boolean | Indicates whether AI Prompts feature is enabled. Display name: Enable AI Prompts. Default options: 1 | Yes; 0 | No",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[0].governs; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "The environment AI prompts control governs prompt-column execution.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Common scenarios where the prompt doesn't execute, no error is surfaced, and execution is skipped: AI Prompt feature is disabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
+      "n": 60,
       "where": "controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "An AI prompts environment-group rule can govern AI prompts availability for the group's environments.",
+      "claim": "An AI prompts environment group rule governs AI prompts availability for environments in the group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/ai-builder/administer",
       "quote": "If your environment is part of an environment group, you can also govern AI prompts feature availability through the AI prompts environment group rule.",
@@ -586,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 61,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "Publishing the AI prompts group rule locks the environment-level setting.",
+      "claim": "Publishing the AI prompts environment group rule locks the setting at environment level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/ai-builder/administer",
       "quote": "If an environment group rule governing AI prompts is published, it locks the AI prompts setting at the environment-level, preventing any system administrator of those individual environments from editing the setting.",
@@ -597,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 62,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "A group-locked AI prompts setting must be changed through the corresponding environment-group rule.",
+      "claim": "When the published group rule locks the environment setting, administrators must modify the corresponding group rule to change it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/ai-builder/administer",
       "quote": "To change the setting, admins must modify the corresponding rule in the environment group that includes the environment.",
@@ -608,29 +707,18 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 63,
       "where": "controls[1].ui; Governance controls: second row; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "The maker control is at Tables > table > Columns > column > Edit column > Allow prompt column execution.",
+      "claim": "The maker-side column control is at Power Apps > Tables > table > Columns > column > Edit column > Allow prompt column execution.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Select Tables on the left navigation pane. Open the table, select Columns, and then open the column that is of data type Prompt ... On the Edit column pane, clear the Allow prompt column execution checkbox",
+      "quote": "Select Tables on the left navigation pane. Open the table, select Columns, and then open the column that is of data type Prompt where you want to disable AI generation. On the Edit column pane, clear the Allow prompt column execution checkbox",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[1].api; Governance controls: second row; Open questions",
-      "type": "absence",
-      "claim": "An API or command for Allow prompt column execution is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse prompt column Allow prompt column execution API attribute metadata entity reference PowerShell; Dataverse \"Allow prompt column execution\" \"API\". Opened prompt-column and specialized-columns; the latter says prompt-column create/update by API is unsupported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
+      "n": 64,
       "where": "controls[1].note; Governance controls: second row",
       "type": "default",
       "claim": "Allow prompt column execution is enabled by default.",
@@ -641,10 +729,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 65,
       "where": "controls[1].note; Governance controls: second row; Governance guidance: At rollout",
       "type": "applicability",
-      "claim": "Disabling Allow prompt column execution prevents AI analysis for that individual prompt column.",
+      "claim": "Disabling Allow prompt column execution prevents AI analysis for that prompt column.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "When disabled, AI analysis isn't performed for the prompt column.",
@@ -652,10 +740,21 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 66,
+      "where": "controls[1].api; Governance controls: second row; Open questions",
+      "type": "absence",
+      "claim": "An API or command for the column-level Allow prompt column execution setting is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dataverse \"Allow prompt column execution\" API metadata PowerShell column attribute execution enabled; \"prompt column\" \"API\" \"execution\" \"attribute\". Read Prompt columns, Specialized columns using code and column metadata search excerpts; no operation for this switch was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Learn says both tenant-level and column-level settings must be enabled for prompts to execute.",
+      "claim": "Learn states that prompt execution requires both tenant-level and column-level settings to be enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "For prompts to be executed, both tenant level and column level settings need to be enabled.",
@@ -663,21 +762,43 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 68,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "Learn does not specifically tie the two general prompt-column controls to multi-line output.",
+      "claim": "Learn describes the listed settings as general prompt column controls rather than controls specific to multi-line output.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Apps prompt columns multiline output admin setting enable default rollout existing columns licensing credits maximum length; read prompt-column, administer and settings-features. These describe general prompt controls, not multi-line-output controls.",
+      "quote": "Searched: Power Apps prompt column multiline output rollout default administrator disable setting; \"prompt columns\" \"multiple lines\". Read Prompt columns, Administer AI Builder and Manage feature settings; the controls are documented generally without a multi-line output qualification.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 69,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Rollout mechanics specific to the multi-line output enhancement are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Apps prompt column multiline output rollout default administrator disable setting. Read the roadmap record and Prompt columns; the record gives a month target, and Learn's rollout notes concern asynchronous processing and bulk backfill, not multi-line output.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "front matter: licensing.notes",
+      "type": "absence",
+      "claim": "No licensing detail specific to the multi-line output enhancement is published in the checked Microsoft documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"prompt columns\" \"multi-line\" \"licensing\" \"limit\". Read Prompt columns, Overview of prompts, Overview of licensing and Prompt tokens; only general prompt licensing is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The prompt designer has a Test option for testing against table records before saving.",
+      "claim": "The prompt designer has a Test option that tests against a table record before the prompt is saved.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "When you create a prompt column, you can test the prompt against real data in your table before you save it. Run the default test. In the prompt designer, select Test.",
@@ -685,41 +806,41 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 72,
       "where": "Governance controls: monitoring",
       "type": "behaviour",
-      "claim": "The corresponding prompt-column Status and Details columns can be added to the table view.",
+      "claim": "The corresponding Status and Details columns can be added to a view to inspect execution and failure information.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
-      "quote": "Search and select the columns named: (columnName) _PromptColumnStatus; (columnName)_PromptColumnDetails ... Select Edit to the right of the list to open the columns list with records in a separate view.",
+      "quote": "Search and select the columns named: (columnName) _PromptColumnStatus; (columnName)_PromptColumnDetails. Select Save. Select Edit to the right of the list to open the columns list with records in a separate view.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 73,
+      "where": "Why it matters",
+      "type": "cost",
+      "claim": "Prompt execution draws on AI credit capacity available to its environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/ai-builder/administer-licensing",
+      "quote": "Within the month, if you use more AI Builder credits than available in your environment, features try to use Copilot Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
       "where": "front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "Variable cost reflects metered prompt-column consumption in AI Builder credits or Copilot Credits.",
+      "claim": "The variable cost rating reflects metered prompt execution using credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/maker/data-platform/prompt-column",
       "quote": "Prompt columns consume credits every time a prompt is executed. Copilot Credits are a common currency for eligible Microsoft services with usage-based billing.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 63,
-      "where": "front matter: licensing.notes",
-      "type": "absence",
-      "claim": "No licensing rule specific to multi-line prompt-column output is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse prompt columns multiple lines text output length limit default existing columns rollout licensing; read prompt-column, prompts-overview, administer-licensing and licensing-prompt-tokens. They document general prompt billing, not a multi-line-specific rule.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-24T11:42:10.332Z",
+    "at": "2027-01-01T13:29:47.112Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -849,6 +970,12 @@
     },
     {
       "date": "2026-12-14",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-24",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

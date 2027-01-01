@@ -131,15 +131,17 @@ changes:
     note: "Corrected after the check: documented server-request telemetry fields replace a 'not yet documented' claim; autonomy line narrowed; IP masking, dashboard scope and configuration wording corrected; checklist steps without control rows removed."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 70
+  confirmed: 69
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -229,9 +231,9 @@ cost: Variable. Application Insights is an Azure service billed on data ingestio
 impact: Medium. It changes what site owners and makers can see; visitors are affected through tracking.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Site trace settings are managed in Power Pages Management app > Website > Site settings. | Found: Using the Portal Management app, select Site settings under the Website section. ... To edit an existing setting, select the Site Setting listed in the grid. | Fix: The route stops on the correct settings list. Complete it as 'Website > Site settings > UserTrace/Debug'; retain the existing management-app surface and specify in the note that setting Value to true enables tracing, as documented at https://learn.microsoft.com/power-pages/configure/devtools-addon. | Source: https://learn.microsoft.com/power-pages/configure/configure-site-settings
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist's instruction to add the analytics provider script has a corresponding governance control row. | Found: Add the analytics provider script only after the consent mechanism is in place. | Rows cover diagnostic Blob logs, the admin traffic dashboard, UserTrace/Debug and an absent tenant policy, not provider-script configuration. | Fix: Remove the At rollout bullet 'Add the analytics provider script only after the consent mechanism is in place.' It directs configuration of a control that has no row; do not add a control row as part of this correction.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Site trace settings are managed in Power Pages Management app > Website > Site settings. | Found: Using the Portal Management app, select Site settings under the Website section. ... To edit an existing setting, select the Site Setting listed in the grid. | Fix: Complete the route as 'Website > Site settings > UserTrace/Debug' in controls[2].ui and its rendered table row. Add to the row note: 'Set Value to true to enable tracing', as documented at https://learn.microsoft.com/power-pages/configure/devtools-addon. The printed path already reaches the correct settings list. | Source: https://learn.microsoft.com/power-pages/configure/configure-site-settings
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist instruction to add the analytics provider script is represented in the governance controls table. | Found: Add the analytics provider script only after the consent mechanism is in place. | The table covers diagnostic Blob logging, traffic analytics, UserTrace/Debug and an absent tenant-wide policy, not provider-script configuration. | Fix: Remove the At rollout bullet 'Add the analytics provider script only after the consent mechanism is in place.' It directs configuration of a control with no corresponding table row; do not add a control row as part of this correction.
 -->

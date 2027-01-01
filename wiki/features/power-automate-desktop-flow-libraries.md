@@ -82,15 +82,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
+  claims: 55
+  confirmed: 54
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -189,9 +191,9 @@ cost: Low. The only cost the sources show is admin and maker time to agree reuse
 impact: Medium. Makers who build desktop flows would notice it; the roadmap item names no end-user or admin-facing change.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Risk assessment: Data exposure / behaviour: Subflows contain automation actions. | Found: Subflows are groups of actions, which can be referenced as a group within a desktop flow. | Fix: Add 'Manage the flow designer workspace' at https://learn.microsoft.com/power-automate/desktop-flows/designer-workspace to sources for the statement that subflows contain automation actions. | Source: https://learn.microsoft.com/power-automate/desktop-flows/designer-workspace
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The rollout checklist asks readers to check Flow checker rules and data policies, but neither control appears in the controls table. | Found: Confirm which identity and connections a library subflow runs with, and whether existing Flow checker rules and data policies apply to it. / No library-specific setting is documented, so the table has one row stating that gap. | Fix: Replace the At rollout bullet with 'Confirm which identity and connections a library subflow runs with.' This removes the checklist-only control references without adding control rows.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The rollout checklist asks readers to check Flow checker rules and data policies, but neither has a controls-table row. | Found: Confirm which identity and connections a library subflow runs with, and whether existing Flow checker rules and data policies apply to it. / No library-specific setting is documented, so the table has one row stating that gap. | Fix: Replace the At rollout bullet with 'Confirm which identity and connections a library subflow runs with.' This removes the checklist-only control references without adding control rows.
 -->

@@ -74,15 +74,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 53
+  confirmed: 52
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -173,8 +175,10 @@ cost: Low. The only cost the sources show is admin time to review and communicat
 impact: Medium. The people who would notice are those who author SharePoint pages, such as site owners and communicators; Microsoft has not stated who gets the agent or when.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The roadmap says the agent generates meeting recap content from conversations. | Found: Searched: SharePoint Page Agent BizChat create refine pages. Read roadmap and Copilot in SharePoint get-started. The roadmap names meeting recaps and a chat interface, but does not identify conversations as input. | Fix: Replace the first Data exposure sentence with: "The roadmap says the agent generates content such as meeting recaps and creates pages from chat." Keep the following sentence about confirming input sources and save locations.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The roadmap says the agent generates meeting-recap content from conversations. | Found: Searched: SharePoint Page Agent input conversations meeting recaps. Read roadmap and Copilot in SharePoint get-started. The roadmap names meeting recaps and authoring within conversations, but does not identify conversations as the content's input source. | Fix: Replace the first Data exposure sentence with: "The roadmap says the agent generates content such as meeting recaps and creates pages from chat." Keep the following sentence about confirming input sources and save locations.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model, licensing.notes; Cost and licensing, rationale: cost / licensing: The Page Agent's licensing model is unknown because no Microsoft page states which licence covers it. | Found: The use of agents comes with Microsoft 365 Copilot (Premium) license. | Fix: Set licensing.model to included and cite https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat. Replace the licensing absence with: "Use of agents comes with the Microsoft 365 Copilot (Premium) license. Page Agent-specific requirements and metering are not yet published." Keep the separate-feature caveat for Copilot in SharePoint. | Source: https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat
 -->

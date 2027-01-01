@@ -3,7 +3,7 @@
   "roadmapId": 566351,
   "title": "PowerPoint: reach brand colours, images, icons and logos inside PowerPoint",
   "status": "verified-with-gaps",
-  "date": "2026-12-24",
+  "date": "2027-01-01",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 73,
-    "confirmed": 73,
+    "claims": 74,
+    "confirmed": 74,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The roadmap facts and documented controls are supported, including the updated brand kit governance guidance. One minor correction is needed: cite Microsoft's page confirming existing PowerPoint integration with brand kits; the implementation and default for this particular roadmap item remain unconfirmed.",
+  "summary": "The briefing passes: the roadmap facts, commands, policy paths and stated licensing requirements are supported. The cited pages opened successfully despite the pre-check's rate-limit responses; the only correction is to cite the Microsoft page supporting existing PowerPoint integration with brand kits.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: risk",
+      "where": "title; summary; What's changing; Why it matters; rationale: risk",
       "type": "record",
       "claim": "The roadmap describes access to brand colours, images, icons, logos and more inside PowerPoint for on-brand presentations.",
       "status": "supported",
@@ -37,9 +37,20 @@
     },
     {
       "n": 2,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is PowerPoint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"PowerPoint\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap lists the item as Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -47,7 +58,40 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phases are Current Channel, General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"Current Channel\", \"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is July CY2026.",
@@ -58,57 +102,13 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "PowerPoint is the roadmap item's listed product.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"PowerPoint\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Desktop, Mac and Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap release phases are Current Channel, General Availability and Targeted Release.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"Current Channel\", \"General Availability\", \"Targeted Release\"]",
       "severity": null,
       "fix": null
     },
@@ -126,11 +126,11 @@
     {
       "n": 10,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "The default state of this particular roadmap capability is not stated, so defaultState is unknown.",
+      "type": "default",
+      "claim": "Microsoft has not stated this roadmap item's default state, so the briefing records unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PowerPoint 566351 additional brand assets brand kits Brand Images governance; \"PowerPoint\" \"brand assets\" \"default\" \"license\". Read the record, Brand Images setup, brand kit governance and enterprise brand images guidance; none states this item's arrival default.",
+      "quote": "Searched: PowerPoint \"566351\" \"additional brand assets\" default license meter brand kits; \"PowerPoint\" \"brand assets\" \"default\" \"disable\". Read the roadmap, Brand Images, brand kit governance and SharePoint brand center pages; none states this item's default.",
       "severity": null,
       "fix": null
     },
@@ -138,7 +138,7 @@
       "n": 11,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The included licensing model rests on the licence required for the existing PowerPoint product, with item-specific requirements left open.",
+      "claim": "The included model reflects the product-level Microsoft 365 Apps licence, with item-specific requirements explicitly left unpublished.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps",
       "quote": "To use Microsoft 365 Apps, your users need the appropriate license.",
@@ -149,7 +149,7 @@
       "n": 12,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Creating and editing presentations in PowerPoint desktop requires an appropriate Microsoft 365 Apps licence.",
+      "claim": "PowerPoint desktop creation and editing require an appropriate Microsoft 365 Apps licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps",
       "quote": "If a user doesn't have a license and tries to use Microsoft 365 Apps on an installed computer, the apps operate in reduced functionality mode.",
@@ -158,12 +158,12 @@
     },
     {
       "n": 13,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "Licensing requirements specific to this roadmap item have not been published.",
+      "claim": "Licence requirements specific to this roadmap item have not been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"PowerPoint\" \"additional brand assets\"; \"PowerPoint\" \"brand assets\" \"default\" \"license\". Read Microsoft 365 Apps licensing, Brand Images setup, brand kit governance and enterprise brand images guidance; no licence is tied to this particular item.",
+      "quote": "Searched: \"PowerPoint\" \"additional brand assets\" \"license\" \"meter\"; PowerPoint brand kits create on brand presentations additional brand assets license pricing default. Read Apps licensing, Brand Images, brand kit governance and enterprise brand images pages; no item-specific requirement found.",
       "severity": null,
       "fix": null
     },
@@ -171,7 +171,7 @@
       "n": 14,
       "where": "front matter: licensing.notes; Risk assessment; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Brand Images requires Office 365 E3 or E5 for the organisation asset library to appear in PowerPoint for the web.",
+      "claim": "Users must have Office 365 E3 or E5 to see the organisation's asset library in PowerPoint for the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
       "quote": "For a user to see the organization's asset library in PowerPoint for the web, they must have an Office 365 E3 or E5 license.",
@@ -182,434 +182,49 @@
       "n": 15,
       "where": "Cost and licensing: Licence",
       "type": "absence",
-      "claim": "The cited brand kit governance page names no brand kit licence.",
+      "claim": "The cited brand kit governance page names no licence for brand kits.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"PowerPoint\" \"brand assets\" \"default\" \"license\". Opened and read Configure brand kit governance and organizational assets, including Prerequisites; it names administrative privileges and security groups, not a licence.",
+      "quote": "Searched: PowerPoint brand kits create on brand presentations additional brand assets license pricing default. Read Configure brand kit governance and organizational assets in full, including Prerequisites; it names no brand kit licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "controls[0].api; Governance controls table; Before rollout; Scope",
-      "type": "command",
-      "claim": "Add-SPOOrgAssetsLibrary -LibraryUrl <URL> -OrgAssetType ImageDocumentLibrary designates the image library for Brand Images.",
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for this roadmap feature.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
-      "quote": "Add-SPOOrgAssetsLibrary -LibraryUrl <URL> [-ThumbnailUrl <URL>] [-OrgAssetType ImageDocumentLibrary] [-CdnType <Public or Private>]",
+      "source": null,
+      "quote": "Searched: \"PowerPoint\" \"additional brand assets\" \"license\" \"meter\"; PowerPoint \"566351\" \"additional brand assets\" default license meter brand kits. Read Apps licensing, Brand Images, brand kit governance and enterprise brand images; no meter for this item found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "absence",
-      "claim": "An admin UI for designating the SharePoint image library supplying Brand Images is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint organization assets library add remove admin center user interface. Opened Create an organization assets library and Connect organizational asset libraries to PowerPoint; both document PowerShell designation, not an admin UI equivalent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[0].note; Scope; Cost and licensing; Before rollout; Governance controls",
-      "type": "role",
-      "claim": "Designating the image library requires SharePoint Administrator or higher.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
-      "quote": "Connect to SharePoint as a SharePoint Administrator or higher in Microsoft 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[0].note; Scope: Prerequisites; Governance controls table",
-      "type": "applicability",
-      "claim": "Only image document libraries can be used for the documented Brand Images search workflow.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
-      "quote": "OrgAssetType must be ImageDocumentLibrary. For now, search functionality only supports ImageDocumentLibrary.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0].note; Risk assessment: Data exposure; Before rollout",
-      "type": "default",
-      "claim": "Omitting -CdnType when adding the organisation asset library enables a private CDN by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
-      "quote": "If you don't specify the CdnType, it enables a private CDN by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[0].note; Risk assessment: Data exposure; Before rollout",
-      "type": "command",
-      "claim": "The -CdnType Public option requests a public CDN when adding the asset library.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/add-spoorgassetslibrary",
-      "quote": "Specifies the CDN type. The valid values are public or private.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Adding an organisation assets library enables a CDN for that library.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
-      "quote": "Adding an organization assets library will enable a content delivery network (CDN) for your organization to provide fast and reliable performance for shared assets. You'll be prompted to enable a CDN for each organization asset library you add.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[1].api; Governance controls table; After rollout",
-      "type": "command",
-      "claim": "Remove-SPOOrgAssetsLibrary -LibraryUrl <server-relative URL> withdraws a designated organisation asset library.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/remove-spoorgassetslibrary",
-      "quote": "Removes a library that was designated as a central location for organization assets across the tenant.\nIndicates the server relative URL of the library to be removed as a central location for organization assets.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "absence",
-      "claim": "An admin UI equivalent for withdrawing the organisation asset library is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint organization assets library add remove admin center user interface. Read Create an organization assets library and the Remove-SPOOrgAssetsLibrary reference; removal is documented as PowerShell, with no admin UI route found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[1].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Removing the library withdraws it from the file picker's Your organization tab.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/remove-spoorgassetslibrary",
-      "quote": "Once this cmdlet is run, this library will no longer be accessible from the \"Your organization\" tab in the file picker",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[1].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "The removal from the file picker can take up to 24 hours.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/remove-spoorgassetslibrary",
-      "quote": "it might take up to 24 hours before the change applies",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[1].note; Risk assessment: Data exposure; Governance controls table",
-      "type": "behaviour",
-      "claim": "Removing the organisation asset library does not disable its CDN.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/remove-spoorgassetslibrary",
-      "quote": "Once the library is removed, CDN will still be enabled for this library.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].note; Risk assessment: Data exposure; Governance controls table",
-      "type": "command",
-      "claim": "The removal reference identifies Remove-SPOTenantCdnOrigin as the operation for disabling the library's CDN.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/remove-spoorgassetslibrary",
-      "quote": "To disable CDN for this library, use Remove-SPOTenantCdnOrigin with the server relative URL (example: /sites/branding/assets).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The Add-SPOOrgAssetsLibrary reference warns that manually configured Private CDN is being deprecated.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/add-spoorgassetslibrary",
-      "quote": "The manually configured Private CDN is in the process of being deprecated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[2].ui; Governance controls table; Before rollout; Scope: Roles",
-      "type": "admin-path",
-      "claim": "Official brand kit governance is configured in Microsoft 365 Apps admin center at Customization > Policy Management > policy > Policies > Elevated role for Brand Managers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "select Customization > Policy Management.\nSelect an existing tenant-level policy with the scope Apply to all users.\nSelect the Policies tab.\nSearch for Brand Manager, and then select Elevated role for Brand Managers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[2].api; Governance controls table",
-      "type": "absence",
-      "claim": "No documented automation equivalent was found for setting the official brand manager policy.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Elevated role for Brand Managers\" \"Graph\"; \"Restrict brand kit creation\" \"Elevated role\" API PowerShell Microsoft Graph cloud policy; \"Cloud Policy\" \"API\" \"brand\". Read brand kit governance and Cloud Policy overview; no equivalent setting operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[2].governs; Risk assessment: Security & identity; Governance controls table",
-      "type": "role",
-      "claim": "Official brand kit publishing, editing and management rights are assigned through the specified brand manager mail-enabled security group's membership.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Enterprise Brand Manager policy | Who can publish, edit, and manage official brand kits. | Members of the brand manager mail-enabled security group specified in the policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[2].note; Governance controls table; Before rollout",
-      "type": "behaviour",
-      "claim": "The brand manager policy is configured by enabling it and entering the brand manager security group's email address.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Set the policy to Enabled.\nIn Security group email address, enter the email address of the brand manager security group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[2].note; Governance controls table",
-      "type": "default",
-      "claim": "Elevated role for Brand Managers defaults to Not configured.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "By default, the policy is set to Not configured.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[2].scope; controls[3].scope; Before rollout; Governance controls",
-      "type": "applicability",
-      "claim": "Microsoft's documented brand kit policy configuration uses a tenant-level policy applying to all users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Select an existing tenant-level policy with the scope This policy configuration applies to all users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[2].note; Before rollout; Governance controls table and following prose",
-      "type": "behaviour",
-      "claim": "Microsoft directs administrators to give the brand manager policy priority 0.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "The policy scope is set to Tenant.\nThe policy priority is set to 0.\nThe policy specifies the correct security group for brand managers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[3].ui; Governance controls table; Before rollout",
-      "type": "admin-path",
-      "claim": "Personal brand kit creation is configured in Microsoft 365 Apps admin center at Customization > Policy Management > policy > Start with the basics > Choose the scope > Configure Settings > Restrict brand kit creation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "select Customization > Policy Management.\nSelect an existing tenant-level policy\nOn the Start with the basics page\nOn the Choose the scope page\nOn the Configure Settings page:\nSearch for brand kit.\nSelect Restrict brand kit creation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[3].api; Governance controls table",
-      "type": "absence",
-      "claim": "No documented automation equivalent was found for setting Restrict brand kit creation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Restrict brand kit creation\" \"PowerShell\"; \"Restrict brand kit creation\" \"Elevated role\" API PowerShell Microsoft Graph cloud policy; \"Cloud Policy\" \"API\" \"brand\". Read brand kit governance and Cloud Policy overview; no equivalent setting operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[3].governs; Risk assessment: Security & identity; Governance controls table",
-      "type": "role",
-      "claim": "The personal brand kit creation and editing policy grants access to members of its specified mail-enabled security group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Restrict brand kit creation policy | Who can create and edit personal brand kits. | Members of the mail-enabled security group specified in the policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[3].note; Before rollout; Governance controls table",
-      "type": "behaviour",
-      "claim": "Restrict brand kit creation is configured by enabling Configuration setting and entering the permitted security group's email address.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "set Configuration setting to Enabled.\nUnder Additional setting, enter the email address of the security group whose members can create brand kits in Security group email address.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[3].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Users outside the group permitted by the creation policy do not see the option to create a brand kit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Users outside this group don't see the option to create a brand kit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Security group ownership alone does not grant permission to publish or edit official brand kits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Group membership grants policy access. Group owners can manage the group, but ownership alone doesn't grant permission to publish or edit official brand kits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Governance controls: prose following table",
-      "type": "behaviour",
-      "claim": "The official brand manager and personal brand kit creation policies are independent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Microsoft Copilot provides two independent policies for brand kit governance",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Governance controls: prose following table",
-      "type": "role",
-      "claim": "Publishing a personal brand kit as an official one requires satisfying both policy checks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "To publish a personal brand kit as an official brand kit, a user must satisfy both policy checks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Change & support; Governance controls: prose following table",
-      "type": "behaviour",
-      "claim": "Brand kit policy changes can take up to 24 hours to take effect.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-      "quote": "Policy changes can take up to 24 hours to take effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[4].ui; controls[4].api; controls[4].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No tenant-wide UI or automation switch is documented for this particular PowerPoint roadmap capability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint\" \"brand assets\" \"disable\" \"policy\"; PowerPoint \"566351\" brand assets default license meter tenant disable. Read Brand Images setup, brand kit governance, enterprise brand images and Cloud Policy overview; no item-specific tenant switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
       "where": "What's changing: opening paragraph",
       "type": "absence",
       "claim": "Microsoft Learn does not describe this roadmap item by name.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"PowerPoint\" \"additional brand assets\"; PowerPoint 566351 additional brand assets brand kits Brand Images governance. Read Brand Images setup, brand kit governance and enterprise brand images guidance; none identifies this roadmap item by name or number.",
+      "quote": "Searched: \"PowerPoint\" \"566351\" \"brand\"; \"PowerPoint\" \"additional brand assets\" \"license\" \"meter\". Read Brand Images, brand kit governance, enterprise brand images and SharePoint brand center; results describe related mechanisms, not this item by name.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "summary; What's changing: Brand kits; Open questions",
+      "n": 18,
+      "where": "summary; What's changing: Brand kits; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not identified whether this particular roadmap item's assets come from brand kits, an organisation asset library or both.",
+      "claim": "Microsoft has not confirmed whether this particular roadmap item's assets come from brand kits, the asset library or both.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"PowerPoint\" \"additional brand assets\"; PowerPoint 566351 additional brand assets brand kits Brand Images governance. Read Brand Images setup, brand kit governance and enterprise brand images guidance; they describe mechanisms without tying this item to one.",
+      "quote": "Searched: PowerPoint \"566351\" \"additional brand assets\" default license meter brand kits; \"PowerPoint\" \"566351\" \"brand\". Read roadmap, Brand Images, brand kit governance, enterprise brand images and brand center; none identifies this item's implementation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "What's changing: Brand Images; Why it matters",
-      "type": "behaviour",
-      "claim": "Brand Images lets PowerPoint search and retrieve company stock images, logos, icons and illustrations from organisation asset libraries.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
-      "quote": "PowerPoint can now search and retrieve enterprise assets directly from your organizational asset libraries (OALs).\nCreate on-brand documents with quick access to company stock images, logos, icons, and illustrations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "What's changing: Brand Images; rationale: risk",
-      "type": "behaviour",
-      "claim": "An organisation asset library is a SharePoint document library designated by an administrator for organisational assets.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
-      "quote": "you can specify one or more document libraries on a SharePoint site as an \"organization assets library.\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "What's changing: Brand Images; At rollout",
-      "type": "admin-path",
-      "claim": "Presentation authors reach Brand Images through Insert > Pictures > Brand Images inside PowerPoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
-      "quote": "Instantly access your Brand Images right inside PowerPoint by going to Insert → Pictures → Brand Images",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "What's changing: Brand Images",
-      "type": "behaviour",
-      "claim": "Brand Images search uses the library image tags, file name, description and location.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
-      "quote": "Image tags, file name, description, and location are used to help users find the most relevant results.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "What's changing: Brand Images; Scope: Platforms",
-      "type": "availability",
-      "claim": "The Brand Images documentation names PowerPoint desktop and web as supported platforms.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
-      "quote": "Brand Images feature is currently available on PowerPoint on both desktop and web.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "What's changing: opening paragraph / existing brand-asset mechanisms",
+      "n": 19,
+      "where": "What's changing: opening paragraph",
       "type": "behaviour",
       "claim": "Brand kits are an existing brand-asset mechanism used in PowerPoint alongside Brand Images.",
       "status": "supported",
@@ -619,7 +234,95 @@
       "fix": "Add https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot to sources to support existing PowerPoint integration with brand kits. Retain the distinction from this particular roadmap item's unconfirmed implementation."
     },
     {
-      "n": 55,
+      "n": 20,
+      "where": "What's changing: Brand Images; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Brand Images lets PowerPoint search and retrieve company stock images, logos, icons and illustrations from an organisation asset library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
+      "quote": "PowerPoint can now search and retrieve enterprise assets directly from your organizational asset libraries (OALs).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: Brand Images",
+      "type": "behaviour",
+      "claim": "An organisation asset library is a SharePoint document library designated by an administrator as a central asset source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
+      "quote": "you can specify one or more document libraries on a SharePoint site as an \"organization assets library.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing: Brand Images; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The PowerPoint route to Brand Images is Insert > Pictures > Brand Images.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
+      "quote": "Instantly access your Brand Images right inside PowerPoint by going to Insert → Pictures → Brand Images",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing: Brand Images",
+      "type": "behaviour",
+      "claim": "Brand Images search uses image tags stored in the library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
+      "quote": "Image tags, file name, description, and location are used to help users find the most relevant results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing: Brand Images",
+      "type": "behaviour",
+      "claim": "Brand Images search uses the file name stored in the library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
+      "quote": "Image tags, file name, description, and location are used to help users find the most relevant results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing: Brand Images",
+      "type": "behaviour",
+      "claim": "Brand Images search uses the description stored in the library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
+      "quote": "Image tags, file name, description, and location are used to help users find the most relevant results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing: Brand Images",
+      "type": "behaviour",
+      "claim": "Brand Images search uses the location stored in the library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
+      "quote": "Image tags, file name, description, and location are used to help users find the most relevant results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing: Brand Images; Scope: Platforms",
+      "type": "availability",
+      "claim": "The Brand Images page names PowerPoint desktop and web availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
+      "quote": "Brand Images feature is currently available on PowerPoint on both desktop and web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "What's changing: Brand kits",
       "type": "behaviour",
       "claim": "Brand kits can contain logos, colour palettes, fonts, images and templates.",
@@ -630,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 29,
       "where": "What's changing: Brand kits",
       "type": "behaviour",
       "claim": "Users can add approved brand kit assets to existing designs, presentations and images.",
@@ -641,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Why it matters; At rollout; Cost and licensing: Indirect costs",
+      "n": 30,
+      "where": "Why it matters; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft advises avoiding duplicate image formats and resolutions because they reduce the breadth of Brand Images search results.",
+      "claim": "Microsoft advises avoiding multiple formats and resolutions of the same image because they reduce the breadth of search results.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
       "quote": "Avoid Multiple formats and resolutions of the same image. Search may return multiple versions of the same image reducing the breadth of search results.",
@@ -652,8 +355,8 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Why it matters; At rollout",
+      "n": 31,
+      "where": "Why it matters; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Microsoft advises avoiding images over 10 MB because they cause search latency and slow downloads.",
       "status": "supported",
@@ -663,21 +366,21 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Why it matters; At rollout",
+      "n": 32,
+      "where": "Why it matters; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft advises removing non-image files because they can appear in search results but fail on insertion.",
+      "claim": "Microsoft advises removing non-image files because they may appear in search but fail on insertion.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
-      "quote": "Remove any files that aren't image based. Non-image files may be included in search results but fail on insertion.",
+      "quote": "Remove any files that aren’t image based. Non-image files may be included in search results but fail on insertion.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Why it matters; At rollout; Cost and licensing: Indirect costs",
+      "n": 33,
+      "where": "Why it matters; Cost and licensing: Indirect costs; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft says insufficient metadata lowers search hit rates and relevance, and advises meaningful names, tags, location and descriptions.",
+      "claim": "Insufficient tagging and descriptions lower search hit rates, so Microsoft advises supplying meaningful metadata.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
       "quote": "Successful search results require meaningful file names, image tags, location, and descriptions to be included with the content in the organization image asset library. Insufficient metadata reduces search hit rates and lower result relevancy.",
@@ -685,10 +388,87 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "availability",
+      "claim": "The Add-SPOOrgAssetsLibrary reference says designated library assets are available to sites across the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/add-spoorgassetslibrary",
+      "quote": "Once this cmdlet is run, assets stored within this library are available to sites across the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure; controls[0].note",
+      "type": "behaviour",
+      "claim": "Adding an organisation assets library enables a CDN.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
+      "quote": "Adding an organization assets library will enable a content delivery network (CDN) for your organization to provide fast and reliable performance for shared assets.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note; Risk assessment; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "Omitting -CdnType enables a private CDN by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
+      "quote": "If you don't specify the CdnType, it enables a private CDN by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Risk assessment; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "-CdnType Public requests a public CDN when adding the library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/add-spoorgassetslibrary",
+      "quote": "Specifies the CDN type. The valid values are public or private.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Removing the organisation asset designation leaves the CDN enabled for the library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/remove-spoorgassetslibrary",
+      "quote": "Once the library is removed, CDN will still be enabled for this library.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Risk assessment: Data exposure",
+      "type": "command",
+      "claim": "The removal reference instructs administrators to use Remove-SPOTenantCdnOrigin to disable the library's CDN.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/remove-spoorgassetslibrary",
+      "quote": "To disable CDN for this library, use Remove-SPOTenantCdnOrigin with the server relative URL (example: /sites/branding/assets).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Add-SPOOrgAssetsLibrary reference warns that manually configured Private CDN is being deprecated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/add-spoorgassetslibrary",
+      "quote": "The manually configured Private CDN is in the process of being deprecated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "Risk assessment: Security & identity; Scope: Prerequisites",
       "type": "role",
-      "claim": "At least read permission on the organisation root site is necessary for the asset library to appear in desktop apps.",
+      "claim": "Users need at least read permission on the organisation's root site for its asset library to appear in desktop apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
       "quote": "Users need at least read permissions on the root site for your organization for the organization assets library to appear in the desktop apps.",
@@ -696,10 +476,65 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Risk assessment: Change & support; At rollout",
+      "n": 42,
+      "where": "controls[2].governs; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The Enterprise Brand Manager policy assigns official-kit publishing, editing and management access through the specified brand manager mail-enabled security group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Enterprise Brand Manager policy | Who can publish, edit, and manage official brand kits. | Members of the brand manager mail-enabled security group specified in the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[3].governs; Risk assessment: Security & identity; Governance guidance",
+      "type": "role",
+      "claim": "Restrict brand kit creation assigns personal-kit creation and editing access through a specified mail-enabled security group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Restrict brand kit creation policy | Who can create and edit personal brand kits. | Members of the mail-enabled security group specified in the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Group ownership alone does not grant permission to publish or edit official brand kits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Group owners can manage the group, but ownership alone doesn't grant permission to publish or edit official brand kits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "absence",
+      "claim": "No autonomous action is documented for this roadmap item; its record describes asset access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"PowerPoint\" \"brand assets\" \"automatic\" \"existing\"; \"PowerPoint\" \"566351\" \"brand\". Read roadmap, Brand Images, brand kit governance and enterprise brand images; no autonomous action attributed to this item found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters: second paragraph",
+      "type": "absence",
+      "claim": "No source states that this item changes existing PowerPoint behaviour on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"PowerPoint\" \"brand assets\" \"automatic\" \"existing\"; \"PowerPoint\" \"566351\" \"brand\". Read roadmap, Brand Images, brand kit governance and enterprise brand images; none states an arrival-time replacement or change to existing behaviour for this item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The organisation asset library can take up to 24 hours to appear in desktop apps.",
+      "claim": "The organisation assets library can take up to 24 hours to appear in desktop apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
       "quote": "Allow up to 24 hours for the organization assets library to appear to a user in the desktop apps.",
@@ -707,43 +542,21 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "absence",
-      "claim": "No autonomous action on users' behalf is documented for this roadmap item.",
+      "n": 48,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Brand kit policy changes can take up to 24 hours to take effect.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint 566351 additional brand assets brand kits Brand Images governance; \"PowerPoint\" \"additional brand assets\". Read the record and Brand Images, brand kit governance and enterprise brand images guidance; none attributes autonomous actions to this item.",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Policy changes can take up to 24 hours to take effect.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Why it matters; rationale: risk",
-      "type": "absence",
-      "claim": "No source identifies this roadmap item as replacing existing PowerPoint behaviour or introducing new data reach.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint\" \"additional brand assets\"; PowerPoint 566351 additional brand assets brand kits Brand Images governance. Read the record, Brand Images setup and brand kit governance; no replacement behaviour or new data boundary is stated for this item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No meter is documented for this particular PowerPoint brand-assets capability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint\" \"brand assets\" \"meter\"; PowerPoint \"566351\" brand assets default license meter tenant disable. Read Microsoft 365 Apps licensing, Brand Images setup, brand kit governance and enterprise brand images guidance; no item-specific meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
+      "n": 49,
       "where": "Scope: Clouds",
       "type": "availability",
-      "claim": "The organisation assets library feature is unavailable in Office 365 operated by 21Vianet.",
+      "claim": "The organisation assets library feature is unavailable in Office 365 operated by 21Vianet and Microsoft 365 US Government plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
       "quote": "This feature is not available for Office 365 operated by 21Vianet (China) or Microsoft 365 US Government plans.",
@@ -751,21 +564,21 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Scope: Clouds",
-      "type": "availability",
-      "claim": "The organisation assets library feature is unavailable in Microsoft 365 US Government plans.",
+      "n": 50,
+      "where": "controls[0].note; Scope: Prerequisites; Governance guidance",
+      "type": "behaviour",
+      "claim": "Only image document libraries can be used for Brand Images search.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/organization-assets-library",
-      "quote": "This feature is not available for Office 365 operated by 21Vianet (China) or Microsoft 365 US Government plans.",
+      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
+      "quote": "OrgAssetType must be ImageDocumentLibrary. For now, search functionality only supports ImageDocumentLibrary.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 51,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Brand Images setup requires SharePoint Management Shell version 16.0.24915.12000 or later.",
+      "claim": "Brand Images requires SharePoint Management Shell version 16.0.24915.12000 or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
       "quote": "Ensure SharePoint Management Shell version is 16.0.24915.12000 or later.",
@@ -773,43 +586,241 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Governance controls: prose following table",
-      "type": "command",
-      "claim": "Add-SPOOrgAssetsLibrary has a -CopilotSearchable parameter for availability to Microsoft 365 Copilot Search, rather than a documented PowerPoint-specific setting.",
+      "n": 52,
+      "where": "controls[0].note; Cost and licensing; Scope: Roles; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "Microsoft instructs a SharePoint Administrator or higher to connect and designate the library.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/add-spoorgassetslibrary",
-      "quote": "-CopilotSearchable\nSpecifies whether the library is made available to Microsoft 365 Copilot Search.",
+      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
+      "quote": "Connect to SharePoint as a SharePoint Administrator or higher in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].api; Scope: Prerequisites; Governance guidance: Before rollout; Governance controls",
+      "type": "command",
+      "claim": "Add-SPOOrgAssetsLibrary -LibraryUrl <URL> -OrgAssetType ImageDocumentLibrary designates the image library used by Brand Images.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
+      "quote": "Run the following command to designate a document library as an organization image library and enable Brand Images in PowerPoint. Add-SPOOrgAssetsLibrary -LibraryUrl <URL> [-ThumbnailUrl <URL>] [-OrgAssetType ImageDocumentLibrary] [-CdnType <Public or Private>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI is documented for designating which image library supplies Brand Images.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint organization assets library designate remove admin center UI Add-SPOOrgAssetsLibrary. Read Brand Images, Create an organization assets library and SharePoint brand center; designation is documented through PowerShell, not a matching admin UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].api; Governance guidance: After rollout; Governance controls",
+      "type": "command",
+      "claim": "Remove-SPOOrgAssetsLibrary -LibraryUrl <server-relative URL> withdraws the library's organisation assets designation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/remove-spoorgassetslibrary",
+      "quote": "Removes a library that was designated as a central location for organization assets across the tenant. -LibraryUrl: Indicates the server relative URL of the library to be removed as a central location for organization assets.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI is documented for withdrawing an organisation asset library designation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint organization assets library designate remove admin center UI Add-SPOOrgAssetsLibrary. Read Create an organization assets library, Remove-SPOOrgAssetsLibrary and SharePoint brand center; no matching withdrawal UI found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The removal reference says the library disappears from the file picker's Your organization tab within up to 24 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/remove-spoorgassetslibrary",
+      "quote": "this library will no longer be accessible from the \"Your organization\" tab in the file picker (it might take up to 24 hours before the change applies).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].ui; Governance controls; Scope: Roles",
+      "type": "admin-path",
+      "claim": "The official brand manager setting is at Microsoft 365 Apps admin center > Customization > Policy Management > policy > Policies > Elevated role for Brand Managers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "select Customization > Policy Management. Select an existing tenant-level policy with the scope Apply to all users. ... Select the Policies tab. Search for Brand Manager, and then select Elevated role for Brand Managers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "No equivalent API or PowerShell operation is documented for setting the official brand manager policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Elevated role for Brand Managers\" \"Restrict brand kit creation\" PowerShell Graph API Cloud Policy; \"Cloud Policy\" API \"Restrict brand kit creation\" \"Elevated role\". Read brand kit governance and Cloud Policy overview; no operation setting this policy found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].note; Governance guidance: Before rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "The official brand manager policy is enabled with the brand manager security group's email address.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Set the policy to Enabled. ... In Security group email address, enter the email address of the brand manager security group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[2].note; Governance controls",
+      "type": "default",
+      "claim": "Elevated role for Brand Managers defaults to Not configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "By default, the policy is set to Not configured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[2].scope; controls[2].note; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft's official brand manager policy guidance requires tenant scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Verify that the policy has the following configuration: The policy scope is set to Tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[2].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft's official brand manager policy guidance requires priority 0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "The policy priority is set to 0.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[3].ui; Governance guidance; Governance controls",
+      "type": "admin-path",
+      "claim": "Personal-kit creation is configured at Microsoft 365 Apps admin center > Customization > Policy Management > policy > Start with the basics > Choose the scope > Configure Settings > Restrict brand kit creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "select Customization > Policy Management. ... Select an existing tenant-level policy ... On the Start with the basics page ... On the Choose the scope page ... On the Configure Settings page: ... Select Restrict brand kit creation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[3].api; Governance controls",
+      "type": "absence",
+      "claim": "No equivalent API or PowerShell operation is documented for Restrict brand kit creation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Elevated role for Brand Managers\" \"Restrict brand kit creation\" PowerShell Graph API Cloud Policy; \"Cloud Policy\" API \"Restrict brand kit creation\" \"Elevated role\". Read brand kit governance and Cloud Policy overview; no operation setting this policy found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[3].note; controls[3].scope; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "In an all-users tenant-level policy, set Restrict brand kit creation's Configuration setting to Enabled and supply the permitted security group's email address.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "set Configuration setting to Enabled. Under Additional setting, enter the email address of the security group whose members can create brand kits in Security group email address.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[3].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Users outside the permitted creation group do not see the option to create a brand kit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "Users outside this group don't see the option to create a brand kit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[4]; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant-wide switch is documented for this particular PowerPoint roadmap capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint brand assets Brand Images tenant disable switch default enabled organization asset library admin UI; \"PowerPoint\" \"brand assets\" \"default\" \"disable\". Read Brand Images, brand kit governance and brand center; no tenant switch for this item found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls: first bullet",
+      "type": "behaviour",
+      "claim": "The two brand kit policies are independent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "The policies are independent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
-      "where": "Governance controls: closing paragraph",
-      "type": "absence",
-      "claim": "The documented Brand Images and brand kit controls are not confirmed as the implementation of this particular roadmap item.",
+      "where": "Governance controls: first bullet",
+      "type": "role",
+      "claim": "Publishing a personal brand kit as official requires satisfying both policy checks.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint 566351 additional brand assets brand kits Brand Images governance; \"PowerPoint\" \"additional brand assets\". Read Brand Images setup, brand kit governance and enterprise brand images guidance; no source links these controls to this item.",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
+      "quote": "To publish a personal brand kit as an official brand kit, a user must satisfy both policy checks.",
       "severity": null,
       "fix": null
     },
     {
       "n": 71,
-      "where": "Governance controls: Cloud Policy auditing",
-      "type": "behaviour",
-      "claim": "Cloud Policy records policy configuration creation in Microsoft Purview auditing when auditing is enabled.",
+      "where": "Governance controls: second bullet",
+      "type": "command",
+      "claim": "Add-SPOOrgAssetsLibrary offers the -CopilotSearchable parameter.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked.",
+      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/add-spoorgassetslibrary",
+      "quote": "Add-SPOOrgAssetsLibrary ... [-CopilotSearchable <Boolean>]",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "Governance controls: Cloud Policy auditing",
+      "where": "Governance controls: second bullet",
+      "type": "applicability",
+      "claim": "-CopilotSearchable controls availability to Microsoft 365 Copilot Search, rather than being a documented PowerPoint control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/add-spoorgassetslibrary",
+      "quote": "Specifies whether the library is made available to Microsoft 365 Copilot Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls: third bullet",
       "type": "behaviour",
-      "claim": "Cloud Policy records policy configuration modification in Microsoft Purview auditing when auditing is enabled.",
+      "claim": "Cloud Policy tracks policy configuration creation in Microsoft Purview auditing when auditing is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked.",
@@ -817,26 +828,26 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Risk assessment: Data exposure; controls[0].scope; controls[1].scope",
-      "type": "availability",
-      "claim": "Designating an organisation asset library makes its assets available to sites across the tenant.",
+      "n": 74,
+      "where": "Governance controls: third bullet",
+      "type": "behaviour",
+      "claim": "Cloud Policy tracks policy configuration modification in Microsoft Purview auditing when auditing is enabled.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/sharepoint-online/add-spoorgassetslibrary",
-      "quote": "Once this cmdlet is run, assets stored within this library are available to sites across the tenant.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-24T03:15:54.314Z",
+    "at": "2027-01-01T13:29:50.620Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -847,38 +858,38 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/sharepoint-online/add-spoorgassetslibrary",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/sharepoint-online/remove-spoorgassetslibrary",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/organization-assets-library",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -887,39 +898,44 @@
         "side": "api",
         "governs": "Which SharePoint image library supplies Brand Images in PowerPoint",
         "docs": "https://learn.microsoft.com/sharepoint/connect-organizational-asset-libraries-to-copilot",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-SPOOrgAssetsLibrary",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Withdrawing a library from organisation assets",
         "docs": "https://learn.microsoft.com/powershell/module/sharepoint-online/remove-spoorgassetslibrary",
-        "reachable": true,
+        "reachable": false,
         "token": "Remove-SPOOrgAssetsLibrary",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Who can publish, edit and manage official brand kits",
         "docs": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Customization",
           "Policy Management",
           "Policies",
           "Elevated role for Brand Managers"
         ],
-        "missing": []
+        "missing": [
+          "Customization",
+          "Policy Management",
+          "Policies",
+          "Elevated role for Brand Managers"
+        ]
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Who can create and edit personal brand kits",
         "docs": "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Customization",
           "Policy Management",
@@ -928,7 +944,14 @@
           "Configure Settings",
           "Restrict brand kit creation"
         ],
-        "missing": []
+        "missing": [
+          "Customization",
+          "Policy Management",
+          "Start with the basics",
+          "Choose the scope",
+          "Configure Settings",
+          "Restrict brand kit creation"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -948,6 +971,12 @@
     },
     {
       "date": "2026-12-16",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-24",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

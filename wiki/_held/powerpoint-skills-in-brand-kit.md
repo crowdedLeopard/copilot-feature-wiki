@@ -101,18 +101,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-24"
+  status: "held"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 66
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "f8c090c734eb891d674e5fa6150a3f13"
 ---
 
@@ -201,8 +203,10 @@ cost: Low. Beyond the licence, the cost the sources show is admin time to set th
 impact: Medium. Brand managers and the people who build presentations with Copilot in PowerPoint on desktop notice it; other users are unaffected.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The low cost rating is consistent with the documented licence requirement and the page's budgeting rationale. | Found: cost: "low"; rationale: "Brand Kits require Copilot Premium; budget for licences where intended users do not already have them." The schema defines low as indirect cost only and medium as add-on licences for a subset of users. | Fix: Set cost to 'medium'. Replace the cost rationale with: 'Medium. Brand Kits require Microsoft Copilot Premium; budget for Copilot add-on licences for intended users who do not already have them, alongside admin time to set policies and review skill content.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Prerequisites for brand kits / behaviour: The governance page lists an organization assets library as a prerequisite for brand kits. | Found: Search excerpt: "Before users can create and publish brand kits, complete the following prerequisites: ... Create an organization assets library ... to connect to Copilot." The fetched page's prerequisites omit that entry. | Fix: In Scope, remove 'an organisation assets library, ' from the prerequisites bullet. The current fetched governance page at https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets no longer lists it; indexed excerpts still return the earlier list. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
+- [supported, minor] Scope: Prerequisites for brand kits / behaviour: The governance page lists an organisation assets library as a prerequisite for brand kits. | Found: Indexed excerpt: Before users can create and publish brand kits, complete the following prerequisites: Create an organization assets library ... to connect to Copilot. The current fetched prerequisites omit this entry. | Fix: Remove 'an organisation assets library, ' from the Scope prerequisites bullet. The current fetched governance page no longer lists it as a Brand Kit prerequisite, although indexed excerpts still return the older list. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 577419,
   "title": "Power Pages: SDK for native mobile apps and kiosks",
   "status": "verified-with-gaps",
-  "date": "2026-12-24",
+  "date": "2027-01-01",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 67,
-    "confirmed": 66,
+    "claims": 72,
+    "confirmed": 71,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 2
   },
-  "summary": "Pass with one unsupported descriptive statement: Microsoft does not document that Power Pages site-level controls were designed around the browser. The roadmap details, existing governance controls and general licensing statements are supported; SDK-specific documentation remains unpublished in the searches performed. Two minor corrections would complete the site-setting path and cite the record-association syntax.",
+  "summary": "The briefing passes: its roadmap facts, existing controls and product-level licensing are supported, and targeted searches confirmed the SDK-specific documentation gaps. Remove the unsupported suggestion that site controls were designed around browsers, extend the site-setting path to Value, and cite the documentation for associating a new setting with its website.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Microsoft plans a Power Pages Software Development Kit.",
+      "claim": "Microsoft plans a Software Development Kit for Power Pages.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Power Pages: SDK (Software Development Kit)",
@@ -37,7 +37,7 @@
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Why it matters; Scope; rationale",
+      "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "record",
       "claim": "The planned SDK supports building native mobile applications.",
       "status": "supported",
@@ -48,7 +48,7 @@
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing; Why it matters; Scope",
+      "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "record",
       "claim": "The planned SDK supports building kiosks.",
       "status": "supported",
@@ -59,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Why it matters; rationale",
+      "where": "summary; What's changing; Why it matters; rationale: risk",
       "type": "record",
-      "claim": "The SDK is planned to use Power Pages as the backend foundation.",
+      "claim": "The planned applications use Power Pages as their backend foundation.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "using Power Pages as the backend foundation",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap names authentication as an SDK capability.",
+      "claim": "The roadmap describes authentication support in the SDK.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "with support for authentication, authorization, APIs, data access, and reusable mobile capabilities.",
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap names authorization as an SDK capability.",
+      "claim": "The roadmap describes authorization support in the SDK.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "with support for authentication, authorization, APIs, data access, and reusable mobile capabilities.",
@@ -92,9 +92,9 @@
     },
     {
       "n": 7,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap names APIs as an SDK capability.",
+      "claim": "The roadmap describes API support in the SDK.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "with support for authentication, authorization, APIs, data access, and reusable mobile capabilities.",
@@ -116,7 +116,7 @@
       "n": 9,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap names reusable mobile capabilities as an SDK capability.",
+      "claim": "The roadmap describes reusable mobile capabilities in the SDK.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "with support for authentication, authorization, APIs, data access, and reusable mobile capabilities.",
@@ -125,72 +125,6 @@
     },
     {
       "n": 10,
-      "where": "summary; What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this native-mobile and kiosk SDK.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Power Pages\" \"SDK\" \"native\". Read returned PWA, capabilities, developer-overview and client-api excerpts; none describes the roadmap SDK. Also opened introduction and web-api-overview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The SDK's supported programming languages are not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Power Pages\" \"SDK\" mobile kiosk prerequisites platforms languages authentication web roles progressive. Read authentication, setup-workspace, PWA and create-code-sites excerpts; none specifies SDK languages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Scope: Platforms; Open questions",
-      "type": "absence",
-      "claim": "The SDK's supported operating systems and device types are not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Power Pages\" \"SDK\" mobile kiosk prerequisites platforms languages authentication web roles progressive. Read setup-workspace and PWA excerpts and opened progressive-web-apps; those describe PWAs, not SDK platform support.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "The SDK's supported identity providers and native-app sign-in flows are not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Power Pages\" \"SDK\" mobile kiosk prerequisites platforms languages authentication web roles progressive. Read authentication and authentication-white-paper excerpts; they describe website authentication, not the SDK's sign-in flows.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "How an unattended kiosk authenticates through the SDK is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Power Pages\" \"SDK\" mobile kiosk prerequisites platforms languages authentication web roles progressive. Read authentication, setup-workspace and PWA excerpts; none specifies unattended SDK kiosk authentication.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Risk assessment: Data exposure; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented which APIs the SDK uses.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Power Pages\" \"SDK\" \"native\"; \"Power Pages\" \"SDK\" mobile kiosk prerequisites platforms languages authentication web roles progressive. Read developer-overview, client-api and create-code-sites excerpts; opened web-api-overview. No SDK data path was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -201,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: releasePhase; What's changing; Risk assessment; Scope",
+      "n": 11,
+      "where": "front matter: releasePhase; What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The roadmap includes a Preview release phase.",
+      "claim": "The record lists General Availability and Preview as release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -212,21 +146,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "front matter: releasePhase; What's changing; Risk assessment; Scope",
-      "type": "record",
-      "claim": "The roadmap includes a General Availability release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 12,
       "where": "front matter: previewDate; What's changing; Why it matters; Scope; Open questions",
       "type": "record",
-      "claim": "The preview target is January CY2027, not a committed release date.",
+      "claim": "Preview is targeted for January CY2027, not promised for that month.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"January CY2027\"",
@@ -234,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 13,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "The General Availability target is March CY2027, not a committed release date.",
+      "claim": "General Availability is targeted for March CY2027, not promised for that month.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"March CY2027\"",
@@ -245,21 +168,21 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "front matter: products, clouds; What's changing; Scope",
+      "n": 14,
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Power Pages in Worldwide (Standard Multi-Tenant), without listing another cloud.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the cloud listed in the roadmap.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Power Pages\"], \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 15,
       "where": "front matter: platforms; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap lists Web as the platform despite its description of native apps and kiosks.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -267,32 +190,175 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing: PWA context",
-      "type": "behaviour",
-      "claim": "Learn documents enabling a Power Pages site as a PWA with a native app-like look and feel through browser-based technology.",
+      "n": 16,
+      "where": "Scope: Product and clouds",
+      "type": "record",
+      "claim": "The record lists no cloud other than Worldwide, without saying other clouds are excluded.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/configure/progressive-web-apps",
-      "quote": "PWAs are built for cross-platform interoperability through browser support that provides users with a native app-like experience.",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-11-06T23:04:41.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-06T23:04:41\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn has no page describing this SDK; its specific behaviour here rests on the roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Pages\" \"SDK\" \"native\"; Power Pages SDK software development kit native mobile kiosks authentication supported languages platforms prerequisites. Opened What is Power Pages? and Portals Web API overview; results describe other capabilities, not this SDK.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope: Platforms; Open questions",
+      "type": "absence",
+      "claim": "Supported SDK operating systems and device types are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages SDK software development kit native mobile kiosks authentication supported languages platforms prerequisites; \"Power Pages\" \"SDK\" \"native\". Opened progressive-web-apps and introduction; neither describes SDK platform support.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Supported SDK programming languages are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages SDK software development kit native mobile kiosks authentication supported languages platforms prerequisites. Read Client API languages and developer-overview search excerpts; these concern existing website capabilities, not SDK languages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "SDK sign-in flows, including unattended kiosk authentication, are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages SDK software development kit native mobile kiosks authentication supported languages platforms prerequisites. Read authentication and create-code-sites search excerpts; opened web-api-overview. None documents SDK or kiosk sign-in flows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment: Data exposure; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented which Power Pages APIs the SDK uses.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages SDK native mobile table permissions web roles Web API site settings default enabled; \"Power Pages\" \"SDK\" \"native\". Opened web-api-overview and admin-api; neither describes the SDK's data path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Scope: Prerequisites and roles",
+      "type": "absence",
+      "claim": "SDK prerequisites are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages SDK software development kit native mobile kiosks authentication supported languages platforms prerequisites. Opened introduction and web-api-overview; read authentication training excerpts. None provides SDK prerequisites.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "What's changing: PWA context",
+      "where": "Scope: Prerequisites and roles",
       "type": "absence",
-      "claim": "Microsoft has not stated how the planned SDK relates to the existing PWA mechanism.",
+      "claim": "Roles required for the SDK are not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Power Pages\" \"SDK\" mobile kiosk prerequisites platforms languages authentication web roles progressive. Read PWA and build-progressive-web-apps excerpts; opened progressive-web-apps. No relationship to this SDK was stated.",
+      "quote": "Searched: Power Pages SDK software development kit native mobile kiosks authentication supported languages platforms prerequisites; Power Pages SDK disable enable administrator site tenant switch pac pages admin Power Platform API settings. Opened admin-api; no SDK role is specified.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Why it matters; rationale: impact",
+      "where": "front matter: defaultState; Why it matters; Scope: Rollout; Open questions",
+      "type": "default",
+      "claim": "The SDK's default state is unknown: Microsoft has not stated whether it is on or off on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages SDK native mobile table permissions web roles Web API site settings default enabled; \"Power Pages\" \"SDK\" \"PWA\" default licensing. Opened introduction, web-api-overview and admin-api; read roadmap description. No SDK default is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].ui; controls[2].api; Scope; Governance guidance; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no SDK-specific site or tenant on/off control on the UI or automation surfaces.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages SDK disable enable administrator site tenant switch pac pages admin Power Platform API settings. Opened admin-api and configure-site-settings; read pac power-pages and Set-TenantSettings search excerpts. No SDK-specific switch is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing: PWA context",
       "type": "behaviour",
-      "claim": "Power Pages currently provides websites.",
+      "claim": "Microsoft Learn documents enabling an existing Power Pages site as a progressive web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/progressive-web-apps",
+      "quote": "You can enable your site as a progressive web app (PWA)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing: PWA context",
+      "type": "behaviour",
+      "claim": "A Power Pages progressive web app provides a native app-like look and feel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/progressive-web-apps",
+      "quote": "You can enable your site as a progressive web app (PWA), with native app–like look and feel",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing: PWA context",
+      "type": "behaviour",
+      "claim": "The documented progressive web app mechanism differs from the roadmap's native application SDK.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/progressive-web-apps",
+      "quote": "PWAs are built for cross-platform interoperability through browser support that provides users with a native app–like experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing: PWA context",
+      "type": "absence",
+      "claim": "Microsoft has not stated how the SDK relates to Power Pages progressive web apps.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Power Pages\" \"SDK\" \"PWA\" default licensing; \"Power Pages\" \"SDK\" \"native\". Opened progressive-web-apps; read developer-overview and capabilities search excerpts. No relationship to this SDK is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "A Power Pages site is a website.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/introduction",
       "quote": "Microsoft Power Pages is a secure, enterprise-grade, low-code software as a service (SaaS) platform for creating, hosting, and administering modern external-facing business websites.",
@@ -300,43 +366,54 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 32,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Power Pages sites use business data stored in Microsoft Dataverse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/introduction",
+      "quote": "With Power Pages, you can build sites by using the same shared business data stored in Microsoft Dataverse",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Power Pages site-level controls were designed around the browser.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Power Pages site level controls designed around browser server side table permissions native apps. Read security-best-practices and power-pages-security excerpts; opened table-permissions and web-api-overview. None states this design premise.",
+      "quote": "Searched: Power Pages site controls designed around browser table permissions server side native application. Read security-best-practices and server-logic-overview excerpts; opened table-permissions and web-api-overview. None states this design premise.",
       "severity": "major",
       "fix": "Remove ', outside the browser your site-level controls were designed around' from the sentence about software installed on phones or shared devices."
     },
     {
-      "n": 27,
-      "where": "front matter: defaultState; Why it matters; Scope: Rollout; Open questions",
-      "type": "default",
-      "claim": "The SDK's default state is unknown: Microsoft has not stated whether it is on or off by default.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Power Pages\" \"SDK\" site tenant disable enable default PowerShell API. Read admin-api, control-site-creation and site-visibility excerpts; opened configure-site-settings. Neither those results nor the roadmap specifies an SDK default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
+      "n": 34,
       "where": "Why it matters",
       "type": "absence",
-      "claim": "No source found says this SDK changes existing sites automatically.",
+      "claim": "No source states that the SDK changes existing Power Pages sites on arrival.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Power Pages\" \"SDK\" site tenant disable enable default PowerShell API. Read admin-api, control-site-creation and site-visibility excerpts and the roadmap; none describes an automatic SDK change to existing sites.",
+      "quote": "Searched: Power Pages SDK native mobile table permissions web roles Web API site settings default enabled; \"Power Pages\" \"SDK\" \"native\". Read roadmap description; opened introduction and web-api-overview. No automatic change to existing sites is described.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Data exposure; Scope: Prerequisites; controls[0]",
+      "n": 35,
+      "where": "controls[0].note; Governance controls: first row",
+      "type": "default",
+      "claim": "The default for Webapi/<table-name>/enabled is False.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/web-api-overview",
+      "quote": "Webapi/<table-name>/enabled | Enables or disables the Web API for <table name>. Default: False Valid values: True, False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure; controls[0].governs; Governance guidance",
       "type": "behaviour",
-      "claim": "The existing portals Web API requires enabling the Webapi/<table-name>/enabled site setting for each exposed table.",
+      "claim": "A table must have its Webapi/<table-name>/enabled setting enabled to be exposed through the portals Web API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/web-api-overview",
       "quote": "To enable the portals Web API for your site, configure the site settings for each table that you want to expose.",
@@ -344,21 +421,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[0].note; Governance controls: first row",
-      "type": "default",
-      "claim": "Webapi/<table-name>/enabled defaults to False.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/configure/web-api-overview",
-      "quote": "`Webapi/<table-name>/enabled` | Enables or disables the Web API for <table name>. **Default:**`False`**Valid values:**`True`, `False`",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment; Scope: Prerequisites; Governance controls",
-      "type": "behaviour",
-      "claim": "The portals Web API follows table permissions granted through the user's associated web role.",
+      "n": 37,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "The portals Web API follows table permissions assigned to users through associated web roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/web-api-overview",
       "quote": "The portal Web API accesses table (entity) records and follows the table permissions given to users through the associated web role.",
@@ -366,87 +432,76 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[1].note; Governance controls; Risk assessment: Security & identity",
+      "n": 38,
+      "where": "controls[1].note; Risk assessment: Data exposure; Scope; Governance controls",
       "type": "behaviour",
       "claim": "A table permission takes effect only when associated with at least one web role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
-      "quote": "For a table permission to take effect, it has to be associated to one or more web roles. Users who belong to web roles are granted the privileges you select for the associated table permission.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The portals Web API is not optimized for third-party services or application integration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/configure/web-api-overview",
-      "quote": "The portals Web API is built for creating a rich user experience inside portal pages. It isn't optimized for third-party services or application integration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[0].note; controls[1].note; Risk assessment; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not confirmed that this SDK uses the portals Web API or its site settings, table permissions and web roles.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Power Pages\" \"SDK\" mobile kiosk prerequisites platforms languages authentication web roles progressive. Opened web-api-overview and table-permissions; read authentication and power-pages-security excerpts. None identifies this SDK as using those mechanisms.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap item does not mention agents.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Build native mobile applications or kiosks using Power Pages as the backend foundation with support for authentication, authorization, APIs, data access, and reusable mobile capabilities.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap item does not describe automatic actions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Build native mobile applications or kiosks using Power Pages as the backend foundation with support for authentication, authorization, APIs, data access, and reusable mobile capabilities.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
-      "type": "absence",
-      "claim": "A licence requirement specific to SDK-built apps is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Power Pages\" \"SDK\" licensing native users. Opened powerapps-flow-licensing-faq and web-api-overview; read assign-licensing and lifecycle excerpts. They document general website licensing, not a licence specific to the planned SDK.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap item names no licence.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Build native mobile applications or kiosks using Power Pages as the backend foundation with support for authentication, authorization, APIs, data access, and reusable mobile capabilities.",
+      "quote": "For a table permission to take effect, it has to be associated to one or more web roles.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Cost and licensing",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The portals Web API is not optimized for third-party services or application integration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/web-api-overview",
+      "quote": "It isn't optimized for third-party services or application integration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented which identity providers the SDK supports.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages SDK software development kit native mobile kiosks authentication supported languages platforms prerequisites. Read authentication overview, SAML FAQs and OpenID Connect FAQs excerpts; none identifies SDK-supported providers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Why it matters; controls[1].governs",
+      "type": "applicability",
+      "claim": "Table permissions and web roles govern record-level access on existing Power Pages sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
+      "quote": "To allow access to Dataverse records in Power Pages sites, you'll need to configure table permissions and associate the table permissions to web roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not confirmed that SDK-built apps use the existing table-permission and web-role mechanism.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages SDK native mobile table permissions web roles Web API site settings default enabled; \"Power Pages\" \"SDK\" \"native\". Opened table-permissions and web-api-overview. Their existing site/API rules do not identify the SDK's data path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].note; Governance controls; rationale: risk; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not confirmed that SDK-built apps use the existing Web API site settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages SDK native mobile table permissions web roles Web API site settings default enabled. Opened configure-site-settings and web-api-overview; read create-code-sites excerpts. No source places the SDK in that API's documented data path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap item names no billing meter.",
+      "claim": "The roadmap description says nothing about agents.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Build native mobile applications or kiosks using Power Pages as the backend foundation with support for authentication, authorization, APIs, data access, and reusable mobile capabilities.",
@@ -454,32 +509,76 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The general Power Pages licensing model is mixed, with capacity subscriptions and pay-as-you-go options.",
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap description says nothing about automatic actions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "The **Authenticated user capacity** subscription license can be purchased for the anticipated number of unique, authenticated users. ... The **Authenticated user pay-as-you-go meter** enables customers to pay-as-you-go",
+      "source": "roadmap record",
+      "quote": "Build native mobile applications or kiosks using Power Pages as the backend foundation with support for authentication, authorization, APIs, data access, and reusable mobile capabilities.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 46,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap names no SDK licence.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Build native mobile applications or kiosks using Power Pages as the backend foundation with support for authentication, authorization, APIs, data access, and reusable mobile capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap names no SDK meter.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Build native mobile applications or kiosks using Power Pages as the backend foundation with support for authentication, authorization, APIs, data access, and reusable mobile capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Licensing specific to SDK-built applications is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages SDK native mobile kiosks licensing authenticated anonymous users pay as you go; \"Power Pages\" \"SDK\" \"PWA\" default licensing. Opened Power Platform licensing FAQs and web-api-overview; no SDK-specific entitlement is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published whether or how native SDK application users count towards website user capacity or meters.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages SDK native mobile kiosks licensing authenticated anonymous users pay as you go. Opened Power Platform licensing FAQs and web-api-overview; read pay-as-you-go-meters excerpts. They count website/API users but do not identify the SDK's usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Power Pages licensing is capacity based.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "Power Pages (formerly Power Apps portals) licensing is capacity based and offers two types of capacities based on user type",
+      "quote": "Power Pages (formerly Power Apps portals) licensing is capacity based",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance",
       "type": "licensing",
-      "claim": "Power Pages offers authenticated users per website per month capacity.",
+      "claim": "Power Pages offers authenticated user capacity per website per month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
       "quote": "Authenticated users per website/month",
@@ -487,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance",
       "type": "licensing",
-      "claim": "Power Pages offers anonymous users per website per month capacity.",
+      "claim": "Power Pages offers anonymous user capacity per website per month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
       "quote": "Anonymous users per website/month",
@@ -498,29 +597,29 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The authenticated user pay-as-you-go meter counts actual unique authenticated users per website per month.",
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance",
+      "type": "cost",
+      "claim": "Power Pages has a pay-as-you-go meter counting actual unique authenticated users per website per month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "Power Pages Authenticated user pay-as-you-go meter: A measure of the number of unique authenticated users per website per month.",
+      "quote": "Meter Definition: Power Pages Authenticated user pay-as-you-go meter: A measure of the number of unique authenticated users per website per month.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The anonymous user pay-as-you-go meter counts actual unique anonymous users accessing a website in a month.",
+      "n": 54,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance",
+      "type": "cost",
+      "claim": "Power Pages has a pay-as-you-go meter counting actual unique anonymous users per website per month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "The **Anonymous user pay-as-you-go meter** enables customers to pay-as-you-go based on the actual number of anonymous users who have accessed a website in a month.",
+      "quote": "The Anonymous user pay-as-you-go meter enables customers to pay-as-you-go based on the actual number of anonymous users who have accessed a website in a month.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 55,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Portals Web API operations require a Power Pages licence.",
@@ -531,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 56,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Web API calls made by anonymous users count towards anonymous user capacity.",
+      "claim": "Portals Web API calls by anonymous users count towards anonymous user capacity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/web-api-overview",
       "quote": "Web API calls made by anonymous users count towards the anonymous user capacity.",
@@ -542,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 57,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Web API calls made by authenticated users require applicable authenticated user capacity licences.",
+      "claim": "Portals Web API calls by authenticated users require applicable authenticated user capacity licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/web-api-overview",
       "quote": "Web API calls made by authenticated users (internal or external) don't count towards page views, but require applicable authenticated user capacity licenses.",
@@ -553,65 +652,43 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "How native SDK app users count towards authenticated or anonymous capacity is not yet published.",
+      "n": 58,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects Power Pages subscription capacity and pay-as-you-go options, while the notes leave SDK-specific licensing open.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Power Pages\" \"SDK\" licensing native users. Opened powerapps-flow-licensing-faq and web-api-overview; read assign-licensing and lifecycle excerpts. None describes counting users of the planned native SDK.",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "The Authenticated user capacity subscription license can be purchased for the anticipated number of unique, authenticated users. The Authenticated user pay-as-you-go meter enables customers to pay-as-you-go based on the actual number of authenticated users who have accessed a website in a month.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Scope: Prerequisites and roles",
-      "type": "absence",
-      "claim": "SDK prerequisites are not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Power Pages\" \"SDK\" mobile kiosk prerequisites platforms languages authentication web roles progressive. Read authentication, setup-workspace, create-code-sites and PWA excerpts; none lists prerequisites for this SDK.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Scope: Prerequisites and roles",
-      "type": "absence",
-      "claim": "Roles required for the SDK are not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Power Pages\" \"SDK\" mobile kiosk prerequisites platforms languages authentication web roles progressive. Read authentication, create-web-roles and power-pages-security excerpts; opened table-permissions. None specifies roles required for the SDK.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
+      "n": 59,
       "where": "controls[0].ui; Governance controls: first row",
       "type": "admin-path",
       "claim": "Portal Management app > Website > Site settings > site setting reaches the record controlling Web API table exposure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/configure-site-settings",
-      "quote": "select **Site settings** under the **Website** section. ... To edit an existing setting, select the **Site Setting** listed in the grid. ... **Value**: The setting",
+      "quote": "select Site settings under the Website section. To edit an existing setting, select the Site Setting listed in the grid. Value: The setting",
       "severity": "minor",
-      "fix": "Change controls[0].ui.path and the corresponding rendered path to 'Website > Site settings > site setting > Value'. The existing path reaches the right record but stops before its Value field."
+      "fix": "Change controls[0].ui.path and its rendered path to 'Website > Site settings > site setting > Value'. The existing path reaches the right record but stops before its Value field."
     },
     {
-      "n": 53,
+      "n": 60,
       "where": "controls[0].api; Governance controls: first row",
       "type": "command",
-      "claim": "POST [organization URI]/api/data/v9.2/mspp_sitesettings creates a site setting whose named properties can enable a table's portals Web API.",
+      "claim": "POST [organization URI]/api/data/v9.2/mspp_sitesettings creates a site setting with the name, value and website described in the note.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/mspp_sitesetting",
-      "quote": "Entity set path: [organization URI]/api/data/v9.2/mspp_sitesettings; Operations supported: POSTGETPATCHDELETE; mspp_name | Edm.String; mspp_value | Edm.String",
+      "quote": "Site specific settings or variables refferenced by the web site code files. Entity set path: [organization URI]/api/data/v9.2/mspp_sitesettings. Operations supported: POST GET PATCH DELETE",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 61,
       "where": "controls[0].note; Governance controls: first row",
       "type": "command",
-      "claim": "The site-setting request uses mspp_name to name the Webapi/<table-name>/enabled setting.",
+      "claim": "The site-setting request body uses mspp_name for Webapi/<table-name>/enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/mspp_sitesetting",
       "quote": "mspp_name | Edm.String | The name of the custom entity. Display name: Name",
@@ -619,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 62,
       "where": "controls[0].note; Governance controls: first row",
       "type": "command",
-      "claim": "The site-setting request uses mspp_value to store the enabling value.",
+      "claim": "The site-setting request body uses mspp_value to hold the enabled setting's true value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/mspp_sitesetting",
       "quote": "mspp_value | Edm.String | Display name: Value",
@@ -630,43 +707,43 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 63,
       "where": "controls[0].note; Governance controls: first row",
       "type": "command",
-      "claim": "mspp_websiteid@odata.bind associates the new site setting with its website.",
+      "claim": "mspp_websiteid@odata.bind associates a new site setting with its website.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/create-table-row",
-      "quote": "To associate new records with existing records when you create them, use the `@odata.bind` annotation to set the value of navigation properties.",
+      "quote": "To associate new records with existing records when you create them, use the @odata.bind annotation to set the value of navigation properties.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/create-table-row to sources. Its 'Associate table rows on create' section documents @odata.bind; the already cited mspp_sitesetting reference documents the mspp_websiteid navigation property."
+      "fix": "Add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/create-table-row to sources. Its 'Associate table rows on create' section documents @odata.bind; the cited mspp_sitesetting reference documents the mspp_websiteid navigation property."
     },
     {
-      "n": 57,
+      "n": 64,
       "where": "controls[1].ui; Governance controls: second row",
       "type": "admin-path",
-      "claim": "Power Pages design studio > Security > Protect > Table permissions > table permission reaches the table-permission editor.",
+      "claim": "Power Pages design studio > Security > Protect > Table permissions > table permission reaches the existing table permission for editing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/security/table-permissions",
-      "quote": "In the design studio from the side menu, select **Security**. ... in the **Protect** section, select **Table permissions** ... Select the table permission that you want to edit",
+      "quote": "In the design studio from the side menu, select Security. On the left pane in the Protect section, select Table permissions to view table permissions. Select the table permission that you want to edit",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 65,
       "where": "controls[1].api; Governance controls: second row",
       "type": "command",
-      "claim": "PATCH [organization URI]/api/data/v9.2/mspp_entitypermissions(<permission-id>) updates a table permission's access type and privilege properties.",
+      "claim": "PATCH [organization URI]/api/data/v9.2/mspp_entitypermissions(<permission-id>) updates a table permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/mspp_entitypermission",
-      "quote": "Entity set path: [organization URI]/api/data/v9.2/mspp_entitypermissions; Display name: Table Permission; Operations supported: POSTGETPATCHDELETE",
+      "quote": "Entity set path: [organization URI]/api/data/v9.2/mspp_entitypermissions. Display name: Table Permission. Operations supported: POST GET PATCH DELETE",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 66,
       "where": "controls[1].note; Governance controls: second row",
       "type": "command",
-      "claim": "mspp_scope sets the table permission's access type.",
+      "claim": "mspp_scope sets a table permission's access type.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/mspp_entitypermission",
       "quote": "mspp_scope | Edm.Int32 | Display name: Access Type",
@@ -674,10 +751,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 67,
       "where": "controls[1].note; Governance controls: second row",
       "type": "command",
-      "claim": "mspp_read sets the table permission's read privilege.",
+      "claim": "mspp_read sets a table permission's read privilege.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/mspp_entitypermission",
       "quote": "mspp_read | Edm.Boolean | Controls whether the user can read a record.",
@@ -685,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 68,
       "where": "controls[1].note; Governance controls: second row",
       "type": "command",
-      "claim": "mspp_write sets the table permission's update privilege.",
+      "claim": "mspp_write sets a table permission's update privilege.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/mspp_entitypermission",
       "quote": "mspp_write | Edm.Boolean | Controls whether the user can update a record.",
@@ -696,10 +773,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 69,
       "where": "controls[1].note; Governance controls: second row",
       "type": "command",
-      "claim": "mspp_create sets the table permission's create privilege.",
+      "claim": "mspp_create sets a table permission's create privilege.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/mspp_entitypermission",
       "quote": "mspp_create | Edm.Boolean | The Create privilege controls whether you can create a record.",
@@ -707,10 +784,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 70,
       "where": "controls[1].note; Governance controls: second row",
       "type": "command",
-      "claim": "mspp_delete sets the table permission's delete privilege.",
+      "claim": "mspp_delete sets a table permission's delete privilege.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/mspp_entitypermission",
       "quote": "mspp_delete | Edm.Boolean | Controls whether the user can delete a record.",
@@ -718,10 +795,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 71,
       "where": "controls[1].note; Governance controls: second row",
       "type": "command",
-      "claim": "mspp_append sets the table permission's Append privilege.",
+      "claim": "mspp_append sets a table permission's Append privilege.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/mspp_entitypermission",
       "quote": "mspp_append | Edm.Boolean | Controls whether the user can attach another record to the specified record. The Append and Append To permissions work in combination.",
@@ -729,46 +806,24 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 72,
       "where": "controls[1].note; Governance controls: second row",
       "type": "command",
-      "claim": "mspp_appendto sets the table permission's Append To privilege.",
+      "claim": "mspp_appendto sets a table permission's Append To privilege.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/mspp_entitypermission",
       "quote": "mspp_appendto | Edm.Boolean | Controls whether the user can append the specified record to another record. The Append and Append To permissions work in combination.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[2].ui and controls[2].api; Scope; Governance guidance; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No SDK-specific administrator switch for a site or tenant is documented on the UI or API surface.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Power Pages\" \"SDK\" site tenant disable enable default PowerShell API. Read admin-api, control-site-creation, site-visibility and Copilot hub excerpts; opened configure-site-settings and mspp_sitesetting. No SDK-specific switch was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
-      "type": "behaviour",
-      "claim": "Power Pages sites use business data stored in Microsoft Dataverse.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/introduction",
-      "quote": "With Power Pages, you can build sites by using the same shared business data stored in Microsoft Dataverse",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-24T11:42:14.211Z",
+    "at": "2027-01-01T13:29:50.247Z",
     "summary": {
       "links": 10,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
       "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
@@ -781,8 +836,8 @@
       },
       {
         "url": "https://learn.microsoft.com/power-pages/configure/web-api-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
@@ -791,18 +846,18 @@
       },
       {
         "url": "https://learn.microsoft.com/power-pages/configure/progressive-web-apps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-pages/introduction",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/update-delete-table-rows",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-pages/configure/configure-site-settings",
@@ -811,18 +866,18 @@
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/mspp_sitesetting",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-pages/security/table-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/mspp_entitypermission",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -844,7 +899,7 @@
         "side": "api",
         "governs": "Which Dataverse tables a site exposes through the portals Web API",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/mspp_sitesetting",
-        "reachable": true,
+        "reachable": false,
         "token": "POST [organization",
         "found": false
       },
@@ -853,21 +908,26 @@
         "side": "ui",
         "governs": "Which records and privileges web roles get on each table",
         "docs": "https://learn.microsoft.com/power-pages/security/table-permissions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Security",
           "Protect",
           "Table permissions",
           "table permission"
         ],
-        "missing": []
+        "missing": [
+          "Security",
+          "Protect",
+          "Table permissions",
+          "table permission"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which records and privileges web roles get on each table",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/mspp_entitypermission",
-        "reachable": true,
+        "reachable": false,
         "token": "PATCH [organization",
         "found": false
       }
@@ -901,6 +961,12 @@
     },
     {
       "date": "2026-12-14",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-24",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

@@ -3,7 +3,7 @@
   "roadmapId": 518641,
   "title": "SharePoint: Page Agent creates and refines SharePoint pages from Copilot chat",
   "status": "verified-with-gaps",
-  "date": "2026-12-24",
+  "date": "2027-01-01",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,18 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 47,
-    "confirmed": 46,
+    "claims": 53,
+    "confirmed": 52,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The roadmap details and documented general agent controls check out. Searches found no Page Agent-specific default, licensing or controls, but one sentence overstates the roadmap by saying meeting recap content comes from conversations.",
+  "summary": "The briefing passes with one unsupported description and one licensing clarification. The roadmap does not identify conversations as input for meeting recaps, and general Copilot licensing includes agent use with Microsoft 365 Copilot (Premium). Earlier correction instructions were treated as history, not evidence.",
   "claims": [
     {
       "n": 1,
+      "where": "front matter: title, products",
+      "type": "record",
+      "claim": "This roadmap item concerns SharePoint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"SharePoint: Page Agent\"; \"products\": [\"SharePoint\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "What's changing; summary",
       "type": "record",
       "claim": "The roadmap describes the Page Agent as a declarative agent.",
@@ -36,21 +47,10 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "title; What's changing; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap says the agent enables users to create SharePoint pages.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "enables users to create and refine SharePoint pages",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 3,
-      "where": "title; What's changing",
+      "where": "What's changing; title, summary, rationale: risk",
       "type": "record",
-      "claim": "The roadmap says the agent enables users to refine SharePoint pages.",
+      "claim": "The roadmap describes an agent that creates SharePoint pages.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "enables users to create and refine SharePoint pages",
@@ -59,20 +59,31 @@
     },
     {
       "n": 4,
-      "where": "summary; What's changing",
+      "where": "What's changing; title",
       "type": "record",
-      "claim": "The roadmap places the page-authoring experience directly within BizChat.",
+      "claim": "The roadmap describes an agent that refines SharePoint pages.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "directly within BizChat or other Copilot apps",
+      "quote": "enables users to create and refine SharePoint pages",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "summary; What's changing",
+      "where": "What's changing; summary",
       "type": "record",
-      "claim": "The roadmap also places the experience within other Copilot apps.",
+      "claim": "Users can create and refine pages directly within BizChat, according to the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "create and refine SharePoint pages directly within BizChat or other Copilot apps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; summary",
+      "type": "record",
+      "claim": "The roadmap also describes page creation and refinement within other Copilot apps.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "directly within BizChat or other Copilot apps",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing; Why it matters",
+      "n": 7,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says users need not switch apps or manually open SharePoint.",
+      "claim": "The roadmap says users need not switch apps to use this authoring capability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "eliminating the need to switch apps or manually open SharePoint",
@@ -91,24 +102,13 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap names meeting recaps as an example of generated structured content.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "users can generate structured content such as meeting recaps, announcements, and project updates",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap names announcements as an example of generated structured content.",
+      "claim": "The roadmap says users need not manually open SharePoint first.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "users can generate structured content such as meeting recaps, announcements, and project updates",
+      "quote": "eliminating the need to switch apps or manually open SharePoint",
       "severity": null,
       "fix": null
     },
@@ -116,7 +116,7 @@
       "n": 9,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap names project updates as an example of generated structured content.",
+      "claim": "The roadmap describes generation of structured content.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "users can generate structured content such as meeting recaps, announcements, and project updates",
@@ -125,6 +125,39 @@
     },
     {
       "n": 10,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Meeting recaps are a content example named by the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "structured content such as meeting recaps, announcements, and project updates",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Announcements are a content example named by the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "structured content such as meeting recaps, announcements, and project updates",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Project updates are a content example named by the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "structured content such as meeting recaps, announcements, and project updates",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "The roadmap says SharePoint pages can be created instantly from chat.",
@@ -135,32 +168,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "summary; What's changing; confidence",
-      "type": "absence",
-      "claim": "Microsoft Learn does not document the named SharePoint Page Agent in the searches performed.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\"; SharePoint Page Agent BizChat create refine pages. No Page Agent matches in returned excerpts. Opened Copilot in SharePoint get-started, agent-actions, manage-access-agents-in-sharepoint and Copilot extensibility prerequisites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Cost and licensing",
-      "type": "applicability",
-      "claim": "The cited Copilot in SharePoint documentation does not identify its feature as the Page Agent operating in BizChat.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\"; SharePoint Page Agent BizChat create refine pages. Read copilot-in-sharepoint-get-started: it describes Copilot within SharePoint, but does not name Page Agent or connect its terms to that BizChat agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: status; What's changing; Scope; After rollout",
+      "n": 14,
+      "where": "front matter: status; What's changing, Scope, Governance guidance",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The supplied roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -168,18 +179,18 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target date is November CY2025.",
+      "claim": "The roadmap target date is November CY2025, not a confirmed delivery date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"November CY2025\"",
+      "quote": "\"targetDate\": \"November CY2025\"; \"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is November CY2025.",
@@ -190,54 +201,54 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "General Availability is a listed release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 17,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "where": "front matter: releasePhase; What's changing, Scope",
       "type": "record",
-      "claim": "Preview is a listed release phase.",
+      "claim": "General Availability is a release phase listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "front matter: releasePhase; What's changing, Scope",
       "type": "record",
-      "claim": "Web is the listed platform.",
+      "claim": "Preview is a release phase listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Web\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: platforms; What's changing, Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the listed cloud.",
+      "claim": "Web is the platform listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
+      "where": "front matter: clouds; What's changing, Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The roadmap record was last modified on November 20, 2025.",
+      "claim": "The supplied record was last modified on November 20, 2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2025-11-20T00:00:17\"",
@@ -245,18 +256,18 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "date",
-      "claim": "The target month has passed and the record's dates are approximately a year old on the run date.",
+      "claim": "The November 2025 target and preview month has passed and is more than a year old.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"November CY2025\", \"previewDate\": \"November CY2025\", \"modified\": \"2025-11-20T00:00:17\"",
+      "quote": "\"targetDate\": \"November CY2025\", \"previewDate\": \"November CY2025\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 23,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap record has no more-info link.",
@@ -267,54 +278,208 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The Page Agent default state is unknown; no source found states what switches on at arrival.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\" \"default\" \"enable\" \"admin\" \"PowerShell\". Read roadmap, agent-actions, manage-access-agents-in-sharepoint and Copilot in SharePoint get-started; none states this agent's default.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 24,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Which licence specifically covers the SharePoint Page Agent is not published in the sources found.",
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "No Message Center post was supplied for this check.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\" \"license\" \"Copilot Credits\". Read Copilot in SharePoint get-started, manage-access-agents-in-sharepoint, Copilot extensibility prerequisites and Copilot license options; no Page Agent entitlement is stated.",
+      "quote": "Searched: read the task and supplied pre-check file in full; neither supplies a Message Center post.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "where": "summary; What's changing",
       "type": "absence",
-      "claim": "Whether the Page Agent itself is metered or consumes Copilot Credits is not documented in the sources found.",
+      "claim": "Microsoft Learn does not document the SharePoint Page Agent by name.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\" \"license\" \"Copilot Credits\". Opened Copilot in SharePoint get-started, Copilot extensibility prerequisites and Copilot license options; no Page Agent meter is identified.",
+      "quote": "Searched: \"SharePoint Page Agent\" and \"Page Agent\" SharePoint licensing/default/settings/identity. No matching name in results or opened agent-actions, copilotPackage: block, Copilot in SharePoint get-started, declarative-agent overview or Set-SPOTenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[0].ui; Governance guidance; Governance controls",
-      "type": "admin-path",
-      "claim": "The general Block control is at Microsoft 365 admin center > Agents > All agents > agent > Block.",
+      "where": "What's changing; licensing.notes, Cost and licensing",
+      "type": "absence",
+      "claim": "The cited Copilot in SharePoint page does not identify its documented experience or terms as the Page Agent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "source": null,
+      "quote": "Searched: \"SharePoint Page Agent\" licensing and default; read Get started with Copilot in SharePoint in full. It describes Copilot in SharePoint but does not name Page Agent or identify it as that experience.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
+      "where": "front matter: defaultState; summary, Why it matters, Open questions",
+      "type": "default",
+      "claim": "The Page Agent's default state is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Page Agent rollout default November 2025 confirmation publish save location; read roadmap, agent-actions, Copilot in SharePoint get-started and manage-agents-copilot-chat. None states this planned agent's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing, rationale: cost",
+      "type": "licensing",
+      "claim": "The Page Agent's licensing model is unknown because no Microsoft page states which licence covers it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat",
+      "quote": "The use of agents comes with Microsoft 365 Copilot (Premium) license.",
+      "severity": "minor",
+      "fix": "Set licensing.model to included and cite https://learn.microsoft.com/copilot/manage/manage-agents-copilot-chat. Replace the licensing absence with: \"Use of agents comes with the Microsoft 365 Copilot (Premium) license. Page Agent-specific requirements and metering are not yet published.\" Keep the separate-feature caveat for Copilot in SharePoint."
+    },
+    {
+      "n": 29,
+      "where": "licensing.notes; Cost and licensing, rationale: cost, Open questions",
+      "type": "absence",
+      "claim": "No meter specific to the Page Agent is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Page Agent\" SharePoint licence license pricing Copilot Credits; read Copilot in SharePoint get-started, Plan licensing and cost, Copilot license options and manage-agents-copilot-chat. None names a Page Agent meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The roadmap does not say the agent switches on for anyone or changes existing behaviour on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read the entire roadmap description for default, automatically, enable and rollout wording; it describes creating and refining pages in chat, not a default or replacement of existing behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Data exposure, rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not described which input sources the Page Agent reads.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Page Agent input conversations meeting recaps; read roadmap, Copilot in SharePoint get-started and declarative-agent overview. No passage identifies the Page Agent's input sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment: Data exposure, Open questions, rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not described where the Page Agent saves pages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Page Agent rollout default November 2025 confirmation publish save location; read roadmap and Copilot in SharePoint get-started. Neither specifies where this agent saves a page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Risk assessment: Security & identity, Open questions, rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not described which identity the Page Agent uses.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Page Agent\" SharePoint BizChat permissions identity saves confirmation rollout; SharePoint Page Agent site permissions Restricted Content Discovery author identity. Read roadmap, agent-actions and declarative-agent overview; none specifies its acting identity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described how the Page Agent relates to SharePoint site permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Page Agent site permissions Restricted Content Discovery author identity; read roadmap, agent-actions and Copilot in SharePoint get-started. Related experiences have controls, but no passage identifies this agent's permission behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the Page Agent requires confirmation before creating a page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Page Agent rollout default November 2025 confirmation publish save location; read roadmap and Copilot in SharePoint get-started. The latter describes credit-use confirmation, not this agent's page-creation confirmation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the Page Agent requires confirmation before publishing a page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Page Agent rollout default November 2025 confirmation publish save location; read roadmap and Copilot in SharePoint get-started. Neither describes this agent's publication or approval flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope; Open questions, rationale: impact",
+      "type": "absence",
+      "claim": "Microsoft has not specified which users or sites first receive the Page Agent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Page Agent prerequisites users sites roles licenses availability; read roadmap and Copilot in SharePoint get-started. No Page Agent-specific recipient or initial site scope was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "The roadmap does not specify roles that receive the Page Agent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Page Agent prerequisites users sites roles licenses availability; read the entire roadmap record. It names users generically but gives no recipient role requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "The roadmap does not specify SharePoint prerequisites for the Page Agent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Page Agent prerequisites users sites roles licenses availability; read the entire roadmap record. It lists no SharePoint prerequisite.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope; Governance guidance, rationale: impact",
+      "type": "absence",
+      "claim": "No Page Agent rollout mechanics or confirmed arrival window have been published in the sources checked.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Page Agent\" SharePoint BizChat permissions identity saves confirmation rollout; SharePoint Page Agent rollout default November 2025 confirmation publish save location. Read roadmap and Copilot in SharePoint get-started; only the roadmap's target month concerns this agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].ui; Governance controls, Governance guidance",
+      "type": "admin-path",
+      "claim": "An administrator reaches Block through Microsoft 365 admin center > Agents > All agents > agent > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents. ... select an agent from the list of agents. ... immediately under the agent's name, select Block or Unblock.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block is the documented Microsoft Graph operation that blocks a Copilot package.",
+      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
@@ -322,10 +487,43 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 43,
+      "where": "controls[0].governs, scope; Governance controls, Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "The existing Block action restricts access to the selected agent across the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "These actions apply to the selected agent. ... Block or unblock agents for the entire organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Blocking an agent created by using SharePoint impacts only its availability in Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Blocking an agent created by using Microsoft Foundry impacts only its availability in Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "The Graph block operation is a beta API.",
+      "claim": "The displayed Graph Block operation is a beta API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
@@ -333,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[0].note; Cost and licensing; Governance controls",
+      "n": 47,
+      "where": "controls[0].note; Cost and licensing, Governance controls",
       "type": "licensing",
-      "claim": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "claim": "Access to the Package Management API used for the Graph Block call requires a Microsoft Agent 365 license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
@@ -344,164 +542,32 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[0].governs and scope; Risk assessment; Governance controls",
-      "type": "applicability",
-      "claim": "The general Block action restricts access to the selected agent across the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "These actions apply to the selected agent. ... Block or unblock agents for the entire organization by using the same controls that work for any other app in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The cited general governance page limits blocking of agents created using SharePoint or Microsoft Foundry to Microsoft Copilot Chat availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].governs; Risk assessment; Governance guidance; Open questions",
+      "n": 48,
+      "where": "controls[0].governs; Risk assessment: Change & support, Governance guidance, Governance controls",
       "type": "absence",
-      "claim": "The documentation found does not confirm that the Page Agent appears in All agents.",
+      "claim": "Microsoft has not documented that the Page Agent appears in All agents or is an agent created by using SharePoint.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\" \"default\" \"enable\" \"admin\" \"PowerShell\". Read agent-actions and manage-access-agents-in-sharepoint; neither names Page Agent or confirms its listing in All agents.",
+      "quote": "Searched: SharePoint Page Agent Set-SPOTenant site switch Microsoft Graph copilot admin catalog settings; \"SharePoint Page Agent\". Read agent-actions, copilotPackage: block and declarative-agent overview; none identifies a registry entry or creation platform for this agent.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Governance controls",
+      "n": 49,
+      "where": "controls[1].ui, controls[1].api; Governance controls",
       "type": "absence",
-      "claim": "It is not documented whether the Page Agent is an agent created using SharePoint for the general blocking qualification.",
+      "claim": "A Page Agent-specific tenant switch or site-level control is not documented on the UI or API surfaces checked.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\" \"default\" \"enable\" \"admin\" \"PowerShell\". Read roadmap, agent-actions and manage-access-agents-in-sharepoint; none classifies Page Agent as an agent created using SharePoint.",
+      "quote": "Searched: \"Page Agent\" SharePoint admin settings Set-SPOTenant Graph switch availability default; SharePoint Page Agent site switch Microsoft Graph copilot admin catalog settings. Read Set-SPOTenant, agent-actions, copilotPackage: block and Copilot in SharePoint get-started; no specific switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[1]; Governance controls",
-      "type": "absence",
-      "claim": "No Page Agent-specific tenant or site switch is documented on the UI or API surfaces searched.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\" \"default\" \"enable\" \"admin\" \"PowerShell\". Read agent-actions, copilotPackage-block, manage-access-agents-in-sharepoint and Copilot in SharePoint get-started; no Page Agent switch was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "The sources found do not specify which content sources the Page Agent reads.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\" \"identity\" \"permissions\" \"confirmation\" \"save\" \"rollout\". Read roadmap and Copilot in SharePoint get-started; neither specifies this agent's input sources.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Why it matters; Risk assessment; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Where the Page Agent saves newly created pages is not described in the sources found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\" \"identity\" \"permissions\" \"confirmation\" \"save\" \"rollout\". Read roadmap and Copilot in SharePoint get-started; no Page Agent save-location rule was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Why it matters; Risk assessment: Security & identity; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "The identity under which the Page Agent creates pages is not described in the sources found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\" \"identity\" \"permissions\" \"confirmation\" \"save\" \"rollout\". Read roadmap, manage-access-agents-in-sharepoint and Copilot in SharePoint get-started; none specifies this named agent's authoring identity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "How the Page Agent's authoring relates to site permissions and Restricted Content Discovery is not documented in the sources found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\" \"identity\" \"permissions\" \"confirmation\" \"save\" \"rollout\". Read manage-access-agents-in-sharepoint and Copilot in SharePoint get-started; neither identifies this agent's authoring permission rules.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Whether the Page Agent requires confirmation before creating or publishing a page is not described in the sources found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\" \"identity\" \"permissions\" \"confirmation\" \"save\" \"rollout\". Read roadmap and Copilot in SharePoint get-started; no Page Agent confirmation rule was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Scope; Open questions; rationale: impact",
-      "type": "absence",
-      "claim": "The record and documentation found do not specify which users or sites get the Page Agent first.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\" \"default\" \"enable\" \"admin\" \"PowerShell\". Read roadmap, agent-actions and Copilot in SharePoint get-started; no Page Agent audience or first-site selection is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "The record and documentation found do not specify which roles get the Page Agent.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\" \"identity\" \"permissions\" \"confirmation\" \"save\" \"rollout\". Read roadmap, agent-actions and manage-access-agents-in-sharepoint; no Page Agent role entitlement is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "No Page Agent-specific prerequisites in SharePoint are stated in the record or documentation found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\" \"default\" \"enable\" \"admin\" \"PowerShell\". Read roadmap, Copilot extensibility prerequisites and Copilot in SharePoint get-started; no Page Agent-specific prerequisites were found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Scope; rationale: impact",
-      "type": "absence",
-      "claim": "No Page Agent rollout mechanics beyond the roadmap targets were found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint Page Agent\" \"identity\" \"permissions\" \"confirmation\" \"save\" \"rollout\". Read roadmap and Copilot in SharePoint get-started; no Page Agent rollout mechanics were found. No Message Center post was supplied.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
+      "n": 50,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Everyday Copilot in SharePoint capabilities are included with the Microsoft 365 Copilot license.",
+      "claim": "The separate Copilot in SharePoint page says everyday capabilities are included with the Microsoft 365 Copilot license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
       "quote": "Everyday individual productivity is included with the Microsoft 365 Copilot license.",
@@ -509,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 51,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Advanced work in the separately documented Copilot in SharePoint requires usage-based billing.",
+      "claim": "The separate Copilot in SharePoint page says advanced work requires usage-based billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
       "quote": "Advanced work requires usage-based billing and consumes Copilot Credits.",
@@ -520,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 52,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Advanced work in the separately documented Copilot in SharePoint consumes Copilot Credits.",
+      "claim": "The separate Copilot in SharePoint page says advanced work consumes Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
       "quote": "Advanced work requires usage-based billing and consumes Copilot Credits.",
@@ -531,26 +597,26 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 53,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The roadmap says the agent generates meeting recap content from conversations.",
+      "claim": "The roadmap says the agent generates meeting-recap content from conversations.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: SharePoint Page Agent BizChat create refine pages. Read roadmap and Copilot in SharePoint get-started. The roadmap names meeting recaps and a chat interface, but does not identify conversations as input.",
+      "quote": "Searched: SharePoint Page Agent input conversations meeting recaps. Read roadmap and Copilot in SharePoint get-started. The roadmap names meeting recaps and authoring within conversations, but does not identify conversations as the content's input source.",
       "severity": "major",
       "fix": "Replace the first Data exposure sentence with: \"The roadmap says the agent generates content such as meeting recaps and creates pages from chat.\" Keep the following sentence about confirming input sources and save locations."
     }
   ],
   "precheck": {
-    "at": "2026-12-24T11:42:14.770Z",
+    "at": "2027-01-01T13:29:51.593Z",
     "summary": {
       "links": 4,
-      "unreachable": 0,
+      "unreachable": 3,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -561,18 +627,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -581,22 +647,26 @@
         "side": "ui",
         "governs": "Whether an agent is available to the organisation (existing control; not confirmed to list the Page Agent)",
         "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Agents",
           "All agents",
           "Block"
         ],
-        "missing": []
+        "missing": [
+          "Agents",
+          "All agents",
+          "Block"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether an agent is available to the organisation (existing control; not confirmed to list the Page Agent)",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/copilot/admin",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -623,6 +693,12 @@
     {
       "date": "2026-12-14",
       "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-24",
+      "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"
     }

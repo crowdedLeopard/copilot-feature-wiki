@@ -60,17 +60,19 @@ changes:
     note: "New briefing: planned auto-recovery of unsaved desktop flow work, targeted for March CY2027, with no admin control documented yet."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 54 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
-  unconfirmed: 1
-  contradicted: 0
+  claims: 54
+  confirmed: 51
+  unconfirmed: 2
+  contradicted: 1
   attempts: 0
   hash: "316cea4af6ceb6978da68ed6083395fd"
 ---
@@ -156,8 +158,11 @@ cost: Low. The only known cost is telling makers about it. The desktop flow desi
 impact: Medium. Makers who build desktop flows in Power Automate for desktop notice it; people who only run flows or use cloud flows do not.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Auto-recovery keeps copies of flow definitions that a maker has not saved. | Found: Searched: '"Power Automate for desktop" recovery unsaved default prerequisites storage retention version control'. Read the roadmap, Flow designer, Version control and build 2604. They do not specify a copy-keeping mechanism for planned auto-recovery. | Fix: Replace 'Recovery keeps copies of flow definitions that a maker has not saved.' with 'The roadmap describes preserving work in progress and minimizing the loss of unsaved changes.'
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Desktop flow auto-recovery keeps copies of flow definitions that a maker has not saved. | Found: Searched: "Power Automate" "desktop" "auto-recovery" unsaved default prerequisites storage retention. Read roadmap record, desktop flow designer, version control and Build 2604; none specifies a copy-keeping mechanism for planned desktop flow auto-recovery. | Fix: Replace 'Recovery keeps copies of flow definitions that a maker has not saved.' with 'The roadmap describes preserving work in progress and minimizing the loss of unsaved changes.'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [unsupported, minor] rationale: impact / behaviour: People who only run flows or use cloud flows do not notice desktop flow auto-recovery. | Found: Searched: "Power Automate for desktop" automatic recovery unsaved flow designer interrupted runs; "Auto-recovery of desktop flows". Read roadmap record, desktop flow designer, version control and Build 2604. None states that run-only or cloud-flow users cannot notice effects from the change. | Fix: Delete '; people who only run flows or use cloud flows do not' from the impact rationale. Keep 'Medium. Makers who build desktop flows in Power Automate for desktop notice it.'
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist directs readers to version-history restoration, but the controls table has no row for that control. | Found: Checklist: 'Point makers in environments with version control for desktop flows to the version history pane, where Restore saves a selected version as a draft and flags it as the latest version.' Table's sole control: 'Whether auto-recovery of desktop flows is on, per machine or per tenant'. | Fix: Remove the Before rollout bullet beginning 'Point makers in environments with version control for desktop flows to the version history pane'. It directs readers to a restoration control that has no controls-table row.
 -->

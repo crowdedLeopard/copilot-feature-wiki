@@ -75,15 +75,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-24"
+  status: "verified-with-gaps"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -177,4 +179,10 @@ The first row is an existing Engage setting that limits who can create storyline
 risk: Medium. A cross-post puts SharePoint news and its discussion into Engage feeds, Teams and Outlook, and Learn documents no tenant switch; Engage and site permissions decide who can distribute.
 cost: Low. Learn says the feature is available to all users with a Microsoft 365 license; the cost shown is communication and training time. Delegation and announcements are Engage options whose licence the cross-post page does not state.
 impact: Medium. News publishers and Engage community or storyline owners see the new workflow, and readers in Engage, Teams and Outlook see cross-posted news; the roadmap says SharePoint's comments module is replaced by Engage's.
+-->
+
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Data exposure / applicability: The chosen community or storyline determines the Engage audience for the cross-post. | Found: By using public groups, anyone in the network can view content and participate in the group activity. ... By using private groups, you can limit membership and participation to invitation or approval only from group administrators. | Fix: Add https://learn.microsoft.com/sharepoint/administration/viva-engage-networks-groups-and-users-overview#viva-engage-networks to sources for the community-audience part of this statement; the cited storyline page already supports the storyline-audience part. | Source: https://learn.microsoft.com/sharepoint/administration/viva-engage-networks-groups-and-users-overview#viva-engage-networks
 -->

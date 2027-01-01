@@ -108,15 +108,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -226,8 +228,9 @@ cost: Low. A licence or price specific to this feature is not yet published; the
 impact: Low. Site makers and identity administrators notice it when connecting a provider that encrypts ID tokens; the roadmap says sign-in flows are not changed for existing users.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: second row; Governance guidance: Before rollout / admin-path: Provider mappings are reached in design studio through Security > Identity providers > provider > Edit configuration > Registration claims mapping / Login claims mapping. | Found: Additional settings in Power Pages ... Registration claims mapping and Login claims mapping | Fix: Replace controls[1].ui.path and its rendered path with 'Security > Manage > Identity providers > provider > More Commands (...) > Edit configuration > Additional settings > Registration claims mapping / Login claims mapping'. The already-cited https://learn.microsoft.com/power-pages/security/authentication/configure-site supplies the Manage heading and More Commands menu; openid-provider supplies Additional settings and the mappings. Use 'Security > Manage > Identity providers' in the inventory checklist. These are omitted headings and a more-options menu, not a wrong route. | Source: https://learn.microsoft.com/power-pages/security/authentication/openid-provider
+- [supported, minor] Risk assessment: Data exposure; Governance guidance: After rollout / behaviour: Registration claims mapping and Login claims mapping map provider claims into contact records. | Found: Use Registration claims mapping to populate values when a contact is created and Login claims mapping to update values when a user signs in. | Fix: Add https://learn.microsoft.com/power-pages/security/authentication/openid-troubleshoot-successful-auth to sources for the statement that Registration claims mapping and Login claims mapping populate contact records. Keep the statement unchanged. | Source: https://learn.microsoft.com/power-pages/security/authentication/openid-troubleshoot-successful-auth
+- [supported, minor] controls[1].ui; Governance controls: second row; Governance guidance: Before rollout / admin-path: Provider mappings are reached through design studio Security > Identity providers > provider > Edit configuration > Registration claims mapping / Login claims mapping. | Found: Additional settings in Power Pages ... Registration claims mapping and Login claims mapping | Fix: Replace controls[1].ui.path and its rendered path with 'Security > Manage > Identity providers > provider > More Commands (...) > Edit configuration > Additional settings > Registration claims mapping / Login claims mapping'. Use 'Security > Manage > Identity providers' in the inventory checklist. The already-cited https://learn.microsoft.com/power-pages/security/authentication/configure-site gives Manage and More Commands; openid-provider gives Additional settings and the mappings. These omissions are headings and a more-options menu, not a wrong route. | Source: https://learn.microsoft.com/power-pages/security/authentication/openid-provider
 -->
