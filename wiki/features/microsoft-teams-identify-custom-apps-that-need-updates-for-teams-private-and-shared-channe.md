@@ -100,15 +100,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 57 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2027-01-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 53
+  claims: 57
+  confirmed: 55
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -203,10 +205,10 @@ cost: Low. The only cost the sources show is admin and developer time to find an
 impact: Medium. Teams administrators see the list, app developers must act on it, and users of affected custom apps in team channels notice if an app is not updated.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] controls[1].note; Governance controls / behaviour: Allow or Block is not for channel support and does not change whether an app supports private and shared channels. | Found: Searched: Teams Allow Block app supportsChannelFeatures private shared channels compatibility. Read manage-apps, Update-M365TeamsApp and the developer guide; availability and manifest readiness are described separately, but this negative relationship is not stated. | Fix: Replace 'Existing control for apps in general, not for channel support.' in controls[1].note and the rendered note with 'Existing control for app availability.' Replace 'not for this feature' in the following prose with 'for app availability'. Delete 'and does not change whether the app supports private and shared channels'. Retain the synchronization qualification.
+- [unsupported, major] controls[1].note; Governance controls / behaviour: Allow or Block is not for channel support and does not change whether an app supports private and shared channels. | Found: Searched: Teams Allow Block app supportsChannelFeatures private shared channels compatibility. Read manage-apps, Update-M365TeamsApp and build-apps-for-shared-private-channels; no explicit statement establishes this negative relationship. | Fix: Replace 'Existing control for apps in general, not for channel support.' in the structured and rendered note with 'Existing control for app availability.' Replace 'not for this feature' in Governance controls with 'for app availability'. Delete 'and does not change whether the app supports private and shared channels'. Retain the synchronization qualification.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every control the governance checklist asks administrators to configure has a corresponding controls-table row. | Found: keep blocked-app settings synchronized in Teams admin center and under Integrated apps in Microsoft 365 admin center. ... controls[1].ui.surface: "Teams admin center" | Fix: The After rollout step to synchronize blocked-app settings under Integrated apps in Microsoft 365 admin center has no corresponding controls-table row. Retain the necessary synchronization qualification; this finding does not request an additional row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks administrators to synchronize a Microsoft 365 admin center control that has no corresponding controls-table row. | Found: keep blocked-app settings synchronized in Teams admin center and under Integrated apps in Microsoft 365 admin center. ... controls[1].ui.surface: Teams admin center | Fix: The After rollout instruction to synchronize blocked-app settings under Integrated apps in Microsoft 365 admin center has no corresponding controls-table row. Retain the necessary synchronization qualification; this finding does not request an additional row.
 -->

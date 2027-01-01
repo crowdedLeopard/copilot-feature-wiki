@@ -71,18 +71,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-26"
+  status: "held"
+  date: "2027-01-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
+  claims: 56
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "d2117e2731731c128f11e41f6ddcd58c"
 ---
 
@@ -179,11 +181,14 @@ cost: Low. Learn says Teams Rooms Pro includes 20 hours of interpretation a mont
 impact: Medium. People in meeting rooms with Pro-licensed Teams Rooms on Windows devices notice it; other users and clients are unaffected by this change.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Autonomy & actions / behaviour: Interpreter makes no change beyond producing translated audio. | Found: When you turn on Interpreter, multilingual speech recognition will also be turned on automatically, allowing participants to set their spoken and translated languages. | Fix: In Autonomy & actions, retain 'Interpreter translates and speaks' and remove 'Learn describes no other actions. No change beyond producing translated audio.' The absolute no-other-change statement is contradicted by Microsoft's documented automatic enabling of multilingual speech recognition. | Source: https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Languages; Governance guidance: At rollout / behaviour: The admin page lists nine languages: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish. | Found: Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish. | Fix: Qualify the current language statements with: 'The Interpreter admin page lists nine languages; the May 20, 2026 Teams admin release notes also say Traditional Chinese is now officially supported.' Cite https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026. Do not infer a revised count. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] Why it matters: shared-account premise / behaviour: A room device uses a shared room resource account rather than requiring every room participant to sign in individually. | Found: Each physical meeting room needs its own Teams Rooms resource account. Teams devices dedicated for that space can share the same resource account | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/rooms-deploy#creating-resource-accounts-for-your-microsoft-teams-rooms to sources for the shared-account premise. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-deploy
-- [supported, minor] controls[1].note; Why it matters: voice simulation; Governance controls / default: VoiceSimulationInInterpreter defaults to Enabled, which makes Simulate my voice the starting choice. | Found: By default, this parameter is set to enabled. ... Enabled: Sets the default value for Choose your voice when interpreted to Simulate my voice. | Fix: Retain attribution to the Interpreter admin page and add: 'The Set-CsTeamsMeetingPolicy reference lists Enabled as the default in its possible-values list but Disabled in its parameter-properties table. Verify the effective policy value rather than assuming either default.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist asks administrators to take stock of room licensing, but the controls table has no corresponding row. | Found: List which Teams Rooms on Windows devices hold Teams Rooms Pro rather than Basic; the controls table contains only Interpreter availability and voice simulation. | Fix: Remove the Before rollout bullet beginning 'List which Teams Rooms on Windows devices hold Teams Rooms Pro rather than Basic' to align the checklist with the existing controls table.
+- [supported, minor] What's changing; Scope: Languages; Governance guidance: At rollout / behaviour: The Interpreter admin page lists nine languages: Mandarin Chinese, English, French, German, Italian, Japanese, Korean, Portuguese and Spanish. | Found: Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish. | Fix: Qualify the language statements with: 'The Interpreter admin page lists nine languages; the May 20, 2026 Teams admin release notes also say Traditional Chinese is now officially supported.' Add https://learn.microsoft.com/officeupdates/teams-admin#may-20,-2026 to sources. Do not infer a revised count. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] front matter: licensing.notes; Risk assessment: Security & identity; Cost and licensing: Licence / licensing: The Interpreter admin page requires Teams Rooms Pro in place of the Microsoft Copilot license for Teams Rooms devices. | Found: For Teams Rooms devices, a Teams Rooms Pro license is required in place of the Microsoft Copilot license. | Fix: Keep the attribution to the Interpreter admin page and add to the Licence paragraph: 'The Microsoft Support comparison table instead says simultaneous interpretation requires Microsoft Copilot (Premium) for scheduled meetings or Teams Rooms Pro for instant meetings in Rooms.' Add https://support.microsoft.com/office/interpreter-in-microsoft-teams-meetings-c7efe2bb-535d-42ab-a5c4-d2d91619b46d to sources; do not silently choose between the pages. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] Why it matters: shared-account premise / behaviour: A Teams Room uses a shared room resource account rather than requiring every participant to sign in individually. | Found: Each physical meeting room needs its own Teams Rooms resource account. Teams devices dedicated for that space can share the same resource account | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/rooms-deploy#creating-resource-accounts-for-your-microsoft-teams-rooms to sources for the room resource-account premise. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-deploy
+- [supported, minor] controls[1].note; Why it matters: voice simulation; Governance controls / default: VoiceSimulationInInterpreter defaults to Enabled, making Simulate my voice the starting choice. | Found: By default, this parameter is set to enabled. Enabled: Sets the default value for Choose your voice when interpreted to Simulate my voice. | Fix: Retain attribution to the Interpreter admin page and add: 'The Set-CsTeamsMeetingPolicy reference lists Enabled as the default in its possible-values list but Disabled in its parameter-properties table. Verify the effective policy value rather than assuming either default.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist asks administrators to take stock of room licensing without a corresponding controls-table row. | Found: List which Teams Rooms on Windows devices hold Teams Rooms Pro rather than Basic, so you know where Interpreter can appear. The controls table contains only Interpreter availability and voice simulation. | Fix: Remove the Before rollout bullet beginning 'List which Teams Rooms on Windows devices hold Teams Rooms Pro rather than Basic' to align the checklist with the existing controls table. Do not add a new control row.
 -->
