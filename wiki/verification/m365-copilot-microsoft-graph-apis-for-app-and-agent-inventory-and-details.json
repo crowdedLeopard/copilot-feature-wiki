@@ -2,151 +2,47 @@
   "slug": "m365-copilot-microsoft-graph-apis-for-app-and-agent-inventory-and-details",
   "roadmapId": 502875,
   "title": "Microsoft 365 Copilot: Microsoft Graph APIs for agent and app inventory and details",
-  "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "status": "held",
+  "date": "2027-01-01",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2027-01-01",
+    "reasons": [
+      "1 blocking finding (claim 74)"
+    ]
+  },
   "counts": {
-    "claims": 76,
-    "confirmed": 76,
+    "claims": 75,
+    "confirmed": 74,
     "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
+    "contradicted": 1,
+    "blocker": 1,
     "major": 0,
     "minor": 3
   },
-  "summary": "The inventory endpoints, administrator paths, licensing requirement and qualified blocking behaviour are supported by Microsoft documentation. No blocking corrections were found; minor corrections should cite the permission and subscription references and qualify the stand-alone subscription prerequisite.",
+  "summary": "The inventory endpoints, licensing requirement and admin paths are supported. The blocking guidance omits Microsoft's warning that admin-center actions fail for agents behind Power Platform Firewall in active enforcement mode, so administrators could rely on a withdrawal that was not applied. Three supporting references or qualifications also need minor corrections.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products",
+      "where": "front matter: status; summary; What's changing",
       "type": "record",
-      "claim": "This roadmap item concerns Microsoft Copilot (Microsoft 365) Graph APIs for app and agent inventory and details.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Copilot (Microsoft 365): Microsoft Graph APIs for App & Agent Inventory and Details.",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing: first paragraph",
-      "type": "record",
-      "claim": "The roadmap describes new Graph endpoints giving administrators and developers programmatic app and agent management access.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Microsoft 365 will introduce new Graph API endpoints designed to empower IT administrators and developers with robust programmatic access to app and agent management",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing: first paragraph",
-      "type": "record",
-      "claim": "The roadmap describes management across Copilot, Teams, Outlook and other hosts.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "across Copilot, Teams, Outlook, and other MetaOS hosts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing: first paragraph",
-      "type": "record",
-      "claim": "The roadmap describes a tenant app and agent inventory API.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Inventory API: Retrieve a comprehensive inventory of all apps and agents within your tenant",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Open questions: first bullet",
-      "type": "record",
-      "claim": "The roadmap describes inventory filtering by type, with 1P, 3P, LOB and Shared examples.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "with advanced filtering by type (1P, 3P, LOB, Shared)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing: first paragraph",
-      "type": "record",
-      "claim": "The roadmap describes inventory filtering by host.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "host (Copilot, Outlook, Teams, Office)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing: first paragraph",
-      "type": "record",
-      "claim": "The roadmap describes inventory filtering by last updated date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "last updated date, and more.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing: first paragraph",
-      "type": "record",
-      "claim": "The roadmap describes a details API returning metadata for an individual app or agent.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Details API: Access detailed metadata for any specific app or agent",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "Open questions: second bullet",
-      "type": "record",
-      "claim": "The roadmap describes capabilities including Graph connectors, knowledge sources and plugin actions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "capabilities (such as Graph connectors, knowledge sources, and plugin actions).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: status; summary; What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview date is March CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"March CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is April CY2026.",
@@ -157,7 +53,18 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -168,7 +75,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists the Web platform.",
@@ -179,65 +86,109 @@
       "fix": null
     },
     {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "General Availability is a roadmap release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "Targeted Release is a roadmap release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "The roadmap describes programmatic app and agent management for administrators and developers across Copilot, Teams, Outlook and other hosts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft 365 will introduce new Graph API endpoints designed to empower IT administrators and developers with robust programmatic access to app and agent management across Copilot, Teams, Outlook, and other MetaOS hosts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "The roadmap describes an inventory API for tenant apps and agents.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Inventory API: Retrieve a comprehensive inventory of all apps and agents within your tenant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Open questions: type filter",
+      "type": "record",
+      "claim": "The roadmap describes inventory filtering by type, with 1P, 3P, LOB and Shared values.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "advanced filtering by type (1P, 3P, LOB, Shared)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "The roadmap describes inventory filtering by host.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "host (Copilot, Outlook, Teams, Office)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "The roadmap describes inventory filtering by last updated date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "last updated date, and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "The roadmap describes a details API returning metadata for an individual app or agent.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Details API: Access detailed metadata for any specific app or agent",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Open questions: capabilities",
+      "type": "record",
+      "claim": "The roadmap names Graph connectors, knowledge sources and plugin actions as capabilities in the details API.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "capabilities (such as Graph connectors, knowledge sources, and plugin actions)",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 15,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "General Availability is a listed roadmap release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "Targeted Release is a listed roadmap release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-05-08T22:15:03.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-05-08T22:15:03\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Scope: final sentence",
-      "type": "absence",
-      "claim": "The supplied roadmap record gives no rollout window.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: read the complete supplied roadmap record; it gives March CY2026 preview and April CY2026 target dates, but no rollout window.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Scope: final sentence",
-      "type": "absence",
-      "claim": "No Message Center post is attached to this task's item.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: read the supplied task, pre-check file and roadmap record; none supplies a Message Center post.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
       "where": "summary; What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "Learn documents inventory and individual details as List packages and Get package details in the Package Management API.",
+      "claim": "Learn documents the inventory and details operations as the Package Management API's List packages and Get package details.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
       "quote": "List packages | GET `/copilot/admin/catalog/packages` | Get the agents in the organization, and optionally tools such as plugins, MCP servers, and skills.",
@@ -245,10 +196,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 16,
       "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "A package represents an agent or a tool such as a plugin, MCP server or skill.",
+      "claim": "A package can represent an agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
       "quote": "A package represents an agent or a tool, such as a plugin, MCP server, or skill, in the organization catalog.",
@@ -256,10 +207,32 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 17,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "A package can represent a tool such as a plugin, MCP server or skill.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+      "quote": "A package represents an agent or a tool, such as a plugin, MCP server, or skill, in the organization catalog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Agents > All Agents > Registry opens the tenant's agent inventory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+      "quote": "Sign in to the Microsoft 365 admin center. In the left navigation pane, select Agents > All Agents > Registry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "controls[0].api; What's changing; Governance guidance: At rollout; Governance controls",
       "type": "command",
-      "claim": "GET /v1.0/copilot/admin/catalog/packages reads the tenant package inventory.",
+      "claim": "GET /v1.0/copilot/admin/catalog/packages retrieves the tenant inventory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
       "quote": "Retrieves a list of the packages available in the tenant. GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages",
@@ -267,10 +240,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 20,
       "where": "controls[0].note; What's changing; Governance controls",
       "type": "command",
-      "claim": "GET /v1.0/copilot/admin/catalog/packages/{id} retrieves details for an individual package.",
+      "claim": "GET /v1.0/copilot/admin/catalog/packages/{id} retrieves details for one package.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-get",
       "quote": "Retrieves detailed information for a specific agent by ID. GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages/{id}",
@@ -278,10 +251,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 21,
       "where": "What's changing: second paragraph",
       "type": "command",
-      "claim": "The List packages reference also prints a /beta/ URL.",
+      "claim": "List packages also prints a beta endpoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
       "quote": "GET https://graph.microsoft.com/beta/copilot/admin/catalog/packages",
@@ -289,10 +262,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 22,
       "where": "What's changing: second paragraph",
       "type": "command",
-      "claim": "The Get package details reference also prints a /beta/ URL.",
+      "claim": "Get package details also prints a beta endpoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-get",
       "quote": "GET https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}",
@@ -300,10 +273,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; controls[0].note; Risk assessment; Governance guidance",
+      "n": 23,
+      "where": "controls[0].note; What's changing; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "An unfiltered List packages call returns only titles containing an agent.",
+      "claim": "By default, listing packages returns only titles containing an agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
       "quote": "By default, the response contains only titles that contain an agent.",
@@ -311,10 +284,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance: At rollout",
+      "n": 24,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "An elementTypes filter can include tools such as plugins, MCP servers and skills in the inventory.",
+      "claim": "Filtering on elementTypes enables listing titles containing tools such as plugins, MCP servers and skills.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
       "quote": "To return titles that contain tools, such as plugins, MCP servers, and skills, filter on `elementTypes`.",
@@ -322,7 +295,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 25,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "The API does not return Power Platform connectors.",
@@ -333,10 +306,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 26,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The supportedHosts filter supports Copilot, Outlook, Teams and M365.",
+      "claim": "supportedHosts filters by Copilot, Outlook, Teams or M365 host.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
       "quote": "`supportedHosts` | string | Filter by supported host (`Copilot`, `Outlook`, `Teams`, `M365`)",
@@ -344,10 +317,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 27,
       "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The lastModifiedDateTime filter supports ge and le bounds for last updated date and time.",
+      "claim": "lastModifiedDateTime supports filtering by last updated date/time using ge or le.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
       "quote": "`lastModifiedDateTime` | datetime | Filter by last updated date/time, using `ge` or `le`",
@@ -355,10 +328,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 28,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The platform filter distinguishes Copilot Studio and Microsoft 365 Copilot Agent Builder.",
+      "claim": "platform filters by Copilot Studio or Microsoft 365 Copilot Agent Builder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
       "quote": "`platform` | string | Filter by platform (`Copilot Studio`, `Microsoft 365 Copilot Agent Builder`)",
@@ -366,10 +339,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 29,
       "where": "What's changing: documented filters",
       "type": "behaviour",
-      "claim": "List packages documents a requestStatus filter.",
+      "claim": "requestStatus is a documented filter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
       "quote": "`requestStatus` | copilotPackageRequestStatus | Filter by request status, using `pending`",
@@ -377,10 +350,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 30,
       "where": "What's changing: documented filters",
       "type": "behaviour",
-      "claim": "List packages documents a requestType filter.",
+      "claim": "requestType is a documented filter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
       "quote": "`requestType` | copilotPackageRequestType | Filter by the kind of request",
@@ -388,21 +361,32 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing: roadmap differences; Open questions: first bullet",
+      "n": 31,
+      "where": "What's changing: roadmap comparison; Open questions: type filter",
       "type": "absence",
-      "claim": "The List packages documentation does not document a type filter for first-party, third-party, shared or LOB classification.",
+      "claim": "The List packages page documents no type filter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Microsoft Graph List packages filter by type first party third party LOB' and 'List packages copilot admin catalog packages type filter'; read List packages filter sections and searched its text for type. No classification type filter is documented.",
+      "quote": "Searched: List packages reference text for type/filter, including optional query parameters and all filter sections; opened List packages and copilotPackage resource. No type filter is documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Open questions: first bullet",
+      "n": 32,
+      "where": "What's changing: roadmap comparison; Open questions: preview",
       "type": "behaviour",
-      "claim": "The package type property identifies first-party, third-party, shared or LOB classification.",
+      "claim": "The Agent Registry page describes the Graph endpoints as now in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+      "quote": "By using the new Microsoft Graph API endpoints, now in preview, administrators can integrate the following tasks into existing workflows across agents in Microsoft 365",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing: roadmap comparison; Open questions: type property",
+      "type": "behaviour",
+      "claim": "The package type property classifies packages as first-party, third-party, shared or LOB.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/resources/copilotpackage",
       "quote": "`type` | packageType | The type classification of the package, indicating whether it's first-party, third-party, shared, or LOB.",
@@ -410,43 +394,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "What's changing: roadmap differences; Open questions: third bullet",
+      "n": 34,
+      "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The Agent Registry page still describes the Graph endpoints as now in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-      "quote": "By using the new Microsoft Graph API endpoints, now in preview, administrators can integrate the following tasks into existing workflows across agents in Microsoft 365:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: defaultState; Why it matters; Open questions: fourth bullet",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the read endpoints are on by default or require a tenant setting, supporting defaultState unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Agent 365 Graph copilot catalog packages API prerequisites tenant enable default'; read roadmap, Package Management overview, List packages, Get details, Graph API, Registry and agent management prerequisites. None states the endpoints' tenant default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Why it matters: second paragraph",
-      "type": "absence",
-      "claim": "The sources read do not say the inventory endpoints change existing behaviour.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Agent 365 Graph copilot catalog packages API prerequisites tenant enable default'; read roadmap, Package Management overview, both read references, Graph API and Registry. They describe additional read access, not a change to existing behaviour.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Why it matters: first paragraph; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Package details include the publisher.",
+      "claim": "Package details include publisher metadata.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-get",
       "quote": "\"publisher\": \"Contoso\"",
@@ -454,10 +405,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Why it matters: first paragraph",
+      "n": 35,
+      "where": "Why it matters: details fields",
       "type": "behaviour",
-      "claim": "Package details include the version.",
+      "claim": "Package details include version metadata.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-get",
       "quote": "\"version\": \"1.2.3\"",
@@ -465,10 +416,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 36,
       "where": "Why it matters; Risk assessment: Data exposure; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The package metadata includes accountable owners.",
+      "claim": "Package metadata identifies owners.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/resources/copilotpackage",
       "quote": "`owners` | packageAccessEntity collection | Collection of accountable users and groups that own the package.",
@@ -476,8 +427,8 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Why it matters: first paragraph",
+      "n": 37,
+      "where": "Why it matters: details fields",
       "type": "behaviour",
       "claim": "Package details include categories.",
       "status": "supported",
@@ -487,8 +438,8 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Why it matters: first paragraph",
+      "n": 38,
+      "where": "Why it matters: details fields",
       "type": "behaviour",
       "claim": "Package details include sensitivity.",
       "status": "supported",
@@ -498,8 +449,8 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Why it matters: first paragraph",
+      "n": 39,
+      "where": "Why it matters: details fields",
       "type": "behaviour",
       "claim": "Package details include supported hosts.",
       "status": "supported",
@@ -509,8 +460,8 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Why it matters: first paragraph",
+      "n": 40,
+      "where": "Why it matters: details fields",
       "type": "behaviour",
       "claim": "Package details include element details.",
       "status": "supported",
@@ -520,7 +471,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 41,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The package resource carries appId.",
@@ -531,7 +482,7 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 42,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The package resource carries agentIdentityId.",
@@ -542,10 +493,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 43,
       "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "availableTo indicates which users or groups can access a package, including availability to all users.",
+      "claim": "availableTo identifies which users or groups can access a package, including all users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/resources/copilotpackage",
       "quote": "`availableTo` | packageAllowStatus | Enum value specifying which users or groups within the tenant can access this package (`allowedForAll`, `allowedForSome`, `allowedForNone`).",
@@ -553,10 +504,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 44,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "deployedTo indicates package deployment scope, including deployment to all users.",
+      "claim": "deployedTo identifies deployment scope, including all users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/resources/copilotpackage",
       "quote": "`deployedTo` | packageAcquireStatus | Enum value indicating the current deployment scope of the package within the tenant (`acquiredForAll`, `acquiredForSome`, `acquiredForNone`).",
@@ -564,10 +515,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 45,
       "where": "controls[0].note; Risk assessment; Scope; Governance guidance; Governance controls; rationale: risk",
       "type": "role",
-      "claim": "The List packages and Get package details APIs require AI admin or Global admin.",
+      "claim": "The List packages and Get package details APIs require the AI admin or Global admin role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/graph-api",
       "quote": "These APIs require the AI admin or Global admin role.",
@@ -575,65 +526,43 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[0].note; Scope",
+      "n": 46,
+      "where": "controls[0].note; Scope; Governance controls",
       "type": "role",
-      "claim": "CopilotPackages.Read.All is the least privileged delegated permission for List packages.",
+      "claim": "CopilotPackages.Read.All is the least privileged delegated and application permission for List packages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
-      "quote": "Delegated (work or school account) | CopilotPackages.Read.All | CopilotPackages.ReadWrite.All",
+      "quote": "Delegated (work or school account) | CopilotPackages.Read.All | CopilotPackages.ReadWrite.All; Application | CopilotPackages.Read.All | CopilotPackages.ReadWrite.All",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[0].note; Scope; Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "CopilotPackages.Read.All is the least privileged application permission for List packages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
-      "quote": "Application | CopilotPackages.Read.All | CopilotPackages.ReadWrite.All",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
+      "n": 47,
       "where": "Risk assessment: Data exposure; Scope",
       "type": "role",
-      "claim": "CopilotPackages.Read.All is the least privileged delegated permission for Get package details.",
+      "claim": "CopilotPackages.Read.All is the least privileged delegated and application permission for Get package details.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-get",
-      "quote": "Delegated (work or school account) | CopilotPackages.Read.All | CopilotPackages.ReadWrite.All",
+      "quote": "Delegated (work or school account) | CopilotPackages.Read.All | CopilotPackages.ReadWrite.All; Application | CopilotPackages.Read.All | CopilotPackages.ReadWrite.All",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Risk assessment: Data exposure; Scope",
-      "type": "role",
-      "claim": "CopilotPackages.Read.All is the least privileged application permission for Get package details.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-get",
-      "quote": "Application | CopilotPackages.Read.All | CopilotPackages.ReadWrite.All",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
+      "n": 48,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "An application with the documented application permission can call the read operation without a signed-in user.",
+      "claim": "An app with application permission can call the read operation without a signed-in user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/permissions-overview",
       "quote": "Application permissions, also called app roles, work in the app-only access scenario, without a signed-in user present. The application can access any data that the permission is associated with.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/graph/permissions-overview to sources for the statement that application permissions enable access without a signed-in user."
+      "fix": "Add https://learn.microsoft.com/graph/permissions-overview to sources for the statement about application permission and access without a signed-in user."
     },
     {
-      "n": 56,
+      "n": 49,
       "where": "Risk assessment: Data exposure; Security & identity",
       "type": "behaviour",
-      "claim": "A caller permitted to read the package inventory can enumerate the tenant's agents and their owners.",
+      "claim": "The read API gives an authorized caller tenant-wide agent inventory visibility.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/graph-api",
       "quote": "Use the List packages API, to retrieve a complete list of agents in your tenant for compliance and reporting.",
@@ -641,8 +570,107 @@
       "fix": null
     },
     {
+      "n": 50,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Agents > All agents > agent > Block reaches the block control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents. In the All agents page, select an agent from the list of agents. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].note; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Graph block operation is preview and uses beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+      "quote": "Block (preview) | POST `/copilot/admin/catalog/packages/{id}/block` | Block a package to prevent its usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "The block operation documents delegated CopilotPackages.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "The block operation does not support application permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Application | Not available. | Not available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].governs; Risk assessment: Autonomy & actions; Governance controls",
+      "type": "applicability",
+      "claim": "Blocking restricts agent access across the organisation, subject to the stated host qualification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Block and unblock | Restrict access to an agent across the organization, preventing any user from using it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].note; Risk assessment: Autonomy & actions; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "Blocking SharePoint or Microsoft Foundry agents only affects availability in Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 57,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "where": "Governance controls: first paragraph after table",
+      "type": "applicability",
+      "claim": "Blocking applies to the selected agent and should not be assumed to apply to the whole plugin containing it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "These actions apply to the selected agent. If the agent is included in a plugin, don't assume the action also applies to the whole plugin package, its skills, shared MCP servers, or connections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "The delegated block operation runs on behalf of a signed-in administrator rather than using app-only access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/permissions-overview",
+      "quote": "Delegated permissions, also called scopes, work in the delegated access scenario. These permissions let the application act on behalf of a signed-in user.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/graph/permissions-overview to sources for the statement about running the delegated block operation on behalf of a signed-in administrator."
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The same API family has a preview update operation that changes package metadata.",
       "status": "supported",
@@ -652,10 +680,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 60,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The same API family has a preview unblock operation.",
+      "claim": "The same API family has a preview unblock operation that allows package usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
       "quote": "Unblock (preview) | POST `/copilot/admin/catalog/packages/{id}/unblock` | Unblock a package to allow its usage.",
@@ -663,10 +691,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 61,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The same API family has a preview reassign operation that changes ownership.",
+      "claim": "The same API family has a preview reassign operation that changes package ownership.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
       "quote": "Reassign (preview) | POST `/copilot/admin/catalog/packages/{id}/reassign` | Reassign ownership of a package to a different user.",
@@ -674,106 +702,73 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[1].api; controls[1].note; Risk assessment; Governance guidance; Governance controls",
-      "type": "command",
-      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block is the preview operation that blocks a package.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].note; Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "The block operation lists only CopilotPackages.ReadWrite.All as its delegated work or school permission.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 62,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
-      "type": "role",
-      "claim": "Application permissions are not available for the block operation.",
+      "where": "Risk assessment: Autonomy & actions; Governance controls; rationale: impact",
+      "type": "behaviour",
+      "claim": "List packages and Get package details read inventory and metadata rather than changing agent state or end-user behaviour.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Application | Not available. | Not available.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+      "quote": "This API provides endpoints to list agents and tools and to retrieve detailed information about an individual package, including metadata and detailed elements.",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
-      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Agents > All Agents > Registry opens the agent inventory.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-      "quote": "Sign in to the Microsoft 365 admin center. In the left navigation pane, select Agents > All Agents > Registry.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Agents > All agents > agent > Block reaches the agent block control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. In the All agents page, select an agent from the list of agents. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[1].governs; Risk assessment: Autonomy & actions; Governance controls",
-      "type": "applicability",
-      "claim": "Blocking the selected agent restricts its use across the organisation in applicable hosts, subject to the stated platform exceptions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Block or unblock agents for the entire organization by using the same controls that work for any other app in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[1].note; Risk assessment; Governance guidance: After rollout; Governance controls",
-      "type": "applicability",
-      "claim": "Blocking an agent created using SharePoint affects only its availability in Microsoft Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[1].note; Risk assessment; Governance guidance: After rollout; Governance controls",
-      "type": "applicability",
-      "claim": "Blocking an agent created using Microsoft Foundry affects only its availability in Microsoft Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Learn warns that beta APIs are subject to change and are not supported in production applications.",
+      "claim": "Learn warns that beta APIs are subject to change and unsupported in production applications.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
       "quote": "APIs under the `/beta` version are subject to change. Use of these APIs in production applications is not supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 64,
+      "where": "summary; licensing.notes; Cost and licensing; Governance guidance; Governance controls",
+      "type": "licensing",
+      "claim": "The List packages page requires a Microsoft Agent 365 licence for Package Management API access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Cost and licensing; licensing.notes; Governance controls",
+      "type": "licensing",
+      "claim": "The Get package details page requires a Microsoft Agent 365 licence for Package Management API access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-get",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Cost and licensing; Governance controls",
+      "type": "licensing",
+      "claim": "The block page requires a Microsoft Agent 365 licence for Package Management API access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "licensing.notes; Cost and licensing; Governance guidance: Before rollout; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 includes Microsoft Agent 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview",
+      "quote": "Microsoft 365 (E7) includes Microsoft 365 E5, Microsoft Copilot, Microsoft Agent 365, and Microsoft Entra Suite.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
       "where": "front matter: licensing.model and cost; rationale: cost",
       "type": "licensing",
       "claim": "Agent 365 can be added when not already held or included, supporting the add-on model and medium cost.",
@@ -784,92 +779,92 @@
       "fix": "Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365 to sources. Replace 'a tenant without either needs to add one' with 'a tenant without either can add Agent 365 as a stand-alone subscription for use with an eligible Microsoft 365 subscription'."
     },
     {
-      "n": 70,
-      "where": "summary; front matter: licensing.notes; Cost and licensing; Governance guidance; Governance controls",
-      "type": "licensing",
-      "claim": "Access to the Package Management API, including List packages, Get package details and block, requires a Microsoft Agent 365 licence.",
+      "n": 69,
+      "where": "Cost and licensing: second paragraph",
+      "type": "absence",
+      "claim": "The pages read name no meter or credit rate for these inventory and details endpoints.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "source": null,
+      "quote": "Searched: 'Package Management API pricing meter credits rate'; 'Agent 365 Package Management API metered pricing per request'. Opened API overview, list, details, block, Agent 365 admin overview and service description; none names an endpoint meter or rate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "front matter: defaultState; Why it matters; Open questions: default",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the read endpoints are on by default or require a tenant setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Package Management API default enable tenant'; 'Agent 365 Graph inventory API tenant enable disable default setting'. Opened API overview, list, details, Graph API, Registry and Agent 365 admin overview; no endpoint default or tenant switch is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 71,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft 365 E7 includes Microsoft Agent 365.",
+      "where": "Why it matters: second paragraph",
+      "type": "absence",
+      "claim": "No source read says introducing the read endpoints changes existing behaviour.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-365-overview",
-      "quote": "Microsoft 365 (E7) includes Microsoft 365 E5, Microsoft Copilot, Microsoft Agent 365, and Microsoft Entra Suite.",
+      "source": null,
+      "quote": "Searched: 'Agent 365 Graph inventory API tenant enable disable default setting'. Read roadmap record, Package Management overview, List packages, Get package details, Graph API and Registry; no change to existing behaviour on arrival is described.",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "Cost and licensing: second paragraph",
-      "type": "absence",
-      "claim": "The pages read name no meter for these inventory and details endpoints.",
+      "where": "Scope: final sentence",
+      "type": "record",
+      "claim": "The supplied roadmap record gives no rollout window.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Agent 365 Graph catalog packages API billing pricing credits'; read Package Management overview, both read references, block, Agent management licensing and Agent 365 service description. No meter is named for the inventory or details calls.",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\", \"previewDate\": \"March CY2026\"; the complete record contains no rollout-window field or description.",
       "severity": null,
       "fix": null
     },
     {
       "n": 73,
-      "where": "Cost and licensing: second paragraph",
-      "type": "absence",
-      "claim": "The pages read name no credit rate for these inventory and details endpoints.",
+      "where": "Scope: final sentence",
+      "type": "record",
+      "claim": "No Message Center post is attached to this task's item.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Agent 365 Graph catalog packages API billing pricing credits'; read Package Management overview, both read references, block, Agent management licensing and Agent 365 service description. No credit rate is named for the inventory or details calls.",
+      "source": "roadmap record",
+      "quote": "The complete supplied record and pre-check contain roadmap data only; no Message Center post is attached.",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "Governance controls: first paragraph after table",
+      "where": "Governance guidance: After rollout; controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "An action on the selected agent should not be assumed to apply to the entire plugin containing it.",
-      "status": "supported",
+      "claim": "The admin-center block control can be used to withdraw an agent, with only the stated SharePoint and Foundry host caveat.",
+      "status": "contradicted",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "These actions apply to the selected agent. If the agent is included in a plugin, don't assume the action also applies to the whole plugin package, its skills, shared MCP servers, or connections.",
-      "severity": null,
-      "fix": null
+      "quote": "Active enforcement mode – Admin actions that you initiate from the Microsoft 365 admin center fail and aren't applied to the agent. The IP address is the upstream service IP rather than the originating admin client IP, so the firewall rejects the request.",
+      "severity": "blocker",
+      "fix": "Add to controls[1].note and the After rollout blocking bullet: 'For agents in environments where Power Platform Firewall is in active enforcement mode, admin actions initiated from the Microsoft 365 admin center fail and are not applied.' The qualification is documented at https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions#admin-actions-fail-on-agents-behind-power-platform-firewall."
     },
     {
       "n": 75,
-      "where": "Governance controls: final paragraph",
-      "type": "behaviour",
-      "claim": "The delegated block operation runs on behalf of a signed-in administrator rather than using app-only access.",
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/permissions-overview",
-      "quote": "Delegated permissions, also called scopes, work in the delegated access scenario. These permissions let the application act on behalf of a signed-in user.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/graph/permissions-overview to sources for the statement about executing the delegated block operation with a signed-in administrator."
-    },
-    {
-      "n": 76,
-      "where": "controls[0].note; Risk assessment: Autonomy & actions; Governance controls; rationale: impact",
-      "type": "behaviour",
-      "claim": "List packages and Get package details read inventory and metadata rather than changing packages or end-user behaviour.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-      "quote": "List packages | GET `/copilot/admin/catalog/packages` | Get the agents in the organization, and optionally tools such as plugins, MCP servers, and skills. Get package details | GET `/copilot/admin/catalog/packages/{id}` | Get detailed metadata for a specific agent or tool.",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T11:38:27.159Z",
+    "at": "2027-01-01T20:58:44.213Z",
     "summary": {
       "links": 10,
-      "unreachable": 4,
+      "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -885,18 +880,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-get",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/resources/copilotpackage",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
@@ -905,8 +900,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/graph-api",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
@@ -943,9 +938,9 @@
         "side": "api",
         "governs": "Reading the tenant's agent inventory",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/copilot/admin",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
@@ -1017,6 +1012,12 @@
     },
     {
       "date": "2026-12-17",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

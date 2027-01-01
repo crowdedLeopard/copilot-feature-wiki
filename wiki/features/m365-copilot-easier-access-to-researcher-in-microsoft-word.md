@@ -128,15 +128,17 @@ changes:
     note: "Corrected the web search policy row: its automation side now gives the Microsoft Graph beta Tenant Configuration Management call (preview, tenant-level only); added the web search query logging note and roadmap item 497913 as a source."
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 86 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 84 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 85
+  claims: 84
+  confirmed: 83
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -235,10 +237,10 @@ cost: None. Researcher is available to everyone with a Microsoft 365 Copilot lic
 impact: Medium. Noticed by Microsoft 365 Copilot licence holders who write in Word for Mac; other users and platforms are not covered by this item.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first paragraph / behaviour: A user can go from an idea to a research report without leaving the document. | Found: Searched: Researcher Word report canvas; Researcher Word entry points. Read the roadmap record and Learn researcher-agent and faq-researcher. They describe easier entry points and reports, but do not establish an end-to-end workflow within the open document. | Fix: Replace the first sentence with 'Microsoft plans easier ways to start the Researcher agent from the document canvas in Word for Mac.'
+- [unsupported, major] What's changing: first paragraph / behaviour: A user can go from an idea to a research report without leaving the document. | Found: Searched: Researcher Word entry points; Researcher agent Word Mac entry points pricing meter separate license rollout report document canvas. Read roadmap 497914, Learn researcher-agent and faq-researcher; none establishes an end-to-end workflow inside the open document. | Fix: Replace the first sentence with 'Microsoft plans easier ways to start the Researcher agent from the document canvas in Word for Mac.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api and note; Governance controls table / command: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply a web search policy baseline in applyOnce mode. | Found: Create a new configurationMonitor object ... applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: In controls[2].note and the rendered note, replace 'the request body sets mode' with 'The request body sets mode to applyOnce; the baseline resource uses resourceType microsoft.copilot.allowwebsearch, resourceVersion 1 and properties.value as the string 0 (enabled), 1 (disabled) or 2 (disabled in Work mode).' These values are documented at https://learn.microsoft.com/graph/utcm-copilot-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[2].api and note; Governance controls table / command: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors can apply the web search setting using the request body's mode. | Found: Create a new configurationMonitor object ... applies a desired-state baseline once in applyOnce mode. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: In controls[2].note and the rendered note, replace 'the request body sets mode' with 'The request body sets mode to applyOnce; the baseline resource uses resourceType microsoft.copilot.allowwebsearch, resourceVersion 1 and properties.value as the string 0 (enabled), 1 (disabled) or 2 (disabled in Work mode).' The resource schema is documented at https://learn.microsoft.com/graph/utcm-copilot-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

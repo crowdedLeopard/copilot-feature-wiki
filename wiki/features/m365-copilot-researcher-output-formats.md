@@ -108,15 +108,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -218,9 +220,10 @@ cost: None. Researcher is part of the core default experience for Microsoft Copi
 impact: Medium. Researcher users notice new export options and a redesigned Word and Pages flow; people without Researcher see nothing.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / applicability: The Researcher FAQ says Researcher remains accessible under Tools even when Copilot agents are disabled for some or all users. | Found: This tool will remain accessible in Microsoft Copilot Chat under Tools, even when Copilot agents are disabled for some or all users in Microsoft 365 admin center. | Fix: After this FAQ statement, add: "The Agent installation page separately says disabling or restricting Copilot extensibility applies to Microsoft-deployed agents as well as other agents; Microsoft's descriptions of the general restriction therefore disagree (https://learn.microsoft.com/copilot/manage/copilot-agent-install)." Retain the independently documented tenant-wide Researcher Block action. | Source: https://learn.microsoft.com/copilot/manage/faq-researcher
-- [supported, minor] Scope: Cloud / availability: The Researcher FAQ answers sovereign-cloud availability with 'To be released soon'. | Found: Is Researcher agent available in Sovereign Clouds? To be released soon. | Fix: After the FAQ sentence, add: "The Microsoft Copilot service description separately lists Researcher as available in GCC and GCCH and not currently available in DoD; that table does not establish availability of these export formats there (https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot)." | Source: https://learn.microsoft.com/copilot/manage/faq-researcher
+- [supported, minor] Risk assessment: Data exposure / behaviour: The July 1, 2026 release note says Microsoft 365 Copilot-generated files inherit the highest sensitivity label detected in source data. | Found: When generating files with Microsoft 365 Copilot, sensitivity labels are automatically applied based on the highest label detected in the source data to protect organizational data. | Fix: After the label-inheritance sentence add: "If Copilot cannot apply a label, users receive a clear notification to address the missing label before sharing or storing the file." This qualification appears in the same July 1, 2026 release note. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [supported, minor] Scope: Cloud / availability: The Researcher FAQ answers sovereign-cloud availability with 'To be released soon'. | Found: Is Researcher agent available in Sovereign Clouds? To be released soon. | Fix: After this FAQ sentence add: "The Microsoft Copilot service description separately lists Researcher as available in GCC and GCCH and not currently available in DoD; that table does not establish availability of these export formats there." Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. | Source: https://learn.microsoft.com/copilot/manage/faq-researcher
+- [supported, minor] Governance controls / applicability: The Researcher FAQ says Researcher remains accessible under Tools even when Copilot agents are disabled for some or all users. | Found: This tool will remain accessible in Microsoft Copilot Chat under Tools, even when Copilot agents are disabled for some or all users in Microsoft 365 admin center. | Fix: After the FAQ statement add: "The Agent installation page separately says disabling or restricting Copilot extensibility applies to non-Microsoft-deployed agents as well as Microsoft-deployed agents; Microsoft's descriptions of the general restriction therefore disagree." Cite https://learn.microsoft.com/copilot/manage/copilot-agent-install and retain the documented tenant-wide Researcher Block action. | Source: https://learn.microsoft.com/copilot/manage/faq-researcher
 -->

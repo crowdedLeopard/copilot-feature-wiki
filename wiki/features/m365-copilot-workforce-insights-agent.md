@@ -122,15 +122,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 90
+  claims: 100
+  confirmed: 99
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -234,9 +236,10 @@ cost: Low. Learn requires a paid Microsoft 365 Copilot licence for users and del
 impact: Medium. Leaders, managers and their delegates notice it, and anyone whose attributes feed it is affected by what the access policies reveal; most staff will not use it directly.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; rendered controls table / admin-path: The printed organisational access-policy route reaches Edit access policy but omits the tools to migrate or import data heading. | Found: Under the tools to migrate or import data table, select Microsoft 365 Organizational Data Service. ... select the access policy from the list, then select Edit access policy. | Fix: Set controls[2].ui.path and the rendered route to 'Settings > Setup > Migration and Imports > tools to migrate or import data > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies > policy > Edit access policy', as documented at https://learn.microsoft.com/viva/set-access-policies. | Source: https://learn.microsoft.com/viva/set-access-policies
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist instructs readers to review role holders but the controls table has no role-review control row. | Found: Review role holders and access policies whenever attributes, managers or business needs change. / Controls table: installation audience; tenant blocking; organisational attribute access policies; admin-assigned delegation. | Fix: Replace the checklist bullet with 'Review access policies whenever attributes, managers or business needs change.' Do not add a control row.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: People Skills does not need a separate licence. | Found: Overview: People Skills comes with your Microsoft Copilot or Viva licenses and doesn't need a separate license. / Workforce Insights Transparency FAQ: People Skills data needs a license beyond Microsoft 365 Copilot. | Fix: Keep the cited licensing statement, but append to Cost and licensing: 'Microsoft guidance conflicts here: the Workforce Insights Agent Transparency FAQ says People Skills data needs a licence beyond Microsoft 365 Copilot, whereas the People Skills overview says no separate licence is needed.' Cite https://learn.microsoft.com/copilot/manage/transparency-faq-wfi-agent. | Source: https://learn.microsoft.com/microsoft-365/copilot/people-skills-overview
+- [supported, minor] controls[2].ui; rendered controls table / admin-path: The printed organisational access-policy route reaches Edit access policy in the correct order. | Found: Under the tools to migrate or import data table, select Microsoft 365 Organizational Data Service. ... select the access policy from the list, then select Edit access policy. | Fix: Set controls[2].ui.path and the rendered route to 'Settings > Setup > Migration and Imports > tools to migrate or import data > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies > policy > Edit access policy', as documented at https://learn.microsoft.com/viva/set-access-policies. | Source: https://learn.microsoft.com/viva/set-access-policies
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist instructs readers to review role holders, but the controls table has no corresponding role-review row. | Found: Review role holders and access policies whenever attributes, managers or business needs change. / Controls table: installation audience; tenant blocking; organisational attribute access policies; admin-assigned delegation. | Fix: Replace the checklist bullet with 'Review access policies whenever attributes, managers or business needs change.' Do not add a control row.
 -->

@@ -58,10 +58,10 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft Teams"
-      path: "Sales > Settings > Tenant > Access settings > Allow access to Sales agent > Dynamics 365"
+      path: "Sales > Settings > Tenant > Access settings > Allow access to Sales agent > Sales agent > Dynamics 365"
       docs: "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps"
     api: null
-    note: "General control: Microsoft has not confirmed it applies to the new home. Needs Global, Exchange or Power Platform Administrator."
+    note: "Controls access to Sales agent in Microsoft 365 Copilot in Dynamics 365; it is not a documented setting for choosing the Dynamics 365 opening page. Needs Global, Exchange or Power Platform Administrator."
   - governs: "Whether Microsoft Copilot is available in an environment's model-driven apps"
     scope: "environment"
     ui:
@@ -69,18 +69,18 @@ controls:
       path: "Copilot > Settings > Power Apps > Chat Agent > Microsoft Copilot > environment > Edit Setting > On"
       docs: "https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot"
     api: null
-    note: "Learn ties Sales agent in Dynamics 365 to this setting. Whether it governs the new home is not confirmed."
+    note: "Enables access to Sales agent within Dynamics 365 apps; it is not a documented setting for choosing the Dynamics 365 opening page."
   - governs: "Which CRM tables Sales agent can read"
     scope: "environment"
     ui:
       surface: "Microsoft Teams"
-      path: "Sales > Settings > Features > Sales Chat > Add"
+      path: "Sales > Settings > Features > Sales Chat > Add > Add a record type > entity > Add"
       docs: "https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat"
     api: null
     note: "General control for Sales agent. Use System Administrator or System Customizer in Dynamics 365; with a custom security role, additional Sales agent privileges might be needed."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-12-04"
+updated: "2027-01-01"
 roadmapModified: "2026-11-17T18:36:41"
 changes:
   - date: "2026-11-17"
@@ -113,19 +113,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
   - date: "2027-01-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2027-01-01"
+    note: "Correction: removed the claim that the home's CRM security boundary is undocumented, completed the Sales agent access and Sales Chat admin paths and the environment Copilot path in the checklist, and restated what the two Sales agent controls govern."
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2027-01-01"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 84
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "57be33c6223579a88393caef660bb636"
+  contradicted: 0
+  attempts: 0
+  hash: "4ed8d84f4b0e29b2780435f62ffa1525"
 ---
 
 ## What's changing
@@ -151,7 +155,7 @@ For the service owner the questions are data and licences. Sales agent reads CRM
 
 **Security & identity**
 
-- Tenant access settings do not grant access to CRM data and do not override licensing, environment or security requirements, so Dataverse security roles remain the boundary for what a seller sees. Whether the home follows the same rules is not yet documented.
+- Tenant access settings do not grant access to CRM data and do not override licensing, environment or security requirements, so Dataverse security roles remain the boundary for what a seller sees.
 - Users who received Sales agent through automatic installation are blocked by default in Microsoft 365 Copilot, Outlook and Teams, but not in Dynamics 365, according to the Learn default-access table.
 
 **Autonomy & actions**
@@ -179,7 +183,7 @@ Learn says access to Dynamics 365 Sales Enterprise or Premium can make a user el
 
 ### Before rollout
 
-- Confirm which Dynamics 365 environments have Microsoft 365 Copilot enabled, since Learn ties Sales agent in Dynamics 365 to that setting (Power Platform admin center > Copilot > Settings).
+- Confirm which Dynamics 365 environments have Microsoft 365 Copilot enabled, since Learn ties Sales agent in Dynamics 365 to that setting (Power Platform admin center > Copilot > Settings > Power Apps > Chat Agent > Microsoft Copilot > environment > Edit Setting > On).
 - Review the entities listed under Sales Chat in the Sales agent administrator settings, because the agent has access to every column of an added entity. Use System Administrator or System Customizer in Dynamics 365 for these settings; if using a custom security role, additional Sales agent privileges might be needed.
 - Check seller licences: Sales Enterprise or Premium for the basic features, and Microsoft 365 Copilot for Graph-grounded and premium features.
 - Brief sales managers that the roadmap plans a change to the landing experience, with a preview target of December CY2026.
@@ -203,13 +207,13 @@ Learn says access to Dynamics 365 Sales Enterprise or Premium can make a user el
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether sellers land in Sales agent instead of the dashboard</strong><br><small>Tenant</small><br><small class="controls__note">Not yet documented for the home. Microsoft Learn describes no such switch at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Access to Sales agent in Microsoft 365 Copilot in Dynamics 365</strong><br><small>Group</small><br><small class="controls__note">General control: Microsoft has not confirmed it applies to the new home. Needs Global, Exchange or Power Platform Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Teams</strong><br>Sales › Settings › Tenant › Access settings › Allow access to Sales agent › Dynamics 365 <a href="https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Microsoft Copilot is available in an environment's model-driven apps</strong><br><small>Environment</small><br><small class="controls__note">Learn ties Sales agent in Dynamics 365 to this setting. Whether it governs the new home is not confirmed.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Power Apps › Chat Agent › Microsoft Copilot › environment › Edit Setting › On <a href="https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which CRM tables Sales agent can read</strong><br><small>Environment</small><br><small class="controls__note">General control for Sales agent. Use System Administrator or System Customizer in Dynamics 365; with a custom security role, additional Sales agent privileges might be needed.</small></td><td data-label="Admin UI"><strong>Microsoft Teams</strong><br>Sales › Settings › Features › Sales Chat › Add <a href="https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Access to Sales agent in Microsoft 365 Copilot in Dynamics 365</strong><br><small>Group</small><br><small class="controls__note">Controls access to Sales agent in Microsoft 365 Copilot in Dynamics 365; it is not a documented setting for choosing the Dynamics 365 opening page. Needs Global, Exchange or Power Platform Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Teams</strong><br>Sales › Settings › Tenant › Access settings › Allow access to Sales agent › Sales agent › Dynamics 365 <a href="https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Microsoft Copilot is available in an environment's model-driven apps</strong><br><small>Environment</small><br><small class="controls__note">Enables access to Sales agent within Dynamics 365 apps; it is not a documented setting for choosing the Dynamics 365 opening page.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Copilot › Settings › Power Apps › Chat Agent › Microsoft Copilot › environment › Edit Setting › On <a href="https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which CRM tables Sales agent can read</strong><br><small>Environment</small><br><small class="controls__note">General control for Sales agent. Use System Administrator or System Customizer in Dynamics 365; with a custom security role, additional Sales agent privileges might be needed.</small></td><td data-label="Admin UI"><strong>Microsoft Teams</strong><br>Sales › Settings › Features › Sales Chat › Add › Add a record type › entity › Add <a href="https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Learn does not document a control for this landing page specifically, so the first row records that gap. The Sales agent access settings and the model-driven app Copilot setting are existing controls for Sales agent in Dynamics 365. General control: Microsoft has not confirmed that either one governs the new home.
+Learn does not document a control for this landing page specifically, so the first row records that gap. The Sales agent access settings and the model-driven app Copilot setting are existing controls for Sales agent in Dynamics 365. Neither is a documented setting for choosing the Dynamics 365 opening page.
 
 The tenant access settings need Global Administrator, Exchange Administrator or Power Platform Administrator. The environment-level settings under Sales Chat need System Administrator or System Customizer in Dynamics 365; with a custom security role, additional Sales agent privileges might be needed. Per Learn, the **Dynamics 365** access setting defaults to access for all eligible users, and Microsoft 365 Copilot in Dynamics 365 must also be turned on.
 
@@ -229,16 +233,8 @@ cost: Low. Known costs are administrator time, seller communication and possible
 impact: Medium. The planned home is aimed at sellers in Dynamics 365 Sales, rather than the wider workforce; Microsoft has not stated whether it replaces the opening screen for every seller.
 -->
 
-<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Security & identity / absence: Whether the Sales agent home follows the same CRM security rules is not yet documented. | Found: Users can access only the CRM environments, records, tables, and fields permitted by their assigned security roles and privileges. | Fix: Remove 'Whether the home follows the same rules is not yet documented.' The cited page states the CRM access boundary for Sales agent without a Home exception. Keep uncertainty limited to the undocumented choice of the Dynamics 365 opening page, not applicability of the agent's CRM security boundary. | Source: https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft Teams > Sales > Settings > Tenant > Access settings > Allow access to Sales agent > Dynamics 365 reaches the app access toggle. | Found: Under Tenant, select Access settings. Select Allow access to Sales agent. In the Sales agent pane, locate the application you want to configure: ... Dynamics 365 | Fix: Include the pane heading: Microsoft Teams > Sales > Settings > Tenant > Access settings > Allow access to Sales agent > Sales agent > Dynamics 365. The already-cited administrator-settings-sales-app page supplies Sales > Settings. | Source: https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps
-- [supported, minor] controls[1].note; Governance controls table / applicability: The correctly documented Sales agent access control is described as not confirmed for the new home. | Found: Dynamics 365: Allows access to the Sales agent in Microsoft 365 Copilot in Dynamics 365. | Fix: Replace 'General control: Microsoft has not confirmed it applies to the new home' with 'Controls access to Sales agent in Microsoft 365 Copilot in Dynamics 365; it is not a documented setting for choosing the Dynamics 365 opening page.' Retain the existing role sentence. | Source: https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps
-- [supported, minor] controls[2].note; Risk assessment: Change & support; Scope; Governance guidance / applicability: Sales agent access in Dynamics 365 requires enabling Microsoft Copilot in model-driven apps. | Found: The following capabilities are in preview: ... Sales agent is accessible in Dynamics 365 only if your administrator has enabled Microsoft 365 Copilot in model-driven apps. | Fix: Add to the existing integration description: 'The Use Sales agent page labels access within Dynamics 365 as preview.' Keep this separate from the existing Home tab and the planned Dynamics 365 opening-screen change. | Source: https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat
-- [supported, minor] controls[2].note; Governance controls table / applicability: The correctly documented model-driven app control is described as not confirmed to govern the new home. | Found: Enabling Microsoft 365 Copilot in model-driven apps allows users to access Sales agent directly within the Dynamics 365 apps. | Fix: Replace 'Whether it governs the new home is not confirmed' with 'Enables access to Sales agent within Dynamics 365 apps; it is not a documented setting for choosing the Dynamics 365 opening page.' | Source: https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: Microsoft Teams > Sales > Settings > Features > Sales Chat > Add starts adding CRM tables available to Sales agent. | Found: Under Features, select Sales Chat. Select Add. ... In the Add a record type window, search and select the entities you want to add ... Select Add. | Fix: Complete the path as Microsoft Teams > Sales > Settings > Features > Sales Chat > Add > Add a record type > entity > Add. The already-cited administrator-settings-sales-app page supplies Sales > Settings. | Source: https://learn.microsoft.com/microsoft-sales-copilot/set-up-sales-chat
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Open questions / licensing: Dynamics 365 Sales Enterprise or Premium access without Microsoft 365 Copilot permits CRM-only Sales agent use. | Found: Dynamics 365 Sales Enterprise or Premium access, without a Microsoft 365 Copilot license | CRM data only | Fix: Retain the CRM-only option and add: 'The Sales agent FAQ also says a Microsoft 365 Copilot licence is required to access Sales agent, which conflicts with the CRM-only option in the usage and setup licensing tables.' Cite https://learn.microsoft.com/microsoft-sales-copilot/sales-m365-copilot-faq#sales-agent-in-microsoft-365-copilot; the FAQ states 'You must have a Microsoft 365 Copilot license to access Sales agent.' | Source: https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat
-- [supported, minor] Governance guidance: Before rollout / admin-path: Power Platform admin center > Copilot > Settings reaches the page from which environment Microsoft Copilot settings can be checked. | Found: In the navigation pane, go to Copilot > Settings. Under Power Apps, expand Chat Agent and choose Microsoft Copilot. | Fix: Expand the parenthetical route to Power Platform admin center > Copilot > Settings > Power Apps > Chat Agent > Microsoft Copilot > environment > Edit Setting > On, matching controls[2].ui. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/add-microsoft-365-copilot
+- [supported, minor] Risk assessment: Change & support; Scope; controls[2].note / availability: Sales agent within Dynamics 365 requires Microsoft 365 Copilot to be enabled for the environment. | Found: The following capabilities are in preview: Sales agent chat is also accessible in Microsoft 365 Copilot within Outlook, Word, PowerPoint, Excel, and Dynamics 365. Sales agent is accessible in Dynamics 365 only if your administrator has enabled Microsoft 365 Copilot in model-driven apps. | Fix: Add to What's changing: 'Access to Sales agent chat within Dynamics 365 is documented as preview.' Keep the separate roadmap status and targets unchanged. | Source: https://learn.microsoft.com/microsoft-sales-copilot/use-sales-chat
 -->

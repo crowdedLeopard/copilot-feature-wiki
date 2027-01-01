@@ -104,18 +104,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-25"
+  status: "held"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 75
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "35a4f41b59581ed437a81f226a2a9e9a"
 ---
 
@@ -207,10 +209,12 @@ cost: Medium. Learn says access to the Package Management API requires a Microso
 impact: Low. Administrators and developers who script agent governance notice it; end users see no change from the read endpoints.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance guidance: After rollout; controls[1].note; Governance controls / applicability: The admin-center block control can be used to withdraw an agent, with only the stated SharePoint and Foundry host caveat. | Found: Active enforcement mode – Admin actions that you initiate from the Microsoft 365 admin center fail and aren't applied to the agent. The IP address is the upstream service IP rather than the originating admin client IP, so the firewall rejects the request. | Fix: Add to controls[1].note and the After rollout blocking bullet: 'For agents in environments where Power Platform Firewall is in active enforcement mode, admin actions initiated from the Microsoft 365 admin center fail and are not applied.' The qualification is documented at https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions#admin-actions-fail-on-agents-behind-power-platform-firewall. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / behaviour: An application with the documented application permission can call the read operation without a signed-in user. | Found: Application permissions, also called app roles, work in the app-only access scenario, without a signed-in user present. The application can access any data that the permission is associated with. | Fix: Add https://learn.microsoft.com/graph/permissions-overview to sources for the statement that application permissions enable access without a signed-in user. | Source: https://learn.microsoft.com/graph/permissions-overview
+- [supported, minor] Risk assessment: Security & identity / behaviour: An app with application permission can call the read operation without a signed-in user. | Found: Application permissions, also called app roles, work in the app-only access scenario, without a signed-in user present. The application can access any data that the permission is associated with. | Fix: Add https://learn.microsoft.com/graph/permissions-overview to sources for the statement about application permission and access without a signed-in user. | Source: https://learn.microsoft.com/graph/permissions-overview
+- [supported, minor] Governance controls: final paragraph / behaviour: The delegated block operation runs on behalf of a signed-in administrator rather than using app-only access. | Found: Delegated permissions, also called scopes, work in the delegated access scenario. These permissions let the application act on behalf of a signed-in user. | Fix: Add https://learn.microsoft.com/graph/permissions-overview to sources for the statement about running the delegated block operation on behalf of a signed-in administrator. | Source: https://learn.microsoft.com/graph/permissions-overview
 - [supported, minor] front matter: licensing.model and cost; rationale: cost / licensing: Agent 365 can be added when not already held or included, supporting the add-on model and medium cost. | Found: Microsoft Agent 365 is available as a stand-alone subscription for use with eligible Microsoft 365 subscriptions and is also included with Microsoft 365 E7. | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365 to sources. Replace 'a tenant without either needs to add one' with 'a tenant without either can add Agent 365 as a stand-alone subscription for use with an eligible Microsoft 365 subscription'. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
-- [supported, minor] Governance controls: final paragraph / behaviour: The delegated block operation runs on behalf of a signed-in administrator rather than using app-only access. | Found: Delegated permissions, also called scopes, work in the delegated access scenario. These permissions let the application act on behalf of a signed-in user. | Fix: Add https://learn.microsoft.com/graph/permissions-overview to sources for the statement about executing the delegated block operation with a signed-in administrator. | Source: https://learn.microsoft.com/graph/permissions-overview
 -->

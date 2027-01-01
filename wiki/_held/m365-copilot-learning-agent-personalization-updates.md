@@ -107,18 +107,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 79 statements contradicted, 4 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-25"
+  status: "held"
+  date: "2027-01-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
-  unconfirmed: 0
+  claims: 79
+  confirmed: 75
+  unconfirmed: 4
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "c6a15fa7413879d20489020edd5f4d1b"
 ---
 
@@ -224,10 +226,15 @@ cost: Low. No price or meter is published for this update. The Learning agent ne
 impact: Medium. People the Learning agent is deployed to get a personalised homepage and learning suggestions; administrators and privacy leads have to explain where the suggestions come from.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Governance guidance: Before rollout / behaviour: The Learning agent FAQ's statement about Teams chats predates this update. | Found: Searched: "Learning Agent" "personalization" "homepage". Read roadmap and Learning agent FAQ; neither establishes when the FAQ statement was written relative to the update. | Fix: Replace the final Before rollout bullet with 'Prepare a support note explaining that the Learning agent FAQ says it does not access Teams chats, while the roadmap describes planned personalisation from memory across chats, emails and meeting transcripts.'
+- [unsupported, major] What's changing; Why it matters / behaviour: The memory named in the Learning agent roadmap is specifically the Copilot memory described on the Enhanced personalization page. | Found: Searched: "Learning agent" "memory" personalization setting Microsoft Graph; "Learning Agent" "personalization" "homepage". Read roadmap, Learning agent pages, Enhanced personalization and Manage Copilot personalization and memory; none explicitly identifies the update's memory mechanism. | Fix: Change 'from Copilot memory' to 'from memory' in What's changing. Replace 'The memory the roadmap names is described on Learn's' with 'As background, Copilot memory is described on Learn's'. In Why it matters, replace 'This moves the Learning agent from role and learning-profile signals to memory that Microsoft builds from each user's mail, chats and meetings.' with 'The roadmap plans personalisation from memory across Teams, chats, emails and meeting transcripts; it does not identify the memory mechanism.'
+- [unsupported, blocker] Risk assessment: Data exposure; Governance guidance: Before rollout / applicability: Purview retention policies do not trim the memory feeding the Learning agent's personalised homepage. | Found: Searched: "Learning agent" "memory" personalization setting Microsoft Graph. Read roadmap, Learning agent pages and Manage Copilot personalization and memory; the retention exclusion is stated for Copilot memory, but no source places this update's memory in that mechanism. | Fix: Remove ', so a chat retention policy does not trim what feeds the homepage' from Risk assessment, retaining the sourced statement about Copilot memory generally. Remove 'is not covered by Purview retention policies' from the Before rollout privacy-leads bullet; no read source establishes that exclusion for this update.
+- [unsupported, blocker] Governance guidance: Before rollout / applicability: The memory used by this Learning agent personalisation update is not audited. | Found: Searched: "Learning agent" "memory" personalization setting Microsoft Graph. Read Learning agent pages and Manage Copilot personalization and memory; the latter excludes Copilot memory actions from Purview audit logs but does not identify this update's memory or logging. | Fix: Replace the Before rollout privacy-leads bullet with 'Brief privacy leads that the roadmap describes personalisation based on memory across Teams, chats, emails and meeting transcripts.' Retain the separate, sourced Risk assessment statement about Copilot memory and personalization actions generally.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].note; Governance controls / command: PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization updates isEnabledInOrganization and disabledForGroup. | Found: PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization Content-Type: application/json { "isEnabledInOrganization": true, "disabledForGroup": "edbfe4fb-ec70-4300-928f-dbb2ae86c981" } | Fix: Prefix controls[0].note with 'Beta API; use in production applications is not supported.' The cited reference marks the operation beta; retain the existing endpoint and body-property names. | Source: https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta
-- [supported, minor] Governance controls / behaviour: Admins can search users' Copilot memory through Microsoft Purview eDiscovery or Content Search. | Found: Admins can search their users' memory in Microsoft Copilot via Microsoft Purview eDiscovery or Content Search. Custom instructions aren't yet discoverable in these solutions. | Fix: Append 'Custom instructions are not yet discoverable in these solutions.' to the data subject request sentence in Governance controls. | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
-- [supported, minor] Cost and licensing; Governance controls / licensing: Admin-center deployment and blocking are alternatives that do not require the separate Agent 365 license required for the Graph package APIs. | Found: Admin agent governance actions (publish, deploy, block, delete, approve, assign, reassign owner, pin, etc.) | Microsoft 365 admin center | Yes | Yes | Yes | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365 to sources for the statement that admin-center deployment and blocking are core capabilities included with a Microsoft cloud subscription. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
+- [supported, minor] controls[0].api; controls[0].note; Governance controls / command: PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization updates isEnabledInOrganization and disabledForGroup. | Found: PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization ... "isEnabledInOrganization": true, "disabledForGroup": "edbfe4fb-ec70-4300-928f-dbb2ae86c981" | Fix: Prefix controls[0].note and its rendered table note with 'Beta API; use in production applications is not supported.' The cited reference explicitly gives that restriction; retain the endpoint and property names. | Source: https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta
+- [supported, minor] Governance controls / behaviour: Administrators can search users' Copilot memory through Microsoft Purview eDiscovery or Content Search. | Found: Admins can search their users' memory in Microsoft Copilot via Microsoft Purview eDiscovery or Content Search. Custom instructions aren't yet discoverable in these solutions. | Fix: Append 'Custom instructions are not yet discoverable in these solutions.' to the data subject request sentence in Governance controls. | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
+- [supported, minor] Cost and licensing; Governance controls / licensing: Admin-centre deployment and blocking are alternatives that do not require the separate Agent 365 licence required for package management APIs. | Found: Admin agent governance actions (publish, deploy, block, delete, approve, assign, reassign owner, pin, etc.) | Microsoft 365 admin center | Yes | Yes | Yes | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365 to sources for the statement that admin-centre deployment and blocking are core capabilities included with a Microsoft cloud subscription. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
 -->

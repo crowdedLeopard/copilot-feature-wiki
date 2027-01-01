@@ -135,15 +135,17 @@ changes:
     note: "Corrected the semantic model read-only Copilot access row: it can be scripted with the Power BI REST API Update Dataset call (copilotSettings.allowCopilotForReaders)."
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 102
-  confirmed: 102
+  claims: 104
+  confirmed: 104
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -243,8 +245,10 @@ cost: Medium. Needs a Microsoft 365 Copilot Premium licence, and each question r
 impact: Medium. Microsoft 365 Copilot licence holders who can open Power BI reports notice it, along with the owners of busy semantic models and capacities.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: The Power BI route is semantic model > Settings > Explore and AI access > Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports. | Found: Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports ... full semantic model settings page under the Explore and AI access section. | Fix: Expand the path to 'Workspaces > workspace > semantic model > Settings > Explore and AI access > Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports'. Cite https://learn.microsoft.com/power-bi/collaborate-share/service-create-the-new-workspaces for Workspaces navigation and https://learn.microsoft.com/fabric/enterprise/powerbi/service-premium-scale-out-configure for opening the workspace and selecting the model's Settings. Keep the setting's current docs link. | Source: https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Fabric metadata-sharing path is OneLake catalog > Govern > Configurations > Tenant settings > Share Fabric data with your Microsoft 365 services. | Found: Go to OneLake catalog > Govern > Configurations > Tenant settings > Share Fabric data with your Microsoft 365 services. | Fix: Keep the path. Add to the row note: 'If OneLake catalog and Govern are not available during regional rollout, use Settings (gear icon) > Admin portal > Tenant settings > Share Fabric data with your Microsoft 365 services.' The alternate navigation is documented at the already cited https://learn.microsoft.com/fabric/admin/about-tenant-settings. | Source: https://learn.microsoft.com/fabric/admin/admin-share-power-bi-metadata-microsoft-365-services
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The processing control is in Microsoft Fabric > OneLake catalog > Govern > Configurations > Tenant settings > Copilot and AI > Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance. | Found: Copilot in Fabric and Agent settings are controlled by the Copilot and AI tenant settings group. ... Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance | Fix: Keep the path: its initial steps are documented at the already cited https://learn.microsoft.com/fabric/admin/about-tenant-settings. Add to the row note: 'If OneLake catalog and Govern are not available during regional rollout, use Settings (gear icon) > Admin portal > Tenant settings > Copilot and AI > Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance.' | Source: https://learn.microsoft.com/fabric/admin/service-admin-portal-copilot
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: The Power BI route is semantic model > Settings > Explore and AI access > Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports. | Found: Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports ... full semantic model settings page under the Explore and AI access section. | Fix: Expand the path to 'Workspaces > workspace > semantic model > Settings > Explore and AI access > Allow any person with only read permissions to use AI (for example, Copilot, Microsoft's MCP tools) on this model and its related reports'. Add https://learn.microsoft.com/power-bi/collaborate-share/service-create-the-new-workspaces and https://learn.microsoft.com/fabric/enterprise/powerbi/service-premium-scale-out-configure to sources for workspace navigation and selecting the model's Settings. Keep the existing setting docs link. | Source: https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models
 -->

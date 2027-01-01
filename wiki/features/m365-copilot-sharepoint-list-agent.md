@@ -76,15 +76,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 38
+  claims: 42
+  confirmed: 41
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -174,9 +176,9 @@ cost: Low. The only cost the sources show is admin and user time; a licence or m
 impact: Medium. People who build lists notice it: Copilot users get a prompt-driven way to start a Microsoft List.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The agent-blocking route is Microsoft 365 admin center > Agents > All agents > agent > Block. | Found: In the agent details pane that opens, immediately under the agent's name, select **Block** or **Unblock**. | Fix: The action page supports the printed route, but https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview explicitly specifies 'Agents > All Agents > Registry'. Cite that page; replace the front-matter and rendered-table path with 'Agents > All agents > Registry > agent > Block' and the Before rollout inventory check with 'Microsoft 365 admin center > Agents > All agents > Registry'. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist's list-permission checks are represented in the governance controls table. | Found: Before rollout: 'record which site each list lands on and who can open it.' After rollout: 'Review the lists the pilot group created for column quality and permissions.' The table's only control is 'Blocking or unblocking an agent for the whole organisation'. | Fix: Remove 'and who can open it' from the first Before rollout bullet and 'and permissions' from the first After rollout bullet. Those permission checks have no corresponding controls-table row; do not add a row.
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The existing blocking route is Microsoft 365 admin center > Agents > All agents > agent > Block. | Found: Select **Agents** > **All agents**. ... select an agent from the list of agents. ... immediately under the agent's name, select **Block** or **Unblock**. | Fix: The cited blocking steps support the printed route, but https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview specifies 'Agents > All Agents > Registry'. Cite that page; set controls[0].ui.path and the rendered route to 'Agents > All agents > Registry > agent > Block', and the Before rollout inventory route to 'Microsoft 365 admin center > Agents > All agents > Registry'. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist's list-permission checks are represented in the governance controls table. | Found: Before rollout: 'record which site each list lands on and who can open it.' After rollout: 'Review the lists the pilot group created for column quality and permissions.' The sole table control is 'Blocking or unblocking an agent for the whole organisation'. | Fix: Remove 'and who can open it' from the first Before rollout bullet and 'and permissions' from the first After rollout bullet. Those permission checks have no corresponding controls-table row; do not add a row.
 -->

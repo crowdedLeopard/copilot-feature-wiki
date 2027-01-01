@@ -124,15 +124,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 86
+  confirmed: 86
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -242,10 +244,10 @@ cost: Low. Learn lists Microsoft 365 Copilot and Dynamics 365 Sales licences as 
 impact: Medium. Sellers using Sales agent notice changed answers once skills are active; admins, makers and skill authors do the set-up.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; summary / default: The Sales agent Dataverse business-skills route requires administrator opt-in. | Found: By default, the Microsoft Copilot Studio client for Dataverse MCP is enabled for all environments. You must enable the additional clients in the Power Platform admin center before you can connect to the client. | Fix: Keep defaultState as admin-opt-in. Cite https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable in sources and add to the setup explanation: 'The MCP configuration page says clients other than the default Copilot Studio client must be enabled in the Power Platform admin center.' | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable
-- [supported, minor] Why it matters / default: Business Applications in Work IQ is on by default for new public production environments. | Found: Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants. | Fix: Retain the default-settings statement and its exceptions. Add: 'The feature-settings reference separately lists Turn on Dataverse intelligence (Work IQ) for agents and AI experiences as Off by default.' Cite https://learn.microsoft.com/power-platform/admin/settings-features#dataverse-intelligence-preview, whose table gives that default. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
-- [supported, minor] Scope / availability: Microsoft Learn has separate instructions for business skills when Sales agent is connected to Salesforce. | Found: This article explains how to enable business skills in msdyn_viva, give Salesforce users access, add the required Salesforce metadata to each skill, and verify the setup in Sales agent. | Fix: Cite https://learn.microsoft.com/microsoft-sales-copilot/business-skills-salesforce for the existing sentence about separate Salesforce instructions and add that URL to sources. | Source: https://learn.microsoft.com/microsoft-sales-copilot/business-skills-salesforce
+- [supported, minor] Why it matters / default: Business Applications in Work IQ is on by default for new public production environments. | Found: Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants. | Fix: Retain the default-settings statement and its exceptions. Add: 'The feature-settings reference separately lists Turn on Dataverse intelligence (Work IQ) for agents and AI experiences as Off by default.' Cite https://learn.microsoft.com/power-platform/admin/settings-features#dataverse-intelligence-preview in sources. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
+- [supported, minor] Scope / availability: Microsoft Learn provides separate instructions for business skills when Sales agent is connected to Salesforce. | Found: This article explains how to enable business skills in msdyn_viva, give Salesforce users access, add the required Salesforce metadata to each skill, and verify the setup in Sales agent. | Fix: Cite https://learn.microsoft.com/microsoft-sales-copilot/business-skills-salesforce for the existing sentence about separate Salesforce instructions and add that URL to sources. | Source: https://learn.microsoft.com/microsoft-sales-copilot/business-skills-salesforce
+- [supported, minor] front matter: defaultState; summary / default: The Sales agent Dataverse business-skills route requires administrator opt-in. | Found: By default, the Microsoft Copilot Studio client for Dataverse MCP is enabled for all environments. You must enable the additional clients in the Power Platform admin center before you can connect to the client. | Fix: Keep defaultState as admin-opt-in. Add https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable to sources and add to the setup explanation: 'The MCP configuration page says clients other than the default Copilot Studio client must be enabled in the Power Platform admin center.' | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable
 -->

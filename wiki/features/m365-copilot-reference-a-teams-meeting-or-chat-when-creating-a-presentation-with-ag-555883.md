@@ -101,15 +101,17 @@ changes:
     note: "Corrected after the independent check: the controls notes no longer call licence assignment the only availability control, and the title and summary say Copilot in PowerPoint rather than Agent Mode."
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-25"
+  date: "2027-01-01"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
