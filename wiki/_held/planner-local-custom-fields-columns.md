@@ -124,18 +124,20 @@ changes:
     note: "Corrected the Scope statement on roles: Microsoft Learn describes local custom fields as columns that plan owners add, and MC1492955 names no dedicated administrative role."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-24"
+  status: "held"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 73
+  confirmed: 72
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "1846075196f630bd6ab938136e151a7d"
 ---
 
@@ -231,8 +233,10 @@ cost: Medium. Users who need to create fields need a qualifying licence beyond M
 impact: Medium. Plan owners with a qualifying Planner licence will use the fields; users with only a Microsoft 365 licence will see and export the values but not edit them.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].note; Governance controls / role: The audit-search row presents the Audit Logs or View-Only Audit Logs role requirement without qualifying that its cmdlet requires assignment in Exchange. | Found: You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log. To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center. | Fix: Replace the row's permissions note with: "Portal searches require the Audit Logs or View-Only Audit Logs role in the Microsoft Purview portal. The cmdlet requires the Audit Logs or View-Only Audit Logs role in the Exchange admin center and runs in Exchange Online PowerShell. This searches records; it does not restrict custom fields." | Source: https://learn.microsoft.com/purview/audit-search
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; rationale: risk / applicability: The notice says eDiscovery covers custom field data. | Found: Existing compliance capabilities cover custom field data, including Unified Audit Log, eDiscovery, Microsoft Information Protection through inherited plan-level labels, and Data Lifecycle Management. | Fix: After the notice's compliance statement, add: "Microsoft Learn's general Planner compliance page separately says Purview eDiscovery and history support is limited to basic plans contained by groups; premium plans and non-group plans are not currently supported." Cite https://learn.microsoft.com/planner/planner-security-privacy-compliance, which states those limits. Retain the notice's attribution rather than silently choosing between the sources.
+- [supported, minor] Risk assessment: Data exposure; rationale: risk / record: The notice says eDiscovery covers custom field data. | Found: Existing compliance capabilities cover custom field data, including Unified Audit Log, eDiscovery, Microsoft Information Protection through inherited plan-level labels, and Data Lifecycle Management. | Fix: Retain the notice's attribution and add: "Microsoft Learn's general Planner compliance page separately says Purview eDiscovery and history are supported for basic plans contained by groups; premium plans and non-group plans aren't currently supported." Cite https://learn.microsoft.com/planner/planner-security-privacy-compliance.
 -->

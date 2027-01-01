@@ -83,15 +83,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 72
+  confirmed: 71
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -196,8 +198,8 @@ cost: Low. The only cost the sources show is maker time to configure and test; t
 impact: Medium. Makers who build canvas apps with the modern Data Grid decide whether to use it; users of those apps then see scrolling or numbered pages, and administrators are not asked to act.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every setting the rollout checklist tells makers to configure is represented in the controls table. | Found: Checklist: choose Pagination.Auto or Pagination.Number; set Searchable and DelegateSearch to true; use SearchText in Items. Table: Modern controls and themes, Data row limit, and the absent tenant/environment pagination switch. | Fix: Record the coverage gap: the At rollout steps for per-grid Pagination, Searchable, DelegateSearch and the Items search formula have no corresponding controls-table rows. Do not add rows as part of this correction.
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls / consistency: Every setting the rollout checklist tells makers to configure is represented in the controls table. | Found: Checklist: choose Pagination.Auto or Pagination.Number; set Searchable and DelegateSearch to true; use SearchText in Items. Table: Modern controls and themes, Data row limit, and the absent tenant/environment pagination switch. | Fix: Record the coverage gap: the Before rollout check of Items and the At rollout steps for per-grid Pagination, Searchable, DelegateSearch and the Items search formula have no corresponding controls-table rows. Do not add rows as part of this correction.
 -->

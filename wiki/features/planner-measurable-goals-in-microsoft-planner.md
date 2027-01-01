@@ -117,15 +117,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 57 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 69 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 69
+  confirmed: 68
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -224,12 +226,12 @@ cost: Low. Goals already needs Planner Plan 1, Planner and Project Plan 3 or Mic
 impact: Low. Only people licensed for Goals who track goals in their plans notice the new fields; Microsoft 365 suite licences do not include Goals.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] summary / behaviour: Initial, target, current and aspirational values are all shown in the Goals grid. | Found: Searched: "Planner" "Goals grid" "initial" "aspirational"; site:learn.microsoft.com/planner "measurable" "goals". Read roadmap, Planner feature details and service description. Only current values are stated to appear in the grid. | Fix: Replace the first summary sentence with: 'Planner Goals gain initial, target, current and aspirational values, with current values in the Goals grid and the new fields in Excel exports.'
+- [unsupported, major] summary / behaviour: Initial, target, current and aspirational values are all shown in the Goals grid. | Found: Searched: Microsoft Planner Goals grid initial aspirational current values measurable goals; site:learn.microsoft.com/planner "measurable" "goals". Read roadmap, Planner feature details, service description and plannerGoal. Only current values are stated to appear in the grid. | Fix: Replace the first summary sentence with: 'Planner Goals gain initial, target, current and aspirational values, with current values in the Goals grid and the new fields in Excel exports.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Meter / cost: The Planner service description says some Planner APIs in Microsoft Graph are metered without naming the goals API. | Found: Some Planner APIs in Microsoft Graph are metered. | Fix: Add after this sentence: 'However, the current Microsoft Graph metered-API list lists only SharePoint and OneDrive assignSensitivityLabel.' Cite and add https://learn.microsoft.com/graph/metered-api-list to sources; that page says its table lists the metered APIs and services and contains no Planner entry. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Exporting to Excel produces a workbook that can be shared outside Planner. | Found: Export to Excel downloads plan data, including tasks and their attributes, into an Excel workbook for offline analysis, reporting, or sharing outside Planner. | Fix: Add https://learn.microsoft.com/planner/microsoft-planner-feature-details to sources and cite it for the statement about exported workbooks being shared outside Planner. | Source: https://learn.microsoft.com/planner/microsoft-planner-feature-details
-- [supported, minor] controls[2].api / command: Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False disables a product's self-service trials and purchases. | Found: Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False | Fix: Add to the row note: 'The MSCommerce reference instead documents Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Value "Disabled" for the same setting.' The differing reference is https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell, already in sources. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups
+- [supported, minor] controls[2].api; Governance controls / command: Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False disables a product's self-service trials and purchases. | Found: Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False When you disable self-service purchase for a product, users can't sign up for trials or purchase licenses independently for that product. | Fix: Add to controls[2].note and its rendered note: 'The MSCommerce reference instead documents Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Value "Disabled" for the same setting.' The differing reference is https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell, already in sources. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Export to Excel produces a workbook that can be shared outside Planner. | Found: Export to Excel downloads plan data, including tasks and their attributes, into an Excel workbook for offline analysis, reporting, or sharing outside Planner. | Fix: Add https://learn.microsoft.com/planner/microsoft-planner-feature-details to sources and cite it for the statement about exported workbooks being shared outside Planner. | Source: https://learn.microsoft.com/planner/microsoft-planner-feature-details
+- [supported, minor] Cost and licensing: Meter / cost: The Planner service description says some Planner APIs in Microsoft Graph are metered without naming the goals API. | Found: Some Planner APIs in Microsoft Graph are metered. For more information, see Microsoft Graph overview. | Fix: Add after this sentence: 'However, the current Microsoft Graph metered-API list lists only SharePoint and OneDrive assignSensitivityLabel.' Cite and add https://learn.microsoft.com/graph/metered-api-list to sources; its metered-API table contains no Planner entry. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description
 -->

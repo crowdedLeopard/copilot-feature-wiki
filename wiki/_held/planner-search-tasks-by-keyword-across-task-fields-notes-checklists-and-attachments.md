@@ -69,18 +69,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-24"
+  status: "held"
+  date: "2027-01-01"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
+  claims: 63
   confirmed: 62
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "ecdc25830647fa9d79c6b4b26188b987"
 ---
 
@@ -171,4 +173,10 @@ Microsoft Learn documents no setting that turns the wider keyword search on or o
 risk: Low. The roadmap describes a wider keyword filter inside Planner's existing views; no Microsoft source describes new data access, sharing or actions.
 cost: Low. Planner is included with the Microsoft 365 and Office 365 plans Microsoft lists; the only cost the sources show is time to tell users about the change. Nothing specific to this feature is published.
 impact: Medium. Planner users who filter by keyword will see more tasks match, with highlighted matches, in plans, My Day and My Tasks.
+-->
+
+<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure, first bullet / applicability: Whether matches respect plan membership in the same way as the current filter is not documented. | Found: Within Planner, each Plan is inside a container, and access to the plan is defined by the container. For example, if the Plan is inside a Modern Group, then the members of the Group can see the contents of the Plan. | Fix: Replace 'Whether matches respect plan membership in the same way as the current filter is not documented, so treat that as something to confirm in a test plan.' with 'Microsoft documents that access to each Planner plan is defined by its container; for group-backed plans, group members can see the plan contents.' Cite https://learn.microsoft.com/planner/planner-security-privacy-compliance. The rollout test can remain as verification advice. | Source: https://learn.microsoft.com/planner/planner-security-privacy-compliance
 -->

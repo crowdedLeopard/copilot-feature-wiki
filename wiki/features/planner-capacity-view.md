@@ -31,6 +31,12 @@ sources:
   - title: "Microsoft Planner service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description"
     kind: "learn"
+  - title: "Microsoft Planner feature details"
+    url: "https://learn.microsoft.com/planner/microsoft-planner-feature-details"
+    kind: "learn"
+  - title: "Security, privacy, and compliance in Microsoft Planner"
+    url: "https://learn.microsoft.com/planner/planner-security-privacy-compliance"
+    kind: "learn"
   - title: "Microsoft Planner for admins"
     url: "https://learn.microsoft.com/planner/planner-for-admins"
     kind: "learn"
@@ -72,7 +78,7 @@ controls:
     note: "Microsoft's notice MC1474110 says there is no admin control to disable it."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-24"
+updated: "2027-01-01"
 roadmapModified: "2026-11-24T00:13:11"
 changes:
   - date: "2026-11-22"
@@ -99,19 +105,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
   - date: "2027-01-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2027-01-01"
+    note: "Corrected after verification: replaced the claim that Learn had no Capacity view page with the feature details page, and stated that plan access follows the plan's container, removing that open question."
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2027-01-01"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 63
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "439d55a0ca3526cf4c6ea0dc46cb780a"
+  claims: 64
+  confirmed: 64
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "02b071e1c1d221fcdf57d6f2f7ed67ea"
 ---
 
 ## What's changing
@@ -120,7 +130,7 @@ Planner has added Capacity view, a new view on existing plans that shows a timel
 
 Microsoft's notice MC1474110 adds detail. The view is a live staffing matrix built from existing Planner task data, and no new data is created. It appears alongside Board, Grid and Schedule, in Planner in Teams and Planner in Outlook (web and desktop). It is not included on mobile. Accuracy depends on tasks having assignees and start and finish dates; the notice says tasks missing either are not represented reliably.
 
-Microsoft Learn has no page about Capacity view itself at the time of writing (November 2026). Its Planner service description lists the view and says it is currently available only in unified plans, so what follows about behaviour rests on the roadmap item and the notice.
+The Planner service description lists Capacity view as currently available only in unified plans. Microsoft also describes the view in [Microsoft Planner feature details](https://learn.microsoft.com/planner/microsoft-planner-feature-details).
 
 The roadmap record gives status Launched and a target of October CY2026, for General Availability and Targeted Release. The notice, last updated 15 October 2026, gives Targeted Release beginning in late October 2026 and completing in late October 2026, and General availability (Worldwide) beginning in late October 2026 and completing by early November 2026. The notice's own text also tells admins to warn users about the view appearing in "early October 2026", which no longer matches its updated timeline. The notice shows a Microsoft end date of 14 December 2026.
 
@@ -133,7 +143,7 @@ The view is licence-gated. Per the service description, Planner and Project Plan
 ## Risk assessment
 
 **Data exposure**
-- Microsoft's notice says the view is populated entirely from existing Planner task data and creates no new data. It does make assignments across a team visible in one place to users who have the view; Microsoft Learn does not describe who within a plan sees which rows, so confirm that before telling plan owners it is safe to rely on.
+- Microsoft's notice says the view is populated entirely from existing Planner task data and creates no new data. It does make assignments across a team visible in one place to users who have the view. Microsoft documents that access to a Planner plan is defined by its container; for a plan in a Modern Group, group members can see the plan's contents ([Security, privacy, and compliance in Microsoft Planner](https://learn.microsoft.com/planner/planner-security-privacy-compliance)).
 
 **Security & identity**
 - No change to sign-in or permissions is described in the notice or on Learn. The notice ties the view to the Plan 3 licence.
@@ -177,7 +187,7 @@ For users not already entitled through Planner and Project Plan 3 or an existing
 ### After rollout
 - Review a few active plans to see whether open or overloaded capacity shown in the view matches what team leads expect.
 - Decide whether the Plan 3 licence is worth extending to more team leads, using the cost section above.
-- Watch Message center and the Planner service description for a Learn page on Capacity view, and for any admin control.
+- Watch Message center and the Planner service description for any admin control.
 
 ## Governance controls
 
@@ -198,7 +208,6 @@ The Teams admin center page covers the Planner app in Teams, and says settings c
 
 ## Open questions
 
-- Which users inside a plan can see which people's rows in Capacity view, and does it follow plan membership? Watch the Planner service description and Message center.
 - Will Microsoft add an admin control for Capacity view? The notice says there is none; watch Message center and Planner for admins.
 - Does blocking the Planner app in the Teams admin center also affect Planner in Outlook? The Teams page does not say.
 - Did General Availability complete on the notice's timeline? The notice gives early November 2026 for completion, and the roadmap record now shows Launched.
@@ -207,14 +216,4 @@ The Teams admin center page covers the Planner app in Teams, and says settings c
 risk: Low. Microsoft's notice says the view is built entirely from existing Planner task data and creates no new data, so it stays inside existing data boundaries.
 cost: Medium. Microsoft's service description lists Capacity view as available with Planner and Project Plan 3 and not with Planner Plan 1, Microsoft 365 or Microsoft 365 Copilot, so seeing it can mean buying Plan 3 for a subset of users.
 impact: Medium. Microsoft's notice says it appears by default for users with a Planner Plan 3 licence, so team leads and plan owners notice it; users without that licence do not see it.
--->
-
-<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: documentation-gap paragraph / absence: Microsoft Learn had no page about Capacity view itself at the time of writing in November 2026. | Found: Searched: Planner Capacity view documentation permissions rows edit tasks admin disable UI PowerShell licensing price. Read Planner feature details, updated December 11, 2026, and Capacity View help; these current pages do not establish the claimed November absence. | Fix: Replace the paragraph with: "The Planner service description lists Capacity view as currently available only in unified plans. Microsoft also describes the view in Microsoft Planner feature details and Use Capacity View in Microsoft Planner." Cite https://learn.microsoft.com/planner/microsoft-planner-feature-details and https://support.microsoft.com/planner/use-capacity-view-microsoft-planner.
-- [contradicted, blocker] Risk assessment: Data exposure; Open questions: plan membership / absence: Microsoft Learn does not describe who within a plan can see its Capacity view rows or whether visibility follows plan membership. | Found: Within Planner, each Plan is inside a container, and access to the plan is defined by the container. For example, if the Plan is inside a Modern Group, then the members of the Group can see the contents of the Plan. | Fix: Replace the documentation-gap sentence with: "Microsoft documents that access to a Planner plan is defined by its container; for a plan in a Modern Group, group members can see the plan's contents." Cite https://learn.microsoft.com/planner/planner-security-privacy-compliance. Remove the open question asking whether visibility follows plan membership. | Source: https://learn.microsoft.com/planner/planner-security-privacy-compliance
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters; Risk assessment: Change & support / record: The notice says tasks missing assignees or start and finish dates will not be represented reliably in the timeline. | Found: Tasks missing either will not be represented reliably in the timeline. | Fix: Keep the notice attribution and add: "Microsoft's Capacity View help says tasks without start or finish dates stay in the unscheduled work pane until scheduled." Cite https://support.microsoft.com/planner/use-capacity-view-microsoft-planner.
-- [supported, minor] Risk assessment: Autonomy & actions / absence: MC1474110 does not specify whether users can edit tasks from Capacity view. | Found: Searched: Planner Capacity view documentation permissions rows edit tasks admin disable UI PowerShell licensing price. Read MC1474110 and Capacity View help; the notice omits editing, while the help documents scheduling work and moving it between weeks. | Fix: Replace the bullet with: "The notice describes a timeline built from existing Planner task data. Microsoft's Capacity View help documents scheduling unscheduled tasks and moving tasks between weeks without leaving the view." Cite https://support.microsoft.com/planner/use-capacity-view-microsoft-planner.
 -->

@@ -101,10 +101,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -191,10 +193,10 @@ cost: Low. The known cost is review and training effort; any licensing or charge
 impact: Medium. Affects users of model-driven apps with form fill assistance enabled.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] controls[0].ui; Governance controls table / admin-path: The environment form fill assistance control is in Power Platform admin center under Copilot > Settings > Power Apps > Data entry. | Found: The primary admin control for form fill assistance is moving to the Power Platform admin center under Copilot > Settings > Power Apps > Data entry. Learn more in Copilot hub. This change is gradually rolling out. | Fix: Add controls[0].note and the matching rendered table note: 'The move to this control is gradually rolling out.' | Source: https://learn.microsoft.com/power-apps/user/form-filling-assistance#admin-control
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The app toolbar control is reached through Solutions > solution > Apps > app > Edit > Settings > Features > Form fill assist toolbar in Power Apps. | Found: When you select Settings from the command bar, select Features to enable or disable model-driven app features for the app. ... Form fill assist toolbar. | Fix: Set controls[1].ui.path and the matching rendered path to 'environment > Solutions > solution > Apps > app > Edit > Settings > Features > Form fill assist toolbar'. The already-cited https://learn.microsoft.com/power-apps/maker/model-driven-apps/create-edit-app documents environment selection and the route into the designer. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/app-properties
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The app toolbar setting is reached in Power Apps through Solutions > solution > Apps > app > Edit > Settings > Features > Form fill assist toolbar. | Found: When you select Settings from the command bar, select Features to enable or disable model-driven app features for the app. ... Form fill assist toolbar. | Fix: Set controls[1].ui.path and the matching rendered path to 'environment > Solutions > solution > Apps > app > Edit > Settings > Features > Form fill assist toolbar'. The already-cited https://learn.microsoft.com/power-apps/maker/model-driven-apps/create-edit-app documents environment selection, Solutions, solution, Apps, app and Edit. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/app-properties
 - [contradicted, minor] Governance guidance: At rollout / consistency: The pilot checklist's table-level enablement instruction is represented in the controls table. | Found: Enable for a pilot app and tables first. | Controls: Form fill assistance (data entry agent) per environment; Form fill assist toolbar for an app; Switch specific to Microsoft 365 files as a source. | Fix: Replace 'Enable for a pilot app and tables first.' with 'Enable for a pilot app first.' Do not add a control row.
 -->

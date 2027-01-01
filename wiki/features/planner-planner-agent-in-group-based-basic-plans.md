@@ -100,15 +100,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -216,8 +218,8 @@ cost: Low. Microsoft Learn names a Microsoft Copilot licence as the requirement 
 impact: Medium. Users with a Microsoft 365 Copilot licence who work in group-based basic plans gain Planner Agent; users without that licence do not.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout / admin-path: Microsoft 365 admin center > Users > Active users is the location to identify which users hold the Copilot licence. | Found: go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section | Fix: Replace the abbreviated path in the first Before rollout bullet with 'Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses', matching controls[2].ui and https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [supported, minor] Governance guidance: Before rollout / admin-path: Microsoft 365 admin center > Users > Active users is the location to identify which users hold the Copilot licence. | Found: Select the row of the user that you want to assign a license to. 3. In the right pane, select **Licenses and Apps**. 4. Expand the **Licenses** section | Fix: Replace the abbreviated path in the first Before rollout bullet with 'Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses', matching controls[2].ui and https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->

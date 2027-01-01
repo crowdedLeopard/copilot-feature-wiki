@@ -182,15 +182,17 @@ changes:
     note: "Correction: the Copilot Studio row's path now reads Build > Plugins > Work IQ, as the Copilot Studio Work IQ article gives it, instead of Build > Tools."
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
 version: 9
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 110
-  confirmed: 110
+  claims: 113
+  confirmed: 113
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -313,9 +315,10 @@ cost: Variable. Learn says charges follow the experience used: Copilot Credits f
 impact: Medium. Users of model-driven apps in environments where Work IQ is on notice it first. Learn says it is on by default only in new public production environments, and has deferred switching on existing ones.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Risk assessment: Security & identity / applicability: The MCP block applies to the whole server. | Found: This control applies to the entire Work IQ MCP server, separate from Copilot audience settings or App Access. | Fix: After 'Applies to the whole server', add: 'The Agent 365 management article limits blocking to governed Agent 365 and Microsoft 365 admin center pathways; it does not automatically disable the underlying API or service endpoint outside that path.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers, which states that qualification. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
-- [supported, minor] controls[5].note; Scope: Copilot Studio / default: The Work IQ key features section says Business Apps is not selected by default. | Found: **Business Apps** isn't selected by default. | Fix: Add after the Business Apps default sentence: 'The same article also says all available workloads are selected by default in its introduction and workload-selection section; check the agent's Sources selection rather than assuming either default.' The cited Agent 365 server-options article separately confirms the Business Apps exception. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
+- [supported, minor] controls[2].note; Risk assessment: Security & identity; Governance controls / applicability: The Work IQ MCP block applies to the whole server, separately from Copilot audience and App Access settings. | Found: This control applies to the entire Work IQ MCP server, separate from Copilot audience settings or App Access. | Fix: After 'Applies to the whole server', add: 'The Agent 365 management article limits this block to governed Agent 365 and Microsoft 365 admin center pathways; it does not automatically disable the underlying API or service endpoint outside that path.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
+- [supported, minor] controls[3].ui; Governance controls / admin-path: App Access setup is at Power Platform admin center > Security > Identity & access > App Access Control > environment > Enable > Save. | Found: Select **Security** > **Identity & access**. Select **App Access Control**. Select the environment in which you want to enable app access. Select **Enable**, and then select **Save**. | Fix: Extend the UI path after Save with 'environment > application' to include the application-selection step already described in the note: 'Security > Identity & access > App Access Control > environment > Enable > Save > environment > application'. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
+- [supported, minor] controls[5].note; Scope: Copilot Studio; Governance controls / default: The Work IQ key-features section says Business Apps is not selected by default. | Found: **Business Apps** isn't selected by default. | Fix: Add: 'The same article's introduction and workload-selection section say all available workloads are selected by default; check the agent's Sources selection rather than assuming either default.' The already-cited https://learn.microsoft.com/microsoft-agent-365/tooling-servers-overview separately confirms the Business Apps exception. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq
 -->

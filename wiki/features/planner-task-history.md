@@ -138,15 +138,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-24"
+  status: "verified-with-gaps"
+  date: "2027-01-01"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -246,4 +248,10 @@ The self-service setting is per product and covers both trials and purchases; [M
 risk: Low. Task History records and shows changes to tasks inside plans users already work in and takes no actions. The roadmap describes viewing task changes, and the beta Graph history resources expose earlier task values and actor identities.
 cost: Medium. The Planner service description includes task history with Planner and Project Plan 3 and Microsoft 365 Copilot, not with the Planner included in Microsoft 365 suites or Planner Plan 1, so extending it to users on those means buying one of those licences.
 impact: Medium. Task history is included with Planner and Project Plan 3 and Microsoft 365 Copilot. Existing Planner and Project Plan 5 subscriptions include all Plan 3 capabilities; Microsoft 365 suites alone and Planner Plan 1 do not include task history. Mixed-licence plans will notice.
+-->
+
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].api; Governance controls table / command: Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False disables a product's self-service trials and purchases. | Found: Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False When you disable self-service purchase for a product, users can't sign up for trials or purchase licenses independently for that product. | Fix: The MSCommerce reference instead uses -Value "Disabled". Replace controls[2].api.call and its rendered copy with 'Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Value "Disabled"'; set its docs link to https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell and cite that page. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups
 -->

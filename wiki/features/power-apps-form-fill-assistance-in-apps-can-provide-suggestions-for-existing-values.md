@@ -97,15 +97,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2027-01-01"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-24"
+  date: "2027-01-01"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -216,8 +218,8 @@ cost: Medium. Learn says users of a Power Apps model-driven app need a Power App
 impact: Medium. People who use model-driven apps where form fill assistance is switched on would see suggestions on fields they have already filled; Learn gives the default for Power Apps users as off.
 -->
 
-<!-- verifier-findings (2026-12-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-01, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance: Before rollout; Governance controls; Open questions / admin-path: The environment control is under Power Platform admin center > Copilot > Settings > Power Apps > Data entry. | Found: The primary admin control for form fill assistance is moving to the Power Platform admin center under Copilot > Settings > Power Apps > Data entry. | Fix: Extend controls[0].ui.path and its repeated full paths to 'Copilot > Settings > Power Apps > Data entry > environment > Edit setting'. The already cited https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings documents selecting the environment or group and then Edit setting after selecting a setting. | Source: https://learn.microsoft.com/power-apps/user/form-filling-assistance
+- [supported, minor] controls[0].ui; Governance guidance: Before rollout; Governance controls; Open questions / admin-path: The environment control is under Power Platform admin center > Copilot > Settings > Power Apps > Data entry. | Found: When you select a setting, a panel opens where you can select your environment or group, select Edit setting, and configure the control. | Fix: Extend controls[0].ui.path and its repeated full paths to 'Copilot > Settings > Power Apps > Data entry > environment > Edit setting'. The cited https://learn.microsoft.com/power-apps/user/form-filling-assistance gives the route through Data entry; the already cited https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings gives the remaining steps. | Source: https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings
 -->
