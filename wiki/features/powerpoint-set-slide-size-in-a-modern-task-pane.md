@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "PowerPoint downloaded from the Mac App Store requires a Microsoft 365 or Office 365 subscription to activate; some plans, such as Office 365 E1 and Microsoft 365 Business Basic, do not include the downloadable apps. Other Office for Mac installations can also use volume licensing. Entitlement to this new pane in Office LTSC for Mac is not yet published."
+  notes: "PowerPoint downloaded from the Mac App Store requires a Microsoft 365 or Office 365 subscription to activate; some plans, such as Office 365 E1 and Microsoft 365 Business Basic, do not include the downloadable apps. Other Office for Mac installations can also use volume licensing. Microsoft states that Office LTSC for Mac 2024 and Office LTSC for Mac 2021 do not receive new features."
 audiences: ["m365-admin","change-adoption"]
 tags: ["powerpoint","macos","microsoft-365-apps","microsoft-autoupdate"]
 sources:
@@ -45,6 +45,9 @@ sources:
     kind: "learn"
   - title: "Overview of activation for Office for Mac"
     url: "https://learn.microsoft.com/microsoft-365-apps/mac/overview-of-activation-for-office-for-mac"
+    kind: "learn"
+  - title: "Overview of Office for Mac (for admins and IT Pros)"
+    url: "https://learn.microsoft.com/microsoft-365-apps/mac/overview"
     kind: "learn"
   - title: "Release notes for Office for Mac"
     url: "https://learn.microsoft.com/officeupdates/release-notes-office-for-mac"
@@ -76,7 +79,7 @@ controls:
     note: "No admin centre setting, Cloud Policy setting or Mac preference for this feature is documented at the time of writing (December 2026)."
 confidence: "low"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2027-01-02"
 roadmapModified: "2026-10-19T23:15:15"
 changes:
   - date: "2026-12-05"
@@ -93,19 +96,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
   - date: "2027-01-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2027-01-02"
+    note: "Corrected the Office LTSC for Mac statement: Microsoft states that Office LTSC for Mac 2024 and 2021 do not receive new features; removed the open question on LTSC eligibility."
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2027-01-02"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "411b7f1453b983844e95d807b23332e3"
+  contradicted: 0
+  attempts: 0
+  hash: "664d2e2379957d337053c04c7917c784"
 ---
 
 ## What's changing
@@ -139,7 +146,7 @@ Microsoft has not stated whether the task pane appears for everyone on arrival. 
 
 ## Cost and licensing
 
-- **Licence:** the Deploy Office for Mac from the Mac App Store page states that Word, Excel, PowerPoint and Outlook downloaded from the Mac App Store require a Microsoft 365 (or Office 365) subscription to activate, and that some subscriptions, such as Office 365 E1 and Microsoft 365 Business Basic, don't include the downloadable Office apps. Other Office for Mac installations can also use volume licensing: the Overview of activation for Office for Mac page says that how Office for Mac is activated depends on whether the organisation has a Microsoft 365 plan or a volume licence agreement. Entitlement to this new pane in Office LTSC for Mac is not yet published.
+- **Licence:** the Deploy Office for Mac from the Mac App Store page states that Word, Excel, PowerPoint and Outlook downloaded from the Mac App Store require a Microsoft 365 (or Office 365) subscription to activate, and that some subscriptions, such as Office 365 E1 and Microsoft 365 Business Basic, don't include the downloadable Office apps. Other Office for Mac installations can also use volume licensing: the Overview of activation for Office for Mac page says that how Office for Mac is activated depends on whether the organisation has a Microsoft 365 plan or a volume licence agreement. Microsoft states that Office LTSC for Mac 2024 and Office LTSC for Mac 2021 do not receive new features ([Overview of Office for Mac](https://learn.microsoft.com/microsoft-365-apps/mac/overview)).
 - **Meter:** none is documented for this feature.
 - **Specific to this feature:** Microsoft publishes no separate licence, add-on or price for the slide size task pane at the time of writing (December 2026).
 - **Indirect costs:** updating help desk scripts and Mac training material, and any time spent checking resized branded templates.
@@ -187,17 +194,10 @@ No setting in Microsoft Learn turns the slide size task pane on or off at the ti
 - Does the task pane replace the existing way to change slide size on Mac, or sit beside it? Watch the PowerPoint for Mac release notes.
 - When a user picks a social media preset or custom size, are existing slides rescaled automatically or does PowerPoint ask first?
 - Will Microsoft add a preference or Cloud Policy setting to keep the previous slide size experience? Watch the Office for Mac preference pages.
-- Does the feature reach Office LTSC for Mac 2024, or only Microsoft 365 subscriptions?
 - With both target months passed, which Office for Mac version will carry the general release? Watch the roadmap item and Message center.
 
 <!-- rationale
 risk: Low. The roadmap item describes a new way to change an existing presentation setting in PowerPoint for Mac, and describes no new data access, sharing or automated action.
 cost: Low. Microsoft publishes no separate licence or meter for the task pane. PowerPoint downloaded from the Mac App Store requires a Microsoft 365 or Office 365 subscription to activate; other Office for Mac installations can also use volume licensing. The cost is help desk and guidance time.
 impact: Low. The change concerns slide sizing for PowerPoint for Mac users; the roadmap lists Mac as its only platform. Microsoft has not stated when the pane appears.
--->
-
-<!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] licensing.notes; Cost and licensing; Open questions / licensing: Whether the new pane reaches Office LTSC for Mac 2024 is not yet published and remains an open eligibility question. | Found: Keep in mind that Office LTSC for Mac 2024 and Office LTSC for Mac 2021 don't receive new features. If you want to get new Office features on an ongoing basis, you should consider upgrading to a Microsoft 365 plan that includes Office. | Fix: Replace the LTSC entitlement sentence in licensing.notes and Cost and licensing with 'Microsoft states that Office LTSC for Mac 2024 and Office LTSC for Mac 2021 do not receive new features.' Cite https://learn.microsoft.com/microsoft-365-apps/mac/overview. Remove the Open questions bullet asking whether this new feature reaches Office LTSC for Mac 2024. | Source: https://learn.microsoft.com/microsoft-365-apps/mac/overview
 -->

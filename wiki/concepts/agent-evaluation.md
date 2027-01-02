@@ -134,14 +134,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -221,8 +223,8 @@ These capacity and consumption controls apply across Copilot Studio, not to eval
 - Which of the two Microsoft pages is right about blocking the **Microsoft Copilot Studio** connector with a data policy?
 - Will Microsoft add an environment or tenant setting that turns agent evaluation off?
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api / command: PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01 writes an environment's credit allocation and tenant-capacity enforcement configuration. | Found: $apiBaseUrl = "https://api.powerplatform.com"; $apiVersion = "2024-10-01"; Invoke-RestMethod -Method Put -Uri "$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion" | Fix: Replace the first sentence of controls[1].note with: "The request body sets allocatedEntitlements[].enforcementRules[].ruleType to TenantPool and its enabled property to true or false to allow or prevent tenant-capacity draw." Keep the existing pay-as-you-go qualification. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
+- [supported, minor] controls[1].api; controls[1].note / command: PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01 writes an environment allocation and its TenantPool enforcement rule. | Found: $apiBaseUrl = "https://api.powerplatform.com"; $apiVersion = "2024-10-01"; @{ ruleType = "TenantPool"; enabled = $false }; Invoke-RestMethod -Method Put -Uri "$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion" | Fix: Replace the first sentence of controls[1].note and its rendered counterpart with: "The request body sets allocatedEntitlements[].enforcementRules[].ruleType to TenantPool and its enabled property to true or false to allow or prevent tenant-capacity draw." Retain the pay-as-you-go qualification. The cited tutorial documents these properties. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
 -->

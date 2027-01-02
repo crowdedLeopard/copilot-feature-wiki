@@ -128,14 +128,16 @@ changes:
     note: "Corrected the definition: a per-user licence is a named person's right to use the included services, not the only licensing model. Removed a checklist item with no matching control row."
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -220,9 +222,10 @@ Self-service purchases require a payment method at sign-up and automatically ren
 - Which current licensing prerequisite applies to group-based licensing? The Microsoft 365 admin-center group-licensing article gives none, while Microsoft's [education deployment guidance](https://learn.microsoft.com/microsoft-365/education/deploy/license-users) lists a paid or trial Microsoft Entra Basic subscription or Office 365 Enterprise E3 or Office 365 A3 and above.
 - When Microsoft adds a feature to an existing product, does it arrive with its own service plan that can be turned off, or inside an existing plan? Microsoft documents no general rule.
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: Group-based licence assignment is at Microsoft 365 admin center > Billing > Licenses > Assign licenses. | Found: Go to the Billing > Licenses page. On the Licenses page, select Assign licenses. Select the subscription that the assigned licenses should come from. | Fix: The path stops at the correct assignment panel. Extend controls[1].ui.path and the matching rendered row to 'Billing > Licenses > Assign licenses > group > subscription > Assign licenses', following https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses
-- [supported, minor] Open questions, first bullet / licensing: Microsoft's cited education deployment guidance lists paid or trial Microsoft Entra Basic or Office 365 Enterprise E3/Office 365 A3 and above as group-licensing prerequisites. | Found: To use group-based licensing, you must have one of the following licenses: 1.1. Paid or trial subscription for Microsoft Entra Basic 1.2. Paid or trial edition of Office 365 Enterprise E3 or Office 365 A3 and above | Fix: The Learn search excerpt supports the claim, but opening the URL redirects to Step 7 - License users, which omits the prerequisites. Replace the first Open questions bullet with 'Which current licensing prerequisite applies to group-based licensing? The Microsoft 365 admin-center group-licensing article gives none; indexed education guidance lists paid or trial Microsoft Entra Basic or Office 365 Enterprise E3/Office 365 A3 and above, but its current replacement lists no licensing prerequisite.' Keep the existing education link. | Source: https://learn.microsoft.com/microsoft-365/education/deploy/license-users
+- [supported, minor] What it is, first paragraph / licensing: Microsoft states that users cannot use any Microsoft 365 services until their account has been assigned a licence from a licensing plan. | Found: Users can't use any Microsoft 365 services until their account has been assigned a license from a licensing plan. | Fix: Replace that sentence with 'For a service that requires a per-user licence, the required licence must be assigned to the user's account.' The already-cited https://learn.microsoft.com/microsoft-365/commerce/plan-subscription-model-reference qualifies the older PowerShell wording: 'Device-based, capacity, and usage-based services follow their own licensing and access rules; they don't all require a separate user-license assignment.' | Source: https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell
+- [supported, minor] controls[1].ui / admin-path: Group licence assignment is at Microsoft 365 admin center > Billing > Licenses > Assign licenses. | Found: Go to the Billing > Licenses page. 3. On the Licenses page, select Assign licenses. 4. In the side panel, search for the group that you want to assign licenses to, then select the name from the dropdown list. | Fix: Extend controls[1].ui.path and the matching rendered row to 'Billing > Licenses > Assign licenses > group > subscription > Assign licenses', following https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses. The existing path reaches the correct panel but stops before choosing the group and subscription. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses
+- [supported, minor] Open questions, first bullet / licensing: Microsoft's cited education deployment guidance lists paid or trial Microsoft Entra Basic or Office 365 Enterprise E3 or Office 365 A3 and above as group-licensing prerequisites. | Found: To use group-based licensing, you must have one of the following licenses: 1.1. Paid or trial subscription for Microsoft Entra Basic 1.2. Paid or trial edition of Office 365 Enterprise E3 or Office 365 A3 and above | Fix: Replace the first Open questions bullet with 'Which current licensing prerequisite applies to group-based licensing? The Microsoft 365 admin-center group-licensing article gives none; indexed education guidance lists paid or trial Microsoft Entra Basic or Office 365 Enterprise E3 or Office 365 A3 and above, but its current replacement lists no licensing prerequisite.' Keep the existing education link. The quoted passage was returned by Learn search; fetching the URL opened Step 7 - License users, which omits it. | Source: https://learn.microsoft.com/microsoft-365/education/deploy/license-users
 -->

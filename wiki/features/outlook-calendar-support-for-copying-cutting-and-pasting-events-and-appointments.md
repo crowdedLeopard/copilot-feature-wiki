@@ -47,7 +47,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy"
     kind: "learn"
 videos: []
-related: ["outlook-duplicate-events-in-outlook-mobile-apps","outlook-new-scheduling-and-event-creation-experience"]
+related: ["outlook-duplicate-events-in-outlook-mobile-apps"]
 controls:
   - governs: "Per-feature switch for copying, cutting and pasting calendar items"
     scope: "tenant"
@@ -85,19 +85,23 @@ changes:
     note: "Corrected: replaced the statement that Microsoft Learn does not describe this feature; the Outlook Targeted Release notes describe copying, cutting and pasting calendar events to different times."
   - date: "2027-01-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 41 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2027-01-02"
+    note: "Corrected: reworded the cost and impact rationales and one Why it matters sentence to remove unsupported claims that help desk awareness is the only cost and that the feature acts only on selected events."
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2027-01-02"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 38
-  unconfirmed: 3
+  claims: 40
+  confirmed: 40
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "77ed96994a7269304dbe9b3e4d3ab318"
+  attempts: 0
+  hash: "f566e2af0ee20519a9a15d4783a50a75"
 ---
 
 ## What's changing
@@ -110,7 +114,7 @@ The roadmap item's status is Launched, with a target date of October CY2025 and 
 
 ## Why it matters
 
-This is a convenience feature for users who move from classic Outlook or other calendar apps and expect the clipboard shortcuts to work on events. It only acts when a user selects an event and presses a shortcut, so nobody needs to do anything for it to be available.
+This is a convenience feature for users who move from classic Outlook or other calendar apps and expect the clipboard shortcuts to work on events. The roadmap describes user-triggered keyboard shortcuts, so nobody needs to do anything for it to be available.
 
 The practical concern is support. A cut meeting that a user meant to copy, or a pasted copy of a meeting that attendees did not expect, will show up as a help desk call. Microsoft has not described how a cut or pasted meeting treats attendees, so a help desk can't yet give a definitive answer.
 
@@ -130,7 +134,7 @@ The practical concern is support. A cut meeting that a user meant to copy, or a 
 
 ## Cost and licensing
 
-Microsoft's page [Enable or disable user access to Outlook for Windows in Exchange Online](https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook) states that to use any version of Outlook with a work or school mailbox, you need the correct Microsoft 365 or Office 365 licence. This feature is part of the Outlook calendar, so it comes under that licence. Microsoft publishes no separate licence, meter or charge for it. The only indirect cost is briefing help desk staff.
+Microsoft's page [Enable or disable user access to Outlook for Windows in Exchange Online](https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook) states that to use any version of Outlook with a work or school mailbox, you need the correct Microsoft 365 or Office 365 licence. This feature is part of the Outlook calendar, so it comes under that licence. Microsoft publishes no separate licence, meter or charge for it. Plan for the indirect cost of briefing help desk staff.
 
 ## Scope
 
@@ -175,15 +179,12 @@ Microsoft Learn documents no setting that switches copy, cut or paste of calenda
 
 <!-- rationale
 risk: Low. The roadmap describes user-triggered keyboard shortcuts for calendar items.
-cost: Low. It comes with Outlook under the Microsoft 365 or Office 365 licence a work mailbox already needs. The only cost is help desk awareness.
-impact: Low. Only users who select an event and press the shortcuts notice it. No source says the calendar's default behaviour changes.
+cost: Low. Plan for help desk awareness; Microsoft publishes no separate licence, meter or charge for these shortcuts, and Outlook's existing licensing requirements still apply.
+impact: Low. The change adds a keyboard operation for calendar users. No source says the calendar's default behaviour changes.
 -->
 
-<!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: The feature only acts when a user selects an event and presses a shortcut. | Found: Searched: new Outlook calendar copy cut paste keyboard shortcuts administrator disable mailbox policy; new Outlook calendar copy paste attendees. Read the roadmap and Targeted Release notes; neither states this exclusive selection requirement. | Fix: Replace 'It only acts when a user selects an event and presses a shortcut' with 'The roadmap describes user-triggered keyboard shortcuts'.
-- [unsupported, blocker] rationale: cost / cost: The only cost is help desk awareness. | Found: Searched: new Outlook calendar copy cut paste feature license pricing meter charge. Read the Targeted Release notes, Outlook access licensing prerequisite and linked licensing blog. They do not state that there is no other cost; no published separate charge is not a no-charge assurance. | Fix: Replace the cost rationale with 'Low. Plan for help desk awareness; Microsoft publishes no separate licence, meter or charge for these shortcuts, and Outlook's existing licensing requirements still apply.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Only users who select an event and press the shortcuts notice this change. | Found: Searched: new Outlook calendar copy paste attendees; new Outlook copy cut paste calendar meetings attendees invitations recurring shared delegated calendar. Read roadmap and Targeted Release notes; neither says effects are noticeable only to the person using the shortcuts. | Fix: Replace 'Only users who select an event and press the shortcuts notice it' with 'The change adds a keyboard operation for calendar users'.
+- [supported, minor] controls[1].ui; Governance controls: calendar row / admin-path: The Exchange admin center path is Roles > Outlook web app policies > policy > Features > Manage features > Time management > Calendar. | Found: In the Details flyout that opens, the following sections and links are available: ... Features: Select Manage features. In the Edit features flyout that opens, the available settings are visible in the following expandable sections: ... Time management | Fix: Use 'Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Time management > Calendar' in controls[1].ui.path and the rendered table. Details and Edit features are the flyout headings in the cited modification article; Calendar is documented in the already-cited creation article. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
 -->

@@ -104,7 +104,7 @@ controls:
     note: "System Administrator role or equivalent. The request body sets blockedattachments. Dataverse only; does not cover SharePoint list attachments."
 confidence: "high"
 created: "2026-12-15"
-updated: "2026-12-25"
+updated: "2027-01-02"
 roadmapModified: "2026-12-15T00:07:57"
 changes:
   - date: "2026-12-15"
@@ -123,19 +123,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
   - date: "2027-01-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 77 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2027-01-02"
+    note: "Corrected the cost rationale: app users need an entitlement suited to the app and its environment, through an appropriate plan or the Power Apps per-app pay-as-you-go meter."
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2027-01-02"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 76
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "381c8e0145a5102c54cea3942f576bfd"
+  contradicted: 0
+  attempts: 0
+  hash: "605bc2cbe860c2a01967b36244d73ec2"
 ---
 
 ## What's changing
@@ -230,12 +234,12 @@ The environment-level controls are general ones. Data policies decide which conn
 
 <!-- rationale
 risk: Low. The control stages files until the app's own formula saves or sends them, through connectors that existing data policies and Dataverse file-type settings already govern.
-cost: Low. The Learn page names no separate licence or meter; app users need the Power Apps licence the app's designation and environment require (in managed environments, a qualifying licence even for Standard apps), and the cost is admin and maker time.
+cost: Low. The Learn page names no separate licence or meter; app users need an entitlement suited to the app and its environment, through an appropriate plan or the Power Apps per-app pay-as-you-go meter (in managed environments, a qualifying licence even for Standard apps), and the cost is admin and maker time.
 impact: Low. Makers who choose to add the control, and the users of those apps, notice it; no source says existing apps or the classic Attachments control change.
 -->
 
-<!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] rationale: cost / licensing: App users need the Power Apps licence the app's designation and environment require. | Found: The Power Apps per-app meter enables users to use any type of app without needing to have a Power Apps license. The Power Apps per-app meter provides access to both canvas, and model-driven apps for authenticated users. | Fix: Replace the rationale's licensing clause with 'app users need an entitlement suited to the app and its environment, through an appropriate plan or the Power Apps per-app pay-as-you-go meter'. Retain the managed-environment qualification already given. This agrees with Cost and licensing and https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters. | Source: https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Power Apps (maker) > Settings > Updates > New > Modern controls and themes reaches the per-app switch. | Found: With your canvas app open for editing: On the command bar, select Settings > Updates. Select the New tab and then turn on Modern controls and themes. | Fix: Give the full route as 'Apps > app > Edit > Settings > Updates > New > Modern controls and themes'. Cite https://learn.microsoft.com/power-apps/maker/canvas-apps/edit-app for 'Apps > app > Edit', which is the opening prerequisite linked by the existing control documentation. | Source: https://learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/overview-modern-controls
 -->

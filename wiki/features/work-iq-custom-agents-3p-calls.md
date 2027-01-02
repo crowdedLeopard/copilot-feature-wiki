@@ -154,15 +154,17 @@ changes:
     note: "Corrected the Work IQ MCP block note to the page's stated scope (the whole Work IQ MCP server, separate from Copilot audience settings or App Access) and noted that the Copilot Studio Work IQ page is prerelease."
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 92 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
 version: 7
 verification:
   status: "verified"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 92
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0

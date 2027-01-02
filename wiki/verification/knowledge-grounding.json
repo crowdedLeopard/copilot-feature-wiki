@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Knowledge grounding: which data can a Copilot Studio agent answer from?",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2027-01-02",
   "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,835 +15,65 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 104,
-    "confirmed": 104,
+    "claims": 105,
+    "confirmed": 105,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The documented source behavior, billing rates, prerequisites and controls are supported. Two navigation paths need minor completion: the knowledge-source route stops at its configuration pane, and the data-policy route omits wizard page headings. The two labels flagged by the automatic pre-check are present in Microsoft's instructions.",
+  "summary": "The page passes: Microsoft's documentation supports the knowledge-source controls, authentication requirements, billing statements and limitations. Two administrator paths need minor completion; the cited pages were accessible in this check despite the pre-check's fetch failures.",
   "claims": [
     {
       "n": 1,
-      "where": "What it is; summary",
-      "type": "behaviour",
-      "claim": "Knowledge grounding points an agent at enterprise content for its responses.",
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Knowledge source configuration is reached in Power Platform admin center through Security > Data and privacy > Knowledge sources for agents > Environment groups or Environments > environment group or environment > Manage knowledge sources.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "Knowledge sources ground your agent's responses in enterprise data.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
+      "quote": "After you select your environment group or environment, select Manage knowledge sources. Select the type of information that you want to manage knowledge sources for:",
+      "severity": "minor",
+      "fix": "Complete the path in front matter and table as 'Security > Data and privacy > Knowledge sources for agents > Environment groups or Environments > environment group or environment > Manage knowledge sources > SharePoint + OneDrive > None, All or Custom'; alternatively end with '> Public websites > None, All or Custom' or '> Documents > Yes or No'. The current path stops on the correct configuration pane. Use https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule."
     },
     {
       "n": 2,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Copilot Studio represents this content through knowledge sources.",
+      "where": "controls[0].api; Open questions",
+      "type": "absence",
+      "claim": "No API or PowerShell equivalent for Knowledge sources for agents is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "When you add knowledge sources, agents can use enterprise data from Power Platform, Dynamics 365 data, websites, and external systems.",
+      "source": null,
+      "quote": "Searched: \"Knowledge sources for agents\" \"API\" \"Power Platform\"; \"Knowledge sources for agents\" default published agents API PowerShell Power Platform. Opened knowledge-sources-for-agents-rule and environment-groups-rules; results gave UI configuration, not an equivalent call.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What it is",
-      "type": "admin-path",
-      "claim": "Standard-harness makers add agent-level knowledge on the agent's Knowledge page.",
+      "where": "controls[0].governs; summary",
+      "type": "applicability",
+      "claim": "Knowledge sources for agents controls access to SharePoint and OneDrive, public websites and uploaded documents.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "Add knowledge at the agent level on the Knowledge page, or at the topic level with a generative answers node.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/choose-knowledge-sources",
+      "quote": "The Knowledge sources for agents setting in Power Platform admin center controls access to sources such as SharePoint, OneDrive, public websites, and documents such as files.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Makers can add topic-level knowledge in a generative answers node.",
+      "where": "controls[0].scope",
+      "type": "applicability",
+      "claim": "Knowledge sources for agents can be configured at environment group level.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "Add knowledge at the agent level on the Knowledge page, or at the topic level with a generative answers node.",
+      "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
+      "quote": "This setting is available at both the environment and environment group level.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Published agents use their configured knowledge sources for grounding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/employee-self-service/declarative-agent-knowledge-sources",
-      "quote": "Published agents that contain knowledge use the configured knowledge sources to ground the published agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What it is: Public website row",
-      "type": "behaviour",
-      "claim": "Public website knowledge searches Bing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "Searches the query input on Bing, only returns results from provided websites",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What it is: Public website row",
-      "type": "behaviour",
-      "claim": "Public website knowledge returns results only from the provided websites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "Searches the query input on Bing, only returns results from provided websites",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What it is: Public website row",
-      "type": "behaviour",
-      "claim": "Public website knowledge requires no authentication.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "Public website | External | Searches the query input on Bing, only returns results from provided websites | Generative orchestration: 25 websitesClassic orchestration: Four public URLs (for example, microsoft.com) | None",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What it is: Documents row",
-      "type": "behaviour",
-      "claim": "Document knowledge searches documents uploaded to Dataverse.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "Searches documents uploaded to Dataverse, returns results from the document contents",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What it is: Documents row",
-      "type": "behaviour",
-      "claim": "Document knowledge requires no authentication.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "Documents | Internal | Searches documents uploaded to Dataverse, returns results from the document contents | Generative orchestration: All documentsClassic orchestration: Limited by the Dataverse file storage allocation | None",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What it is: SharePoint row",
-      "type": "behaviour",
-      "claim": "SharePoint knowledge connects to a SharePoint URL.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "Connects to a SharePoint URL, uses GraphSearch to return results",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What it is: SharePoint row",
-      "type": "behaviour",
-      "claim": "SharePoint knowledge uses GraphSearch.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "Connects to a SharePoint URL, uses GraphSearch to return results",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What it is: SharePoint row",
-      "type": "behaviour",
-      "claim": "SharePoint knowledge requires the agent user's Microsoft Entra ID authentication.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "SharePoint | Internal | Connects to a SharePoint URL, uses GraphSearch to return results | Generative orchestration: 25 URLsClassic orchestration: Four URLs per generative answers topic node | Agent user's Microsoft Entra ID authentication",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What it is: Dataverse row",
-      "type": "behaviour",
-      "claim": "Dataverse knowledge connects to tables in the configured Dataverse environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "Connects to the configured Dataverse environment and uses a retrieval-augmented generative technique in Dataverse to return results",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What it is: Dataverse row",
-      "type": "behaviour",
-      "claim": "Dataverse knowledge requires the agent user's Microsoft Entra ID authentication.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "SharePoint, Dataverse, and enterprise data sources that use Microsoft 365 Copilot connectors require user authentication.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What it is: Enterprise data using connectors row",
-      "type": "behaviour",
-      "claim": "Enterprise connector knowledge searches organization data indexed by Microsoft Search.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "Connects to connectors where your organization data is indexed by Microsoft Search",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What it is: Enterprise data using connectors row",
-      "type": "behaviour",
-      "claim": "Enterprise connector knowledge requires the agent user's Microsoft Entra ID authentication.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "Enterprise data using connectors | Internal | Connects to connectors where your organization data is indexed by Microsoft Search | Generative orchestration: UnlimitedClassic orchestration: Two per custom agent | Agent user's Microsoft Entra ID authentication",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Authenticated knowledge sources surface only content the asking user can access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "Agent user authentication for knowledge sources means that when a specific user asks a question to the agent, the agent only surfaces content that the specific user can access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What it is; controls[2].governs",
-      "type": "applicability",
-      "claim": "Dataverse knowledge sources need Dataverse search enabled in the environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-add-dataverse-tables",
-      "quote": "To use this knowledge source, Copilot Studio agents must use Dataverse search.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "A Dataverse knowledge source supports up to 15 tables.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-add-dataverse-tables",
-      "quote": "You can add up to 15 Dataverse tables per knowledge source.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Dataverse table knowledge requires Authenticate with Microsoft.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-add-dataverse-tables",
-      "quote": "Dataverse tables as knowledge sources require you to set your agent's authentication to Authenticate with Microsoft.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Generative orchestration filters knowledge sources before searching when there are more than 25.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "When there are more than 25 knowledge sources, generative orchestration filters the sources before searching them.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What it is",
-      "type": "behaviour",
-      "claim": "Uploaded files do not count toward the 25-source filtering threshold.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "Files uploaded to the agent don't count toward the 25-source filtering threshold.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What it is: A different sense",
-      "type": "behaviour",
-      "claim": "Work IQ enables agents to reach Microsoft 365 and business data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "In addition to productivity data from Microsoft 365 applications, Work IQ also includes business and workflow data from Dynamics 365 and Power Platform, and data from connected enterprise systems through Copilot Connectors.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Makers choose their agents' knowledge sources.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/choose-knowledge-sources",
-      "quote": "Makers can choose which types of knowledge sources their agents can reference.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Why it matters; summary",
-      "type": "applicability",
-      "claim": "Administrators can restrict knowledge-source types through Knowledge sources for agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
-      "quote": "The Knowledge sources for agents setting controls access to sources like SharePoint, public websites, and documents such as files.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Why it matters; Open questions: first bullet",
-      "type": "absence",
-      "claim": "The Knowledge sources for agents preview page does not state the setting's default.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Knowledge sources for agents\" \"default\" \"published\"; opened knowledge-sources-for-agents-rule and choose-knowledge-sources. The preview page describes configuration options but states no default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Why it matters; Risks and limits: Ungrounded answers stay possible",
-      "type": "behaviour",
-      "claim": "Allow ungrounded responses permits general-knowledge answers without a source or tool.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-      "quote": "When you turn on the Allow ungrounded responses setting, your agent can respond by using the model's general knowledge, even when it doesn't use any knowledge sources or tools.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Allow ungrounded responses is configured per agent in Copilot Studio.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-      "quote": "The Allow ungrounded responses setting in the Knowledge section of your agent's Generative AI settings manages whether your agent can generate responses using only the model's general knowledge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No admin-centre setting for Allow ungrounded responses is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Allow ungrounded responses\" API PowerShell admin center configuration; \"Allow ungrounded responses\" \"Copilot Studio\" \"API\". Opened knowledge-source-settings and advanced-generative-actions; results describe the maker setting, not an admin-centre equivalent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Cost and licensing; summary",
-      "type": "cost",
-      "claim": "Grounded responses are measured in Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "Copilot Credits are the unit that measures agent usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing",
-      "type": "applicability",
-      "claim": "The cited feature-rate billing page describes standard-harness agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "This article describes features used in agents or agent flows powered by the standard harness.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The published Classic answer rate is 1 Copilot Credit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "Classic answer | 1 Copilot Credit | No charge",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The published Generative answer rate is 2 Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "Generative answer | 2 Copilot Credits | No charge",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The published Tenant graph grounding for messages rate is 10 Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "Tenant graph grounding for messages | 10 Copilot Credits | No charge",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Microsoft's example combines tenant graph grounding and a generative answer for 12 Copilot Credits on one complex prompt.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "For example, an agent grounded in a tenant graph could use 12 Copilot Credits (10 Copilot Credits for tenant graph grounding, and 2 Copilot Credits for generative answers) to respond to a single complex prompt from a user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Microsoft Copilot harness charges cover LLM tokens.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Charges cover large language model (LLM) tokens, tools such as knowledge and Model Context Protocol (MCP) tools, and the harness itself.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Microsoft Copilot harness charges cover tools including knowledge and MCP tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Charges cover large language model (LLM) tokens, tools such as knowledge and Model Context Protocol (MCP) tools, and the harness itself.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Microsoft Copilot harness charges cover the harness itself.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Charges cover large language model (LLM) tokens, tools such as knowledge and Model Context Protocol (MCP) tools, and the harness itself.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Qualifying employee-facing standard-harness usage is included in the Microsoft 365 Copilot user subscription license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "Employee-facing usage scenarios (Business to Employee) of Copilot Studio agents and Copilot Studio tools and features that these agents invoke are included in the Microsoft 365 Copilot user subscription license (USL)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "That inclusion requires the agent's user to be licensed with Microsoft 365 Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "when the user of the agent is licensed with Microsoft 365 Copilot, and the agent operates using the authenticated Microsoft 365 Copilot USL user's identity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "That inclusion requires the agent to operate under the authenticated licensed user's identity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "when the user of the agent is licensed with Microsoft 365 Copilot, and the agent operates using the authenticated Microsoft 365 Copilot USL user's identity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The included usage is subject to fair usage limits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "Usage is limited to fair usage limits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The harness cost-management page limits standard-harness license coverage to Microsoft 365 channels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
-      "quote": "Standard harness agents | Yes, in Microsoft 365 channels",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Standard-harness usage outside Microsoft 365 channels is billed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
-      "quote": "Billed when the user has no Microsoft 365 Copilot license, or when the agent is used in a channel outside Microsoft 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The billing page says generative answers incur charges except for Agent Builder in Microsoft 365 responses without tenant graph grounding.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "Agents incur charges for generative answer responses unless the agent is created in Agent Builder in Microsoft 365 and the response doesn't leverage tenant graph grounding.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Tenant graph grounding is optional per agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "This capability is optional, and you can turn it on or off for each agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing",
-      "type": "default",
-      "claim": "Microsoft 365 Copilot licensed users use tenant graph grounding with semantic search by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-      "quote": "By default, all users with Microsoft 365 Copilot licenses use tenant graph grounding with semantic search.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing; controls[4].governs",
-      "type": "cost",
-      "claim": "Enabling tenant graph grounding for users without Microsoft 365 Copilot licenses comes at extra cost.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-      "quote": "If some end users don't have Microsoft 365 Copilot licenses, turn on this setting to improve search results for those users. This feature comes at an extra cost.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing; controls[4].note",
-      "type": "behaviour",
-      "claim": "Tenant graph grounding requires a configured semantic index.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-      "quote": "It also requires that a semantic index is configured for use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing; controls[4].note",
-      "type": "licensing",
-      "claim": "The agent's tenant must have a Microsoft 365 Copilot license assigned to at least one user for semantic index use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-      "quote": "This feature requires the agent to share a tenant with a Microsoft 365 Copilot license. It also requires that a semantic index is configured for use. To use a semantic index, the Microsoft 365 Copilot license must be assigned to at least one user in the enterprise.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Files added through Upload files > SharePoint are stored in Dataverse.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-unstructured-data",
-      "quote": "When you use Upload files > SharePoint as a knowledge source, your files are stored in Dataverse, where they're processed and indexed for use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "SharePoint upload knowledge files consume Dataverse data storage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-unstructured-data",
-      "quote": "Your files and folders remain in Dataverse, so they do consume data storage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Risks and limits: Ungrounded answers stay possible",
-      "type": "behaviour",
-      "claim": "Turning Allow ungrounded responses off does not prevent combining general knowledge with retrieved content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-      "quote": "The agent's underlying model might still incorporate general knowledge when it combines this knowledge with information it retrieves from knowledge sources or tools.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Risks and limits: Turning it off withholds answers",
-      "type": "behaviour",
-      "claim": "With Allow ungrounded responses off, the agent blocks responses from turns that used no source or tool.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-      "quote": "When you turn off this setting, the agent blocks any response generated in a turn where it didn't use a knowledge source or tool.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Risks and limits: Turning it off withholds answers",
-      "type": "behaviour",
-      "claim": "This can block a follow-up answered from conversation history without a source or tool call.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-      "quote": "In this scenario, the agent might use context from previous turns to answer the follow-up question without calling a knowledge source or tool. Because it didn't call either in that turn, the response is blocked.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Risks and limits: Turning it off withholds answers",
-      "type": "behaviour",
-      "claim": "With Allow ungrounded responses off, a source-grounded answer must contain an in-text citation to be returned.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-      "quote": "When you turn off Allow ungrounded responses, the agent returns an answer from a knowledge source only when the answer includes an in-text citation to that source.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Risks and limits: Turning it off withholds answers",
-      "type": "behaviour",
-      "claim": "A correct source answer without a citation is withheld.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-      "quote": "Occasionally, the model generates a correct answer from a knowledge source but doesn't include a citation for it. When that happens, the agent withholds the answer and responds as though it didn't find any information.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Risks and limits: The Documents setting is narrow",
-      "type": "applicability",
-      "claim": "The Documents knowledge-source setting blocks only local file uploads.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/choose-knowledge-sources",
-      "quote": "Configuring Documents knowledge source to not allow uploads only prevents local file uploads.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Risks and limits: The Documents setting is narrow",
-      "type": "applicability",
-      "claim": "SharePoint or OneDrive uploads remain possible unless SharePoint + OneDrive access is also restricted.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/choose-knowledge-sources",
-      "quote": "It doesn't prevent makers from adding files from SharePoint or OneDrive. To not allow uploads from SharePoint or OneDrive, configure SharePoint + OneDrive to not allow access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Risks and limits: Uploaded files skip per-user checks",
-      "type": "behaviour",
-      "claim": "The upload method lets anyone with permission to the agent access the file.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-unstructured-data",
-      "quote": "The upload files method allows anyone with permission to the agent to access the file.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Risks and limits: Uploaded files skip per-user checks",
-      "type": "behaviour",
-      "claim": "SharePoint knowledge verifies the user's credentials and access before answering.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-unstructured-data",
-      "quote": "With SharePoint, the user's credentials are verified to ensure they have permission to access the file before providing responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Risks and limits: Turning Dataverse search off breaks sources; What to check",
-      "type": "behaviour",
-      "claim": "Microsoft documents index removal within 12 hours after Dataverse search is turned off.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/configure-relevance-search-organization",
-      "quote": "Turning off Dataverse search deprovisions and removes the index within 12 hours.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Risks and limits: Turning Dataverse search off breaks sources; controls[2].governs",
-      "type": "applicability",
-      "claim": "Turning Dataverse search off prevents use of uploaded-file and SharePoint or OneDrive upload knowledge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/user/relevance-search-benefits",
-      "quote": "any generative AI experience that relies on Dataverse, like uploaded files or using OneDrive or SharePoint files (via upload) in Microsoft Copilot Studio agents, among other experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Risks and limits: Turning Dataverse search off breaks sources",
-      "type": "behaviour",
-      "claim": "A fresh Dataverse search index can require an hour or more to sync for an average-sized organization.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/configure-relevance-search-organization",
-      "quote": "If you turn on Dataverse search after it's been off for 12 hours, it creates a fresh index that needs to go through a full sync. Syncing can take an hour or more for average size organizations, and a couple of days for large organizations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Risks and limits: Turning Dataverse search off breaks sources",
-      "type": "behaviour",
-      "claim": "Syncing a fresh Dataverse search index can take a couple of days for large organizations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/configure-relevance-search-organization",
-      "quote": "Syncing can take an hour or more for average size organizations, and a couple of days for large organizations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Risks and limits: Turning Dataverse search off breaks sources; What to check",
-      "type": "behaviour",
-      "claim": "Microsoft also cautions that index removal or provisioning can take multiple days depending on indexed volume.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/user/relevance-search-benefits",
-      "quote": "Index removal (or provisioning) can take multiple days to be completed, depending on the amount of Dataverse search consumption.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Risks and limits: Web search reaches beyond your list",
-      "type": "behaviour",
-      "claim": "Enabled standard-harness web search can search all public websites indexed by Bing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-      "quote": "When you turn on this setting, your agent can search all public websites indexed by Bing when a user's question might benefit from information on the web.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Risks and limits: Web search reaches beyond your list",
-      "type": "behaviour",
-      "claim": "Standard-harness web search runs in parallel with the added public website sources.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-      "quote": "This search runs in parallel with searches of public websites you added as knowledge sources. Results from both searches are interleaved.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Risks and limits: Web search reaches beyond your list",
-      "type": "behaviour",
-      "claim": "Microsoft Copilot harness agents retain existing website sources when web search is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-edit-source",
-      "quote": "Websites you already added are kept but aren't used until you turn web search off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Risks and limits: Web search reaches beyond your list",
-      "type": "behaviour",
-      "claim": "Microsoft Copilot harness agents do not use existing website sources while web search is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-edit-source",
-      "quote": "Websites you already added are kept but aren't used until you turn web search off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Risks and limits: The tenant graph option needs sign-in; controls[4].note",
-      "type": "behaviour",
-      "claim": "Tenant graph grounding with semantic search requires Authenticate with Microsoft.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-      "quote": "The Tenant graph grounding with semantic search feature requires that the agent's user authentication is set to Authenticate with Microsoft.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "Knowledge source configuration is reached through Security > Data and privacy > Knowledge sources for agents > Environment groups or Environments > environment group or environment > Manage knowledge sources.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
-      "quote": "In the side pane, choose whether to sort by Environment groups or by Environments. Select the environment group or environment that you want to configure. After you select your environment group or environment, select Manage knowledge sources.",
-      "severity": "minor",
-      "fix": "Complete the path as 'Security > Data and privacy > Knowledge sources for agents > Environment groups or Environments > environment group or environment > Manage knowledge sources > SharePoint + OneDrive > None, All or Custom'; alternatively end with '> Public websites > None, All or Custom' or '> Documents > Yes or No'. The printed route is documented but stops at the configuration pane before the source setting. Use https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule."
-    },
-    {
-      "n": 74,
-      "where": "controls[0].api; Open questions: second bullet",
-      "type": "absence",
-      "claim": "No API or PowerShell equivalent for the Knowledge sources for agents setting is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Knowledge sources for agents\" Power Platform API PowerShell environment group rule configure; \"Knowledge sources for agents\" \"PowerShell\". Read knowledge-sources-for-agents-rule and environment-groups-rules; found no setting operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
       "where": "controls[0].note; Governance controls",
       "type": "availability",
-      "claim": "The dedicated Knowledge sources for agents page is preview documentation.",
+      "claim": "The Knowledge sources for agents configuration page is preview documentation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
       "quote": "Configure knowledge sources for agents in the Power Platform admin center (preview)\n\n[This article is prerelease documentation and is subject to change.]",
@@ -851,51 +81,29 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "controls[0].note; Governance controls",
+      "n": 6,
+      "where": "controls[0].note; What to check",
       "type": "behaviour",
-      "claim": "An environment-group Knowledge sources for agents configuration is distributed to its environments.",
+      "claim": "SharePoint + OneDrive offers None, All or Custom.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
-      "quote": "if an admin sets the control at the environment group level, then it's distributed to the environment level and can't be modified there.",
+      "quote": "SharePoint + OneDrive: Configures whether agents can use SharePoint and OneDrive sites as knowledge sources. Choose from three options:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
-      "where": "controls[0].note; Governance controls",
+      "n": 7,
+      "where": "controls[0].note; What to check",
       "type": "behaviour",
-      "claim": "A Knowledge sources for agents configuration set at environment-group level cannot be modified at environment level.",
+      "claim": "Public websites offers None, All or Custom.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
-      "quote": "if an admin sets the control at the environment group level, then it's distributed to the environment level and can't be modified there.",
+      "quote": "None: Don't use any public websites as knowledge sources. All: Use all public websites as knowledge sources. Custom: Select which public websites agents can use.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
-      "where": "controls[0].note; What to check: first bullet",
-      "type": "behaviour",
-      "claim": "SharePoint + OneDrive offers None, All and Custom choices.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
-      "quote": "None: Don't use any SharePoint and OneDrive sites as knowledge sources.\nAll: Use all SharePoint and OneDrive sites as knowledge sources.\nCustom: Select which SharePoint and OneDrive sites agents can use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "controls[0].note; What to check: first bullet",
-      "type": "behaviour",
-      "claim": "Public websites offers None, All and Custom choices.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
-      "quote": "None: Don't use any public websites as knowledge sources.\nAll: Use all public websites as knowledge sources.\nCustom: Select which public websites agents can use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
+      "n": 8,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
       "claim": "Custom SharePoint + OneDrive configuration allows or denies individual URLs.",
@@ -906,10 +114,10 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 9,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "Custom Public websites configuration allows or denies individual URLs.",
+      "claim": "Custom public website configuration allows or denies individual URLs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
       "quote": "Custom: Select which public websites agents can use. Agents reference them in priority order, starting with the first URL. Select either Allow or Deny under Access for each URL.",
@@ -917,40 +125,40 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "What to check: first bullet",
+      "n": 10,
+      "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "Documents has Yes and No choices controlling uploaded document knowledge.",
+      "claim": "A configuration set at environment group level is distributed to environments and cannot be modified there.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
-      "quote": "Yes: Agents can use uploaded documents as knowledge sources.\nNo: Agents can't use uploaded documents as knowledge sources.",
+      "quote": "if an admin sets the control at the environment group level, then it's distributed to the environment level and can't be modified there.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 83,
+      "n": 11,
       "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "A connector can be blocked through Security > Data and privacy > Data policy > policy > Edit Policy > Next > Next > connector > three dots > Block.",
+      "claim": "A connector can be blocked in Power Platform admin center through Security > Data and privacy > Data policy > policy > Edit Policy > Next > Next > connector > three dots > Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-      "quote": "Select Next. The Assign connectors page appears. Use the search box to find the connector you want. Select the three dots (⋮) next to the connector, and then: To prevent agent makers from using the features associated with the connector, select Block.",
+      "quote": "Select Next. The Add an environment page appears.\nSelect Next. The Assign connectors page appears.\nSelect the three dots (⋮) next to the connector, and then:\nTo prevent agent makers from using the features associated with the connector, select Block.",
       "severity": "minor",
-      "fix": "Replace the path with 'Security > Data and privacy > Data policy > policy > Edit Policy > Next > Add an environment > Next > Assign connectors > connector > three dots (⋮) > Block' in both front matter and table. The printed steps are correct; the omitted wizard page headings are minor omissions. Use https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention."
+      "fix": "Replace the path in front matter and table with 'Security > Data and privacy > Data policy > policy > Edit Policy > Next > Add an environment > Next > Assign connectors > connector > three dots (⋮) > Block'. The omitted wizard page headings are minor omissions. Use https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention."
     },
     {
-      "n": 84,
-      "where": "controls[1].api; controls[1].note",
+      "n": 12,
+      "where": "controls[1].api",
       "type": "command",
-      "claim": "Add-ConnectorsToPolicy -PolicyName <policy GUID> -Classification <group> -Connectors $connectors moves connectors into the named data-policy group.",
+      "claim": "Microsoft.PowerApps.Administration.PowerShell supports Add-ConnectorsToPolicy -PolicyName <policy GUID> -Classification <group> -Connectors $connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest",
-      "quote": "Add-ConnectorsToPolicy\n    [-PolicyName] <String>\n    [-Classification] <String>\n    [-Connectors] <Object[]>\nIf any of the connectors are already classified in a different group, they are moved to the specified group.",
+      "quote": "Add-ConnectorsToPolicy\n    [-PolicyName] <String>\n    [-Classification] <String>\n    [-Connectors] <Object[]>\n\nThe policy name (GUID).\n\nAllowed values are 'General', 'Confidential', and 'Blocked'",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
+      "n": 13,
       "where": "controls[1].governs; controls[1].note; Governance controls; What to check",
       "type": "applicability",
       "claim": "Knowledge source with SharePoint and OneDrive in Copilot Studio governs SharePoint sources added through Upload files > SharePoint.",
@@ -961,10 +169,21 @@
       "fix": null
     },
     {
-      "n": 86,
+      "n": 14,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "Add-ConnectorsToPolicy moves connectors to the specified data policy group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest",
+      "quote": "If any of the connectors are already classified in a different group, they are moved to the specified group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "Dataverse search indexing is configured through Manage > Environments > environment > Settings > Product > Features > Dataverse search > Turn on search indexing to support Dataverse intelligence (Work IQ) in AI and agent experiences.",
+      "claim": "Dataverse AI and agent search indexing is configured through Manage > Environments > environment > Settings > Product > Features > Dataverse search > Turn on search indexing to support Dataverse intelligence (Work IQ) in AI and agent experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/configure-relevance-search-organization",
       "quote": "Expand Product, then select Features. Under Dataverse search, select the options you want to turn on: Turn on search indexing to support Dataverse intelligence (Work IQ) in AI and agent experiences",
@@ -972,21 +191,32 @@
       "fix": null
     },
     {
-      "n": 87,
-      "where": "controls[2].api; controls[2].note",
+      "n": 16,
+      "where": "controls[2].api",
       "type": "command",
-      "claim": "PATCH /organizations(organizationid) can update the writable isexternalsearchindexenabled property to configure Dataverse search.",
+      "claim": "The Organization table supports PATCH /organizations(organizationid) to update its settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-      "quote": "Update Event: True | PATCH /organizations(organizationid)\nWritable columns/attributes\nIsExternalSearchIndexEnabled\nDescription: Select whether data can be synchronized with an external search index.\nLogicalName: isexternalsearchindexenabled",
+      "quote": "Update Event: True | PATCH /organizations(organizationid)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 88,
+      "n": 17,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The request body sets isexternalsearchindexenabled to configure Dataverse search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/search/overview",
+      "quote": "The Organization table contains a single row of data that controls how the organization is configured. The IsExternalSearchIndexEnabled boolean column indicates whether search is enabled for the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "controls[2].note; Governance controls",
       "type": "role",
-      "claim": "Microsoft instructs administrators to sign in as a system administrator to manage Dataverse search.",
+      "claim": "Dataverse search is managed by signing in as a system administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/configure-relevance-search-organization",
       "quote": "Sign in to the Power Platform admin center as a system administrator.",
@@ -994,10 +224,32 @@
       "fix": null
     },
     {
-      "n": 89,
+      "n": 19,
+      "where": "controls[2].governs; What it is; What to check",
+      "type": "applicability",
+      "claim": "Dataverse knowledge sources require Dataverse search in the environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-add-dataverse-tables",
+      "quote": "To use this knowledge source, Copilot Studio agents must use Dataverse search. If you can't add a Dataverse table to an agent, ask your administrator to turn on Dataverse search in your environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[2].governs",
+      "type": "applicability",
+      "claim": "Uploaded-file knowledge sources depend on Dataverse search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/user/relevance-search-benefits",
+      "quote": "any generative AI experience that relies on Dataverse, like uploaded files or using OneDrive or SharePoint files (via upload) in Microsoft Copilot Studio agents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "controls[3].ui",
       "type": "admin-path",
-      "claim": "The maker reaches Allow ungrounded responses through Agent > Settings > Generative AI > Knowledge > Allow ungrounded responses.",
+      "claim": "The maker setting is reached through Agent > Settings > Generative AI > Knowledge > Allow ungrounded responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
       "quote": "The Allow ungrounded responses setting in the Knowledge section of your agent's Generative AI settings manages whether your agent can generate responses using only the model's general knowledge.",
@@ -1005,18 +257,18 @@
       "fix": null
     },
     {
-      "n": 90,
-      "where": "controls[3].api; Open questions: second bullet",
+      "n": 22,
+      "where": "controls[3].api; Open questions",
       "type": "absence",
-      "claim": "No documented API or PowerShell operation configures Allow ungrounded responses.",
+      "claim": "No API or PowerShell equivalent for Allow ungrounded responses is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Allow ungrounded responses\" API PowerShell admin center configuration; \"Allow ungrounded responses\" \"Copilot Studio\" \"API\". Opened knowledge-source-settings and advanced-generative-actions; no setting-specific automation operation was found.",
+      "quote": "Searched: Copilot Studio \"Allow ungrounded responses\" admin API PowerShell bot table; \"Allow ungrounded responses\" \"bot\" \"API\". Opened knowledge-source-settings and the Dataverse bot reference; searched that reference for ungrounded, semantic and grounding; no setting property or call found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 91,
+      "n": 23,
       "where": "controls[3].note",
       "type": "behaviour",
       "claim": "Allow ungrounded responses requires generative orchestration.",
@@ -1027,10 +279,10 @@
       "fix": null
     },
     {
-      "n": 92,
+      "n": 24,
       "where": "controls[4].ui",
       "type": "admin-path",
-      "claim": "The maker reaches tenant graph grounding through Agent > Settings > Generative AI > Tenant graph grounding with semantic search.",
+      "claim": "Tenant graph grounding with semantic search is a maker setting under Agent > Settings > Generative AI.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
       "quote": "The Tenant graph grounding with semantic search setting on your agent's Generative AI settings page determines whether your agent uses semantic search to improve search results.",
@@ -1038,18 +290,18 @@
       "fix": null
     },
     {
-      "n": 93,
-      "where": "controls[4].api; Open questions: second bullet",
+      "n": 25,
+      "where": "controls[4].api; Open questions",
       "type": "absence",
-      "claim": "No API or PowerShell equivalent for the tenant graph grounding setting is documented.",
+      "claim": "No API or PowerShell equivalent for tenant graph grounding is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Tenant graph grounding\" API PowerShell setting; \"Tenant graph grounding with semantic search\" \"configure\" \"API\". Opened knowledge-source-settings and requirements-messages-management; no setting-specific API or cmdlet was found.",
+      "quote": "Searched: Copilot Studio \"Tenant graph grounding\" API PowerShell setting bot configuration; \"tenant graph grounding\" \"configuration\" \"API\". Opened knowledge-source-settings and the Dataverse bot reference; searched that reference for semantic and grounding; no corresponding property or call found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 94,
+      "n": 26,
       "where": "controls[4].note",
       "type": "behaviour",
       "claim": "Tenant graph grounding with semantic search requires generative orchestration.",
@@ -1060,54 +312,780 @@
       "fix": null
     },
     {
+      "n": 27,
+      "where": "controls[4].note; Risks and limits",
+      "type": "behaviour",
+      "claim": "Tenant graph grounding with semantic search requires Authenticate with Microsoft user authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
+      "quote": "The Tenant graph grounding with semantic search feature requires that the agent's user authentication is set to Authenticate with Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[4].note; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Tenant graph grounding requires a configured semantic index.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
+      "quote": "It also requires that a semantic index is configured for use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[4].note; Cost and licensing",
+      "type": "licensing",
+      "claim": "The agent's tenant must have a Microsoft 365 Copilot licence for tenant graph grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
+      "quote": "This feature requires the agent to share a tenant with a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[4].note; Cost and licensing",
+      "type": "licensing",
+      "claim": "At least one user must be assigned that Microsoft 365 Copilot licence to use the semantic index.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
+      "quote": "To use a semantic index, the Microsoft 365 Copilot license must be assigned to at least one user in the enterprise.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Knowledge grounding points an agent at content through knowledge sources to ground answers in that content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "Knowledge sources ground your agent's responses in enterprise data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Copilot Studio knowledge sources let agents use enterprise data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "When you add knowledge sources, agents can use enterprise data from Power Platform, Dynamics 365 data, websites, and external systems.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What it is",
+      "type": "admin-path",
+      "claim": "For standard-harness agents, makers add agent-level knowledge on the Knowledge page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "This article describes features used in agents or agent flows powered by the standard harness.\nAdd knowledge at the agent level on the Knowledge page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Makers can add topic-level knowledge through a generative answers node.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "or at the topic level with a generative answers node.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Published agents use the knowledge sources configured for them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/employee-self-service/declarative-agent-knowledge-sources",
+      "quote": "Published agents that contain knowledge use the configured knowledge sources to ground the published agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What it is: source table, Public website",
+      "type": "behaviour",
+      "claim": "Public website knowledge searches the query on Bing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "Searches the query input on Bing, only returns results from provided websites",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What it is: source table, Public website",
+      "type": "behaviour",
+      "claim": "Public website knowledge returns results only from the provided websites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "only returns results from provided websites",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What it is: source table, Public website",
+      "type": "behaviour",
+      "claim": "Public website knowledge requires no authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "Public website | External | Searches the query input on Bing, only returns results from provided websites | Generative orchestration: 25 websitesClassic orchestration: Four public URLs (for example, microsoft.com) | None",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What it is: source table, Documents",
+      "type": "behaviour",
+      "claim": "Uploaded document knowledge is stored in Dataverse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "Searches documents uploaded to Dataverse, returns results from the document contents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What it is: source table, Documents",
+      "type": "behaviour",
+      "claim": "Document knowledge searches document contents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "Searches documents uploaded to Dataverse, returns results from the document contents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What it is: source table, Documents",
+      "type": "behaviour",
+      "claim": "The Documents knowledge-source type requires no source authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "Documents | Internal | Searches documents uploaded to Dataverse, returns results from the document contents | Generative orchestration: All documentsClassic orchestration: Limited by the Dataverse file storage allocation | None",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What it is: source table, SharePoint",
+      "type": "behaviour",
+      "claim": "The SharePoint source connects to a SharePoint URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "Connects to a SharePoint URL, uses GraphSearch to return results",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What it is: source table, SharePoint",
+      "type": "behaviour",
+      "claim": "The SharePoint source uses GraphSearch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "uses GraphSearch to return results",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What it is: source table, SharePoint",
+      "type": "behaviour",
+      "claim": "SharePoint sources require agent-user authentication with Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "SharePoint | Internal | Connects to a SharePoint URL, uses GraphSearch to return results | Generative orchestration: 25 URLsClassic orchestration: Four URLs per generative answers topic node | Agent user's Microsoft Entra ID authentication",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What it is: source table, Dataverse",
+      "type": "behaviour",
+      "claim": "Dataverse knowledge connects to the configured Dataverse environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "Connects to the configured Dataverse environment and uses a retrieval-augmented generative technique in Dataverse to return results",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What it is: source table, Dataverse",
+      "type": "behaviour",
+      "claim": "Dataverse sources require agent-user authentication with Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "SharePoint, Dataverse, and enterprise data sources that use Microsoft 365 Copilot connectors require user authentication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What it is: source table, Enterprise data using connectors",
+      "type": "behaviour",
+      "claim": "Enterprise connector sources connect to organisation data indexed by Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "Connects to connectors where your organization data is indexed by Microsoft Search",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What it is: source table, Enterprise data using connectors",
+      "type": "behaviour",
+      "claim": "Enterprise connector sources require agent-user authentication with Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "Enterprise data using connectors | Internal | Connects to connectors where your organization data is indexed by Microsoft Search | Generative orchestration: UnlimitedClassic orchestration: Two per custom agent | Agent user's Microsoft Entra ID authentication",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "With agent-user authentication, the agent surfaces only content that the asking user can access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "Agent user authentication for knowledge sources means that when a specific user asks a question to the agent, the agent only surfaces content that the specific user can access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "A Dataverse knowledge source supports up to 15 tables.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-add-dataverse-tables",
+      "quote": "You can add up to 15 Dataverse tables per knowledge source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Generative orchestration filters knowledge sources before searching when there are more than 25.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "When there are more than 25 knowledge sources, generative orchestration filters the sources before searching them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Uploaded files do not count toward the 25-source filtering threshold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
+      "quote": "Files uploaded to the agent don't count toward the 25-source filtering threshold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "What it is: A different sense",
+      "type": "behaviour",
+      "claim": "Work IQ lets agents reach Microsoft 365 and business data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "In addition to productivity data from Microsoft 365 applications, Work IQ also includes business and workflow data from Dynamics 365 and Power Platform, and data from connected enterprise systems through Copilot Connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Makers choose their agents' knowledge sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/choose-knowledge-sources",
+      "quote": "Makers can choose which types of knowledge sources their agents can reference.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "The Knowledge sources for agents preview page does not state the setting's default.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Knowledge sources for agents\" default published agents API PowerShell Power Platform. Read knowledge-sources-for-agents-rule in full; it gives configuration choices but no default. Read choose-knowledge-sources and environment-groups-rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Why it matters; Risks and limits; What to check",
+      "type": "behaviour",
+      "claim": "Allow ungrounded responses permits answers from general knowledge when no source or tool is used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
+      "quote": "When you turn on the Allow ungrounded responses setting, your agent can respond by using the model's general knowledge, even when it doesn't use any knowledge sources or tools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No admin-centre setting for Allow ungrounded responses is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio \"Allow ungrounded responses\" admin API PowerShell bot table. Read knowledge-source-settings and advanced-generative-actions; results document agent settings, not an admin-centre control for this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "summary; Cost and licensing",
+      "type": "cost",
+      "claim": "Grounded answers are metered in Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "Copilot Credits are the unit that measures agent usage.\nTenant graph grounding for messages | 10 Copilot Credits",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing",
+      "type": "applicability",
+      "claim": "The billing rates page describes standard-harness agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "This article describes features used in agents or agent flows powered by the standard harness.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The Classic answer rate is 1 Copilot Credit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "Classic answer | 1 Copilot Credit | No charge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The Generative answer rate is 2 Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "Generative answer | 2 Copilot Credits | No charge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Tenant graph grounding for messages costs 10 Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "Tenant graph grounding for messages | 10 Copilot Credits | No charge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Microsoft's example uses 12 Copilot Credits for one complex prompt grounded in a tenant graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "an agent grounded in a tenant graph could use 12 Copilot Credits (10 Copilot Credits for tenant graph grounding, and 2 Copilot Credits for generative answers) to respond to a single complex prompt from a user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Microsoft Copilot harness charges cover LLM tokens.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "Charges cover large language model (LLM) tokens",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Microsoft Copilot harness charges cover knowledge and MCP tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "tools such as knowledge and Model Context Protocol (MCP) tools",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Microsoft Copilot harness charges also cover the harness itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "and the harness itself. Any experience that uses one of these consumes credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The standard-harness billing page includes employee-facing usage in the Microsoft 365 Copilot user subscription license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "Employee-facing usage scenarios (Business to Employee) of Copilot Studio agents and Copilot Studio tools and features that these agents invoke are included in the Microsoft 365 Copilot user subscription license (USL)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "That inclusion requires a Microsoft 365 Copilot licensed agent user and operation under that authenticated user's identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "when the user of the agent is licensed with Microsoft 365 Copilot, and the agent operates using the authenticated Microsoft 365 Copilot USL user's identity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot usage inclusion is subject to fair usage limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "Usage is limited to fair usage limits. Microsoft reserves the right to update the limits as the product evolves, and new usage patterns emerge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The harness cost-management page limits standard-harness Microsoft 365 Copilot inclusion to Microsoft 365 channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
+      "quote": "Standard harness agents | Yes, in Microsoft 365 channels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Standard-harness usage outside Microsoft 365 channels is billed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
+      "quote": "Billed when the user has no Microsoft 365 Copilot license, or when the agent is used in a channel outside Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The billing page says generative answers incur charges unless the agent was created in Agent Builder in Microsoft 365 and the response does not use tenant graph grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "Agents incur charges for generative answer responses unless the agent is created in Agent Builder in Microsoft 365 and the response doesn't leverage tenant graph grounding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Tenant graph grounding is optional for each agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "This capability is optional, and you can turn it on or off for each agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Cost and licensing",
+      "type": "default",
+      "claim": "Users with Microsoft 365 Copilot licences use tenant graph grounding with semantic search by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
+      "quote": "By default, all users with Microsoft 365 Copilot licenses use tenant graph grounding with semantic search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[4].governs; Cost and licensing; What to check",
+      "type": "cost",
+      "claim": "Enabling tenant graph grounding for end users without Microsoft 365 Copilot licences comes at extra cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
+      "quote": "If some end users don't have Microsoft 365 Copilot licenses, turn on this setting to improve search results for those users. This feature comes at an extra cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Files added through Upload files > SharePoint consume Dataverse data storage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-unstructured-data",
+      "quote": "Your files and folders remain in Dataverse, so they do consume data storage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Files added through Upload files > SharePoint are stored in Dataverse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-unstructured-data",
+      "quote": "When you use Upload files > SharePoint as a knowledge source, your files are stored in Dataverse, where they're processed and indexed for use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Risks and limits: Ungrounded answers stay possible",
+      "type": "behaviour",
+      "claim": "Turning off Allow ungrounded responses does not guarantee that general knowledge is never combined with retrieved content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
+      "quote": "The agent's underlying model might still incorporate general knowledge when it combines this knowledge with information it retrieves from knowledge sources or tools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Risks and limits: Turning it off withholds answers",
+      "type": "behaviour",
+      "claim": "With Allow ungrounded responses off, the agent blocks responses in turns that use no knowledge source or tool.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
+      "quote": "When you turn off this setting, the agent blocks any response generated in a turn where it didn't use a knowledge source or tool.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Risks and limits: Turning it off withholds answers",
+      "type": "behaviour",
+      "claim": "A follow-up answered only from conversation history can be blocked when Allow ungrounded responses is off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
+      "quote": "the response is blocked if the agent answers a question from conversation history or general knowledge without calling a knowledge source or tool.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Risks and limits: Turning it off withholds answers",
+      "type": "behaviour",
+      "claim": "With Allow ungrounded responses off, an answer from a knowledge source is returned only if it has an in-text citation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
+      "quote": "When you turn off Allow ungrounded responses, the agent returns an answer from a knowledge source only when the answer includes an in-text citation to that source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Risks and limits: Turning it off withholds answers",
+      "type": "behaviour",
+      "claim": "A correct answer from a source can be withheld if it lacks a citation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
+      "quote": "Occasionally, the model generates a correct answer from a knowledge source but doesn't include a citation for it. When that happens, the agent withholds the answer and responds as though it didn't find any information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Risks and limits: The Documents setting is narrow",
+      "type": "applicability",
+      "claim": "Disallowing Documents uploads only prevents local file uploads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/choose-knowledge-sources",
+      "quote": "Configuring Documents knowledge source to not allow uploads only prevents local file uploads.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Risks and limits: The Documents setting is narrow",
+      "type": "applicability",
+      "claim": "Disallowing Documents does not prevent SharePoint or OneDrive uploads; SharePoint + OneDrive must also be restricted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/choose-knowledge-sources",
+      "quote": "It doesn't prevent makers from adding files from SharePoint or OneDrive.\nTo not allow uploads from SharePoint or OneDrive, configure SharePoint + OneDrive to not allow access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Risks and limits: Uploaded files skip per-user checks",
+      "type": "behaviour",
+      "claim": "The upload-files method allows anyone with permission to the agent to access the file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-unstructured-data",
+      "quote": "The upload files method allows anyone with permission to the agent to access the file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Risks and limits: Uploaded files skip per-user checks",
+      "type": "behaviour",
+      "claim": "SharePoint sources verify user credentials and permission before providing responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-unstructured-data",
+      "quote": "With SharePoint, the user's credentials are verified to ensure they have permission to access the file before providing responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Risks and limits: Turning Dataverse search off breaks sources; What to check",
+      "type": "behaviour",
+      "claim": "Microsoft states that turning off Dataverse search removes the index within 12 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/configure-relevance-search-organization",
+      "quote": "Turning off Dataverse search deprovisions and removes the index within 12 hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Risks and limits: Turning Dataverse search off breaks sources",
+      "type": "behaviour",
+      "claim": "Turning off Dataverse search prevents uploaded-file and SharePoint or OneDrive upload sources from working in agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/user/relevance-search-benefits",
+      "quote": "all users of features, apps, or agents of the environment can't use ... any generative AI experience that relies on Dataverse, like uploaded files or using OneDrive or SharePoint files (via upload) in Microsoft Copilot Studio agents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Risks and limits: Turning Dataverse search off breaks sources",
+      "type": "behaviour",
+      "claim": "Rebuilding a Dataverse search index can take an hour or more for average-size organisations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/configure-relevance-search-organization",
+      "quote": "it creates a fresh index that needs to go through a full sync. Syncing can take an hour or more for average size organizations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Risks and limits: Turning Dataverse search off breaks sources",
+      "type": "behaviour",
+      "claim": "Rebuilding the index can take a couple of days for large organisations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/configure-relevance-search-organization",
+      "quote": "and a couple of days for large organizations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Risks and limits: Turning Dataverse search off breaks sources; What to check",
+      "type": "behaviour",
+      "claim": "Microsoft also cautions that index removal or provisioning can take multiple days depending on indexed-data volume.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/user/relevance-search-benefits",
+      "quote": "Index removal (or provisioning) can take multiple days to be completed, depending on the amount of Dataverse search consumption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Risks and limits: Web search reaches beyond your list",
+      "type": "behaviour",
+      "claim": "For standard-harness agents, enabling web search allows searches across all public websites indexed by Bing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
+      "quote": "When you turn on this setting, your agent can search all public websites indexed by Bing when a user's question might benefit from information on the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Risks and limits: Web search reaches beyond your list",
+      "type": "behaviour",
+      "claim": "Standard-harness web search runs in parallel with searches of websites added as knowledge sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
+      "quote": "This search runs in parallel with searches of public websites you added as knowledge sources. Results from both searches are interleaved.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Risks and limits: Web search reaches beyond your list",
+      "type": "behaviour",
+      "claim": "For Microsoft Copilot harness agents, existing website sources are retained but unused while web search is on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-edit-source",
+      "quote": "Websites you already added are kept but aren't used until you turn web search off.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 95,
-      "where": "Governance controls",
+      "where": "Governance controls: status descriptions",
       "type": "availability",
-      "claim": "The environment-group rules index lists Knowledge sources for agents without a preview label.",
+      "claim": "The rules index lists Knowledge sources for agents without a preview label and declares unlabelled rules generally available, differing from the configuration page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/environment-groups-rules",
-      "quote": "12 | Knowledge sources for agents",
+      "quote": "12 | Knowledge sources for agents\nThe rules that have \"(preview)\" in their name are in public preview, while rules without it are considered generally available.",
       "severity": null,
       "fix": null
     },
     {
       "n": 96,
-      "where": "Governance controls",
-      "type": "availability",
-      "claim": "The rules index considers unlabelled rules generally available, unlike the dedicated setting page's preview designation.",
+      "where": "Governance controls: endpoint filtering; Open questions",
+      "type": "behaviour",
+      "claim": "Two Learn pages say endpoint filtering can restrict the SharePoint or public website locations makers use as knowledge sources.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups-rules",
-      "quote": "The rules that have \"(preview)\" in their name are in public preview, while rules without it are considered generally available.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
+      "quote": "To allow or deny specific endpoints for SharePoint or public websites configured as knowledge sources, or for HTTP request:\nSelect Configure connector > Connector endpoints.",
       "severity": null,
       "fix": null
     },
     {
       "n": 97,
-      "where": "Governance controls; Open questions: fourth bullet",
-      "type": "applicability",
-      "claim": "The choose-knowledge-sources page says endpoint filtering can restrict SharePoint and public website knowledge locations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/choose-knowledge-sources",
-      "quote": "Alternatively, if you want to allow or deny specific endpoints for SharePoint or public websites that makers can use as knowledge sources for their Copilot Studio agents, use endpoint filtering.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 98,
-      "where": "Governance controls; Open questions: fourth bullet",
-      "type": "applicability",
-      "claim": "The data-policy page also describes endpoint filtering for SharePoint and public website knowledge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-      "quote": "To allow or deny specific endpoints for SharePoint or public websites configured as knowledge sources, or for HTTP request: Select Configure connector > Connector endpoints.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 99,
-      "where": "Governance controls; Open questions: fourth bullet",
+      "where": "Governance controls: endpoint filtering; Open questions",
       "type": "behaviour",
-      "claim": "The endpoint-filtering page's exclusive connector list names HTTP, SQL Server, Azure Blob Storage, SMTP and desktop automation but not SharePoint or public website knowledge connectors.",
+      "claim": "The endpoint filtering page lists HTTP, SQL Server, Azure Blob Storage, SMTP and desktop automation connectors, but not SharePoint or public website knowledge-source connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering",
       "quote": "it's exclusively available for the following connectors:\nHTTP\nHTTP with Microsoft Entra ID (AD)\nHTTP Webhook\nSQL Server (includes using SQL Server Connector to access Azure Synapse data warehouse)\nAzure Blob Storage\nSMTP\nBrowser Automation\nUI Automation",
@@ -1115,21 +1093,21 @@
       "fix": null
     },
     {
-      "n": 100,
+      "n": 98,
       "where": "Governance controls: monitoring",
       "type": "behaviour",
       "claim": "Copilot Studio documents analytics for individual knowledge sources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-      "quote": "For analytics about individual knowledge sources, see:",
+      "quote": "For analytics about individual knowledge sources, see:\nGenerated answer rate and quality for conversational agents.\nKnowledge source use for autonomous agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 101,
+      "n": 99,
       "where": "Governance controls: monitoring",
       "type": "behaviour",
-      "claim": "Dataverse search storage reports show which tables are indexed and each table's capacity consumption.",
+      "claim": "Dataverse search storage reports show which tables are indexed and how much capacity each consumes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/configure-relevance-search-organization",
       "quote": "To export usage granular reports and view exactly which tables are being indexed and how much capacity each one consumes, see view dataverse search storage.",
@@ -1137,65 +1115,98 @@
       "fix": null
     },
     {
-      "n": 102,
-      "where": "Open questions: first bullet",
+      "n": 100,
+      "where": "Open questions: existing published agents",
       "type": "absence",
-      "claim": "The Knowledge sources for agents preview page does not explain applicability to agents already published.",
+      "claim": "The Knowledge sources for agents preview page does not state whether the setting applies to already-published agents.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Knowledge sources for agents\" \"default\" \"published\". Read knowledge-sources-for-agents-rule in full and opened agents-experience/knowledge-add-existing-copilot; the preview rule page does not describe enforcement against already-published agents.",
+      "quote": "Searched: \"Knowledge sources for agents\" default published agents API PowerShell Power Platform. Read knowledge-sources-for-agents-rule in full and agents-experience/knowledge-add-existing-copilot; the preview page does not specify treatment of already-published agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 103,
-      "where": "Open questions: third bullet",
-      "type": "absence",
-      "claim": "The Microsoft Copilot harness knowledge-management page does not name the admin setting that disables its web-search toggle.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Copilot harness admin turn off web search Search all websites setting; \"Copilot Studio\" \"web search\" \"admin center\" \"Microsoft Copilot harness\". Read knowledge-edit-source, data-privacy-security-web-search and manage-public-web-access; found no harness-specific setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 104,
-      "where": "Open questions: third bullet",
+      "n": 101,
+      "where": "Open questions: web search",
       "type": "behaviour",
-      "claim": "The Microsoft Copilot harness knowledge-management page says an admin disabling web search disables the maker toggle.",
+      "claim": "The Microsoft Copilot harness knowledge page says an administrator disabling web search leaves the toggle disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-edit-source",
       "quote": "If your admin turned off web search, the toggle is disabled and the setting isn't applied.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 102,
+      "where": "Open questions: web search",
+      "type": "absence",
+      "claim": "The Microsoft Copilot harness knowledge page does not name the administrator setting that disables web search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot harness web search administrator turn off setting Power Platform. Read agents-experience/knowledge-edit-source in full; it states the admin-disabled behavior but names no admin setting. Results for Microsoft Copilot Chat did not establish this harness's control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 103,
+      "where": "What to check: Documents",
+      "type": "behaviour",
+      "claim": "Documents set to Yes allows uploaded documents as knowledge sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
+      "quote": "Yes: Agents can use uploaded documents as knowledge sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 104,
+      "where": "What to check: Documents",
+      "type": "behaviour",
+      "claim": "Documents set to No disallows uploaded documents as knowledge sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
+      "quote": "No: Agents can't use uploaded documents as knowledge sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 105,
+      "where": "What it is: Dataverse authentication",
+      "type": "behaviour",
+      "claim": "Dataverse knowledge sources require the agent's authentication to be Authenticate with Microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-add-dataverse-tables",
+      "quote": "Dataverse tables as knowledge sources require you to set your agent's authentication to Authenticate with Microsoft. The other two options, No authentication and Authenticate manually aren't currently supported.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T03:39:14.550Z",
+    "at": "2027-01-02T09:41:16.688Z",
     "summary": {
       "links": 22,
-      "unreachable": 0,
+      "unreachable": 18,
       "uiPaths": 5,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 4,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness",
@@ -1209,13 +1220,13 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/choose-knowledge-sources",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
@@ -1224,38 +1235,38 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-unstructured-data",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/configure-relevance-search-organization",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/user/relevance-search-benefits",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/search/overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-add-dataverse-tables",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy?view=pa-ps-latest",
@@ -1264,33 +1275,33 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-edit-source",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/environment-groups-rules",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/advanced-generative-actions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-add-existing-copilot",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/employee-self-service/declarative-agent-knowledge-sources",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1299,7 +1310,7 @@
         "side": "ui",
         "governs": "Which knowledge source types agents may use: SharePoint and OneDrive, public websites, uploaded documents",
         "docs": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Security",
           "Data and privacy",
@@ -1309,7 +1320,12 @@
           "Manage knowledge sources"
         ],
         "missing": [
-          "Environment groups or Environments"
+          "Security",
+          "Data and privacy",
+          "Knowledge sources for agents",
+          "Environment groups or Environments",
+          "environment group or environment",
+          "Manage knowledge sources"
         ]
       },
       {
@@ -1344,7 +1360,7 @@
         "side": "ui",
         "governs": "Whether Dataverse search is on in an environment, which Dataverse knowledge sources and uploaded files need",
         "docs": "https://learn.microsoft.com/power-platform/admin/configure-relevance-search-organization",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environments",
@@ -1355,6 +1371,12 @@
           "Turn on search indexing to support Dataverse intelligence  in AI and agent experiences"
         ],
         "missing": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Product",
+          "Features",
+          "Dataverse search",
           "Turn on search indexing to support Dataverse intelligence  in AI and agent experiences"
         ]
       },
@@ -1363,36 +1385,45 @@
         "side": "api",
         "governs": "Whether Dataverse search is on in an environment, which Dataverse knowledge sources and uploaded files need",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-        "reachable": true,
+        "reachable": false,
         "token": "PATCH /organizations(organizationid)",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Whether an agent may answer from the model's general knowledge without using a source or tool",
         "docs": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Generative AI",
           "Knowledge",
           "Allow ungrounded responses"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Generative AI",
+          "Knowledge",
+          "Allow ungrounded responses"
+        ]
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Whether an agent uses tenant graph grounding with semantic search, which adds a charge",
         "docs": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-source-settings",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Generative AI",
           "Tenant graph grounding with semantic search"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Generative AI",
+          "Tenant graph grounding with semantic search"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -1454,6 +1485,12 @@
     },
     {
       "date": "2026-12-15",
+      "status": "verified-with-gaps",
+      "version": 5,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified-with-gaps",
       "version": 5,
       "model": "gpt-6.1-sol"

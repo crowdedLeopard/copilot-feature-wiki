@@ -62,15 +62,17 @@ changes:
     note: "Corrected the classic-page date in Governance guidance (its rollout begins March 1, 2027; read-only timing varies by tenant), narrowed the Data exposure bullet and reworded the rollout line in Scope."
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 35 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 35
-  confirmed: 35
+  claims: 37
+  confirmed: 37
   unconfirmed: 0
   contradicted: 0
   attempts: 0

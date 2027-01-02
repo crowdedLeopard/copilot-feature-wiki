@@ -178,14 +178,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 152 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 174 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 170 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 174
-  confirmed: 174
+  claims: 170
+  confirmed: 170
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -268,8 +270,9 @@ For policies and settings, Microsoft's Insider Risk Management pages document th
 - At what rate are pay-as-you-go indicators charged? The Get started page states the requirement but no rate.
 - Can policies or settings be scripted? Microsoft's Insider Risk Management pages document portal steps only.
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui / admin-path: Settings > Insider Risk Management > Insider risk settings > Global exclusions > Type > exclusion type reaches the relevant exclusion panel. | Found: Under **Insider risk settings**, select **Global exclusions**. 4. In the **Type** panel to the right, select **File types**. 5. In the **File types** panel to the right, select one of the following tabs: | Fix: Keep the valid placeholder and append to the note: 'For individual entries, use File types > Individual file types > Add file type; Keywords > Individual keywords > Exclude these keywords; File paths > Individual file paths > Add file paths to exclude; or Sensitive info types > Individual sensitive info types > Add or edit sensitive info types to exclude.' These final controls are documented at https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions
+- [supported, minor] controls[3].ui / admin-path: Settings > Insider Risk Management > Insider risk settings > Global exclusions > Type > exclusion type reaches the relevant exclusion panel. | Found: Under **Insider risk settings**, select **Global exclusions**. 4. In the **Type** panel to the right, select **File types**. 5. In the **File types** panel to the right, select one of the following tabs: | Fix: Keep the path and append to its note: 'For individual entries, use File types > Individual file types > Add file type; Keywords > Individual keywords > Exclude these keywords; File paths > Individual file paths > Add file paths to exclude; or Sensitive info types > Individual sensitive info types > Add or edit sensitive info types to exclude.' These remaining controls are documented at https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions
+- [supported, minor] controls[8].note / command: Purview role-group membership is managed with Add-RoleGroupMember in Security & Compliance PowerShell. | Found: **Purview-specific roles**Use PowerShell: [Security & Compliance PowerShell] ... Specific cmdlets are: ... [Add-RoleGroupMember] | Fix: Add https://learn.microsoft.com/entra/identity/role-based-access-control/m365-workload-docs to sources to support the existing Security & Compliance PowerShell execution note; no change to the call is needed. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/m365-workload-docs#microsoft-365
 -->

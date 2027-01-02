@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Microsoft Purview Insider Risk Management: what does it detect, who sees it and what does it cost?",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2027-01-02",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,43 +15,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 174,
-    "confirmed": 174,
+    "claims": 170,
+    "confirmed": 170,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 2
   },
-  "summary": "The page passes: Microsoft documentation supports its controls, licensing and descriptions of risk detection and privacy. The global-exclusions route reaches the correct panel, but its note should include the final entry controls; the placeholder itself is valid.",
+  "summary": "The page passes the independent check for January 2, 2027. Microsoft documentation supports its controls, licensing and operating limits; the global-exclusions route stops early on the correct panel, and one supporting PowerShell source should be cited. All 19 links flagged by the automatic check were retrieved through Microsoft Learn, so the earlier HTTP 429 responses do not establish broken links.",
   "claims": [
     {
       "n": 1,
       "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "In the Microsoft Purview portal, Insider Risk Management > Policies > Create policy > Policy template reaches template selection.",
+      "claim": "Microsoft Purview portal > Insider Risk Management > Policies > Create policy > Policy template reaches the template choice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "Go to the **Insider Risk Management** solution.\n3. Select **Policies** in the left navigation.\n4. Select **Create policy** to open the policy workflow.\n5. On the **Policy template** page, choose a policy category and then select the template for the new policy.",
+      "quote": "Go to the **Insider Risk Management** solution. 3. Select **Policies** in the left navigation. 4. Select **Create policy** to open the policy workflow. 5. On the **Policy template** page, choose a policy category and then select the template for the new policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "controls[0].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented a command or API for choosing an Insider Risk Management policy template.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/powershell Insider Risk Management create policy template New Set policy; opened configure and policies. Results document the portal policy workflow, not a template-setting cmdlet or API.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "Microsoft Purview portal > Insider Risk Management > Settings > Policy indicators reaches the indicator settings.",
+      "claim": "Microsoft Purview portal > Insider Risk Management > Settings > Policy indicators reaches indicator settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "In the Microsoft Purview portal, go to **Insider Risk Management** > **Settings** > **Policy indicators**.",
@@ -59,109 +48,54 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "controls[1].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented an automation operation for enabling these Insider Risk Management policy indicators.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com Insider Risk Management policy indicators Choose apps to monitor PowerShell Graph API settings; opened policy-indicators and configure. No operation setting these indicators was returned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
+      "n": 3,
       "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators > Choose apps to monitor reaches generative AI app selection.",
+      "claim": "Policy indicators > Generative AI apps indicators > Choose apps to monitor reaches the app-selection panel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "Expand **Generative AI apps indicators**.\n3. For **Microsoft Copilot experiences** and **Enterprise AI apps**, select **Choose apps to monitor**.",
+      "quote": "2. Expand **Generative AI apps indicators**. 3. For **Microsoft Copilot experiences** and **Enterprise AI apps**, select **Choose apps to monitor**.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 6,
-      "where": "controls[2].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented an automation operation for selecting generative AI apps monitored by these indicators.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com Insider Risk Management policy indicators Choose apps to monitor PowerShell Graph API settings; opened policy-indicators. The documented app-selection procedure is in the portal, not a cmdlet or Graph operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
+      "n": 4,
       "where": "controls[3].ui",
       "type": "admin-path",
       "claim": "Settings > Insider Risk Management > Insider risk settings > Global exclusions > Type > exclusion type reaches the relevant exclusion panel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions",
-      "quote": "Under **Insider risk settings**, select **Global exclusions**.\n4. In the **Type** panel to the right, select **File types**.\n5. In the **File types** panel to the right, select one of the following tabs:",
+      "quote": "Under **Insider risk settings**, select **Global exclusions**. 4. In the **Type** panel to the right, select **File types**. 5. In the **File types** panel to the right, select one of the following tabs:",
       "severity": "minor",
-      "fix": "Keep the valid placeholder and append to the note: 'For individual entries, use File types > Individual file types > Add file type; Keywords > Individual keywords > Exclude these keywords; File paths > Individual file paths > Add file paths to exclude; or Sensitive info types > Individual sensitive info types > Add or edit sensitive info types to exclude.' These final controls are documented at https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions."
+      "fix": "Keep the path and append to its note: 'For individual entries, use File types > Individual file types > Add file type; Keywords > Individual keywords > Exclude these keywords; File paths > Individual file paths > Add file paths to exclude; or Sensitive info types > Individual sensitive info types > Add or edit sensitive info types to exclude.' These remaining controls are documented at https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions."
     },
     {
-      "n": 8,
-      "where": "controls[3].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented an automation operation for these Insider Risk Management global exclusions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com Insider Risk Management global exclusions file types keywords PowerShell API; opened global-exclusions and policies. Results document portal exclusions and detection groups, not an exclusion-setting API or cmdlet.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 5,
       "where": "controls[4].ui",
       "type": "admin-path",
-      "claim": "Settings > Insider Risk Management > Privacy > Show anonymized versions of usernames reaches the username privacy option.",
+      "claim": "Settings > Insider Risk Management > Privacy > Show anonymized versions of usernames reaches the username-privacy option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "Select **Settings** in the upper-right corner of the page.\n3. Select **Insider Risk Management** to go to the Insider Risk Management settings.\n4. Select **Privacy**.\n5. Select the option you want, to show anonymized names or not.",
+      "quote": "Select **Settings** in the upper-right corner of the page. 3. Select **Insider Risk Management** to go to the Insider Risk Management settings. 4. Select **Privacy**. 5. Select the option you want, to show anonymized names or not.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
-      "where": "controls[4].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented an automation operation for the Insider Risk Management username privacy setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com Insider Risk Management privacy anonymized usernames data sharing settings PowerShell Graph API; opened privacy and share-data. Results include Entra risk APIs, but no API setting Insider Risk Management username privacy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
+      "n": 6,
       "where": "controls[5].ui",
       "type": "admin-path",
-      "claim": "Settings > Insider Risk Management > Data sharing > Sharing data with other Microsoft security solutions reaches alert-severity sharing.",
+      "claim": "Settings > Insider Risk Management > Data sharing > Sharing data with other Microsoft security solutions reaches the sharing setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
-      "quote": "In Insider Risk Management settings, select the **Data sharing** setting.\n2. Under the **Sharing data with other Microsoft security solutions** section, turn on the setting.",
+      "quote": "In Insider Risk Management settings, select the **Data sharing** setting. 2. Under the **Sharing data with other Microsoft security solutions** section, turn on the setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
-      "where": "controls[5].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented an automation operation for switching on this alert-severity sharing setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com Insider Risk Management privacy anonymized usernames data sharing settings PowerShell Graph API; opened share-data. Exporting alert metadata is documented, but no operation toggling this sharing setting was returned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
+      "n": 7,
       "where": "controls[6].ui",
       "type": "admin-path",
-      "claim": "Insider Risk Management > Adaptive protection > Adaptive Protection settings > Adaptive Protection reaches the On/Off control.",
+      "claim": "Insider Risk Management > Adaptive protection > Adaptive Protection settings > Adaptive Protection reaches the enable/disable control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "To enable Adaptive Protection, select the **Adaptive Protection settings** tab, and then turn **Adaptive Protection** to *On*.",
@@ -169,18 +103,7 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "controls[6].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented an automation operation for enabling or disabling Insider Risk Management Adaptive Protection.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com Insider Risk Management Adaptive Protection enable disable PowerShell Graph API analytics scan tenant user activity; opened adaptive-protection. Results document its portal toggle, not an API or cmdlet toggling it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
+      "n": 8,
       "where": "controls[7].ui",
       "type": "admin-path",
       "claim": "Settings > Insider Risk Management > Insider risk settings > Analytics reaches Scan your tenant's user activity to identify potential insider risks.",
@@ -191,57 +114,134 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "controls[7].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented an automation operation for switching on this Insider Risk Management analytics scan.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com Insider Risk Management Adaptive Protection enable disable PowerShell Graph API analytics scan tenant user activity; opened configure and settings-analytics. No operation setting the analytics scan toggle was returned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
+      "n": 9,
       "where": "controls[8].ui",
       "type": "admin-path",
-      "claim": "Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users is the solution permissions page's membership route.",
+      "claim": "Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users is the solution-specific documented membership route.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Select **Settings** in the upper-right corner of the page, select **Roles and groups**, then select **Roles groups** in the left navigation pane.\n3. Select the *Insider Risk Management* role group, then select **Edit**.\n4. Select **Choose users**",
+      "quote": "Select **Settings** in the upper-right corner of the page, select **Roles and groups**, then select **Roles groups** in the left navigation pane. 3. Select the *Insider Risk Management* role group, then select **Edit**. 4. Select **Choose users**",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 10,
       "where": "controls[8].api",
       "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member <user> adds the specified user to that role group.",
+      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member <user> adds a member to that role group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group.\nAdd-RoleGroupMember\n    [-Identity] <RoleGroupIdParameter>\n    -Member <SecurityPrincipalIdParameter>",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add to the role group.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
+      "n": 11,
       "where": "controls[9].ui",
       "type": "admin-path",
-      "claim": "Microsoft Purview portal > Audit > Start recording user and admin activity enables auditing when the banner is present.",
+      "claim": "Microsoft Purview portal > Audit > Start recording user and admin activity enables auditing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Select the **Audit** solution card.\n4. Select the **Start recording user and admin activity** banner.",
+      "quote": "Select the **Audit** solution card. ... Select the **Start recording user and admin activity** banner.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 12,
       "where": "controls[9].api",
       "type": "command",
       "claim": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true turns on auditing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Run the following PowerShell command to turn on auditing.\n\n    ```powershell\n    Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
+      "quote": "Run the following PowerShell command to turn on auditing. ... Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "No documented API or PowerShell operation sets the template for a new Insider Risk Management policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management create policy template PowerShell New policy Microsoft Graph API configure. Read configure and policies pages and Learn search results; no operation setting this control was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "No documented API or PowerShell operation configures the global policy-indicator selection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management Policy indicators Choose apps to monitor settings PowerShell Microsoft Graph API. Read policy-indicators and configure pages and search results; no operation setting global indicators was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "No documented API or PowerShell operation selects generative AI apps to monitor.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management Policy indicators Choose apps to monitor settings PowerShell Microsoft Graph API. Read policy-indicators page and search results; no operation setting the app selection was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[3].api",
+      "type": "absence",
+      "claim": "No documented API or PowerShell operation configures these global exclusions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management global exclusions sensitive info types keywords PowerShell API configure. Read global-exclusions page and search results; sensitive-information-type creation is not an exclusion-setting operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[4].api",
+      "type": "absence",
+      "claim": "No documented API or PowerShell operation sets username anonymisation in Insider Risk Management.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management privacy anonymized usernames data sharing settings PowerShell Microsoft Graph API. Read privacy page and results; Entra risky-user operations do not set Insider Risk Management privacy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[5].api",
+      "type": "absence",
+      "claim": "No documented API or PowerShell operation enables the alert-severity data-sharing setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management privacy anonymized usernames data sharing settings PowerShell Microsoft Graph API. Read share-data page and results; documented alert-export/read-write APIs do not enable this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[6].api",
+      "type": "absence",
+      "claim": "No documented API or PowerShell operation turns Insider Risk Management Adaptive Protection on or off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management Adaptive Protection enable disable PowerShell Microsoft Graph API settings. Read adaptive-protection and search results; Conditional Access configuration is not the Adaptive Protection enable/disable operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[7].api",
+      "type": "absence",
+      "claim": "No documented API or PowerShell operation enables Insider Risk Management analytics scanning.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management analytics scanning enable PowerShell Microsoft Graph API. Read configure, settings-analytics and search results; Entra risk queries and alert APIs do not enable analytics scanning.",
       "severity": null,
       "fix": null
     },
@@ -249,7 +249,7 @@
       "n": 21,
       "where": "controls[0].note",
       "type": "role",
-      "claim": "The Insider Risk Management role group can configure policies.",
+      "claim": "Insider Risk Management and Insider Risk Management Admins role groups can configure policies and settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "| Configure policies and settings | Yes | Yes | No | No | No | No |",
@@ -260,29 +260,18 @@
       "n": 22,
       "where": "controls[0].note",
       "type": "role",
-      "claim": "The Insider Risk Management Admins role group can configure policies.",
+      "claim": "Creating quick policies requires an unrestricted administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Configure policies and settings | Yes | Yes | No | No | No | No |",
+      "quote": "| Create quick policies | Not allowed, if scoped | Not allowed, if scoped | Never allowed | Never allowed | Never allowed |",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "Creating quick policies requires an unrestricted administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
-      "quote": "You must be an unrestricted administrator to create quick policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
       "where": "controls[0].note",
       "type": "behaviour",
-      "claim": "The Policy template page asks the administrator to choose a category and then a template.",
+      "claim": "The Policy template page asks the administrator to choose a category and template.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "On the **Policy template** page, choose a policy category and then select the template for the new policy.",
@@ -290,54 +279,32 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[1].note; Cost and licensing",
-      "type": "licensing",
-      "claim": "Some Insider Risk Management indicators require enabled pay-as-you-go billing.",
+      "n": 24,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "The Policy indicators page allows selection of one or more indicators.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "Some indicators included in Insider Risk Management require that you enable the [pay-as-you-go billing model](purview-billing-models) for your organization.",
+      "quote": "Select **Settings**, then select **Policy indicators**. 2. Select one or more policy indicators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Choose apps to monitor is offered under Microsoft Copilot experiences and Enterprise AI apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "For **Microsoft Copilot experiences** and **Enterprise AI apps**, select **Choose apps to monitor**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "Administrators select one or more indicators on Policy indicators.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "Select **Settings**, then select **Policy indicators**.\n2. Select one or more policy indicators.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[2].note; Cost and licensing",
-      "type": "behaviour",
-      "claim": "Signals from a deselected generative AI app are not processed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "When an app is deselected, signals from that app aren't processed and no cost is incurred.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
       "where": "controls[2].note",
       "type": "behaviour",
-      "claim": "Choose apps to monitor applies to Microsoft Copilot experiences and Enterprise AI apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "For **Microsoft Copilot experiences** and **Enterprise AI apps** only, you can review and deselect apps to optimize costs and reduce alert noise.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[2].note",
-      "type": "behaviour",
-      "claim": "The side panel allows selecting or clearing each app's checkbox.",
+      "claim": "Each app can be selected or cleared using a checkbox in the side panel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "From the side panel, you can select or clear the checkbox for each app to include or exclude it from monitoring.",
@@ -345,13 +312,46 @@
       "fix": null
     },
     {
+      "n": 27,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "Global exclusions support individual or grouped file types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions",
+      "quote": "**Individual file types**. To add file types one at a time, select **Add file type** ... **File type groups**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "Global exclusions support individual or grouped keywords.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions",
+      "quote": "**Individual keywords**. To add keywords one at a time, enter a keyword in the **Exclude these keywords** field ... **Keyword groups**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "Global exclusions support individual or grouped file paths.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions",
+      "quote": "**Individual file paths**. To add an individual file path, select **Add file paths to exclude** ... **File path groups**.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 30,
       "where": "controls[3].note",
       "type": "behaviour",
-      "claim": "Global exclusions provides File types, Keywords, File paths and Sensitive info types choices.",
+      "claim": "Files containing excluded sensitive info types are still risk scored.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions",
-      "quote": "In the **Type** panel to the right, select **File types**.\nIn the **Type** panel to the right, select **Keywords**.\nIn the **Type** panel to the right, select **File paths**.\nIn the **Type** panel to the right, select **Sensitive info types**.",
+      "quote": "If a file contains any sensitive info type you identify in this section, the system risk scores the file",
       "severity": null,
       "fix": null
     },
@@ -359,10 +359,10 @@
       "n": 31,
       "where": "controls[3].note",
       "type": "behaviour",
-      "claim": "The exclusion panels provide individual-entry and group tabs.",
+      "claim": "Activities involving content related to excluded sensitive info types are not shown.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions",
-      "quote": "**Individual file types**. To add file types one at a time, select **Add file type**, enter a file type, and then press Enter.\n**File type groups**.",
+      "quote": "the system risk scores the file but doesn't show activities involving content related to sensitive info types.",
       "severity": null,
       "fix": null
     },
@@ -379,31 +379,9 @@
     },
     {
       "n": 33,
-      "where": "controls[3].note",
-      "type": "behaviour",
-      "claim": "A file containing an excluded sensitive info type is still risk scored.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions",
-      "quote": "If a file contains any sensitive info type you identify in this section, the system risk scores the file but doesn't show activities involving content related to sensitive info types.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[3].note",
-      "type": "behaviour",
-      "claim": "Activities involving content related to excluded sensitive info types are not shown.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions",
-      "quote": "the system risk scores the file but doesn't show activities involving content related to sensitive info types.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
       "where": "controls[4].note",
       "type": "applicability",
-      "claim": "Username anonymisation applies to all Insider Risk Management policies.",
+      "claim": "The username-anonymisation setting applies to all policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
       "quote": "Choosing this setting anonymizes all users with current and past policy matches and applies to all policies.",
@@ -411,7 +389,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 34,
       "where": "controls[6].note",
       "type": "behaviour",
       "claim": "Adaptive Protection can be turned On or Off.",
@@ -422,10 +400,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 35,
       "where": "controls[6].note",
       "type": "behaviour",
-      "claim": "Adaptive Protection insider risk levels can take up to 36 hours to appear after enabling it.",
+      "claim": "Insider risk levels can take up to 36 hours to appear after Adaptive Protection is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "It might take up to 36 hours before you can expect to see Adaptive Protection insider risk levels and data loss prevention, data lifecycle management, and Conditional Access actions applied to applicable user activities.",
@@ -433,10 +411,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 36,
       "where": "controls[7].note",
       "type": "role",
-      "claim": "Members of Insider Risk Management can enable analytics.",
+      "claim": "Analytics can be enabled by members of Insider Risk Management, Insider Risk Management Admins or Microsoft 365 Global admin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "To enable insider risk analytics, you must be a member of the *Insider Risk Management*, *Insider Risk Management Admins*, or Microsoft 365 *Global admin* role group.",
@@ -444,43 +422,21 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[7].note",
-      "type": "role",
-      "claim": "Members of Insider Risk Management Admins can enable analytics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "To enable insider risk analytics, you must be a member of the *Insider Risk Management*, *Insider Risk Management Admins*, or Microsoft 365 *Global admin* role group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[7].note",
-      "type": "role",
-      "claim": "Microsoft 365 Global admins can enable analytics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "To enable insider risk analytics, you must be a member of the *Insider Risk Management*, *Insider Risk Management Admins*, or Microsoft 365 *Global admin* role group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
+      "n": 37,
       "where": "controls[8].note",
       "type": "command",
-      "claim": "Add-RoleGroupMember is available in Security & Compliance PowerShell.",
+      "claim": "Purview role-group membership is managed with Add-RoleGroupMember in Security & Compliance PowerShell.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Applicable: Exchange Server 2010, Exchange Server 2013, Exchange Server 2016, Exchange Server 2019, Exchange Server SE, Exchange Online, Security & Compliance, Built-in security add-on for on-premises mailboxes",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/m365-workload-docs#microsoft-365",
+      "quote": "**Purview-specific roles**Use PowerShell: [Security & Compliance PowerShell] ... Specific cmdlets are: ... [Add-RoleGroupMember]",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/entra/identity/role-based-access-control/m365-workload-docs to sources to support the existing Security & Compliance PowerShell execution note; no change to the call is needed."
     },
     {
-      "n": 42,
-      "where": "controls[8].note; Governance controls",
+      "n": 38,
+      "where": "controls[8].note",
       "type": "behaviour",
-      "claim": "Role group permissions can take up to 30 minutes to apply.",
+      "claim": "Role-group permission changes can take up to 30 minutes to apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "After configuring your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
@@ -488,21 +444,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[8].note",
-      "type": "admin-path",
-      "claim": "The general Purview permissions page gives Settings > Roles and scopes > Role groups > role group > Edit > Choose users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Go to **Settings** > **Roles and scopes**\n2. Select **Role groups**.\n3. On **Role groups for Microsoft Purview solutions**, select a Microsoft Purview role group you want to add users to. Select **Edit** on the control bar.\n4. On **Edit members of the role group**, select **Choose users**",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
+      "n": 39,
       "where": "controls[9].note",
       "type": "role",
-      "claim": "Enabling or disabling auditing requires the Audit Logs role in Exchange Online.",
+      "claim": "Turning auditing on or off requires the Audit Logs role in Exchange Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
       "quote": "You must be assigned the *Audit Logs* role in Exchange Online to turn auditing on or off.",
@@ -510,20 +455,9 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 40,
       "where": "controls[9].note",
-      "type": "command",
-      "claim": "The audit ingestion command should run in Exchange Online PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Complete the following steps to turn on auditing by using Exchange Online PowerShell:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[9].note",
-      "type": "behaviour",
+      "type": "default",
       "claim": "The Start recording user and admin activity banner appears when auditing is off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
@@ -532,10 +466,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "What it is; title",
+      "n": 41,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Microsoft Purview Insider Risk Management is a compliance solution for detecting internal risky activity.",
+      "claim": "Insider Risk Management is a compliance solution for detecting, investigating and acting on internal risky activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management",
       "quote": "Microsoft Purview Insider Risk Management is a compliance solution that helps minimize internal risks by enabling you to detect, investigate, and act on malicious and inadvertent activities in your organization.",
@@ -543,54 +477,43 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 42,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Insider Risk Management supports investigating risky activity.",
+      "claim": "The solution addresses malicious insider activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management",
-      "quote": "enabling you to detect, investigate, and act on malicious and inadvertent activities in your organization.",
+      "quote": "detect, investigate, and act on malicious and inadvertent activities in your organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 43,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Insider Risk Management supports acting on risky activity.",
+      "claim": "The solution addresses inadvertent insider activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management",
-      "quote": "enabling you to detect, investigate, and act on malicious and inadvertent activities in your organization.",
+      "quote": "detect, investigate, and act on malicious and inadvertent activities in your organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 44,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "The solution covers malicious activity.",
+      "claim": "Administrators define which users insider risk policies include.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management",
-      "quote": "malicious and inadvertent activities in your organization.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "Insider Risk Management policies determine which users are in scope",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 45,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "The solution covers inadvertent activity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management",
-      "quote": "malicious and inadvertent activities in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "summary; What it is; Why it matters",
-      "type": "behaviour",
-      "claim": "Administrators define policy user scope.",
+      "claim": "Administrators define which risk indicators policies use for alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
       "quote": "Insider Risk Management policies determine which users are in scope and which types of risk indicators are configured for alerts.",
@@ -598,40 +521,29 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "summary; What it is; Why it matters",
+      "n": 46,
+      "where": "summary",
       "type": "behaviour",
-      "claim": "Administrators define which risk indicators policies use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
-      "quote": "By using templates, you can select specific risk indicators and customize event thresholds for policy indicators, effectively customizing risk scores, and level and frequency of alerts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "summary; What it is",
-      "type": "behaviour",
-      "claim": "Policies assign risk scores to user activity.",
+      "claim": "Policy indicators determine risk scores for in-scope users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "Indicators included in Insider Risk Management policies determine a risk score for an in-scope user.",
+      "quote": "**Policy indicators**: Indicators included in Insider Risk Management policies determine a risk score for an in-scope user.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "summary; What it is",
+      "n": 47,
+      "where": "summary",
       "type": "behaviour",
-      "claim": "Activity matching policy conditions raises alerts for review.",
+      "claim": "Policy-related user activity can generate alerts for analysts.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management",
-      "quote": "Risk indicators automatically generate alerts when they match policy conditions.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "Policies collect signals and trigger alerts when users perform activities related to the indicators.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 48,
       "where": "What it is: Signals",
       "type": "behaviour",
       "claim": "Insider Risk Management uses Microsoft 365 logs.",
@@ -642,7 +554,7 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 49,
       "where": "What it is: Signals",
       "type": "behaviour",
       "claim": "Insider Risk Management uses Microsoft Graph logs.",
@@ -653,10 +565,10 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "What it is: Signals; Risks and limits; controls[9]",
+      "n": 50,
+      "where": "What it is: Signals",
       "type": "applicability",
-      "claim": "Enabling the Microsoft 365 audit log is a prerequisite for Insider Risk Management.",
+      "claim": "Enabling the Microsoft 365 audit log is an Insider Risk Management prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "## Step 2 (required): Enable the Microsoft 365 audit log",
@@ -664,10 +576,10 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "What it is: Signals; Risks and limits; controls[9]",
+      "n": 51,
+      "where": "What it is: Signals",
       "type": "applicability",
-      "claim": "Insider Risk Management policies read the Microsoft 365 audit log to detect risk activities.",
+      "claim": "Insider risk policies use the Microsoft 365 audit log to detect risk activities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Insider risk policies and analytics scans use this log to detect risk activities.",
@@ -675,32 +587,32 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "What it is: Signals; Risks and limits",
+      "n": 52,
+      "where": "What it is: Signals",
       "type": "applicability",
-      "claim": "Insider Risk Management analytics scans read the Microsoft 365 audit log.",
+      "claim": "Analytics scans use the Microsoft 365 audit log to detect risk activities.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
-      "quote": "**Microsoft 365 audit logs**: Included in all scans, this primary source helps you identify most of the potentially risky activities.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Insider risk policies and analytics scans use this log to detect risk activities.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 53,
       "where": "What it is: Policies",
       "type": "behaviour",
-      "claim": "Each policy is built from a template.",
+      "claim": "Insider risk policies are created from templates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management",
-      "quote": "You create [Insider Risk Management policies](insider-risk-management-policies) by using predefined templates and policy conditions",
+      "quote": "You create [Insider Risk Management policies] by using predefined templates and policy conditions that define which triggering events and risk indicators to examine in your organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 54,
       "where": "What it is: Policies",
       "type": "default",
-      "claim": "All global indicators are disabled by default until indicators are selected.",
+      "claim": "Global indicators are disabled by default until the administrator selects indicators.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "All global indicators are disabled by default; **you must select one or more indicators to configure an Insider Risk Management policy**.",
@@ -708,10 +620,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 55,
       "where": "What it is: Policies",
       "type": "behaviour",
-      "claim": "The Get started page requires configuring a policy before risky activities can trigger alerts.",
+      "claim": "The Get started page requires a configured policy before potentially risky activities trigger alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Before potentially risky activities can trigger alerts, you must configure a policy.",
@@ -719,21 +631,21 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 56,
       "where": "What it is: Policies",
       "type": "default",
-      "claim": "Risky Agents is automatically present and ready to generate alerts when the service is set up.",
+      "claim": "The Risky Agents policy is automatically present and ready to generate alerts when the service is set up.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "The Risky Agents (preview) policy is available by default to all organizations with supported licenses. When the service is set up, this policy is automatically present and ready to generate alerts based on observed agent activity.",
+      "quote": "When the service is set up, this policy is automatically present and ready to generate alerts based on observed agent activity.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 57,
       "where": "What it is: Policies",
       "type": "availability",
-      "claim": "Risky Agents is preview.",
+      "claim": "The Risky Agents policy is preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
       "quote": "The Risky Agents (preview) policy provides out-of-the-box coverage for common risk scenarios associated with AI agents.",
@@ -741,32 +653,21 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "What it is: Policies",
-      "type": "behaviour",
-      "claim": "The policy dashboard separates user policies and agent policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
-      "quote": "Your policies are separated into two categories: **User policy** and **Agent policy**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
+      "n": 58,
       "where": "What it is: Policies",
       "type": "applicability",
-      "claim": "Risky Agents supports Copilot Studio agents.",
+      "claim": "The Risky Agents policy supports Copilot Studio agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "The Risky Agents (preview) policy supports the following agent types:\n\n- Copilot Studio agents",
+      "quote": "The Risky Agents (preview) policy supports the following agent types: - Copilot Studio agents",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 59,
       "where": "What it is: Policies",
       "type": "applicability",
-      "claim": "Risky Agents supports Microsoft Foundry agents.",
+      "claim": "The Risky Agents policy supports Microsoft Foundry agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
       "quote": "- Microsoft Foundry agents",
@@ -774,10 +675,21 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "What it is: Triage and cases",
+      "n": 60,
+      "where": "What it is: Policies",
       "type": "behaviour",
-      "claim": "New alerts have Needs review status.",
+      "claim": "The policy dashboard separates User policy and Agent policy categories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "Your policies are separated into two categories: **User policy** and **Agent policy**. Switch between the two to locate relevant policy details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "What it is: Triage and cases",
+      "type": "default",
+      "claim": "New alerts receive Needs review status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management",
       "quote": "New user activities that need investigation automatically generate alerts and assign them a *Needs review* status.",
@@ -785,7 +697,7 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 62,
       "where": "What it is: Triage and cases",
       "type": "behaviour",
       "claim": "Reviewers can resolve an alert by opening a new case.",
@@ -796,10 +708,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 63,
       "where": "What it is: Triage and cases",
       "type": "behaviour",
-      "claim": "Reviewers can assign an alert to an existing case.",
+      "claim": "Reviewers can add an alert to an existing case.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management",
       "quote": "Resolve alerts by opening a new case, assigning the alert to an existing case, or dismissing the alert.",
@@ -807,7 +719,7 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 64,
       "where": "What it is: Triage and cases",
       "type": "behaviour",
       "claim": "Reviewers can dismiss an alert.",
@@ -818,21 +730,21 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 65,
       "where": "What it is: Triage and cases",
       "type": "behaviour",
-      "claim": "Cases can be escalated to Microsoft Purview eDiscovery (Premium).",
+      "claim": "A case can be escalated to Microsoft Purview eDiscovery (Premium).",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management",
-      "quote": "Escalating a case for investigation allows you to transfer data and management of the case to Microsoft Purview eDiscovery (Premium).",
+      "quote": "**eDiscovery (Premium)**: Escalating a case for investigation allows you to transfer data and management of the case to Microsoft Purview eDiscovery (Premium).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
-      "where": "What it is: Analytics; controls[7]",
+      "n": 66,
+      "where": "What it is: Analytics",
       "type": "behaviour",
-      "claim": "Analytics can evaluate user activity without configuring policies.",
+      "claim": "Analytics evaluates user activity without requiring any insider risk policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
       "quote": "Microsoft Purview Insider Risk Management analytics enables you to evaluate potential insider risks in your organization without configuring any insider risk policies.",
@@ -840,10 +752,10 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 67,
       "where": "What it is: Analytics",
       "type": "behaviour",
-      "claim": "Analytics helps identify what policy types and scope to configure.",
+      "claim": "Analytics helps identify what policies to create and how broadly to scope them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
       "quote": "help determine what types of Insider Risk Management policies to configure and how broadly to scope them.",
@@ -851,120 +763,109 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "What it is: Neighbours; controls[6]",
+      "n": 68,
+      "where": "What it is: Neighbours",
       "type": "applicability",
       "claim": "Adaptive Protection uses insider risk levels to drive DLP policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "Adaptive protection dynamically assigns appropriate data loss prevention, data lifecycle management, and Conditional Access policies to users based on the insider risk levels",
+      "quote": "The data loss prevention policy applies protection actions for any user assigned to insider risk levels included in the data loss prevention policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "What it is: Neighbours",
+      "type": "applicability",
+      "claim": "Adaptive Protection integrates with data lifecycle management in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "- [Microsoft Purview Data Lifecycle Management (preview)]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "What it is: Neighbours",
+      "type": "applicability",
+      "claim": "Adaptive Protection integrates with Conditional Access in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "- [Microsoft Entra Conditional Access (preview)]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "What it is: Neighbours",
+      "type": "applicability",
+      "claim": "Data sharing makes alert-severity information available in Microsoft Defender XDR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "You can share alert severity levels from Insider Risk Management ... - [Microsoft Defender XDR]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "What it is: Neighbours",
+      "type": "applicability",
+      "claim": "Data sharing makes alert-severity information available in Communication Compliance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "- [Microsoft Purview Communication Compliance]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "What it is: Neighbours",
+      "type": "applicability",
+      "claim": "Data sharing makes alert-severity information available in DLP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "- [Microsoft Purview Data Loss Prevention (DLP)]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Some policy templates require an HR connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-plan",
+      "quote": "For the **Data theft by departing users** template, configure a Microsoft 365 HR connector to periodically import resignation and termination date information",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Using high-severity DLP alerts as the trigger requires a DLP policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Configure the **Incident reports** setting in the DLP policy for Insider Risk Management used with these templates for *High* severity level alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Some policy templates require Microsoft Defender for Endpoint integration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-plan",
+      "quote": "For the **Security policy violation** template, enable Microsoft Defender for Endpoint for Insider Risk Management integration",
       "severity": null,
       "fix": null
     },
     {
       "n": 77,
-      "where": "What it is: Neighbours; controls[6]",
-      "type": "applicability",
-      "claim": "Adaptive Protection integrates with data lifecycle management in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "- [Microsoft Purview Data Lifecycle Management (preview)](data-lifecycle-management)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "What it is: Neighbours; controls[6]",
-      "type": "applicability",
-      "claim": "Adaptive Protection integrates with Conditional Access in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-      "quote": "- [Microsoft Entra Conditional Access (preview)](/en-us/entra/identity/conditional-access/overview)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "What it is: Neighbours; controls[5]; What to check",
-      "type": "applicability",
-      "claim": "Data sharing passes alert severity to Microsoft Defender XDR.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
-      "quote": "You can share alert severity levels from Insider Risk Management to bring unique user context to alert investigation experiences in the following Microsoft security solutions:\n\n- [Microsoft Defender XDR](/en-us/defender-xdr/irm-investigate-alerts-defender)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "What it is: Neighbours; controls[5]; What to check",
-      "type": "applicability",
-      "claim": "Data sharing passes alert severity to Communication Compliance.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
-      "quote": "For every [Communication Compliance](communication-compliance-policies) policy match, you can view the user risk severity associated with the sender.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "What it is: Neighbours; controls[5]; What to check",
-      "type": "applicability",
-      "claim": "Data sharing passes alert severity to DLP.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
-      "quote": "the DLP alerts queue includes an **Insider risk severity** column with values of *High*, *Medium*, *Low*, or *None*.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Role groups determine access to Insider Risk Management features and investigations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "The level of access you have to Insider Risk Management features depends on which role group you're assigned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Some templates require an HR connector.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "The Microsoft 365 HR connector is required when using the following policy templates:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Using high-severity DLP alerts as triggers requires configuring a DLP policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "If you select the **User matches a data loss prevention (DLP) policy triggering event** option, you must select a DLP policy from the DLP policy dropdown list",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Security violation policies require Microsoft Defender for Endpoint integration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "If you create security violation policies, you need to configure Microsoft Defender for Endpoint in your organization and enable Defender for Endpoint for Insider Risk Management integration",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
       "where": "Why it matters",
       "type": "default",
-      "claim": "Microsoft describes users as pseudonymised by default.",
+      "claim": "Users are pseudonymised by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
       "quote": "Built with privacy by design, users are pseudonymized by default",
@@ -972,21 +873,21 @@
       "fix": null
     },
     {
-      "n": 87,
-      "where": "Why it matters; controls[4]",
+      "n": 78,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "The Privacy setting determines whether analysts see usernames or anonymised names.",
+      "claim": "The Privacy setting determines whether analysts see usernames or anonymised versions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "The solution anonymizes the names of users to prevent admins, data investigators, and reviewers from seeing who is associated with policy alerts.",
+      "quote": "**Show anonymized versions of usernames**: The solution anonymizes the names of users to prevent admins, data investigators, and reviewers from seeing who is associated with policy alerts.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 88,
+      "n": 79,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft states that customers are solely responsible for lawful use of the service.",
+      "claim": "Microsoft assigns customers responsibility for using the service in compliance with applicable laws.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Customers are solely responsible for using the Insider Risk Management service, and any associated feature or service in compliance with all applicable laws",
@@ -994,10 +895,10 @@
       "fix": null
     },
     {
-      "n": 89,
+      "n": 80,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft's planning page asks administrators to identify stakeholders for acting on alerts and cases before deployment.",
+      "claim": "Microsoft's planning guidance asks organisations to identify stakeholders for acting on alerts and cases.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-plan",
       "quote": "Identify the appropriate stakeholders in your organization to collaborate for taking actions on Insider Risk Management alerts and cases.",
@@ -1005,54 +906,54 @@
       "fix": null
     },
     {
-      "n": 90,
+      "n": 81,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The service description includes Insider Risk Management in Microsoft 365 E5/A5/G5.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| --- | --- |\n| Insider Risk Management | Included |",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management | ... | Insider Risk Management | Included |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 91,
+      "n": 82,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The service description includes Insider Risk Management in Microsoft Purview Suite/EDU/GOV/FLW.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| --- | --- |\n| Insider Risk Management | Included |",
+      "quote": "Microsoft Purview Suite/EDU/GOV/FLW ... | Insider Risk Management | Included |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 92,
+      "n": 83,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The service description includes Insider Risk Management in Microsoft Defender + Purview Suite FLW.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| --- | --- |\n| Insider Risk Management | Included |",
+      "quote": "Microsoft Defender + Purview Suite FLW ... | Insider Risk Management | Included |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 93,
+      "n": 84,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The service description includes the solution in Microsoft 365 E5/A5/F5/G5 Insider Risk Management.",
+      "claim": "The service description includes Insider Risk Management in Microsoft 365 E5/A5/F5/G5 Insider Risk Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| --- | --- |\n| Insider Risk Management | Included |",
+      "quote": "Microsoft 365 E5/A5/F5/G5 Insider Risk Management ... | Insider Risk Management | Included |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 94,
+      "n": 85,
       "where": "Cost and licensing",
       "type": "availability",
-      "claim": "Microsoft documents availability in tenant regions supported by Azure service dependencies.",
+      "claim": "Availability is documented for tenants in regions supported by Azure service dependencies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Insider Risk Management is currently available in tenants hosted in geographical regions and countries supported by Azure service dependencies.",
@@ -1060,10 +961,10 @@
       "fix": null
     },
     {
-      "n": 95,
+      "n": 86,
       "where": "Cost and licensing",
       "type": "availability",
-      "claim": "The Adaptive Protection page says Insider Risk Management is available for commercial clouds but not US Government cloud programs.",
+      "claim": "The Adaptive Protection page says Insider Risk Management is available for commercial clouds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
       "quote": "Insider Risk Management is available for commercial clouds but isn't available for US Government cloud programs at this time.",
@@ -1071,32 +972,54 @@
       "fix": null
     },
     {
-      "n": 96,
+      "n": 87,
       "where": "Cost and licensing",
       "type": "availability",
+      "claim": "The Adaptive Protection page says Insider Risk Management is not available for US Government cloud programs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
+      "quote": "Insider Risk Management is available for commercial clouds but isn't available for US Government cloud programs at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Cost and licensing",
+      "type": "behaviour",
       "claim": "The planning page describes migration between government and commercial clouds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-plan",
-      "quote": "If you migrate your organization from the Microsoft 365 US Government Cloud to the worldwide commercial cloud or from the worldwide commercial cloud to the Government Cloud, active cases and alerts don't migrate.",
+      "quote": "If you migrate your organization from the Microsoft 365 US Government Cloud to the worldwide commercial cloud or from the worldwide commercial cloud to the Government Cloud",
       "severity": null,
       "fix": null
     },
     {
-      "n": 97,
+      "n": 89,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The cited Microsoft pages do not reconcile their government-cloud statements.",
+      "claim": "The cited pages do not reconcile their government-cloud statements.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: government and commercial cloud passages in adaptive-protection and plan; opened both in full. Adaptive Protection excludes US Government cloud programs; plan describes migration both ways without explaining that availability statement.",
+      "quote": "Searched: government and commercial cloud statements in adaptive-protection and plan. Read both passages and surrounding sections; neither explains how the availability exclusion relates to the migration guidance.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 98,
-      "where": "Cost and licensing; summary",
+      "n": 90,
+      "where": "controls[1].note; Cost and licensing",
       "type": "cost",
-      "claim": "The Purview portal Usage center shows usage for pay-as-you-go and per-user licensing.",
+      "claim": "Some indicators are available only after enabling pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Some indicators included in Insider Risk Management are only available if you enable the [pay-as-you-go billing model] for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "The Purview portal Usage center helps administrators understand and manage usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "To help you understand and manage your usage, Microsoft Purview provides a **Usage center** in the Microsoft Purview portal.",
@@ -1104,7 +1027,7 @@
       "fix": null
     },
     {
-      "n": 99,
+      "n": 92,
       "where": "Cost and licensing",
       "type": "default",
       "claim": "All available Microsoft Copilot experiences and Enterprise AI apps are selected by default.",
@@ -1115,10 +1038,10 @@
       "fix": null
     },
     {
-      "n": 100,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "No cost is incurred for a deselected app's unprocessed signals.",
+      "n": 93,
+      "where": "controls[2].note; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Signals from a deselected generative AI app are not processed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "When an app is deselected, signals from that app aren't processed and no cost is incurred.",
@@ -1126,21 +1049,32 @@
       "fix": null
     },
     {
-      "n": 101,
+      "n": 94,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "No cost is incurred for a deselected generative AI app's unprocessed signals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "When an app is deselected, signals from that app aren't processed and no cost is incurred.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Forensic evidence is an opt-in capacity add-on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "[Forensic evidence](/en-us/microsoft-365/compliance/insider-risk-management-forensic-evidence) is an opt-in, capacity add-on feature in Microsoft Purview Insider Risk Management",
+      "quote": "[Forensic evidence] is an opt-in, capacity add-on feature in Microsoft Purview Insider Risk Management",
       "severity": null,
       "fix": null
     },
     {
-      "n": 102,
+      "n": 96,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Forensic evidence is sold in units of 100 GB per month.",
+      "claim": "Forensic evidence capacity is sold in units of 100 GB per month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "Customers can purchase the forensic evidence add-on in units of 100 GB per month.",
@@ -1148,10 +1082,10 @@
       "fix": null
     },
     {
-      "n": 103,
+      "n": 97,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Forensic evidence capacity is metered on tenant-level ingestion for users scoped in forensic evidence policies.",
+      "claim": "Purchased forensic evidence capacity is metered on ingestion for users scoped in forensic evidence policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "The purchased capacity will be metered based on forensic evidence ingestion at the tenant level for the users scoped in forensic evidence policies configured by admins.",
@@ -1159,43 +1093,43 @@
       "fix": null
     },
     {
-      "n": 104,
+      "n": 98,
       "where": "Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "The Get started page states the pay-as-you-go indicator requirement but no rate.",
+      "claim": "The Get started page states the pay-as-you-go requirement but no indicator price rate.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com Insider Risk Management Get started pay as you go indicators rate pricing forensic evidence; opened configure in full. Its Pay-as-you-go billing section states the requirement and links billing pages but publishes no rate.",
+      "quote": "Searched: Insider Risk Management pay as you go indicators pricing rate forensic evidence cost. Read configure billing section and searched its full text for price, pricing, rate and currency; it names billing requirements but no indicator rate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 105,
+      "n": 99,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The Get started page states no forensic evidence rate.",
+      "claim": "The Get started page states no forensic evidence price rate.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com Insider Risk Management Get started pay as you go indicators rate pricing forensic evidence; opened configure in full. Configure forensic evidence describes the capability and links setup guidance without a rate.",
+      "quote": "Searched: Insider Risk Management pay as you go indicators pricing rate forensic evidence cost. Read configure forensic-evidence section and searched its full text for price, pricing, rate, 100 GB and currency; no forensic evidence rate is given there.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 106,
+      "n": 100,
       "where": "Risks and limits: Auditing",
       "type": "default",
       "claim": "Auditing is not enabled by default for Small and Medium Business licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Auditing isn't enabled by default for [Small and Medium Business (SMB) licenses](https://adoption.microsoft.com/small-and-medium-business/), including Microsoft 365 Business Basic, Business Standard, and Business Premium.",
+      "quote": "Auditing isn't enabled by default for [Small and Medium Business (SMB) licenses], including Microsoft 365 Business Basic, Business Standard, and Business Premium.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 107,
+      "n": 101,
       "where": "Risks and limits: Auditing",
       "type": "behaviour",
-      "claim": "Auditing might be off because another administrator disabled it.",
+      "claim": "Another administrator may have turned Microsoft 365 auditing off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "If auditing is disabled for your organization, it might be because another administrator has turned it off.",
@@ -1203,7 +1137,7 @@
       "fix": null
     },
     {
-      "n": 108,
+      "n": 102,
       "where": "Risks and limits: Auditing",
       "type": "behaviour",
       "claim": "The Insider Risk Management audit log is independent of the Microsoft 365 audit log.",
@@ -1214,164 +1148,175 @@
       "fix": null
     },
     {
-      "n": 109,
-      "where": "Risks and limits: Auditing",
-      "type": "behaviour",
-      "claim": "A working Insider Risk Management audit log does not establish that Microsoft 365 audit ingestion is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
-      "quote": "Disabling Microsoft 365 auditing doesn't impact activity auditing within Insider Risk Management.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 110,
+      "n": 103,
       "where": "Risks and limits: User limits",
       "type": "behaviour",
       "claim": "Most policy templates have a maximum number of users in scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-limits",
-      "quote": "## Maximum number of users in scope for a policy template",
+      "quote": "| [Data leaks by priority users] | 1,000 | ... | [Data leaks by risky users] | 7,500 | ... | [Data leaks] | 15,000 | ... | [Data theft by departing users] | 20,000 | ... | [Forensic evidence] | Unlimited |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 111,
+      "n": 104,
       "where": "Risks and limits: User limits",
       "type": "behaviour",
       "claim": "Data leaks by priority users has a 1,000-user scope limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-limits",
-      "quote": "| [Data leaks by priority users](insider-risk-management-policy-templates#data-leaks-by-priority-users) | 1,000 |",
+      "quote": "| [Data leaks by priority users] | 1,000 |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 112,
+      "n": 105,
       "where": "Risks and limits: User limits",
       "type": "behaviour",
       "claim": "Data leaks has a 15,000-user scope limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-limits",
-      "quote": "| [Data leaks](insider-risk-management-policy-templates#data-leaks) | 15,000 |",
+      "quote": "| [Data leaks] | 15,000 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 106,
+      "where": "Risks and limits: User limits",
+      "type": "behaviour",
+      "claim": "The scope limit counts users brought into scope after a triggering event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-limits",
+      "quote": "The limit applies to users *in scope* of a policy template (users brought in scope after a triggering event).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 107,
+      "where": "Risks and limits: User limits",
+      "type": "behaviour",
+      "claim": "The scope limit is not a limit on the number of users added to a policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-limits",
+      "quote": "You can add any number of users to a policy. The limit applies to users *in scope* of a policy template",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 108,
+      "where": "Risks and limits: User limits",
+      "type": "absence",
+      "claim": "The limits page itself does not describe what happens above the user-scope limit.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management policy template user limit exceeded behavior. Read limits in full: its template table states limits and defines in-scope users, not consequences. A separate policy-templates result describes reduced performance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 109,
+      "where": "Risks and limits: Anonymisation",
+      "type": "behaviour",
+      "claim": "Usernames in activity metadata are not anonymised.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
+      "quote": "names of users that appear in the metadata of an activity ... **aren't anonymized**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 110,
+      "where": "Risks and limits: Anonymisation",
+      "type": "behaviour",
+      "claim": "Usernames in Content explorer file metadata are not anonymised.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
+      "quote": "names of users that appear ... in the metadata of files in Content explorer ... **aren't anonymized**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 111,
+      "where": "Risks and limits: Anonymisation",
+      "type": "behaviour",
+      "claim": "Usernames within Content explorer file content are not anonymised.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
+      "quote": "names of users that appear ... within content of files in Content explorer **aren't anonymized**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 112,
+      "where": "Risks and limits: Anonymisation",
+      "type": "behaviour",
+      "claim": "Alerts exported using the exporting API display usernames.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
+      "quote": "anonymization of usernames isn't preserved for exported alerts when using the exporting API ... Exported alerts display usernames for each alert in this case.",
       "severity": null,
       "fix": null
     },
     {
       "n": 113,
-      "where": "Risks and limits: User limits",
+      "where": "Risks and limits: Anonymisation",
       "type": "behaviour",
-      "claim": "The scope limit counts users brought into scope by triggering events rather than everyone added to a policy.",
+      "claim": "Alerts exported to eDiscovery display usernames.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-limits",
-      "quote": "You can add any number of users to a policy. The limit applies to users *in scope* of a policy template (users brought in scope after a triggering event).",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
+      "quote": "anonymization of usernames isn't preserved ... when exporting to [Microsoft Purview eDiscovery solutions]. Exported alerts display usernames for each alert in this case.",
       "severity": null,
       "fix": null
     },
     {
       "n": 114,
-      "where": "Risks and limits: User limits",
-      "type": "absence",
-      "claim": "The limits page does not state what happens above the user scope limit.",
+      "where": "Risks and limits: Anonymisation",
+      "type": "behaviour",
+      "claim": "The Triage Agent dashboard shows usernames even when username anonymisation is enabled.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com Insider Risk Management limits maximum users above limit exceeded policy template; opened limits in full. That page gives limits without over-limit behavior; the separate policy-templates result says performance reduces.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
+      "quote": "user names in prioritized alerts aren't anonymized in the [Triage Agent dashboard] if **Show anonymized versions of usernames** is enabled.",
       "severity": null,
       "fix": null
     },
     {
       "n": 115,
       "where": "Risks and limits: Anonymisation",
-      "type": "behaviour",
-      "claim": "Username anonymisation does not anonymise names in activity metadata.",
+      "type": "availability",
+      "claim": "The Triage Agent is preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "names of users that appear in the metadata of an activity, in the metadata of files in Content explorer, and within content of files in Content explorer **aren't anonymized**.",
+      "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents",
+      "quote": "In preview, [Microsoft Security Copilot agents] are available in Microsoft Purview to help triage ... [Microsoft Purview Insider Risk Management] alerts.",
       "severity": null,
       "fix": null
     },
     {
       "n": 116,
-      "where": "Risks and limits: Anonymisation",
-      "type": "behaviour",
-      "claim": "Names in Content explorer file metadata are not anonymised.",
+      "where": "Risks and limits: Administrative units",
+      "type": "role",
+      "claim": "Restricted administrators cannot access alerts for users assigned through security groups added to administrative units.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "names of users that appear in the metadata of an activity, in the metadata of files in Content explorer, and within content of files in Content explorer **aren't anonymized**.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Restricted administrators can't access alerts for the users assigned to them through security groups or distribution groups added in administrative units.",
       "severity": null,
       "fix": null
     },
     {
       "n": 117,
-      "where": "Risks and limits: Anonymisation",
-      "type": "behaviour",
-      "claim": "Names within Content explorer file content are not anonymised.",
+      "where": "Risks and limits: Administrative units",
+      "type": "role",
+      "claim": "Restricted administrators cannot access alerts for users assigned through distribution groups added to administrative units.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "names of users that appear in the metadata of an activity, in the metadata of files in Content explorer, and within content of files in Content explorer **aren't anonymized**.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Restricted administrators can't access alerts for the users assigned to them through security groups or distribution groups added in administrative units.",
       "severity": null,
       "fix": null
     },
     {
       "n": 118,
-      "where": "Risks and limits: Anonymisation",
-      "type": "behaviour",
-      "claim": "Alerts exported using the exporting API display usernames.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "anonymization of usernames isn't preserved for exported alerts when using the exporting API or when exporting to [Microsoft Purview eDiscovery solutions](ediscovery). Exported alerts display usernames for each alert in this case.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 119,
-      "where": "Risks and limits: Anonymisation",
-      "type": "behaviour",
-      "claim": "Alerts exported to eDiscovery display usernames.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "anonymization of usernames isn't preserved for exported alerts when using the exporting API or when exporting to [Microsoft Purview eDiscovery solutions](ediscovery). Exported alerts display usernames for each alert in this case.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 120,
-      "where": "Risks and limits: Anonymisation",
-      "type": "behaviour",
-      "claim": "The Triage Agent dashboard shows usernames even when username anonymisation is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-      "quote": "user names in prioritized alerts aren't anonymized in the [Triage Agent dashboard](insider-risk-management-activities#triage-agent-in-insider-risk-management-dashboard) if **Show anonymized versions of usernames** is enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 121,
-      "where": "Risks and limits: Anonymisation",
-      "type": "availability",
-      "claim": "Triage Agent in Insider Risk Management is preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/copilot-in-purview-agents",
-      "quote": "In preview, [Microsoft Security Copilot agents](copilot-in-purview-agents-overview) are available in Microsoft Purview to help triage [Microsoft Purview Data Loss Prevention (DLP)](/en-us/purview/dlp-learn-about-dlp) and [Microsoft Purview Insider Risk Management](insider-risk-management) alerts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 122,
-      "where": "Risks and limits: Administrative units",
-      "type": "role",
-      "claim": "Restricted administrators cannot see alerts for users assigned through security or distribution groups added to administrative units.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Restricted administrators can't access alerts for the users assigned to them through security groups or distribution groups added in administrative units. Such user alerts are visible only to unrestricted administrators.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 123,
       "where": "Risks and limits: Administrative units",
       "type": "behaviour",
-      "claim": "Adding users directly to administrative units allows their alerts to be visible to the assigned restricted administrators.",
+      "claim": "Microsoft recommends adding users directly to administrative units so restricted administrators can see their alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "Microsoft recommends adding users directly to administrative units to ensure their alerts are also visible to restricted administrators with administrative units assigned.",
@@ -1379,18 +1324,18 @@
       "fix": null
     },
     {
-      "n": 124,
+      "n": 119,
       "where": "Risks and limits: Exclusions",
       "type": "behaviour",
-      "claim": "An excluded event remains included when it is part of a sequence due to an obfuscation activity.",
+      "claim": "An excluded event remains in a sequence when it is part of that sequence due to obfuscation activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
-      "quote": "if an event that's excluded from risk scoring is part of a sequence due to an obfuscation activity, the event is included in the sequence since it might be interesting in the context of the sequence.",
+      "quote": "if an event that's excluded from risk scoring is part of a sequence due to an obfuscation activity, the event is included in the sequence",
       "severity": null,
       "fix": null
     },
     {
-      "n": 125,
+      "n": 120,
       "where": "Risks and limits: Adaptive Protection",
       "type": "behaviour",
       "claim": "Disabling Adaptive Protection stops assignment of insider risk levels.",
@@ -1401,7 +1346,7 @@
       "fix": null
     },
     {
-      "n": 126,
+      "n": 121,
       "where": "Risks and limits: Adaptive Protection",
       "type": "applicability",
       "claim": "Disabling Adaptive Protection stops sharing insider risk levels with DLP.",
@@ -1412,7 +1357,7 @@
       "fix": null
     },
     {
-      "n": 127,
+      "n": 122,
       "where": "Risks and limits: Adaptive Protection",
       "type": "applicability",
       "claim": "Disabling Adaptive Protection stops sharing insider risk levels with data lifecycle management.",
@@ -1423,7 +1368,7 @@
       "fix": null
     },
     {
-      "n": 128,
+      "n": 123,
       "where": "Risks and limits: Adaptive Protection",
       "type": "applicability",
       "claim": "Disabling Adaptive Protection stops sharing insider risk levels with Conditional Access.",
@@ -1434,7 +1379,7 @@
       "fix": null
     },
     {
-      "n": 129,
+      "n": 124,
       "where": "Risks and limits: Adaptive Protection",
       "type": "behaviour",
       "claim": "Disabling Adaptive Protection resets existing insider risk levels.",
@@ -1445,18 +1390,18 @@
       "fix": null
     },
     {
-      "n": 130,
+      "n": 125,
       "where": "Risks and limits: Adaptive Protection",
       "type": "behaviour",
-      "claim": "Alert severity levels are Low, Medium and High rather than Adaptive Protection insider risk levels.",
+      "claim": "Alert severity levels are Low, Medium and High.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
-      "quote": "*Alert severity levels* in Insider Risk Management are different from *insider risk levels* that are defined in Adaptive Protection.\n\n- Alert severity levels (Low, Medium, or High)",
+      "quote": "Alert severity levels (Low, Medium, or High) are assigned to users based on activity detected in Insider Risk Management policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 131,
+      "n": 126,
       "where": "Risks and limits: Adaptive Protection",
       "type": "behaviour",
       "claim": "Adaptive Protection insider risk levels are Elevated, Moderate and Minor.",
@@ -1467,10 +1412,21 @@
       "fix": null
     },
     {
-      "n": 132,
+      "n": 127,
+      "where": "Risks and limits: Adaptive Protection",
+      "type": "behaviour",
+      "claim": "Alert severity and Adaptive Protection insider risk levels are different measures.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
+      "quote": "*Alert severity levels* in Insider Risk Management are different from *insider risk levels* that are defined in Adaptive Protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 128,
       "where": "Risks and limits: Cloud migration",
       "type": "behaviour",
-      "claim": "Active cases do not migrate between Microsoft 365 US Government Cloud and the commercial cloud.",
+      "claim": "Active alerts do not migrate between Microsoft 365 US Government and commercial clouds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-plan",
       "quote": "If you migrate your organization from the Microsoft 365 US Government Cloud to the worldwide commercial cloud or from the worldwide commercial cloud to the Government Cloud, active cases and alerts don't migrate.",
@@ -1478,21 +1434,21 @@
       "fix": null
     },
     {
-      "n": 133,
+      "n": 129,
       "where": "Risks and limits: Cloud migration",
       "type": "behaviour",
-      "claim": "Active alerts do not migrate between Microsoft 365 US Government Cloud and the commercial cloud.",
+      "claim": "Active cases do not migrate between Microsoft 365 US Government and commercial clouds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-plan",
-      "quote": "If you migrate your organization from the Microsoft 365 US Government Cloud to the worldwide commercial cloud or from the worldwide commercial cloud to the Government Cloud, active cases and alerts don't migrate.",
+      "quote": "active cases and alerts don't migrate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 134,
+      "n": 130,
       "where": "Risks and limits: Cloud migration",
       "type": "behaviour",
-      "claim": "Microsoft advises closing alerts and cases before starting cloud migration.",
+      "claim": "Microsoft asks administrators to close alerts and cases before cloud migration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-plan",
       "quote": "Close any alerts and cases before starting the migration.",
@@ -1500,10 +1456,10 @@
       "fix": null
     },
     {
-      "n": 135,
+      "n": 131,
       "where": "Governance controls: Role groups",
       "type": "role",
-      "claim": "Insider Risk Management has six built-in role groups dividing solution actions.",
+      "claim": "Six Insider Risk Management role groups divide solution responsibilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "Use six role groups to configure Insider Risk Management features.",
@@ -1511,21 +1467,21 @@
       "fix": null
     },
     {
-      "n": 136,
+      "n": 132,
       "where": "Governance controls: Role groups",
       "type": "role",
-      "claim": "The Insider Risk Management role group holds every solution action listed in the permissions table.",
+      "claim": "The Insider Risk Management role group has every action listed in the solution-permissions table.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Or you might decide to assign all user accounts for designated administrators, analysts, investigators, and viewers to the *Insider Risk Management* role group.",
+      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | ... | Access & investigate alerts | Yes | No | ... | Configure policies and settings | Yes | Yes |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 137,
+      "n": 133,
       "where": "Governance controls: Role groups",
       "type": "role",
-      "claim": "Insider Risk Management Admins can configure settings.",
+      "claim": "The Admins role group can configure policies and settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "| Configure policies and settings | Yes | Yes | No | No | No | No |",
@@ -1533,10 +1489,10 @@
       "fix": null
     },
     {
-      "n": 138,
+      "n": 134,
       "where": "Governance controls: Role groups",
       "type": "role",
-      "claim": "Insider Risk Management Admins cannot investigate alerts.",
+      "claim": "The Admins role group cannot access and investigate alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "| Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
@@ -1544,13 +1500,57 @@
       "fix": null
     },
     {
+      "n": 135,
+      "where": "Governance controls: Role groups",
+      "type": "role",
+      "claim": "Analysts, Investigators, Auditors and Approvers have narrower action sets than the full Insider Risk Management group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "| Configure policies and settings | Yes | Yes | No | No | No | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 136,
+      "where": "Governance controls: Role groups",
+      "type": "role",
+      "claim": "Microsoft Entra Global Administrators can assign users to Insider Risk Management role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Members of the following roles can assign users to Insider Risk Management role groups ... - Microsoft Entra ID *Global Administrator*",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 137,
+      "where": "Governance controls: Role groups",
+      "type": "role",
+      "claim": "Microsoft Entra Compliance Administrators can assign users to Insider Risk Management role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Members of the following roles can assign users to Insider Risk Management role groups ... - Microsoft Entra ID *Compliance Administrator*",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 138,
+      "where": "Governance controls: Role groups",
+      "type": "role",
+      "claim": "Purview Organization Management members can assign users to Insider Risk Management role groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Members of the following roles can assign users to Insider Risk Management role groups ... - Microsoft Purview *Organization Management*",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 139,
       "where": "Governance controls: Role groups",
       "type": "role",
-      "claim": "Insider Risk Management Analysts has a narrower set of actions than Insider Risk Management.",
+      "claim": "Purview Compliance Administrator members can assign users to Insider Risk Management role groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Access & investigate alerts | Yes | No | Yes | Yes | No | No |\n| Configure policies and settings | Yes | Yes | No | No | No | No |",
+      "quote": "Members of the following roles can assign users to Insider Risk Management role groups ... - Microsoft Purview *Compliance Administrator*",
       "severity": null,
       "fix": null
     },
@@ -1558,128 +1558,40 @@
       "n": 140,
       "where": "Governance controls: Role groups",
       "type": "role",
-      "claim": "Insider Risk Management Investigators has a narrower set of actions than Insider Risk Management.",
+      "claim": "The general Purview page requires Global Administrator or Role Management to view role groups in Roles and scopes.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Access & investigate alerts | Yes | No | Yes | Yes | No | No |\n| Configure policies and settings | Yes | Yes | No | No | No | No |",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "To view **Role groups** in the **Roles and scopes** area in the Microsoft Purview portal, users need to be a global administrator or need to be assigned the *Role Management* role",
       "severity": null,
       "fix": null
     },
     {
       "n": 141,
-      "where": "Governance controls: Role groups",
+      "where": "Governance controls: Role groups; What to check",
       "type": "role",
-      "claim": "Insider Risk Management Auditors has a narrower set of actions than Insider Risk Management.",
+      "claim": "Microsoft asks administrators to retain at least one user in Insider Risk Management or Insider Risk Management Admins.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| View & export audit logs | Yes | No | No | No | Yes | No |\n| Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
+      "quote": "Make sure you always have at least one user in the built-in *Insider Risk Management* or *Insider Risk Management Admins* role groups",
       "severity": null,
       "fix": null
     },
     {
       "n": 142,
-      "where": "Governance controls: Role groups",
+      "where": "Governance controls: Administrative units",
       "type": "role",
-      "claim": "Insider Risk Management Approvers has a narrower set of actions than Insider Risk Management.",
+      "claim": "Assigning administrative units makes role-group members restricted administrators with limited settings access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Approve forensic evidence capturing requests | Yes | No | No | No | No | Yes |\n| Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
+      "quote": "After you assign admin units to members of role groups, those members become *restricted administrators* and have limited access to Insider Risk Management settings, policies, and user data in the organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 143,
-      "where": "Governance controls: Role groups",
-      "type": "role",
-      "claim": "Microsoft Entra Global Administrator can assign users to Insider Risk Management role groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Members of the following roles can assign users to Insider Risk Management role groups and have the same solution permissions included with the *Insider Risk Management Admins* role group:\n\n- Microsoft Entra ID *Global Administrator*",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 144,
-      "where": "Governance controls: Role groups",
-      "type": "role",
-      "claim": "Microsoft Entra Compliance Administrator can assign users to Insider Risk Management role groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Members of the following roles can assign users to Insider Risk Management role groups and have the same solution permissions included with the *Insider Risk Management Admins* role group:\n\n- Microsoft Entra ID *Global Administrator*\n- Microsoft Entra ID *Compliance Administrator*",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 145,
-      "where": "Governance controls: Role groups",
-      "type": "role",
-      "claim": "Microsoft Purview Organization Management can assign users to Insider Risk Management role groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "- Microsoft Purview *Organization Management*",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 146,
-      "where": "Governance controls: Role groups",
-      "type": "role",
-      "claim": "Microsoft Purview Compliance Administrator can assign users to Insider Risk Management role groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "- Microsoft Purview *Compliance Administrator*",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 147,
-      "where": "Governance controls: Role groups",
-      "type": "role",
-      "claim": "The general Purview permissions page allows global administrators to view Role groups under Roles and scopes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "To view **Role groups** in the **Roles and scopes** area in the Microsoft Purview portal, users need to be a global administrator or need to be assigned the *Role Management* role",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 148,
-      "where": "Governance controls: Role groups",
-      "type": "role",
-      "claim": "The general Purview permissions page allows users assigned Role Management to view role groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "To view **Role groups** in the **Roles and scopes** area in the Microsoft Purview portal, users need to be a global administrator or need to be assigned the *Role Management* role",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 149,
-      "where": "Governance controls: Role groups; What to check",
-      "type": "role",
-      "claim": "Microsoft asks customers to keep at least one user in Insider Risk Management or Insider Risk Management Admins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Make sure you always have at least one user in the built-in *Insider Risk Management* or *Insider Risk Management Admins* role groups (depending on the option you choose)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 150,
       "where": "Governance controls: Administrative units",
       "type": "role",
-      "claim": "Role group members assigned administrative units become restricted administrators.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "After you assign admin units to members of role groups, those members become *restricted administrators*",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 151,
-      "where": "Governance controls: Administrative units",
-      "type": "role",
-      "claim": "Restricted administrators have limited access to Insider Risk Management settings, policies and user data.",
+      "claim": "Restricted administrators have limited access to policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "those members become *restricted administrators* and have limited access to Insider Risk Management settings, policies, and user data in the organization.",
@@ -1687,73 +1599,84 @@
       "fix": null
     },
     {
-      "n": 152,
+      "n": 144,
+      "where": "Governance controls: Administrative units",
+      "type": "role",
+      "claim": "Restricted administrators have limited access to user data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "those members become *restricted administrators* and have limited access to Insider Risk Management settings, policies, and user data in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 145,
       "where": "Governance controls: Insider risk audit log",
       "type": "behaviour",
       "claim": "The Insider Risk Management audit log records policy actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
-      "quote": "**Category:** Category of the item modified. Values are *Policies, Cases, Users, Alerts, Settings,* and *Notice templates.*",
+      "quote": "Areas in identified risk activity detection include: - Policies",
       "severity": null,
       "fix": null
     },
     {
-      "n": 153,
+      "n": 146,
       "where": "Governance controls: Insider risk audit log",
       "type": "behaviour",
       "claim": "The Insider Risk Management audit log records case actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
-      "quote": "**Category:** Category of the item modified. Values are *Policies, Cases, Users, Alerts, Settings,* and *Notice templates.*",
+      "quote": "Areas in identified risk activity detection include: ... - Cases",
       "severity": null,
       "fix": null
     },
     {
-      "n": 154,
+      "n": 147,
       "where": "Governance controls: Insider risk audit log",
       "type": "behaviour",
       "claim": "The Insider Risk Management audit log records alert actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
-      "quote": "**Category:** Category of the item modified. Values are *Policies, Cases, Users, Alerts, Settings,* and *Notice templates.*",
+      "quote": "Areas in identified risk activity detection include: ... - Alerts",
       "severity": null,
       "fix": null
     },
     {
-      "n": 155,
+      "n": 148,
       "where": "Governance controls: Insider risk audit log",
       "type": "behaviour",
       "claim": "The Insider Risk Management audit log records settings actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
-      "quote": "**Category:** Category of the item modified. Values are *Policies, Cases, Users, Alerts, Settings,* and *Notice templates.*",
+      "quote": "Areas in identified risk activity detection include: ... - Settings",
       "severity": null,
       "fix": null
     },
     {
-      "n": 156,
+      "n": 149,
       "where": "Governance controls: Insider risk audit log",
       "type": "behaviour",
       "claim": "The Insider Risk Management audit log records user actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
-      "quote": "**Category:** Category of the item modified. Values are *Policies, Cases, Users, Alerts, Settings,* and *Notice templates.*",
+      "quote": "Areas in identified risk activity detection include: ... - Users",
       "severity": null,
       "fix": null
     },
     {
-      "n": 157,
+      "n": 150,
       "where": "Governance controls: Insider risk audit log",
       "type": "behaviour",
       "claim": "The Insider Risk Management audit log records notice-template actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
-      "quote": "**Category:** Category of the item modified. Values are *Policies, Cases, Users, Alerts, Settings,* and *Notice templates.*",
+      "quote": "Areas in identified risk activity detection include: ... - Notice templates",
       "severity": null,
       "fix": null
     },
     {
-      "n": 158,
+      "n": 151,
       "where": "Governance controls: Insider risk audit log",
       "type": "behaviour",
       "claim": "The Insider Risk Management audit log retains information for 180 days.",
@@ -1764,7 +1687,7 @@
       "fix": null
     },
     {
-      "n": 159,
+      "n": 152,
       "where": "Governance controls: Insider risk audit log",
       "type": "behaviour",
       "claim": "The Insider Risk Management audit log cannot be disabled.",
@@ -1775,10 +1698,10 @@
       "fix": null
     },
     {
-      "n": 160,
+      "n": 153,
       "where": "Governance controls: Insider risk audit log",
       "type": "role",
-      "claim": "Insider Risk Management role group members can read the solution audit log.",
+      "claim": "The Insider Risk Management role group can view the Insider Risk Management audit log.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
       "quote": "To view and export data from the audit log, assign users to the *Insider Risk Management* or *Insider Risk Management Auditors* role groups.",
@@ -1786,10 +1709,10 @@
       "fix": null
     },
     {
-      "n": 161,
+      "n": 154,
       "where": "Governance controls: Insider risk audit log",
       "type": "role",
-      "claim": "Insider Risk Management Auditors role group members can read the solution audit log.",
+      "claim": "The Insider Risk Management Auditors role group can view the Insider Risk Management audit log.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
       "quote": "To view and export data from the audit log, assign users to the *Insider Risk Management* or *Insider Risk Management Auditors* role groups.",
@@ -1797,43 +1720,43 @@
       "fix": null
     },
     {
-      "n": 162,
+      "n": 155,
       "where": "Governance controls: Insider risk audit log",
       "type": "availability",
-      "claim": "The Insider Risk Management overview labels its audit log preview.",
+      "claim": "The Insider Risk Management overview labels its audit log as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management",
-      "quote": "Additionally, the new [Audit log (preview)](insider-risk-management-audit-log) enables you to stay informed of the actions taken on Insider Risk Management features.",
+      "quote": "Additionally, the new [Audit log (preview)] enables you to stay informed of the actions taken on Insider Risk Management features.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 163,
+      "n": 156,
       "where": "Governance controls: Insider risk audit log",
       "type": "absence",
-      "claim": "The dedicated Insider Risk Management audit-log page does not label the audit log preview.",
+      "claim": "The dedicated Insider Risk Management audit-log page does not label the log as preview.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: preview in insider-risk-management-audit-log; opened the full dedicated audit-log page and overview. The dedicated page contains no preview qualification for this log, while the overview explicitly labels it preview.",
+      "quote": "Searched: preview in insider-risk-management-audit-log. Read the entire dedicated audit-log page; its title, description and procedures do not mark the log as preview.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 164,
+      "n": 157,
       "where": "Governance controls: Export alerts",
       "type": "admin-path",
       "claim": "Settings > Insider Risk Management > Export alerts reaches the alert-export setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
-      "quote": "Select **Settings** in the upper-right corner of the page.\n3. Select **Insider Risk Management** to go to the Insider Risk Management settings.\n4. Select **Export alerts**.",
+      "quote": "Select **Settings** in the upper-right corner of the page. 3. Select **Insider Risk Management** to go to the Insider Risk Management settings. 4. Select **Export alerts**.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 165,
+      "n": 158,
       "where": "Governance controls: Export alerts",
       "type": "default",
-      "claim": "The Export alerts setting is disabled by default.",
+      "claim": "Export alerts is disabled by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
       "quote": "Select **Export alerts**. By default, this setting is disabled for your Microsoft 365 organization.",
@@ -1841,21 +1764,21 @@
       "fix": null
     },
     {
-      "n": 166,
+      "n": 159,
       "where": "Governance controls: Export alerts",
       "type": "behaviour",
-      "claim": "Enabling Export alerts makes alert information available through the Office 365 Management Activity API.",
+      "claim": "Enabling Export alerts makes alert information available through Office 365 Management Activity APIs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
-      "quote": "Use the following steps to enable alert export by using the APIs:",
+      "quote": "Use the following steps to enable alert export by using the APIs: ... Select **Export alerts**. ... Turn the setting **On**.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 167,
+      "n": 160,
       "where": "Governance controls: Export alerts",
       "type": "behaviour",
-      "claim": "Exported alert information can be filtered by SecurityComplianceAlerts.",
+      "claim": "Exported alert information is filtered under SecurityComplianceAlerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
       "quote": "Filter the common Office 365 audit activities by *SecurityComplianceAlerts*.",
@@ -1863,10 +1786,10 @@
       "fix": null
     },
     {
-      "n": 168,
+      "n": 161,
       "where": "Governance controls: Export alerts",
       "type": "behaviour",
-      "claim": "InsiderRiskManagement is the category used to filter exported Insider Risk Management alerts.",
+      "claim": "Insider risk exports use the InsiderRiskManagement category.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
       "quote": "Filter *SecurityComplianceAlerts* by the *InsiderRiskManagement* category.",
@@ -1874,178 +1797,211 @@
       "fix": null
     },
     {
-      "n": 169,
+      "n": 162,
       "where": "Governance controls: Export alerts",
       "type": "availability",
-      "claim": "The overview labels Office 365 Management APIs integration preview.",
+      "claim": "The overview labels Office 365 Management APIs integration as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management",
-      "quote": "**Office 365 Management APIs integration (preview)**: Insider Risk Management supports exporting alert information to security information and event management (SIEM) services via the Office 365 Management APIs.",
+      "quote": "**Office 365 Management APIs integration (preview)**: Insider Risk Management supports exporting alert information",
       "severity": null,
       "fix": null
     },
     {
-      "n": 170,
+      "n": 163,
       "where": "Governance controls: Export alerts",
       "type": "absence",
-      "claim": "The data-sharing page does not label Office 365 Management APIs integration preview.",
+      "claim": "The data-sharing page does not label Office 365 Management Activity API integration as preview.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: preview and Office 365 Management Activity APIs in share-data; opened share-data in full and overview. The data-sharing page's API-export procedure has no preview label for this integration.",
+      "quote": "Searched: preview in insider-risk-management-settings-share-data. Read the full data-sharing page, including export procedures; that integration is not labelled preview there.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 171,
+      "n": 164,
+      "where": "Governance controls: Automation; Open questions",
+      "type": "absence",
+      "claim": "Microsoft's Insider Risk Management documentation gives portal configuration steps but no cmdlet or Graph operation setting these policies or settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management create policy template PowerShell Microsoft Graph API; policy indicators Choose apps to monitor API; global exclusions API; privacy data sharing API; Adaptive Protection API; analytics scanning API. Read the corresponding pages and results; no setting operations found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 165,
       "where": "What to check: Auditing",
       "type": "command",
-      "claim": "Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled checks whether auditing is enabled.",
+      "claim": "Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled verifies auditing status in Exchange Online PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled\n```\n\nA value of `True` for the *UnifiedAuditLogIngestionEnabled* property indicates that auditing is turned on.",
+      "quote": "To verify that auditing is turned on for your organization, run the following command in [Exchange Online PowerShell]: ... Get-AdminAuditLogConfig | Format-List UnifiedAuditLogIngestionEnabled",
       "severity": null,
       "fix": null
     },
     {
-      "n": 172,
-      "where": "What to check: Auditing",
-      "type": "command",
-      "claim": "The auditing-status check must run in Exchange Online PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Be sure to run the previous command in Exchange Online PowerShell. Although the **Get-AdminAuditLogConfig** cmdlet is also available in Security & Compliance PowerShell, the *UnifiedAuditLogIngestionEnabled* property is always `False`, even when auditing is turned on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 173,
+      "n": 166,
       "where": "What to check: Policies",
       "type": "behaviour",
-      "claim": "The policy dashboard Status column reports policy warnings.",
+      "claim": "The Status column on the Policies tab shows policy health warnings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
-      "quote": "**Status**: Health status for each policy. Displays number of policy warnings and recommendations, or a status of *Healthy* for policies without issues.",
+      "quote": "The **Status** column on the **Policies** tab alerts you to policy issues that might prevent user activity from being reported or explain why the number of activity alerts is unusual.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 174,
+      "n": 167,
       "where": "What to check: Policies",
       "type": "behaviour",
-      "claim": "The Policies tab's Users in scope column shows the policy's included users.",
+      "claim": "The Users in scope column on the Policies tab shows the number of included users for a policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-limits",
       "quote": "The **Users in scope** column on the **Policies** tab shows the number of included users for a policy.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 168,
+      "where": "controls[8].note",
+      "type": "admin-path",
+      "claim": "The general Purview permissions page gives Settings > Roles and scopes > Role groups > role group > Edit > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to **Settings** > **Roles and scopes** ... Select **Role groups**. ... select a Microsoft Purview role group you want to add users to. Select **Edit** on the control bar. ... select **Choose users** or **Choose groups**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 169,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "Global exclusions support individual sensitive info types or SIT groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions",
+      "quote": "**Individual sensitive info types**. To add sensitive info types one at a time, select **Add or edit sensitive info types to exclude** ... **SIT groups**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 170,
+      "where": "controls: Tenant scope",
+      "type": "applicability",
+      "claim": "Insider risk settings apply across the tenant's policies rather than only to one policy template.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "[Insider risk settings] apply to all Insider Risk Management policies, regardless of the template you choose when creating a policy.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T03:39:13.827Z",
+    "at": "2027-01-02T09:41:16.655Z",
     "summary": {
       "links": 19,
-      "unreachable": 0,
+      "unreachable": 19,
       "uiPaths": 10,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 10,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-plan",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-policies",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-audit-log",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-limits",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/purview-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/copilot-in-purview-agents",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -2054,34 +2010,43 @@
         "side": "ui",
         "governs": "Which template a new insider risk policy uses",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Insider Risk Management",
           "Policies",
           "Create policy",
           "Policy template"
         ],
-        "missing": []
+        "missing": [
+          "Insider Risk Management",
+          "Policies",
+          "Create policy",
+          "Policy template"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which risk indicators policies can score",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Insider Risk Management",
           "Settings",
           "Policy indicators"
         ],
-        "missing": []
+        "missing": [
+          "Insider Risk Management",
+          "Settings",
+          "Policy indicators"
+        ]
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which generative AI apps the indicators monitor",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Insider Risk Management",
           "Settings",
@@ -2089,14 +2054,20 @@
           "Generative AI apps indicators",
           "Choose apps to monitor"
         ],
-        "missing": []
+        "missing": [
+          "Insider Risk Management",
+          "Settings",
+          "Policy indicators",
+          "Generative AI apps indicators",
+          "Choose apps to monitor"
+        ]
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Which file types, keywords, file paths and sensitive info types policies ignore",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-settings-global-exclusions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Insider Risk Management",
@@ -2106,6 +2077,11 @@
           "<exclusion type"
         ],
         "missing": [
+          "Settings",
+          "Insider Risk Management",
+          "Insider risk settings",
+          "Global exclusions",
+          "Type",
           "<exclusion type"
         ]
       },
@@ -2114,49 +2090,64 @@
         "side": "ui",
         "governs": "Whether analysts see usernames or anonymised versions",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-settings-privacy",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Insider Risk Management",
           "Privacy",
           "Show anonymized versions of usernames"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Insider Risk Management",
+          "Privacy",
+          "Show anonymized versions of usernames"
+        ]
       },
       {
         "index": 5,
         "side": "ui",
         "governs": "Whether alert severity is shared with Microsoft Defender XDR, DLP and Communication Compliance",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-settings-share-data",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Insider Risk Management",
           "Data sharing",
           "Sharing data with other Microsoft security solutions"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Insider Risk Management",
+          "Data sharing",
+          "Sharing data with other Microsoft security solutions"
+        ]
       },
       {
         "index": 6,
         "side": "ui",
         "governs": "Whether Adaptive Protection assigns insider risk levels and shares them with other policy engines",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-adaptive-protection",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Insider Risk Management",
           "Adaptive protection",
           "Adaptive Protection settings",
           "Adaptive Protection"
         ],
-        "missing": []
+        "missing": [
+          "Insider Risk Management",
+          "Adaptive protection",
+          "Adaptive Protection settings",
+          "Adaptive Protection"
+        ]
       },
       {
         "index": 7,
         "side": "ui",
         "governs": "Whether analytics scans tenant user activity without policies",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Insider Risk Management",
@@ -2164,14 +2155,20 @@
           "Analytics",
           "Scan your tenant's user activity to identify potential insider risks"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Insider Risk Management",
+          "Insider risk settings",
+          "Analytics",
+          "Scan your tenant's user activity to identify potential insider risks"
+        ]
       },
       {
         "index": 8,
         "side": "ui",
         "governs": "Who is in the Insider Risk Management role groups",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Roles and groups",
@@ -2180,37 +2177,47 @@
           "Edit",
           "Choose users"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Roles and groups",
+          "Roles groups",
+          "Insider Risk Management",
+          "Edit",
+          "Choose users"
+        ]
       },
       {
         "index": 8,
         "side": "api",
         "governs": "Who is in the Insider Risk Management role groups",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-RoleGroupMember",
-        "found": true
+        "found": false
       },
       {
         "index": 9,
         "side": "ui",
         "governs": "Whether the Microsoft 365 audit log records the activity policies read",
         "docs": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Audit",
           "Start recording user and admin activity"
         ],
-        "missing": []
+        "missing": [
+          "Audit",
+          "Start recording user and admin activity"
+        ]
       },
       {
         "index": 9,
         "side": "api",
         "governs": "Whether the Microsoft 365 audit log records the activity policies read",
         "docs": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-AdminAuditLogConfig",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -2248,6 +2255,12 @@
     },
     {
       "date": "2026-12-15",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

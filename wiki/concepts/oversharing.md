@@ -142,14 +142,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 116 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 109 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 116
-  confirmed: 116
+  claims: 109
+  confirmed: 109
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -234,9 +236,9 @@ The starting point is permissive: Microsoft's SharePoint readiness guidance says
 - Which DSPM options used against oversharing fall under pay-as-you-go billing, and at what rate?
 - Will Microsoft publish an API or cmdlet to create and run data risk assessments?
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls / admin-path: Tenant site restriction is enabled at SharePoint admin center > Policies > Access control > Site-level access restriction > Allow access restriction. | Found: Expand Policies and select Access control. Select Site-level access restriction. Select Allow access restriction and then select Save. | Fix: Keep the path. Add to the note: 'Microsoft's readiness guide calls the option Enable site access restriction; the dedicated restriction page uses Site-level access restriction > Allow access restriction.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management for the differing label. | Source: https://learn.microsoft.com/sharepoint/restricted-access-control
-- [supported, minor] controls[3].ui; Governance controls / admin-path: The baseline report is reached through SharePoint admin center > Reports > Data access governance > Snapshot reports > Site permissions across your organization > View reports. | Found: From the Data access governance landing page, select View reports under Site permissions across your organization. Select Create report to generate your first report. | Fix: For the first-report route, use 'Reports > Data access governance > Snapshot reports > Site permissions across your organization > View reports > Create report'. Add to the note: 'For an existing report, select Run reports when enabled.' The cited report page documents both actions; https://learn.microsoft.com/sharepoint/data-access-governance-reports documents the navigation into Data access governance. | Source: https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-report
+- [supported, minor] controls[1].ui; Governance controls / admin-path: Tenant site restriction is enabled at SharePoint admin center > Policies > Access control > Site-level access restriction > Allow access restriction. | Found: Expand Policies and select Access control. Select Site-level access restriction. Select Allow access restriction and then select Save. | Fix: Keep the path and add to the note: 'Microsoft's readiness guide calls the option Enable site access restriction; the dedicated restriction page uses Site-level access restriction > Allow access restriction.' Cite https://learn.microsoft.com/microsoft-365/copilot/get-ready-copilot-sharepoint-advanced-management for the differing label. | Source: https://learn.microsoft.com/sharepoint/restricted-access-control
+- [supported, minor] controls[3].ui; Governance controls / admin-path: The baseline report is reached at SharePoint admin center > Reports > Data access governance > Snapshot reports > Site permissions across your organization > View reports. | Found: From the Data access governance landing page, select View reports under Site permissions across your organization. Select Create report to generate your first report. | Fix: For the first-report route, use 'Reports > Data access governance > Snapshot reports > Site permissions across your organization > View reports > Create report'. Add to the note: 'For an existing report, select Run reports when enabled.' The navigation into Data access governance is documented at the already cited https://learn.microsoft.com/sharepoint/data-access-governance-reports. | Source: https://learn.microsoft.com/sharepoint/data-access-governance-site-permissions-report
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 581865,
   "title": "SharePoint: organisation-wide page templates managed from the brand center",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2027-01-02",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,43 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 46,
-    "confirmed": 46,
+    "claims": 58,
+    "confirmed": 58,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing's roadmap facts, SharePoint licensing baseline and brand center prerequisite are supported. Minor corrections should complete the activation guidance, clarify the documented deactivation effect and mention the cross-geography web part limitation.",
+  "summary": "The briefing passes: its roadmap facts, SharePoint licensing requirement, brand center prerequisite and documented controls are supported. Minor corrections should complete the brand center setup guidance, mention cross-geography web part limitations and narrow the caveat about deactivation to removal of published templates.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Microsoft plans reusable, approved SharePoint page templates for page creation across sites within a tenant.",
+      "claim": "Microsoft plans organization-wide page templates in SharePoint.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "We are introducing organization-wide page templates in SharePoint, enabling organizations to provide reusable, approved starting points for page creation across sites within a tenant.",
+      "quote": "SharePoint: Organization-wide page templates",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Why it matters; Scope; controls[0].governs",
+      "where": "summary; What's changing; Why it matters; rationale: risk",
       "type": "record",
-      "claim": "The roadmap places central template management in the SharePoint site associated with the organisation's brand center.",
+      "claim": "The planned templates are reusable, approved starting points for page creation across sites within a tenant.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "enabling organizations to provide reusable, approved starting points for page creation across sites within a tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Scope; controls[0].governs",
+      "type": "record",
+      "claim": "The roadmap places central template management in the SharePoint site associated with the organization's brand center.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Managed centrally in the SharePoint site associated with your organization's brand center",
@@ -47,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap says templates help authors reduce repetitive setup.",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "What's changing; Why it matters",
       "type": "record",
       "claim": "The roadmap says templates help authors create pages with consistent content.",
@@ -69,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -80,21 +91,21 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: targetDate; What's changing; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The roadmap target is December CY2026, not a committed availability date.",
+      "claim": "The roadmap target is December CY2026, not a committed delivery date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"targetDate\": \"December CY2026\"",
+      "quote": "\"targetDate\": \"December CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -102,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and no other clouds.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -113,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -124,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap gives no preview date.",
@@ -135,32 +146,43 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "Learn says organisation page templates are currently rolling out and might not yet be available for an organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/organization-page-templates",
-      "quote": "Organization page templates are currently rolling out and might not yet be available for your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; Governance controls; rationale: risk",
-      "type": "default",
-      "claim": "The capability is admin-opt-in because creation requires an administrator first to enable the SharePoint brand center.",
+      "where": "Scope",
+      "type": "record",
+      "claim": "The roadmap does not list other clouds.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/organization-page-templates",
-      "quote": "To create organization page templates, your administrator must first enable the SharePoint brand center.",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Why it matters; rationale: risk",
-      "type": "role",
-      "claim": "Brand center site editors create and manage organisation page templates.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-11-25T00:10:31.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-25T00:10:31\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: roadmapId; sources: roadmap",
+      "type": "record",
+      "claim": "This feature is roadmap item 581865.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 581865",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft Learn documents creating, managing and publishing organization page templates in the brand center site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/organization-page-templates",
       "quote": "Brand center site editors create, manage, and publish organization page templates in the SharePoint site associated with your brand center.",
@@ -168,10 +190,32 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 16,
+      "where": "front matter: defaultState; summary; What's changing; Scope; Governance controls; rationale: risk",
+      "type": "default",
+      "claim": "The capability is admin-opt-in because creating organization page templates requires an administrator to enable the SharePoint brand center first.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-page-templates",
+      "quote": "To create organization page templates, your administrator must first enable the SharePoint brand center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters; rationale: risk",
+      "type": "role",
+      "claim": "Brand center site editors create and publish organization page templates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-page-templates",
+      "quote": "Brand center site editors create, manage, and publish organization page templates in the SharePoint site associated with your brand center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "summary; Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "Templates must be published before authors with access can discover and use them.",
+      "claim": "Templates must be published before authors with access can discover and use them in the Templates gallery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/organization-page-templates",
       "quote": "Publish it when it's ready for use so authors with access can discover and use it in the Templates gallery.",
@@ -179,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Published templates appear for authors with access in the From your organization section of the SharePoint Templates gallery.",
@@ -190,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Authors with access can use published templates to create pages on their sites.",
+      "claim": "Authors with access can use published organization templates to create pages on their sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
       "quote": "Authors with access can find published templates in the From your organization section of the SharePoint Templates gallery and use them to create pages on their sites.",
@@ -201,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The brand center app is located in a designated site within the tenant.",
@@ -212,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 22,
       "where": "What's changing; Risk assessment: Change & support; Scope",
       "type": "behaviour",
-      "claim": "An organisation can currently have only one brand center.",
+      "claim": "An organization can have only one SharePoint brand center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
       "quote": "The SharePoint brand center currently only allows one brand center for your organization",
@@ -223,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Cost and licensing; Scope; controls[0].note; Governance controls",
+      "n": 23,
+      "where": "controls[0].note; What's changing; Cost and licensing; Scope; Governance controls",
       "type": "role",
-      "claim": "A Global Administrator sets up and activates the brand center.",
+      "claim": "A Global Administrator sets up or activates the brand center in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
       "quote": "To enable the brand center, a Global Administrator completes a few steps in the Microsoft 365 admin center to create or activate the brand center app.",
@@ -234,8 +278,8 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Scope",
+      "n": 24,
+      "where": "What's changing; Scope; Governance controls",
       "type": "role",
       "claim": "Site owners of the brand center site can use the brand center app.",
       "status": "supported",
@@ -245,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 25,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The brand center app's SharePoint branding experience includes an Organization page templates section.",
+      "claim": "The SharePoint branding experience in the brand center app has an Organization page templates section.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/organization-page-templates",
       "quote": "In the brand center app, open the SharePoint branding experience, and then go to the Organization page templates section",
@@ -256,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 26,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The Organization page templates section offers New template.",
@@ -267,7 +311,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 27,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The Organization page templates section offers See all templates.",
@@ -278,7 +322,18 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 28,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Learn says organization page templates are currently rolling out.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-page-templates",
+      "quote": "Organization page templates are currently rolling out and might not yet be available for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "Why it matters",
       "type": "role",
       "claim": "Site owners have full control of the SharePoint site.",
@@ -289,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 30,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "After setup, the brand center site's permissions control access to the brand center app.",
+      "claim": "After setup, site permissions of the brand center site control access to the brand center app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
       "quote": "After you finish setting up your SharePoint brand center, you can control who can access the brand center app by customizing the site permissions of the brand center site.",
@@ -300,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 31,
       "where": "Risk assessment: Change & support; Scope",
       "type": "behaviour",
-      "claim": "The brand center is created in the tenant's primary geography.",
+      "claim": "The single brand center app is created in the tenant's primary geography.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
       "quote": "The SharePoint brand center currently only creates a single brand center app in the primary geo of a tenant.",
@@ -311,29 +366,18 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 32,
       "where": "Risk assessment: Change & support",
       "type": "availability",
-      "claim": "Organisation page templates support Microsoft 365 Multi-Geo.",
+      "claim": "Organization page templates support Microsoft 365 Multi-Geo.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/organization-page-templates",
-      "quote": "Organization page templates support Microsoft 365 Multi-Geo.",
+      "quote": "Organization page templates support Microsoft 365 Multi-Geo. Create and manage templates in the brand center in your tenant's primary geography.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Templates are created and managed in the brand center in the tenant's primary geography.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/organization-page-templates",
-      "quote": "Create and manage templates in the brand center in your tenant's primary geography.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
+      "n": 33,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Authors with access can use published templates to create pages on sites in other geographies.",
@@ -341,13 +385,13 @@
       "source": "https://learn.microsoft.com/sharepoint/organization-page-templates",
       "quote": "Authors with access can use published templates to create pages on sites in other geographies. ... Some web parts might not display as expected in the preview or on pages created from a template in another geography.",
       "severity": "minor",
-      "fix": "After the cross-geography sentence, add: 'Some web parts might not display as expected in the preview or on pages created from a template in another geography.' Keep the existing link to https://learn.microsoft.com/sharepoint/organization-page-templates#use-organization-page-templates-across-geographies."
+      "fix": "After the cross-geography sentence, add: 'Some web parts might not display as expected in the preview or on pages created from a template in another geography.' Keep the existing organization page templates link."
     },
     {
-      "n": 30,
-      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The licensing baseline is included in a licence that includes SharePoint, which users must be assigned to access SharePoint.",
+      "claim": "Users in the organization need an assigned license that includes SharePoint to access SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
       "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
@@ -355,51 +399,62 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 35,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included under the product's existing SharePoint license requirement, with feature-specific requirements left unpublished.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "Licensing requirements specific to organisation-wide page templates are not yet published.",
+      "claim": "Microsoft has not published licensing requirements specific to organization-wide page templates.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'SharePoint \"organization page templates\" \"license\"' and '\"organization page templates\" licensing price meter'; read organization-page-templates, brand-center-overview and SharePoint service description; no feature-specific licence stated.",
+      "quote": "Searched: SharePoint organization page templates licensing price meter requirements; read organization-page-templates, brand-center-overview, SharePoint service description and SharePoint plans/pricing. No feature-specific license requirement found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 37,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No price or meter specific to organisation-wide page templates is published.",
+      "claim": "Microsoft has not published a price or meter specific to organization-wide page templates.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"organization page templates\" licensing price meter'; read organization-page-templates, brand-center-overview and SharePoint service description; checked roadmap description. None names a feature-specific price or meter.",
+      "quote": "Searched: SharePoint organization page templates licensing price meter requirements; read organization-page-templates, brand-center-overview, SharePoint service description, SharePoint plans/pricing and pay-as-you-go document processing pricing. No template-specific meter found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 38,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The brand center setup steps name the Global Administrator role and list no licence.",
+      "claim": "The brand center setup steps name the Global Administrator role but list no license.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'SharePoint \"organization page templates\" \"license\"'; read all setup scenarios in brand-center-overview. They require a Global Administrator and describe site/CDN setup, but state no licence prerequisite.",
+      "quote": "Searched: SharePoint organization page templates licensing price meter requirements; opened brand-center-overview and read all three setup scenarios. They name Global Administrator and no setup license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 39,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The brand center documentation does not describe a charge for setup.",
+      "claim": "The brand center page does not describe a charge for setup.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"organization page templates\" licensing price meter'; opened brand-center-overview and read Setting up the brand center and its three setup scenarios. No setup charge is described.",
+      "quote": "Searched: SharePoint organization page templates licensing price meter requirements; read brand-center-overview in full and SharePoint service description licensing passages. No setup charge is described on the brand center page.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 40,
       "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
       "claim": "Brand center activation is reached through Microsoft 365 admin center > Settings > Org settings > Brand center.",
@@ -410,87 +465,98 @@
       "fix": "Keep the path, which reaches the setup page, and append to controls[0].note and the rendered row: 'On the Brand center page, create the site if the tenant does not use organization assets; otherwise confirm the recognized organization assets site and activate the brand center app.'"
     },
     {
-      "n": 36,
+      "n": 41,
       "where": "controls[0].api; controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "Microsoft.Online.SharePoint.PowerShell provides Remove-SPOOrgAssetsLibrary -BrandCenter to deactivate Brand Center features for the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/remove-spoorgassetslibrary?view=sharepoint-ps",
-      "quote": "Remove-SPOOrgAssetsLibrary -BrandCenter ... When used with the -BrandCenter parameter, this cmdlet removes Brand Center related organization assets libraries and deactivates Brand Center features for the tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[0].note; Governance controls table; Open questions",
-      "type": "applicability",
-      "claim": "Whether deactivating Brand Center features affects page templates is undocumented.",
+      "claim": "Remove-SPOOrgAssetsLibrary -BrandCenter is a Microsoft.Online.SharePoint.PowerShell command that deactivates Brand Center features for the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/remove-spoorgassetslibrary?view=sharepoint-ps",
       "quote": "When used with the -BrandCenter parameter, this cmdlet removes Brand Center related organization assets libraries and deactivates Brand Center features for the tenant.",
-      "severity": "minor",
-      "fix": "Replace the final two sentences of controls[0].note and its rendered counterpart with: 'The cmdlet removes Brand Center related organization assets libraries and deactivates Brand Center features for the tenant. The reference does not state whether published organization page templates are removed.' Reword the first Open question as: 'Does deactivating the brand center remove published organisation page templates? Watch the SharePoint brand center page on Microsoft Learn.'"
-    },
-    {
-      "n": 38,
-      "where": "controls[1].ui and api; controls[1].note; Governance controls",
-      "type": "absence",
-      "claim": "No separate tenant switch for organisation page templates is documented in the UI or API.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"organization page templates\" \"disable\"' and '\"organization page templates\" \"PowerShell\"'; opened organization-page-templates and brand-center-overview; searched Set-SPOTenant for Brand, OrganizationPage and PageTemplate. No separate switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "Learn does not state whether deactivating the brand center removes published templates.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"organization page templates\" access permissions deactivate brand center'; read organization-page-templates, brand-center-overview and Remove-SPOOrgAssetsLibrary. No statement about removal of published page templates found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The brand center page names the SharePoint admin center for permissions but gives no step-by-step navigation path.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"organization page templates\" access permissions deactivate brand center'; read Managing the brand center in brand-center-overview. It names SharePoint Admin Center and adding members to the site owners group, but gives no navigation path.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "Automation specifically for organisation-wide page templates is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"organization page templates\" \"PowerShell\"' and 'SharePoint \"organization page templates\" \"API\"'; read organization-page-templates and Graph beta pageTemplate reference. The latter describes site templates, not the organization-template case.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap does not specify which content templates can contain.",
+      "where": "controls[0].note; Governance controls table; Open questions",
+      "type": "applicability",
+      "claim": "Whether deactivating Brand Center features affects organization page templates is undocumented.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "reusable, approved starting points for page creation across sites within a tenant. ... these templates help authors reduce repetitive setup and create pages with consistent content.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/remove-spoorgassetslibrary?view=sharepoint-ps",
+      "quote": "When used with the -BrandCenter parameter, this cmdlet removes Brand Center related organization assets libraries and deactivates Brand Center features for the tenant.",
+      "severity": "minor",
+      "fix": "Replace the final two sentences of controls[0].note and its rendered counterpart with: 'The cmdlet removes Brand Center related organization assets libraries and deactivates Brand Center features for the tenant. The reference does not state whether published organization page templates are removed.' Replace the first Open question with: 'Does deactivating the brand center remove published organisation page templates? Watch the SharePoint brand center page on Microsoft Learn.'"
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn does not state whether deactivating the brand center removes published organization page templates.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Remove-SPOOrgAssetsLibrary BrandCenter organization page templates deactivate remove published templates; read Remove-SPOOrgAssetsLibrary, brand-center-overview and organization-page-templates. No statement about removal of published templates found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 44,
+      "where": "controls[1].ui; controls[1].api; controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "Learn documents no separate tenant UI switch or automation setting that turns organization-wide page templates on or off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"organization page templates\" \"disable\" tenant; SharePoint organization page templates tenant disable enable setting PowerShell Microsoft Graph automation; read organization-page-templates, brand-center-overview and searched Set-SPOTenant text. No separate switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Learn documents no automation specifically for organization-wide page templates.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"organization page templates\" \"PowerShell\"; \"organization page templates\" \"Graph\" API; \"organization page templates\" \"API\" \"brand center\". Read feature page and Graph pageTemplate resource/list/create: those describe site Templates, not Organization Templates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The brand center page names the SharePoint admin center for managing the associated site's permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/brand-center-overview",
+      "quote": "From the Brand center associated site, SharePoint site owners and above can update the site permissions in the SharePoint Admin Center such as adding more brand managers to the experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The brand center page gives no step-by-step admin-center navigation path for changing site permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint organization page templates access permissions restrict authors sites audiences; read brand-center-overview, including Managing the brand center. It names SharePoint Admin Center and the site owners' group, but no step-by-step navigation path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
       "where": "Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The roadmap does not specify which authors can read templates across sites.",
+      "claim": "The roadmap does not specify what content templates can hold.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are introducing organization-wide page templates in SharePoint, enabling organizations to provide reusable, approved starting points for page creation across sites within a tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap does not specify who can read templates across sites.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "enabling organizations to provide reusable, approved starting points for page creation across sites within a tenant.",
@@ -498,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "n": 50,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap describes no agent, automation or background action for this feature.",
+      "claim": "The roadmap describes no agent in this feature.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "these templates help authors reduce repetitive setup and create pages with consistent content.",
@@ -509,10 +575,54 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 51,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes no automation in this feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "these templates help authors reduce repetitive setup and create pages with consistent content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes no background action in this feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "these templates help authors reduce repetitive setup and create pages with consistent content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "rationale: risk",
+      "type": "absence",
+      "claim": "Neither the record nor Learn states that organization page templates reach new data.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"organization page templates\" \"data\" \"automation\"; read the roadmap description, organization-page-templates and brand-center-overview. These describe reusable content and publishing; no new-data access mechanism is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "rationale: risk",
+      "type": "absence",
+      "claim": "Neither the record nor Learn states that organization page templates act autonomously.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"organization page templates\" \"data\" \"automation\"; read the roadmap description, organization-page-templates and brand-center-overview. The documented workflow is editor creation and publishing followed by author use, not autonomous action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "rationale: impact",
       "type": "record",
-      "claim": "The roadmap does not say that existing pages or default behaviour change.",
+      "claim": "The roadmap does not say existing pages change.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "reusable, approved starting points for page creation across sites within a tenant.",
@@ -520,19 +630,41 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "rationale: risk",
-      "type": "absence",
-      "claim": "The record and Learn do not describe the feature reaching new data or acting autonomously.",
+      "n": 56,
+      "where": "rationale: impact",
+      "type": "record",
+      "claim": "The roadmap does not say default behavior changes.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"organization page templates\" access permissions deactivate brand center'; read roadmap description, organization-page-templates and brand-center-overview. They describe editor-created, published templates and author use, not autonomous actions or new data access.",
+      "source": "roadmap record",
+      "quote": "We are introducing organization-wide page templates in SharePoint, enabling organizations to provide reusable, approved starting points for page creation across sites within a tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Learn cautions that organization page templates might not yet be available to the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-page-templates",
+      "quote": "Organization page templates are currently rolling out and might not yet be available for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Organization page templates are created and managed in the brand center in the tenant's primary geography.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/organization-page-templates",
+      "quote": "Create and manage templates in the brand center in your tenant's primary geography.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T03:39:07.514Z",
+    "at": "2027-01-02T09:41:12.857Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -632,6 +764,12 @@
     },
     {
       "date": "2026-12-15",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"
