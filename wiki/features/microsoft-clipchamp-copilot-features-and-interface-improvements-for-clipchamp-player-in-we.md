@@ -89,10 +89,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -193,8 +195,8 @@ cost: Low. The only known cost of this update is admin and support time. Copilot
 impact: Medium. People who already use Copilot when watching videos in the Clipchamp player on the web will see a changed interface; other users are not described as affected.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Microsoft 365 Copilot is an add-on plan with licensing prerequisites, as the cited service description states. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Add to the licensing paragraph: 'Microsoft's October 2026 purchasing announcement says new Microsoft 365 Copilot offers replace add-on offers for new purchases from December 1, 2026, without a qualifying base-subscription purchase prerequisite; existing add-on customers can continue to renew and adjust seats.' Cite https://learn.microsoft.com/partner-center/announcements/2026-october#copilot-offers-and-name-updates alongside the service description. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Microsoft 365 Copilot is an add-on plan with licensing prerequisites, as the cited service description states. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Add to the licensing paragraph: 'Microsoft's October 2026 purchasing announcement says new Microsoft 365 Copilot offers replace add-on offers for new purchases from December 1, 2026, without a qualifying base-subscription purchase prerequisite; existing add-on customers can continue to renew and adjust seats. This changes purchasing, not underlying Copilot capabilities.' Cite https://learn.microsoft.com/partner-center/announcements/2026-october#copilot-offers-and-name-updates alongside the service description. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

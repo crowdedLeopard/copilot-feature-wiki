@@ -118,15 +118,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -222,8 +224,8 @@ cost: Low. The dashboard belongs to Endpoint Privilege Management, which Microso
 impact: Low. Only Intune administrators with EPM report access see the dashboard. No source says existing EPM behaviour or elevation prompts change when the planned dashboard arrives.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Administrators can start reviewing EPM role holders under Tenant administration > Roles. | Found: go to Tenant administration > Roles > All roles. ... Select the role you want to assign and then select Assignments ... review the membership of those groups. | Fix: Extend the first checklist bullet's location to 'Microsoft Intune admin center > Tenant administration > Roles > All roles > role > Assignments' and say to review the assigned groups' membership. Add https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role to sources. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Administrators can start reviewing EPM role holders under Tenant administration > Roles. | Found: go to Tenant administration > Roles > All roles. ... Select the role you want to assign and then select Assignments ... review the membership of those groups. | Fix: Replace the first Before rollout bullet with: 'List who holds Endpoint Privilege Manager, Endpoint Privilege Reader, Endpoint Security Manager or Read Only Operator, and any custom role with EPM View Reports, at Microsoft Intune admin center > Tenant administration > Roles > All roles > role > Assignments; review the assigned groups' membership.' Add https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role to sources. | Source: https://learn.microsoft.com/intune/fundamentals/role-based-access-control/assign-role
 -->

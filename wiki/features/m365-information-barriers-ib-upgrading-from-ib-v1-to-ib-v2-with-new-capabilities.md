@@ -114,15 +114,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -227,8 +229,8 @@ cost: Low. The cost shown is admin time to re-plan segments and policies; Inform
 impact: Low. Only tenants in Legacy mode are in scope, and the compliance administrators who run Information Barriers notice it first; users notice only if the tenant upgrades and changes its policies.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui; Governance guidance: At rollout / admin-path: Policies are applied through Microsoft Purview portal > Information Barriers > Policies > Policy applications > Apply all policies. | Found: To apply these changes in your organization, go to Information Barriers > Policies > Policy applications and select Apply all policies. | Fix: Keep the cited route and add: 'The Get started with Information Barriers page instead lists Information Barriers > Policy application > Apply all policies (https://learn.microsoft.com/purview/information-barriers-policies#apply-policies-using-the-portals).' The two Microsoft pages give different routes. | Source: https://learn.microsoft.com/purview/information-barriers-teams-moderated-meetings
+- [supported, minor] controls[4].ui; Governance guidance: At rollout / admin-path: Policies are applied through Microsoft Purview portal > Information Barriers > Policies > Policy applications > Apply all policies. | Found: To apply these changes in your organization, go to Information Barriers > Policies > Policy applications and select Apply all policies. | Fix: Keep the cited route and add: 'The Get started with Information Barriers page instead lists Information Barriers > Policy application > Apply all policies (https://learn.microsoft.com/purview/information-barriers-policies#apply-policies-using-the-portals).' These two Microsoft pages give different routes. | Source: https://learn.microsoft.com/purview/information-barriers-teams-moderated-meetings
 -->

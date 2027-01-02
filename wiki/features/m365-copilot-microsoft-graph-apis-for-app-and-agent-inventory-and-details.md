@@ -52,6 +52,12 @@ sources:
   - title: "Governance and lifecycle actions for agents available in Microsoft 365 admin center"
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions"
     kind: "learn"
+  - title: "Microsoft Agent 365"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365"
+    kind: "learn"
+  - title: "Overview of Microsoft Graph permissions"
+    url: "https://learn.microsoft.com/graph/permissions-overview"
+    kind: "learn"
 videos: []
 related: ["agent-registry","app-management","m365-admin-center-agent-metadata-in-inventory-export","microsoft-teams-unified-agent-and-app-availability-management-across-m365-and-teams-admin","m365-copilot-agent-lifecycle-management-rules"]
 controls:
@@ -76,10 +82,10 @@ controls:
       kind: "graph"
       call: "POST /beta/copilot/admin/catalog/packages/{id}/block"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
-    note: "Preview, beta endpoint. Delegated CopilotPackages.ReadWrite.All only. Same API family, not part of the inventory read. For agents created using SharePoint or Microsoft Foundry, blocking only affects availability in Microsoft Copilot Chat."
+    note: "Preview, beta endpoint; delegated CopilotPackages.ReadWrite.All only. SharePoint or Foundry agents: only Copilot Chat availability is affected. Admin centre actions fail where Power Platform Firewall is in active enforcement mode."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-11-25"
+updated: "2027-01-02"
 roadmapModified: "2026-05-08T22:15:03"
 changes:
   - date: "2026-11-24"
@@ -106,19 +112,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
   - date: "2027-01-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2027-01-02"
+    note: "Corrected after verification: the block control, its checklist step and the control notes now say admin centre actions fail for agents behind Power Platform Firewall in active enforcement mode; cost rationale notes Agent 365 is sold stand-alone."
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2027-01-01"
-  version: 2
+  status: "verified"
+  date: "2027-01-02"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 74
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "35a4f41b59581ed437a81f226a2a9e9a"
+  contradicted: 0
+  attempts: 0
+  hash: "4dd2d685067ee5f6eab7568007cf4cee"
 ---
 
 ## What's changing
@@ -178,7 +188,7 @@ Callers need the AI admin or Global admin role, per the Agent 365 Graph API page
 ### After rollout
 - Schedule inventory pulls with a `lastModifiedDateTime ge` filter to find recently changed agents.
 - Review agents whose `availableTo` or `deployedTo` shows they reach all users, and pass the owner to the team that built them.
-- Use the block row below when an agent must be withdrawn, and note that the Graph block call is preview. For agents created using SharePoint or Microsoft Foundry, blocking only affects availability in Microsoft Copilot Chat.
+- Use the block row below when an agent must be withdrawn, and note that the Graph block call is preview. For agents created using SharePoint or Microsoft Foundry, blocking only affects availability in Microsoft Copilot Chat. For agents in environments where Power Platform Firewall is in active enforcement mode, admin actions initiated from the Microsoft 365 admin center fail and are not applied.
 
 ## Governance controls
 
@@ -188,11 +198,11 @@ Callers need the AI admin or Global admin role, per the Agent 365 Graph API page
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Reading the tenant's agent inventory</strong><br><small>Tenant</small><br><small class="controls__note">Read-only. Needs AI admin or Global admin and CopilotPackages.Read.All; returns agents by default. Get package details is GET /v1.0/copilot/admin/catalog/packages/{id}.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All Agents › Registry <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET /v1.0/copilot/admin/catalog/packages</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Blocking an agent for the whole organisation</strong><br><small>Agent</small><br><small class="controls__note">Preview, beta endpoint. Delegated CopilotPackages.ReadWrite.All only. Same API family, not part of the inventory read. For agents created using SharePoint or Microsoft Foundry, blocking only affects availability in Microsoft Copilot Chat.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Blocking an agent for the whole organisation</strong><br><small>Agent</small><br><small class="controls__note">Preview, beta endpoint; delegated CopilotPackages.ReadWrite.All only. SharePoint or Foundry agents: only Copilot Chat availability is affected. Admin centre actions fail where Power Platform Firewall is in active enforcement mode.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-The inventory endpoints do not change anything: the Registry row is the way to read the same inventory in the admin centre, and the block row is the one control from this API family that blocks an agent in the applicable Microsoft Copilot hosts. Blocking applies to the selected agent; Learn says that if the agent is included in a plugin, you should not assume the action also applies to the whole plugin.
+The inventory endpoints do not change anything: the Registry row is the way to read the same inventory in the admin centre, and the block row is the one control from this API family that blocks an agent in the applicable Microsoft Copilot hosts. Blocking applies to the selected agent; Learn says that if the agent is included in a plugin, you should not assume the action also applies to the whole plugin. For agents in environments where Power Platform Firewall is in active enforcement mode, admin actions initiated from the Microsoft 365 admin center fail and are not applied.
 
 The Graph block operation lists a delegated permission only, so run it as a signed-in administrator rather than as an app. Access to these Graph operations requires a Microsoft Agent 365 licence. The List packages and Get package details APIs require the AI admin or Global admin role, per the Agent 365 Graph API page.
 
@@ -205,16 +215,6 @@ The Graph block operation lists a delegated permission only, so run it as a sign
 
 <!-- rationale
 risk: Low. The two endpoints read inventory and metadata and need the AI admin or Global admin role; the write operations in the same API family (such as block) are marked preview.
-cost: Medium. Learn says access to the Package Management API requires a Microsoft Agent 365 licence, which Microsoft 365 E7 includes; a tenant without either needs to add one.
+cost: Medium. Learn says access to the Package Management API requires a Microsoft Agent 365 licence, which Microsoft 365 E7 includes; a tenant without either can add Agent 365 as a stand-alone subscription for use with an eligible Microsoft 365 subscription.
 impact: Low. Administrators and developers who script agent governance notice it; end users see no change from the read endpoints.
--->
-
-<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: After rollout; controls[1].note; Governance controls / applicability: The admin-center block control can be used to withdraw an agent, with only the stated SharePoint and Foundry host caveat. | Found: Active enforcement mode – Admin actions that you initiate from the Microsoft 365 admin center fail and aren't applied to the agent. The IP address is the upstream service IP rather than the originating admin client IP, so the firewall rejects the request. | Fix: Add to controls[1].note and the After rollout blocking bullet: 'For agents in environments where Power Platform Firewall is in active enforcement mode, admin actions initiated from the Microsoft 365 admin center fail and are not applied.' The qualification is documented at https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions#admin-actions-fail-on-agents-behind-power-platform-firewall. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / behaviour: An app with application permission can call the read operation without a signed-in user. | Found: Application permissions, also called app roles, work in the app-only access scenario, without a signed-in user present. The application can access any data that the permission is associated with. | Fix: Add https://learn.microsoft.com/graph/permissions-overview to sources for the statement about application permission and access without a signed-in user. | Source: https://learn.microsoft.com/graph/permissions-overview
-- [supported, minor] Governance controls: final paragraph / behaviour: The delegated block operation runs on behalf of a signed-in administrator rather than using app-only access. | Found: Delegated permissions, also called scopes, work in the delegated access scenario. These permissions let the application act on behalf of a signed-in user. | Fix: Add https://learn.microsoft.com/graph/permissions-overview to sources for the statement about running the delegated block operation on behalf of a signed-in administrator. | Source: https://learn.microsoft.com/graph/permissions-overview
-- [supported, minor] front matter: licensing.model and cost; rationale: cost / licensing: Agent 365 can be added when not already held or included, supporting the add-on model and medium cost. | Found: Microsoft Agent 365 is available as a stand-alone subscription for use with eligible Microsoft 365 subscriptions and is also included with Microsoft 365 E7. | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365 to sources. Replace 'a tenant without either needs to add one' with 'a tenant without either can add Agent 365 as a stand-alone subscription for use with an eligible Microsoft 365 subscription'. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
 -->

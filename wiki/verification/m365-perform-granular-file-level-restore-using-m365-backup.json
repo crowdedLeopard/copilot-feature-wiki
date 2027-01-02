@@ -3,7 +3,7 @@
   "roadmapId": 464991,
   "title": "Microsoft 365 Backup: restore individual SharePoint and OneDrive files and folders",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2027-01-02",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 84,
-    "confirmed": 84,
+    "claims": 86,
+    "confirmed": 86,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The briefing passes: the restore behaviour, roles, billing and API calls are supported. Minor corrections should complete the restore path and role-assignment note, qualify restore-point frequency, and acknowledge the overview's conflicting availability wording.",
+  "summary": "The briefing passes: the restore capabilities, permissions, billing and governance controls are supported, and the cited pages opened successfully. Minor corrections should acknowledge conflicting availability documentation, qualify restore-point frequency, complete the restore path and name the role-assignment request properties.",
   "claims": [
     {
       "n": 1,
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap lists the item as Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\"",
@@ -59,7 +59,7 @@
     },
     {
       "n": 4,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is April CY2026.",
+      "claim": "The roadmap target date is April CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"April CY2026\"",
@@ -132,13 +132,13 @@
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
       "quote": "Granular restore is now generally available for SharePoint sites and OneDrive accounts.",
       "severity": "minor",
-      "fix": "After this sentence add: \"The Microsoft 365 Backup overview's feature-summary table still describes files restorable via versions as 'coming soon', unlike the restore instructions, which state general availability.\" Cite https://learn.microsoft.com/microsoft-365/backup/backup-overview#feature-summary and add it to sources."
+      "fix": "After this statement add: \"The Microsoft 365 Backup overview's feature-summary table still describes files restorable via versions as 'coming soon', unlike the restore instructions, which state general availability.\" Cite https://learn.microsoft.com/microsoft-365/backup/backup-overview#feature-summary and add it to sources."
     },
     {
       "n": 11,
-      "where": "title; summary; What's changing; Scope",
+      "where": "title; summary; What's changing; Why it matters; Scope",
       "type": "behaviour",
-      "claim": "Granular restore recovers selected files and folders from a protected SharePoint site.",
+      "claim": "Granular restore recovers selected files and folders without restoring the whole protected SharePoint site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
       "quote": "Use this option to perform a restore of only selected files and folders from a protected SharePoint site's restore point within the most recent 14 days.",
@@ -158,31 +158,31 @@
     },
     {
       "n": 13,
-      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Backup admins can browse files and folders in recent restore points.",
+      "claim": "Backup admins can browse file and folder names in protected SharePoint sites and OneDrive accounts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
-      "quote": "M365 Backup admins can browse and search restore points within the most recent 14 days to recover specific files and folders.",
+      "quote": "Beyond full site/account restores, M365 Backup admins can browse and search restore points within the most recent 14 days to recover specific files and folders.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "where": "summary; What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Backup admins can search files and folders in recent restore points.",
+      "claim": "Backup admins can search for files and folders in protected SharePoint sites and OneDrive accounts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
-      "quote": "M365 Backup admins can browse and search restore points within the most recent 14 days to recover specific files and folders.",
+      "quote": "The search bar, which is visible only when you are at the root of the document library, can be used to find any matching files or folders within that document library.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance",
+      "where": "What's changing; Risk assessment; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "Granular file and folder restore is limited to recovery points within the most recent 14 days.",
+      "claim": "Granular restore is limited to recovery points within the most recent 14 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
       "quote": "Granular file and folder restore is available only for recovery points within the most recent 14 days.",
@@ -191,84 +191,51 @@
     },
     {
       "n": 16,
-      "where": "What's changing: restore point frequency",
-      "type": "behaviour",
-      "claim": "File and folder restore points are roughly daily within the 14-day window.",
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Settings > Microsoft 365 Backup > SharePoint > Restore > Restore specific files or folders opens the SharePoint granular restore flow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
-      "quote": "The restore points are roughly daily, but may align only to weekly restore points within that 14-day window in rare cases.",
+      "quote": "in the SharePoint section, select Restore. In this flow, the Restore specific files or folders option gives Microsoft 365 Backup admins the capability to restore a subset of the site's files and folders",
       "severity": "minor",
-      "fix": "Replace the frequency clause with: \"File and folder restore points are roughly daily within the 14-day window, but in rare cases may align only to weekly restore points within that window.\""
+      "fix": "Complete controls[1].ui.path and its rendered table path as \"Settings > Microsoft 365 Backup > SharePoint > Restore > Restore specific files or folders > site > Content > document library > Select files & folders > Choose destination > Create a new folder and restore to it\". Append to the note: \"Restore to the original location is the alternative destination option.\" The Settings prefix is supported by the already-cited https://learn.microsoft.com/microsoft-365/backup/backup-setup."
     },
     {
       "n": 17,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Recovery points older than 14 days support full site or account restore only.",
+      "where": "What's changing; controls[1].note",
+      "type": "admin-path",
+      "claim": "The OneDrive granular restore flow starts on the Microsoft 365 Backup page under OneDrive > Restore > Restore specific files or folders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
-      "quote": "Recovery points older than 14 days support full OneDrive account or SharePoint site restores only.",
+      "quote": "in the OneDrive section, select Restore. In this flow, the Restore specific files or folders option gives Microsoft 365 Backup admins the capability to restore a subset of the account's files and folders",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing",
+      "where": "What's changing: selecting protected content",
       "type": "behaviour",
-      "claim": "Configuring a longer recovery window does not extend granular restore.",
+      "claim": "The SharePoint granular restore flow asks the admin to select a protected site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
-      "quote": "Configuring a longer recovery window doesn't extend granular restore availability.",
+      "quote": "Start by selecting the protected SharePoint site you wish to restore from the list of backed up SharePoint sites and then select Next.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Settings > Microsoft 365 Backup > SharePoint > Restore > Restore specific files or folders opens the granular restore flow.",
+      "where": "What's changing: selecting protected content",
+      "type": "behaviour",
+      "claim": "The OneDrive granular restore flow asks the admin to select a protected account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
-      "quote": "on the Microsoft 365 Backup page, in the SharePoint section, select Restore. In this flow, the Restore specific files or folders option gives Microsoft 365 Backup admins the capability to restore a subset of the site's files and folders",
-      "severity": "minor",
-      "fix": "The Settings prefix is supported by the cited backup-setup page. Complete controls[1].ui.path and the rendered path as \"Settings > Microsoft 365 Backup > SharePoint > Restore > Restore specific files or folders > site > Content > document library > Select files & folders > Choose destination > Create a new folder and restore to it\". Add to the note: \"Restore to the original location is the alternative destination option.\""
+      "quote": "Start by selecting the protected OneDrive account you wish to restore from the list of backed up OneDrive accounts and then select Next.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing; controls[1].note",
-      "type": "admin-path",
-      "claim": "The OneDrive section offers Restore and Restore specific files or folders in the same admin centre flow.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
-      "quote": "on the Microsoft 365 Backup page, in the OneDrive section, select Restore. In this flow, the Restore specific files or folders option gives Microsoft 365 Backup admins the capability to restore a subset of the account's files and folders",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The SharePoint flow starts by selecting a protected site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
-      "quote": "Start by selecting the protected SharePoint site you wish to restore from the list of backed up SharePoint sites",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The OneDrive flow starts by selecting a protected account.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
-      "quote": "Start by selecting the protected OneDrive account you wish to restore from the list of backed up OneDrive accounts",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing",
+      "where": "What's changing: selecting a date",
       "type": "behaviour",
       "claim": "The admin selects a date within the most recent 14 days.",
       "status": "supported",
@@ -278,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing",
+      "n": 21,
+      "where": "What's changing: selecting a library",
       "type": "behaviour",
-      "claim": "The admin selects the document library to browse.",
+      "claim": "The granular restore flow allows the admin to select the document library to browse.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
       "quote": "In the Content section, you may be prompted to select the subsite and document library you wish to browse.",
@@ -289,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing",
+      "n": 22,
+      "where": "What's changing: folder browsing",
       "type": "behaviour",
-      "claim": "The admin can traverse the folder hierarchy to select content.",
+      "claim": "The admin can traverse the folder hierarchy to select files and folders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
       "quote": "In the Select files & folders section, you will be able to traverse the folder hierarchy until you reach the folder from which you wish to restore.",
@@ -300,8 +267,8 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing",
+      "n": 23,
+      "where": "What's changing: search bar",
       "type": "behaviour",
       "claim": "The file and folder search bar appears only at the document library root.",
       "status": "supported",
@@ -311,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing",
+      "n": 24,
+      "where": "What's changing: OneDrive selection limit",
       "type": "behaviour",
-      "claim": "OneDrive restores files and folders selected from one folder at a time.",
+      "claim": "OneDrive files and folders can be selected for restore from only one folder at a time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
       "quote": "You can only restore files and folders selected from a single folder in the hierarchy. Browsing to other folders will clear your selected items.",
@@ -322,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 25,
       "where": "summary; What's changing; Governance guidance",
       "type": "admin-path",
-      "claim": "Create a new folder and restore to it is a destination option.",
+      "claim": "Create a new folder and restore to it is a granular restore destination option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
       "quote": "On the Choose destination page, selected files and folders can be restored by choosing either the Create a new folder and restore to it or Restore to the original location option.",
@@ -333,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 26,
       "where": "summary; What's changing; Governance guidance",
       "type": "admin-path",
-      "claim": "Restore to the original location is a destination option.",
+      "claim": "Restore to the original location is a granular restore destination option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
       "quote": "On the Choose destination page, selected files and folders can be restored by choosing either the Create a new folder and restore to it or Restore to the original location option.",
@@ -344,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing; Governance guidance: After rollout",
+      "n": 27,
+      "where": "What's changing: restored folder name; Governance guidance",
       "type": "behaviour",
-      "claim": "The new destination folder is named Restored Items - YYYY-MM-DD HH:MM.",
+      "claim": "The new granular restore folder is named Restored Items - YYYY-MM-DD HH:MM.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
       "quote": "A new folder ‘Restored Items - YYYY-MM-DD HH:MM’, with the time and date in Coordinated Universal Time (UTC) time zone will be created in the root of the document library of the selected items.",
@@ -355,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing",
+      "n": 28,
+      "where": "What's changing: restored folder timestamp",
       "type": "behaviour",
-      "claim": "The restored-folder timestamp uses UTC.",
+      "claim": "The new restore folder's timestamp is in UTC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
       "quote": "with the time and date in Coordinated Universal Time (UTC) time zone",
@@ -366,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 29,
+      "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "The new restore folder is created at the root of the selected items' document library.",
+      "claim": "Restore to a new folder creates that folder at the root of the same document library.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
       "quote": "will be created in the root of the document library of the selected items.",
@@ -377,18 +344,29 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 30,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Restore to the original location restores the selected files and folders in place.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
+      "quote": "Restore to the original location. The files and folders would be restored in-place.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "behaviour",
       "claim": "An in-place granular restore inherits permissions from the destination folder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
-      "quote": "The files and folders would be restored in-place. Permissions are inherited from the destination folder.",
+      "quote": "Permissions are inherited from the destination folder.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 32,
       "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
       "claim": "An in-place granular restore does not restore item-level permissions.",
@@ -399,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing",
+      "n": 33,
+      "where": "What's changing: name conflicts",
       "type": "behaviour",
-      "claim": "The admin chooses how to handle an existing same-name item when restoring in place.",
+      "claim": "The admin can choose how to handle an existing item with the same name during an in-place restore.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
       "quote": "If an item with the same name already exists in the original location, then customer can choose from the 3 options.",
@@ -410,18 +388,62 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Security & identity; Scope; Open questions",
-      "type": "role",
-      "claim": "The restore page says granular restore requires the SharePoint Backup Admin role.",
+      "n": 34,
+      "where": "What's changing: restore point frequency",
+      "type": "behaviour",
+      "claim": "File and folder restore points are roughly daily within the 14-day window.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
-      "quote": "To use this feature, users must be assigned the SharePoint Backup Admin role.",
+      "quote": "The restore points are roughly daily, but may align only to weekly restore points within that 14-day window in rare cases.",
+      "severity": "minor",
+      "fix": "Replace the frequency clause with: \"File and folder restore points are roughly daily within the 14-day window, but in rare cases may align only to weekly restore points within that window.\""
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Recovery points older than 14 days support full SharePoint site or OneDrive account restore only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
+      "quote": "Recovery points older than 14 days support full OneDrive account or SharePoint site restores only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing: recovery window",
+      "type": "behaviour",
+      "claim": "Configuring a longer recovery window does not extend granular restore availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
+      "quote": "Configuring a longer recovery window doesn't extend granular restore availability.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
+      "where": "Why it matters; Risk assessment; rationale: impact",
+      "type": "role",
+      "claim": "The admin center restore flow is initiated by an administrator rather than an end user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
+      "quote": "Only tenant-level admins can create and manage backups using Microsoft 365 Backup for their users. End users don't have the ability to enable backup or restores for their user account, distribution lists, mailboxes, or sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Scope; rationale: cost",
+      "type": "applicability",
+      "claim": "Granular restore applies to content that has been protected by Microsoft 365 Backup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/sharepointrestoresession?view=graph-rest-beta",
+      "quote": "Represents restore-related tasks on artifacts that are protected by a SharePoint protection policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "controls[0].note; Risk assessment; Scope; Governance guidance",
       "type": "role",
       "claim": "The setup page lists Global Administrator as able to manage OneDrive and SharePoint backups.",
@@ -432,7 +454,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 40,
       "where": "controls[0].note; Risk assessment; Scope; Governance guidance",
       "type": "role",
       "claim": "The setup page lists SharePoint Administrator as able to manage OneDrive and SharePoint backups.",
@@ -443,7 +465,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 41,
       "where": "controls[0].governs; Risk assessment; Scope; Governance guidance",
       "type": "role",
       "claim": "The setup page lists Microsoft 365 Backup Administrator as able to manage OneDrive and SharePoint backups.",
@@ -454,21 +476,21 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: impact",
+      "n": 42,
+      "where": "Risk assessment: Security & identity; Scope; Open questions",
       "type": "role",
-      "claim": "A backup administrator initiates the admin centre restore flow.",
+      "claim": "The restore page says granular restore users must be assigned the SharePoint Backup Admin role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
-      "quote": "the Restore specific files or folders option gives Microsoft 365 Backup admins the capability to restore a subset of the site's files and folders from a specific restore point.",
+      "quote": "To use this feature, users must be assigned the SharePoint Backup Admin role.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 43,
       "where": "Why it matters; Risk assessment: Security & identity; Autonomy & actions",
       "type": "role",
-      "claim": "Graph supports BackupRestore-Restore.ReadWrite.All application permission for creating restore sessions.",
+      "claim": "The Graph create-restore-session API supports the BackupRestore-Restore.ReadWrite.All application permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointrestoresessions?view=graph-rest-1.0",
       "quote": "| Application | BackupRestore-Restore.ReadWrite.All | Not available. |",
@@ -476,63 +498,19 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Scope: Clouds; Open questions",
-      "type": "availability",
-      "claim": "The Graph create-restore-session reference lists availability only in the global service.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointrestoresessions?view=graph-rest-1.0",
-      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| ✅ | ❌ | ❌ | ❌ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Scope: Clouds; Open questions",
-      "type": "availability",
-      "claim": "The setup page says Microsoft 365 Backup is available to GCC customers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-      "quote": "Microsoft 365 Backup is now available to Government Community Cloud (GCC) customers.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 44,
-      "where": "Scope: Platform",
-      "type": "command",
-      "claim": "Granular SharePoint restore sessions are documented in Graph v1.0.",
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Microsoft Entra admin center > Identity > Roles & admins > role > Add assignments assigns the backup administrator role.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointrestoresessions?view=graph-rest-1.0",
-      "quote": "Example 2: Create an in-place granular restore session\nPOST https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointRestoreSessions",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Browse to Identity > Roles & admins. ... Select a role name to open the role. ... Select Add assignments and then select the users, groups, or agent identities you want to assign to this role.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Scope: Platform",
-      "type": "command",
-      "claim": "Granular OneDrive restore sessions are documented in Graph v1.0.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-onedriveforbusinessrestoresessions?view=graph-rest-1.0",
-      "quote": "Example 2: Create an in-place granular restore session\nPOST https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessRestoreSessions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Microsoft Entra admin center > Identity > Roles & admins > role > Add assignments is the tenant role-assignment path.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Browse to Identity > Roles & admins.\nSelect a role name to open the role.\nSelect Add assignments",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[0].api; Governance controls table",
+      "where": "controls[0].api",
       "type": "command",
       "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns an Entra role.",
       "status": "supported",
@@ -542,10 +520,10 @@
       "fix": "Keep the call. Append to controls[0].note and the rendered note: \"The request body sets principalId, roleDefinitionId (the Microsoft 365 Backup Administrator role definition) and directoryScopeId ('/' for tenant scope).\""
     },
     {
-      "n": 48,
-      "where": "controls[0].note; Governance controls",
+      "n": 46,
+      "where": "controls[0].note; Governance controls prose",
       "type": "role",
-      "claim": "Entra tenant role assignment requires at least Privileged Role Administrator.",
+      "claim": "Assigning an Entra role requires at least Privileged Role Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
       "quote": "Sign in to the Microsoft Entra admin center as at least a Privileged Role Administrator.",
@@ -553,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[1].api; Governance controls table",
+      "n": 47,
+      "where": "controls[1].api",
       "type": "command",
-      "claim": "POST /beta/solutions/backupRestore/sharePointRestoreSessions creates SharePoint restore sessions, including granular sessions.",
+      "claim": "POST /beta/solutions/backupRestore/sharePointRestoreSessions creates a SharePoint granular restore session.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointrestoresessions?view=graph-rest-beta",
       "quote": "POST https://graph.microsoft.com/beta/solutions/backupRestore/sharePointRestoreSessions\nTo create a granular restore session, granular site restore artifacts must be present in the payload.",
@@ -564,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[1].note; Governance controls table",
+      "n": 48,
+      "where": "controls[1].note",
       "type": "command",
-      "claim": "The granular SharePoint restore request body uses granularSiteRestoreArtifacts.",
+      "claim": "The SharePoint granular restore request body uses granularSiteRestoreArtifacts to select the artifacts to restore.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointrestoresessions?view=graph-rest-beta",
       "quote": "| granularSiteRestoreArtifacts | granularSiteRestoreArtifact collection | A collection of granularSiteRestoreArtifact objects. Required. |",
@@ -575,21 +553,21 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[1].note; Governance controls table",
+      "n": 49,
+      "where": "controls[1].note",
       "type": "command",
       "claim": "The @microsoft.graph.conflictBehavior annotation accepts fail, replace and rename in a granular restore session.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointrestoresessions?view=graph-rest-beta",
-      "quote": "@microsoft.graph.conflictBehavior | String | An optional instance annotation that specifies conflict handling for every artifact in a granular restore session. The possible values are: fail (default), replace, and rename.",
+      "quote": "An optional instance annotation that specifies conflict handling for every artifact in a granular restore session. The possible values are: fail (default), replace, and rename.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 50,
       "where": "Risk assessment: Autonomy & actions",
       "type": "default",
-      "claim": "Graph granular restore defaults to fail for name conflicts.",
+      "claim": "A Graph granular restore session defaults to fail on a name conflict.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointrestoresessions?view=graph-rest-beta",
       "quote": "The possible values are: fail (default), replace, and rename. With fail, a conflicting artifact fails to restore",
@@ -597,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 51,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "behaviour",
-      "claim": "The replace conflict behaviour overwrites the existing item.",
+      "claim": "The replace conflict behavior overwrites an existing item.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointrestoresessions?view=graph-rest-beta",
       "quote": "replace overwrites the existing item",
@@ -608,8 +586,173 @@
       "fix": null
     },
     {
+      "n": 52,
+      "where": "Scope: Clouds; Open questions",
+      "type": "availability",
+      "claim": "The Graph create-restore-session reference lists the global service only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointrestoresessions?view=graph-rest-1.0",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| ✅ | ❌ | ❌ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].note",
+      "type": "availability",
+      "claim": "The control row's SharePoint restore API is a beta API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointrestoresessions?view=graph-rest-beta",
+      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 54,
-      "where": "controls[2].ui; Governance controls table",
+      "where": "Scope: Platform",
+      "type": "availability",
+      "claim": "SharePoint granular restore is documented in Microsoft Graph v1.0 as well as beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointrestoresessions?view=graph-rest-1.0",
+      "quote": "Example 2: Create an in-place granular restore session\nPOST https://graph.microsoft.com/v1.0/solutions/backupRestore/sharePointRestoreSessions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope: Platform; Why it matters",
+      "type": "availability",
+      "claim": "OneDrive granular restore is documented in Microsoft Graph v1.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-onedriveforbusinessrestoresessions?view=graph-rest-1.0",
+      "quote": "Example 2: Create an in-place granular restore session\nPOST https://graph.microsoft.com/v1.0/solutions/backupRestore/oneDriveForBusinessRestoreSessions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Backup has a pay-as-you-go consumption-based licensing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
+      "quote": "The Microsoft 365 Backup service, offered through the Microsoft 365 admin center, is a pay-as-you-go consumption-based service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Microsoft 365 Backup's list price is $0.15/GiB/month of protected content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
+      "quote": "The list price is $0.15/GiB/month of protected content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Prerequisites",
+      "type": "licensing",
+      "claim": "Microsoft 365 Backup pay-as-you-go setup requires a valid Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
+      "quote": "To set up pay-as-you-go billing, you need to have this information:\n- Valid Azure subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing; Governance guidance: After rollout",
+      "type": "cost",
+      "claim": "The protected SharePoint site's live size contributes to Microsoft 365 Backup charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
+      "quote": "Size of OneDrive accounts and SharePoint sites as displayed in the live sites' usage reports, which includes the first-stage recycle bin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The protected OneDrive account's live size contributes to Microsoft 365 Backup charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
+      "quote": "Size of OneDrive accounts and SharePoint sites as displayed in the live sites' usage reports, which includes the first-stage recycle bin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The size of protected mailboxes contributes to Microsoft 365 Backup charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
+      "quote": "Size of the live user or shared mailbox plus their associated online archives if those are being used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Deleted and versioned data held for recovery also contributes to Microsoft 365 Backup charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
+      "quote": "Summation of the deleted and versioned data held for recovery in the backups:\n- Deleted content in SharePoint sites' and OneDrive accounts' second-stage recycle bin\n- Deleted and versioned items in the protected mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing; front matter: licensing.notes",
+      "type": "cost",
+      "claim": "Azure is used as the Microsoft 365 Backup payment processor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
+      "quote": "Although Azure is being used as a payment processor, there are no additional Azure API or storage costs beyond the Microsoft 365 Backup usage charges previously mentioned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing: restore point frequency",
+      "type": "cost",
+      "claim": "The pricing page states that restore point frequency does not materially affect backup storage cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
+      "quote": "The restore point frequency doesn't materially impact the cost of the backup storage, so reducing that frequency wouldn't change your costs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge for granular or full restores on the Backup pricing page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Backup granular restore pricing separate restore charge'; opened backup-pricing and backup-overview#feature-summary. Pricing lists protected-content charges, not restore charges; the overview says 'Restores are free'.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "front matter: defaultState; summary; Scope: Prerequisites",
+      "type": "default",
+      "claim": "The capability is admin-opt-in: an admin must configure Backup protection and initiate the restore.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
+      "quote": "Now that Microsoft 365 Backup is enabled for your organization, follow through to create policies and start protecting your content.\nEnd users don't have the ability to enable backup or restores for their user account, distribution lists, mailboxes, or sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[2].ui",
       "type": "admin-path",
       "claim": "Microsoft 365 admin center > Settings > Microsoft 365 Backup > Reports > Recent activities > View more opens activity logs.",
       "status": "supported",
@@ -619,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[2].api; Governance controls table",
+      "n": 68,
+      "where": "controls[2].api",
       "type": "command",
-      "claim": "GET https://graph.microsoft.com/beta/solutions/backupRestore/activityLogs lists Backup activity logs.",
+      "claim": "GET https://graph.microsoft.com/beta/solutions/backupRestore/activityLogs lists Microsoft 365 Backup activity logs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/backuprestoreroot-list-activitylogs?view=graph-rest-beta",
       "quote": "Get a list of activityLogBase objects and their properties.\nGET https://graph.microsoft.com/beta/solutions/backupRestore/activityLogs",
@@ -630,21 +773,21 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[2].note; Governance controls",
+      "n": 69,
+      "where": "controls[2].note; Governance controls prose",
       "type": "behaviour",
-      "claim": "Backup activity logs are retained for 365 days.",
+      "claim": "Microsoft 365 Backup activity logs are retained for 365 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
-      "quote": "Activity logs are retained for 365 days.",
+      "quote": "Activity logs are retained for 365 days. The retention period isn't configurable.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[2].note; Governance controls",
+      "n": 70,
+      "where": "controls[2].note; Governance controls prose",
       "type": "behaviour",
-      "claim": "Backup activity logs exclude read-only operations such as viewing policies or listing restore points.",
+      "claim": "Activity logs exclude read-only operations such as viewing policies or listing restore points.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
       "quote": "Read-only operations, such as viewing policies or listing restore points, aren't included.",
@@ -652,10 +795,10 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance guidance: After rollout; Governance controls",
+      "n": 71,
+      "where": "Governance guidance: After rollout; Governance controls prose",
       "type": "behaviour",
-      "claim": "Backup activity logs include restore task creation.",
+      "claim": "Activity logs record restore task creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
       "quote": "Activity logs include policy creation, activation, modification, pause, rename, deletion, dynamic rule activity (creation, modification or deletion), complete product level offboarding, protection-unit offboarding, and restore task creation and completion.",
@@ -663,10 +806,10 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Governance guidance: After rollout; Governance controls",
+      "n": 72,
+      "where": "Governance guidance: After rollout; Governance controls prose",
       "type": "behaviour",
-      "claim": "Backup activity logs include restore task completion.",
+      "claim": "Activity logs record restore task completion.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
       "quote": "and restore task creation and completion.",
@@ -674,10 +817,10 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Governance guidance: After rollout",
+      "n": 73,
+      "where": "Governance guidance: After rollout; controls[2].governs",
       "type": "behaviour",
-      "claim": "Backup activity logs can be filtered by service.",
+      "claim": "Microsoft 365 Backup activity logs can be filtered by service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
       "quote": "Filter by activity, status, service, impact, or performed by.",
@@ -685,10 +828,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Governance guidance: After rollout",
+      "n": 74,
+      "where": "Governance guidance: After rollout; controls[2].governs",
       "type": "behaviour",
-      "claim": "Backup activity logs can be filtered by performed by.",
+      "claim": "Microsoft 365 Backup activity logs can be filtered by performed by.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
       "quote": "Filter by activity, status, service, impact, or performed by.",
@@ -696,10 +839,10 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[2].governs; Governance controls table",
+      "n": 75,
+      "where": "controls[2].governs",
       "type": "behaviour",
-      "claim": "The activity logs UI can export the current filtered or searched results.",
+      "claim": "Microsoft 365 Backup activity logs can be exported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
       "quote": "Click on Export to download the current filtered or searched result as a CSV file.",
@@ -707,162 +850,19 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Governance controls: Purview Audit",
-      "type": "applicability",
-      "claim": "Microsoft Purview Audit records Backup activities such as restore.",
+      "n": 76,
+      "where": "Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Restoring data reverts its sensitivity labels to their state at the restore point.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
-      "quote": "You can search for audit events for Backup activities such as create policy or restore using PowerShell or Microsoft Purview Audit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Governance controls: notifications",
-      "type": "role",
-      "claim": "Microsoft 365 Backup admins can opt the Backup Notification List into routine events, including initiating or completing restores.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-      "quote": "Global admins and Microsoft 365 Backup admins can turn on this feature and update the notification list at any time.\nRoutine events\nInitiating or completing restores\n(Optional) Select the checkbox to also receive routine event notifications.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "front matter: defaultState; Scope: Prerequisites",
-      "type": "default",
-      "claim": "The capability is admin-opt-in because Backup must be enabled and the content protected by an admin-configured policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-      "quote": "Now that Microsoft 365 Backup is enabled for your organization, follow through to create policies and start protecting your content.\nOnly tenant-level admins can create and manage backups using Microsoft 365 Backup for their users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "front matter: licensing.model; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Backup uses a pay-as-you-go consumption licensing model.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
-      "quote": "The Microsoft 365 Backup service, offered through the Microsoft 365 admin center, is a pay-as-you-go consumption-based service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The Microsoft 365 Backup list price is $0.15/GiB/month of protected content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
-      "quote": "The list price is $0.15/GiB/month of protected content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "cost",
-      "claim": "Azure is the payment processor for Microsoft 365 Backup consumption.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
-      "quote": "Although Azure is being used as a payment processor, there are no additional Azure API or storage costs beyond the Microsoft 365 Backup usage charges previously mentioned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Cost and licensing; Scope: Prerequisites",
-      "type": "licensing",
-      "claim": "Pay-as-you-go billing requires a valid Azure subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-      "quote": "To set up pay-as-you-go billing, you need to have this information:\nValid Azure subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Protected SharePoint sites' live size contributes to Backup charges.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
-      "quote": "Size of OneDrive accounts and SharePoint sites as displayed in the live sites' usage reports, which includes the first-stage recycle bin.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Protected OneDrive accounts' live size contributes to Backup charges.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
-      "quote": "Size of OneDrive accounts and SharePoint sites as displayed in the live sites' usage reports, which includes the first-stage recycle bin.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Protected mailbox size contributes to Backup charges.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
-      "quote": "Size of the live user or shared mailbox plus their associated online archives if those are being used.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Deleted and versioned data held for recovery also contributes to Backup charges.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
-      "quote": "Summation of the deleted and versioned data held for recovery in the backups:\nDeleted content in SharePoint sites' and OneDrive accounts' second-stage recycle bin\nDeleted and versioned items in the protected mailboxes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Restore point frequency does not materially affect Backup storage cost.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
-      "quote": "The restore point frequency doesn't materially impact the cost of the backup storage, so reducing that frequency wouldn't change your costs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate charge for granular or full restores.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Backup pricing separate charge granular full restore. Read backup-pricing in full and backup-overview#feature-summary; pricing names protected-content consumption, not a separate restore charge, and the overview says restores are free.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Governance controls: separate disable switch",
-      "type": "absence",
-      "claim": "Learn documents no switch that disables granular restore while leaving full restore available.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Backup disable granular file folder restore separately full restore switch. Read backup-restore-data, backup-setup and Graph create restore session references; results describe restoring, offboarding and backup policy changes, not that switch.",
+      "quote": "Restoration of any data (such as sites or mailbox items) reverts the data's sensitivity labels to the state of that protected item at the prior point from which it's being restored.",
       "severity": null,
       "fix": null
     },
     {
       "n": 77,
-      "where": "Risk assessment: Change & support; Scope",
+      "where": "Risk assessment: Change & support; Scope: Content",
       "type": "behaviour",
       "claim": "SharePoint granular restore does not support IRM-enabled document libraries.",
       "status": "supported",
@@ -873,9 +873,9 @@
     },
     {
       "n": 78,
-      "where": "Risk assessment: Change & support; Scope",
+      "where": "Risk assessment: Change & support; Scope: Content",
       "type": "behaviour",
-      "claim": "SharePoint granular restore does not support locked SharePoint sites.",
+      "claim": "Granular restore does not support locked SharePoint sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
       "quote": "Granular restore for SharePoint doesn't support restoring content from IRM-enabled document libraries or locked SharePoint sites.",
@@ -886,7 +886,7 @@
       "n": 79,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft asks that test restores be limited to no more than twice a month per protection unit.",
+      "claim": "Microsoft asks administrators to limit test restores to no more than twice a month per protection unit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
       "quote": "You should limit restores for testing purposes to no more than twice a month per protection unit. Restores for real recovery purposes aren't limited.",
@@ -895,76 +895,98 @@
     },
     {
       "n": 80,
-      "where": "Why it matters; Risk assessment: Data exposure; controls[0].scope; rationale: risk",
-      "type": "applicability",
-      "claim": "Tenant backup roles govern access to restore protected OneDrive and SharePoint content.",
+      "where": "Governance controls prose",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no switch that disables granular restore while leaving full restore available.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-      "quote": "Only tenant-level admins can create and manage backups using Microsoft 365 Backup for their users.\nIt's important to note that your admin role determines which products you can manage with Microsoft 365 Backup.",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Backup disable granular file folder restore independently full restore admin setting'; opened backup-restore-data, backup-setup and Graph sharePointRestoreSession references; read backup-view-edit-policies search excerpts. No separate granular-restore switch was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 81,
-      "where": "Cost and licensing; Governance guidance: After rollout",
-      "type": "cost",
-      "claim": "Live protected-site size is counted for billing, the premise behind the advice that retaining restored copies can raise costs.",
+      "where": "Governance controls prose: Purview Audit",
+      "type": "applicability",
+      "claim": "Microsoft Purview Audit records Backup activities such as restore.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
-      "quote": "Summation of the user-facing size of the protected content:\nSize of OneDrive accounts and SharePoint sites as displayed in the live sites' usage reports",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
+      "quote": "You can search for audit events for Backup activities such as create policy or restore using PowerShell or Microsoft Purview Audit.",
       "severity": null,
       "fix": null
     },
     {
       "n": 82,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Variable cost is consistent with the documented consumption meter.",
+      "where": "Governance controls prose: notifications",
+      "type": "role",
+      "claim": "Microsoft 365 Backup administrators can enable notifications and opt the Backup Notification List into routine events.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
-      "quote": "The Microsoft 365 Backup service, offered through the Microsoft 365 admin center, is a pay-as-you-go consumption-based service. The list price is $0.15/GiB/month of protected content.",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
+      "quote": "Global admins and Microsoft 365 Backup admins can turn on this feature and update the notification list at any time.\nBy default, recipients are notified only about potentially harmful events, but you can also opt in to receive notifications for routine events.",
       "severity": null,
       "fix": null
     },
     {
       "n": 83,
-      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
+      "where": "Governance controls prose: notifications",
       "type": "behaviour",
-      "claim": "Restoring data reverts its sensitivity labels to their state at the restore point.",
+      "claim": "Initiating restores is a routine event available for Backup notifications.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-privacy-security",
-      "quote": "Restoration of any data (such as sites or mailbox items) reverts the data's sensitivity labels to the state of that protected item at the prior point from which it's being restored.",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
+      "quote": "Routine events\n- Creating or modifying backup policies\n- Initiating or completing restores",
       "severity": null,
       "fix": null
     },
     {
       "n": 84,
-      "where": "Why it matters; rationale: impact",
-      "type": "role",
-      "claim": "End users cannot initiate Backup restores for their own content.",
+      "where": "Governance controls prose: notifications",
+      "type": "behaviour",
+      "claim": "Completing restores is a routine event available for Backup notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
-      "quote": "End users don't have the ability to enable backup or restores for their user account, distribution lists, mailboxes, or sites.",
+      "quote": "Routine events\n- Creating or modifying backup policies\n- Initiating or completing restores",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Scope: Clouds; Open questions",
+      "type": "availability",
+      "claim": "The setup page states that Microsoft 365 Backup is available to GCC customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-setup",
+      "quote": "Microsoft 365 Backup is now available to Government Community Cloud (GCC) customers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Scope: Content",
+      "type": "behaviour",
+      "claim": "Exchange has a separate selected-content restore flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
+      "quote": "Use this option to perform a partial mailbox restore based on specific search criteria. On the Content scope page, the Selected content only option gives the admin the ability to do a granular restore (not full mailbox restore).",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T05:43:38.098Z",
+    "at": "2027-01-02T01:48:40.907Z",
     "summary": {
       "links": 12,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/backup/backup-pricing",
@@ -983,18 +1005,18 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/sharepointrestoresession?view=graph-rest-beta",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointrestoresessions?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-onedriveforbusinessrestoresessions?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=464991",
@@ -1003,13 +1025,13 @@
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointrestoresessions?view=graph-rest-beta",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/backuprestoreroot-list-activitylogs?view=graph-rest-beta",
@@ -1018,8 +1040,8 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-search",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1028,30 +1050,35 @@
         "side": "ui",
         "governs": "Who can browse and restore protected SharePoint and OneDrive content (Microsoft 365 Backup Administrator role)",
         "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Identity",
           "Roles & admins",
           "role",
           "Add assignments"
         ],
-        "missing": []
+        "missing": [
+          "Identity",
+          "Roles & admins",
+          "role",
+          "Add assignments"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Who can browse and restore protected SharePoint and OneDrive content (Microsoft 365 Backup Administrator role)",
         "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/roleManagement/directory",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which SharePoint files and folders are restored, from which restore point, and where",
         "docs": "https://learn.microsoft.com/microsoft-365/backup/backup-restore-data",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Microsoft 365 Backup",
@@ -1060,7 +1087,11 @@
           "Restore specific files or folders"
         ],
         "missing": [
-          "Settings"
+          "Settings",
+          "Microsoft 365 Backup",
+          "SharePoint",
+          "Restore",
+          "Restore specific files or folders"
         ]
       },
       {
@@ -1068,9 +1099,9 @@
         "side": "api",
         "governs": "Which SharePoint files and folders are restored, from which restore point, and where",
         "docs": "https://learn.microsoft.com/graph/api/backuprestoreroot-post-sharepointrestoresessions?view=graph-rest-beta",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/solutions/backupRestore",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
@@ -1114,6 +1145,12 @@
     },
     {
       "date": "2026-12-16",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

@@ -92,16 +92,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-25"
+  status: "verified-with-gaps"
+  date: "2027-01-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
-  unconfirmed: 0
+  claims: 67
+  confirmed: 66
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "b7183caee8439cf508c568af722eb988"
@@ -199,4 +201,10 @@ No source says Room finder users are affected, because the roadmap places the ma
 risk: Low. The map view is a new way to browse rooms that Places finder already shows from Exchange Online and the Places building hierarchy; the roadmap describes no new data access or actions.
 cost: Low. Places finder is a core Microsoft Places feature with the Microsoft 365 and Office 365 plans the licence page lists; the known cost is admin time on building, floor and floorplan data.
 impact: Medium. People who book rooms through Places finder in the new Outlook and Teams calendars see a different screen; Room finder remains the default for users not enabled for Places finder.
+-->
+
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Why it matters: first paragraph / behaviour: A full-screen map puts building, floor and floorplan data in front of every booker, making buildings without floorplans more visible than in a list. | Found: Searched: Microsoft Places Finder map view licensing price billing meter floorplans buildings without maps classic Outlook. Read roadmap, Configure floorplans, New-Map, License requirements and Enable Places finder; none states which floorplan data this redesign displays. | Fix: Replace the two sentences beginning 'A full-screen map puts' and 'Microsoft has not stated' with: 'Check building, floor and floorplan data before rollout. Microsoft has not stated whether the map view uses uploaded floorplans, arrives automatically for Places finder users, offers a setting to keep the side panel, or how it handles a building without floorplans.'
 -->

@@ -95,18 +95,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 80 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-25"
+  status: "held"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 71
+  claims: 80
+  confirmed: 79
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "50cc4cd953172cf9facb832c01693235"
 ---
 
@@ -202,4 +204,10 @@ The nearest existing administrator control stops a whole flow, so it is a blunt 
 risk: Low. Makers choose it flow by flow, and Microsoft's page describes no new data access; the exposure is flows failing at the documented express mode limits.
 cost: Variable. Express mode adds no surcharge, but flow actions remain subject to Copilot Studio metering and its documented exemptions.
 impact: Low. Makers who build agent flows notice it; Microsoft documents it as a per-flow toggle, and flow response failures can affect the calling agent or app.
+-->
+
+<!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].api; Governance controls / command: Disable-AdminFlow -EnvironmentName <environment name> -FlowName <flow name> stops the flow using environment and flow names as its target values. | Found: -EnvironmentName: Environment ID where the specified flow is located. -FlowName: Specifies the flow ID. The Disable-AdminFlow cmdlet stops the specified flow. | Fix: Replace the call in controls[2].api and the rendered table with 'Disable-AdminFlow -EnvironmentName <environment ID> -FlowName <flow ID>'. The cited reference requires IDs rather than display names; the cmdlet, parameters and stopping operation are otherwise correct. | Source: https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/disable-adminflow
 -->

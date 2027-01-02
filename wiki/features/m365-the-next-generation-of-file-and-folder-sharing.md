@@ -120,15 +120,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -243,8 +245,8 @@ cost: Low. The only cost the sources show is admin and communication time; no li
 impact: High. Microsoft's notice says all users who share or manage files and folders see the new dialog, which replaces how they copy, email and re-share links.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: A person must receive and redeem the link before gaining access through it. | Found: Access through the link is established when a recipient redeems it. Microsoft 365 experiences such as SharePoint, OneDrive, Outlook, or Microsoft Teams might redeem the link automatically for recipients. | Fix: After the redemption sentence, add: 'For People in your organization links, SharePoint, OneDrive, Outlook or Microsoft Teams might redeem the link automatically for recipients.' The cited Learn page gives this qualification; redemption need not involve a manual click. | Source: https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization
+- [supported, minor] Risk assessment: Data exposure / behaviour: A recipient must receive and redeem a sharing link before access through it is established. | Found: Access through the link is established when a recipient redeems it. Microsoft 365 experiences such as SharePoint, OneDrive, Outlook, or Microsoft Teams might redeem the link automatically for recipients. | Fix: After the redemption sentence, add: 'For People in your organization links, SharePoint, OneDrive, Outlook or Microsoft Teams might redeem the link automatically for recipients.' This qualification is documented at https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization. | Source: https://learn.microsoft.com/sharepoint/shareable-links-anyone-specific-people-organization
 -->

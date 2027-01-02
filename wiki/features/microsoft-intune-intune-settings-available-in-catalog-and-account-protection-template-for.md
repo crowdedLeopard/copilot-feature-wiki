@@ -93,15 +93,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 77
+  claims: 76
+  confirmed: 75
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -213,8 +215,9 @@ cost: Low. An Intune licence is required for devices that use Intune; the Learn 
 impact: Medium. People on devices that receive the policy approve every admin action interactively, and a reboot is required, so affected user groups notice; devices without the policy are not changed by the Intune settings.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance; Governance controls / consistency: The checklist asks readers to review Intune LAPS targeting, check the Windows security baseline, capture elevation events and review policy status without corresponding controls-table rows. | Found: The checklist's Intune LAPS targeting review, Windows security baseline check, elevation-event capture and Intune policy-status review have no corresponding row in the controls table. | Fix: State: 'The before-rollout Intune LAPS targeting review and Windows security baseline check, and the after-rollout elevation-event capture and Intune policy-status review, have no corresponding controls-table rows.' The page already acknowledges this gap; do not add unverified rows as part of this correction.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Intune admin center route reaches the Administrator protection setting through a Windows Settings catalog policy. | Found: create a Settings catalog policy ... Local Policies Security Options: User Account Control Type Of Admin Approval Mode (enables the feature) | Fix: The setting-specific link works and both cited pages support the route. Expand the wizard portion to: Devices > Manage devices > Configuration > Create > New policy > Windows 10 and later > Settings catalog > Create > Basics > Configuration settings > Add settings > Local Policies Security Options > User Account Control Type Of Admin Approval Mode. Note that Basics requires a name and Next before Configuration settings, as documented at https://learn.microsoft.com/intune/device-configuration/settings-catalog/. | Source: https://learn.microsoft.com/windows/security/application-security/application-control/administrator-protection/#configuration
+- [contradicted, minor] Governance guidance; Governance controls / consistency: The checklist's Intune LAPS targeting review, Windows security baseline check, elevation-event capture and policy-status review have no corresponding controls-table rows. | Found: The checklist's Intune LAPS targeting review, Windows security baseline check, elevation-event capture and Intune policy-status review have no corresponding row in the controls table. | Fix: Retain the existing explicit acknowledgement that the before-rollout LAPS targeting and Windows security baseline checks, and the after-rollout elevation-event capture and Intune policy-status review, have no corresponding controls-table rows. This remains a checklist-to-table gap under the standard; do not add unverified rows as a correction.
 -->

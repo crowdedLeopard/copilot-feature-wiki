@@ -128,15 +128,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 108 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 95
+  claims: 108
+  confirmed: 107
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -237,8 +239,8 @@ cost: Low. The Places licence page names the Microsoft 365, Office 365 and Teams
 impact: Medium. Employees who look up or book rooms and desks see the new cards, and facilities and Exchange admins have to keep the place data behind them accurate.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's parent-link, capacity and building-address checks have corresponding entries in the controls table. | Found: find rooms, workspaces and desks with no parent, missing capacity or a missing building address ... Label, tags and accessibility recorded for a place | Fix: Remove the first Before rollout bullet, beginning 'Run Get-PlaceV3': the parent-link, capacity and building-address checks have no corresponding controls-table row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The parent-link, capacity and building-address checks requested in the checklist have corresponding controls-table entries. | Found: Run Get-PlaceV3 to list places and find rooms, workspaces and desks with no parent, missing capacity or a missing building address. Table: Label, tags and accessibility recorded for a place; desk mode; building visibility; Places app access; card switch. | Fix: Remove the first Before rollout bullet beginning 'Run Get-PlaceV3': its parent-link, capacity and building-address checks have no corresponding controls-table row.
 -->

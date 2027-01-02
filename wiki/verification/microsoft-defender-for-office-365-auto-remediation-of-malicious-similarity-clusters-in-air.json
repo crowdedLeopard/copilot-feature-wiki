@@ -3,7 +3,7 @@
   "roadmapId": 502528,
   "title": "Defender for Office 365: AIR can soft delete malicious similarity clusters without SecOps approval",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2027-01-02",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 60,
-    "confirmed": 59,
+    "claims": 63,
+    "confirmed": 62,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing passes: Microsoft documents the opt-in setting, automatic soft deletion, Plan 2 entitlement and recovery limits, and the roadmap facts match. Minor corrections are needed to name the role-assignment request properties, cite the email-analysis reference and reconcile the monitoring checklist with the controls table.",
+  "summary": "The briefing passes: Microsoft's documentation supports the opt-in setting, licensing, permissions and recovery limits. Minor corrections are needed to explain the role-assignment API's request properties, cite the clustering explanation and reconcile the monitoring and restoration checklist with the controls table.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; rationale: risk and impact",
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "AIR can soft delete malicious similarity clusters without SecOps approval after the option is selected.",
+      "claim": "AIR can automatically remediate malicious similarity clusters without SecOps approval after the option is selected.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "After you select the cluster types to automatically remediate, the selected remediation action occurs without the need for SecOps approval.",
@@ -37,31 +37,20 @@
     },
     {
       "n": 2,
-      "where": "What's changing; Why it matters; Governance guidance: Before rollout",
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Similarity clusters group messages by shared attributes such as subject, sender IP address and sender domain.",
+      "claim": "AIR already investigates email in Defender for Office 365 Plan 2.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
-      "quote": "The automated investigation creates queries (clusters) of email using various attributes from the original email: sender values (IP address, sender domain) and contents (subject, cluster ID) to find email that might be related.",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "The automated investigation evaluates and analyzes the nature of the alert, the message involved, and additional evidence surrounding the message.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap says similarity-cluster auto-remediation builds on URL and file cluster auto-remediation introduced earlier in the year.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Earlier this year, we introduced auto-remediation for malicious URL and file clusters. Building on that foundation, this enhancement enables AIR to automatically approve all pending remediation actions it generates",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "front matter: defaultState; summary; Why it matters; rationale: risk and impact",
       "type": "default",
-      "claim": "Similarity-cluster auto-remediation is admin-opt-in and does not begin unless an administrator selects Multiple similar attributes.",
+      "claim": "Similarity-cluster auto-remediation is admin-opt-in and does not start automatically if the organisation leaves this option unselected.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "Selecting this setting opts your organization into automated remediation if these clusters are found to be malicious.",
@@ -69,76 +58,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The feature is included within the Plan 2 licence AIR already requires.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Microsoft Defender for Office 365 Plan 2 (included in Microsoft 365 licenses like E5 or as a standalone subscription) includes automated investigation and response (AIR) capabilities",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: licensing.notes; summary; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "Using AIR requires Microsoft Defender for Office 365 Plan 2 licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "To use Automated Investigation and Response (AIR), you must have Microsoft Defender for Office 365 Plan 2 licenses (included with eligible subscriptions or available as an add‑on).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Defender for Office 365 Plan 2 is included in eligible subscriptions such as Microsoft 365 E5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Microsoft Defender for Office 365 Plan 2 (included in Microsoft 365 licenses like E5 or as a standalone subscription)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Defender for Office 365 Plan 2 licences are available as an add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Microsoft Defender for Office 365 Plan 2 licenses (included with eligible subscriptions or available as an add‑on).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Defender for Office 365 Plan 2 is available as a standalone subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Microsoft Defender for Office 365 Plan 2 (included in Microsoft 365 licenses like E5 or as a standalone subscription)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate licence requirement specific to similarity-cluster auto-remediation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Defender Office 365 similarity clusters automated remediation separate licensing pricing meter false positive rate. Opened learn.microsoft.com/defender-office-365/air-auto-remediation and air-about; Plan 2 is required, with no separate similarity-cluster licence stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
+      "n": 4,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -146,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -157,18 +80,18 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: targetDate; What's changing",
+      "n": 6,
+      "where": "front matter: targetDate and previewDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is December CY2025.",
+      "claim": "The roadmap target is December CY2025, with no preview date supplied.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"December CY2025\"",
+      "quote": "\"targetDate\": \"December CY2025\", \"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant).",
@@ -179,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -190,32 +113,76 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: previewDate",
+      "n": 9,
+      "where": "What's changing: first paragraph",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap says similarity-cluster automation builds on malicious URL-cluster auto-remediation introduced earlier in the year.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "Earlier this year, we introduced auto-remediation for malicious URL and file clusters. Building on that foundation, this enhancement enables AIR to automatically approve all pending remediation actions it generates",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: roadmapModified",
+      "n": 10,
+      "where": "What's changing: first paragraph",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-02-24T16:30:56.",
+      "claim": "The roadmap says malicious file-cluster auto-remediation was introduced earlier in the year.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-02-24T16:30:56\"",
+      "quote": "Earlier this year, we introduced auto-remediation for malicious URL and file clusters.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 11,
+      "where": "What's changing; Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Similarity clusters can use shared message subjects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
+      "quote": "Multiple similar attributes: Messages that share various attributes, such as subject or sender IP address.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Similarity clusters can use shared sender IP addresses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
+      "quote": "Multiple similar attributes: Messages that share various attributes, such as subject or sender IP address.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Similarity clusters can use shared sender domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
+      "quote": "The automated investigation creates queries (clusters) of email using various attributes from the original email: sender values (IP address, sender domain) and contents (subject, cluster ID) to find email that might be related.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Similarity clusters can use body-fingerprint attributes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
+      "quote": "BodyFingerprintBin1/SenderIp\nBodyFingerprintBin1/P2SenderDomain",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "What's changing; Why it matters",
       "type": "default",
-      "claim": "AIR remediation actions require SecOps approval by default.",
+      "claim": "By default, AIR remediation actions require SecOps approval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "By default, remediation actions identified by automated investigation and response (AIR) in Microsoft Defender for Office 365 Plan 2 require approval by security operations (SecOps) teams.",
@@ -223,32 +190,65 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "controls[0].ui; Governance controls table; What's changing; Governance guidance",
+      "n": 16,
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
       "type": "admin-path",
-      "claim": "The setting is in Microsoft Defender portal > Settings > Email & collaboration > MDO automation settings > Message clusters > Multiple similar attributes.",
+      "claim": "Microsoft Defender portal > Settings > Email & collaboration > MDO automation settings > Message clusters > Multiple similar attributes selects the cluster type for automatic soft deletion.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
-      "quote": "go to Settings > Email & collaboration > MDO automation settings. Or, to go directly to the Automation settings page ... Message clusters section ... Multiple similar attributes",
+      "quote": "go to Settings > Email & collaboration > MDO automation settings.\nMessage clusters section: Specifies the types of message clusters that are automatically remediated.\nMultiple similar attributes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "MDO automation settings opens the page named Automation settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
+      "quote": "Or, to go directly to the Automation settings page, use https://security.microsoft.com/securitysettings/mdoAutomationSettings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Similar files is a separate selectable option in the Message clusters section.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
+      "quote": "Message clusters section: Specifies the types of message clusters that are automatically remediated. Choose one or more of the following options:\nSimilar files",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Similar URLs is a separate selectable option in the Message clusters section.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
+      "quote": "Similar URLs: When the automated investigation recognizes a malicious URL, it creates a cluster around the malicious URL.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "controls[0].note; What's changing; Governance controls table",
+      "where": "What's changing; controls[0].ui",
       "type": "behaviour",
-      "claim": "The Message clusters section offers separate Similar files, Similar URLs and Multiple similar attributes options.",
+      "claim": "Multiple similar attributes is the Message clusters option for malicious similarity-cluster automation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
-      "quote": "Message clusters section: Specifies the types of message clusters that are automatically remediated. Choose one or more of the following options: ... Similar files ... Similar URLs ... Multiple similar attributes",
+      "quote": "Multiple similar attributes: Messages that share various attributes, such as subject or sender IP address.\nSelecting this setting opts your organization into automated remediation if these clusters are found to be malicious.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing",
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "The documented similarity clusters include BodyFingerprintBin1/SenderIp.",
+      "claim": "BodyFingerprintBin1/SenderIp is a documented similarity cluster.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "BodyFingerprintBin1/SenderIp",
@@ -257,9 +257,9 @@
     },
     {
       "n": 22,
-      "where": "What's changing",
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "The documented similarity clusters include BodyFingerprintBin1/P2SenderDomain.",
+      "claim": "BodyFingerprintBin1/P2SenderDomain is a documented similarity cluster.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "BodyFingerprintBin1/P2SenderDomain",
@@ -268,9 +268,9 @@
     },
     {
       "n": 23,
-      "where": "What's changing",
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "The documented similarity clusters include Subject/P2SenderDomain.",
+      "claim": "Subject/P2SenderDomain is a documented similarity cluster.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "Subject/P2SenderDomain",
@@ -279,9 +279,9 @@
     },
     {
       "n": 24,
-      "where": "What's changing",
+      "where": "What's changing: second paragraph",
       "type": "behaviour",
-      "claim": "The documented similarity clusters include Subject/SenderIp.",
+      "claim": "Subject/SenderIp is a documented similarity cluster.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "Subject/SenderIp",
@@ -290,20 +290,20 @@
     },
     {
       "n": 25,
-      "where": "controls[0].note; What's changing; Scope; Governance controls; Open questions",
+      "where": "controls[0].note; What's changing; Scope; Governance controls",
       "type": "behaviour",
-      "claim": "Soft delete is currently the only action available for this automated-remediation setting.",
+      "claim": "Soft delete is the only currently available remediation action for the cluster automation setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
-      "quote": "Remediation action section: Specifies the action to take on message cluster types specified in the Message clusters section. Currently, Soft delete is the only available action.",
+      "quote": "Currently, Soft delete is the only available action.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[0].note; What's changing; Risk assessment; Scope; Governance controls table",
+      "where": "controls[0].note; What's changing; Risk assessment; Scope",
       "type": "behaviour",
-      "claim": "Clusters larger than 10,000 messages are excluded from automatic remediation and remain Pending action for review.",
+      "claim": "Clusters larger than 10,000 messages are not automatically remediated.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "Clusters larger than 10,000 messages don't automatically remediate and show as Pending action for review.",
@@ -312,18 +312,29 @@
     },
     {
       "n": 27,
-      "where": "What's changing; Why it matters",
+      "where": "controls[0].note; What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Clusters of types not selected for automatic remediation continue to show as Pending action.",
+      "claim": "Clusters larger than 10,000 messages show as Pending action for review.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
-      "quote": "After you select the cluster types to automatically remediate ... Clusters produced by AIR that don't automatically remediate still show as Pending action as they do today.",
+      "quote": "Clusters larger than 10,000 messages don't automatically remediate and show as Pending action for review.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Why it matters",
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Unselected cluster types remain pending actions rather than being automatically remediated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
+      "quote": "Clusters produced by AIR that don't automatically remediate still show as Pending action as they do today.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters: first paragraph",
       "type": "behaviour",
       "claim": "Pending AIR actions time out after one week awaiting approval.",
       "status": "supported",
@@ -333,7 +344,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 30,
       "where": "Why it matters; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Similarity-cluster membership uses shared sender or content attributes rather than requiring every matched message to contain the same known malicious file or URL.",
@@ -341,76 +352,87 @@
       "source": "https://learn.microsoft.com/defender-office-365/email-analysis-investigations",
       "quote": "The email analysis creates queries (clusters) of email using attributes from the original email: sender values (IP address, sender domain) and contents (subject, cluster ID) in order to find email that might be related.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/defender-office-365/email-analysis-investigations to sources, titled 'Email analysis in investigations for Microsoft Defender for Office 365', for the distinction between attribute-based membership and malicious file or URL clusters."
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "AIR already investigates email in Microsoft Defender for Office 365 Plan 2.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "The automated investigation evaluates and analyzes the nature of the alert, the message involved, and additional evidence surrounding the message.",
-      "severity": null,
-      "fix": null
+      "fix": "Add https://learn.microsoft.com/defender-office-365/email-analysis-investigations to sources with the title 'Email analysis in investigations for Microsoft Defender for Office 365' to support the distinction between attribute-based membership and malicious file or URL clusters."
     },
     {
       "n": 31,
-      "where": "Risk assessment: Security & identity; Scope; controls[1].note",
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope: Roles",
       "type": "role",
       "claim": "The Microsoft Entra Global Administrator role can set up AIR features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Microsoft Entra permissions ... Set up AIR features: Membership in the Global Administrator or Security Administrator roles.",
+      "quote": "Microsoft Entra permissions:\nSet up AIR features: Membership in the Global Administrator or Security Administrator roles.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment: Security & identity; Scope; controls[1]; Governance guidance",
+      "where": "controls[1]; Risk assessment: Security & identity; Scope: Roles; Governance guidance",
       "type": "role",
       "claim": "The Microsoft Entra Security Administrator role can set up AIR features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Microsoft Entra permissions ... Set up AIR features: Membership in the Global Administrator or Security Administrator roles.",
+      "quote": "Set up AIR features: Membership in the Global Administrator or Security Administrator roles.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Security & identity; Scope; controls[1].note",
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope: Roles",
       "type": "role",
-      "claim": "Membership in the Email & collaboration Organization Management role group permits setting up AIR features.",
+      "claim": "Membership in the Email & collaboration Organization Management role group can set up AIR features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Email & collaboration permissions in the Microsoft Defender portal: Set up AIR features: Membership in the Organization Management or Security Administrator role groups.",
+      "quote": "Email & collaboration permissions in the Microsoft Defender portal:\nSet up AIR features: Membership in the Organization Management or Security Administrator role groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Risk assessment: Security & identity; Scope; controls[1].note",
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope: Roles",
       "type": "role",
-      "claim": "Membership in the Email & collaboration Security Administrator role group permits setting up AIR features.",
+      "claim": "Membership in the Email & collaboration Security Administrator role group can set up AIR features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "Email & collaboration permissions in the Microsoft Defender portal: Set up AIR features: Membership in the Organization Management or Security Administrator role groups.",
+      "quote": "Email & collaboration permissions in the Microsoft Defender portal:\nSet up AIR features: Membership in the Organization Management or Security Administrator role groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "controls[0].scope; Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Selecting Multiple similar attributes opts the organisation into automatic remediation.",
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "Assigning Microsoft Entra roles at tenant scope requires at least Privileged Role Administrator.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
-      "quote": "Selecting this setting opts your organization into automated remediation if these clusters are found to be malicious.",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a Privileged Role Administrator.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft Entra admin center > Identity > Roles & admins > role > Add assignments is the path to assign the Security Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Browse to Identity > Roles & admins.\nSelect a role name to open the role.\nSelect Add assignments and then select the users, groups, or agent identities you want to assign to this role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments\n\"principalId\": \"<Object ID of user or group>\",\n\"roleDefinitionId\": \"<ID of role definition>\",\n\"directoryScopeId\": \"/\"",
+      "severity": "minor",
+      "fix": "Keep the call unchanged. Add to controls[1].note: 'The request body sets roleDefinitionId to the Security Administrator role definition, principalId to the assignee's object ID and directoryScopeId to \"/\" for tenant scope.'"
+    },
+    {
+      "n": 38,
       "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Automatically remediated clusters appear on the Action center History tab.",
@@ -421,9 +443,9 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 39,
       "where": "Risk assessment: Change & support; Governance guidance: After rollout",
-      "type": "admin-path",
+      "type": "behaviour",
       "claim": "The Action center Decided by filter set to Automation returns automatically remediated clusters.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
@@ -432,21 +454,21 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 40,
       "where": "Risk assessment: Change & support; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Move to Inbox in the cluster property details flyout on Action center History restores automatically remediated messages.",
+      "type": "behaviour",
+      "claim": "Move to Inbox in the cluster property details flyout on Action center History restores messages to mailboxes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
-      "quote": "The following methods are available to revert automated remediation actions and restore messages to mailboxes: ... The Move to Inbox ... actions in the cluster property details flyout on History tab of the Action center",
+      "quote": "The following methods are available to revert automated remediation actions and restore messages to mailboxes:\nThe Move to Inbox or > Move to Junk actions in the cluster property details flyout on History tab of the Action center",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Change & support",
+      "n": 41,
+      "where": "Risk assessment: Change & support; Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "Restoring automatically remediated messages depends on the data still being available in Defender.",
+      "claim": "Recovery of automatically soft-deleted messages depends on each mailbox's deleted-item retention settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "The ability to recover messages depends on the data still being available in Defender and the mailbox retention settings for soft deleted messages.",
@@ -454,21 +476,21 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Change & support; Governance controls; controls[2]",
-      "type": "applicability",
-      "claim": "Mailbox deleted-item retention governs the recovery window for AIR soft-deleted messages.",
+      "n": 42,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Recovery also depends on the data still being available in Defender.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
-      "quote": "The ability to recover soft deleted messages depends on the retention policy for soft deleted messages in each mailbox.",
+      "quote": "The ability to recover messages depends on the data still being available in Defender and the mailbox retention settings for soft deleted messages.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[2].note; Risk assessment: Change & support; Governance guidance",
+      "n": 43,
+      "where": "controls[2].note; Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "default",
-      "claim": "Exchange Online keeps deleted items for 14 days by default.",
+      "claim": "Exchange Online's default deleted-item retention period is 14 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
       "quote": "the item is moved to a folder (Recoverable Items > Deletions) and kept there for 14 days, by default.",
@@ -476,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[2].note; Risk assessment: Change & support; Cost and licensing; Governance guidance",
+      "n": 44,
+      "where": "controls[2].note; Risk assessment; Cost and licensing; Governance guidance",
       "type": "behaviour",
-      "claim": "The deleted-item retention period for Exchange Online mailboxes can be increased to a maximum of 30 days.",
+      "claim": "Exchange Online deleted-item retention can be increased up to 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
       "quote": "You can change how long items are kept, up to a maximum of 30 days.",
@@ -487,10 +509,21 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 45,
+      "where": "controls[2].api; Governance controls table; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Set-Mailbox -Identity <mailbox> -RetainDeletedItemsFor 30 sets an Exchange Online mailbox's deleted-item retention to 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
+      "quote": "Example 1: Set Emily Maier's mailbox to keep deleted items for 30 days. In Exchange Online PowerShell, run the following command.\nSet-Mailbox -Identity \"Emily Maier\" -RetainDeletedItemsFor 30",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "controls[2].note; Governance controls table",
       "type": "behaviour",
-      "claim": "The documented Set-Mailbox retention commands change existing mailboxes, not subsequently created mailboxes.",
+      "claim": "The Set-Mailbox retention change applies only to existing mailboxes, not subsequently created mailboxes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
       "quote": "These commands only apply to existing mailboxes and will not affect new mailboxes that you create in the future.",
@@ -498,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 47,
       "where": "controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "Litigation hold causes the mailbox deleted-item retention limit to be ignored.",
+      "claim": "Litigation hold overrides the deleted-item retention limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
       "quote": "If you place a mailbox on litigation hold, the retention limit is ignored.",
@@ -509,142 +542,98 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "AIR requires audit logging to be turned on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "AIR in Defender for Office 365 Plan 2 requires that audit logging is turned on (it's on by default).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Scope",
-      "type": "default",
-      "claim": "Microsoft states that audit logging is on by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/air-about",
-      "quote": "AIR in Defender for Office 365 Plan 2 requires that audit logging is turned on (it's on by default).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Microsoft Entra roles are assigned through Identity > Roles & admins > role > Add assignments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Browse to Identity > Roles & admins. ... Select a role name to open the role. ... Select Add assignments and then select the users, groups, or agent identities you want to assign to this role.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 48,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role.",
+      "where": "front matter: licensing.model and notes; summary; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "AIR requires Microsoft Defender for Office 365 Plan 2, with its cluster auto-remediation described as part of AIR rather than a separate entitlement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... \"principalId\": \"<Object ID of user or group>\", \"roleDefinitionId\": \"<ID of role definition>\", \"directoryScopeId\": \"/\"",
-      "severity": "minor",
-      "fix": "Keep the call unchanged. Add to controls[1].note: 'The request body sets roleDefinitionId to the Security Administrator role definition, principalId to the assignee's object ID and directoryScopeId to \"/\" for tenant scope.'"
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "To use Automated Investigation and Response (AIR), you must have Microsoft Defender for Office 365 Plan 2 licenses (included with eligible subscriptions or available as an add‑on).",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 49,
-      "where": "controls[1].note; Governance controls",
-      "type": "role",
-      "claim": "Assigning Microsoft Entra roles through the documented tenant-scope procedure requires at least Privileged Role Administrator.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Defender for Office 365 Plan 2 is included in Microsoft 365 licences such as E5.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Sign in to the Microsoft Entra admin center ... as at least a Privileged Role Administrator.",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "Microsoft Defender for Office 365 Plan 2 (included in Microsoft 365 licenses like E5 or as a standalone subscription) includes automated investigation and response (AIR) capabilities",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "controls[2].api; Governance controls table; Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Set-Mailbox -Identity <mailbox> -RetainDeletedItemsFor 30 sets an existing Exchange Online mailbox's deleted-item retention to 30 days.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Defender for Office 365 Plan 2 is also available separately as an add-on or standalone subscription.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
-      "quote": "Example 1: Set Emily Maier's mailbox to keep deleted items for 30 days. In Exchange Online PowerShell, run the following command. ... Set-Mailbox -Identity \"Emily Maier\" -RetainDeletedItemsFor 30",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "Microsoft Defender for Office 365 Plan 2 (included in Microsoft 365 licenses like E5 or as a standalone subscription)\nPlan 2 licenses (included with eligible subscriptions or available as an add‑on).",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "controls[2].ui; Governance controls table",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft does not document an admin UI for setting this Exchange Online mailbox deleted-item recovery period.",
+      "claim": "Microsoft publishes no separate licence requirement specific to similarity-cluster auto-remediation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Exchange Online deleted item retention RetainDeletedItemsFor Exchange admin center UI. Opened learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention; results document PowerShell, not an Exchange Online UI for this setting.",
+      "quote": "Searched: \"similarity clusters\" \"license\" \"remediation\"; Defender Office 365 similarity clusters auto remediation pricing meter license false positives rate. Opened air-auto-remediation and air-about; found the AIR Plan 2 requirement, not a separate cluster entitlement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "controls[0].api; Governance controls; Open questions",
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft documents no PowerShell cmdlet or Microsoft Graph operation for configuring the MDO automation cluster selections as of December 2026.",
+      "claim": "The automated remediation page publishes no separate price or charge for similarity-cluster remediation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Defender Office 365 automated remediation PowerShell; \"MDO automation settings\" PowerShell; \"MDO automation settings\" \"Graph\". Opened learn.microsoft.com/defender-office-365/air-auto-remediation and the cited Invoke-MgRemediateSecurityCollaborationAnalyzedEmail reference; no setting API.",
+      "quote": "Searched: Defender Office 365 similarity clusters auto remediation pricing meter license false positives rate. Opened the complete air-auto-remediation page and air-about; neither publishes a separate similarity-cluster price.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Graph email-remediation API performs remediation actions rather than configuring the cluster auto-remediation setting.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The automated remediation page publishes no separate meter for similarity-cluster remediation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.security/invoke-mgremediatesecuritycollaborationanalyzedemail",
-      "quote": "This API can trigger email purge actions like move to junk, move to deleted items, soft delete, hard delete, or move to Inbox.",
+      "source": null,
+      "quote": "Searched: Defender Office 365 similarity clusters auto remediation pricing meter license false positives rate. Opened the complete air-auto-remediation page and air-about; no separate similarity-cluster meter is specified.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The automated-remediation page publishes no separate similarity-cluster consumption meter.",
+      "where": "Scope: Prerequisite",
+      "type": "applicability",
+      "claim": "AIR in Defender for Office 365 Plan 2 requires audit logging to be turned on.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Defender Office 365 similarity clusters automated remediation separate licensing pricing meter false positive rate. Opened learn.microsoft.com/defender-office-365/air-auto-remediation and air-about; neither names a separate similarity-cluster meter.",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "AIR in Defender for Office 365 Plan 2 requires that audit logging is turned on (it's on by default).",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate price or charge for similarity-cluster automated remediation.",
+      "where": "Scope: Prerequisite",
+      "type": "default",
+      "claim": "Audit logging is on by default.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Defender Office 365 similarity clusters automated remediation separate licensing pricing meter false positive rate. Opened learn.microsoft.com/defender-office-365/air-auto-remediation and air-about; neither publishes a separate price or charge for this option.",
+      "source": "https://learn.microsoft.com/defender-office-365/air-about",
+      "quote": "AIR in Defender for Office 365 Plan 2 requires that audit logging is turned on (it's on by default).",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "Microsoft has published no figures comparing false-positive rates for attribute-based clustering with file and URL clusters.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"similarity clusters\" \"false positives\" rate; Defender Office 365 similarity clusters automated remediation separate licensing pricing meter false positive rate. Opened learn.microsoft.com/defender-office-365/air-auto-remediation and email-analysis-investigations; no comparative figures.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Advanced hunting records automatically remediated messages in EmailPostDeliveryEvents.",
+      "claim": "Automatically remediated messages are recorded in the Advanced hunting EmailPostDeliveryEvents table.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "In Advanced hunting, automatically remediated messages are in the EmailPostDeliveryEvents table with both of the following property values:",
@@ -652,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 57,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Automatically remediated messages have ActionType equal to Automated Remediation in EmailPostDeliveryEvents.",
+      "claim": "These EmailPostDeliveryEvents records have ActionType equal to Automated Remediation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "ActionType equals Automated Remediation",
@@ -663,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 58,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Automatically remediated messages have ActionTrigger equal to Automation in EmailPostDeliveryEvents.",
+      "claim": "These EmailPostDeliveryEvents records have ActionTrigger equal to Automation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
       "quote": "ActionTrigger equals Automation.",
@@ -674,26 +663,70 @@
       "fix": null
     },
     {
+      "n": 59,
+      "where": "controls[0].api; Governance controls table and notes; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no PowerShell cmdlet or Microsoft Graph operation for selecting cluster types on MDO automation settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"MDO automation settings\" PowerShell Microsoft Graph Multiple similar attributes configure; \"mdoAutomationSettings\"; \"Multiple similar attributes\" \"PowerShell\". Opened air-auto-remediation and Invoke-MgRemediateSecurityCollaborationAnalyzedEmail; found no setting operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 60,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft documents no admin UI for changing the Exchange Online mailbox deleted-item retention period represented by this row.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange Online deleted item retention RetainDeletedItemsFor Exchange admin center UI mailboxes. Opened change-deleted-item-retention and data-deletion; relevant Online documentation gives PowerShell, while UI search hits concern Exchange Server linked mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: notes",
+      "type": "behaviour",
+      "claim": "The cited Graph email remediation API executes message-remediation actions, rather than configuring cluster auto-remediation settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.security/invoke-mgremediatesecuritycollaborationanalyzedemail",
+      "quote": "Remove a potential threat from end users' mailboxes. Remediation means to take prescribed action against a threat. This API can trigger email purge actions like move to junk, move to deleted items, soft delete, hard delete, or move to Inbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Open questions: false-positive frequency",
+      "type": "absence",
+      "claim": "Microsoft has published no figures comparing false-positive frequency for attribute-based similarity clustering with file and URL clusters.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"similarity clusters\" \"false positive\" rate; Defender Office 365 similarity clusters auto remediation pricing meter license false positives rate. Opened air-auto-remediation and email-analysis-investigations; found mechanisms and recovery guidance, not comparative figures.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
       "where": "Governance guidance: After rollout; Governance controls table",
       "type": "consistency",
-      "claim": "The checklist's Action center monitoring, Advanced hunting and message-restoration controls have no corresponding table rows.",
+      "claim": "The checklist's Action center monitoring, Advanced hunting and message-restoration controls have no corresponding controls-table rows.",
       "status": "contradicted",
       "source": "page",
       "quote": "After rollout: 'Filter the Action center History tab'; 'Query EmailPostDeliveryEvents'; 'Restore false positives with Move to Inbox'. The table has only cluster selection, Security Administrator assignment and mailbox deleted-item retention rows.",
       "severity": "minor",
-      "fix": "Remove the three After rollout checklist bullets about Action center History, EmailPostDeliveryEvents and Move to Inbox because their monitoring and restoration controls have no table rows. The supported monitoring and recovery guidance in Risk assessment can remain; do not add control rows."
+      "fix": "Remove the three After rollout checklist bullets about Action center History, EmailPostDeliveryEvents and Move to Inbox because their monitoring and restoration controls have no table rows. Keep the supported monitoring and recovery guidance in Risk assessment; do not add control rows."
     }
   ],
   "precheck": {
-    "at": "2026-12-25T01:43:35.521Z",
+    "at": "2027-01-02T01:48:42.659Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -704,38 +737,38 @@
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/air-about",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/air-review-approve-pending-completed-actions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/exchange/reference/data-deletion",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.graph.security/invoke-mgremediatesecuritycollaborationanalyzedemail",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -744,7 +777,7 @@
         "side": "ui",
         "governs": "Which malicious message cluster types AIR soft deletes without SecOps approval",
         "docs": "https://learn.microsoft.com/defender-office-365/air-auto-remediation",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Email & collaboration",
@@ -752,39 +785,50 @@
           "Message clusters",
           "Multiple similar attributes"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Email & collaboration",
+          "MDO automation settings",
+          "Message clusters",
+          "Multiple similar attributes"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Who holds the Security Administrator role that can set up AIR features",
         "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Identity",
           "Roles & admins",
           "role",
           "Add assignments"
         ],
-        "missing": []
+        "missing": [
+          "Identity",
+          "Roles & admins",
+          "role",
+          "Add assignments"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Who holds the Security Administrator role that can set up AIR features",
         "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/roleManagement/directory",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "api",
         "governs": "How long soft deleted messages stay recoverable in each Exchange Online mailbox",
         "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/change-deleted-item-retention",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-Mailbox",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -812,6 +856,12 @@
       "date": "2026-12-24",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

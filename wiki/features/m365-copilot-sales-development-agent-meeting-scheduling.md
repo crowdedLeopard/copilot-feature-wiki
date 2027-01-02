@@ -61,14 +61,14 @@ sources:
   - title: "Agent 365 Package Management API overview"
     url: "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/overview"
     kind: "learn"
-  - title: "copilotPackage: block"
-    url: "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block"
-    kind: "learn"
-  - title: "copilotPackage: activate"
+  - title: "Who can activate the Sales Development agent and create instances (Microsoft Graph)"
     url: "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackageactivationresult-activate"
     kind: "learn"
   - title: "Blocking the Sales Development agent for the organisation (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions#block-or-unblock-agents"
+    kind: "learn"
+  - title: "Blocking the Sales Development agent for the organisation (Microsoft Graph)"
+    url: "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block"
     kind: "learn"
 videos: []
 related: ["agent-identity","mcp","dynamics-365-sales-an-agentic-home-for-all-sales-ai"]
@@ -94,7 +94,7 @@ controls:
       kind: "graph"
       call: "POST /beta/copilot/admin/catalog/packages/{id}/block"
       docs: "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block"
-    note: "General control: Microsoft has not confirmed the Sales Development agent is a package in this API. API is preview and needs an Agent 365 licence."
+    note: "General control for agents in the organisation catalog; the Sales Development agent's package identifier is not published. API is preview and needs an Agent 365 licence."
   - governs: "A switch for the meeting-scheduling capability alone"
     scope: "agent"
     ui: null
@@ -102,7 +102,7 @@ controls:
     note: "No page documents one at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-12-04"
+updated: "2027-01-02"
 roadmapModified: "2026-10-22T22:58:40"
 changes:
   - date: "2026-11-18"
@@ -141,19 +141,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
   - date: "2027-01-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 86 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2027-01-02"
+    note: "Corrected after the independent check: the general-availability licensing sentence now says agents owned or managed by a licensed user are covered under that user's Agent 365 or Microsoft 365 E7 licence; the block note, instance-blocking path and target-date wording were also tightened."
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+version: 6
 verification:
-  status: "held"
-  date: "2027-01-01"
-  version: 5
+  status: "verified-with-gaps"
+  date: "2027-01-02"
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 85
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "1cb760d73a8bc0a63ff81785e258cb52"
+  contradicted: 0
+  attempts: 0
+  hash: "94f41ad016fe697e4036548b947032ce"
 ---
 
 ## What's changing
@@ -168,7 +172,7 @@ The roadmap item is In development with a target of November CY2026, release pha
 
 This moves the agent from sending email to committing a seller's time. A booked meeting puts an invitation in front of an external prospect and an entry on a real calendar, so mistakes are visible outside the organisation. The wiki's view is that service owners should treat scheduling as an extra write action on an agent that is already autonomous, and decide who may run one.
 
-Microsoft has not stated what happens on arrival: the roadmap and Learn do not say whether scheduling is on for existing agent instances or needs a setting. Until it does, plan on the basis that no source says existing agents change, and check the roadmap item and the Learn pages before the November CY2026 target.
+Microsoft has not stated what happens on arrival: the roadmap and Learn do not say whether scheduling is on for existing agent instances or needs a setting. Until it does, plan on the basis that no source says existing agents change, and check the roadmap item and the Learn pages for updates to the November CY2026 target, which has now passed.
 
 ## Risk assessment
 
@@ -198,7 +202,7 @@ Microsoft publishes Copilot Credits billing for the Sales Development agent publ
 
 The preview activation page lists these prerequisites: the required subscriptions and licences for Microsoft 365, Microsoft 365 Copilot and Microsoft Teams, and Copilot Frontier enabled in the Microsoft 365 admin center.
 
-The Agent 365 overview page says Microsoft Agent 365 is licensed on a per-user basis, and refers to Microsoft's pricing pages. Whether the Sales Development agent at general availability needs an Agent 365 licence or a Copilot licence is not yet published. Indirect costs are admin time to scope activation and seller time to handle handoffs.
+The Agent 365 overview page says Microsoft Agent 365 is licensed on a per-user basis, and refers to Microsoft's pricing pages. [At general availability, all agents managed or owned by a licensed user are covered under that user's Agent 365 or Microsoft 365 E7 licence](https://learn.microsoft.com/microsoft-agent-365/frontier); a licence requirement specific to meeting scheduling is not yet published. Indirect costs are admin time to scope activation and seller time to handle handoffs.
 
 ## Scope
 
@@ -232,21 +236,21 @@ The preview overview page says the agent is available to customers who opt into 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Who can activate the Sales Development agent and create instances</strong><br><small>Tenant</small><br><small class="controls__note">Needs AI Administrator or Global Administrator. API is a reviewed beta contract: deployed availability and the Sales Development package ID are not confirmed; needs an Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All Agents › Sales Development (Frontier) › Activate <a href="https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/activate</code> <a href="https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackageactivationresult-activate" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Blocking the Sales Development agent for the organisation</strong><br><small>Agent</small><br><small class="controls__note">General control: Microsoft has not confirmed the Sales Development agent is a package in this API. API is preview and needs an Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block › Block agent › Save <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions#block-or-unblock-agents" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Blocking the Sales Development agent for the organisation</strong><br><small>Agent</small><br><small class="controls__note">General control for agents in the organisation catalog; the Sales Development agent's package identifier is not published. API is preview and needs an Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block › Block agent › Save <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions#block-or-unblock-agents" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>A switch for the meeting-scheduling capability alone</strong><br><small>Agent</small><br><small class="controls__note">No page documents one at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 The activation step is documented for the Microsoft 365 admin center and needs the AI Administrator or Global Administrator role. Microsoft documents `POST /beta/copilot/admin/catalog/packages/{id}/activate` as a reviewed beta contract for activating onboarded agent templates: `agentManagerScope` selects who may create instances and `policyTemplateId` selects the saved policy template. Availability depends on the matching schema and backend release; the reference does not confirm deployed availability or the Sales Development agent's package identifier.
 
-The Block action works on the agent as a whole. [The agent actions page documents blocking agent access across the organisation.](https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions#block-or-unblock-agents) The [manage agent instances](https://learn.microsoft.com/microsoft-agent-365/admin/manage-agent-instances#block-agent-instances) page documents blocking individual instances in the same Agents > All Agents area. The Package Management API lists block, unblock and reassign operations for packages, but Microsoft has not confirmed that the Sales Development agent appears as a package there, and the API requires a Microsoft Agent 365 licence. No page documents a switch that disables only meeting scheduling.
+The Block action works on the agent as a whole. [The agent actions page documents blocking agent access across the organisation.](https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions#block-or-unblock-agents) The [manage agent instances](https://learn.microsoft.com/microsoft-agent-365/admin/manage-agent-instances#block-agent-instances) page documents blocking individual instances at Microsoft 365 admin center > Agents > All Agents > agent > Details > Instances > instance > Block. The Package Management API lists block, unblock and reassign operations for packages, and the API requires a Microsoft Agent 365 licence. The Sales Development agent's package identifier is not published. No page documents a switch that disables only meeting scheduling.
 
 ## Open questions
 
 - Is meeting scheduling on or off for existing Sales Development agent instances when it ships, and which setting, if any, controls it? Watch the roadmap item and the Sales Development agent pages on Learn.
 - Which calendar permission does the agent use to read a seller's availability, and what detail of the calendar can a prospect see?
 - Do the preview limitations (email and Teams chat only, replies only to threads the agent started) still apply once scheduling ships?
-- What licence or meter applies to the agent at general availability, and does scheduling change it? Watch Microsoft's Agent 365 pricing pages and the Message center.
+- Does meeting scheduling change the agent's general-availability licence or meter? Watch Microsoft's Agent 365 pricing pages and the Message center.
 
 <!-- rationale
 risk: Medium. The agent would act on its own, writing to a seller's calendar and sending invitations to an external prospect; Microsoft documents admin activation scoping and a Block action, but no switch for scheduling alone.
@@ -254,15 +258,8 @@ cost: Variable. Microsoft publishes Copilot Credits consumption billing for the 
 impact: Low. Sellers and prospects of the sales teams that use a Sales Development agent notice it; the preview page lets admins choose which users or groups can create instances.
 -->
 
-<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing; Open questions / absence: Whether the Sales Development agent at general availability needs an Agent 365 licence or a Copilot licence is not yet published. | Found: For general availability, Agent 365 is licensed per user. All agents managed or owned by a licensed user, regardless of type, are covered under that user’s Agent 365 or Microsoft 365 E7 license. | Fix: Replace the sentence with: "At general availability, all agents managed or owned by a licensed user are covered under that user's Agent 365 or Microsoft 365 E7 licence; a licence requirement specific to meeting scheduling is not yet published." Cite https://learn.microsoft.com/microsoft-agent-365/frontier. Replace the final Open questions bullet with: "Does meeting scheduling change the agent's general-availability licence or meter? Watch Microsoft's Agent 365 pricing pages and the Message center." | Source: https://learn.microsoft.com/microsoft-agent-365/frontier
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Open questions / behaviour: The preview overview limits the agent's communication channels to email and Teams chats. | Found: The agent interacts with users only through email and Teams chats. It doesn't support conversations in Teams Channels, comments in documents, Teams meetings, or other channels. | Fix: After the preview limitations paragraph add: "Microsoft's architecture page separately describes end-user interactions through Teams, Outlook, Word, Excel and PowerPoint, a broader description than the preview overview's channel limitation." Cite https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/architecture. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
-- [supported, minor] licensing.notes; Cost and licensing / licensing: The preview activation page requires Copilot Frontier enabled in the Microsoft 365 admin center. | Found: Copilot Frontier is enabled in the Microsoft 365 admin center: Copilot > Settings > Copilot Frontier. | Fix: After the prerequisite paragraph add: "Microsoft's Frontier prerequisite pages differ: Resources for Agents requires at least one Microsoft 365 Copilot or E7 licence, while the Agent 365 Frontier enrollment section requires at least one Microsoft E7 licence for its preview." Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents and https://learn.microsoft.com/microsoft-agent-365/frontier. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/activate-agent
-- [supported, minor] controls[0].api; Governance controls: table and prose / command: POST /beta/copilot/admin/catalog/packages/{id}/activate activates an onboarded agent template for permitted instance creators. | Found: Activate an already-onboarded agent template for the users or groups allowed to create instances from it, and apply the selected policy template. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/activate | Fix: Append to controls[0].note and the rendered note: "The request body uses agentManagerScope to select users or groups allowed to create instances and policyTemplateId to select the saved policy template." Keep the method and path unchanged. | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackageactivationresult-activate
-- [supported, minor] controls[1].note; Governance controls: table and prose / applicability: The package block operation is shown as a general control with Sales Development package applicability described as unconfirmed. | Found: A package represents an agent or a tool, such as a plugin, MCP server, or skill, in the organization catalog. The Package Management API enables IT administrators to view and manage agents and tools across your organization. | Fix: Replace "General control: Microsoft has not confirmed the Sales Development agent is a package in this API" in controls[1].note and the rendered note with "General control for agents in the organisation catalog; the Sales Development agent's package identifier is not published." Replace the matching prose caveat with "The Sales Development agent's package identifier is not published." | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/overview
-- [supported, minor] Governance controls: prose / admin-path: The manage agent instances page documents individual-instance blocking in Microsoft 365 admin center under Agents > All Agents. | Found: go to Agents > All Agents. Select an agent from the list. ... Under the Details tab, select the Instances tab ... Select an instance and choose Block. | Fix: Replace "in the same Agents > All Agents area" with "at Microsoft 365 admin center > Agents > All Agents > agent > Details > Instances > instance > Block". Keep the existing manage-agent-instances citation. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-agent-instances#block-agent-instances
-- [supported, minor] Why it matters / date: Readers are advised to check the roadmap and Learn before the November CY2026 target. | Found: "targetDate": "November CY2026" | Fix: Replace "check the roadmap item and the Learn pages before the November CY2026 target" with "check the roadmap item and the Learn pages for updates to the November CY2026 target, which has now passed". Keep the recorded target unchanged.
+- [supported, minor] controls[0].api / command: POST /beta/copilot/admin/catalog/packages/{id}/activate activates an onboarded template for selected instance creators and applies a policy template. | Found: Activate an already-onboarded agent template for the users or groups allowed to create instances from it, and apply the selected policy template. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/activate | Fix: Append to controls[0].note: 'The request body uses agentManagerScope to select users or groups allowed to create instances and policyTemplateId to select an existing saved policy template.' The prose already names these properties; the control row's note should name them too. | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackageactivationresult-activate
 -->

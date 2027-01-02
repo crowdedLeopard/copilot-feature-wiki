@@ -3,7 +3,7 @@
   "roadmapId": 583100,
   "title": "Microsoft Agent 365: AI value and task completion rate per agent in the Microsoft 365 admin center",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2027-01-02",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 74,
-    "confirmed": 74,
+    "claims": 80,
+    "confirmed": 80,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts, existing controls and qualified licensing statements are supported. One minor correction is needed: the role-assignment API note should name the request-body properties that select the administrator, role and scope. Historical correction instructions embedded in the briefing were ignored.",
+  "summary": "The briefing passes: the planned metrics, roadmap targets, licensing distinctions and existing governance controls are supported. The role-assignment API note should name the request-body properties that determine the assignment and its tenant scope. All seven citations flagged as inaccessible by the pre-check were readable in this run.",
   "claims": [
     {
       "n": 1,
+      "where": "front matter: roadmapId",
+      "type": "record",
+      "claim": "This briefing describes roadmap item 583100.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 583100, \"title\": \"Microsoft Agent 365: FinOps - Agent value metrics\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap associates this item with Microsoft 365 admin center, Microsoft Copilot (Microsoft 365), Microsoft Copilot Studio and Microsoft Agent 365.",
+      "claim": "The record lists Microsoft 365 admin center, Microsoft Copilot (Microsoft 365), Microsoft Copilot Studio and Microsoft Agent 365.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft 365 admin center\", \"Microsoft Copilot (Microsoft 365)\", \"Microsoft Copilot Studio\", \"Microsoft Agent 365\"]",
@@ -36,65 +47,10 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "Microsoft plans per-agent AI value metrics for administrators in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Admins can view AI value and task completion rate metrics for agents in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 3,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "Microsoft plans per-agent task completion rate metrics in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Admins can view AI value and task completion rate metrics for agents in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "summary; What's changing; Risk assessment: Data exposure; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "The planned metrics appear in the agent registry.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The metrics appear in the agent registry and in a new Cost tab in agent details",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "summary; What's changing; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "The roadmap plans a new Cost tab in agent details.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The metrics appear in the agent registry and in a new Cost tab in agent details",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "summary; What's changing; Why it matters",
-      "type": "record",
-      "claim": "The roadmap's stated purpose is to let administrators compare an agent's cost with the work it completes.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "allowing admins to compare what an agent costs with the work it completes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The item is In development.",
+      "claim": "The roadmap item is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -102,18 +58,7 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: previewDate; What's changing; Scope",
-      "type": "record",
-      "claim": "Preview is targeted for February CY2027.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"February CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 4,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "General availability is targeted for April CY2027.",
@@ -124,7 +69,18 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 5,
+      "where": "front matter: previewDate; What's changing; Scope",
+      "type": "record",
+      "claim": "Preview is targeted for February CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"February CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -135,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -146,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 8,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "The listed release phases are General Availability and Preview.",
+      "claim": "The release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -157,24 +113,68 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The agent registry is reached through Microsoft 365 admin center > Agents > All agents > Registry.",
+      "n": 9,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans to expose AI value metrics for agents in the Microsoft 365 admin center.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-      "quote": "Sign in to the Microsoft 365 admin center. ... In the left navigation pane, select Agents > All Agents > Registry.",
+      "source": "roadmap record",
+      "quote": "Admins can view AI value and task completion rate metrics for agents in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans to expose task completion rate metrics for agents in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Admins can view AI value and task completion rate metrics for agents in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The planned metrics appear in the agent registry.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The metrics appear in the agent registry and in a new Cost tab in agent details",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft plans a new Cost tab in agent details.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The metrics appear in the agent registry and in a new Cost tab in agent details",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The planned view lets administrators compare what an agent costs with the work it completes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "allowing admins to compare what an agent costs with the work it completes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "As of December 2026, Learn does not describe the planned AI value and completion rate registry columns.",
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center agent inventory is at Agents > All agents > Registry.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"agent registry\" \"completion rate\" metrics enable disable automatic; read agent-registry-overview and agent-details and searched their text for AI value, completion and Cost. No description of the planned columns was found.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
+      "quote": "Registry refers to the agent inventory under Agents > All agents > Registry in the Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     },
@@ -182,37 +182,48 @@
       "n": 15,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Learn does not yet describe the planned agent-details Cost tab.",
+      "claim": "Learn does not yet document AI value and task completion rate columns for the admin center registry.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"agent\" \"Cost tab\" \"AI value\"; read agent-details and agent-registry-overview, including the tab list. Results concerned other cost-reporting experiences, not the roadmap's new per-agent Cost tab.",
+      "quote": "Searched: \"Agent 365\" \"Cost tab\" \"AI value\" enable default registry; opened agent-registry-overview and agent-details and searched their full text for Cost, AI value and completion. No matching registry columns.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The agent-details documentation lists Details, Users, Data & tools, Security, Permissions, Certification, Activity and other capability-specific tabs.",
+      "type": "absence",
+      "claim": "The current agent details documentation does not list a Cost tab.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details",
-      "quote": "The displayed tabs for an agent are based on the agent's capabilities. ... Details ... Users ... Data & tools ... Security ... Permissions ... Certification ... Activity ... Agent instances ... Connected Agents ... Computer use",
+      "source": null,
+      "quote": "Searched: \"Agent 365\" \"Cost tab\" roles billing completion rate calculation; opened agent-details, read its tab table and searched its full text for Cost. No Cost tab was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
       "where": "What's changing",
-      "type": "availability",
-      "claim": "The Business Analytics metrics documentation describes a Frontier preview.",
+      "type": "behaviour",
+      "claim": "The agent details page lists Details, Users, Data & tools, Security, Permissions, Certification, Activity and capability-specific tabs.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/metrics",
-      "quote": "This feature is part of the Frontier preview program. ... As these features are still in development, their availability and capabilities might change over time.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details",
+      "quote": "Details; Users; Data & tools; Security; Permissions; Certification; Activity; Agent instances; Connected Agents; Computer use. The displayed tabs for an agent are based on the agent's capabilities.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Agent 365 Business Analytics metrics are documented as part of the Frontier preview program.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/metrics",
+      "quote": "This feature is part of the Frontier preview program. As these features are still in development, their availability and capabilities might change over time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Business Analytics defines completion rate as the percentage of sessions where the agent completed the requested use case.",
@@ -223,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Business Analytics defines AI value as the estimated value of the time a person would have needed to complete the agent's or service's work.",
@@ -234,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
       "where": "What's changing",
       "type": "applicability",
-      "claim": "The AI value methodology article names Agent 365 Business Analytics and Microsoft 365 Admin Center as applicable surfaces.",
+      "claim": "The AI value methodology article names Agent 365 Business Analytics and Microsoft 365 Admin Center as its applicable products.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/ai-value",
       "quote": "Applies to: Agent 365 Business Analytics, Microsoft 365 Admin Center",
@@ -245,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
       "where": "What's changing; Open questions",
       "type": "applicability",
-      "claim": "The methodology article says the entire article applies to Cowork assisted hours and value.",
+      "claim": "The methodology article states that the entire article applies to Cowork assisted hours and value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/ai-value",
       "quote": "This entire article applies to Cowork assisted hours and value, including customization. It does not apply to Copilot assisted hours and Copilot assisted value, including customization.",
@@ -256,21 +267,21 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 23,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Application of that calculation to the planned admin-center per-agent figures is not yet documented.",
+      "claim": "The precise calculation used for the planned admin center per-agent figures is not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Agent 365\" \"AI value\" \"admin center\" calculation customization billing license; read ai-value, Business Analytics configurations, agent-details and business-use-case-for-agents. Cowork is covered; no mapping to the planned per-agent Cost tab was found.",
+      "quote": "Searched: \"Agent 365\" \"Cost tab\" roles billing completion rate calculation; opened ai-value, metrics, agent-details and agent-registry-overview. The Cowork methodology names admin center but not this new per-agent view.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "In the documented methodology, AI value equals AI assisted hours multiplied by hourly rate.",
+      "claim": "The documented methodology calculates AI value as AI assisted hours multiplied by hourly rate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/ai-value",
       "quote": "AI value = AI assisted hours × Hourly rate",
@@ -278,8 +289,8 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment: Change & support",
+      "n": 25,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "AI assisted hours multiply use case frequency, completion rate, AI contribution and time per use case.",
       "status": "supported",
@@ -289,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 26,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft estimates completion by evaluating the last turn of each conversation.",
+      "claim": "Microsoft estimates completion rate by evaluating the last turn of each conversation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/ai-value",
       "quote": "Microsoft estimates the completion rate by evaluating the last turn of each conversation. If that turn is successful, the conversation is marked as completed.",
@@ -300,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The hourly labor-cost methodology uses O*NET occupational activities and U.S. Bureau of Labor Statistics data.",
+      "claim": "Microsoft derives estimated hourly labor costs from O*NET occupational activities and U.S. Bureau of Labor Statistics data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/ai-value",
       "quote": "Microsoft associates tasks with occupational work activities from the O*NET framework and using U.S. Bureau of Labor Statistics data.",
@@ -311,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Cost and licensing: Indirect cost; Governance controls",
+      "n": 28,
+      "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "Administrators can customize the time-per-use-case estimate in the documented methodology.",
+      "claim": "Administrators can customize time per use case in the documented methodology.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/ai-value",
       "quote": "Time per use case | Estimated time a person would need to complete the use case without AI. Administrators can adjust this estimate to reflect their organization's workflows and expected effort.",
@@ -322,8 +333,8 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Cost and licensing: Indirect cost; Governance controls",
+      "n": 29,
+      "where": "What's changing; Cost and licensing; Governance controls",
       "type": "behaviour",
       "claim": "Administrators can customize the hourly rate in the documented methodology.",
       "status": "supported",
@@ -333,164 +344,98 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters; Governance guidance: Before rollout; rationale: risk",
-      "type": "behaviour",
-      "claim": "Microsoft says AI value is an estimate, not realized savings, increased revenue or guaranteed ROI.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/ai-value",
-      "quote": "AI value is an estimate of the labor value associated with AI's contribution. It doesn't represent realized cost savings, increased revenue, or a guaranteed return on investment.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 30,
-      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: After rollout",
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Customizing time estimates can change reported assisted hours and value.",
+      "claim": "The baseline time per use case is based on Microsoft Research estimates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/ai-value",
-      "quote": "Adjusting the time estimate changes the assisted hours attributed to that use case. ... AI assisted hours and AI value are estimates based on the calculation inputs. Changes to administrator-configurable assumptions can affect reported values.",
+      "quote": "Time per use case | Estimated hours a person would need to complete the use case without AI, based on Microsoft Research estimates.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: After rollout",
+      "where": "Why it matters; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Customizing the hourly rate changes the estimated monetary value.",
+      "claim": "AI value is an estimate and does not represent realized cost savings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/ai-value",
-      "quote": "Similarly, adjusting the hourly rate changes the estimated monetary value without changing the underlying assisted hours.",
+      "quote": "AI value is an estimate of the labor value associated with AI's contribution. It doesn't represent realized cost savings",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "default",
-      "claim": "Whether the planned per-agent metrics appear automatically or require enabling is not stated.",
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "AI value does not represent increased revenue.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"agent registry\" \"completion rate\" metrics enable disable automatic; read roadmap, agent-details, registry, classification and Business Analytics configurations. Defaults found govern classification or Cowork visibility, not arrival of the planned per-agent metrics.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/ai-value",
+      "quote": "It doesn't represent realized cost savings, increased revenue, or a guaranteed return on investment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: risk and impact",
-      "type": "absence",
-      "claim": "No source examined says this reporting change alters existing agent or end-user behavior.",
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "AI value does not represent a guaranteed return on investment.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"agent registry\" \"completion rate\" metrics enable disable automatic; read the roadmap description, agent-details, agent-registry-overview and metrics. The item describes administrator reporting, with no stated new agent action or end-user capability.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/ai-value",
+      "quote": "It doesn't represent realized cost savings, increased revenue, or a guaranteed return on investment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Global Administrator can view agent registry information.",
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Customizing time per use case changes the reported estimates.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations ... Global Administrator | ✔ | ✔ | ✔",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/ai-value",
+      "quote": "Adjusting the time estimate changes the assisted hours attributed to that use case. Changes to administrator-configurable assumptions can affect reported values.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "AI Administrator can view agent registry information.",
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Customizing the hourly rate changes reported monetary value.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations ... AI Administrator | ✔ | ✔ | ✔",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/ai-value",
+      "quote": "adjusting the hourly rate changes the estimated monetary value without changing the underlying assisted hours.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Global Reader can view agent registry information.",
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state is unknown because Microsoft has not stated whether these metrics appear automatically or need enabling.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations ... Global Reader | ✔ | ✔ | ✖*",
+      "source": null,
+      "quote": "Searched: \"Agent 365\" \"Cost tab\" \"AI value\" enable default registry; read the roadmap, agent-registry-overview, agent-details, ai-value and service description. None states an arrival default for this planned view.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "AI Reader can view agent registry information.",
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source found states that this reporting change changes existing agent behavior.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations ... AI Reader | ✔ | ✔ | ✖*",
+      "source": null,
+      "quote": "Searched: Microsoft Agent 365 AI value task completion rate Cost tab admin center FinOps metrics default licensing; read the roadmap, overview, registry and agent-details pages. No existing-agent behavior change was stated for this item.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Security Administrator can view agent registry information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations ... Security Administrator | ✔ | ✔ | ✖",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Security Reader can view agent registry information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations ... Security Reader | ✔ | ✔ | ✖",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Reports Reader can view agent registry information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations ... Reports Reader | ✔ | ✔ | ✖",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "User Experience Success Manager can view agent registry information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations ... User Experience Success Manager | ✔ | ✔ | ✖",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].note; Risk assessment: Data exposure; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Which roles can see the planned Cost tab is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Agent 365\" \"AI value\" \"Cost\" \"tab\" default enable permissions roles price licensing; read agent-roles-perms, agent-details and Business Analytics Agents. Registry roles and separate app cost access are documented, but not roles for the new Cost tab.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Security & identity",
+      "where": "summary; Why it matters; Risk assessment; rationales: risk and impact",
       "type": "record",
-      "claim": "The roadmap describes a reporting view and specifies no new identity, permission or connection.",
+      "claim": "The roadmap describes an administrator reporting view rather than new agent actions, identities, permissions or connections.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admins can view AI value and task completion rate metrics for agents in the Microsoft 365 admin center. The metrics appear in the agent registry and in a new Cost tab in agent details",
@@ -498,10 +443,98 @@
       "fix": null
     },
     {
+      "n": 39,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Global Administrator can view agent registry information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
+      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations; Global Administrator | ✔ | ✔ | ✔",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "AI Administrator can view agent registry information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
+      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations; AI Administrator | ✔ | ✔ | ✔",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure; Governance guidance",
+      "type": "role",
+      "claim": "Global Reader can view agent registry information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
+      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations; Global Reader | ✔ | ✔ | ✖*",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure; Governance guidance",
+      "type": "role",
+      "claim": "AI Reader can view agent registry information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
+      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations; AI Reader | ✔ | ✔ | ✖*",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Security Administrator can view agent registry information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
+      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations; Security Administrator | ✔ | ✔ | ✖",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 44,
-      "where": "controls[0].governs; Risk assessment: Autonomy & actions; Cost and licensing: Spend control",
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Security Reader can view agent registry information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
+      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations; Security Reader | ✔ | ✔ | ✖",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure; Governance guidance; Open questions",
+      "type": "role",
+      "claim": "Reports Reader can view agent registry information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
+      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations; Reports Reader | ✔ | ✔ | ✖",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "User Experience Success Manager can view agent registry information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
+      "quote": "Role | View insights and organization data | View agent registry information | Install, modify, approve, and manage agent configurations; User Experience Success Manager | ✔ | ✔ | ✖",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Autonomy & actions; Cost and licensing; controls[0].governs",
       "type": "behaviour",
-      "claim": "Block is an existing organization-wide action that prevents users from using the selected agent.",
+      "claim": "Block restricts use of the selected agent across the organization, subject to the documented host-product qualifications stated later in the briefing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "Block and unblock | Restrict access to an agent across the organization, preventing any user from using it.",
@@ -509,62 +542,51 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The service description includes tracking first-party use cases, outcomes and success rate among core capabilities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Core capability included with Microsoft cloud subscription ... Track 1P use cases, outcomes and success rate, starting with Cowork use case categories and assisted hours | Agent 365 Cost Management | Yes | Yes | No",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Measuring spend and impact for agents built on Microsoft platforms is listed as a core capability included with a Microsoft cloud subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Core capability included with Microsoft cloud subscription ... Measure spend and impact for agents built on Microsoft (1P) platforms | Agent 365 Cost Management | Yes | Yes | No",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
-      "type": "licensing",
-      "claim": "Tracking non-Microsoft use cases, outcomes and success rate is premium rather than core.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Core capability included with Microsoft cloud subscription | Premium capability | GCC Availability ... Track 3P AI use cases, outcomes and success rate | Agent 365 Cost Management | No | Yes | No",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 48,
-      "where": "Cost and licensing: Licence",
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Measuring spend and impact for agents built on non-Microsoft services is premium rather than core.",
+      "claim": "The service description includes tracking Microsoft (1P) use cases, outcomes and success rate as a core capability with a Microsoft cloud subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Core capability included with Microsoft cloud subscription | Premium capability ... Measure spend and impact for agents built on non-Microsoft (3P) services | Agent 365 Cost Management | No | Yes | No",
+      "quote": "Core capability included with Microsoft cloud subscription | Premium capability; Track 1P use cases, outcomes and success rate, starting with Cowork use case categories and assisted hours | Agent 365 Cost Management | Yes | Yes",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "front matter: licensing.model; Scope: Agents covered",
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing model is mixed because the documented relevant capabilities distinguish core Microsoft-platform coverage from premium non-Microsoft coverage.",
+      "claim": "The service description makes tracking non-Microsoft (3P) use cases, outcomes and success rate premium only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Measure spend and impact for agents built on Microsoft (1P) platforms | Agent 365 Cost Management | Yes | Yes | No ... Measure spend and impact for agents built on non-Microsoft (3P) services | Agent 365 Cost Management | No | Yes | No",
+      "quote": "Core capability included with Microsoft cloud subscription | Premium capability; Track 3P AI use cases, outcomes and success rate | Agent 365 Cost Management | No | Yes",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Measuring spend and impact for agents built on Microsoft (1P) platforms is listed as a core capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
+      "quote": "Core capability included with Microsoft cloud subscription | Premium capability; Measure spend and impact for agents built on Microsoft (1P) platforms | Agent 365 Cost Management | Yes | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Measuring spend and impact for agents built on non-Microsoft (3P) services is listed as premium only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
+      "quote": "Core capability included with Microsoft cloud subscription | Premium capability; Measure spend and impact for agents built on non-Microsoft (3P) services | Agent 365 Cost Management | No | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Agent 365 is available as a stand-alone subscription.",
@@ -575,8 +597,8 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Cost and licensing: Licence; Open questions",
+      "n": 53,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Agent 365 is included with Microsoft 365 E7.",
       "status": "supported",
@@ -586,29 +608,40 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 54,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "absence",
-      "claim": "Microsoft has not mapped this specific roadmap item to a particular core or premium service-description row.",
+      "claim": "Microsoft has not explicitly mapped this roadmap item's new per-agent view to one of the service description's licensing rows.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"583100\" \"agent\" and \"Agent 365\" \"AI value\" \"admin center\" calculation customization billing license; read roadmap, service description and overview. They give the core/premium split but no item-specific mapping.",
+      "quote": "Searched: \"Agent 365\" \"AI value\" \"admin center\" licensing price meter agents; opened the service description, overview and billing overview and read the roadmap. No explicit licensing-row mapping for the new Cost tab was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 55,
       "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "No separate price or meter for viewing these planned metrics was found.",
+      "claim": "Microsoft publishes no separate price for viewing these metrics.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Agent 365\" \"AI value\" \"Cost\" \"tab\" default enable permissions roles price licensing; read service description, overview and Business Analytics metrics. Published usage charges are distinguished from viewing reports; no separate viewing meter was found.",
+      "quote": "Searched: \"Agent 365\" \"AI value\" \"admin center\" licensing price meter agents; opened the service description, overview and Understand usage-based billing and cost management for Copilot Credits. No separate viewing price was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 56,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter for viewing these metrics.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Agent 365\" \"AI value\" \"admin center\" licensing price meter agents; opened the service description, overview and Copilot Credits billing overview. The documented usage meters do not name viewing these metrics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "Cost and licensing: Meter",
       "type": "cost",
       "claim": "The Agent 365 overview describes Cost management reporting Copilot Credits by user, group, agent and service.",
@@ -619,21 +652,21 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 58,
       "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "The planned Cost tab's billing scope and presentation are not yet documented.",
+      "claim": "The billing scope of the planned Cost tab is not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"agent\" \"Cost tab\" \"AI value\" and \"Agent 365\" \"AI value\" \"admin center\" calculation customization billing license; read agent-details, overview and Business Analytics Agents. Other reports have billing details, but no planned-tab specification was found.",
+      "quote": "Searched: \"Agent 365\" \"Cost tab\" roles billing completion rate calculation; opened agent-details, overview, Business Analytics Agents and Copilot Credits billing overview. None defines the planned admin center Cost tab's billing scope.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 59,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "The Business Analytics app shows per-agent cost in U.S. dollars.",
+      "claim": "Business Analytics displays per-agent cost in U.S. dollars.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/services/agents",
       "quote": "Cost – The cost attributed to each agent in U.S. dollars for the selected reporting period and filters.",
@@ -641,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 60,
       "where": "Cost and licensing: Meter",
       "type": "behaviour",
-      "claim": "Business Analytics tables display a dash for the cost of agents without usage-based billing.",
+      "claim": "Business Analytics tables show a dash for agents without usage-based billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/services/agents",
       "quote": "Agents that aren't billed by usage don't show cost. In tables, their cost appears as —.",
@@ -652,10 +685,21 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 61,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The planned admin center Cost tab's cost presentation is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Agent 365\" \"Cost tab\" roles billing completion rate calculation; opened agent-details and Business Analytics Agents. Dollar and credit displays are documented for Business Analytics, not the planned admin center tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
       "where": "Cost and licensing: Spend control",
-      "type": "cost",
-      "claim": "The service description lists tenant-, group-, user-, agent- and environment-level spending policies as a core Cost Management capability.",
+      "type": "applicability",
+      "claim": "The service description lists spending policies at tenant, group, user, agent and environment level for Microsoft (1P) services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
       "quote": "Configure spending policies at tenant, group, user, agent and environment level, with custom usage alerts (1P) | Agent 365 Cost Management | Yes | Yes | No",
@@ -663,18 +707,29 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 63,
       "where": "Cost and licensing: Spend control",
-      "type": "cost",
-      "claim": "That core spending-policy row includes custom usage alerts for Microsoft first-party services.",
+      "type": "licensing",
+      "claim": "Those Microsoft (1P) spending policies and custom usage alerts are listed as a core Agent 365 Cost Management capability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Configure spending policies at tenant, group, user, agent and environment level, with custom usage alerts (1P) | Agent 365 Cost Management | Yes | Yes | No",
+      "quote": "Core capability included with Microsoft cloud subscription | Premium capability; Configure spending policies at tenant, group, user, agent and environment level, with custom usage alerts (1P) | Agent 365 Cost Management | Yes | Yes",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 64,
+      "where": "Scope: Who sees it; rationale: impact",
+      "type": "record",
+      "claim": "The planned view is aimed at administrators using the agent registry in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Admins can view AI value and task completion rate metrics for agents in the Microsoft 365 admin center. The metrics appear in the agent registry",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
       "where": "Scope: Who sees it",
       "type": "licensing",
       "claim": "Viewing all agents in the Microsoft 365 admin center does not require a specific license.",
@@ -685,10 +740,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 66,
       "where": "Scope: Who sees it",
       "type": "role",
-      "claim": "Microsoft recommends AI Reader as the least-privilege role for viewing the inventory.",
+      "claim": "Microsoft recommends AI Reader as the least-privilege role for accessing the inventory view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/agent-registry-convergence",
       "quote": "Administrators only need the appropriate role, such as AI Reader (recommended least-privilege role) or AI Administrator, to access the inventory view.",
@@ -696,40 +751,40 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 67,
       "where": "Scope: Agents covered; Open questions",
       "type": "absence",
-      "claim": "The agent types covered by this specific planned metrics view have not yet been documented.",
+      "claim": "Microsoft has not yet documented the exact agent types covered by these new admin center metrics.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"agent\" \"task completion rate\" \"admin center\" and \"agent\" \"Cost tab\" \"AI value\"; read roadmap, service description, agent-details and classification. Existing classification scope does not specify which agents receive the planned metrics and Cost tab.",
+      "quote": "Searched: \"Agent 365\" \"AI value\" \"admin center\" licensing price meter agents; opened service description, metrics, Business Analytics Agents and agent-details. Existing activity coverage is documented, but not coverage of this new view.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: After rollout",
+      "n": 68,
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
       "type": "admin-path",
-      "claim": "An administrator can block an agent through Microsoft 365 admin center > Agents > All agents > agent > Block.",
+      "claim": "The Block control is at Microsoft 365 admin center > Agents > All agents > agent > Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "quote": "Select Agents > All agents. In the All agents page, select an agent from the list of agents. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 69,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks the selected Copilot package to prevent its usage.",
+      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block ... Don't supply a request body for this method.",
+      "quote": "Block a Copilot package to prevent its usage. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 70,
       "where": "controls[0].note; Governance controls",
       "type": "availability",
       "claim": "The Graph block call is a beta API.",
@@ -740,21 +795,21 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 71,
       "where": "controls[0].note; Governance controls table",
-      "type": "role",
-      "claim": "The Graph block API requires delegated CopilotPackages.ReadWrite.All permission.",
+      "type": "command",
+      "claim": "The Graph block call requires delegated CopilotPackages.ReadWrite.All permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available. ... Application | Not available. | Not available.",
+      "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 72,
       "where": "controls[0].note; Governance controls table and prose",
       "type": "licensing",
-      "claim": "Access to the Graph package-management block API requires a Microsoft Agent 365 license.",
+      "claim": "Access to the Graph Package Management API requires a Microsoft Agent 365 license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
@@ -762,18 +817,18 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
+      "n": 73,
+      "where": "controls[1].ui; Governance controls table; Governance guidance",
       "type": "admin-path",
-      "claim": "Tenant-scope Entra role assignments are reached through Microsoft Entra admin center > Identity > Roles & admins > role > Add assignments.",
+      "claim": "Tenant-scope role assignments are made at Microsoft Entra admin center > Identity > Roles & admins > role > Add assignments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Browse to Identity > Roles & admins. ... Select a role name to open the role. ... Select Add assignments and then select the users, groups, or agent identities you want to assign to this role.",
+      "quote": "Browse to Identity > Roles & admins. Select a role name to open the role. Select Add assignments and then select the users, groups, or agent identities you want to assign to this role.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 74,
       "where": "controls[1].api; controls[1].note; Governance controls table",
       "type": "command",
       "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns the directory role governing an administrator's registry access.",
@@ -781,35 +836,46 @@
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
       "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments { \"@odata.type\": \"#microsoft.graph.unifiedRoleAssignment\", \"principalId\": \"<Object ID of user or group>\", \"roleDefinitionId\": \"<ID of role definition>\", \"directoryScopeId\": \"/\" }",
       "severity": "minor",
-      "fix": "Keep the API call unchanged. Append to controls[1].note and the rendered row note: 'The request body sets principalId, roleDefinitionId and directoryScopeId; use directoryScopeId \"/\" for tenant scope.' The existing cited role-assignment page documents these properties."
+      "fix": "Keep controls[1].api unchanged. Append to controls[1].note and the rendered row note: 'The request body sets principalId, roleDefinitionId and directoryScopeId; use directoryScopeId \"/\" for tenant scope.' The existing cited role-assignment page documents these properties."
     },
     {
-      "n": 70,
+      "n": 75,
+      "where": "controls[1].scope and controls[1].note; Governance controls table",
+      "type": "applicability",
+      "claim": "Tenant-scope Microsoft Entra role assignments govern an administrator's general registry access rather than a setting for the new metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
+      "quote": "Access to agent management in Microsoft 365 admin center is controlled by Microsoft Entra admin roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
       "where": "controls[1].note; Governance controls table and prose",
       "type": "role",
-      "claim": "Assigning Microsoft Entra roles requires at least Privileged Role Administrator.",
+      "claim": "Assigning tenant-scope Microsoft Entra roles requires at least Privileged Role Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "Prerequisites: Privileged Role Administrator ... Sign in to the Microsoft Entra admin center as at least a Privileged Role Administrator.",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a Privileged Role Administrator.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
-      "where": "summary; controls[0].note; Governance controls",
+      "n": 77,
+      "where": "Risk assessment; controls[1].note; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No setting specifically switching the planned per-agent AI value or completion rate metrics on or off is documented.",
+      "claim": "Microsoft has not yet documented which roles can see the new Cost tab.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"agent registry\" \"completion rate\" metrics enable disable automatic; read classification, ai-value, configurations and agent-details. Classification and Cowork value-visibility switches exist, but their stated reach does not establish a switch for the planned per-agent metrics.",
+      "quote": "Searched: \"Agent 365\" \"Cost tab\" roles billing completion rate calculation; opened agent-roles-perms, agent-details and Business Analytics Agents. Registry and separate Business Analytics cost access are documented, not new Cost tab roles.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
+      "n": 78,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Blocking Agent Builder or Copilot Studio agents affects availability in Copilot and other Microsoft 365 host products such as Outlook and Teams.",
+      "claim": "Blocking an agent built with Agent Builder or Copilot Studio affects its availability and functionality in Copilot and other Microsoft 365 host applications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "Blocking or unblocking an agent that you created by using Microsoft Copilot Agent Builder and Microsoft Copilot Studio affects its availability and functionality in Microsoft Copilot. It also affects availability and functionality in other host products",
@@ -817,10 +883,10 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 79,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Blocking SharePoint or Microsoft Foundry agents only affects their availability in Microsoft Copilot Chat.",
+      "claim": "Blocking a SharePoint or Microsoft Foundry agent affects only its availability in Microsoft Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
@@ -828,26 +894,26 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The documented time-per-use-case inputs are based on Microsoft Research estimates.",
+      "n": 80,
+      "where": "summary; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet document a setting that turns these planned AI value or completion rate metrics on or off.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/ai-value",
-      "quote": "Time per use case | Estimated hours a person would need to complete the use case without AI, based on Microsoft Research estimates. This value can be customized by an administrator.",
+      "source": null,
+      "quote": "Searched: \"Agent 365\" \"Cost tab\" \"AI value\" enable default registry; opened agent-registry-overview, agent-details, ai-value, service description and overview. No switch for these planned metrics was found.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T05:43:38.865Z",
+    "at": "2027-01-02T01:48:41.354Z",
     "summary": {
       "links": 13,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -858,18 +924,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/ai-value",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/reference/metrics",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/business-analytics/services/agents",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
@@ -878,18 +944,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/agent-id/agent-registry-convergence",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
@@ -913,8 +979,8 @@
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -945,23 +1011,28 @@
         "side": "ui",
         "governs": "Which administrators hold a role that can view agent registry information",
         "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Identity",
           "Roles & admins",
           "role",
           "Add assignments"
         ],
-        "missing": []
+        "missing": [
+          "Identity",
+          "Roles & admins",
+          "role",
+          "Add assignments"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which administrators hold a role that can view agent registry information",
         "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/roleManagement/directory",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -975,6 +1046,12 @@
     },
     {
       "date": "2026-12-16",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

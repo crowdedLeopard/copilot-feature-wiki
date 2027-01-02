@@ -95,15 +95,17 @@ changes:
     note: "Corrected after the independent check: removed the unsupported claim of no new data access, and removed the incorrect role list for approving or rejecting AIR actions."
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 63
+  confirmed: 62
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -200,10 +202,10 @@ cost: Low. AIR needs Microsoft Defender for Office 365 Plan 2, which tenants usi
 impact: Low. Security operations staff notice it first; end users are affected only when mail they received is soft deleted, which happens only after the setting is selected.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Governance guidance: Before rollout / behaviour: Similarity-cluster membership uses shared sender or content attributes rather than requiring every matched message to contain the same known malicious file or URL. | Found: The email analysis creates queries (clusters) of email using attributes from the original email: sender values (IP address, sender domain) and contents (subject, cluster ID) in order to find email that might be related. | Fix: Add https://learn.microsoft.com/defender-office-365/email-analysis-investigations to sources, titled 'Email analysis in investigations for Microsoft Defender for Office 365', for the distinction between attribute-based membership and malicious file or URL clusters. | Source: https://learn.microsoft.com/defender-office-365/email-analysis-investigations
-- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" | Fix: Keep the call unchanged. Add to controls[1].note: 'The request body sets roleDefinitionId to the Security Administrator role definition, principalId to the assignee's object ID and directoryScopeId to "/" for tenant scope.' | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist's Action center monitoring, Advanced hunting and message-restoration controls have no corresponding table rows. | Found: After rollout: 'Filter the Action center History tab'; 'Query EmailPostDeliveryEvents'; 'Restore false positives with Move to Inbox'. The table has only cluster selection, Security Administrator assignment and mailbox deleted-item retention rows. | Fix: Remove the three After rollout checklist bullets about Action center History, EmailPostDeliveryEvents and Move to Inbox because their monitoring and restoration controls have no table rows. The supported monitoring and recovery guidance in Risk assessment can remain; do not add control rows.
+- [supported, minor] Why it matters; Governance guidance: Before rollout / behaviour: Similarity-cluster membership uses shared sender or content attributes rather than requiring every matched message to contain the same known malicious file or URL. | Found: The email analysis creates queries (clusters) of email using attributes from the original email: sender values (IP address, sender domain) and contents (subject, cluster ID) in order to find email that might be related. | Fix: Add https://learn.microsoft.com/defender-office-365/email-analysis-investigations to sources with the title 'Email analysis in investigations for Microsoft Defender for Office 365' to support the distinction between attribute-based membership and malicious file or URL clusters. | Source: https://learn.microsoft.com/defender-office-365/email-analysis-investigations
+- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" | Fix: Keep the call unchanged. Add to controls[1].note: 'The request body sets roleDefinitionId to the Security Administrator role definition, principalId to the assignee's object ID and directoryScopeId to "/" for tenant scope.' | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist's Action center monitoring, Advanced hunting and message-restoration controls have no corresponding controls-table rows. | Found: After rollout: 'Filter the Action center History tab'; 'Query EmailPostDeliveryEvents'; 'Restore false positives with Move to Inbox'. The table has only cluster selection, Security Administrator assignment and mailbox deleted-item retention rows. | Fix: Remove the three After rollout checklist bullets about Action center History, EmailPostDeliveryEvents and Move to Inbox because their monitoring and restoration controls have no table rows. Keep the supported monitoring and recovery guidance in Risk assessment; do not add control rows.
 -->

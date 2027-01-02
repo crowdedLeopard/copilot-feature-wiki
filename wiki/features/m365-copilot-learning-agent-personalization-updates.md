@@ -1,5 +1,5 @@
 ---
-title: "Microsoft 365 Copilot: Learning agent personalises its homepage from Copilot memory"
+title: "Microsoft 365 Copilot: Learning agent personalises its homepage from memory"
 slug: "m365-copilot-learning-agent-personalization-updates"
 roadmapId: 579904
 topic: "m365-copilot"
@@ -46,6 +46,9 @@ sources:
   - title: "Control access to features in Microsoft 365"
     url: "https://learn.microsoft.com/viva/feature-access-management"
     kind: "learn"
+  - title: "Microsoft Agent 365"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365"
+    kind: "learn"
   - title: "Whether Copilot memory is generated for the organisation, with an optional Entra group it is disabled for (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta"
     kind: "learn"
@@ -68,7 +71,7 @@ controls:
       kind: "graph"
       call: "PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization"
       docs: "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta"
-    note: "Body sets isEnabledInOrganization and disabledForGroup. People Administrator is least privileged. On by default. Learn does not list the Learning agent among dependent features."
+    note: "Beta API; use in production applications is not supported. Body sets isEnabledInOrganization and disabledForGroup. People Administrator is least privileged. On by default. Learn does not list the Learning agent among dependent features."
   - governs: "Whether the Learning agent is blocked for the whole organisation"
     scope: "tenant"
     ui:
@@ -98,7 +101,7 @@ controls:
     note: "No setting specific to the Learning agent's personalisation is documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-16"
-updated: "2026-12-16"
+updated: "2027-01-02"
 roadmapModified: "2026-12-16T00:11:17"
 changes:
   - date: "2026-12-16"
@@ -109,26 +112,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2027-01-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 79 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2027-01-02"
+    note: "Corrected after the independent check: no longer identifies the roadmap's memory as Copilot memory or applies Purview retention and audit gaps to this update; added the beta API caveat and the Agent 365 service description."
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2027-01-01"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2027-01-02"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 75
-  unconfirmed: 4
+  claims: 102
+  confirmed: 102
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "c6a15fa7413879d20489020edd5f4d1b"
+  attempts: 0
+  hash: "b20be18991f2cc1098d7a091dfaa180e"
 ---
 
 ## What's changing
 
-Microsoft plans for the Learning agent to personalise learning for each user from Copilot memory. The roadmap item states that, "based on the memory across Teams, chats, emails, meeting transcripts", the agent provides a personalised homepage and learning experience. Microsoft Learn does not describe this update yet, so what follows about its behaviour is the roadmap's description.
+Microsoft plans for the Learning agent to personalise learning for each user from memory. The roadmap item states that, "based on the memory across Teams, chats, emails, meeting transcripts", the agent provides a personalised homepage and learning experience. Microsoft Learn does not describe this update yet, so what follows about its behaviour is the roadmap's description.
 
-The Learning agent is a Microsoft-built agent in Microsoft Copilot that offers learning recommendations, learning paths, role play and assessments. Learn's overview says its experiences "are personalized through role information, skills signals, and task inferencing". The memory the roadmap names is described on Learn's [Enhanced personalization control](https://learn.microsoft.com/graph/control-enhanced-personalization-privacy) page: Microsoft processes user data such as Teams chats, Outlook emails and meeting transcripts to generate memory that helps Copilot and agents understand individual users.
+The Learning agent is a Microsoft-built agent in Microsoft Copilot that offers learning recommendations, learning paths, role play and assessments. Learn's overview says its experiences "are personalized through role information, skills signals, and task inferencing". As background, Copilot memory is described on Learn's [Enhanced personalization control](https://learn.microsoft.com/graph/control-enhanced-personalization-privacy) page: Microsoft processes user data such as Teams chats, Outlook emails and meeting transcripts to generate memory that helps Copilot and agents understand individual users.
 
 Learn's pages on the agent currently say otherwise about its data. The Learning agent FAQ says it "doesn't access private files or Teams chats", and the Responsible AI FAQ says it "does not access or use customer content" within Teams, Word, Excel and PowerPoint. The roadmap now describes personalisation from memory built over chats and emails. Expect Learn to be revised, and treat the roadmap as the plan until it is.
 
@@ -136,7 +143,7 @@ The item is In development. Preview is targeted for November CY2026 and general 
 
 ## Why it matters
 
-This moves the Learning agent from role and learning-profile signals to memory that Microsoft builds from each user's mail, chats and meetings. The page that describes that memory says only data the user can already reach is processed and that generated memory is not shared with other users, so the change is about how personal the agent's suggestions become rather than about new people seeing content. The questions for a service owner are whether memory generation is on in the tenant (Enhanced personalization is on by default), and whether privacy leads and works councils have accepted memory feeding a learning tool.
+The roadmap plans personalisation from memory across Teams, chats, emails and meeting transcripts; it does not identify the memory mechanism. Learn's page on Copilot memory says only data the user can already reach is processed and that generated memory is not shared with other users; if the update draws on that memory, the change is about how personal the agent's suggestions become rather than about new people seeing content. The questions for a service owner are whether memory generation is on in the tenant (Enhanced personalization is on by default), and whether privacy leads and works councils have accepted memory feeding a learning tool.
 
 Microsoft has not stated what happens on arrival for tenants that already deploy the Learning agent. No source says the agent's reach changes, but expect users who already have it to see a different homepage, and plan the explanation of where its suggestions come from before they ask.
 
@@ -144,7 +151,7 @@ Microsoft has not stated what happens on arrival for tenants that already deploy
 
 **Data exposure**
 - The roadmap names Teams chats, emails and meeting transcripts as the basis of personalisation. The Enhanced personalization page says only data accessible to the user is processed and that generated memory is not shared with other users.
-- Copilot memories are stored in the user's Exchange mailbox in a hidden folder. Purview retention policies and retention labels don't apply to Copilot memory, so a chat retention policy does not trim what feeds the homepage.
+- Copilot memories are stored in the user's Exchange mailbox in a hidden folder. Purview retention policies and retention labels don't apply to Copilot memory.
 
 **Security & identity**
 - Enhanced personalization governs consent to the processing that generates memory. A Global Administrator can disable it for the organisation or for specific groups; through Microsoft Graph, People Administrator is the least privileged role. Learn does not yet list the Learning agent among the features that depend on it, so confirm the effect on this agent in a pilot.
@@ -180,8 +187,8 @@ The indirect cost is admin time to review Enhanced personalization and the agent
 ### Before rollout
 - Decide whether Enhanced personalization stays on for the organisation or is disabled for an Entra group, and set it through Microsoft Graph with a People Administrator account.
 - Check which users and groups the Learning agent is deployed to in the Microsoft 365 admin center, since they are the people who will see the personalised homepage.
-- Brief privacy leads that memory is built from Teams chats, Outlook emails and meeting transcripts, is not covered by Purview retention policies and is not audited.
-- Prepare a support note explaining that the Learning agent FAQ's statement about Teams chats predates this update.
+- Brief privacy leads that the roadmap describes personalisation based on memory across Teams, chats, emails and meeting transcripts.
+- Prepare a support note explaining that the Learning agent FAQ says it does not access Teams chats, while the roadmap describes planned personalisation from memory across chats, emails and meeting transcripts.
 
 ### At rollout
 - Open the Learning agent with a pilot account in Microsoft Copilot on the web and record what the homepage shows and what it says its suggestions are based on.
@@ -199,7 +206,7 @@ The indirect cost is admin time to review Enhanced personalization and the agent
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot memory is generated for the organisation, with an optional Entra group it is disabled for</strong><br><small>Tenant</small><br><small class="controls__note">Body sets isEnabledInOrganization and disabledForGroup. People Administrator is least privileged. On by default. Learn does not list the Learning agent among dependent features.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization</code> <a href="https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot memory is generated for the organisation, with an optional Entra group it is disabled for</strong><br><small>Tenant</small><br><small class="controls__note">Beta API; use in production applications is not supported. Body sets isEnabledInOrganization and disabledForGroup. People Administrator is least privileged. On by default. Learn does not list the Learning agent among dependent features.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization</code> <a href="https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the Learning agent is blocked for the whole organisation</strong><br><small>Tenant</small><br><small class="controls__note">Beta API; requires a Microsoft Agent 365 licence. Blocks the whole agent, not only its personalisation.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users or groups the Learning agent is deployed to</strong><br><small>Tenant</small><br><small class="controls__note">Request body sets deployedTo and acquireUsersAndGroups. Beta API; requires a Microsoft Agent 365 licence. Setup page names Global Administrator for deployment.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › Registry › Status › Available › agent › Install › Deploy agent to selected users <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the Learning agent uses memory to personalise, separately from other Copilot features</strong><br><small>Tenant</small><br><small class="controls__note">No setting specific to the Learning agent's personalisation is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -208,7 +215,7 @@ The indirect cost is admin time to review Enhanced personalization and the agent
 
 Learn documents no admin centre setting for Enhanced personalization at the time of writing (December 2026); the memory management page points administrators to Microsoft Graph. Turning it off stops Copilot applying saved memories and custom instructions but does not remove them; details from chat history are deleted after 30 days.
 
-The agent block and deployment calls are beta and need a Microsoft Agent 365 licence; the admin centre paths do the same job without it. For a data subject request, Learn says admins can search users' memory with Microsoft Purview eDiscovery or Content Search, using the item class IPM.Contact.
+The agent block and deployment calls are beta and need a Microsoft Agent 365 licence; the admin centre paths do the same job without it. For a data subject request, Learn says admins can search users' memory with Microsoft Purview eDiscovery or Content Search, using the item class IPM.Contact. Custom instructions are not yet discoverable in these solutions.
 
 No Learning agent feature appears in Viva feature access management's feature table, so availability of the agent is the narrowest documented switch for this personalisation.
 
@@ -226,15 +233,8 @@ cost: Low. No price or meter is published for this update. The Learning agent ne
 impact: Medium. People the Learning agent is deployed to get a personalised homepage and learning suggestions; administrators and privacy leads have to explain where the suggestions come from.
 -->
 
-<!-- verifier-findings (2027-01-01, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance guidance: Before rollout / behaviour: The Learning agent FAQ's statement about Teams chats predates this update. | Found: Searched: "Learning Agent" "personalization" "homepage". Read roadmap and Learning agent FAQ; neither establishes when the FAQ statement was written relative to the update. | Fix: Replace the final Before rollout bullet with 'Prepare a support note explaining that the Learning agent FAQ says it does not access Teams chats, while the roadmap describes planned personalisation from memory across chats, emails and meeting transcripts.'
-- [unsupported, major] What's changing; Why it matters / behaviour: The memory named in the Learning agent roadmap is specifically the Copilot memory described on the Enhanced personalization page. | Found: Searched: "Learning agent" "memory" personalization setting Microsoft Graph; "Learning Agent" "personalization" "homepage". Read roadmap, Learning agent pages, Enhanced personalization and Manage Copilot personalization and memory; none explicitly identifies the update's memory mechanism. | Fix: Change 'from Copilot memory' to 'from memory' in What's changing. Replace 'The memory the roadmap names is described on Learn's' with 'As background, Copilot memory is described on Learn's'. In Why it matters, replace 'This moves the Learning agent from role and learning-profile signals to memory that Microsoft builds from each user's mail, chats and meetings.' with 'The roadmap plans personalisation from memory across Teams, chats, emails and meeting transcripts; it does not identify the memory mechanism.'
-- [unsupported, blocker] Risk assessment: Data exposure; Governance guidance: Before rollout / applicability: Purview retention policies do not trim the memory feeding the Learning agent's personalised homepage. | Found: Searched: "Learning agent" "memory" personalization setting Microsoft Graph. Read roadmap, Learning agent pages and Manage Copilot personalization and memory; the retention exclusion is stated for Copilot memory, but no source places this update's memory in that mechanism. | Fix: Remove ', so a chat retention policy does not trim what feeds the homepage' from Risk assessment, retaining the sourced statement about Copilot memory generally. Remove 'is not covered by Purview retention policies' from the Before rollout privacy-leads bullet; no read source establishes that exclusion for this update.
-- [unsupported, blocker] Governance guidance: Before rollout / applicability: The memory used by this Learning agent personalisation update is not audited. | Found: Searched: "Learning agent" "memory" personalization setting Microsoft Graph. Read Learning agent pages and Manage Copilot personalization and memory; the latter excludes Copilot memory actions from Purview audit logs but does not identify this update's memory or logging. | Fix: Replace the Before rollout privacy-leads bullet with 'Brief privacy leads that the roadmap describes personalisation based on memory across Teams, chats, emails and meeting transcripts.' Retain the separate, sourced Risk assessment statement about Copilot memory and personalization actions generally.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].note; Governance controls / command: PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization updates isEnabledInOrganization and disabledForGroup. | Found: PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization ... "isEnabledInOrganization": true, "disabledForGroup": "edbfe4fb-ec70-4300-928f-dbb2ae86c981" | Fix: Prefix controls[0].note and its rendered table note with 'Beta API; use in production applications is not supported.' The cited reference explicitly gives that restriction; retain the endpoint and property names. | Source: https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta
-- [supported, minor] Governance controls / behaviour: Administrators can search users' Copilot memory through Microsoft Purview eDiscovery or Content Search. | Found: Admins can search their users' memory in Microsoft Copilot via Microsoft Purview eDiscovery or Content Search. Custom instructions aren't yet discoverable in these solutions. | Fix: Append 'Custom instructions are not yet discoverable in these solutions.' to the data subject request sentence in Governance controls. | Source: https://learn.microsoft.com/copilot/manage/copilot-personalization-memory
-- [supported, minor] Cost and licensing; Governance controls / licensing: Admin-centre deployment and blocking are alternatives that do not require the separate Agent 365 licence required for package management APIs. | Found: Admin agent governance actions (publish, deploy, block, delete, approve, assign, reassign owner, pin, etc.) | Microsoft 365 admin center | Yes | Yes | Yes | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365 to sources for the statement that admin-centre deployment and blocking are core capabilities included with a Microsoft cloud subscription. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
+- [supported, minor] Governance guidance: At rollout, Block the Learning agent / admin-path: The checklist directs administrators to block Learning agent from Agents > All agents. | Found: Select Agents > All agents. In the All agents page, select an agent from the list of agents. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock. | Fix: Replace the checklist bullet with: "Block the Learning agent for the organisation in Microsoft 365 admin center > Agents > All agents > agent > Block if the privacy review is not finished." The cited page is https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
 -->

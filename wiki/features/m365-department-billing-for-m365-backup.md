@@ -146,15 +146,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -266,9 +268,10 @@ cost: Variable. Microsoft 365 Backup is a pay-as-you-go meter billed to Azure at
 impact: Low. Only backup administrators, Azure subscription owners and finance teams notice; end users see no change.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls; Governance guidance / admin-path: Subscriptions > subscription > Access control (IAM) > Role assignments > Add > Add role assignment reaches Azure role assignment. | Found: search for ... Subscriptions ... Click the specific resource for that scope. ... Click Access control (IAM). ... Click the Role assignments tab ... Click Add > Add role assignment. ... The Add role assignment page opens. | Fix: Extend controls[2].ui.path to 'Subscriptions > subscription > Access control (IAM) > Role assignments > Add > Add role assignment > Role > Privileged administrator roles > Contributor > Members > User, group, or service principal > Select members' using https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal. | Source: https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal
-- [supported, minor] front matter: licensing.notes; Why it matters; Cost and licensing; rationale: cost / cost: The published Backup list price is $0.15/GiB/month of protected content. | Found: The list price is $0.15/GiB/month of protected content. | Fix: Keep the GiB rate supported by both pricing pages. Add to Cost and licensing: 'The Backup overview feature table instead labels the rate as $0.15 per GB per month.' Cite https://learn.microsoft.com/microsoft-365/backup/backup-overview#feature-summary, which says '$0.15 per GB per month for all data protected by Backup'. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-pricing
+- [supported, minor] controls[2].ui; Governance guidance / admin-path: Subscriptions > subscription > Access control (IAM) > Role assignments > Add > Add role assignment reaches Azure role assignment. | Found: search for ... Subscriptions ... Click the specific resource for that scope. ... Click Access control (IAM). ... Click the Role assignments tab ... Click Add > Add role assignment. ... The Add role assignment page opens. | Fix: Extend controls[2].ui.path to 'Subscriptions > subscription > Access control (IAM) > Role assignments > Add > Add role assignment > Role > Privileged administrator roles > Contributor > Members > User, group, or service principal > Select members', as documented at https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal. The existing path is correct but stops at the wizard entrance. | Source: https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal
+- [supported, minor] front matter: licensing.notes; Why it matters; Cost and licensing; rationale: cost / cost: The published Backup list price is $0.15/GiB/month of protected content. | Found: The list price is $0.15/GiB/month of protected content. | Fix: Keep the GiB rate supported by both cited pricing pages. Add to Cost and licensing: 'The Backup overview feature table instead labels the rate as $0.15 per GB per month.' Cite https://learn.microsoft.com/microsoft-365/backup/backup-overview#feature-summary, whose text was returned by Learn search as '$0.15 per GB per month for all data protected by Backup'. | Source: https://learn.microsoft.com/microsoft-365/backup/backup-pricing
+- [supported, minor] Governance controls / role: Assigning the Azure role at subscription scope covers the subscription and its subordinate resources, reconciling the article's role wordings. | Found: Scopes are structured in a parent-child relationship. ... The level you select determines how widely the role is applied. Lower levels inherit role permissions from higher levels. | Fix: Add https://learn.microsoft.com/azure/role-based-access-control/scope-overview to sources for the existing sentence 'Assigning at subscription scope matches both.' The page documents inheritance from subscription scope to resource groups and resources. | Source: https://learn.microsoft.com/azure/role-based-access-control/scope-overview
 -->

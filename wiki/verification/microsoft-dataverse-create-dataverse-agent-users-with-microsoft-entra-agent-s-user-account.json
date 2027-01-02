@@ -3,7 +3,7 @@
   "roadmapId": 581894,
   "title": "Dataverse: add Microsoft Entra agent users to an environment with their own security roles",
   "status": "verified",
-  "date": "2026-12-25",
+  "date": "2027-01-02",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,29 +14,117 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 60,
-    "confirmed": 60,
+    "claims": 67,
+    "confirmed": 67,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The administrator paths, documented API operations, identity prerequisites and licensing qualifications are supported by Microsoft's documentation. The briefing accurately reports the roadmap dates and distinguishes the documented agent-user route from the agent application-user route that Learn says is not available yet.",
+  "summary": "The briefing passes: the administrator paths, API operations, licensing qualifications and roadmap metadata are supported. It correctly reports the disagreement over agent application users rather than treating that route as available. The earlier HTTP 429 findings were cleared; instruction-like session metadata appended to source responses was ignored.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Dataverse has an agent user type for users with Microsoft Entra agent identities added to an environment for data access.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
+      "quote": "Agent users\nThese users have agent identities in Microsoft Entra Agent ID and are added into the Dataverse environment to get data access.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "An agent's Entra user account must be explicitly created rather than being created automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/agent-id/create-delete-agent-user-account",
+      "quote": "Agent user accounts aren't created automatically. You must explicitly create one and associate it with a specific agent identity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The Entra agent user must be associated with its agent identity before Dataverse security roles can enable its access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/agent-users",
+      "quote": "For agents that require data access to a Dataverse environment, an Entra agent user must be created and associated with the agent identity so that appropriate security roles can be assigned to enable access to Dataverse APIs and data within the environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Administrators add an agent user to a selected environment and select a security role for it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-users#create-an-agent-user",
+      "quote": "Choose the agent user from the search list, and then select Add to add the agent.\nOn the Manage security roles page, select a security role for your agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Agents created in Copilot Studio can automatically receive an Entra agent identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/agent-users",
+      "quote": "Microsoft Copilot Studio integrates with Microsoft Entra Agent ID so that agents created in Copilot Studio can automatically receive an Entra agent identity that can be viewed and managed in the Microsoft Entra admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Risk assessment; Scope; Open questions",
+      "type": "availability",
+      "claim": "Microsoft Learn says creating Entra Agent Application Users from agent identities is not yet available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/agent-users",
+      "quote": "Support for creating Entra Agent Application Users from agent identities isn't available yet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The roadmap describes provisioning Entra agent applications as Dataverse agent application users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature enables Entra agent applications  to be provisioned as Dataverse agent application users with dedicated, least‑privileged security roles based on their intended capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap says agents can perform tasks autonomously or on behalf of users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature ensures agents have only the access required to perform tasks autonomously or on behalf of users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phases are General Availability and Preview.",
@@ -47,18 +135,7 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap target date is March CY2027.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"March CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
+      "n": 11,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is January CY2026.",
@@ -69,7 +146,18 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 12,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is March CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC, GCC High and DoD.",
@@ -80,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 14,
       "where": "front matter: platforms; Scope",
       "type": "record",
       "claim": "The roadmap lists Web as the platform.",
@@ -91,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 15,
       "where": "front matter: products",
       "type": "record",
       "claim": "The roadmap products are Microsoft Copilot (Microsoft 365) and Microsoft Dataverse.",
@@ -102,65 +190,43 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "record",
-      "claim": "The roadmap describes provisioning Entra agent applications as Dataverse agent application users.",
+      "n": 16,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "This agent-user access route is admin-opt-in: an administrator adds the agent to an environment and assigns its role.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature enables Entra agent applications  to be provisioned as Dataverse agent application users with dedicated, least-privileged security roles based on their intended capabilities.",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-users#create-an-agent-user",
+      "quote": "Choose the agent user from the search list, and then select Add to add the agent.\nOn the Manage security roles page, select a security role for your agent.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "Risk assessment: Autonomy & actions; Why it matters",
-      "type": "record",
-      "claim": "The roadmap says agents may perform tasks autonomously or on behalf of users.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature ensures agents have only the access required to perform tasks autonomously or on behalf of users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "title; summary; What's changing; Scope",
+      "n": 17,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Dataverse agent users have Entra agent identities and are added to a Dataverse environment for data access.",
+      "claim": "An agent user account is the agent's own user identity, not the signed-in human's identity or a service principal.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
-      "quote": "These users have agent identities in Microsoft Entra Agent ID and are added into the Dataverse environment to get data access.",
+      "source": "https://learn.microsoft.com/entra/agent-id/agent-users",
+      "quote": "This optional account belongs to a parent agent identity; it isn't the human user who signs in to an agent. If your agent instead calls an API on behalf of a signed-in human, use user-delegated access.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
-      "where": "summary; What's changing; Why it matters; Risk assessment: Data exposure; Governance controls",
+      "n": 18,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "The Dataverse security role assigned to an agent user governs its access to data in the environment.",
+      "claim": "Dataverse security roles govern the agent user's access to Dataverse APIs and data in the environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/agent-users",
-      "quote": "an Entra agent user must be created and associated with the agent identity so that appropriate security roles can be assigned to enable access to Dataverse APIs and data within the environment.",
+      "quote": "An Entra agent user must be created and associated with the agent identity so that appropriate security roles can be assigned to enable access to Dataverse APIs and data within the environment.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "An Entra agent user account is not created automatically and must be explicitly created and associated with an agent identity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/create-delete-agent-user-account",
-      "quote": "Agent user accounts aren't created automatically. You must explicitly create one and associate it with a specific agent identity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
+      "n": 19,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "identityParentId establishes a one-to-one relationship with the agent identity that cannot be changed after creation.",
+      "claim": "An agent user and its parent agent identity have a one-to-one relationship.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/create-delete-agent-user-account",
       "quote": "The identityParentId property establishes the immutable 1:1 relationship between the user account and its parent agent identity.",
@@ -168,183 +234,249 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "Creating the Entra agent user requires an agent identity blueprint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/create-delete-agent-user-account",
-      "quote": "An agent identity blueprint and at least one agent identity created from it. Record the agent identity's object ID.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "Creating the Entra agent user requires an agent identity created from that blueprint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/create-delete-agent-user-account",
-      "quote": "An agent identity blueprint and at least one agent identity created from it. Record the agent identity's object ID.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "This agent-user access route is admin-opt-in: the Entra account must exist and an administrator adds it to the environment and selects its role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/create-users#create-an-agent-user",
-      "quote": "Choose the agent user from the search list, and then select Add to add the agent.\n9. On the Manage security roles page, select a security role for your agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Scope: Agents in scope",
-      "type": "behaviour",
-      "claim": "Agents created in Copilot Studio can automatically receive an Entra agent identity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/agent-users",
-      "quote": "agents created in Copilot Studio can automatically receive an Entra agent identity that can be viewed and managed in the Microsoft Entra admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; controls[0].note; Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "An Entra agent user must be created and associated with the agent identity before Dataverse roles can enable its access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/agent-users",
-      "quote": "an Entra agent user must be created and associated with the agent identity so that appropriate security roles can be assigned to enable access to Dataverse APIs and data within the environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "Learn says creating Entra agent application users from agent identities is not available yet, unlike the roadmap description.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/agent-users",
-      "quote": "Support for creating Entra Agent Application Users from agent identities isn't available yet.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 20,
-      "where": "controls[0].ui; Governance controls table; What's changing; Governance guidance",
-      "type": "admin-path",
-      "claim": "The Power Platform admin center route is Manage > Environments > environment > Settings > Users + permissions > Agents > + Add agent > agent user > Add > Manage security roles > security role.",
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The identityParentId association cannot be changed after creation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/create-users#create-an-agent-user",
-      "quote": "Choose the agent user from the search list, and then select Add to add the agent.\n9. On the Manage security roles page, select a security role for your agent.",
+      "source": "https://learn.microsoft.com/entra/agent-id/create-delete-agent-user-account",
+      "quote": "identityParentId | Object ID of the agent identity that owns this user account. This value is immutable after creation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "controls[0].api; Governance controls: Automation",
-      "type": "command",
-      "claim": "The SystemUser reference documents POST /systemusers to create the Dataverse user record, as distinguished from role assignment in the note.",
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The Create an agent user procedure does not document an agent-specific removal UI.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/systemuser",
-      "quote": "| CreateEvent: True | POST /systemusersSee Create | Create records |",
+      "source": null,
+      "quote": "Searched: Dataverse agent user add environment required administrator role remove agent Users permissions Agents; read create-users#create-an-agent-user and user-team-entities#delete-a-user. The agent procedure documents addition and role selection, not removal.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "controls[0].note; Governance controls: Automation",
-      "type": "command",
-      "claim": "systemmanagedusertype is writable and its value 3 identifies Agentic User.",
+      "where": "Risk assessment: Security & identity; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft separately documents a general process for disabling and deleting Dataverse users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/systemuser",
-      "quote": "Writable columns/attributes\nThese columns/attributes return true for either IsValidForCreate or IsValidForUpdate (usually both).\n- SystemManagedUserType\nLogicalName | systemmanagedusertype\n3 | Agentic User",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/user-team-entities#delete-a-user",
+      "quote": "In Dataverse, you can disable and delete users. You can delete a user from Power Platform (Dataverse) if you have the required access permission to the SystemUser table row. You need to follow a sequence of tasks. You can't simply delete the row in a single call.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "controls[0].note; Governance controls: Automation",
-      "type": "behaviour",
-      "claim": "Creating the Dataverse user record and assigning its security role are separate operations.",
+      "where": "Risk assessment: Security & identity",
+      "type": "command",
+      "claim": "AgentIdUser.ReadWrite.IdentityParentedBy is the least-privileged Microsoft Graph permission for creating agent users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/user-team-entities",
-      "quote": "When you create a user, you must assign the user to at least one security role. Even if the user is part of a team that has assigned roles, the user should be assigned to a role.",
+      "source": "https://learn.microsoft.com/graph/api/agentuser-post?view=graph-rest-1.0",
+      "quote": "Permission type | Least privileged permission | Higher privileged permissions\nDelegated (work or school account) | AgentIdUser.ReadWrite.IdentityParentedBy | AgentIdUser.ReadWrite.All, User.ReadWrite.All\nApplication | AgentIdUser.ReadWrite.IdentityParentedBy",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The auditing route is Manage > Environments > environment > Settings > Audit and logs > Audit settings > Global Audit Settings > Start Auditing.",
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The blueprint app registration does not have permission to create agent user accounts by default.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-      "quote": "Expand Audit and logs and then select Audit settings.\nSelect Global Audit Settings to open the Microsoft Dynamics 365 system settings. From there, turn on Start Auditing and select the entities you want to audit.",
+      "source": "https://learn.microsoft.com/entra/agent-id/create-delete-agent-user-account",
+      "quote": "The blueprint app registration doesn't have permission to create agent user accounts by default. Add the AgentIdUser.ReadWrite.IdentityParentedBy application permission and grant admin consent before calling the creation API.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "PATCH [Organization URI]/api/data/v9.2/organizations([Organization ID]) updates environment audit settings.",
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Agent ID Administrator is the least-privileged supported role for delegated Graph creation of an agent user.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
-      "quote": "Change the column values in the organization table to change how auditing works for the environment.\nPATCH [Organization URI]/api/data/v9.2/organizations([Organization ID]) HTTP/1.1",
+      "source": "https://learn.microsoft.com/graph/api/agentuser-post?view=graph-rest-1.0",
+      "quote": "For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role or a custom role that grants the permissions required for this operation. Agent ID Administrator is the least privileged role supported for this operation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "isauditenabled is the organization property that enables auditing for the environment.",
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Conditional Access can target an agent's user account.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
-      "quote": "| IsAuditEnabledisauditenabledIs Auditing Enabled | Boolean | Whether auditing is enabled for the environment |",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/policy-agent-user",
+      "quote": "In this access pattern, the access token's subject is the agent's user account. Conditional Access policies therefore target the agent's user account, not its agent identity.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[1].note; Governance controls: Roles",
-      "type": "role",
-      "claim": "Changing Dataverse audit settings requires the System Administrator or System Customizer role.",
+      "where": "Risk assessment: Security & identity",
+      "type": "availability",
+      "claim": "Conditional Access targeting of agent users is in preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
-      "quote": "Anyone can view the configuration, but you must have the System Administrator or System Customizer role to change the settings.",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/policy-agent-user",
+      "quote": "Agent user targeting is in Preview.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[1].note; Governance controls: Auditing",
-      "type": "applicability",
-      "claim": "Auditing data changes requires environment auditing first and auditing enabled for the relevant table and column.",
+      "where": "front matter: licensing.notes; Risk assessment; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 is a qualifying plan for Conditional Access for agents.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-      "quote": "You can configure auditing at three levels: environment, table, and column. First, turn on auditing at the environment level. To log data changes in a table, turn on auditing for the table and for the column.",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
+      "quote": "Microsoft Entra ID Conditional Access for agents requires one of the following license plans:\nMicrosoft 365 E7, which includes Agent 365 and Microsoft Entra Suite.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Governance controls: Auditing",
-      "type": "behaviour",
-      "claim": "User access or activity logging is sent to Microsoft Purview for production environments only.",
+      "where": "front matter: licensing.notes; Risk assessment; Cost and licensing",
+      "type": "licensing",
+      "claim": "The other qualifying option for Conditional Access for agents is Microsoft Agent 365 paired with at least Microsoft Entra P1 or Microsoft 365 E3.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-      "quote": "User access or activity logging is sent to Purview for production environments only.",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
+      "quote": "Microsoft Agent 365 license paired with at least Microsoft Entra P1 or Microsoft 365 E3.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not document how a Dataverse agent-user action is correlated with the initiating human request.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dataverse agent user audit correlate human request CallingUserId pac admin assign-user agent; \"Dataverse\" \"agent user\" \"audit\" \"human\". Read retrieve-audit-data, agent-users and manage-dataverse-auditing; no agent-user-to-human-request correlation mechanism was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft Entra Agent ID is available for all Microsoft Entra customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/agent-id/migrate-custom-app-registrations-to-agent-id",
+      "quote": "Agent ID is available for all Microsoft Entra customers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Microsoft Entra Agent ID provides the identity platform used to create agent identities and agent user accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/agent-id/agent-users",
+      "quote": "The agent's user account:\nIs also created using an agent identity blueprint.\nIs always associated to a specific agent identity, specified upon creation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The feature's licensing model is included within the existing product entitlement, with the general Dataverse valid-user-licence rule retained in the notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
+      "quote": "Requirements for successfully adding users in Dataverse\nTo successfully add a user to the Dataverse table, ensure the following criteria are met:\nThe user has a valid license, with these exceptions:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Dataverse's published general rule requires a valid user licence unless an exception applies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
+      "quote": "To successfully add a user to the Dataverse table, ensure the following criteria are met:\nThe user has a valid license, with these exceptions:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Admin users are among the documented exceptions to the general Dataverse user licence requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
+      "quote": "Admin users don't require a license. Unlicensed Microsoft Entra admins are enabled in the systems as \"Setup user\" and have administrative only access mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Environment app pass capacity is a documented exception for users added on demand.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
+      "quote": "Individual users don't need a license when the environment has app pass capacity. This exception only applies to adding users on demand (either at first attempt to access the environment or through API/Power Platform admin center).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "A tenant-level Marketing licence is a documented exception for users added on demand.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
+      "quote": "Individual users don't need a license when the tenant they're part of has a tenant level Marketing license. This exception only applies to adding users on demand (either at first attempt to access the environment or through API/Power Platform admin center).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Non-interactive users are a documented exception to the licence requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
+      "quote": "Non-interactive users don't need a license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Free Dataverse plans from Microsoft 365 licences are honoured for users added on demand.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
+      "quote": "Free Dataverse plans from Microsoft 365 license are honored when users added on-demand (either at first attempt to access the environment or through API/Power Platform admin center).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The published Dataverse licence exception list does not name agent users as an exception.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Dataverse\" \"agent users\" \"license\"; read create-users#requirements-for-successfully-adding-users-in-dataverse and admin/agent-users. The five listed exceptions do not name agent users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft does not name an agent-user-specific Power Apps or Dynamics 365 SKU for this Dataverse provisioning feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dataverse Entra agent users Power Apps Dynamics 365 licensing price meter capacity; \"Dataverse\" \"agent users\" \"license\". Read create-users, admin/agent-users and pricing-billing-skus; no agent-user-specific Dataverse SKU was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "Dataverse audit logs consume log storage capacity.",
@@ -355,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 43,
       "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Administrators can free log capacity by deleting audit logs that are no longer needed.",
+      "type": "cost",
+      "claim": "Deleting audit logs that are no longer needed can free log capacity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
       "quote": "You can delete audit logs when they're no longer needed to free up log capacity space.",
@@ -366,241 +498,54 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Governance controls: Auditing; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Dataverse audit records identify the user who changed data in UserId, displayed as Changed By.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
-      "quote": "| UserIduseridChanged By | Lookup | Displays the ID of the user who changed the data. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Governance controls: Auditing",
-      "type": "behaviour",
-      "claim": "CallingUserId identifies the calling user when impersonation is used and is otherwise null.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
-      "quote": "| CallingUserIdcallinguseridCalling User | Lookup | Identifies the calling user when impersonation is used for the operation; otherwise, null. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "AgentIdUser.ReadWrite.IdentityParentedBy is the documented permission for creating an agent user through its blueprint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/create-delete-agent-user-account",
-      "quote": "The blueprint app registration must have the AgentIdUser.ReadWrite.IdentityParentedBy application permission granted with admin consent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Security & identity",
-      "type": "default",
-      "claim": "The blueprint app registration does not have permission to create agent users by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/create-delete-agent-user-account",
-      "quote": "The blueprint app registration doesn't have permission to create agent user accounts by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Security & identity; Scope: Who configures it; Governance guidance",
-      "type": "role",
-      "claim": "Agent ID Administrator is the least-privileged supported role for delegated Graph creation of agent users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/agentuser-post?view=graph-rest-1.0",
-      "quote": "For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role or a custom role that grants the permissions required for this operation. Agent ID Administrator is the least privileged role supported for this operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Conditional Access can target agent user accounts in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/conditional-access/policy-agent-user",
-      "quote": "Agent user targeting is in Preview. Policies that target all users don't include agent user accounts. Group-based inclusion and exclusion also aren't supported for agent user accounts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.notes; Risk assessment: Security & identity; Cost and licensing",
-      "type": "licensing",
-      "claim": "Conditional Access for agents requires Microsoft 365 E7 or Microsoft Agent 365 paired with at least Microsoft Entra P1 or Microsoft 365 E3.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
-      "quote": "Microsoft Entra ID Conditional Access for agents requires one of the following license plans:\n- Microsoft 365 E7, which includes Agent 365 and Microsoft Entra Suite.\n- Microsoft Agent 365 license paired with at least Microsoft Entra P1 or Microsoft 365 E3.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft Entra Agent ID is available for all Microsoft Entra customers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/migrate-custom-app-registrations-to-agent-id",
-      "quote": "Microsoft Entra Agent ID is a product within Microsoft Entra that provides the platform for creating and managing agent identities and agent identity blueprints. Agent ID is available for all Microsoft Entra customers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Dataverse's general user eligibility rule requires a valid user licence unless an exception applies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
-      "quote": "The user has a valid license, with these exceptions:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Admin users are a documented exception to the general Dataverse licence requirement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
-      "quote": "Admin users don't require a license. Unlicensed Microsoft Entra admins are enabled in the systems as \"Setup user\" and have administrative only access mode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Environment app pass capacity is a documented licence exception for adding users on demand.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
-      "quote": "Individual users don't need a license when the environment has app pass capacity. This exception only applies to adding users on demand (either at first attempt to access the environment or through API/Power Platform admin center).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "A tenant-level Marketing licence is a documented exception for adding individual users on demand.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
-      "quote": "Individual users don't need a license when the tenant they're part of has a tenant level Marketing license. This exception only applies to adding users on demand (either at first attempt to access the environment or through API/Power Platform admin center).",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 44,
       "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Non-interactive users are a documented licence exception.",
+      "type": "absence",
+      "claim": "No meter is documented for provisioning Dataverse agent users through this feature.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
-      "quote": "Non-interactive users don't need a license.",
+      "source": null,
+      "quote": "Searched: Dataverse Entra agent user billing consumption pricing; \"Dataverse\" \"agent user\" \"meter\". Read admin/agent-users, create-users, pay-as-you-go-meters and Microsoft 365 Resources for Agents; no meter was stated for Dataverse agent-user provisioning.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Free Dataverse plans from Microsoft 365 licences are honored when users are added on demand.",
+      "where": "Scope; Governance controls: Roles; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn's Create an agent user procedure does not name the Power Platform role required to add an agent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
-      "quote": "Free Dataverse plans from Microsoft 365 license are honored when users added on-demand (either at first attempt to access the environment or through API/Power Platform admin center).",
+      "source": null,
+      "quote": "Searched: \"Dataverse\" \"agent\" \"Create an agent user\" \"role\"; Dataverse agent user add environment required administrator role remove agent Users permissions Agents. Read create-users#create-an-agent-user and admin/agent-users; neither procedure names a required Power Platform role.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The Create users licence-exception list does not separately name agent users.",
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Creating the Entra agent user requires an agent identity blueprint.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Dataverse\" \"agent users\" \"licensing\"; read https://learn.microsoft.com/power-platform/admin/create-users, including its eligibility exceptions and agent-user sections. No separate agent-user exception appears.",
+      "source": "https://learn.microsoft.com/entra/agent-id/create-delete-agent-user-account",
+      "quote": "An agent identity blueprint and at least one agent identity created from it. Record the agent identity's object ID.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft does not name an agent-user-specific Power Apps or Dynamics 365 SKU for this Dataverse capability.",
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Creating the Entra agent user requires an agent identity created from that blueprint.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Dataverse\" \"agent users\" \"licensing\"; opened Learn's power-platform/admin/create-users and agent-users pages; reviewed Power Apps licensing FAQ excerpts. No agent-user-specific Power Apps or Dynamics 365 SKU found.",
+      "source": "https://learn.microsoft.com/entra/agent-id/create-delete-agent-user-account",
+      "quote": "An agent identity blueprint and at least one agent identity created from it. Record the agent identity's object ID.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The included model describes an option within the existing Entra and Dataverse entitlement rules, not a separately documented agent-user add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
-      "quote": "You must assign a license to every user account that you want to access the online service.\nThe user has a valid license, with these exceptions:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No separate meter is documented for Dataverse agent users.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Dataverse\" \"agent users\" meter pricing; opened https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters and the create-users and agent-users pages. No separate Dataverse agent-user provisioning meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Scope: Who configures it; Governance controls: Roles; Open questions",
-      "type": "absence",
-      "claim": "The Create an agent user procedure does not name the role required to add an agent user.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse add agent user required role administrator Power Platform Agents permissions; read https://learn.microsoft.com/power-platform/admin/create-users#create-an-agent-user and the agent-users page. Neither names the required role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The Create an agent user procedure does not describe an agent-specific removal UI.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Dataverse\" \"agent user\" remove delete; read https://learn.microsoft.com/power-platform/admin/create-users#create-an-agent-user and User and team tables. The creation procedure has no removal UI steps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Risk assessment: Security & identity; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Microsoft separately documents a general Dataverse user deletion process.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/user-team-entities#delete-a-user",
-      "quote": "In Dataverse, you can disable and delete users. You can delete a user from Power Platform (Dataverse) if you have the required access permission to the SystemUser table row. You need to follow a sequence of tasks. You can't simply delete the row in a single call.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Users cannot be added to SystemUser in environments without a Dataverse database.",
+      "claim": "Users cannot be added to the SystemUser table in an environment without a Dataverse database.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/create-users",
       "quote": "You can't add users to the SystemUser table either automatically or on demand in environments without Dataverse database.",
@@ -608,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 49,
       "where": "Scope: Microsoft 365 features",
       "type": "behaviour",
-      "claim": "Creating an agent user through Graph does not provision its mailbox.",
+      "claim": "Creating an agent user directly through Microsoft Graph does not provision a mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/create-delete-agent-user-account",
       "quote": "Creating an agent's user account through the Microsoft Graph API establishes the identity in Microsoft Entra but doesn't provision Microsoft 365 capabilities such as a mailbox or Teams presence.",
@@ -619,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 50,
       "where": "Scope: Microsoft 365 features",
       "type": "behaviour",
-      "claim": "Creating an agent user through Graph does not provision Teams presence.",
+      "claim": "Creating an agent user directly through Microsoft Graph does not provision Teams presence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/create-delete-agent-user-account",
       "quote": "Creating an agent's user account through the Microsoft Graph API establishes the identity in Microsoft Entra but doesn't provision Microsoft 365 capabilities such as a mailbox or Teams presence.",
@@ -630,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 51,
       "where": "Scope: Microsoft 365 features",
       "type": "behaviour",
-      "claim": "Microsoft points to creating the agent through Microsoft Teams using the Agent 365 SDK for full Microsoft 365 digital-worker capabilities.",
+      "claim": "Microsoft directs readers to create the agent through Teams using the Agent 365 SDK for full Microsoft 365 digital-worker capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/create-delete-agent-user-account",
       "quote": "To provision a full digital worker with Microsoft 365 capabilities, create the agent through Microsoft Teams using the Agent 365 SDK.",
@@ -641,59 +586,191 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Why it matters; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "An agent user account is the agent's own user identity, not the human who signs in to the agent.",
+      "n": 52,
+      "where": "controls[0].ui; Governance controls table; What's changing; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Power Platform admin center path is Manage > Environments > environment > Settings > Users + permissions > Agents > + Add agent > agent user > Add > Manage security roles > security role.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/agent-users",
-      "quote": "Create an agent's user account only when the agent needs its own user identity to access a resource. This optional account belongs to a parent agent identity; it isn't the human user who signs in to an agent.",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-users#create-an-agent-user",
+      "quote": "Expand Users + permissions, and then select Agents.\nSelect + Add agent from the command bar. The Add agent pane appears.\nChoose the agent user from the search list, and then select Add to add the agent.\nOn the Manage security roles page, select a security role for your agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].api; Governance controls table; Governance controls: Automation",
+      "type": "command",
+      "claim": "POST /systemusers is the documented Dataverse operation for creating the user record, not assigning its security role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/systemuser",
+      "quote": "The following table lists the messages for the User (SystemUser) table. Messages represent operations that can be performed on the table.\nCreate Event: True | POST /systemusers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].note; Governance controls: Automation",
+      "type": "command",
+      "claim": "systemmanagedusertype is a writable SystemUser attribute.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/systemuser",
+      "quote": "Writable columns/attributes\nThese columns/attributes return true for either IsValidForCreate or IsValidForUpdate (usually both). Listed by SchemaName.\nSystemManagedUserType\nLogicalName | systemmanagedusertype",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].note; Governance controls: Automation",
+      "type": "command",
+      "claim": "The systemmanagedusertype value 3 identifies Agentic User.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/systemuser",
+      "quote": "SystemManagedUserType Choices/Options\nValue | Label\n3 | Agentic User",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].note; Governance controls: Automation",
+      "type": "behaviour",
+      "claim": "Dataverse role assignment is separate from creation of the SystemUser record.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-users#create-an-agent-user",
+      "quote": "Choose the agent user from the search list, and then select Add to add the agent.\nOn the Manage security roles page, select a security role for your agent.\nSelect Save to apply the changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The auditing path is Power Platform admin center > Manage > Environments > environment > Settings > Audit and logs > Audit settings > Global Audit Settings > Start Auditing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
+      "quote": "Expand Audit and logs and then select Audit settings.\nSelect Global Audit Settings to open the Microsoft Dynamics 365 system settings. From there, turn on Start Auditing and select the entities you want to audit.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Microsoft documents user-delegated access separately for an agent calling an API on behalf of a signed-in human.",
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH [Organization URI]/api/data/v9.2/organizations([Organization ID]) is the documented operation for changing environment auditing settings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/agent-users",
-      "quote": "If your agent instead calls an API on behalf of a signed-in human, use user-delegated access.",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
+      "quote": "Change the column values in the organization table to change how auditing works for the environment.\nPATCH [Organization URI]/api/data/v9.2/organizations([Organization ID]) HTTP/1.1",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Learn does not document how to correlate this Dataverse agent user's change with the human request that prompted it.",
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "isauditenabled is the Organization request-body property that determines whether environment auditing is enabled.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse agent user audit human request correlation CallingUserId; \"Dataverse\" \"agent user\" \"human\" audit correlation. Opened Learn's Retrieve the history of audited data changes and Create Entra agent users; no such Dataverse correlation procedure found.",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
+      "quote": "IsAuditEnabled isauditenabled Is Auditing Enabled | Boolean | Whether auditing is enabled for the environment",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
+      "where": "controls[1].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Changing Dataverse auditing settings requires System Administrator or System Customizer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
+      "quote": "Anyone can view the configuration, but you must have the System Administrator or System Customizer role to change the settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: Auditing",
+      "type": "behaviour",
+      "claim": "Dataverse auditing is configured at environment, table and column levels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
+      "quote": "You can configure auditing at three levels: environment, table, and column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[1].note; Governance controls: Auditing; Governance guidance",
+      "type": "applicability",
+      "claim": "Logging Dataverse data changes requires environment auditing first and auditing enabled for the relevant table and column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
+      "quote": "First, turn on auditing at the environment level. To log data changes in a table, turn on auditing for the table and for the column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: Auditing",
+      "type": "behaviour",
+      "claim": "User access or activity logging is sent to Microsoft Purview for production environments only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
+      "quote": "User access or activity logging is sent to Purview for production environments only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls: Auditing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Dataverse audit records identify the user who changed data in UserId, displayed as Changed By.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
+      "quote": "UserId userid Changed By | Lookup | Displays the ID of the user who changed the data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: Auditing",
+      "type": "behaviour",
+      "claim": "CallingUserId identifies the calling user when impersonation is used for an operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
+      "quote": "CallingUserId callinguserid Calling User | Lookup | Identifies the calling user when impersonation is used for the operation; otherwise, null.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: Auditing",
+      "type": "behaviour",
+      "claim": "CallingUserId is null when impersonation is not used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
+      "quote": "Identifies the calling user when impersonation is used for the operation; otherwise, null.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
       "where": "Governance controls: Automation; Open questions",
       "type": "absence",
-      "claim": "The pac admin assign-user reference describes Entra users and application users without mentioning agent users.",
+      "claim": "The pac admin assign-user reference describes Entra users and application users but does not mention agent users.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Dataverse create agent user API systemmanagedusertype systemusers Power Platform assign-user; opened https://learn.microsoft.com/power-platform/developer/cli/reference/admin and searched for agent. The assign-user section has no agent-user reference.",
+      "quote": "Searched: Dataverse agent user audit correlate human request CallingUserId pac admin assign-user agent; read the complete pac admin assign-user reference and searched the pac admin page for agent. Its user parameter covers Entra users or Application ID; agent users are not named.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T05:43:40.257Z",
+    "at": "2027-01-02T01:48:42.276Z",
     "summary": {
       "links": 17,
-      "unreachable": 0,
+      "unreachable": 16,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -704,83 +781,83 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/create-users",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/agent-users",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/agent-id/create-delete-agent-user-account",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/agentuser-post?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/agent-id/migrate-custom-app-registrations-to-agent-id",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/conditional-access/policy-agent-user",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/agent-id/agent-users",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/user-team-entities",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/systemuser",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/retrieve-audit-data",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/developer/cli/reference/admin",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/create-users#create-an-agent-user",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/user-team-entities#delete-a-user",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -789,7 +866,7 @@
         "side": "ui",
         "governs": "Which agent users are added to an environment, and the security role each holds",
         "docs": "https://learn.microsoft.com/power-platform/admin/create-users#create-an-agent-user",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environments",
@@ -802,23 +879,34 @@
           "Manage security roles",
           "security role"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Users + permissions",
+          "Agents",
+          "+ Add agent",
+          "agent user",
+          "Add",
+          "Manage security roles",
+          "security role"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which agent users are added to an environment, and the security role each holds",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/systemuser",
-        "reachable": true,
+        "reachable": false,
         "token": "POST /systemusers",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether Dataverse auditing records changes in the environment",
         "docs": "https://learn.microsoft.com/power-platform/admin/manage-dataverse-auditing",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Manage",
           "Environments",
@@ -828,16 +916,24 @@
           "Global Audit Settings",
           "Start Auditing"
         ],
-        "missing": []
+        "missing": [
+          "Manage",
+          "Environments",
+          "Settings",
+          "Audit and logs",
+          "Audit settings",
+          "Global Audit Settings",
+          "Start Auditing"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether Dataverse auditing records changes in the environment",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/auditing/configure",
-        "reachable": true,
+        "reachable": false,
         "token": "PATCH [Organization",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -851,6 +947,12 @@
     },
     {
       "date": "2026-12-16",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"
