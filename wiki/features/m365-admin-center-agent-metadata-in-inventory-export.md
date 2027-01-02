@@ -75,15 +75,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2027-01-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 85
+  confirmed: 84
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -180,9 +182,9 @@ cost: Low. Learn says viewing the agent inventory needs no specific licence, onl
 impact: Low. Only administrators and auditors who run the export notice the change; makers and end users see nothing.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; What's changing; Scope; Governance guidance; Governance controls / admin-path: Microsoft 365 admin center > Agents > All agents > Registry > Export reaches the tenant's inventory export. | Found: In the left navigation pane, select **Agents** > **All Agents** > **Registry**. ... **Export** | Exports agents to a CSV file. | Fix: Keep the cited export route. Add https://learn.microsoft.com/microsoft-agent-365/builder/agent-registry to sources and add: 'Copilot Studio integration guidance instead gives Microsoft 365 admin center > Agent 365 > Agent registry; Microsoft's pages differ on the navigation.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview
-- [contradicted, minor] Governance controls: absent export settings / consistency: The prose reports absent export enablement and export-column controls, but the controls table has no corresponding null-sided rows. | Found: Microsoft Learn describes no admin setting that turns the export on or off, and no setting that selects its columns ... Table's only row: Exporting the agent inventory, with its metadata fields. | Fix: Remove: 'Microsoft Learn describes no admin setting that turns the export on or off, and no setting that selects its columns, at the time of writing (November 2026).' The standard requires absent controls stated in prose to have rows; do not add rows as part of this correction.
+- [supported, minor] controls[0].ui; What's changing; Scope; Governance guidance; Governance controls / admin-path: Microsoft 365 admin center > Agents > All agents > Registry > Export reaches the tenant's inventory export. | Found: In the left navigation pane, select **Agents** > **All Agents** > **Registry**. | **Export** | Exports agents to a CSV file. | Fix: Keep the cited route. Add https://learn.microsoft.com/microsoft-agent-365/builder/agent-registry to sources and add: 'Copilot Studio integration guidance instead gives Microsoft 365 admin center > Agent 365 > Agent registry; Microsoft's pages differ on the navigation.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview
+- [contradicted, minor] Governance controls: absent export settings / consistency: The prose's absent export-enablement and export-column controls are represented in the controls table as the standard requires. | Found: Microsoft Learn describes no admin setting that turns the export on or off, and no setting that selects its columns ... Table's only row: Exporting the agent inventory, with its metadata fields. | Fix: Remove the sentence: 'Microsoft Learn describes no admin setting that turns the export on or off, and no setting that selects its columns, at the time of writing (November 2026).' Keep the preceding sentence, 'The export is a registry action.' Do not add control rows.
 -->

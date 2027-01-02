@@ -3,7 +3,7 @@
   "roadmapId": 576838,
   "title": "Dynamics 365 ERP apps plugin for Copilot Cowork: work with finance and operations data in Cowork",
   "status": "verified-with-gaps",
-  "date": "2026-12-26",
+  "date": "2027-01-02",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,458 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 126,
-    "confirmed": 126,
+    "claims": 123,
+    "confirmed": 123,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing's licensing, credit rates, prerequisites and governance controls are supported by Microsoft documentation. The Dataverse control still has its older name in the enable page's troubleshooting table, but the briefing should use the newer Work IQ label given in the setup steps.",
+  "summary": "The briefing passes: the roadmap facts, licensing, credit rate, prerequisites and governance controls are supported by Microsoft documentation. One minor correction remains: the Dataverse control's old label survives in the enable page's troubleshooting table, but its setup instructions now use Business Applications data in Work IQ available to Copilot.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The plugin is admin-opt-in because administrators must first enable Cowork and its prerequisites.",
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "Roadmap item 576838 has status Launched.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "An administrator enabled Copilot Cowork in the Microsoft 365 admin center.",
+      "source": "roadmap record",
+      "quote": "\"id\": 576838; \"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: licensing.model; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is mixed, combining user licences with consumption billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/use-copilot-cowork-erp",
-      "quote": "Each user needs an active Microsoft 365 Copilot license and a qualifying Dynamics 365 license for finance and operations apps. Configure usage-based billing and Copilot Credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "Cowork service selection is under Microsoft 365 admin center > Copilot > Cost Management > Configuration > policy > Agents and services > Cowork.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits",
-      "quote": "go to **Copilot > Cost Management**. ... **Configuration** tab. ... Select the spending policy you want to edit. ... **Agents and services** ... The **Model templates** step appears only when you select **Cowork** in a spending policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings adds a service to a spending policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
-      "quote": "[Create spendingPolicyServiceSetting](spendingpolicyservicesetting-create) | POST `/copilot/costManagement/spendingPolicies/{id}/serviceSettings` | Add a service to a policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "The plugin blocking path is Microsoft 365 admin center > Agents > Tools > plugin > Users > Block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins",
-      "quote": "select **Agents** > **Tools**. ... Find the plugin you want to manage and go to the **Users** tab. ... Select **Block**: No users in your tenant can access the plugin.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "controls[2].ui; Governance controls; Open questions",
-      "type": "admin-path",
-      "claim": "The enable page calls the tenant control Dataverse data available in Microsoft Copilot under Copilot > Settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "Enable **Business Applications data in Work IQ available to Copilot**. ... Ask your Microsoft 365 tenant administrator to enable **Dataverse data available in Microsoft Copilot** under **Copilot** > **Settings**",
-      "severity": "minor",
-      "fix": "Use 'Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot' in controls[2].ui and the rendered table, as documented at https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings. Replace the label comparison sentence with 'The enable page uses Business Applications data in Work IQ available to Copilot in its setup steps, but retains Dataverse data available in Microsoft Copilot in its troubleshooting table.'"
-    },
-    {
-      "n": 8,
-      "where": "controls[2].api",
-      "type": "absence",
-      "claim": "An automation operation for the Microsoft 365 tenant Dataverse availability setting is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse Business Applications data Work IQ available Copilot tenant setting API Graph PowerShell update; \"Business Applications data in Work IQ available to Copilot\" \"API\". Read enable-copilot-cowork-erp, data-platform-intelligence and Work IQ default-settings; no setting operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "controls[0].note",
-      "type": "behaviour",
-      "claim": "The spending-policy service-settings API is a beta API.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
-      "quote": "APIs under the `/beta` version are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "controls[0].note",
-      "type": "behaviour",
-      "claim": "The service-settings operation adds a service to an existing policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
-      "quote": "Create a new spendingPolicyServiceSetting object to add a service to an existing spending policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "The operation requires If-Match containing the parent policy's ETag.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
-      "quote": "`If-Match` | The ETag of the parent spending policy. Required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "The request body can identify Cowork using serviceId set to cowork.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
-      "quote": "`serviceId` | String | The key identifying a governed service category, such as `cowork` or `workIQ`.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "The request body uses state set to enabled to include the service.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
-      "quote": "`state` | serviceSettingState | Whether the service is governed (`enabled`) or excluded (`disabled`). Required on create.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "controls[0].note; Cost and licensing",
-      "type": "applicability",
-      "claim": "A low credit limit does not block Cowork access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-access",
-      "quote": "Any user in the scope of a spending policy that selects Cowork can use Cowork, regardless of how small the credit limit is.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[0].note; Scope; Governance guidance",
-      "type": "applicability",
-      "claim": "Spending-policy scope determines which users receive Cowork access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-access",
-      "quote": "To remove access for a user, remove them from every spending policy that includes Cowork.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[1].note; Scope",
-      "type": "role",
-      "claim": "Managing plugins requires a tenant administrator or the Copilot administrator role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins",
-      "quote": "You must be a tenant administrator, or have the Copilot administrator role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[1].note",
-      "type": "applicability",
-      "claim": "Available to all users lets licensed Copilot users find and acquire the plugin.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins",
-      "quote": "**Available to all users**: All licensed Copilot users in your tenant can find and acquire the plugin.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[1].note",
-      "type": "applicability",
-      "claim": "Available to specific users or groups restricts plugin visibility to the specified audience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins",
-      "quote": "**Available to specific users or groups**: Only the users or security groups you specify can view the plugin.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[1].note",
-      "type": "licensing",
-      "claim": "The package-management API requires a Microsoft Agent 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[2].governs; Why it matters",
-      "type": "applicability",
-      "claim": "The plugin requires the Microsoft 365 tenant Dataverse integration setting to be enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "The Dynamics 365 ERP apps plugin requires that the Dataverse integration setting is enabled in the Microsoft 365 Admin Center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[2].note; Scope",
-      "type": "role",
-      "claim": "Access to the Microsoft 365 Copilot Dataverse settings requires AI administrator or Global administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intelligence",
-      "quote": "Microsoft 365 admin role (AI administrator or Global administrator) to access Microsoft 365 admin center Copilot settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[2].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "Enabling the Dataverse setting can take up to one hour to propagate.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "After you enable the Dataverse setting, it can take up to one hour for the change to propagate due to caching.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[2].note",
-      "type": "admin-path",
-      "claim": "The Work IQ default-settings page documents Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-      "quote": "In the left navigation pane, select **Copilot** > **Settings**. ... In **Copilot settings**, select **View all** > **Business Applications data in Work IQ available to Copilot**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "summary; What's changing",
-      "type": "behaviour",
-      "claim": "The Dynamics 365 ERP apps plugin lets Cowork users read finance and operations data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "users can ask Copilot Cowork to retrieve ERP data, perform operations, and orchestrate business workflows",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "summary; What's changing; rationale: risk",
-      "type": "behaviour",
-      "claim": "The plugin lets users change finance and operations data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/use-copilot-cowork-erp",
-      "quote": "ERP changes, such as updating bid records or creating purchase orders, are performed through the Finance & Operations connector.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The plugin connects Cowork to the finance and operations environment through the Dynamics 365 ERP MCP server.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "The Dynamics 365 ERP apps plugin connects Copilot Cowork to your finance and operations apps environment through the Dynamics 365 ERP MCP server.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The plugin supports workflows spanning ERP, email, documents and other Microsoft 365 services.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "orchestrate business workflows that span ERP systems, email, documents, and other Microsoft 365 services.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The plugin uses the dynamic Dynamics 365 ERP MCP server.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "The Dynamics 365 ERP apps plugin uses the dynamic Dynamics 365 ERP MCP server.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "MCP data tools can create records through finance and operations data entities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
-      "quote": "Working with data through data entities ... `data_create_entities` | Create data records by using OData.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "MCP data tools can read records through data entities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
-      "quote": "`data_find_entities` | Find or read data records by using OData.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "MCP data tools can update records through data entities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
-      "quote": "`data_update_entities` | Update data records by using OData.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "MCP data tools can delete records through data entities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
-      "quote": "`data_delete_entities` | Delete data records by using OData.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Form tools perform operations available on application pages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
-      "quote": "**Form tools:** These tools enable the agent to perform operations that are available on pages in the application.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Action tools invoke secured business logic explicitly exposed by developers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/use-copilot-cowork-erp",
-      "quote": "**Action tools** – Invoke secured business logic that developers explicitly expose through the MCP server.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "A user can install the plugin from Discover in Cowork.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "Select the **+** button, select **Customize**, and then select **Discover**. ... Locate the **Dynamics 365 ERP apps** plugin, and then select **Install**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "The user must configure the Finance & Operations connector.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "Find the **Finance & Operations** connector, and then select **Configure**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "The connector setup includes a user sign-in or consent flow.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "Select your compatible finance and operations apps environment. ... Complete the sign-in or consent flow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "Administrators can deploy the ERP plugin to selected users or groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "An administrator can deploy the Dynamics 365 ERP apps plugin to selected users or groups from the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "Administrator deployment still requires each user to configure and sign in to the connector.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "Still requires each user to configure and sign in to the **Finance & Operations** connector.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: status; What's changing; Scope",
-      "type": "record",
-      "claim": "Roadmap item 576838 is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target date is June CY2026.",
@@ -476,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 3,
       "where": "front matter: previewDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap preview date is June CY2026.",
@@ -487,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 4,
       "where": "front matter: releasePhase; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap lists both General Availability and Preview release phases.",
+      "claim": "The roadmap release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -498,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -509,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Web as its platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -520,120 +91,296 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "What's changing",
+      "n": 7,
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap preview scope initially covers finance and supply chain scenarios.",
+      "claim": "The roadmap products are Microsoft Copilot (Microsoft 365) and Dynamics 365 Finance and Operations cross-app.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Initial set of scenarios across finance and supply chain.",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Finance and Operations cross-app\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "What's changing; Open questions",
+      "n": 8,
+      "where": "What's changing: preview scope",
       "type": "record",
-      "claim": "The roadmap preview scope has limited transactional action coverage.",
+      "claim": "The roadmap describes an initial set of preview scenarios across finance and supply chain.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Limited action coverage for transactional workflows.",
+      "quote": "Preview scope\n\n- Initial set of scenarios across finance and supply chain.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "What's changing; Open questions",
+      "n": 9,
+      "where": "What's changing: preview scope; Open questions",
       "type": "record",
-      "claim": "The roadmap description restricts the preview to selected customers.",
+      "claim": "The roadmap describes limited action coverage for transactional workflows in preview.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Available to selected preview customers.",
+      "quote": "- Limited action coverage for transactional workflows.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The ERP plugin enable and use pages do not label this plugin as preview.",
+      "n": 10,
+      "where": "What's changing: preview scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap describes the preview as available to selected preview customers.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"enable-copilot-cowork-erp\" \"preview\" \"rollout\". Read the complete enable-copilot-cowork-erp and use-copilot-cowork-erp pages; neither labels the ERP apps plugin as preview.",
+      "source": "roadmap record",
+      "quote": "- Available to selected preview customers.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The ERP plugin enable and use pages give no selected-preview-customer restriction.",
+      "n": 11,
+      "where": "Why it matters: default",
+      "type": "record",
+      "claim": "The roadmap attributes enablement for end users to admins, makers or marketers.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"enable-copilot-cowork-erp\" \"preview\" \"rollout\". Read the complete enable and use pages, including prerequisites, limitations and availability; neither requires selected-preview-customer membership.",
+      "source": "roadmap record",
+      "quote": "Enabled for:\n\nEnabled by admins/makers/marketers for end users",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "The configured plugin works in Cowork on the web.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "After you install the plugin and configure the Finance & Operations connector, you can use it in Copilot Cowork on the web",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "The configured plugin works in Cowork in Outlook.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "you can use it in Copilot Cowork on the web, in Outlook and Teams",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "The configured plugin works in Cowork in Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "you can use it in Copilot Cowork on the web, in Outlook and Teams",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "The configured plugin works in the Microsoft Copilot desktop app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "in the Microsoft Copilot desktop app for Windows and Mac",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "The configured plugin works in the Microsoft Copilot mobile app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "and in the Microsoft Copilot mobile app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "What's changing",
+      "n": 12,
+      "where": "title; summary; What's changing",
       "type": "behaviour",
-      "claim": "Plugin installation and connector configuration use the Cowork web experience.",
+      "claim": "The Dynamics 365 ERP apps plugin lets Cowork users read finance and operations apps data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/use-copilot-cowork-erp",
+      "quote": "Data tools – Read, create, update, and delete records in finance and operations apps data entities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "The plugin lets Cowork users change finance and operations apps data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/use-copilot-cowork-erp",
+      "quote": "ERP changes, such as updating bid records or creating purchase orders, are performed through the Finance & Operations connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "ERP data can be combined with email, documents and spreadsheets in a single Cowork conversation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/use-copilot-cowork-erp",
+      "quote": "Copilot Cowork combines these ERP capabilities with its built-in Work IQ features (email, calendar, documents, spreadsheets) to orchestrate workflows that span multiple systems.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: connection",
+      "type": "behaviour",
+      "claim": "The plugin connects Cowork to a finance and operations environment through the Dynamics 365 ERP MCP server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "The Dynamics 365 ERP apps plugin connects Copilot Cowork to your finance and operations apps environment through the Dynamics 365 ERP MCP server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: workflows",
+      "type": "behaviour",
+      "claim": "Users can ask Cowork to orchestrate workflows spanning ERP, email and documents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "Users can ask Copilot Cowork to retrieve ERP data, perform operations, and orchestrate business workflows that span ERP systems, email, documents, and other Microsoft 365 services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: MCP tools",
+      "type": "behaviour",
+      "claim": "The plugin uses the dynamic Dynamics 365 ERP MCP server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "The Dynamics 365 ERP apps plugin uses the dynamic Dynamics 365 ERP MCP server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: data tools; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "MCP data tools support create, read, update and delete operations through data entities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
+      "quote": "Data tools in the MCP server enable the agent to work with application data through data entities. The agent can use these tools to perform Create, Read, Update, Delete (CRUD) operations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: form tools; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "MCP form tools perform operations available on application pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/use-copilot-cowork-erp",
+      "quote": "Form tools – Navigate application pages, set field values, select actions, and perform operations just as you would in the application.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: action tools",
+      "type": "behaviour",
+      "claim": "MCP action tools invoke secured business logic explicitly exposed by developers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/use-copilot-cowork-erp",
+      "quote": "Action tools – Invoke secured business logic that developers explicitly expose through the MCP server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: installation",
+      "type": "behaviour",
+      "claim": "Users can install the ERP apps plugin from Discover in Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "Select the + button, select Customize, and then select Discover. ... Locate the Dynamics 365 ERP apps plugin, and then select Install.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing: installation; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Users configure the Finance & Operations connector to connect the plugin to an environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "Find the Finance & Operations connector, and then select Configure. ... Select your compatible finance and operations apps environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing: installation; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Users complete a sign-in or consent flow for the connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "Complete the sign-in or consent flow. After you connect the environment, the plugin's tools become available in your conversations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Administrators can deploy the ERP apps plugin to selected users or groups from the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "An administrator can deploy the Dynamics 365 ERP apps plugin to selected users or groups from the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing: admin deployment",
+      "type": "behaviour",
+      "claim": "Admin-deployed ERP plugins still require each user to configure and sign in to the connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "Still requires each user to configure and sign in to the Finance & Operations connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing: Learn versus roadmap",
+      "type": "absence",
+      "claim": "The ERP plugin enable and use pages do not label the plugin as preview.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Read the full enable-copilot-cowork-erp and use-copilot-cowork-erp Learn pages, including prerequisites and limitations; neither labels this plugin preview. The roadmap's Preview phase is separately reported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing: Learn versus roadmap",
+      "type": "absence",
+      "claim": "The ERP plugin enable and use pages do not restrict the plugin to selected preview customers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Read enable-copilot-cowork-erp and use-copilot-cowork-erp in full for customer eligibility and restrictions; neither states a selected-preview-customer restriction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing: surfaces",
+      "type": "availability",
+      "claim": "Learn documents use of the plugin on Cowork's web surface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "You can use it in Copilot Cowork on the web",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing: surfaces",
+      "type": "availability",
+      "claim": "Learn documents use of the plugin in Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "You can use it in Copilot Cowork on the web, in Outlook and Teams",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing: surfaces",
+      "type": "availability",
+      "claim": "Learn documents use of the plugin in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "You can use it in Copilot Cowork on the web, in Outlook and Teams",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing: surfaces",
+      "type": "availability",
+      "claim": "Learn documents use of the plugin in the Microsoft Copilot desktop app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "In the Microsoft Copilot desktop app for Windows and Mac",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing: surfaces",
+      "type": "availability",
+      "claim": "Learn documents use of the plugin in the Microsoft Copilot mobile app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "And in the Microsoft Copilot mobile app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing: surfaces",
+      "type": "behaviour",
+      "claim": "The plugin and connector are set up in the Cowork web experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
       "quote": "Use the Cowork web experience to install the plugin and configure its connector.",
@@ -641,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 34,
       "where": "Why it matters; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Cowork ERP operations run under the authenticated user's identity.",
+      "claim": "MCP operations run under the authenticated user's identity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/mcp/mcp-security",
       "quote": "Operations run under the authenticated user's identity and security context in finance and operations apps.",
@@ -652,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 35,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "The MCP server does not elevate privilege.",
@@ -663,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Why it matters; Risk assessment: Security & identity; Scope; rationale: risk",
+      "n": 36,
+      "where": "Why it matters; Risk assessment: Security & identity; Scope; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "The user's existing ERP roles, duties and privileges determine accessible data and operations.",
+      "claim": "The user's existing ERP roles, duties and privileges determine which data and actions the plugin can reach.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/mcp/mcp-security",
       "quote": "The roles, duties, privileges, record-level security, and data security policies assigned to that user apply to every request.",
@@ -674,19 +421,63 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Licensed users meeting the prerequisites can acquire the plugin themselves unless availability or billing policies prevent installation.",
+      "n": 37,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The plugin's default state is admin-opt-in because tenant enablement and billing must first be configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "If an administrator or billing policy prevents installation, the plugin might show **Request access** instead of **Install**.",
+      "quote": "An administrator enabled Copilot Cowork in the Microsoft 365 admin center. ... Usage-based billing and Copilot Credits are configured for the users who use the plugin.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Why it matters",
+      "n": 38,
+      "where": "summary; Why it matters: prerequisites",
+      "type": "applicability",
+      "claim": "The ERP plugin requires Copilot Cowork to be enabled by an administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "Before users can install and use the Dynamics 365 ERP apps plugin, ensure that: ... An administrator enabled Copilot Cowork in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "summary; Why it matters; Cost and licensing",
+      "type": "applicability",
+      "claim": "Usage-based billing and Copilot Credits must be configured for plugin users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "Usage-based billing and Copilot Credits are configured for the users who use the plugin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters; controls[2].governs; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "The ERP apps plugin requires the Microsoft 365 admin center Dataverse integration setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "The Dynamics 365 ERP apps plugin requires that the Dataverse integration setting is enabled in the Microsoft 365 Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters: acquisition",
+      "type": "behaviour",
+      "claim": "Eligible users can acquire the plugin themselves, subject to administrator availability policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "If an administrator or billing policy prevents installation, the plugin might show Request access instead of Install.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters: Business apps",
       "type": "behaviour",
       "claim": "Enabling the Business apps plugin disables the Dynamics 365 ERP apps plugin.",
       "status": "supported",
@@ -696,21 +487,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 43,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "ERP capabilities can be combined with email, documents and spreadsheets in a Cowork conversation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/use-copilot-cowork-erp",
-      "quote": "Copilot Cowork combines these ERP capabilities with its built-in **Work IQ** features (email, calendar, documents, spreadsheets) to orchestrate workflows that span multiple systems.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The MCP server does not store customer data.",
+      "claim": "The ERP MCP server does not store customer data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/mcp/mcp-security",
       "quote": "It returns results to the calling client for the duration of the request, but doesn't store customer data.",
@@ -718,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 44,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Data movement or retention outside the ERP environment depends on the agent client's storage, retention and external access.",
+      "claim": "Data movement or retention outside the ERP environment depends on the agent client's policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/mcp/mcp-security",
       "quote": "Any data movement or retention outside the customer's finance and operations environment would be dependent on the data storage and retention policies of the agent client",
@@ -729,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 45,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
       "claim": "The Cowork admin page points to Microsoft Purview for securing and governing Cowork.",
@@ -740,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 46,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Cowork can use Anthropic models as a subprocessor for some capabilities.",
+      "claim": "Cowork uses Anthropic models as a subprocessor for some capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
       "quote": "Copilot Cowork uses Anthropic models as a subprocessor for some capabilities.",
@@ -751,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 47,
       "where": "Risk assessment: Data exposure",
       "type": "default",
-      "claim": "The Anthropic capability is off by default in the EU.",
+      "claim": "The Anthropic capability is off by default in the EU, EFTA and UK.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
       "quote": "This capability is off by default in the European Union (EU), European Free Trade Association (EFTA), and United Kingdom (UK)",
@@ -762,76 +542,43 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 48,
       "where": "Risk assessment: Data exposure",
-      "type": "default",
-      "claim": "The Anthropic capability is off by default in EFTA.",
+      "type": "applicability",
+      "claim": "Administrators in those regions must enable the Anthropic capability for their users to use it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "This capability is off by default in the European Union (EU), European Free Trade Association (EFTA), and United Kingdom (UK)",
+      "quote": "So administrators in those regions must enable it for their users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Risk assessment: Data exposure",
-      "type": "default",
-      "claim": "The Anthropic capability is off by default in the UK.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "This capability is off by default in the European Union (EU), European Free Trade Association (EFTA), and United Kingdom (UK), so administrators in those regions must enable it for their users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
+      "n": 49,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The MCP server excludes the listed security administration forms.",
+      "claim": "Some system administration forms, including security, user setup and Feature Management, are excluded from MCP access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
-      "quote": "The following forms are excluded: ... Security configuration ... User role assignment ... Separation of duties config ... Temporary roles ... Privileged access control",
+      "quote": "The MCP server doesn't provide access to some forms related to system admin tasks, like feature management, user management, and managing security.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The MCP server excludes the listed user setup forms.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
-      "quote": "User setup | Users | SysUserInfoPage ... User setup | User groups | SysUserGroupInfo",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Feature Management is excluded from MCP form access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
-      "quote": "Features | Feature Management | FeatureManagementWorkspace",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
+      "n": 50,
       "where": "Risk assessment: Security & identity; Open questions",
-      "type": "behaviour",
-      "claim": "The enable page instructs administrators to add Cowork's client ID to Allowed MCP Clients.",
+      "type": "applicability",
+      "claim": "The enable page instructs administrators to add the Cowork client ID to Allowed MCP Clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "Open the **Allowed MCP Clients** page. ... Add the Cowork Client App ID: `6ab48b67-cd74-4ad4-81af-5932984589be`.",
+      "quote": "Open the Allowed MCP Clients page. ... Add the Cowork Client App ID: 6ab48b67-cd74-4ad4-81af-5932984589be.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
+      "n": 51,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "default",
-      "claim": "The security page instead lists Microsoft Cowork among the clients allowed by default.",
+      "claim": "The MCP security page lists Microsoft Cowork among the clients allowed by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/mcp/mcp-security",
       "quote": "By default, only the following platforms can access the MCP server: ... Microsoft Cowork | 6ab48b67-cd74-4ad4-81af-5932984589be",
@@ -839,21 +586,21 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 52,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "ERP business logic, validations and workflows still apply to MCP operations.",
+      "claim": "ERP business logic, validations and workflows remain enforced through the MCP server.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/mcp/mcp-security",
-      "quote": "Business logic, validations, and workflows aren't bypassed.",
+      "quote": "Validations, workflows, and server-side business rules run as they do when the user works in the finance and operations client or when another integration channel calls the same APIs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
+      "n": 53,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "A transaction rejected by the application client is also rejected through MCP.",
+      "claim": "A transaction rejected in the application client is also rejected through the MCP server.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/mcp/mcp-security",
       "quote": "A transaction that would be rejected in the application client is also rejected when attempted through the MCP server.",
@@ -861,32 +608,32 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance; rationale: risk",
+      "n": 54,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout; rationale: risk",
       "type": "behaviour",
-      "claim": "Cowork requests approval before acting on the user's behalf.",
+      "claim": "Cowork asks for approval before taking ERP actions on the user's behalf.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/use-copilot-cowork-erp",
-      "quote": "Copilot Cowork asks for approval before it takes actions on your behalf.",
+      "quote": "Copilot Cowork asks for approval before it takes actions on your behalf. ERP changes, such as updating bid records or creating purchase orders, are performed through the Finance & Operations connector.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance",
+      "n": 55,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Always allow skips subsequent approval prompts for similar actions in the current conversation.",
+      "claim": "Always allow skips subsequent approval prompts for similar actions only in the current conversation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/use-copilot-cowork-erp",
-      "quote": "In a conversation, you can select **Always allow** to skip subsequent approval prompts for similar actions in that conversation.",
+      "quote": "In a conversation, you can select Always allow to skip subsequent approval prompts for similar actions in that conversation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
-      "where": "Risk assessment: Change & support; Scope; Governance guidance",
+      "n": 56,
+      "where": "Risk assessment: Change & support; Scope; Governance guidance: Before rollout",
       "type": "availability",
-      "claim": "A supported environment can be Tier 2 or above.",
+      "claim": "The environment must be Tier 2 or above, or a Unified Developer Environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
       "quote": "The environment must be Tier 2 or above, or a Unified Developer Environment.",
@@ -894,18 +641,7 @@
       "fix": null
     },
     {
-      "n": 80,
-      "where": "Risk assessment: Change & support; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "A Unified Developer Environment is supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "The environment must be Tier 2 or above, or a Unified Developer Environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
+      "n": 57,
       "where": "Risk assessment: Change & support",
       "type": "availability",
       "claim": "Cloud Hosted Environments are not supported.",
@@ -916,7 +652,7 @@
       "fix": null
     },
     {
-      "n": 82,
+      "n": 58,
       "where": "Risk assessment: Change & support",
       "type": "availability",
       "claim": "On-premises environments are not supported.",
@@ -927,43 +663,43 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 59,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Learn's troubleshooting table covers a disabled-plugin message.",
+      "claim": "The enable page troubleshoots the message Your admin has disabled this plugin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "Plugin shows *\"Your admin has disabled this plugin.\"* | The Copilot Dataverse setting is disabled, or an administrator policy blocks the plugin.",
+      "quote": "Plugin shows \"Your admin has disabled this plugin.\" | The Copilot Dataverse setting is disabled, or an administrator policy blocks the plugin.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 84,
+      "n": 60,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Learn's troubleshooting table covers no compatible Dynamics environment.",
+      "claim": "The enable page troubleshoots the message No compatible Dynamics environment found.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "Plugin shows *\"No compatible Dynamics environment found in your tenant.\"*",
+      "quote": "Plugin shows \"No compatible Dynamics environment found in your tenant.\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
+      "n": 61,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Learn's troubleshooting table covers an Unable to connect message.",
+      "claim": "The enable page troubleshoots the message Unable to connect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "Plugin shows *\"Unable to connect\"* after an environment is selected",
+      "quote": "Plugin shows \"Unable to connect\" after an environment is selected",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
+      "n": 62,
       "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The MCP server is unavailable during environment downtime.",
+      "type": "availability",
+      "claim": "The MCP server is unavailable during environment downtime such as servicing windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
       "quote": "The MCP server is unavailable during environment downtime, such as servicing windows.",
@@ -971,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 87,
+      "n": 63,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "MCP requests made during servicing downtime fail.",
+      "claim": "MCP requests made during those servicing windows fail.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
       "quote": "Any MCP requests that agents make during these servicing windows fail.",
@@ -982,10 +718,10 @@
       "fix": null
     },
     {
-      "n": 88,
-      "where": "licensing.notes; summary; Cost and licensing; Scope; rationale: cost",
+      "n": 64,
+      "where": "summary; licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost and impact",
       "type": "licensing",
-      "claim": "Each plugin user requires an active Microsoft 365 Copilot licence.",
+      "claim": "Each plugin user needs an active Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
       "quote": "Each user has an active Microsoft 365 Copilot license.",
@@ -993,10 +729,10 @@
       "fix": null
     },
     {
-      "n": 89,
-      "where": "licensing.notes; summary; Cost and licensing; Scope; rationale: cost",
+      "n": 65,
+      "where": "summary; licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost and impact",
       "type": "licensing",
-      "claim": "Each plugin user requires a qualifying Dynamics 365 finance and operations licence.",
+      "claim": "Each plugin user needs a qualifying Dynamics 365 finance and operations apps licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
       "quote": "Each user who installs or uses the Dynamics 365 ERP apps plugin must have a qualifying Dynamics 365 license for finance and operations apps.",
@@ -1004,7 +740,7 @@
       "fix": null
     },
     {
-      "n": 90,
+      "n": 66,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Dynamics 365 Finance is a qualifying licence.",
@@ -1015,7 +751,7 @@
       "fix": null
     },
     {
-      "n": 91,
+      "n": 67,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Dynamics 365 Supply Chain Management is a qualifying licence.",
@@ -1026,7 +762,7 @@
       "fix": null
     },
     {
-      "n": 92,
+      "n": 68,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Environment, sandbox, storage and capacity add-ons do not qualify.",
@@ -1037,21 +773,21 @@
       "fix": null
     },
     {
-      "n": 93,
+      "n": 69,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Licences for Dynamics 365 products outside finance and operations apps do not qualify.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "Licenses for Dynamics 365 products that aren't finance and operations apps",
+      "quote": "The following licenses and add-ons don't qualify: ... Licenses for Dynamics 365 products that aren't finance and operations apps",
       "severity": null,
       "fix": null
     },
     {
-      "n": 94,
+      "n": 70,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Administrator deployment does not bypass licensing or usage-based billing requirements.",
+      "claim": "Administrator deployment does not bypass licensing, billing or ERP security requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
       "quote": "Administrator deployment doesn't bypass Microsoft 365 Copilot licensing, finance and operations apps licensing, usage-based billing, or finance and operations apps security requirements.",
@@ -1059,32 +795,21 @@
       "fix": null
     },
     {
-      "n": 95,
-      "where": "summary; licensing.notes; Cost and licensing; front matter: cost; rationale: cost",
+      "n": 71,
+      "where": "summary; licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Cowork uses consumption billing in Copilot Credits.",
+      "claim": "Cowork usage is metered in Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-admin-governance",
-      "quote": "Cowork uses a usage-based billing model. Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
+      "quote": "Cowork uses a usage-based billing model. ... Learn more about usage-based billing in the following articles: ... Copilot Credits Guide ... Estimate costs in the Copilot Credit Estimator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 96,
-      "where": "Cost and licensing",
+      "n": 72,
+      "where": "Cost and licensing: consumption",
       "type": "cost",
-      "claim": "Model responses count towards Cowork consumption.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-admin-governance",
-      "quote": "Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 97,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Tool calls count towards Cowork consumption.",
+      "claim": "Model responses, tool calls, skill calls and other Cowork activities count towards consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-admin-governance",
       "quote": "Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
@@ -1092,21 +817,10 @@
       "fix": null
     },
     {
-      "n": 98,
-      "where": "Cost and licensing",
+      "n": 73,
+      "where": "licensing.notes; Cost and licensing: ERP MCP",
       "type": "cost",
-      "claim": "Skill calls and other activities count towards Cowork consumption.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-admin-governance",
-      "quote": "Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 99,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "cost",
-      "claim": "The ERP use page applies MCP consumption rules and qualifying premium exemptions to Cowork ERP calls.",
+      "claim": "The Cowork ERP use page applies current MCP licensing rules, including premium exemptions, to ERP server calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/use-copilot-cowork-erp",
       "quote": "Calls to the Dynamics 365 ERP MCP server can consume Copilot Credits according to the current MCP licensing rules, with applicable exemptions for qualifying premium licenses.",
@@ -1114,10 +828,10 @@
       "fix": null
     },
     {
-      "n": 100,
-      "where": "Cost and licensing",
+      "n": 74,
+      "where": "Cost and licensing: ERP MCP rate",
       "type": "cost",
-      "claim": "ERP MCP execution on clients other than Copilot Studio costs 0.1 Copilot Credits per tool call.",
+      "claim": "ERP MCP tool execution on agent clients other than Copilot Studio costs 0.1 Copilot Credits per tool call.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
       "quote": "For agents built on other agent clients, usage of the Dynamics 365 ERP MCP server incurs a cost of one copilot credit per 10 tool calls to the server (or 0.1 credits per tool call).",
@@ -1125,41 +839,41 @@
       "fix": null
     },
     {
-      "n": 101,
-      "where": "Cost and licensing",
+      "n": 75,
+      "where": "Cost and licensing: premium exemptions",
       "type": "licensing",
-      "claim": "Dynamics 365 Finance Premium users are exempt from ERP MCP execution billing outside Copilot Studio.",
+      "claim": "Dynamics 365 Finance Premium users are exempt from ERP MCP tool execution billing on clients other than Copilot Studio.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
-      "quote": "The following premium licenses are exempt from the tool execution billing *for agents built on clients other than Copilot Studio*. ... Dynamics 365 Finance Premium",
+      "quote": "The following premium licenses are exempt from the tool execution billing for agents built on clients other than Copilot Studio. ... Dynamics 365 Finance Premium",
       "severity": null,
       "fix": null
     },
     {
-      "n": 102,
-      "where": "Cost and licensing",
+      "n": 76,
+      "where": "Cost and licensing: premium exemptions",
       "type": "licensing",
-      "claim": "Dynamics 365 Supply Chain Management Premium users are exempt from ERP MCP execution billing outside Copilot Studio.",
+      "claim": "Dynamics 365 Supply Chain Management Premium users receive the same non-Copilot-Studio tool execution exemption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
-      "quote": "The following premium licenses are exempt from the tool execution billing *for agents built on clients other than Copilot Studio*. ... Dynamics 365 Supply Chain Management Premium",
+      "quote": "The following premium licenses are exempt from the tool execution billing for agents built on clients other than Copilot Studio. ... Dynamics 365 Supply Chain Management Premium",
       "severity": null,
       "fix": null
     },
     {
-      "n": 103,
-      "where": "Cost and licensing",
+      "n": 77,
+      "where": "Cost and licensing: orchestration",
       "type": "cost",
-      "claim": "Cowork orchestration consumption is separate from ERP MCP execution billing.",
+      "claim": "Agent orchestration consumption is separate from ERP MCP tool execution charges on non-Copilot-Studio clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
-      "quote": "This cost is an incremental charge by Microsoft for the execution of the MCP server. The cost for the LLM orchestration is a separate charge by the agent client",
+      "quote": "The cost for the LLM orchestration is a separate charge by the agent client for token consumption, based on the rates of that client.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 104,
-      "where": "Cost and licensing",
+      "n": 78,
+      "where": "Cost and licensing: shared pool",
       "type": "cost",
       "claim": "Cowork, Copilot Studio agents and Work IQ API can consume credits from a shared tenant pool.",
       "status": "supported",
@@ -1169,51 +883,106 @@
       "fix": null
     },
     {
-      "n": 105,
-      "where": "Cost and licensing; Governance guidance",
-      "type": "applicability",
-      "claim": "Spending policies provide spending limits for Cowork.",
+      "n": 79,
+      "where": "Cost and licensing: limits; Governance guidance: After rollout",
+      "type": "cost",
+      "claim": "Spending policies contain the credit spending limits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits",
-      "quote": "Use spending policies in the Cost Management dashboard to control access and Copilot Credit spending for AI experiences enabled by usage-based billing.",
+      "quote": "Use spending policies in the Cost Management dashboard to control access and Copilot Credit spending ... The spending policy details fly-out opens ... Spending limits",
       "severity": null,
       "fix": null
     },
     {
-      "n": 106,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Credit limit enforcement is asynchronous rather than a real-time Cowork access gate.",
+      "n": 80,
+      "where": "Cost and licensing: limits",
+      "type": "cost",
+      "claim": "Cowork credit limits are a spending safeguard rather than a real-time access gate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-access",
-      "quote": "Credit limits are a spending safeguard, not a real-time access gate. Credit consumption and limit enforcement are evaluated asynchronously",
+      "quote": "Credit limits are a spending safeguard, not a real-time access gate.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 107,
-      "where": "Scope: Environments; Governance guidance",
-      "type": "availability",
-      "claim": "Supported version baselines are 10.0.47, 10.0.46 PQU-2 or 10.0.45 PQU-7 or later.",
+      "n": 81,
+      "where": "Cost and licensing: limits",
+      "type": "behaviour",
+      "claim": "Credit consumption and limit enforcement are evaluated asynchronously.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/use-copilot-cowork-erp",
-      "quote": "The Dynamics 365 ERP apps plugin requires the dynamic Dynamics 365 ERP MCP server and finance and operations apps version 10.0.47, 10.0.46 PQU-2, or 10.0.45 PQU-7 or later.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-access",
+      "quote": "Credit consumption and limit enforcement are evaluated asynchronously, so a user might be able to start one or more tasks after their limit is reached before enforcement takes effect.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 108,
+      "n": 82,
+      "where": "Scope: Who gets it; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "A user receives Cowork access by being in a spending policy's scope with Cowork selected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-access",
+      "quote": "A user has access to Cowork when a policy's scope includes them (directly through All users, or through a security group) and that policy selects Cowork under Select agents and services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Scope: Who gets it; controls[1].note",
+      "type": "role",
+      "claim": "Plugin management requires a tenant administrator or the Copilot administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins",
+      "quote": "Microsoft 365 admin center access: You must be a tenant administrator, or have the Copilot administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Scope: Who gets it; controls[2].note",
+      "type": "role",
+      "claim": "Access to Microsoft 365 admin center Copilot Dataverse settings requires AI administrator or Global administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intelligence",
+      "quote": "Microsoft 365 admin role (AI administrator or Global administrator) to access Microsoft 365 admin center Copilot settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Scope: Environments; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "The minimum versions are 10.0.47, 10.0.46 PQU-2 or 10.0.45 PQU-7.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "The product version must be at least 10.0.47, 10.0.46 PQU-2, or 10.0.45 PQU-7.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
       "where": "Scope: Environments",
-      "type": "default",
+      "type": "applicability",
       "claim": "The Dynamics 365 ERP Model Context Protocol server feature must be enabled in Feature Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "The **Dynamics 365 ERP Model Context Protocol server** feature must be enabled in Feature Management. The feature is enabled by default in supported environments.",
+      "quote": "The Dynamics 365 ERP Model Context Protocol server feature must be enabled in Feature Management.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 109,
+      "n": 87,
+      "where": "Scope: Environments",
+      "type": "default",
+      "claim": "The ERP MCP feature is enabled by default in supported environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "The feature is enabled by default in supported environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
       "where": "Scope: Clouds and platforms",
       "type": "availability",
       "claim": "Anthropic models are not available in government or sovereign clouds.",
@@ -1224,10 +993,10 @@
       "fix": null
     },
     {
-      "n": 110,
+      "n": 89,
       "where": "Scope: Clouds and platforms",
       "type": "availability",
-      "claim": "The plugin is available in regions where Copilot Cowork is deployed.",
+      "claim": "The ERP apps plugin is available in regions where Copilot Cowork is deployed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/use-copilot-cowork-erp",
       "quote": "The plugin is currently available in regions where Copilot Cowork is deployed.",
@@ -1235,21 +1004,21 @@
       "fix": null
     },
     {
-      "n": 111,
+      "n": 90,
       "where": "Scope: Rollout",
       "type": "absence",
-      "claim": "The cited ERP plugin pages specify no rollout wave or release channel.",
+      "claim": "The cited ERP plugin pages give no rollout wave or release channel.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"enable-copilot-cowork-erp\" \"preview\" \"rollout\". Read the complete enable and use pages, including prerequisites and limitations; neither specifies a rollout wave or release channel.",
+      "quote": "Searched: \"Dynamics 365 ERP apps plugin\" \"rollout\" \"release channel\"; read enable-copilot-cowork-erp and use-copilot-cowork-erp in full. These pages specify versions and regions, not a rollout wave or channel.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 112,
+      "n": 91,
       "where": "Governance guidance: Before rollout",
       "type": "default",
-      "claim": "The Dataverse tenant setting might be disabled by default in EU countries with Works Council requirements.",
+      "claim": "Dataverse might be disabled by default in EU countries with Works Council requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
       "quote": "This condition is common in EU countries or regions with Works Council requirements (such as Germany, France, and Sweden), where Dataverse might be disabled by default.",
@@ -1257,140 +1026,239 @@
       "fix": null
     },
     {
-      "n": 113,
+      "n": 92,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Administrators cannot sign in to plugin connectors on behalf of users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins",
-      "quote": "**You can't sign in on behalf of your users.** Each user must complete the sign-in or consent flow themselves the first time they use that connector.",
+      "quote": "You can't sign in on behalf of your users. Each user must complete the sign-in or consent flow themselves the first time they use that connector.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 114,
-      "where": "Governance controls",
+      "n": 93,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Cowork service selection is reached through Microsoft 365 admin center > Copilot > Cost Management > Configuration > policy > Agents and services > Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits",
+      "quote": "Go to Copilot > Cost Management. ... Select the Configuration tab. ... Select the spending policy you want to edit. ... Agents and services ... Select the agents and services that users and groups in this policy can access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings adds a governed service to an existing spending policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
+      "quote": "APIs under the /beta version are subject to change. ... Create spendingPolicyServiceSetting | POST /copilot/costManagement/spendingPolicies/{id}/serviceSettings | Add a service to a policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "controls[0].note",
+      "type": "availability",
+      "claim": "The service-settings API is a beta API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "controls[0].note",
+      "type": "behaviour",
+      "claim": "The call adds a service to an existing policy, rather than creating the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
+      "quote": "Create a new spendingPolicyServiceSetting object to add a service to an existing spending policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 97,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The service-settings call requires If-Match with the parent spending policy's ETag.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
+      "quote": "If-Match | The ETag of the parent spending policy. Required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The request body identifies Cowork with serviceId set to cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
+      "quote": "serviceId | String | The key identifying a governed service category, such as cowork or workIQ. ... Required on create.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 99,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The request body enables service governance by setting state to enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
+      "quote": "state | serviceSettingState | Whether the service is governed (enabled) or excluded (disabled). Required on create.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 100,
+      "where": "controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "Worldwide Cowork access is granted only through a spending policy, not the legacy Agents > All agents > Cowork entry.",
+      "claim": "A low credit limit is not a Cowork access block; policy scope is the access control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-access",
+      "quote": "To remove access for a user, remove them from every spending policy that includes Cowork. A low credit limit doesn't block access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 101,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "An administrator blocks the plugin through Microsoft 365 admin center > Agents > Tools > plugin > Users > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins",
+      "quote": "In the Microsoft 365 admin center, select Agents > Tools. ... Find the plugin you want to manage and go to the Users tab. ... Select Block: No users in your tenant can access the plugin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 102,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 103,
+      "where": "controls[1].note",
+      "type": "licensing",
+      "claim": "The Package Management API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 104,
+      "where": "controls[1].note; controls[1].governs",
+      "type": "admin-path",
+      "claim": "The plugin Users tab offers Available to all users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins",
+      "quote": "Available to all users: All licensed Copilot users in your tenant can find and acquire the plugin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 105,
+      "where": "controls[1].note; controls[1].governs",
+      "type": "admin-path",
+      "claim": "The plugin Users tab offers Available to specific users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins",
+      "quote": "Available to specific users or groups: Only the users or security groups you specify can view the plugin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 106,
+      "where": "controls[2].ui; Governance controls: label comparison; Open questions",
+      "type": "admin-path",
+      "claim": "The enable page gives Copilot > Settings > Dataverse data available in Microsoft Copilot as the tenant control path.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "Enable Business Applications data in Work IQ available to Copilot. ... Ask your Microsoft 365 tenant administrator to enable Dataverse data available in Microsoft Copilot under Copilot > Settings",
+      "severity": "minor",
+      "fix": "Use 'Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot' in controls[2].ui and the rendered table, as documented at https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings. Replace the label-comparison sentence with 'The enable page uses Business Applications data in Work IQ available to Copilot in its setup steps, but retains Dataverse data available in Microsoft Copilot in its troubleshooting table.'"
+    },
+    {
+      "n": 107,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft has not documented automation for the tenant setting that makes Dataverse data available to Microsoft Copilot.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Graph Dataverse Copilot settings; \"Copilot Dataverse\" \"PowerShell\"; \"Business Applications data in Work IQ available to Copilot\" API. Read ERP enable, Dataverse intelligence, Work IQ default settings and search excerpts; found UI instructions, not this tenant setting's API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 108,
+      "where": "controls[2].note; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Changes to the tenant Dataverse setting can take up to one hour to propagate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "After you enable the Dataverse setting, it can take up to one hour for the change to propagate due to caching.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 109,
+      "where": "controls[2].note; Governance controls",
+      "type": "admin-path",
+      "claim": "The Work IQ default-settings page gives Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
+      "quote": "In the left navigation pane, select Copilot > Settings. ... In Copilot settings, select View all > Business Applications data in Work IQ available to Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 110,
+      "where": "Governance controls: access grant",
+      "type": "applicability",
+      "claim": "Cowork access is granted only through a spending policy selecting Cowork.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-admin-governance",
-      "quote": "any configuration on it has no effect on who can use Cowork. Access is granted only through a spending policy that selects Cowork.",
+      "quote": "Access is granted only through a spending policy that selects Cowork.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 115,
-      "where": "Governance controls",
+      "n": 111,
+      "where": "Governance controls: old agent entry",
+      "type": "applicability",
+      "claim": "The Cowork entry under Agents > All agents no longer controls who can use Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-admin-governance",
+      "quote": "The Cowork agent entry is still visible under Agents > All Agents, but any configuration on it has no effect on who can use Cowork.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 112,
+      "where": "Governance controls: blocking",
       "type": "behaviour",
       "claim": "Blocking a plugin takes effect for new conversations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins",
-      "quote": "Blocking takes effect for new conversations. Conversations already in progress that use the plugin continue until they end.",
+      "quote": "Blocking takes effect for new conversations.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 116,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "Deployment to everyone is under Microsoft 365 admin center > Agents > Tools > plugin > Installed for > All users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins",
-      "quote": "Select **Agents** along with either **All agents** or **Tools**. ... Select the plugin to open its details. ... Select **Installed for**, and select **All users** or **Specific users/groups**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 117,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "Targeted deployment is under Microsoft 365 admin center > Agents > Tools > plugin > Installed for > Specific users/groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins",
-      "quote": "Select **Agents** along with either **All agents** or **Tools**. ... Select the plugin to open its details. ... Select **Installed for**, and select **All users** or **Specific users/groups**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 118,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Dataverse intelligence page allows All users or specific Entra security groups for the tenant setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intelligence",
-      "quote": "Select **All users**, or ... Select **Specific groups** and enter the list of Entra security groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 119,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Dataverse tenant setting controls whether the ERP plugin is offered and eligible.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "The Dataverse setting controls whether the plugin is offered and eligible in Copilot Cowork.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 120,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Dataverse tenant setting does not control how the plugin accesses ERP data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "It doesn't control how the plugin accesses ERP data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 121,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "The ERP client path is System administration > Setup > Allowed MCP clients.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/mcp/mcp-foundry",
-      "quote": "Go to **System administration** > **Setup** > **Allowed MCP clients** to open the **Allowed MCP clients** page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 122,
-      "where": "Governance controls; Why it matters",
-      "type": "applicability",
-      "claim": "Allowed MCP clients determines which agent clients can connect to an ERP environment's MCP server.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/mcp/mcp-security",
-      "quote": "Administrators can also control which agent clients are allowed to connect to the MCP server.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 123,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Changes to allowed MCP clients can take up to one minute to apply.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "Changes to the allowed MCP clients can take up to one minute to take effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 124,
-      "where": "Scope: Environments",
-      "type": "default",
-      "claim": "The Dynamics 365 ERP Model Context Protocol server feature is enabled by default in supported environments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "The feature is enabled by default in supported environments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 125,
-      "where": "Governance controls",
+      "n": 113,
+      "where": "Governance controls: blocking",
       "type": "behaviour",
       "claim": "Conversations already using a blocked plugin continue until they end.",
       "status": "supported",
@@ -1400,24 +1268,123 @@
       "fix": null
     },
     {
-      "n": 126,
-      "where": "Risk assessment: Data exposure",
+      "n": 114,
+      "where": "Governance controls: deployment",
+      "type": "admin-path",
+      "claim": "Deployment uses Agents > Tools > plugin > Installed for, with All users or Specific users/groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins",
+      "quote": "Select Agents along with either All agents or Tools. ... Select the plugin to open its details. ... Select Installed for, and select All users or Specific users/groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 115,
+      "where": "Governance controls: Dataverse audience",
+      "type": "admin-path",
+      "claim": "The tenant Dataverse integration setting offers All users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intelligence",
+      "quote": "Locate and select Business Applications data in Work IQ available to Copilot. ... Select All users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 116,
+      "where": "Governance controls: Dataverse audience",
+      "type": "admin-path",
+      "claim": "The tenant Dataverse integration setting can be scoped to specific Entra security groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intelligence",
+      "quote": "Select Specific groups and enter the list of Entra security groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 117,
+      "where": "Governance controls: Dataverse applicability",
       "type": "applicability",
-      "claim": "Administrators in the EU, EFTA and UK must enable the Anthropic capability for users who need it.",
+      "claim": "The Dataverse setting controls whether the ERP plugin is offered and eligible.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-      "quote": "This capability is off by default in the European Union (EU), European Free Trade Association (EFTA), and United Kingdom (UK), so administrators in those regions must enable it for their users.",
+      "quote": "The Dataverse setting controls whether the plugin is offered and eligible in Copilot Cowork.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 118,
+      "where": "Governance controls: Dataverse applicability",
+      "type": "applicability",
+      "claim": "The Dataverse setting does not control how the ERP plugin accesses ERP data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "It doesn't control how the plugin accesses ERP data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 119,
+      "where": "Governance controls: Allowed MCP clients",
+      "type": "admin-path",
+      "claim": "The ERP client path is System administration > Setup > Allowed MCP clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/mcp/mcp-foundry",
+      "quote": "Go to System administration > Setup > Allowed MCP clients to open the Allowed MCP clients page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 120,
+      "where": "Why it matters; Governance controls: Allowed MCP clients",
+      "type": "applicability",
+      "claim": "Allowed MCP clients governs which agent clients can connect to the ERP MCP server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/mcp/mcp-security",
+      "quote": "Administrators can also control which agent clients are allowed to connect to the MCP server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 121,
+      "where": "Governance controls: Allowed MCP clients",
+      "type": "behaviour",
+      "claim": "Changes to allowed MCP clients can take up to one minute to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
+      "quote": "Changes to the allowed MCP clients can take up to one minute to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 122,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed: user licences plus metered consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/use-copilot-cowork-erp",
+      "quote": "Each user needs an active Microsoft 365 Copilot license and a qualifying Dynamics 365 license for finance and operations apps. Configure usage-based billing and Copilot Credits. Calls to the Dynamics 365 ERP MCP server can consume Copilot Credits",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 123,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The variable cost rating matches Cowork's metered Copilot Credit consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-admin-governance",
+      "quote": "Cowork uses a usage-based billing model. Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-26T18:17:11.424Z",
+    "at": "2027-01-02T10:36:58.669Z",
     "summary": {
       "links": 17,
-      "unreachable": 0,
+      "unreachable": 15,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 2,
       "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
@@ -1430,78 +1397,78 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/use-copilot-cowork-erp",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/mcp/mcp-security",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/mcp/mcp-foundry",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-admin-governance",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-access",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/plugins/cost-considerations",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-intelligence",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
@@ -1515,7 +1482,7 @@
         "side": "ui",
         "governs": "Which users can use Copilot Cowork, and so the ERP apps plugin",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Cost Management",
@@ -1523,14 +1490,20 @@
           "Agents and services",
           "Cowork"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Cost Management",
+          "Configuration",
+          "Agents and services",
+          "Cowork"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which users can use Copilot Cowork, and so the ERP apps plugin",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/copilot/costManagement",
         "found": false
       },
@@ -1539,7 +1512,7 @@
         "side": "ui",
         "governs": "Whether the plugin is available to all users, to specific users or groups, or blocked",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Agents",
           "Tools",
@@ -1547,7 +1520,13 @@
           "Users",
           "Block"
         ],
-        "missing": []
+        "missing": [
+          "Agents",
+          "Tools",
+          "plugin",
+          "Users",
+          "Block"
+        ]
       },
       {
         "index": 1,
@@ -1563,13 +1542,17 @@
         "side": "ui",
         "governs": "Whether Dataverse data is available to Microsoft Copilot, which the plugin requires",
         "docs": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Settings",
           "Dataverse data available in Microsoft Copilot"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Settings",
+          "Dataverse data available in Microsoft Copilot"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -1626,6 +1609,12 @@
     {
       "date": "2026-12-19",
       "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-26",
+      "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"
     }

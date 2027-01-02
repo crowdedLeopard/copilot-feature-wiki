@@ -3,7 +3,7 @@
   "roadmapId": 557176,
   "title": "Microsoft 365 admin center: high-usage Copilot users list in Billing & usage",
   "status": "verified",
-  "date": "2026-12-26",
+  "date": "2027-01-02",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its planned high-usage list and licence actions match the roadmap, and its existing administrative paths, commands and billing statements match Microsoft Learn. Searches on 26 December 2026 did not establish documentation for the new page's own controls, default or entitlement; the briefing appropriately keeps those separate from the documented Credits report.",
+  "summary": "The briefing passes: its planned high-usage list and licence actions match the roadmap, and the existing administration paths, commands and billing statements match Microsoft Learn. Searches on 2 January 2027 found no documentation establishing the new page's own default, entitlement or tenant switch; the briefing appropriately distinguishes those gaps from the documented Credits report.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: impact",
+      "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The roadmap plans a High-usage users view in the Microsoft 365 admin center's Copilot Billing & usage area.",
+      "claim": "The planned High-usage users view belongs to the Microsoft 365 admin center's Copilot Billing & usage area.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft 365 admin center: Copilot - Billing & usage: High-usage users",
@@ -37,31 +37,31 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "where": "summary; What's changing; Risk assessment; Cost and licensing",
       "type": "record",
-      "claim": "The planned list identifies users with Copilot pay-as-you-go usage greater than 2000 credits.",
+      "claim": "The planned page lists users with high Copilot pay-as-you-go usage.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "See a list of users with high Copilot pay-as-you-go usage (i.e., greater than 2000 credits).",
+      "quote": "See a list of users with high Copilot pay-as-you-go usage",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Cost and licensing; rationale: cost",
+      "where": "summary; What's changing; Risk assessment; Open questions",
       "type": "record",
-      "claim": "Copilot licences can be bought for high-usage users directly on the planned page.",
+      "claim": "The roadmap defines high usage as greater than 2000 credits.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "You can buy and assign Copilot licenses to the high-usage users directly on this page.",
+      "quote": "high Copilot pay-as-you-go usage (i.e., greater than 2000 credits)",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Risk assessment: Security & identity",
+      "where": "summary; What's changing; Cost and licensing; rationale: cost",
       "type": "record",
-      "claim": "Copilot licences can be assigned to high-usage users directly on the planned page.",
+      "claim": "The roadmap plans a Copilot licence purchase action directly on the page.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You can buy and assign Copilot licenses to the high-usage users directly on this page.",
@@ -70,405 +70,20 @@
     },
     {
       "n": 5,
-      "where": "summary; Scope; rationale: impact",
+      "where": "summary; What's changing; Risk assessment; Cost and licensing",
       "type": "record",
-      "claim": "The planned capability is an administrative page for administrators managing Copilot billing, rather than an end-user Copilot experience.",
+      "claim": "The roadmap plans direct assignment of Copilot licences to the high-usage users on the page.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft 365 admin center: Copilot - Billing & usage: High-usage users",
+      "quote": "You can buy and assign Copilot licenses to the high-usage users directly on this page.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "summary; What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the High-usage users page itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"high-usage users\"; Copilot Billing usage 2000 credits buy assign licenses. Opened Credits report, pay-as-you-go overview and setup, and Monitor Copilot Credit spending; none describes this roadmap page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The navigation path to the planned High-usage users page is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"High-usage users\" \"Billing\" 557176 navigation default roles; \"high-usage users\". Opened pay-as-you-go setup and Monitor Copilot Credit spending; neither gives a route to this page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The new page's default state is unknown: Microsoft has not stated whether it appears automatically or requires administrative action.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"High-usage users\" \"Billing\" 557176 navigation default roles; \"high-usage users\". Read roadmap, pay-as-you-go overview and setup, and Monitor Copilot Credit spending; no default for this page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: licensing.model and licensing.notes; summary",
-      "type": "licensing",
-      "claim": "The entitlement for the High-usage users page is not published, so its licensing model is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"high-usage users\" licenses purchase price entitlement billing charges; Copilot Billing usage 2000 credits buy assign licenses. Read pay-as-you-go overview, setup and agent licensing; no entitlement for this admin page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a licence or price specific to this administrative page, including a separate charge for the page itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"high-usage users\" licenses purchase price entitlement billing charges; Copilot Billing usage 2000 credits buy assign licenses. Read pay-as-you-go overview, setup and agent licensing; no page-specific licence, price or charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "controls[0].ui; Governance controls: row 1; Cost and licensing",
-      "type": "admin-path",
-      "claim": "The existing licence-assignment route is Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Billing > Licenses page. 2. Select a product. 3. On the product details page, select Assign licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "controls[0].api; Governance controls: row 1; Governance guidance: After rollout",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns an existing licence to a user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[0].note; Risk assessment: Security & identity; Cost and licensing; Before rollout",
-      "type": "role",
-      "claim": "Existing licence assignment in the Microsoft 365 admin center requires at least a License Administrator or User Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "You must be at least a License or User Administrator to assign licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "controls[1].ui; Governance controls: row 2; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Report privacy is configured at Microsoft 365 admin center > Settings > Org settings > Services > Reports > Conceal user, group, and site names in all reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Select Settings. ... Select Org Settings. ... On the Services tab, select Reports. ... uncheck the checkbox next to Conceal user, group, and site names in all reports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[1].api and note; Governance controls: row 2",
-      "type": "command",
-      "claim": "PATCH /v1.0/admin/reportSettings changes tenant report privacy through the displayConcealedNames request-body property.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-1.0",
-      "quote": "PATCH https://graph.microsoft.com/v1.0/admin/reportSettings ... \"displayConcealedNames\": true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[1].note; Why it matters; Governance guidance: Before rollout",
-      "type": "role",
-      "claim": "Global administrators can change the report setting to display concealed information.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Global administrators can update the settings to display concealed information if your organization's privacy practices allow it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "default",
-      "claim": "Usage reports hide usernames, display names, groups and sites by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "By default, all reports hide user information such as usernames, display names, groups, and sites to help companies support local privacy laws.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Risk assessment: Data exposure; Governance controls: notes",
-      "type": "behaviour",
-      "claim": "Showing identifiable user information in usage reports is a logged event in the Microsoft Purview portal audit log.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-      "quote": "Showing identifiable user information is a logged event in the Microsoft Purview portal audit log.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[1].note; Governance controls: notes",
-      "type": "applicability",
-      "claim": "The documented usage-report privacy setting applies to the Microsoft Copilot Credits report.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-      "quote": "By default, user-specific information like usernames, display names, groups, and sites is hidden in usage reports. To learn how to display this information ... see Show user, group, or site details in usage reports.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[1].note; Risk assessment: Data exposure; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Whether the new High-usage users page follows the usage-report concealment setting is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"high-usage users\" enable disable setting Graph API reportSettings privacy; \"high-usage users\". Read usage reports overview, Credits report, Graph adminReportSettings and Monitor Copilot Credit spending; no applicability to this page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[2]; Governance controls: row 3 and notes",
-      "type": "absence",
-      "claim": "No tenant switch or API turning the High-usage users page on or off is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"high-usage users\" enable disable setting Graph API reportSettings privacy; Microsoft Graph high usage users Copilot billing usage page switch. Read pay-as-you-go setup and Copilot Cost Management API overview; no page switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap does not specify the user-identification fields displayed on the planned page.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "See a list of users with high Copilot pay-as-you-go usage (i.e., greater than 2000 credits). You can buy and assign Copilot licenses to the high-usage users directly on this page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap does not specify the consumption values displayed on the planned page.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "See a list of users with high Copilot pay-as-you-go usage (i.e., greater than 2000 credits). You can buy and assign Copilot licenses to the high-usage users directly on this page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "The roles allowed to use the new page's purchase action are not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"High-usage users\" \"Billing\" 557176 navigation default roles; \"Copilot\" \"high-usage users\" licenses purchase price entitlement billing charges. Read pay-as-you-go overview, setup and licence assignment; no roles for this purchase action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Scope; Open questions; rationale: impact",
-      "type": "absence",
-      "claim": "Viewing roles for the High-usage users page itself are not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"High-usage users\" \"Billing\" 557176 navigation default roles; \"high-usage users\". Read pay-as-you-go overview and setup, usage reports overview and Monitor Copilot Credit spending; none specifies viewing roles for this page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Rollout mechanics for the High-usage users page are not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"high-usage users\" 2000 period data thresholds rollout prerequisites; \"high-usage users\". Read roadmap, pay-as-you-go setup and Credits report; no rollout mechanics for the new page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Prerequisites for the High-usage users page itself are not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"high-usage users\" 2000 period data thresholds rollout prerequisites; \"high-usage users\". Read roadmap and pay-as-you-go setup; the latter gives billing setup prerequisites, not prerequisites for this new page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Whether the new page uses the same data as the Credits report is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"high-usage users\" 2000 period data thresholds rollout prerequisites; Copilot Billing usage 2000 credits buy assign licenses. Read Credits report, pay-as-you-go setup and Monitor Copilot Credit spending; no data relationship to this page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Whether the new page uses the Credits report's alert thresholds is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"high-usage users\" 2000 period data thresholds rollout prerequisites; Copilot Billing usage 2000 credits buy assign licenses. Read roadmap and Credits report; neither says that the new page shares the report's alert thresholds.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "The period over which the new page measures the greater-than-2000-credit threshold is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"high-usage users\" 2000 period data thresholds rollout prerequisites; \"high-usage users\". Read roadmap and Credits report; the roadmap gives no period, and the report's 30-day alert window is not attributed to this page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Why it matters; Cost and licensing; Governance guidance: At rollout; Open questions",
-      "type": "absence",
-      "claim": "Whether the new page's purchase action eliminates all of a listed user's pay-as-you-go charges is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"high-usage users\" licenses purchase price entitlement billing charges; Copilot Billing usage 2000 credits buy assign licenses. Read roadmap and agent licensing; exemptions are documented, but not an all-charges result for this action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The exact Copilot licence offered through this new page's purchase action is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"high-usage users\" licenses purchase price entitlement billing charges; Copilot Billing usage 2000 credits buy assign licenses. Read roadmap, licence assignment and agent licensing; roadmap says only Copilot licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing",
-      "type": "admin-path",
-      "claim": "The Credits report is reached through Microsoft 365 admin center > Reports > Usage > Reports > Microsoft Copilot > Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-      "quote": "In the navigation menu, select Reports. ... Select Usage. ... On the Usage page, under Reports, select Microsoft Copilot, and then select Credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Credits report documentation includes preview qualifications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-      "quote": "During preview, the report displays a maximum of 30 days of Copilot Credits history. ... For preview, the alerts remain visible in the report for up to seven days",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The Credits report's Alerts card appears when one or more users consume more than 3,000 credits in the past 30 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-      "quote": "The Alerts card is visible in the report when one or more users consume more than 3,000 credits in the past 30 days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "A similar Credits report alert appears when users consume 2,000 to 3,000 credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-      "quote": "If users consume 2,000 to 3,000 credits, a similar alert appears.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "View Copilot credits details opens the Credits report's user list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-      "quote": "Select View Copilot credits details to see the user list and export it to CSV.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Credits report's user list can be exported to CSV.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-      "quote": "Select View Copilot credits details to see the user list and export it to CSV.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "What's changing",
-      "type": "licensing",
-      "claim": "The Credits report's Credits used metric covers users who do not have a Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-      "quote": "The Credits used metric shows the total credits used from interactions by users in your organization who don't have a Microsoft Copilot license",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Credits report covers those users' interactions with metered agents in Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-      "quote": "and are interacting with agents in Copilot Chat that spin the Copilot Studio meter during the selected time period.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap record still shows In development.",
+      "claim": "The supplied roadmap record still has status In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -476,18 +91,18 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 7,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap target is March CY2026, described as a plan rather than confirmed availability.",
+      "claim": "The roadmap target is March CY2026, presented as a plan rather than confirmed availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"March CY2026\", \"status\": \"In development\"",
+      "quote": "\"targetDate\": \"March CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -498,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -509,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 10,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -520,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 11,
       "where": "front matter: products; Scope",
       "type": "record",
-      "claim": "The roadmap lists Microsoft 365 admin center as a product.",
+      "claim": "The roadmap lists Microsoft 365 admin center and Microsoft Copilot (Microsoft 365) as products.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft 365 admin center\", \"Microsoft Copilot (Microsoft 365)\"]",
@@ -531,54 +146,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "front matter: products; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Microsoft Copilot (Microsoft 365) as a product.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft 365 admin center\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record's modification timestamp is 2026-02-13T23:15:55.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-02-13T23:15:55\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The March CY2026 target month had passed by the briefing's November 2026 writing date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"March CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
+      "n": 12,
       "where": "Scope",
       "type": "record",
-      "claim": "No US Government cloud is listed in the roadmap record, without implying that the feature is unavailable there.",
+      "claim": "No US Government cloud is listed in the supplied record, which does not establish exclusion.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -586,98 +157,197 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "licensing.notes; Why it matters; Cost and licensing; After rollout; rationale: cost",
-      "type": "cost",
-      "claim": "Microsoft Copilot pay-as-you-go consumption is billed through the Azure subscription specified when billing was set up.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/pay-as-you-go-overview",
-      "quote": "When you use a Microsoft pay-as-you-go service linked to an Azure subscription, the service gets billed through the Azure subscription that you specified when you set up pay-as-you-go billing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing; front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The pay-as-you-go service uses the Azure meter set up for it, supporting a variable cost rating for the metered usage the page reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/pay-as-you-go-overview",
-      "quote": "The Azure subscription uses the Azure meter set up for the service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Cost and licensing",
-      "type": "default",
-      "claim": "The cited Microsoft Copilot pay-as-you-go overview says pay-as-you-go billing is disabled by default for new features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/pay-as-you-go-overview",
-      "quote": "Process for new feature releases ... By default, pay-as-you-go billing is disabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Why it matters",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot licence holders are not charged for classic answers by agents in Copilot Chat, Teams or SharePoint when the agent runs with their authenticated identity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
-      "quote": "If you have a Microsoft 365 Copilot license, using agents in Copilot Chat, Microsoft Teams, or SharePoint for classic answers, generative answers, or Microsoft Graph tenant grounding isn't charged when the agent runs with your authenticated identity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Why it matters",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot licence holders are not charged for generative answers by agents in Copilot Chat, Teams or SharePoint when the agent runs with their authenticated identity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
-      "quote": "If you have a Microsoft 365 Copilot license, using agents in Copilot Chat, Microsoft Teams, or SharePoint for classic answers, generative answers, or Microsoft Graph tenant grounding isn't charged when the agent runs with your authenticated identity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Why it matters",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot licence holders are not charged for Microsoft Graph tenant grounding by agents in Copilot Chat, Teams or SharePoint when the agent runs with their authenticated identity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
-      "quote": "If you have a Microsoft 365 Copilot license, using agents in Copilot Chat, Microsoft Teams, or SharePoint for classic answers, generative answers, or Microsoft Graph tenant grounding isn't charged when the agent runs with your authenticated identity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "The underlying Copilot pay-as-you-go usage requires a billing policy connected to the service.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/pay-as-you-go-overview",
-      "quote": "The billing process requires two steps: 1. Add a billing policy 2. Connect a billing policy to a Copilot service",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "The underlying billing setup requires an Azure subscription in the same tenant as Microsoft 365.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot",
-      "quote": "You must have an Azure subscription in the same tenant as Microsoft 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "n": 13,
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap describes a user list and an administrator-initiated licence action, not autonomous agent action.",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The record's modified timestamp is 2026-02-13T23:15:55.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-13T23:15:55\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The March CY2026 target had passed by the briefing's stated November 2026 time of writing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this particular high-usage users page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center Copilot Billing usage High-usage users 557176 page licenses purchase roles default availability prerequisites; \"High-usage users\" \"Copilot\". Opened Credits report, pay-as-you-go overview/setup and Copilot settings; no page for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The navigation path to the particular new high-usage users page is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center Copilot Billing usage High-usage users 557176 page licenses purchase roles default availability prerequisites. Opened pay-as-you-go setup and Copilot settings; routes to billing and Cost management are given, but not to this page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; summary; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The new page's default state is unknown: sources do not say whether it appears automatically or needs admin action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center Copilot Billing usage High-usage users 557176 page licenses purchase roles default availability prerequisites. Read roadmap, Copilot settings and pay-as-you-go overview/setup; none states this page's default or a change to existing behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.model; licensing.notes; summary",
+      "type": "licensing",
+      "claim": "The licensing model is unknown because entitlement to this admin page has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center high-usage users buy assign Copilot licenses entitlement price charges. Opened Copilot licence options, agent licensing and pay-as-you-go setup/overview; they describe licences and metered services, not entitlement to this admin page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "A price specific to this page or its purchase action is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center high-usage users buy assign Copilot licenses entitlement price charges. Read Copilot licence options, pay-as-you-go overview and agent licensing; no price specific to this page or its purchase action was given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Which Copilot licence the page's purchase action offers is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center high-usage users buy assign Copilot licenses entitlement price charges. Read roadmap, Copilot licence options, pay-as-you-go setup and agent licensing; the record says Copilot licenses without specifying the offered licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Cost and licensing; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Whether this page's purchase action eliminates all of a listed user's charges is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center high-usage users buy assign Copilot licenses entitlement price charges. Opened agent licensing, Copilot licence options and pay-as-you-go overview/setup; qualified licence exemptions are documented, but no all-charges guarantee for this action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate charge for the page itself is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center high-usage users buy assign Copilot licenses entitlement price charges. Read pay-as-you-go overview/setup, Copilot licence options and agent licensing; no separate charge for this admin view was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Rollout mechanics for this particular page are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center Copilot Billing usage High-usage users 557176 page licenses purchase roles default availability prerequisites. Read roadmap, pay-as-you-go setup/overview and Copilot settings; no rollout mechanics for the high-usage users page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Prerequisites for the page itself are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center Copilot Billing usage High-usage users 557176 page licenses purchase roles default availability prerequisites. Opened pay-as-you-go setup and Copilot settings; service setup prerequisites exist, but none is stated for this page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Scope; rationale: impact; Open questions",
+      "type": "absence",
+      "claim": "Roles specifically authorised to view the new page are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center Copilot Billing usage High-usage users 557176 page licenses purchase roles default availability prerequisites. Read usage reports overview, pay-as-you-go overview/setup and Copilot settings; none assigns viewing roles to this particular page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Roles specifically authorised to use this new page's purchase action are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center Copilot Billing usage High-usage users 557176 page licenses purchase roles default availability prerequisites. Read licence assignment and pay-as-you-go setup/overview; existing assignment/setup roles are given, not this page's purchase-action roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Whether the new page uses the Credits report's data and thresholds is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Billing usage high-usage users 2000 credits threshold period report conceal names privacy. Opened Credits report and pay-as-you-go setup/overview; the report's alerts are documented, but no equivalence with this roadmap page is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "The measurement period for the new page's 2000-credit threshold is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Billing usage high-usage users 2000 credits threshold period report conceal names privacy. Read roadmap and Credits report; the record gives greater than 2000 credits without a period, and Learn gives periods only for the existing report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap does not specify the user-identification fields or consumption values displayed on the new page.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "See a list of users with high Copilot pay-as-you-go usage (i.e., greater than 2000 credits). You can buy and assign Copilot licenses to the high-usage users directly on this page.",
@@ -685,26 +355,356 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Why it matters; front matter: action",
+      "n": 31,
+      "where": "summary; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The described capability is an admin-side billing and licence-management view.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft 365 admin center: Copilot - Billing & usage: High-usage users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The Credits report's Alerts card appears when one or more users consume more than 3,000 credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
+      "quote": "The Alerts card is visible in the report when one or more users consume more than 3,000 credits in the past 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Credits report's more-than-3,000-credit alert uses the past 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
+      "quote": "The Alerts card is visible in the report when one or more users consume more than 3,000 credits in the past 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A similar Credits report alert appears for users consuming 2,000 to 3,000 credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
+      "quote": "If users consume 2,000 to 3,000 credits, a similar alert appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "View Copilot credits details opens the Credits report's user list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
+      "quote": "Select View Copilot credits details to see the user list and export it to CSV.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Credits report's user list can be exported to CSV.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
+      "quote": "Select View Copilot credits details to see the user list and export it to CSV.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing",
+      "type": "licensing",
+      "claim": "The Credits report's credits-used metric covers users without a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
+      "quote": "The Credits used metric shows the total credits used from interactions by users in your organization who don't have a Microsoft Copilot license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The report covers interactions with metered agents in Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
+      "quote": "are interacting with agents in Copilot Chat that spin the Copilot Studio meter during the selected time period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Credits report documentation includes preview qualifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
+      "quote": "During preview, the report displays a maximum of 30 days of Copilot Credits history.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "The Credits report is at Microsoft 365 admin center > Reports > Usage > Reports > Microsoft Copilot > Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
+      "quote": "In the navigation menu, select Reports. If you don't see Reports, select Show all, and then select Reports. ... Select Usage. ... On the Usage page, under Reports, select Microsoft Copilot, and then select Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "cost",
+      "claim": "The pay-as-you-go service is billed through the Azure subscription specified at billing setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/pay-as-you-go-overview",
+      "quote": "When you use a Microsoft pay-as-you-go service linked to an Azure subscription, the service gets billed through the Azure subscription that you specified when you set up pay-as-you-go billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "That Azure subscription uses the Azure meter set up for the service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/pay-as-you-go-overview",
+      "quote": "The Azure subscription uses the Azure meter set up for the service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing",
+      "type": "default",
+      "claim": "The cited pay-as-you-go overview says pay-as-you-go billing is disabled by default for new features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/pay-as-you-go-overview",
+      "quote": "Process for new feature releases ... By default, pay-as-you-go billing is disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Why it matters",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot licence holders are not charged for classic answers from agents in Copilot Chat, Teams or SharePoint running with their authenticated identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
+      "quote": "If you have a Microsoft 365 Copilot license, using agents in Copilot Chat, Microsoft Teams, or SharePoint for classic answers, generative answers, or Microsoft Graph tenant grounding isn't charged when the agent runs with your authenticated identity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot licence holders are not charged for generative answers from agents in Copilot Chat, Teams or SharePoint running with their authenticated identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
+      "quote": "If you have a Microsoft 365 Copilot license, using agents in Copilot Chat, Microsoft Teams, or SharePoint for classic answers, generative answers, or Microsoft Graph tenant grounding isn't charged when the agent runs with your authenticated identity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot licence holders are not charged for Microsoft Graph tenant grounding by agents in Copilot Chat, Teams or SharePoint running with their authenticated identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
+      "quote": "If you have a Microsoft 365 Copilot license, using agents in Copilot Chat, Microsoft Teams, or SharePoint for classic answers, generative answers, or Microsoft Graph tenant grounding isn't charged when the agent runs with your authenticated identity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "default",
+      "claim": "Usage reports hide user-specific information such as usernames, display names, groups and sites by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "By default, all reports hide user information such as usernames, display names, groups, and sites to help companies support local privacy laws.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note; Why it matters; Governance guidance",
+      "type": "role",
+      "claim": "Global administrators can change the usage-report setting to display concealed information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "Global administrators can update the settings to display concealed information if your organization's privacy practices allow it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "Showing identifiable user information in usage reports is logged in the Microsoft Purview portal audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "Showing identifiable user information is a logged event in the Microsoft Purview portal audit log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].ui; Governance controls; Cost and licensing; Governance guidance",
+      "type": "admin-path",
+      "claim": "Existing licence assignment uses Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page. ... Select a product. ... On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].api; Governance controls; Governance guidance",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. ... Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].note; Risk assessment: Security & identity; Cost and licensing; Governance guidance",
+      "type": "role",
+      "claim": "Existing admin-centre licence assignment requires at least a License or User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].ui; Governance controls; Governance guidance",
+      "type": "admin-path",
+      "claim": "Report privacy is configured at Microsoft 365 admin center > Settings > Org settings > Services > Reports > Conceal user, group, and site names in all reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
+      "quote": "Select Settings. ... Select Org Settings. ... On the Services tab, select Reports. ... In the Reports panel, uncheck the checkbox next to Conceal user, group, and site names in all reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "PATCH /v1.0/admin/reportSettings updates tenant-level report settings through Microsoft Graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-1.0",
+      "quote": "Update tenant-level settings for Microsoft 365 reports. ... PATCH https://graph.microsoft.com/v1.0/admin/reportSettings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The report-settings request body uses displayConcealedNames to determine whether reports conceal identifying information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-1.0",
+      "quote": "displayConcealedNames ... If set to true, all reports conceal user information such as usernames, groups, and sites. If false, all reports show identifiable information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The report concealment setting applies to the existing Credits report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
+      "quote": "By default, user-specific information like usernames, display names, groups, and sites is hidden in usage reports. To learn how to display this information in usage reports, see Show user, group, or site details in usage reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No source states that this planned page changes existing behaviour on arrival, so the advice is to review it rather than depend on it.",
+      "claim": "Whether the new high-usage users page follows the report concealment setting is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot\" \"High-usage users\" \"Billing\" 557176 navigation default roles; \"Copilot\" \"high-usage users\" 2000 period data thresholds rollout prerequisites. Read roadmap, Credits report and pay-as-you-go setup; no existing-behaviour change stated.",
+      "quote": "Searched: Copilot Billing usage high-usage users 2000 credits threshold period report conceal names privacy. Read usage reports overview, Credits report, Graph report-settings update and pay-as-you-go setup; none identifies this new billing page as following report privacy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2]; Governance controls",
+      "type": "absence",
+      "claim": "No tenant switch or API for enabling or disabling the high-usage users page is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center Copilot high-usage users page enable disable tenant setting Microsoft Graph API; \"high-usage\" \"Copilot\" \"Graph\" \"billing\". Opened Copilot settings, pay-as-you-go setup and Copilot Cost Management API overview; no switch for this page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "The underlying pay-as-you-go usage requires a billing policy connected to the service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/pay-as-you-go-overview",
+      "quote": "The billing process requires two steps: 1. Add a billing policy 2. Connect a billing policy to a Copilot service",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope",
+      "type": "licensing",
+      "claim": "Underlying pay-as-you-go setup requires an Azure subscription in the same tenant as Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot",
+      "quote": "You must have an Azure subscription in the same tenant as Microsoft 365. If you don't have an Azure subscription, you can create one during the billing policy setup process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a user list and administrator-initiated licence actions, not an autonomous agent action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "See a list of users with high Copilot pay-as-you-go usage (i.e., greater than 2000 credits). You can buy and assign Copilot licenses to the high-usage users directly on this page.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-26T01:46:53.317Z",
+    "at": "2027-01-02T10:36:59.441Z",
     "summary": {
       "links": 9,
-      "unreachable": 0,
+      "unreachable": 4,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -715,13 +715,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/pay-as-you-go-overview",
@@ -745,13 +745,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -774,16 +774,16 @@
         "side": "api",
         "governs": "Which users hold a Copilot licence (existing route for assigning licences)",
         "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-MgUserLicense",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether usage reports conceal user, group and site names",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/activity-reports",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Org settings",
@@ -791,16 +791,22 @@
           "Reports",
           "Conceal user, group, and site names in all reports"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Org settings",
+          "Services",
+          "Reports",
+          "Conceal user, group, and site names in all reports"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether usage reports conceal user, group and site names",
         "docs": "https://learn.microsoft.com/graph/api/adminreportsettings-update?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/admin/reportSettings",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -838,6 +844,12 @@
     },
     {
       "date": "2026-12-18",
+      "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-26",
       "status": "verified",
       "version": 4,
       "model": "gpt-6.1-sol"

@@ -103,15 +103,17 @@ changes:
     note: "Corrected the date wording in What's changing: the January and February CY2025 targets are now described as in the past, removing the outdated reference to 22 November 2026 as today's date."
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-26"
+  date: "2027-01-02"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0

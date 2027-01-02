@@ -97,15 +97,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2027-01-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 82
+  claims: 85
+  confirmed: 84
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -206,10 +208,10 @@ cost: Variable. Learn lists pay-as-you-go billing as a prerequisite and warns th
 impact: Medium. Customer Service administrators set it up, and service representatives and the routing and case-creation rules that use the category are the people who notice its results.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The taxonomy is reached at Copilot Service admin center > Email settings > Email classification > Manage > Define taxonomy. | Found: In Copilot Service admin center, go to Email settings > Email classification, and then select Manage. In Define taxonomy, select + Add. | Fix: Set controls[1].ui.path and the corresponding rendered path to 'Email settings > Email classification > Manage > Define taxonomy > + Add'. The existing path reaches the correct page but stops before the documented category-creation button. | Source: https://learn.microsoft.com/dynamics365/customer-service/administer/configure-email-classification
-- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /msdyn_emailclassificationcategories creates a taxonomy category record. | Found: Create ... POST /msdyn_emailclassificationcategories ... PrimaryNameAttribute: msdyn_name ... LogicalName: msdyn_parentcategoryid | Fix: Keep the call unchanged. Replace controls[1].note and its rendered note with 'The API creates a category record; msdyn_name names the category, and the msdyn_parentcategoryid lookup identifies its parent in the hierarchy (empty for a top-level category).' The reference is https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_emailclassificationcategory. | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_emailclassificationcategory
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist instructs form-component configuration without a corresponding controls-table row. | Found: Add the Email category (AI) field and the EmailClassificationControl component to the email form ... The table lists enablement, taxonomy, email eligibility and timing, but no form-customization control. | Fix: Remove the bullet 'Add the Email category (AI) field and the EmailClassificationControl component to the email form if representatives should see or change categories' from Governance guidance: At rollout. Keep the explanations elsewhere; do not add a controls row.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The taxonomy path is Copilot Service admin center > Email settings > Email classification > Manage > Define taxonomy. | Found: In Copilot Service admin center, go to Email settings > Email classification, and then select Manage. ... In Define taxonomy, select + Add. | Fix: Set controls[1].ui.path and its rendered path to 'Email settings > Email classification > Manage > Define taxonomy > + Add'. The current path reaches the correct page but stops before the category-creation button documented at https://learn.microsoft.com/dynamics365/customer-service/administer/configure-email-classification. | Source: https://learn.microsoft.com/dynamics365/customer-service/administer/configure-email-classification
+- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /msdyn_emailclassificationcategories creates a taxonomy category record. | Found: Create ... POST /msdyn_emailclassificationcategories ... PrimaryNameAttribute: msdyn_name ... The parent category in the classification hierarchy. Empty for a top-level category. ... LogicalName: msdyn_parentcategoryid | Fix: Keep the call unchanged. Replace controls[1].note and its rendered note with 'The API creates a category record; msdyn_name names the category, and the msdyn_parentcategoryid lookup identifies its parent in the hierarchy (empty for a top-level category).' These properties are documented at https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_emailclassificationcategory. | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_emailclassificationcategory
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist instructs readers to configure the email form component without a corresponding controls-table row. | Found: Add the Email category (AI) field and the EmailClassificationControl component to the email form ... The controls table lists enablement, taxonomy, email eligibility and timing, but no form-customization row. | Fix: Remove the bullet 'Add the Email category (AI) field and the EmailClassificationControl component to the email form if representatives should see or change categories' from Governance guidance: At rollout. Keep the explanations elsewhere; do not add a controls row.
 -->

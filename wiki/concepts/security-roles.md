@@ -162,14 +162,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -254,8 +256,8 @@ Auditing role changes uses the Dataverse audit log, which stores audit logs in l
 - Is there a documented API or command for the License To Role mapping? None was found.
 - When does filtered record ownership leave preview, and is a licence or add-on needed for it?
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Manage > Environments > environment > Settings > Users + Permissions > Security roles > security role reaches the privilege editor. | Found: Select Users + Permissions > Security roles. Each set of privilege types has its own tab. Each privilege has a menu that allows you to define its access level. | Fix: Extend controls[0].ui.path and the rendered path to 'Manage > Environments > environment > Settings > Users + Permissions > Security roles > security role > Tables > table > privilege > access level'. The current path stops on the correct editor; the extension identifies the table privilege and its access level. | Source: https://learn.microsoft.com/power-platform/admin/security-roles-privileges
+- [supported, minor] controls[0].ui / admin-path: Power Platform admin center > Manage > Environments > environment > Settings > Users + Permissions > Security roles > security role reaches the privilege editor. | Found: Select Users + Permissions > Security roles. Each set of privilege types has its own tab. Each privilege has a menu that allows you to define its access level. | Fix: Extend controls[0].ui.path and its rendered table path to 'Manage > Environments > environment > Settings > Users + Permissions > Security roles > security role > Tables > table > privilege > access level'. The printed route stops on the correct editor; the extension identifies the table privilege control documented at https://learn.microsoft.com/power-platform/admin/security-roles-privileges. | Source: https://learn.microsoft.com/power-platform/admin/security-roles-privileges
 -->

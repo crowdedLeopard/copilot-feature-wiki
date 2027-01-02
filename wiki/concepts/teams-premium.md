@@ -102,9 +102,11 @@ changes:
     note: "Corrected: the Licenses page check now covers user-started trials only; the usage report path includes the Report heading; the Feature advisor checklist step is narrowed to licence review."
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -200,8 +202,8 @@ For many features the licence alone changes nothing a user sees until an admin c
 - What happens to a Premium-only policy setting, such as watermarking, assigned to a user whose Teams Premium licence lapses?
 - Is there a Microsoft Graph or PowerShell route for approving the licence requests shown on the Teams Premium dashboard?
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: How the licence is checked / licensing: Some AI features accept a licence other than Teams Premium. | Found: You must assign a Teams Premium license or Microsoft Copilot license to your users. For audio recap, you must assign a Microsoft Copilot license. | Fix: Add these Microsoft pages to sources: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings for the alternative intelligent recap licence; https://learn.microsoft.com/microsoft-365/commerce/manage-license-requests?view=o365-worldwide for licence requests in the Microsoft 365 admin center; https://learn.microsoft.com/microsoftteams/watermark-meeting-content-video for the meeting-policy example. Keep the supported prose unchanged. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
+- [supported, minor] What it is: How the licence is checked / licensing: Some AI features also accept another licence. | Found: You must assign a Teams Premium license or Microsoft Copilot license to your users. For audio recap, you must assign a Microsoft Copilot license. | Fix: Add these supporting Microsoft pages to sources, without changing the supported prose: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings for alternative recap licensing; https://learn.microsoft.com/microsoft-365/commerce/manage-license-requests?view=o365-worldwide for requests in the Microsoft 365 admin center; https://learn.microsoft.com/microsoftteams/watermark-meeting-content-video for the meeting-policy example. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
 -->

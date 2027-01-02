@@ -3,7 +3,7 @@
   "roadmapId": 492617,
   "title": "Microsoft 365 admin center: Copilot for administrators in GCC",
   "status": "verified",
-  "date": "2026-12-26",
+  "date": "2027-01-02",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 67,
-    "confirmed": 67,
+    "claims": 75,
+    "confirmed": 75,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately reports the roadmap's GCC plan and distinguishes it from the documented Admin agent experience. Its admin paths and preview API calls are supported, with the government-cloud API limitation clearly stated; no actionable contradiction was found.",
+  "summary": "The briefing accurately reports the roadmap plan and distinguishes it from the documented Admin agent experience. The cited controls and licensing statements are supported, and the GCC-specific default and rollout questions remain unanswered. The previously reported fetch failures did not recur.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; title",
+      "where": "title; summary; What's changing",
       "type": "record",
       "claim": "The roadmap plans Microsoft Copilot in the Microsoft 365 admin center for GCC.",
       "status": "supported",
@@ -37,7 +37,7 @@
     },
     {
       "n": 2,
-      "where": "summary; licensing.notes; What's changing; Cost and licensing; Scope; rationale: cost",
+      "where": "summary; licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost",
       "type": "record",
       "claim": "The roadmap requires at least one Microsoft 365 Copilot licence in the tenant.",
       "status": "supported",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The roadmap gives access through the Copilot button at the top right of the screen.",
+      "claim": "The roadmap describes access through the Copilot button at the top right of the screen.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "via the Copilot button on the top right corner of the screen.",
@@ -59,6 +59,50 @@
     },
     {
       "n": 4,
+      "where": "front matter: status; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The record's status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The record's target is June CY2025, not a confirmed release date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"targetDate\": \"June CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The roadmap record was last modified in May 2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-05-13T23:00:09\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record specifies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "GCC is the only cloud listed in this roadmap record.",
@@ -69,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The record lists Web as the platform.",
@@ -80,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 10,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The record lists General Availability as the release phase.",
@@ -91,54 +135,21 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: status; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap status is In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: targetDate; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap target is June CY2025, not a confirmed release date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"June CY2025\", \"status\": \"In development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: roadmapModified; What's changing",
-      "type": "record",
-      "claim": "The record was last modified in May 2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2025-05-13T23:00:09\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 11,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The record lists Microsoft 365 Admin Center as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365 Admin Center\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "What's changing",
       "type": "date",
-      "claim": "The June CY2025 target month has passed by the run date.",
+      "claim": "The roadmap target month has passed as of the run date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"June CY2025\"",
@@ -146,10 +157,21 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Open questions",
+      "n": 13,
+      "where": "What's changing; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Learn does not describe a GCC-specific version of the admin-center experience in this roadmap item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft 365 Admin agent\" \"GCC\"; \"Microsoft Copilot in admin centers\" GCC rollout enabled default licensing. Opened Admin agent, configure-copilot-admin-center, gov-overview and Microsoft Copilot service description; none describes this GCC-specific experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap description does not name the Microsoft 365 Admin agent.",
+      "claim": "The roadmap does not name the Microsoft 365 Admin agent.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Copilot in the Microsoft 365 admin center will soon be available in government clouds (GCC).",
@@ -157,21 +179,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; rationale: risk",
-      "type": "absence",
-      "claim": "Learn does not separately describe a GCC version of this roadmap feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft 365 Admin agent\" \"GCC\"; Copilot admin center GCC rollout 492617. Opened Admin agent, Configure Copilot settings, gov-overview, and both service descriptions; no GCC-specific Admin agent description.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
+      "n": 15,
       "where": "What's changing",
       "type": "admin-path",
-      "claim": "Learn directs administrators to select the Copilot button at the top of the admin center window.",
+      "claim": "The Admin agent documentation instructs admins to select the Copilot button at the top of the admin center window.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
       "quote": "Select the Copilot button at the top of the window to launch Copilot in a Microsoft 365 admin center.",
@@ -179,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Microsoft 365 Admin agent is pre-selected in the agent picker.",
+      "claim": "The documented admin-center experience has the Microsoft 365 Admin agent pre-selected in the agent picker.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
       "quote": "The Microsoft 365 Admin agent is already pre-selected in the agent picker.",
@@ -190,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Administrators can enter administrative questions in natural language.",
+      "claim": "The documented Admin agent accepts administrative questions or instructions in natural language.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
       "quote": "Enter an administrative question or instruction in natural language.",
@@ -201,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The government cloud overview says Microsoft Copilot is available in GCC, GCC High and DoD.",
+      "claim": "The government cloud overview says Microsoft Copilot is available in GCC.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/gov-overview",
       "quote": "Microsoft Copilot is available in GCC, GCC High, and DoD",
@@ -212,7 +223,29 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The government cloud overview says Microsoft Copilot is available in GCC High.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/gov-overview",
+      "quote": "Microsoft Copilot is available in GCC, GCC High, and DoD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The government cloud overview says Microsoft Copilot is available in DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/gov-overview",
+      "quote": "Microsoft Copilot is available in GCC, GCC High, and DoD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "What's changing; Scope",
       "type": "availability",
       "claim": "Feature availability can differ across government cloud environments.",
@@ -223,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Release timing typically lags commercial environments.",
+      "claim": "Government cloud release timing typically lags commercial environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/gov-overview",
       "quote": "Release timing typically lags behind commercial environments.",
@@ -234,21 +267,32 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 23,
       "where": "What's changing",
       "type": "absence",
-      "claim": "The Microsoft Copilot service description's feature table contains no Copilot in admin centers row.",
+      "claim": "The Microsoft Copilot service description feature table has no row for Copilot in admin centers.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Copilot in admin centers default GCC. Opened the complete Microsoft Copilot service description and read its Feature availability table; no Copilot in admin centers row.",
+      "quote": "Searched: \"Microsoft Copilot in admin centers\" GCC rollout enabled default licensing. Opened the Microsoft Copilot service description and read its full Feature availability table; no admin-center Copilot row appears.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
+      "where": "summary; Why it matters; Scope; rationale: impact",
+      "type": "role",
+      "claim": "The described capability is for administrators rather than end users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
+      "quote": "The Microsoft 365 Admin agent is an assistive, agentic experience that helps IT administrators operate Microsoft 365, Microsoft Copilot, and agents at AI scale.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "Why it matters; Risk assessment: Data exposure; Scope; rationale: risk",
-      "type": "applicability",
-      "claim": "The documented Admin agent's data access and actions are limited by the signed-in administrator's assigned roles.",
+      "type": "role",
+      "claim": "In the documented Admin agent experience, data access is limited by the signed-in admin's assigned roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
       "quote": "Admins can only see data and take actions that their assigned roles allow.",
@@ -256,21 +300,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters; Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Existing Microsoft Entra role assignments, rather than tenant licence count, govern actions through the Admin agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
-      "quote": "Existing role-based access control (RBAC) assignments in Microsoft Entra ID govern the actions admins can take through the agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
+      "n": 26,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The Admin agent reads tenant data through tools that invoke Microsoft Graph APIs.",
+      "claim": "The documented Admin agent reads tenant data using tools that invoke Microsoft Graph APIs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
       "quote": "The Microsoft 365 Admin agent uses native MCP tools that invoke Microsoft Graph APIs and other Microsoft administrative services to read tenant data and perform actions.",
@@ -278,21 +311,32 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Risk assessment: Data exposure; Autonomy & actions; Open questions",
+      "n": 27,
+      "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "GCC-specific use of the same Admin agent tools, data boundaries and confirmation steps is not separately described.",
+      "claim": "The same Admin agent tools and data boundaries are not separately described for this GCC release.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 admin center Copilot GCC Admin agent default enabled rollout license data confirmation; \"Microsoft 365 Admin agent\" \"GCC\". Opened Admin agent, gov-overview and service descriptions; no GCC-specific mechanism.",
+      "quote": "Searched: \"Microsoft 365 Admin agent\" GCC data tools confirmation license. Opened Admin agent, gov-overview and Microsoft Copilot service description; no GCC-specific Admin agent tools or data-boundary description appears.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 28,
+      "where": "Why it matters; Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Existing Microsoft Entra role assignments govern actions through the documented Admin agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
+      "quote": "Existing role-based access control (RBAC) assignments in Microsoft Entra ID govern the actions admins can take through the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "A Global Administrator has broader cross-service reach than a Teams Administrator.",
+      "claim": "A Global Administrator has broader administrative reach than a Teams Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/concept-understand-roles",
       "quote": "Teams Administrator roles can manage features with their respective services. ... We have two global roles - Global Administrator and Global Reader. All Microsoft 365 services honor these two roles.",
@@ -300,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 30,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout; rationale: risk",
       "type": "behaviour",
-      "claim": "Every proposed Admin agent write or execute action requires explicit administrator confirmation.",
+      "claim": "Any proposed write or execute action in the documented Admin agent requires explicit admin confirmation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
       "quote": "Any write or execute action proposed by the Microsoft 365 Admin agent requires explicit admin confirmation before it is performed. The agent never makes changes to your tenant on its own.",
@@ -311,10 +355,21 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 31,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "Learn does not separately confirm the Admin agent confirmation steps for the roadmap's GCC experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft 365 Admin agent\" GCC data tools confirmation license. Opened Admin agent, configure-copilot-admin-center and gov-overview; the confirmation requirement is documented without a GCC-specific description of this roadmap release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "Risk assessment: Change & support; Governance controls",
       "type": "availability",
-      "claim": "The settings shown depend on licences, enabled features and rollout status.",
+      "claim": "The Copilot settings shown depend on the organization's licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
       "quote": "The settings you see depend on your organization's licenses, enabled features, and rollout status.",
@@ -322,10 +377,32 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 33,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "availability",
+      "claim": "The Copilot settings shown depend on enabled features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "The settings you see depend on your organization's licenses, enabled features, and rollout status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "availability",
+      "claim": "The Copilot settings shown depend on rollout status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "The settings you see depend on your organization's licenses, enabled features, and rollout status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Underlying workload audit logs record Admin agent actions as if the administrator performed them directly.",
+      "claim": "The underlying workloads audit Admin agent actions as if the administrator acted directly.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
       "quote": "record administrative actions performed through the Microsoft 365 Admin agent, just as if you took the action directly in an admin center.",
@@ -333,43 +410,32 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 36,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft 365 admin center audit logs are a documented example of underlying workload logs.",
+      "claim": "Microsoft 365 admin center audit logs are a documented example of underlying workload logs for Admin agent actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
-      "quote": "the underlying workload's audit logs, such as Microsoft 365 admin center audit logs",
+      "quote": "the underlying workload's audit logs, such as Microsoft 365 admin center audit logs, Microsoft Entra audit logs, and Microsoft Teams admin logs",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 37,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft Entra audit logs are a documented example of underlying workload logs.",
+      "claim": "Microsoft Entra audit logs are a documented example of underlying workload logs for Admin agent actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
-      "quote": "Microsoft Entra audit logs, and Microsoft Teams admin logs, record administrative actions performed through the Microsoft 365 Admin agent",
+      "quote": "the underlying workload's audit logs, such as Microsoft 365 admin center audit logs, Microsoft Entra audit logs, and Microsoft Teams admin logs",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "n": 38,
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The Microsoft Copilot service description calls Microsoft 365 Copilot an add-on plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Microsoft 365 Copilot is an add-on plan",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Microsoft 365 Copilot add-on has specific licensing prerequisites.",
+      "claim": "The licensing model is add-on because the roadmap requires Microsoft 365 Copilot, which its service description identifies as an add-on plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
@@ -377,10 +443,21 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 39,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Microsoft Copilot service description names specific licensing prerequisites for Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "licensing",
-      "claim": "The Admin agent page says admins need no additional Microsoft Copilot or Agent 365 licence to use the agent.",
+      "claim": "The Admin agent page says admins need no additional Microsoft Copilot licence to use the agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
       "quote": "Admins don't need an additional Microsoft Copilot or Agent 365 license to use the Microsoft 365 Admin agent.",
@@ -388,21 +465,32 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Cost and licensing; licensing.notes; rationale: cost",
+      "n": 41,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Admin agent page says admins need no additional Agent 365 licence to use the agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
+      "quote": "Admins don't need an additional Microsoft Copilot or Agent 365 license to use the Microsoft 365 Admin agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "Learn does not separately tie the no-additional-admin-licence rule to the GCC experience in this roadmap record.",
+      "claim": "Learn does not separately state whether the no-additional-admin-licence rule applies alongside this roadmap's GCC tenant licence condition.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Microsoft 365 Admin agent\" \"GCC\" \"license\". Opened Admin agent and Microsoft Copilot and Agent 365 service descriptions; Admin agent prerequisites do not mention GCC or roadmap 492617.",
+      "quote": "Searched: \"Admin Copilot\" \"GCC\" rollout license; \"Microsoft 365 Admin agent\" GCC data tools confirmation license. Opened Admin agent and Microsoft Copilot service description; neither reconciles this GCC roadmap requirement with the agent's no-additional-admin-licence rule.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 43,
       "where": "Cost and licensing",
       "type": "record",
-      "claim": "The roadmap record states no feature price.",
+      "claim": "The roadmap item publishes no price for this feature.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Tenants that have at least one Microsoft 365 Copilot license will be able to access Copilot in the Microsoft 365 admin center",
@@ -410,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 44,
       "where": "Cost and licensing",
       "type": "record",
-      "claim": "The roadmap record states no feature meter.",
+      "claim": "The roadmap item names no meter for this feature.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Tenants that have at least one Microsoft 365 Copilot license will be able to access Copilot in the Microsoft 365 admin center",
@@ -421,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 45,
       "where": "Cost and licensing",
       "type": "record",
-      "claim": "The roadmap record states no feature credit rate.",
+      "claim": "The roadmap item states no credit rate for this feature.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Tenants that have at least one Microsoft 365 Copilot license will be able to access Copilot in the Microsoft 365 admin center",
@@ -432,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 46,
       "where": "Scope",
       "type": "record",
-      "claim": "The record does not state whether this feature reaches GCC High or DoD.",
+      "claim": "The record does not state whether this feature will reach GCC High or DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"GCC\"]",
@@ -443,8 +531,217 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Scope; Governance controls",
+      "n": 47,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "Microsoft has not published a GCC rollout mechanism for this roadmap feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Admin Copilot\" \"GCC\" rollout license; \"Microsoft Copilot in admin centers\" GCC rollout enabled default licensing. Opened Admin agent, configure-copilot-admin-center, gov-overview and Microsoft Copilot service description; no GCC-specific rollout mechanism found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "Microsoft has not published a GCC release channel for this roadmap feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center Copilot GCC Admin agent availability default enabled rollout licensing June 2025. Opened Admin agent, configure-copilot-admin-center, gov-overview and Microsoft Copilot service description; no release channel for this GCC feature found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The access setting is at Microsoft 365 admin center > Copilot > Settings > User access > Microsoft Copilot in admin centers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Microsoft Copilot in admin centers | Manage whether eligible admins can use Copilot in supported admin centers. ... Copilot > Settings > User access > Microsoft Copilot in admin centers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].api; Governance controls table and prose",
+      "type": "command",
+      "claim": "PATCH /beta/copilot/admin/policySettings/microsoft.copilot.allowinadmincenters updates the admin-center Copilot access setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id} ... The friendly identifier of the Copilot setting. For the list of supported values, see Supported settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].note; Governance controls table and prose",
+      "type": "availability",
+      "claim": "The Copilot policy settings API is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "This API is currently in preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].scope and note; Governance controls table",
+      "type": "applicability",
+      "claim": "The policy settings API supports tenant-level policies only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "only tenant-level policies are supported. User-level and group-level policies aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The update request sets the policy setting through the value request-body property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "value | String | The new value to set for the setting. The format is setting-specific and might be a digit, URL, XML string, or JSON string. Required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "Updating Copilot policy settings requires delegated CopilotPolicySettings.ReadWrite permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "Delegated (work or school account) | CopilotPolicySettings.ReadWrite | Not available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].note; Governance controls table",
+      "type": "availability",
+      "claim": "The update API reference lists the Global service as supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet\n✅ | ❌ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].note; Governance controls table",
+      "type": "availability",
+      "claim": "The update API reference lists US Government L4 as unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet\n✅ | ❌ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].note; Governance controls table",
+      "type": "availability",
+      "claim": "The update API reference lists US Government L5 as unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet\n✅ | ❌ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[1].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "The documented Admin agent block action is at Microsoft 365 admin center > Agents > Registry > Microsoft 365 Admin > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
+      "quote": "Select to Agents > Registry. ... Locate Microsoft 365 Admin in the registry. ... Use the available agent actions to Block the agent or to scope deployment to specific users or groups instead of the entire organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[1].api; Governance controls table and prose",
+      "type": "command",
+      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package to prevent its usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[1].note; Governance controls table and prose",
+      "type": "availability",
+      "claim": "The package block API is documented in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+      "quote": "Block (preview) | POST /copilot/admin/catalog/packages/{id}/block | Block a package to prevent its usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[1].note; Governance controls table",
+      "type": "licensing",
+      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The package block API requires CopilotPackages.ReadWrite.All permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[1].note; Governance controls table",
+      "type": "availability",
+      "claim": "The Microsoft Agent 365 service description lists agent-registry Graph API governance capabilities as unavailable in GCC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
+      "quote": "Feature Description | Product Surface | Core capability included with Microsoft cloud subscription | Premium capability | GCC Availability ... Graph API provides access to agent registry, basic metadata and governance actions | Microsoft 365 admin center | No | Yes | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The Admin agent page names Global Administrator as a role that can block the agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
+      "quote": "Sign in to the Microsoft 365 admin center ... as a Global Administrator or AI Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The Admin agent page names AI Administrator as a role that can block the agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
+      "quote": "Sign in to the Microsoft 365 admin center ... as a Global Administrator or AI Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Scope: Who; Governance controls",
       "type": "role",
       "claim": "AI Administrator is an appropriate role for managing Copilot settings in the Microsoft 365 admin center.",
       "status": "supported",
@@ -454,216 +751,7 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Scope: Rollout",
-      "type": "absence",
-      "claim": "Microsoft has not published a GCC-specific rollout mechanism or release channel for this roadmap experience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot in admin centers GCC rollout release channel Microsoft 365 Admin agent availability; Copilot admin center GCC rollout 492617. Opened Admin agent, settings, gov-overview and service descriptions; no feature-specific GCC rollout details.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The default state of the GCC experience in this roadmap record is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft Copilot in admin centers\" \"default\" \"GCC\". Read roadmap, Admin agent, settings and gov-overview; the generic Admin agent is pre-installed, but no passage identifies the default of this distinct GCC roadmap experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The add-on licensing model reflects the roadmap's tenant-level Microsoft 365 Copilot prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls",
-      "type": "admin-path",
-      "claim": "Copilot > Settings > User access > Microsoft Copilot in admin centers manages eligible admin access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-      "quote": "Manage whether eligible admins can use Copilot in supported admin centers. ... Copilot > Settings > User access > Microsoft Copilot in admin centers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "PATCH /beta/copilot/admin/policySettings/microsoft.copilot.allowinadmincenters updates the admin-center Copilot access policy setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}; id: The friendly identifier of the Copilot setting. For the list of supported values, see Supported settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The policySettings API is in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
-      "quote": "This API is currently in preview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[0].note",
-      "type": "applicability",
-      "claim": "The policySettings API supports tenant-level policies only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
-      "quote": "only tenant-level policies are supported. User-level and group-level policies aren't supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "The update request body sets the value property.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-      "quote": "value | String | The new value to set for the setting. The format is setting-specific and might be a digit, URL, XML string, or JSON string. Required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[0].note",
-      "type": "role",
-      "claim": "Updating policySettings requires delegated CopilotPolicySettings.ReadWrite permission.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-      "quote": "Delegated (work or school account) | CopilotPolicySettings.ReadWrite | Not available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[0].note",
-      "type": "availability",
-      "claim": "The policySettings update reference lists the Global service as supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-      "quote": "Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet; ✅ | ❌ | ❌ | ❌",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[0].note",
-      "type": "availability",
-      "claim": "The policySettings update reference lists US Government L4 as unsupported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-      "quote": "Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet; ✅ | ❌ | ❌ | ❌",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[0].note",
-      "type": "availability",
-      "claim": "The policySettings update reference lists US Government L5 as unsupported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-      "quote": "Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet; ✅ | ❌ | ❌ | ❌",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Agents > Registry > Microsoft 365 Admin > Block blocks the Admin agent, with deployment scoping also available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
-      "quote": "Select to Agents > Registry. Locate Microsoft 365 Admin in the registry. Use the available agent actions to Block the agent or to scope deployment to specific users or groups instead of the entire organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package to prevent its use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The package block API is documented in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-      "quote": "Block (preview) | POST /copilot/admin/catalog/packages/{id}/block | Block a package to prevent its usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[1].note",
-      "type": "licensing",
-      "claim": "The Package Management API requires a Microsoft Agent 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].note",
-      "type": "role",
-      "claim": "The package block API requires CopilotPackages.ReadWrite.All.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[1].note",
-      "type": "availability",
-      "claim": "Agent-registry Graph API governance capabilities are listed as unavailable in GCC.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Graph API provides access to agent registry, basic metadata and governance actions | Microsoft 365 admin center | No | Yes | No",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Global Administrator or AI Administrator can block the Admin agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
-      "quote": "Sign in to the Microsoft 365 admin center as a Global Administrator or AI Administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
+      "n": 67,
       "where": "Governance controls",
       "type": "role",
       "claim": "Global Reader can view Copilot settings but cannot change them.",
@@ -674,10 +762,21 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 68,
       "where": "Governance controls",
-      "type": "availability",
-      "claim": "A Copilot setting's location or availability can differ from the documentation.",
+      "type": "absence",
+      "claim": "Learn does not separately confirm the same settings and role requirements for this GCC release.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft 365 Admin agent\" \"GCC\"; \"Microsoft Copilot in admin centers\" GCC rollout enabled default licensing. Opened Admin agent, configure-copilot-admin-center and gov-overview; no GCC-specific confirmation of these control paths and role requirements found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "The Copilot settings documentation warns that a setting's location might differ.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
       "quote": "A setting's location or availability might differ from what's described here.",
@@ -685,92 +784,81 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 70,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The Copilot settings documentation warns that a setting's availability might differ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "A setting's location or availability might differ from what's described here.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Blocking the Admin agent restricts invocation through Copilot Chat and admin surfaces.",
+      "claim": "Blocking the Admin agent restricts administrators from invoking it through Microsoft Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
-      "quote": "Blocking the Microsoft 365 admin agent restricts administrators in your tenant from invoking it through Microsoft Copilot Chat and admin surfaces. Other admin functionality in the Microsoft 365 admin center is unaffected.",
+      "quote": "Blocking the Microsoft 365 admin agent restricts administrators in your tenant from invoking it through Microsoft Copilot Chat and admin surfaces.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 72,
       "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "The general agent-actions documentation gives Agents > All agents > agent > Block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. ... select an agent from the list of agents. ... immediately under the agent's name, select Block or Unblock.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The same Admin agent settings and role requirements are not separately confirmed for this GCC roadmap experience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft 365 Admin agent\" \"GCC\"; Microsoft Copilot in admin centers default GCC. Opened Admin agent, settings and Agent 365 service description; general GCC governance exists, but these pages do not identify this roadmap experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "microsoft.copilot.allowinadmincenters is a supported policySettings identifier for admin-center Copilot availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
-      "quote": "microsoft.copilot.allowinadmincenters | Control Admin Copilot availability in Microsoft 365 Admin Center",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[1].ui; Governance controls",
       "type": "applicability",
-      "claim": "The Admin agent's deployment can be scoped to specific users or groups.",
+      "claim": "Blocking the Admin agent restricts administrators from invoking it through admin surfaces.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
-      "quote": "Use the available agent actions to Block the agent or to scope deployment to specific users or groups instead of the entire organization.",
+      "quote": "Blocking the Microsoft 365 admin agent restricts administrators in your tenant from invoking it through Microsoft Copilot Chat and admin surfaces.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "summary; Why it matters; rationale: impact",
-      "type": "record",
-      "claim": "This roadmap change concerns the administrator experience in the admin center, rather than an end-user surface.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Microsoft Copilot in the Microsoft 365 admin center will soon be available in government clouds (GCC).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
+      "n": 73,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Blocking the Admin agent does not affect other Microsoft 365 admin center functionality.",
+      "claim": "Blocking the Admin agent does not affect other admin functionality in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
       "quote": "Other admin functionality in the Microsoft 365 admin center is unaffected.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "The general agent-actions page gives Agents > All agents > agent > Block as the route to block an agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "front matter: defaultState; summary; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the roadmap's GCC admin-center Copilot experience is on or off on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot in admin centers\" \"GCC\" \"default\"; \"Microsoft Copilot in admin centers\" GCC rollout enabled default licensing. Read roadmap record, Admin agent, configure-copilot-admin-center, gov-overview and Copilot service description; no default for this GCC roadmap experience found.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-26T01:46:52.318Z",
+    "at": "2027-01-02T10:36:59.073Z",
     "summary": {
       "links": 12,
-      "unreachable": 0,
+      "unreachable": 9,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -781,33 +869,33 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/gov-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
@@ -816,8 +904,8 @@
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/concept-understand-roles",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
@@ -826,13 +914,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -841,37 +929,47 @@
         "side": "ui",
         "governs": "Whether eligible admins can use Copilot in supported admin centers",
         "docs": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Settings",
           "User access",
           "Microsoft Copilot in admin centers"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Settings",
+          "User access",
+          "Microsoft Copilot in admin centers"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether eligible admins can use Copilot in supported admin centers",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/copilot/admin",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether the Microsoft 365 Admin agent is blocked or scoped to specific users or groups",
         "docs": "https://learn.microsoft.com/copilot/manage/copilot-ai-admin-agent",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Agents",
           "Registry",
           "Microsoft 365 Admin",
           "Block"
         ],
-        "missing": []
+        "missing": [
+          "Agents",
+          "Registry",
+          "Microsoft 365 Admin",
+          "Block"
+        ]
       },
       {
         "index": 1,
@@ -924,6 +1022,12 @@
     },
     {
       "date": "2026-12-18",
+      "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-26",
       "status": "verified",
       "version": 4,
       "model": "gpt-6.1-sol"

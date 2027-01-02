@@ -158,14 +158,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 108 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 108
-  confirmed: 108
+  claims: 106
+  confirmed: 106
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -246,10 +248,10 @@ A label must be published before users can select it to apply; users in the same
 - When will Copilot and agents recognise sensitivity labels that protect Teams meetings and chats?
 - Will Copilot gain any route to content protected by Double Key Encryption, or is that exclusion permanent by design?
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risks and limits > VIEW without EXTRACT / behaviour: Copilot requires both VIEW and EXTRACT usage rights before summarising encrypted content. | Found: When content is encrypted, whether by a sensitivity label or by Azure Rights Management without a label, the user must have both the VIEW and EXTRACT usage rights for Copilot to summarize or return the content. | Fix: After the VIEW/EXTRACT explanation, add: 'Microsoft's Copilot considerations page separately documents a Copilot Chat exception: content encrypted independently from its applied sensitivity label can be returned with VIEW but without EXTRACT.' Cite https://learn.microsoft.com/purview/ai-m365-copilot-considerations. This page and the cited architecture page disagree. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
-- [supported, minor] Risks and limits > VIEW without EXTRACT / behaviour: With VIEW but without EXTRACT, Copilot does not summarise the content and can return a link instead. | Found: If the user has VIEW but not EXTRACT, Copilot doesn't summarize the content, but it can return a link so the user can open it outside Copilot. | Fix: Qualify this bullet with: 'Microsoft's Copilot considerations page separately documents a Copilot Chat exception: content encrypted independently from its applied sensitivity label can be returned with VIEW but without EXTRACT.' Cite https://learn.microsoft.com/purview/ai-m365-copilot-considerations; the same qualification can serve the explanation in Why it matters. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
-- [supported, minor] controls[5].ui; Governance controls table / admin-path: Copilot label-based DLP setup starts at Purview > Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend controls[5].ui.path and its rendered route to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The existing path reaches the correct wizard but stops before the label condition. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] Why it matters / behaviour: Encrypted content needs VIEW and EXTRACT before Copilot summarises it. | Found: When content is encrypted, whether by a sensitivity label or by Azure Rights Management without a label, the user must have both the VIEW and EXTRACT usage rights for Copilot to summarize or return the content. | Fix: Add: 'Microsoft's Copilot considerations page separately documents a Copilot Chat exception: content encrypted independently from its applied sensitivity label can be returned with VIEW but without EXTRACT.' Cite https://learn.microsoft.com/purview/ai-m365-copilot-considerations; it disagrees with the architecture page. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
+- [supported, minor] Risks and limits > VIEW without EXTRACT / behaviour: With VIEW but without EXTRACT, Copilot will not summarise the content and can return a link instead. | Found: If the user has VIEW but not EXTRACT, Copilot doesn't summarize the content, but it can return a link so the user can open it outside Copilot. | Fix: Qualify the bullet with: 'Microsoft's Copilot considerations page separately documents a Copilot Chat exception: content encrypted independently from its applied sensitivity label can be returned with VIEW but without EXTRACT.' Cite https://learn.microsoft.com/purview/ai-m365-copilot-considerations. The same qualification can serve Why it matters. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
+- [supported, minor] controls[5].ui / admin-path: Copilot DLP setup starts at Purview > Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend controls[5].ui.path and the rendered route to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The printed route reaches the correct wizard but stops before the label condition. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

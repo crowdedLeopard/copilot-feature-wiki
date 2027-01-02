@@ -143,17 +143,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-12-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-26"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 80
+  claims: 91
+  confirmed: 89
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 2
   attempts: 0
   hash: "00bd4b553fa7a210d04b3471bb51e404"
 ---
@@ -254,11 +256,12 @@ cost: Variable. The Learn page states that use consumes Copilot credits, billed 
 impact: Medium. Marketers building journeys and the customers receiving their emails notice it; Microsoft's preview pages make enablement an admin step, so other users are unaffected.
 -->
 
-<!-- verifier-findings (2026-12-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls / admin-path: Use AI agents is reached through Power Platform admin center > Copilot > Settings > Dynamics 365 Customer Insights - Journeys > AI agents > Use AI agents. | Found: Go to Power Platform Admin Center > Copilot > Settings. ... Scroll to the Dynamics 365 Customer Insights - Journeys section. ... Select AI agents. ... Set Use AI agents to On for the selected environment or environment group. | Fix: Complete the path in front matter and the rendered table as 'Copilot > Settings > Dynamics 365 Customer Insights - Journeys > AI agents > environment or environment group > Use AI agents'. The omitted step selects scope; the printed steps are correct. | Source: https://learn.microsoft.com/dynamics365/customer-insights/journeys/ai-hub
-- [supported, minor] controls[2].ui; Governance controls / admin-path: Environment credit allocation and overage controls are reached through Licensing > Products > Copilot Studio > Summary > Copilot Studio > Manage Copilot Credits. | Found: Under the Copilot Studio heading, select Manage Copilot Credits or Manage sessions. ... In the allocation panel, select an environment and specify the number of Copilot Credits to allocate in the Copilot Credits textbox. | Fix: Complete the allocation path in front matter and the table as 'Licensing > Products > Copilot Studio > Summary > Copilot Studio > Manage Copilot Credits > environment > Copilot Credits'. In the note name 'Capacity overages', 'Draw from the available capacity in my tenant' and 'Bill to my pay-as-you-go billing plan' on that panel. | Source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-messages-capacity
+- [supported, minor] controls[0].ui; Governance controls / admin-path: Use AI agents is reached through Power Platform admin center > Copilot > Settings > Dynamics 365 Customer Insights - Journeys > AI agents > Use AI agents. | Found: Go to Power Platform Admin Center > Copilot > Settings. ... Scroll to the Dynamics 365 Customer Insights – Journeys section. ... Select AI agents. ... Set Use AI agents to On for the selected environment or environment group. | Fix: Complete the path in front matter and the rendered table as 'Copilot > Settings > Dynamics 365 Customer Insights - Journeys > AI agents > environment or environment group > Use AI agents'. The omitted step selects scope; the printed steps are correct. | Source: https://learn.microsoft.com/dynamics365/customer-insights/journeys/ai-hub
+- [supported, minor] controls[2].ui; Governance controls / admin-path: Environment credit allocation and overage controls are reached through Licensing > Products > Copilot Studio > Summary > Copilot Studio > Manage Copilot Credits. | Found: Under the Copilot Studio heading, select Manage Copilot Credits or Manage sessions. In the allocation panel, select an environment and specify the number of Copilot Credits to allocate in the Copilot Credits textbox. | Fix: Complete the allocation path in front matter and the table as 'Licensing > Products > Copilot Studio > Summary > Copilot Studio > Manage Copilot Credits > environment > Copilot Credits'. In the note name 'Capacity overages', 'Draw from the available capacity in my tenant' and 'Bill to my pay-as-you-go billing plan' on that panel. | Source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-messages-capacity
 - [supported, minor] controls[4].ui; Governance controls / admin-path: Quiet times are reached through Customer Insights - Journeys > Settings > Customer engagement > Quiet times. | Found: To set up quiet times, go to Settings > Customer engagement > Quiet times. If no quiet time setting exists, select the New button ... Once you select a quiet time setting ... Select Edit next to "No quiet time" for that channel. | Fix: Complete the existing-setting path in front matter and the table as 'Settings > Customer engagement > Quiet times > quiet time setting > Edit'. State in the note that Edit is beside the channel's quiet hours, and New is used if no quiet time setting exists. | Source: https://learn.microsoft.com/dynamics365/customer-insights/journeys/real-time-marketing-quiet-times
-- [contradicted, minor] Governance guidance: At rollout, first bullet; After rollout, first bullet / consistency: The checklist names prerequisite and reporting controls that are not represented in the controls table. | Found: "accept the prerequisites"; "Review credit consumption in the Copilot Studio licensing reports and the environment's capacity status." The table has enablement, allocation, data movement and quiet times rows, but no AI prompts or reporting row. | Fix: Replace the first At rollout bullet with 'Turn on Use AI agents for the chosen environment or environment group and enable only Outreach Optimization Agent in AI Hub.' Remove the first After rollout bullet about licensing reports and capacity status. Do not add control rows.
+- [contradicted, minor] Governance guidance: At rollout, first bullet / consistency: The checklist asks administrators to accept prerequisites, including AI prompts, but the controls table has no AI prompts row. | Found: "accept the prerequisites"; the table lists AI agents availability, individual agent enablement, capacity, data movement and quiet times, but no AI prompts control. | Fix: Replace the first At rollout bullet with 'Turn on Use AI agents for the chosen environment or environment group and enable only Outreach Optimization Agent in AI Hub.' Do not add a control row.
+- [contradicted, minor] Governance guidance: After rollout, first bullet / consistency: The checklist asks administrators to review licensing reports and environment capacity status, but the controls table has no reporting row. | Found: "Review credit consumption in the Copilot Studio licensing reports and the environment's capacity status." The table gives allocation and overage configuration, not reporting. | Fix: Remove the first After rollout bullet about licensing reports and capacity status. Do not add a control row.
 -->

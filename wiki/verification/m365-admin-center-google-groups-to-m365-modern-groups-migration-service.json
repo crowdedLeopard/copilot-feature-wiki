@@ -3,7 +3,7 @@
   "roadmapId": 470024,
   "title": "Microsoft 365 admin center: migrate Google Groups to Microsoft 365 Groups",
   "status": "verified",
-  "date": "2026-12-26",
+  "date": "2027-01-02",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 56,
-    "confirmed": 56,
+    "claims": 61,
+    "confirmed": 61,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately distinguishes the planned migration service from the documented Google Identity Sync tool and existing group controls. The administration paths and Graph operations are supported, and searches did not find documentation settling the service's licensing, default or migration-specific controls.",
+  "summary": "The briefing passes: its roadmap facts and existing group controls are supported, and it distinguishes the planned migration service from Google Identity Sync. The rate-limited Learn links opened successfully; targeted searches did not find published defaults, licensing or controls for this specific service.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing",
+      "where": "What's changing; title; summary; rationale: risk",
       "type": "record",
-      "claim": "Microsoft plans a first-party Google Groups migration service.",
+      "claim": "Microsoft plans a first-party service for migrating Google Groups to Microsoft 365 Groups.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Google Groups to M365 Modern Groups Migration Service is a 1st party service for migrating Google groups",
@@ -37,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing",
+      "where": "What's changing; title; summary",
       "type": "record",
-      "claim": "The planned service is a feature in the Microsoft 365 admin center.",
+      "claim": "The planned service is a new feature in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "with the M365 Admin center as a new feature",
@@ -48,31 +48,31 @@
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing",
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The service is planned to migrate Google Groups into Microsoft 365 Groups.",
+      "claim": "The roadmap describes automatic creation of destination Microsoft 365 Groups.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "service for migrating Google groups with the M365 Admin center as a new feature",
+      "quote": "would have the ability to automatically create the groups, its members, member conversations and all permissions to M365 Groups",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing; Risk assessment; rationale: risk",
+      "where": "What's changing; summary; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes automatic creation of destination groups.",
+      "claim": "The roadmap includes automatically creating the groups' members in Microsoft 365 Groups.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "would have the ability to automatically create the groups",
+      "quote": "automatically create the groups, its members, member conversations and all permissions to M365 Groups",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "where": "What's changing; summary; Why it matters; Risk assessment: Data exposure, Change & support",
       "type": "record",
-      "claim": "The planned migration includes group members.",
+      "claim": "The roadmap includes migrating member conversations into Microsoft 365 Groups.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "automatically create the groups, its members, member conversations and all permissions to M365 Groups",
@@ -81,9 +81,9 @@
     },
     {
       "n": 6,
-      "where": "summary; What's changing; Risk assessment: Data exposure and Change & support; rationale: risk",
+      "where": "What's changing; summary; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes migrating member conversations into destination Microsoft 365 Groups.",
+      "claim": "The roadmap says all permissions are migrated to Microsoft 365 Groups.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "automatically create the groups, its members, member conversations and all permissions to M365 Groups",
@@ -92,31 +92,42 @@
     },
     {
       "n": 7,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says all permissions are migrated to Microsoft 365 Groups.",
+      "claim": "The planned service avoids recreating the groups by hand.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "member conversations and all permissions to M365 Groups",
+      "quote": "without the need to recreate the groups which is the only solution for customers moving from Google.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "What's changing",
+      "where": "What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The planned service avoids recreating groups by hand.",
+      "claim": "The roadmap's target audience is customers moving from Google to Microsoft 365.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "without the need to recreate the groups",
+      "quote": "so that Google compete customers moving to M365 would have the ability",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft 365 and Microsoft 365 Admin Center as products.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365\", \"Microsoft 365 Admin Center\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: status; summary; What's changing; Risk assessment; Open questions",
       "type": "record",
-      "claim": "The roadmap status remains In development.",
+      "claim": "The roadmap record still lists the service as In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -124,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The roadmap preview target is January CY2025.",
+      "claim": "The roadmap's preview target is January CY2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"January CY2025\"",
@@ -135,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap general availability target is February CY2025.",
+      "claim": "The roadmap's general availability target is February CY2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"February CY2025\"",
@@ -146,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -157,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Web is the listed platform.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -168,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "General Availability and Preview are the listed release phases.",
+      "claim": "The roadmap lists General Availability and Preview as release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -179,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: roadmapModified; What's changing; Risk assessment",
+      "n": 16,
+      "where": "front matter: roadmapModified; What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "The record was last modified on 22 November 2024.",
+      "claim": "The supplied roadmap record was last modified on 22 November 2024.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2024-11-22T23:15:35\"",
@@ -190,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "What's changing",
-      "type": "record",
-      "claim": "Both roadmap targets are in the past as of this run.",
+      "type": "date",
+      "claim": "Both the January and February CY2025 targets are in the past on the run date, 2 January 2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"February CY2025\", \"previewDate\": \"January CY2025\"",
@@ -201,24 +212,13 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "Scope; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap targets customers moving from Google to Microsoft 365.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Google compete customers moving to M365 would have the ability to automatically create the groups",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 18,
-      "where": "What's changing; front matter: licensing.notes; Cost and licensing",
+      "where": "What's changing; front matter: licensing.notes; Cost and licensing; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the full roadmap service.",
+      "claim": "Microsoft Learn does not yet describe this specific Google Groups conversation-and-permissions migration service.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Google Groups\" \"migration\" \"conversations\" Microsoft 365 admin center migration service; opened Google Identity Sync, Data Migration and consolidated-gws-migration. These describe identity sync, other workloads or future Groups workloads, not this full service.",
+      "quote": "Searched: \"Google Groups to M365 Modern Groups Migration Service\" 470024. Opened Google Identity Sync and Consolidated migration of data from Google Workspace to Microsoft 365 Exchange; neither documents this specific service.",
       "severity": null,
       "fix": null
     },
@@ -226,7 +226,7 @@
       "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Google Identity Sync provides one-way user and group identity synchronisation from Google Workspace to Microsoft 365.",
+      "claim": "Google Identity Sync provides one-way synchronization of user identities from Google Workspace to Microsoft 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/google-identity-sync",
       "quote": "Google Identity Sync provides one-way synchronization of user and group identities from Google Workspace to Microsoft 365.",
@@ -235,12 +235,12 @@
     },
     {
       "n": 20,
-      "where": "What's changing; Governance guidance: Before rollout",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Google Identity Sync synchronises groups whose email addresses belong to mapped domains.",
+      "claim": "Google Identity Sync provides one-way synchronization of group identities from Google Workspace to Microsoft 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/google-identity-sync",
-      "quote": "Only Google Workspace groups whose email addresses belong to the mapped domains are synchronized.",
+      "quote": "Google Identity Sync provides one-way synchronization of user and group identities from Google Workspace to Microsoft 365.",
       "severity": null,
       "fix": null
     },
@@ -248,10 +248,10 @@
       "n": 21,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Google Identity Sync maps each eligible source Google Workspace group to a Microsoft 365 unified group.",
+      "claim": "Google Identity Sync maps Google Workspace groups whose email addresses belong to mapped domains to Microsoft 365 unified groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/google-identity-sync",
-      "quote": "Each source Google Workspace group is mapped to a Microsoft 365 unified group, using the default Microsoft 365 domain for the group email address.",
+      "quote": "Only Google Workspace groups whose email addresses belong to the mapped domains are synchronized. Each source Google Workspace group is mapped to a Microsoft 365 unified group, using the default Microsoft 365 domain for the group email address.",
       "severity": null,
       "fix": null
     },
@@ -259,7 +259,7 @@
       "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Google Identity Sync synchronises owners and members.",
+      "claim": "Google Identity Sync synchronizes group owners.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/google-identity-sync",
       "quote": "If a destination owner or member doesn't exist in the Microsoft 365 group, the user is added with the appropriate role (Owner or Member).",
@@ -269,66 +269,66 @@
     {
       "n": 23,
       "where": "What's changing",
-      "type": "absence",
-      "claim": "The Google Identity Sync page documents identity synchronisation rather than conversation migration.",
+      "type": "behaviour",
+      "claim": "Google Identity Sync synchronizes group members.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Google Groups\" \"migration\" \"conversations\" Microsoft 365 admin center migration service; read the complete Google Identity Sync page, including group mapping, member sync and re-sync. It describes identities and memberships, not conversation migration.",
+      "source": "https://learn.microsoft.com/sharepointmigration/google-identity-sync",
+      "quote": "The group synchronization process also synchronizes members of Google Workspace groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Microsoft 365 group membership grants access to the group's shared content.",
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The Google Identity Sync page documents identity synchronization rather than conversation migration.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/create-groups/office-365-groups",
-      "quote": "It simplifies access management by automatically granting users permissions to shared resources when you add them to a group.",
+      "source": null,
+      "quote": "Searched: \"Google Groups\" migration service admin center availability approval roles permissions conversations. Opened and read Google Identity Sync in full, including Sync Google Workspace groups, Members sync and Group re-sync; it gives no conversation migration procedure.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The sources do not state the migration service's default behaviour on arrival.",
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft 365 group membership grants access to the group's shared resources, including its shared inbox.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Google Groups to M365\" migration service tenant enable default admin approval; read the roadmap, Google Identity Sync and consolidated-gws-migration. No passage states the full service's on-arrival default.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/create-groups/office-365-groups",
+      "quote": "It simplifies access management by automatically granting users permissions to shared resources when you add them to a group.\nA shared Outlook inbox.\nMembers - Access all group resources but can't change group settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Why it matters; rationale: impact",
-      "type": "absence",
-      "claim": "No source found says the planned service changes existing behaviour for tenants that do not migrate.",
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "FastTrack's Gmail, Contacts and Calendar migration lists Google Groups among the items it does not migrate.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Google Groups to M365\" migration service tenant enable default admin approval; read the roadmap, Google Identity Sync and consolidated-gws-migration. None states that this roadmap service changes existing behaviour without a migration.",
+      "source": "https://learn.microsoft.com/microsoft-365/fasttrack/data-migration",
+      "quote": "Google Workspace environment (Gmail, Contacts, and Calendar only)\nWhat doesn't migrate\n- Google Groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "FastTrack's Gmail, Contacts and Calendar migration lists Google Groups as not migrated.",
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "How this specific migration service maps Google permissions to Microsoft 365 roles is not documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/fasttrack/data-migration",
-      "quote": "Google Workspace environment (Gmail, Contacts, and Calendar only) ... What doesn't migrate ... Google Groups.",
+      "source": null,
+      "quote": "Searched: \"Google Groups\" migration service admin center availability approval roles permissions conversations. Opened Google Identity Sync and Consolidated migration; neither describes permission mapping for this specific service.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Risk assessment: Data exposure; Open questions",
+      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "The full service's mapping of Google permissions and external members to Microsoft 365 roles is not documented.",
+      "claim": "The planned migration service's treatment of external Google group members remains undocumented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Google Groups\" migration Microsoft Graph PowerShell API tenant switch approval permissions identity; \"Google Groups\" \"migration\" \"conversations\" Microsoft 365 admin center migration service. Read Google Identity Sync; its mappings are for that tool, not this service.",
+      "quote": "Searched: \"Google Groups\" migration service admin center availability approval roles permissions conversations. Opened Google Identity Sync; its external-user exclusion concerns identity synchronization, not the roadmap's conversation-and-permissions service.",
       "severity": null,
       "fix": null
     },
@@ -336,7 +336,7 @@
       "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Google Identity Sync maps Google Owner and Manager roles to Microsoft 365 Owner.",
+      "claim": "Google Identity Sync maps a Google Workspace group Owner to a Microsoft 365 group Owner.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/google-identity-sync",
       "quote": "Google Workspace group members with the Owner or Manager role are mapped to the Owner role in the corresponding Microsoft 365 group.",
@@ -347,10 +347,10 @@
       "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Google Identity Sync maps the Google Member role to Microsoft 365 Member.",
+      "claim": "Google Identity Sync maps a Google Workspace group Manager to a Microsoft 365 group Owner.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/google-identity-sync",
-      "quote": "Google Workspace group members with the Member role are mapped to the Member role in the Microsoft 365 group.",
+      "quote": "Google Workspace group members with the Owner or Manager role are mapped to the Owner role in the corresponding Microsoft 365 group.",
       "severity": null,
       "fix": null
     },
@@ -358,10 +358,10 @@
       "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Google Identity Sync does not synchronise external users.",
+      "claim": "Google Identity Sync maps a Google Workspace group Member to a Microsoft 365 group Member.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/google-identity-sync",
-      "quote": "External users and custom-permission members are not synchronized.",
+      "quote": "Google Workspace group members with the Member role are mapped to the Member role in the Microsoft 365 group.",
       "severity": null,
       "fix": null
     },
@@ -369,7 +369,7 @@
       "n": 32,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Google Identity Sync does not synchronise custom-permission members.",
+      "claim": "Google Identity Sync does not synchronize external users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/google-identity-sync",
       "quote": "External users and custom-permission members are not synchronized.",
@@ -378,12 +378,12 @@
     },
     {
       "n": 33,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "The Users can create Microsoft 365 groups setting governs users.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Google Identity Sync does not synchronize custom-permission members.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/users/groups-self-service-management",
-      "quote": "These settings are for users and don't affect service principals.",
+      "source": "https://learn.microsoft.com/sharepointmigration/google-identity-sync",
+      "quote": "External users and custom-permission members are not synchronized.",
       "severity": null,
       "fix": null
     },
@@ -391,29 +391,51 @@
       "n": 34,
       "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "The group-creation setting does not affect service principals.",
+      "claim": "The Users can create Microsoft 365 groups setting governs users' ability to create Microsoft 365 groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/users/groups-self-service-management",
-      "quote": "even if you set these settings to No, the service principal can still create groups.",
+      "quote": "The group settings enable you to control who can create security and Microsoft 365 groups.\nThese settings are for users and don't affect service principals.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Risk assessment: Security & identity; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "The identity under which the planned service creates groups is not documented.",
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "The Users can create Microsoft 365 groups setting does not affect service principals.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Google Groups\" migration Microsoft Graph PowerShell API tenant switch approval permissions identity; \"Google Groups to M365\" migration service tenant enable default admin approval. Read Google Identity Sync and consolidated-gws-migration; neither identifies this service's executing identity.",
+      "source": "https://learn.microsoft.com/entra/identity/users/groups-self-service-management",
+      "quote": "These settings are for users and don't affect service principals. For example, if you had a service principal with permissions to create groups, even if you set these settings to No, the service principal can still create groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Risk assessment: Security & identity",
+      "where": "Risk assessment: Security & identity; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "The identity under which the planned migration service creates groups is not described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Google Groups Microsoft 365 Groups conversation migration service admin tenant switch Graph API approval prerequisites rollout. Opened Google Identity Sync, Consolidated migration and Entra self-service group management; no creating identity for this service was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Risk assessment; Governance controls; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Whether the group-creation restriction applies to this migration service is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Google Groups\" \"migration\" \"default\" \"EnableGroupCreation\". Opened Google Identity Sync and Set up self-service group management in Microsoft Entra ID; the latter excludes service principals, and the migration service's creating identity is unspecified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity; Open questions",
       "type": "behaviour",
-      "claim": "Google Identity Sync warns that re-sync can remove owner and member assignments added only in Microsoft 365.",
+      "claim": "Google Identity Sync warns that re-sync can remove member and owner assignments added only in Microsoft 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/google-identity-sync",
       "quote": "Re-sync can remove member and owner assignments added only in Microsoft 365.",
@@ -421,43 +443,65 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Approval of individual runs and re-run behaviour are not described for the full roadmap service.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Google Groups to M365\" migration service tenant enable default admin approval; \"Google Groups\" migration Microsoft Graph PowerShell API tenant switch approval permissions identity. Read Google Identity Sync and consolidated-gws-migration; no full-service run approval or re-run procedure.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.model and notes; summary; Cost and licensing; rationale: cost; Open questions",
-      "type": "licensing",
-      "claim": "A licence or meter covering the migration service has not yet been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Google Groups\" migration service license pricing meter prerequisites role default enable; \"Google Groups\" \"migration\" \"group conversations\" pricing licensing. Read Google Identity Sync, Data Migration and Groups overview; none states entitlement or a meter for this migration service.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap record names no licence or meter.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft has not said whether an administrator approves each run of this specific migration service.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Google Groups to M365 Modern Groups Migration Service is a 1st party service for migrating Google groups with the M365 Admin center as a new feature",
+      "source": null,
+      "quote": "Searched: Google Groups Microsoft 365 Groups conversation migration service admin tenant switch Graph API approval prerequisites rollout. Opened Google Identity Sync and Consolidated migration; neither documents approvals for this service.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
+      "where": "front matter: licensing.model, licensing.notes; summary; Cost and licensing; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is unknown because no licence covering this specific migration service has been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center Google Groups migration service licensing price meter. Opened Google Identity Sync, Data Migration, Microsoft 365 Groups overview and Consolidated migration; no entitlement for this specific migration service was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "A price or meter for this specific migration service is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center Google Groups migration service licensing price meter. Opened Data Migration, Google Identity Sync, Microsoft 365 Groups overview and Consolidated migration; no price or meter for this service was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The roadmap item names no licence for the service.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Google Groups\" \"migration\" \"license\" pricing Microsoft 365; read the complete supplied roadmap record, including description and moreInfoLink, which is null; it names no licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The roadmap item names no meter for the service.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 admin center Google Groups migration service licensing price meter; read the complete supplied roadmap record, including description and moreInfoLink, which is null; it names no meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Users synchronised by Google Identity Sync require licences for the destination Microsoft 365 services.",
+      "claim": "The Google Identity Sync page says synchronized users need the licences required for the Microsoft 365 services being migrated to.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/google-identity-sync",
       "quote": "Once user synchronization is complete and verified, assign users the licenses required for the Microsoft 365 services you're migrating to.",
@@ -465,87 +509,87 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Prerequisites for the full roadmap migration service are not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Google Groups\" migration service license pricing meter prerequisites role default enable; read Google Identity Sync and consolidated-gws-migration. Their prerequisites concern identity sync, Mail or Drive, not the full Groups-and-conversations service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Scope; controls[0].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "An admin role for operating the planned service is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Google Groups\" migration service license pricing meter prerequisites role default enable; \"Google Groups to M365\" migration service tenant enable default admin approval. Read Google Identity Sync and consolidated-gws-migration; no role stated for the full service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "The service's rollout mechanics are not documented beyond the roadmap targets.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Google Groups to M365\" migration service tenant enable default admin approval; read the roadmap, Google Identity Sync and consolidated-gws-migration. No rollout procedure or tenant deployment mechanics for the full service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
+      "n": 45,
       "where": "Scope",
       "type": "availability",
       "claim": "Google Identity Sync is available to tenants with fewer than 300 licensed users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepointmigration/google-identity-sync",
-      "quote": "This feature is available to tenants with fewer than 300 licensed users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[0].ui and api; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not documented a tenant switch or API controlling availability of the full roadmap service.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Google Groups to M365\" migration service tenant enable default admin approval; \"Google Groups\" \"migration\" Graph API PowerShell migration service. Read Google Identity Sync and consolidated-gws-migration; no switch or API for this full service.",
+      "quote": "This feature is available to tenants with fewer than 300 licensed users. Support for tenants with more than 300 licensed users will be available in a future release.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "The group-creation control is at Microsoft Entra ID > All groups > Groups > General settings > Users can create Microsoft 365 groups in Azure portals, API or PowerShell in the Microsoft Entra admin center.",
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Prerequisites for this specific Google Groups migration service are not yet documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/users/groups-self-service-management",
-      "quote": "Select Microsoft Entra ID. ... Select All groups > Groups, and then select General settings. ... Set Users can create Microsoft 365 groups in Azure portals, API or PowerShell to Yes or No.",
+      "source": null,
+      "quote": "Searched: Google Groups Microsoft 365 Groups conversation migration service admin tenant switch Graph API approval prerequisites rollout. Opened Google Identity Sync and Consolidated migration; results describe neighbouring mailbox and Drive tools, not this service's prerequisites.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "PATCH /v1.0/groupSettings/{groupSettingId} updates tenant-wide group settings.",
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Rollout mechanics for this specific migration service are not yet documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/groupsetting-update?view=graph-rest-1.0",
-      "quote": "Update a tenant-wide setting. PATCH /groupSettings/{groupSettingId} ... PATCH https://graph.microsoft.com/v1.0/groupSettings/84af2ca5-c274-41bf-86e4-6e374ec4def6",
+      "source": null,
+      "quote": "Searched: Google Groups Microsoft 365 Groups conversation migration service admin tenant switch Graph API approval prerequisites rollout. Opened Consolidated migration and Google Identity Sync; neither gives this service's rollout mechanics.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "controls[1].note",
+      "where": "controls[0].ui; controls[0].api; controls[0].note; Scope; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant switch, required role or API specific to this Google Groups migration service is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Google Groups Microsoft 365 Groups conversation migration service admin tenant switch Graph API approval prerequisites rollout. Opened Google Identity Sync, Consolidated migration, Entra group management and Graph references; no service-specific switch, role or API was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].ui; Governance controls: Who can create Microsoft 365 groups",
+      "type": "admin-path",
+      "claim": "The Entra admin center path is Microsoft Entra ID > All groups > Groups > General settings > Users can create Microsoft 365 groups in Azure portals, API or PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/users/groups-self-service-management",
+      "quote": "Select Microsoft Entra ID.\nSelect All groups > Groups, and then select General settings.\nSet Users can create Microsoft 365 groups in Azure portals, API or PowerShell to Yes or No.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].api; Governance controls: Who can create Microsoft 365 groups",
       "type": "command",
-      "claim": "The group-creation restriction is configured with EnableGroupCreation through the group setting's values collection.",
+      "claim": "PATCH /v1.0/groupSettings/{groupSettingId} updates tenant-wide Microsoft Graph group settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/groupsetting-update?view=graph-rest-1.0",
+      "quote": "Update a tenant-wide setting.\nPATCH /groupSettings/{groupSettingId}\nPATCH https://graph.microsoft.com/v1.0/groupSettings/84af2ca5-c274-41bf-86e4-6e374ec4def6",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The group-setting update operation sets values through the request body's values collection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/groupsetting-update?view=graph-rest-1.0",
+      "quote": "values | settingValue collection | The updated set of values. You must include the entire collection set. You cannot update a single set of values.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "EnableGroupCreation is the group-setting value used to configure who can create Microsoft 365 groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/users/groups-self-service-management",
       "quote": "To configure the Users can create Microsoft 365 groups in Azure portals, API or PowerShell setting by using Microsoft Graph, configure the EnableGroupCreation object in the groupSettings object.",
@@ -553,65 +597,43 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[1].note; Risk assessment; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Whether the user group-creation restriction governs this migration service is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Google Groups\" migration Microsoft Graph PowerShell API tenant switch approval permissions identity. Read groups-self-service-management, Google Identity Sync and consolidated-gws-migration; the control excludes service principals and the service's executing identity is not stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "Group owners and members are managed at Teams & groups > Active teams & groups > group > Membership > Owners or Members > Add or X in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups",
-      "quote": "expand Teams & groups ... Active teams & groups. ... Click the name of the group ... On the Membership tab, choose if you want to manage Owners or Members. ... Choose Add to add someone or click X to remove someone.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[2].api and note",
-      "type": "command",
-      "claim": "POST /v1.0/groups/{group-id}/members/$ref adds a member, not an owner, to a Microsoft 365 group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0",
-      "quote": "Add a member to a security or Microsoft 365 group. ... POST https://graph.microsoft.com/v1.0/groups/{group-id}/members/$ref",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[2].note",
-      "type": "command",
-      "claim": "The POST member operation uses @odata.id in its request body to reference the user being added.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0",
-      "quote": "supply a JSON object that contains an @odata.id property with a reference by ID to a supported group member object type. ... only users can members of Microsoft 365 groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 53,
-      "where": "controls[2].note; Governance controls; Governance guidance; rationale: risk",
-      "type": "applicability",
-      "claim": "Existing Microsoft 365 group membership controls can manage owners and members of destination Microsoft 365 groups.",
+      "where": "controls[2].ui; controls[2].note; Governance controls; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Owners and members can be added or removed in the Microsoft 365 admin center at Teams & groups > Active teams & groups > group > Membership > Owners or Members > Add or X.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups",
-      "quote": "After you have created a Microsoft 365 group and added group members, you can configure your group. You can edit the group name or description, manage owners or members",
+      "quote": "In the admin center, expand Teams & groups, and then click Active teams & groups.\nClick the name of the group you want to manage to open the settings pane.\nOn the Membership tab, choose if you want to manage Owners or Members.\nChoose Add to add someone or click X to remove someone.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Governance controls",
+      "where": "controls[2].api; controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "POST /v1.0/groups/{group-id}/members/$ref adds a member, rather than an owner, to a Microsoft 365 group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0",
+      "quote": "Add a member to a security or Microsoft 365 group.\nPOST https://graph.microsoft.com/v1.0/groups/{group-id}/members/$ref",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "The add-member request body sets @odata.id to a reference to the user being added.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0",
+      "quote": "When using the POST /groups/{group-id}/members/$ref syntax, supply a JSON object that contains an @odata.id property with a reference by ID to a supported group member object type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls: role requirement for the Entra setting",
       "type": "role",
-      "claim": "The cited Entra UI procedure requires at least Global Administrator.",
+      "claim": "The cited Entra UI procedure requires signing in as at least a Global Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/users/groups-self-service-management",
       "quote": "Sign in to the Microsoft Entra admin center as at least a Global Administrator.",
@@ -619,37 +641,70 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Governance controls",
+      "n": 57,
+      "where": "Governance controls: delegated Graph member addition",
       "type": "role",
-      "claim": "In delegated scenarios, adding group members through Graph requires a supported role such as Groups Administrator, a qualifying custom role, or group ownership.",
+      "claim": "In delegated scenarios, the signed-in user adding members through Graph must also have a supported Entra role or qualify as a group owner.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0",
-      "quote": "In delegated scenarios, the signed-in user must also be assigned a supported Microsoft Entra role or a custom role with the microsoft.directory/groups/members/update role permission. ... Group owners ... Groups Administrator",
+      "quote": "In delegated scenarios, the signed-in user must also be assigned a supported Microsoft Entra role or a custom role with the microsoft.directory/groups/members/update role permission.\nGroup owners",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The record lists Microsoft 365 and Microsoft 365 Admin Center as products.",
+      "n": 58,
+      "where": "Governance controls: delegated Graph member addition",
+      "type": "role",
+      "claim": "Groups Administrator is a supported role for delegated Graph member addition.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft 365\", \"Microsoft 365 Admin Center\"]",
+      "source": "https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0",
+      "quote": "The following roles are the least privileged roles that are supported for this operation, except for role-assignable groups:\nGroups Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls: delegated Graph member addition",
+      "type": "role",
+      "claim": "Group owners are supported for delegated Graph member addition to ordinary Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0",
+      "quote": "The following roles are the least privileged roles that are supported for this operation, except for role-assignable groups:\nGroup owners",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "front matter: defaultState; summary; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The migration service's default state on arrival is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Google Groups\" \"migration\" \"default\" \"EnableGroupCreation\". Read the roadmap description, Google Identity Sync and Consolidated migration; none states the default for this specific service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Why it matters; rationale: impact",
+      "type": "absence",
+      "claim": "No source describes a change to existing behaviour for tenants that do not choose to migrate Google Groups.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Google Groups to M365 Modern Groups Migration Service\" 470024. Read the roadmap, Google Identity Sync and Consolidated migration; no automatic change to non-migrating tenants' existing behaviour is described.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-26T22:54:21.783Z",
+    "at": "2027-01-02T10:36:59.581Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -660,38 +715,38 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepointmigration/google-identity-sync",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/fasttrack/data-migration",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/users/groups-self-service-management",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/groupsetting-update?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/create-groups/office-365-groups",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -700,7 +755,7 @@
         "side": "ui",
         "governs": "Who can create Microsoft 365 groups",
         "docs": "https://learn.microsoft.com/entra/identity/users/groups-self-service-management",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Microsoft Entra ID",
           "All groups",
@@ -708,23 +763,29 @@
           "General settings",
           "Users can create Microsoft 365 groups in Azure portals, API or PowerShell"
         ],
-        "missing": []
+        "missing": [
+          "Microsoft Entra ID",
+          "All groups",
+          "Groups",
+          "General settings",
+          "Users can create Microsoft 365 groups in Azure portals, API or PowerShell"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Who can create Microsoft 365 groups",
         "docs": "https://learn.microsoft.com/graph/api/groupsetting-update?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/groupSettings",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Owners and members of a migrated Microsoft 365 group",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/create-groups/manage-groups",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Teams & groups",
           "Active teams & groups",
@@ -733,6 +794,10 @@
           "Add or X"
         ],
         "missing": [
+          "Teams & groups",
+          "Active teams & groups",
+          "Membership",
+          "Owners or Members",
           "Add or X"
         ]
       },
@@ -741,7 +806,7 @@
         "side": "api",
         "governs": "Owners and members of a migrated Microsoft 365 group",
         "docs": "https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/groups/members",
         "found": false
       }
@@ -783,6 +848,12 @@
       "date": "2026-12-26",
       "status": "held",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-26",
+      "status": "verified",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -3,7 +3,7 @@
   "roadmapId": 578070,
   "title": "Dynamics 365 Customer Service: supervisors can edit and override submitted quality evaluations",
   "status": "verified",
-  "date": "2026-12-26",
+  "date": "2027-01-02",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,139 +14,18 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 62,
+    "claims": 64,
+    "confirmed": 64,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "Pass. The roadmap facts, editing permissions and both governance controls are supported. The briefing distinguishes the roadmap's treatment of expired evaluations from Learn and appropriately leaves edit-specific charges and override audit event names open.",
+  "summary": "The briefing passes: the editing requirements, navigation paths and API operations are supported by Microsoft documentation, and the release details match the roadmap. It accurately distinguishes the roadmap's treatment of expired evaluations from Learn's completed-evaluation prerequisite, without inventing an edit price or rollout default.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "Quality Managers can edit and override submitted quality evaluations in Dynamics 365 Customer Service.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature enables Quality Managers to edit and override evaluation results even after they are marked as completed or expired.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap says completed evaluations remain read-only by default to preserve integrity.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "While completed evaluations remain read-only by default to preserve integrity, supervisors can initiate an Edit action",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes Edit as a way to correct incorrect AI predictions or manual assessment errors.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "supervisors can initiate an Edit action when discrepancies are identified, such as incorrect AI predictions or errors in manual assessments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "The roadmap includes AI-assisted evaluations in the editing capability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The capability is available across AI-assisted, AI agent-generated, and manual evaluations",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "The roadmap includes AI agent-generated evaluations in the editing capability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The capability is available across AI-assisted, AI agent-generated, and manual evaluations",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "The roadmap includes manual evaluations in the editing capability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The capability is available across AI-assisted, AI agent-generated, and manual evaluations",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap describes editing evaluations marked completed or expired.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "edit and override evaluation results even after they are marked as completed or expired.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing; Risk assessment: Security & identity; Open questions",
-      "type": "record",
-      "claim": "The roadmap says audit signals track who edited an evaluation.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "All changes are tracked through audit signals, including who made the edit and when",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing; Risk assessment: Security & identity; Open questions",
-      "type": "record",
-      "claim": "The roadmap says audit signals track when an evaluation was edited.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "All changes are tracked through audit signals, including who made the edit and when",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap says overridden evaluations are flagged.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "overridden evaluations are clearly flagged.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "Why it matters; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap describes overrides as making evaluation records the final validated view for reporting and compliance reviews.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This ensures that evaluation records represent the final, validated view of agent performance and interaction quality. This ensures full transparency for reporting, compliance, and downstream reviews.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -157,7 +36,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 2,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is July CY2026.",
@@ -168,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 3,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap provides no preview date.",
@@ -179,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 4,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -190,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and names no other cloud.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and no other cloud.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -201,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists the Web platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -212,129 +91,63 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "Scope",
+      "n": 7,
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap describes the capability as enabled by admins, makers or marketers for end users.",
+      "claim": "The record associates this item with Microsoft Copilot (Microsoft 365) and Dynamics 365 Customer Service.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Enabled for: Enabled by admins/makers/marketers for end users",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Customer Service\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing: editing procedure",
-      "type": "admin-path",
-      "claim": "The editing route is Copilot Service workspace > Service > Evaluations > completed evaluation > Edit, followed by updating answers and Submit.",
+      "n": 8,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The record describes the capability as enabled by admins, makers or marketers for end users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
-      "quote": "In the site map of Copilot Service workspace, go to Evaluations in Service. Select and open an evaluation with the status Completed. Select Edit. Update the answers as required. Select Submit to apply your changes.",
+      "source": "roadmap record",
+      "quote": "Enabled by admins/makers/marketers for end users",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing: editing procedure",
+      "n": 9,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not explicitly stated Edit's rollout default or whether a separate administrator enablement step is required.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dynamics 365 quality evaluation Edit submitted evaluations enabled by default admin enable override submitted. Read roadmap record, Use evaluations and Manage quality evaluation; none specifies Edit's rollout default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.model and notes; rationale: cost",
+      "type": "licensing",
+      "claim": "Quality evaluation uses the Copilot Credits consumption model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
+      "quote": "Set up Microsoft Copilot credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing",
       "type": "behaviour",
-      "claim": "A submitted evaluation initially opens read-only.",
+      "claim": "Supervisors can edit and override evaluation results after submission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
-      "quote": "When you submit an evaluation, it initially appears in a read-only view.",
+      "quote": "Edit evaluations and modify responses in an evaluation after you submit it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Edits do not take effect until the evaluation is resubmitted.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
-      "quote": "Changes don't take effect until you resubmit the evaluation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "In progress evaluations cannot be edited and Edit is disabled for nonsubmitted evaluations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
-      "quote": "You can't edit evaluations that are in In progress status. The Edit action remains disabled for nonsubmitted evaluations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Scope; Open questions",
-      "type": "behaviour",
-      "claim": "Learn requires an evaluation to be submitted (completed) before editing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
-      "quote": "The evaluation must be submitted (completed).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing; Risk assessment: Change & support; Open questions",
-      "type": "behaviour",
-      "claim": "Learn describes Expired as a state in which the evaluator can no longer open the evaluation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
-      "quote": "Expired | The due date provided in the evaluation criteria expired and the evaluator can no longer open the evaluation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Cost and licensing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The system regenerates the evaluation summary on submission when an evaluator changes answers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
-      "quote": "As an evaluator, when you update evaluation responses, the system regenerates the summary upon submission to reflect the finalized evaluation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Cost and licensing",
-      "type": "behaviour",
-      "claim": "If answers do not change, the system skips summary regeneration to optimise performance and cost.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
-      "quote": "If you don't make any changes, the system skips summary regeneration to optimize performance and cost.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Risk assessment: Security & identity; Open questions",
-      "type": "behaviour",
-      "claim": "The Evaluation table documents a Submission Overridden column indicating whether the submission has been overridden.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_evaluation",
-      "quote": "Description | Indicates whether the evaluation submission has been overridden. DisplayName | Submission Overridden. LogicalName | msdyn_isevaluationedited",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Why it matters; Scope; controls[0].note; Governance controls; rationale: risk",
-      "type": "role",
-      "claim": "The Quality Admin role satisfies the role requirement for editing a submitted evaluation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
-      "quote": "You have the Quality Admin or the Quality Manager role, or the Override submitted evaluation (Miscellaneous privilege) added to your role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "summary; Why it matters; Scope; controls[0].note; Governance controls; rationale: risk",
+      "n": 12,
+      "where": "summary; Why it matters; Risk assessment; controls[0].note; Scope; rationale: risk",
       "type": "role",
       "claim": "The Quality Manager role satisfies the role requirement for editing a submitted evaluation.",
       "status": "supported",
@@ -344,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Security & identity; Scope; controls[0].note; Governance controls; rationale: risk",
+      "n": 13,
+      "where": "Why it matters; Risk assessment; controls[0].note; Scope; rationale: risk",
       "type": "role",
-      "claim": "The Override submitted evaluation privilege added to another role satisfies the editing role requirement.",
+      "claim": "The Quality Admin role satisfies the role requirement for editing a submitted evaluation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
       "quote": "You have the Quality Admin or the Quality Manager role, or the Override submitted evaluation (Miscellaneous privilege) added to your role.",
@@ -355,10 +168,21 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 14,
+      "where": "Risk assessment; controls[0].note; Scope; Governance controls; rationale: risk",
+      "type": "role",
+      "claim": "Adding Override submitted evaluation to another role also permits its holders to edit a submitted evaluation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
+      "quote": "You have the Quality Admin or the Quality Manager role, or the Override submitted evaluation (Miscellaneous privilege) added to your role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "The override privilege is prvOverrideSubmittedEval under Miscellaneous privileges for Evaluation (msdyn_evaluation).",
+      "claim": "Override submitted evaluation is the prvOverrideSubmittedEval miscellaneous privilege on Evaluation (msdyn_evaluation).",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
       "quote": "In Power Platform admin center, search for the Evaluation (msdyn_evaluation) table and the Miscellaneous privileges > Override Submitted evaluation (prvOverrideSubmittedEval) privilege.",
@@ -366,10 +190,373 @@
       "fix": null
     },
     {
+      "n": 16,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says completed evaluations remain read-only by default to preserve integrity.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "While completed evaluations remain read-only by default to preserve integrity, supervisors can initiate an Edit action",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap gives incorrect AI predictions and manual assessment errors as reasons to initiate Edit.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "supervisors can initiate an Edit action when discrepancies are identified, such as incorrect AI predictions or errors in manual assessments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap describes editing evaluations marked completed or expired.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature enables Quality Managers to edit and override evaluation results even after they are marked as completed or expired.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap says the capability covers AI-assisted evaluations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The capability is available across AI-assisted, AI agent-generated, and manual evaluations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap says the capability covers AI agent-generated evaluations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The capability is available across AI-assisted, AI agent-generated, and manual evaluations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap says the capability covers manual evaluations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The capability is available across AI-assisted, AI agent-generated, and manual evaluations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap describes corrected evaluations as a final validated view used for reporting and compliance reviews.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This ensures that evaluation records represent the final, validated view of agent performance and interaction quality. ... This ensures full transparency for reporting, compliance, and downstream reviews.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap restricts overrides to authorized users with supervisory permissions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "To maintain control and governance, only authorized users with supervisory permissions can perform overrides.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The roadmap says audit signals track who made an edit.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "All changes are tracked through audit signals, including who made the edit and when",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The roadmap says audit signals track when an edit was made.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "All changes are tracked through audit signals, including who made the edit and when",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says overridden evaluations are flagged.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "overridden evaluations are clearly flagged.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "The editing route is Copilot Service workspace > Service > Evaluations > completed evaluation > Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
+      "quote": "In the site map of Copilot Service workspace, go to Evaluations in Service. ... Select and open an evaluation with the status Completed. ... Select Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Scope; Open questions",
+      "type": "behaviour",
+      "claim": "Learn requires a submitted (completed) evaluation before editing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
+      "quote": "The evaluation must be submitted (completed).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A completed evaluation opens in a submitted, read-only view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
+      "quote": "Select and open an evaluation with the status Completed. The evaluation opens in a read-only view and indicates that it's submitted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; summary",
+      "type": "behaviour",
+      "claim": "Selecting Edit allows the evaluator to update answers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
+      "quote": "Select Edit. The evaluation switches to Edit mode and indicates that you can update responses and submit when ready. Update the answers as required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; summary; Governance guidance",
+      "type": "behaviour",
+      "claim": "Changes take effect only after Submit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
+      "quote": "Select Submit to apply your changes. Your changes don't take effect until you submit.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 32,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "In progress evaluations cannot be edited and Edit is disabled for nonsubmitted evaluations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
+      "quote": "You can't edit evaluations that are in In progress status. The Edit action remains disabled for nonsubmitted evaluations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "behaviour",
+      "claim": "Learn's Expired state says the evaluator can no longer open the evaluation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
+      "quote": "Expired | The due date provided in the evaluation criteria expired and the evaluator can no longer open the evaluation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Risk assessment; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Updating evaluation responses causes the system to regenerate the summary on submission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
+      "quote": "As an evaluator, when you update evaluation responses, the system regenerates the summary upon submission to reflect the finalized evaluation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Cost and licensing",
+      "type": "behaviour",
+      "claim": "The system skips summary regeneration when nothing changes to optimize performance and cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
+      "quote": "If you don't make any changes, the system skips summary regeneration to optimize performance and cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "behaviour",
+      "claim": "The Evaluation table has a Submission Overridden column indicating whether the submission was overridden.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_evaluation",
+      "quote": "Description | Indicates whether the evaluation submission has been overridden. DisplayName | Submission Overridden. LogicalName | msdyn_isevaluationedited",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Neither the roadmap nor Learn describes a new data source specifically for editing existing evaluations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dynamics 365 edit submitted quality evaluations new data sources data access. Read roadmap record, Use evaluations and Manage quality evaluation; existing evaluation responses are edited, with no edit-specific new data source described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure; Scope",
+      "type": "behaviour",
+      "claim": "Quality evaluation asks customers to consent to potential data movement across regions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
+      "quote": "To participate, customers are requested to provide consent for potential data movement across regions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Service calls may be routed outside the customer's regional boundary when local capacity is temporarily unavailable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
+      "quote": "For optimal performance, the system might route service calls outside the customer's regional boundary if local capacity is temporarily unavailable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft says quality evaluation is not intended for employment decisions, including compensation, rewards, seniority or other rights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
+      "quote": "It isn't intended to be used, and shouldn't be used, to make decisions that affect the employment of an employee or group of employees, including compensation, rewards, seniority, or other rights or entitlements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Setting up Microsoft Copilot credits is a quality evaluation prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
+      "quote": "Prerequisites ... Set up Microsoft Copilot credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Selected Dynamics 365 Copilot and agent capabilities use consumption-based billing that charges per use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
+      "quote": "Selected Copilot and agent capabilities in Dynamics 365 use consumption-based billing, which charges per use. These capabilities use Copilot Credits for AI interactions and tasks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Dynamics 365 supports prepaid capacity as a billing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
+      "quote": "Dynamics 365 supports two billing models: prepaid capacity and pay-as-you-go.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Dynamics 365 supports pay-as-you-go as a billing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
+      "quote": "Dynamics 365 supports two billing models: prepaid capacity and pay-as-you-go.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The agent usage estimator includes Quality Evaluation Agent under Dynamics 365 Service for forecasting Copilot credit consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-usage-estimator",
+      "quote": "helps organizations forecast their monthly Copilot credit consumption ... Dynamics 365 Service: Case Management, Customer Intent, and Quality Evaluation Agents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no credit rate specific to editing a submitted evaluation in the documentation checked.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dynamics 365 quality evaluation edit submitted regenerate summary Copilot credits rate billing; quality evaluation summary credits rate. Read Use evaluations, Manage quality evaluation, Dynamics 365 billing, Agent usage estimator and Copilot Studio billing rates; no edit-specific rate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state a credit rate specific to regenerating an evaluation summary in the documentation checked.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dynamics 365 quality evaluation edit submitted regenerate summary Copilot credits rate billing; quality evaluation summary credits rate. Read Use evaluations, Manage quality evaluation, Dynamics 365 billing, Agent usage estimator and Copilot Studio billing rates; no summary-specific rate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Use evaluations names no licence beyond its listed prerequisites.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dynamics 365 quality evaluation edit submitted regenerate summary Copilot credits rate billing. Read Use evaluations in full: prerequisites are quality evaluation enablement, roles and privileges, Microsoft Copilot credits, and cross-region consent; no additional licence is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "Scope",
       "type": "role",
-      "claim": "Quality evaluation requires the Quality Administrator, Quality Manager or Quality Evaluator role.",
+      "claim": "Quality evaluation itself requires the Quality Administrator, Quality Manager or Quality Evaluator role, not all three.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
       "quote": "Assign the Quality Administrator, Quality Manager, or Quality Evaluator role.",
@@ -377,18 +564,7 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost",
-      "type": "licensing",
-      "claim": "Setting up Microsoft Copilot credits is a quality evaluation prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
-      "quote": "Prerequisites: Set up Microsoft Copilot credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
+      "n": 50,
       "where": "Scope",
       "type": "behaviour",
       "claim": "Quality evaluation requires Enable AI agents to be turned on for the Dynamics 365 environment in Power Platform admin center.",
@@ -399,153 +575,32 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Data exposure; Scope",
-      "type": "behaviour",
-      "claim": "Consent for potential data movement across regions is a quality evaluation prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
-      "quote": "Provide consent for potential data movement across regions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Quality evaluation service calls might be routed outside the regional boundary when local capacity is unavailable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
-      "quote": "For optimal performance, the system might route service calls outside the customer's regional boundary if local capacity is temporarily unavailable.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Microsoft says quality evaluation is not intended for employment decisions, including compensation, rewards, seniority or other rights.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
-      "quote": "It isn't intended to be used, and shouldn't be used, to make decisions that affect the employment of an employee or group of employees, including compensation, rewards, seniority, or other rights or entitlements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.model; cost; rationale: cost",
-      "type": "licensing",
-      "claim": "Consumption is the licensing model described for the quality evaluation capability, with Copilot credits as its published prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-usage-estimator",
-      "quote": "helps organizations forecast their monthly Copilot credit consumption across multiple AI agents in Microsoft Dynamics 365 and Copilot Studio. Dynamics 365 Service: Case Management, Customer Intent, and Quality Evaluation Agents",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Dynamics 365 documents consumption-based billing that charges selected Copilot and agent capabilities per use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
-      "quote": "Selected Copilot and agent capabilities in Dynamics 365 use consumption-based billing, which charges per use. These capabilities use Copilot Credits for AI interactions and tasks",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Dynamics 365 supports prepaid capacity billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
-      "quote": "Dynamics 365 supports two billing models: prepaid capacity and pay-as-you-go.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Dynamics 365 supports pay-as-you-go billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
-      "quote": "Dynamics 365 supports two billing models: prepaid capacity and pay-as-you-go.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The agent usage estimator forecasts Copilot credit consumption for Quality Evaluation Agents among Dynamics 365 Service agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-usage-estimator",
-      "quote": "helps organizations forecast their monthly Copilot credit consumption across multiple AI agents in Microsoft Dynamics 365 and Copilot Studio. Dynamics 365 Service: Case Management, Customer Intent, and Quality Evaluation Agents",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; Governance guidance; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a credit rate specific to editing a submitted evaluation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 quality evaluation edit summary regeneration Copilot credits rate pricing; \"quality evaluation\" \"summary\" \"credits\" \"rate\". Opened Use evaluations, Manage quality evaluation, Dynamics 365 billing, Agent usage estimator, Billing rates and December 2026 announcements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "The evaluation documentation does not state a credit rate specific to regenerating an evaluation summary.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 quality evaluation edit summary regeneration Copilot credits rate pricing; \"quality evaluation\" \"summary\" \"credits\" \"rate\". Opened Use evaluations, Manage quality evaluation, Dynamics 365 billing, Agent usage estimator, Billing rates and December 2026 announcements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Use evaluations lists no additional licence beyond its prerequisites.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 quality evaluation edit summary regeneration Copilot credits rate pricing. Opened Use evaluations in full: prerequisites are enabling quality evaluation, roles and privileges, Microsoft Copilot credits and consent for data movement across regions; no further licence is listed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 51,
+      "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Direct security roles are managed at Power Platform admin center > Manage > Environments > environment > Settings > Users + permissions > Users > user > Manage security roles.",
+      "claim": "The role-assignment path is Power Platform admin center > Manage > Environments > environment > Settings > Users + permissions > Users > user > Manage security roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-      "quote": "In the navigation pane, select Manage. In the Manage pane, select Environments, and then select an environment from the list. Select Settings. Select Users + permissions, and then select Users. On the Users page select a user, and then select Manage security roles.",
+      "quote": "select Manage. ... select Environments, and then select an environment ... Select Settings. Select Users + permissions, and then select Users. On the Users page select a user, and then select Manage security roles.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[0].api; Governance controls table",
+      "n": 52,
+      "where": "controls[0].api; controls[0].note; Governance controls",
       "type": "command",
-      "claim": "POST /api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref assigns a security role to a user.",
+      "claim": "POST /api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref assigns a security role to a Microsoft Entra ID group user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-      "quote": "Assign a security role to a user: POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref",
+      "quote": "An administrator can assign a security role to a Microsoft Entra ID group user. ... POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[0].note; Governance controls table",
+      "n": 53,
+      "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "The role-assignment request body sets @odata.id to the role URI.",
+      "claim": "The role-assignment request body uses @odata.id to identify the role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
       "quote": "\"@odata.id\":\"[Organization URI]/api/data/v9.0/roles(<role ID>)\"",
@@ -553,87 +608,10 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[0].note; Governance controls table",
-      "type": "applicability",
-      "claim": "The API reference describes this role-assignment call for a Microsoft Entra ID group user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
-      "quote": "An administrator can assign a security role to a Microsoft Entra ID group user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Regenerate evaluation summary is at Copilot Service admin center > Customer Support > Quality management > Quality evaluation > Manage > Evaluation summary > Regenerate evaluation summary.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
-      "quote": "In Copilot Service admin center, go to Customer Support > Quality management. Select Manage for Quality evaluation. In the Evaluation summary section, turn on Regenerate evaluation summary.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "PATCH /msdyn_evaluationglobalconfigs(<msdyn_evaluationglobalconfigid>) updates the global configuration record containing the summary regeneration setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_evaluationglobalconfig",
-      "quote": "Update | PATCH /msdyn_evaluationglobalconfigs(msdyn_evaluationglobalconfigid). Writable columns/attributes: msdyn_enablesummaryregeneration. Description: Global flag to enable or disable the summary regeneration feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The summary regeneration request body sets the Boolean property msdyn_enablesummaryregeneration to true or false.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_evaluationglobalconfig",
-      "quote": "Writable columns/attributes: msdyn_enablesummaryregeneration. LogicalName | msdyn_enablesummaryregeneration. Type | Boolean. Description | Global flag to enable or disable the summary regeneration feature",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Disabling Regenerate evaluation summary hides the Generate Summary option from evaluators.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
-      "quote": "If you disable the option: The Generate Summary option is hidden from evaluators.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 54,
-      "where": "controls[1].governs; Governance controls",
+      "where": "controls[0].scope; Governance controls",
       "type": "applicability",
-      "claim": "Regenerate evaluation summary controls evaluators' ability to regenerate summaries for completed evaluations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
-      "quote": "If you disable the option: Evaluators can't generate summaries for manual evaluations or regenerate summaries for completed AI-assisted and AI agent evaluations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[1].note; Risk assessment: Autonomy & actions; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Learn does not explicitly state whether disabling the summary option also stops automatic regeneration on submission after an edit.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 Regenerate evaluation summary disable automatic regeneration after edit submission. Opened Use evaluations, Manage quality evaluation and Evaluation Global Config; disablement describes evaluator options but does not explicitly resolve automatic regeneration while disabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Security role assignment is performed for a selected environment in Power Platform admin center.",
+      "claim": "The documented role-assignment procedure operates in a selected environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
       "quote": "In the Manage pane, select Environments, and then select an environment from the list.",
@@ -641,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 55,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The user security role screen manages only direct role assignments.",
+      "claim": "The user role-assignment screen manages only direct role assignments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
       "quote": "The specified steps help you manage only direct role assignments for the user.",
@@ -652,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 56,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Roles inherited through group-team membership are managed separately.",
+      "claim": "Roles inherited through group-team membership are viewed and managed separately.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
       "quote": "Manage group teams explains how to see and manage roles assigned as a member of a group team.",
@@ -663,57 +641,101 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The sources do not explicitly state Edit's default availability on arrival, so its default state is unknown.",
+      "n": 57,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The summary setting is at Copilot Service admin center > Customer Support > Quality management > Quality evaluation > Manage > Evaluation summary > Regenerate evaluation summary.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 edit submitted evaluations Edit enabled by default admin enable override submitted evaluation; \"Edit submitted evaluations\" \"enable\" \"default\". Read roadmap, Use evaluations, Manage quality evaluation and Global Config; no explicit Edit arrival default is stated.",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
+      "quote": "In Copilot Service admin center, go to Customer Support > Quality management. ... Select Manage for Quality evaluation. ... In the Evaluation summary section, turn on Regenerate evaluation summary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "PATCH /msdyn_evaluationglobalconfigs(<msdyn_evaluationglobalconfigid>) updates an Evaluation Global Config record.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_evaluationglobalconfig",
+      "quote": "Update ... PATCH /msdyn_evaluationglobalconfigs(msdyn_evaluationglobalconfigid) ... EntitySetName | msdyn_evaluationglobalconfigs",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The writable Boolean msdyn_enablesummaryregeneration enables or disables summary regeneration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_evaluationglobalconfig",
+      "quote": "Writable columns/attributes ... msdyn_enablesummaryregeneration ... Description | Global flag to enable or disable the summary regeneration feature ... LogicalName | msdyn_enablesummaryregeneration ... Type | Boolean",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Neither the roadmap nor the evaluation documentation describes a new data source introduced by editing an existing evaluation.",
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling the summary setting hides the Generate Summary option from evaluators.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 edit submitted evaluation new data sources connections summary regeneration. Read roadmap, Use evaluations and Manage quality evaluation; editing updates existing responses, and neither source describes an additional data source for Edit.",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
+      "quote": "If you disable the option: The Generate Summary option is hidden from evaluators.",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
-      "where": "Risk assessment: Security & identity; Governance guidance: After rollout; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn does not document override-specific audit event names; the Evaluation reference documents the Submission Overridden flag.",
+      "where": "controls[1].governs; Governance controls",
+      "type": "behaviour",
+      "claim": "The setting controls whether evaluators can generate summaries for manual evaluations.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 submitted evaluation override audit event prvOverrideSubmittedEval; Dataverse quality evaluation override submitted evaluation audit history events. Read Use evaluations, Manage quality evaluation, Evaluation reference and Dataverse audit excerpts; no override-specific name.",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
+      "quote": "If you disable the option: ... Evaluators can't generate summaries for manual evaluations",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "A supervisor's edit can change an evaluation's responses and scores.",
+      "where": "controls[1].governs; Governance controls",
+      "type": "behaviour",
+      "claim": "The setting controls whether evaluators can regenerate summaries for completed AI-assisted and AI agent evaluations.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "In edit mode, supervisors can update evaluation responses, adjust scores, and refine comments to reflect an accurate assessment.",
+      "source": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
+      "quote": "If you disable the option: ... Evaluators can't ... regenerate summaries for completed AI-assisted and AI agent evaluations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[1].note; Risk assessment; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Learn does not explicitly say whether disabling the setting suppresses system-initiated regeneration on submission after an edit.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dynamics 365 Regenerate evaluation summary disable automatic submission regeneration; msdyn_enablesummaryregeneration automatic. Read Manage quality evaluation, Use evaluations and Global Config reference: disabling limits evaluator actions; automatic submission handling is not specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Security & identity; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Learn does not publish override-specific audit event names in the documentation checked; the documented override marker is Submission Overridden.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dynamics 365 quality evaluation submitted override audit event prvOverrideSubmittedEval. Read Use evaluations, Manage quality evaluation and Evaluation table reference; no override-specific audit event name or audit-log viewing route was returned.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-26T01:46:51.322Z",
+    "at": "2027-01-02T10:36:58.520Z",
     "summary": {
       "links": 9,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
       "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
@@ -726,33 +748,33 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_evaluation",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_evaluationglobalconfig",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/customer-service/administer/setup-pay-as-you-go",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/agent-usage-estimator",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
@@ -796,7 +818,7 @@
         "side": "ui",
         "governs": "Whether evaluators can regenerate evaluation summaries after modifying responses",
         "docs": "https://learn.microsoft.com/dynamics365/contact-center/administer/manage-quality-evaluation-agent",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Customer Support",
           "Quality management",
@@ -805,14 +827,21 @@
           "Evaluation summary",
           "Regenerate evaluation summary"
         ],
-        "missing": []
+        "missing": [
+          "Customer Support",
+          "Quality management",
+          "Quality evaluation",
+          "Manage",
+          "Evaluation summary",
+          "Regenerate evaluation summary"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether evaluators can regenerate evaluation summaries after modifying responses",
         "docs": "https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_evaluationglobalconfig",
-        "reachable": true,
+        "reachable": false,
         "token": "PATCH /msdyn_evaluationglobalconfigs(<msdyn_evaluationglobalconfigid>)",
         "found": false
       }
@@ -858,6 +887,12 @@
     },
     {
       "date": "2026-12-18",
+      "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-26",
       "status": "verified",
       "version": 4,
       "model": "gpt-6.1-sol"

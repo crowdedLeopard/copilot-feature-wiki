@@ -3,7 +3,7 @@
   "roadmapId": 564971,
   "title": "Microsoft 365 admin center: email notifications for organizational data processing status",
   "status": "verified",
-  "date": "2026-12-26",
+  "date": "2027-01-02",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately reports the roadmap's planned, on-by-default notifications and treats the elapsed rollout targets as unconfirmed. Microsoft Learn supports the service licensing, administrative roles and validation-status path; searches found no documentation establishing the notification-specific controls or email details.",
+  "summary": "The briefing accurately distinguishes the planned email notifications from the documented organizational data service. The default, dates and scope match the roadmap, and the cited Learn pages support the licensing background and validation-status path. Searches found no documentation resolving the feature-specific notification controls or email details.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products; What's changing",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "This roadmap item concerns Microsoft 365 admin center notifications for organizational data processing status.",
+      "claim": "The Microsoft 365 admin center roadmap plans email notifications about organizational data processing status.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft 365 admin center: Notifications for organizational data processing status",
@@ -37,86 +37,9 @@
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing",
+      "where": "summary; What's changing; Scope: Recipients; rationale: impact",
       "type": "record",
-      "claim": "The supplied roadmap record lists the feature as In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: targetDate; What's changing; Open questions",
-      "type": "record",
-      "claim": "The general availability target is July CY2026, not a confirmed rollout date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"July CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The preview target is June CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"June CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: releasePhase; Scope",
-      "type": "record",
-      "claim": "The record lists General Availability and Preview as release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Web is the listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The supplied record was modified at 2026-06-04T23:15:54.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-06-04T23:15:54\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "summary; What's changing; Why it matters; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap names organizational data source admins as the notification recipients.",
+      "claim": "The roadmap names organizational data source admins as the email recipients.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "With this feature, organizational data source admins receive email notifications",
@@ -124,54 +47,32 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "title; summary; What's changing; Why it matters",
+      "n": 3,
+      "where": "summary; What's changing; Scope: Connectors",
       "type": "record",
-      "claim": "The roadmap describes email notifications.",
+      "claim": "Notifications concern successful completion of data processing through one of the admins' configured connectors.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "organizational data source admins receive email notifications",
+      "quote": "when data processing through one of their configured connectors completes successfully",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Scope: Connectors",
-      "type": "record",
-      "claim": "The planned notifications concern processing through one of the admins' configured connectors.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "when data processing through one of their configured connectors",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
+      "n": 4,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Successful completion of processing is a notification trigger described by the roadmap.",
+      "claim": "Notifications also concern data processing that requires attention.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "completes successfully or requires attention",
+      "quote": "when data processing through one of their configured connectors completes successfully or requires attention.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
-      "where": "summary; What's changing; Why it matters",
-      "type": "record",
-      "claim": "Processing requiring attention is a notification trigger described by the roadmap.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "completes successfully or requires attention",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
+      "n": 5,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; Risk assessment",
       "type": "default",
-      "claim": "Notifications are planned to be on by default, without recipients first opting in.",
+      "claim": "The planned notifications are enabled by default, supporting defaultState on.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Notifications are enabled by default with the option to unsubscribe.",
@@ -179,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Risk assessment; Governance controls; rationale: risk",
+      "n": 6,
+      "where": "What's changing; controls[0].note; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes an unsubscribe option.",
+      "claim": "The roadmap describes an option to unsubscribe.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Notifications are enabled by default with the option to unsubscribe.",
@@ -190,21 +91,32 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "summary; What's changing; front matter: confidence",
+      "n": 7,
+      "where": "summary; What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this organizational data processing email feature.",
+      "claim": "Microsoft Learn does not yet describe this particular planned notification feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Organizational Data Service processing status email notifications unsubscribe configured connectors; opened get-started and import/import-orgdata. Results described other connector notifications, not this feature.",
+      "quote": "Searched: Microsoft 365 Organizational Data Service notification email processing status recipients unsubscribe settings; opened get-started, import-orgdata and Viva Glint modis-data-consumption. Glint's separately configured notifications do not describe this roadmap feature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 8,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Microsoft 365 Organizational Data Service brings organizational employee data into Microsoft 365 from HR systems and other sources.",
+      "claim": "Organizational data is employee data that the surrounding service brings into Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Organizational data is employee data that describes the employees in your organization and can be ingested manually or using supported HRIS systems.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Organizational Data Service supports bringing organizational data from HR systems and other sources through connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "Microsoft 365 Organizational Data Service supports multiple connector options, allowing you to bring organizational data into Microsoft 365 from HR systems, data lakes, and custom applications.",
@@ -212,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Scope: Connectors; Open questions",
+      "n": 10,
+      "where": "What's changing; Scope: Connectors",
       "type": "behaviour",
-      "claim": "CSV Import is a supported connector option for the surrounding service.",
+      "claim": "Learn lists CSV Import as a connector option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "CSV Import | You upload a .csv file directly to Microsoft.",
@@ -223,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 11,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Workday is a supported connector option for the surrounding service.",
+      "claim": "Learn lists Workday as a connector option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "Workday Connector | Microsoft pulls data directly from Workday's Simple Object Access Protocol (SOAP) APIs using Workday credentials that you provide.",
@@ -234,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "SAP SuccessFactors is a supported connector option for the surrounding service.",
+      "claim": "Learn lists SAP SuccessFactors as a connector option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "SAP SuccessFactors Connector | Microsoft pulls data directly from SAP SuccessFactors's public APIs using SAP SuccessFactors credentials that you provide.",
@@ -245,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Azure Blob Storage is a supported connector option for the surrounding service.",
+      "claim": "Learn lists Azure Blob Storage as a connector option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "Azure Blob Storage Connector | Microsoft pulls your .csv file from Azure Blob using a Blob container URL you provide.",
@@ -256,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Open questions",
-      "type": "availability",
-      "claim": "Learn lists an API-based connector in public preview.",
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn lists an API-based connector option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "API-based Connector (Public Preview) | You send a .csv file from any HRIS source to the Microsoft API.",
@@ -267,43 +179,142 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The documented service setup includes monitoring upload progress.",
+      "n": 15,
+      "where": "What's changing; Open questions",
+      "type": "availability",
+      "claim": "The API-based connector is documented as public preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-      "quote": "Monitor import status: Track upload progress, review validation results, and address any issues identified during processing.",
+      "quote": "API-based Connector (Public Preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The service's documented setup includes a monitor-import-status step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "6. Monitor import status: Track upload progress, review validation results, and address any issues identified during processing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The monitor-import-status step includes tracking upload progress.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Monitor import status: Track upload progress",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The monitor-import-status step includes reviewing validation results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Monitor import status: Track upload progress, review validation results",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The monitor-import-status step includes addressing processing issues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "address any issues identified during processing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The supplied roadmap record still lists the feature as In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap's general availability target is July CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap's preview target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: clouds; What's changing; Scope: Clouds and platforms",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the supplied record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The documented service setup includes reviewing validation results.",
+      "where": "front matter: platforms; What's changing; Scope: Clouds and platforms",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-      "quote": "Monitor import status: Track upload progress, review validation results, and address any issues identified during processing.",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The documented service setup includes addressing issues found during processing.",
+      "where": "front matter: releasePhase; Scope: Release phase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability as a release phase.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-      "quote": "Monitor import status: Track upload progress, review validation results, and address any issues identified during processing.",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "What's changing",
+      "where": "front matter: releasePhase; Scope: Release phase",
+      "type": "record",
+      "claim": "The roadmap lists Preview as a release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Open questions",
       "type": "date",
-      "claim": "Both June and July 2026 targets had elapsed by the briefing's stated November 2026 writing date.",
+      "claim": "Both roadmap target months had passed by the briefing's November 2026 writing date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"July CY2026\", \"previewDate\": \"June CY2026\"",
@@ -311,24 +322,13 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No Message Center post was supplied with this item.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: supplied task, pre-check file and roadmap record for a Message Center post or MC identifier; none was supplied. This does not claim that no tenant post exists.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 28,
-      "where": "Why it matters; Risk assessment: Data exposure; Open questions; rationale: risk",
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not published the contents of these notification emails.",
+      "claim": "Microsoft has not published the contents of these planned notification emails.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Organizational Data Service processing status email notifications unsubscribe configured connectors; organizational data processing email notifications recipients. Opened get-started and import/import-orgdata; no email contents were documented.",
+      "quote": "Searched: Microsoft 365 Organizational Data Service notifications email content CSV Global Administrator delivery; opened get-started, import-orgdata and Viva Glint modis-data-consumption. No email-content specification for this roadmap feature was found.",
       "severity": null,
       "fix": null
     },
@@ -336,15 +336,48 @@
       "n": 29,
       "where": "Why it matters",
       "type": "absence",
-      "claim": "Microsoft has not published the delivery mechanics beyond the roadmap's statement that notifications are emails.",
+      "claim": "Microsoft has not published delivery mechanics for these emails beyond the roadmap's statement that they are email notifications.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: organizational data processing email notifications recipients; Microsoft 365 Organizational Data Service processing status email notifications unsubscribe configured connectors. Opened get-started and import/import-orgdata; no feature-specific delivery mechanics found.",
+      "quote": "Searched: Microsoft 365 Organizational Data Service notifications email content CSV Global Administrator delivery; opened get-started, import-orgdata and Viva Glint modis-data-consumption. No delivery-mechanics documentation for these notifications was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
+      "where": "controls[0].ui and api; Governance controls; Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "Learn documents neither a UI path nor an automation call for unsubscribing from this feature's organizational data processing status emails.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: organizational data notifications unsubscribe; organizational data email notification Microsoft Graph PowerShell unsubscribe processing. Opened get-started, import-orgdata and Glint modis-data-consumption; results showed unrelated controls and conditional generic mail APIs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].scope and note; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "The unsubscribe option's scope, including whether it is per person or per connector, is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Organizational Data Service notification email processing status recipients unsubscribe settings; opened get-started, import-orgdata and Glint modis-data-consumption. None specifies this roadmap feature's unsubscribe scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes an email notice rather than an automated remedial action or a change to data access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this feature, organizational data source admins receive email notifications when data processing through one of their configured connectors completes successfully or requires attention. Notifications are enabled by default with the option to unsubscribe.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "role",
       "claim": "The Organizational Data Source Administrator role manages settings related to ingesting and managing Microsoft 365 Organizational Data Service.",
@@ -355,54 +388,43 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes an email notice, not an automated processing or remediation action.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "With this feature, organizational data source admins receive email notifications when data processing through one of their configured connectors completes successfully or requires attention.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].scope and note; Risk assessment; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The unsubscribe option's scope, including whether it is per person, per connector or tenant-wide, is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Organizational Data Service processing status email notifications unsubscribe configured connectors; org-data-service notifications unsubscribe. Opened get-started and import/import-orgdata; no notification unsubscribe scope found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No licence specific to these notifications is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Organizational Data Service notifications licensing pricing email processing status Microsoft Graph unsubscribe; org-data-service notification license pricing meter. Opened get-started licensing requirements and import/import-orgdata; no notification-specific licence found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 34,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to these notifications is published.",
+      "where": "front matter: licensing.model and notes",
+      "type": "licensing",
+      "claim": "The included licensing model represents the surrounding service's existing consuming-app requirements, not a published notification-specific entitlement.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Organizational Data Service notifications licensing pricing email processing status Microsoft Graph unsubscribe; org-data-service notification license pricing meter. Opened get-started and import/import-orgdata; no notification-specific meter found.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Licensing requirements vary based on the Microsoft 365 or Viva app that will consume organizational data from Microsoft 365 Organizational Data Service.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to these notifications is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Organizational Data Service email notifications licensing pricing meter; opened get-started and Glint modis-data-consumption, and read the pay-as-you-go services search excerpt. Only surrounding product licensing was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to these notifications is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Organizational Data Service email notifications licensing pricing meter; opened get-started and Glint modis-data-consumption, and read the pay-as-you-go services excerpt. No meter for these notification emails was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "Cost and licensing",
       "type": "record",
-      "claim": "The roadmap item names no licence requirement.",
+      "claim": "The supplied roadmap item names no licence requirement.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "With this feature, organizational data source admins receive email notifications when data processing through one of their configured connectors completes successfully or requires attention. Notifications are enabled by default with the option to unsubscribe.",
@@ -410,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 38,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Organizational Data Service licensing requirements vary with the Microsoft 365 or Viva app consuming the data.",
+      "claim": "The service's licensing requirements vary with the Microsoft 365 or Viva app consuming the organizational data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "Licensing requirements vary based on the Microsoft 365 or Viva app that will consume organizational data from Microsoft 365 Organizational Data Service.",
@@ -421,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 39,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 Profile requires at least one Exchange Online licence in the tenant.",
+      "claim": "The getting-started licensing table requires at least one Exchange Online licence in the tenant for Microsoft 365 Profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "Microsoft 365 Profile | At least one Exchange Online license in the tenant",
@@ -432,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 40,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Insights requires a Microsoft Viva Insights licence or a Microsoft 365 licence including Insights.",
+      "claim": "The getting-started table lists a Microsoft Viva Insights licence or a Microsoft 365 licence that includes Insights for Insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "Insights | A Microsoft Viva Insights license, or a Microsoft 365 license that includes Insights",
@@ -443,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 41,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Viva Glint requires a Microsoft Viva Glint licence or a Microsoft 365 licence including Viva Glint.",
+      "claim": "The getting-started table lists a Microsoft Viva Glint licence or a Microsoft 365 licence that includes Viva Glint for Viva Glint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "Viva Glint | A Microsoft Viva Glint license, or a Microsoft 365 license that includes Viva Glint",
@@ -454,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 42,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The getting-started licensing table lists Microsoft 365 Copilot or Viva for People Skills.",
+      "claim": "The getting-started table lists Microsoft 365 Copilot or Viva for People Skills.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "People Skills | Microsoft 365 Copilot or Viva.",
@@ -465,40 +487,29 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The included licensing model represents an option inside the licensed surrounding service, with consuming-app requirements identified in the notes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-      "quote": "Licensing requirements vary based on the Microsoft 365 or Viva app that will consume organizational data from Microsoft 365 Organizational Data Service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
+      "n": 43,
       "where": "Scope: Recipients; Open questions",
       "type": "absence",
-      "claim": "The exact recipient selection, including Global Administrators or connector creators, is not stated.",
+      "claim": "Microsoft has not specified exactly which people receive these emails, including whether Global Administrators are covered.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: organizational data processing email notifications recipients; Microsoft 365 Organizational Data Service processing status email notifications unsubscribe configured connectors. Opened get-started and import/import-orgdata; neither defines recipients for these emails.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Scope: Connectors; Open questions",
-      "type": "absence",
-      "claim": "Whether the notification feature covers CSV uploads or every connector option is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Organizational Data Service processing status email notifications unsubscribe configured connectors. Opened get-started connector options and import/import-orgdata; they list imports but do not establish notification coverage.",
+      "quote": "Searched: Microsoft 365 Organizational Data Service notifications email content CSV Global Administrator delivery; opened get-started, import-orgdata and Glint modis-data-consumption. No recipient definition for this roadmap feature beyond organizational data source admins was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
+      "where": "Scope: Connectors; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly specified whether these notifications cover CSV uploads.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Organizational Data Service notifications email content CSV Global Administrator delivery; opened get-started, import-orgdata and Glint modis-data-consumption. CSV import is documented, but its coverage by this planned notification feature is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Scope: Prerequisites",
       "type": "role",
       "claim": "The getting-started page says only Global Administrators and Organizational Data Source Administrators can upload data.",
@@ -509,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 46,
       "where": "Scope: Prerequisites; Governance controls",
       "type": "role",
-      "claim": "Learn assigns the Global Administrator the task of assigning the Organizational Data Source Administrator role in Entra ID.",
+      "claim": "Learn instructs a Microsoft 365 Global Administrator to assign the Organizational Data Source Administrator role in Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
       "quote": "Microsoft 365 Global Administrator | Assign the Organizational Data Source Administrator role. In Entra ID, assign the Organizational Data Source Administrator role to the person responsible for managing organizational data imports.",
@@ -520,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 47,
       "where": "Scope: Prerequisites",
       "type": "role",
-      "claim": "The CSV-import page says organizational data must be imported by the Organizational Data Source Administrator.",
+      "claim": "The CSV-import page's note says organizational data must be imported by the Organizational Data Source Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata",
       "quote": "Organizational data must be imported by the Organizational Data Source Administrator.",
@@ -531,35 +542,24 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 48,
       "where": "Scope: Prerequisites",
       "type": "role",
-      "claim": "The CSV-import task table also lists Global/Organizational Data Source Administrator, creating the role inconsistency the briefing discloses.",
+      "claim": "The same CSV-import page's task table lists Global/Organizational Data Source Administrator, making its role guidance inconsistent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata",
-      "quote": "Microsoft 365 Global/Organizational Data Source Administrator | App administrators, such as Viva Glint Administrator or Insights Administrator | Choose which apps / services receive the data",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The Organizational Data Source Administrator role is not documented as a notification subscription setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: organizational data processing email notifications recipients; Microsoft 365 Organizational Data Service processing status email notifications unsubscribe configured connectors. Opened get-started role descriptions and import/import-orgdata; no role-based notification setting documented.",
+      "quote": "Organizational data must be imported by the Organizational Data Source Administrator. | Primary role: Microsoft 365 Global/Organizational Data Source Administrator",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "controls[0].ui and api; Governance controls; Governance guidance: After rollout",
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "Microsoft Learn documents neither an admin UI path nor an API call for unsubscribing from this feature's processing-status emails.",
+      "claim": "The Organizational Data Source Administrator role is not documented as a setting governing these notifications.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Organizational Data Service processing status email notifications unsubscribe configured connectors; Microsoft Graph unsubscribe with this service. Opened get-started and import/import-orgdata; Graph message unsubscribe requires an undocumented email-header condition.",
+      "quote": "Searched: Microsoft 365 Organizational Data Service notification email processing status recipients unsubscribe settings; opened get-started, import-orgdata and Glint modis-data-consumption. The role's import permissions are documented, not a notification-setting function.",
       "severity": null,
       "fix": null
     },
@@ -569,17 +569,17 @@
       "type": "admin-path",
       "claim": "Validation status can be checked at Microsoft 365 admin center > Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Data connections.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-      "quote": "On the left, under Settings, select Viva. Under Data management, select Microsoft 365 Organizational Data Service. Linked import/import-orgdata: You can check the validation status on the Data connections page in the Microsoft 365 admin center.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata",
+      "quote": "get-started: On the left, under Settings, select Viva. Under Data management, select Microsoft 365 Organizational Data Service. import-orgdata: You can check the validation status on the Data connections page in the Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-26T01:46:53.468Z",
+    "at": "2027-01-02T10:36:59.921Z",
     "summary": {
       "links": 3,
-      "unreachable": 0,
+      "unreachable": 2,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
@@ -594,13 +594,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/import-orgdata",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [],
@@ -633,6 +633,12 @@
     },
     {
       "date": "2026-12-18",
+      "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-26",
       "status": "verified",
       "version": 3,
       "model": "gpt-6.1-sol"
