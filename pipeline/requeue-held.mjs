@@ -23,7 +23,8 @@ const queue = await readJson(file, { items: [] });
 // goes offline now, and is queued for its rewrite with the other held pages below.
 const offline = GRACE_EXISTING ? [] : await holdNeedingCorrection();
 if (offline.length) await writeHeldIndex();
-// A held concept page has no roadmap item: pipeline/lib/concepts.mjs queues its correction, so it is not counted here.
+// A held concept page has no roadmap item: pipeline/lib/concepts.mjs queues its corrections and, once it is parked at the
+// cap, its one fresh draft (heldConceptTask), so it is not counted here.
 const held = (await listHeld()).filter((h) => h.kind !== 'concept');
 let removed = 0, parked = 0, fresh = 0;
 const revisions = [];

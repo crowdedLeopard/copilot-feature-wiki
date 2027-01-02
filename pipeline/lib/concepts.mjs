@@ -9,7 +9,9 @@
  * writes the page or declines the tag with a reason, and a declined tag is not offered again until
  * many more briefings carry it. Concept pages are written to the same evidence standard as
  * briefings (wiki/SCHEMA.md, "Concept pages") and pass the same independent check before they are
- * published (pipeline/lib/verify.mjs).
+ * published (pipeline/lib/verify.mjs). A held concept page has no roadmap item, so requeue-held.mjs
+ * leaves it to this module: heldConceptTask queues its corrections and, once it is parked at the
+ * correction cap, the one fresh draft a parked briefing gets too.
  *
  * Shared by compile-tasks.mjs (which queues concept tasks beside the briefings) and
  * write-concept.mjs (which the writer calls with its output).
@@ -21,7 +23,7 @@ import { FEATURES_DIR, CONCEPTS_DIR, DATA_DIR, readJson, writeJson, today } from
 import { loadPages } from './pages.mjs';
 import { conceptOutput, conceptDecline, conceptFrontmatter, isAllowedSourceUrl } from './schema.mjs';
 import { renderConcept } from './render.mjs';
-import { HELD_DIR, MAX_REVISIONS, listHeld, readPage, withCurrentFindingsComment } from './verify.mjs';
+import { HELD_DIR, MAX_REVISIONS, holdReason, listHeld, parkedNext, readPage, withCurrentFindingsComment } from './verify.mjs';
 import { loadGlossary, saveGlossary, glossaryLines, canonicalTag, normaliseTags, defineTags } from './tags.mjs';
 import { canonicalUrl, mergeControlDocsIntoSources } from './briefing.mjs';
 
@@ -102,10 +104,32 @@ export function conceptCandidates({ briefings, concepts, glossary, state = {}, r
 }
 
 /**
+ * What the writer owes a held concept page, read from its report, or null when it owes nothing. A page the check
+ * failed comes back as a 'revise' task while it has correction rounds left (holdReason gives a page parked under an
+ * earlier, lower cap its remaining round). A page parked at the cap is written once more as a 'fresh-draft' task:
+ * the writer gets the tag, the briefings that depend on it and Microsoft's pages, none of the held text
+ * (compile-tasks.mjs briefs it with no existing page, as it does a parked briefing), and writeConceptPage keeps the
+ * slug, created date, version and change log and removes the held copy. If that draft fails its check too, the
+ * page waits for a person until the writer's rules change (parkedNext in lib/verify.mjs), like a briefing. A page
+ * held as 'unverified' is waiting for the verifier, not the writer. Pure, so the rule can be tested.
+ */
+export function heldConceptTask(concept) {
+  if (concept.where !== 'held') return null;
+  const { report } = concept;
+  const reason = holdReason(report);
+  const attempts = report?.attempts || 0;
+  const base = { slug: concept.slug, title: concept.data.title, attempts, since: report?.hold?.since || '' };
+  if (reason === 'failed' && attempts < MAX_REVISIONS) return { ...base, reason: 'revise', exists: true };
+  if (reason === 'parked' && parkedNext(report) === 'fresh-draft') return { ...base, reason: 'fresh-draft', exists: false };
+  return null;
+}
+
+/**
  * The concept tasks for one run, at most `limit`: corrections first (a page the independent check
- * held or found wanting), then new concepts in candidate order, then refreshes (a page written by
- * hand before the concept standard, one that many more briefings now depend on, or one not touched
- * for the review period). `only` forces specific slugs, for a test run.
+ * held or found wanting), then the one fresh draft a page parked at the correction cap gets, then new
+ * concepts in candidate order, then refreshes (a page written by hand before the concept standard, one
+ * that many more briefings now depend on, or one not touched for the review period). `only` forces
+ * specific slugs, for a test run.
  */
 export async function selectConceptTasks({ limit = RULES.perRun, only = [], rules = RULES } = {}) {
   if (limit <= 0 && !only.length) return [];
@@ -119,11 +143,14 @@ export async function selectConceptTasks({ limit = RULES.perRun, only = [], rule
     }
     return picked;
   }
+  // Held pages: the fewest failed checks first, then the longest held (the order requeue-held.mjs gives briefings).
+  const owed = concepts.map(heldConceptTask).filter(Boolean)
+    .sort((a, b) => a.attempts - b.attempts || a.since.localeCompare(b.since) || a.slug.localeCompare(b.slug));
+  for (const t of owed.filter((t) => t.reason === 'revise')) push(t);
   for (const c of concepts) {
-    const failed = c.where === 'held' && c.report?.hold?.reason === 'failed' && (c.report?.attempts || 0) < MAX_REVISIONS;
-    const grace = c.where === 'concepts' && c.data.verification?.status === 'needs-correction';
-    if (failed || grace) push({ slug: c.slug, reason: 'revise', title: c.data.title, exists: true });
+    if (c.where === 'concepts' && c.data.verification?.status === 'needs-correction') push({ slug: c.slug, reason: 'revise', title: c.data.title, exists: true });
   }
+  for (const t of owed.filter((t) => t.reason === 'fresh-draft')) push(t);
   for (const cand of conceptCandidates({ briefings, concepts, glossary, state, rules })) {
     push({ slug: cand.tag, reason: 'new-concept', title: cand.label, exists: false });
   }
@@ -203,9 +230,12 @@ export function conceptBrief(task, { briefings, concepts, glossary, existing = n
   ];
   const opening = task.reason === 'revise'
     ? 'Correct the existing concept page. The independent check found the problems listed at the end of it.'
-    : task.exists
-      ? 'Rewrite the existing concept page to the concept standard and bring it up to date.'
-      : 'Write a new concept page for the mechanism behind this tag, or decline the tag if it does not name one.';
+    : task.reason === 'fresh-draft'
+      ? 'Write the concept page for the mechanism behind this tag again, from the Microsoft pages alone. An earlier version failed the independent check at every correction round and is not shown; the tag already has a page, so it cannot be declined.'
+      : task.exists
+        ? 'Rewrite the existing concept page to the concept standard and bring it up to date.'
+        : 'Write a new concept page for the mechanism behind this tag, or decline the tag if it does not name one.';
+  const unexplained = !task.exists && task.reason !== 'fresh-draft';
 
   return `# Concept task: ${entry?.label || task.title} (\`${task.slug}\`)
 
@@ -221,7 +251,7 @@ Glossary line, the wiki's own shorthand and not evidence: ${entry?.description |
 ${covers.length ? `\nThe existing page also covers: ${covers.join(', ')}.\n` : ''}
 ## Why it is offered
 
-${deps.length} live briefing${deps.length === 1 ? '' : 's'} depend on it${topics.length ? `, under ${topics.join(', ')}` : ''}.${task.exists ? '' : ' No concept page explains it yet.'}
+${deps.length} live briefing${deps.length === 1 ? '' : 's'} depend on it${topics.length ? `, under ${topics.join(', ')}` : ''}.${unexplained ? ' No concept page explains it yet.' : ''}
 
 ## Briefings that depend on it (slug | title | topic | status)
 

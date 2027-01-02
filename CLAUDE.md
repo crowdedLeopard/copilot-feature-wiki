@@ -102,7 +102,10 @@ daily by GitHub Actions.
   either writes the page or records a decline in `data/concepts.json`. `covers` in a concept's front matter lists other
   tags it explains; a briefing carrying the slug tag or a covered tag links to it on the site and in the Atlas. Concept
   pages go through the same verifier, hold and requeue as briefings; `pageKind` in `pipeline/lib/verify.mjs` picks the
-  schema and the home directory. Pages without `kind: concept` were written by hand and are queued for a rewrite.
+  schema and the home directory. A held concept has no roadmap item, so `requeue-held.mjs` leaves it to
+  `heldConceptTask` in `concepts.mjs`: corrections while rounds remain, one `fresh-draft` task at the cap (briefed with
+  none of the held text), then a person (until 15 Dec 2026 nothing queued a concept's fresh draft and three sat at the cap
+  for weeks). Pages without `kind: concept` were written by hand and are queued for a rewrite.
 - Briefings are never deleted. `pipeline/lib/lifecycle.mjs` archives a page in place (front-matter `archived` block, a
   dated change note) when ingest finds its roadmap item cancelled, or missing from the feed for `LIFECYCLE.removedGraceDays`
   (`data/lifecycle.json` tracks last-seen dates). The site keeps the page's URL, lists it under `/archive/` and leaves it
