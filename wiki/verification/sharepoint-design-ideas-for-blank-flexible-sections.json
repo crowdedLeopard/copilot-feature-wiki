@@ -3,7 +3,7 @@
   "roadmapId": 484054,
   "title": "SharePoint: Design Ideas suggestions for blank flexible sections",
   "status": "verified",
-  "date": "2026-12-25",
+  "date": "2027-01-02",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 40,
-    "confirmed": 40,
+    "claims": 42,
+    "confirmed": 42,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its launch status, scope and author-opened suggestions match the roadmap. Microsoft's documentation supports the page creation control, its Graph operation and SharePoint licensing; targeted searches found no documented Design Ideas switch or feature-specific licence, price or meter.",
+  "summary": "The briefing passes: its release details match the roadmap, and Microsoft documents the page creation control, its Graph operation and the required administrator role. The cited Learn pages were accessible during this check; targeted searches found no separate Design Ideas admin switch or feature-specific licensing, price or meter.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products; What's changing",
+      "where": "front matter: title, products; What's changing",
       "type": "record",
-      "claim": "This feature is SharePoint Design Ideas for blank flexible sections.",
+      "claim": "This feature concerns SharePoint Design Ideas for blank flexible sections.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"title\": \"SharePoint: Design Ideas for Blank Flexible Sections\", \"products\": [\"SharePoint\"]",
@@ -37,9 +37,53 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Why it matters; Scope; Governance guidance; rationale: risk",
+      "where": "summary; What's changing; Scope; rationale: risk and impact",
       "type": "record",
-      "claim": "An author adding a blank flexible section can open the Design Ideas panel to get suggestions for that blank section.",
+      "claim": "An author who adds a blank flexible section to a page can open the Design Ideas panel.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When you add a blank flexible section to your page, you will now be able to open up the Design Ideas panel",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "The panel supplies suggestions for the blank section.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "open up the Design Ideas panel to get blank section suggestions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap says authors can already get such suggestions for standard sections.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "to get blank section suggestions just as you can for standard sections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe Design Ideas, so the briefing's feature description rests on the roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"SharePoint\" \"Design Ideas\"; SharePoint Design Ideas blank flexible sections admin disable licensing. Learn results concerned design guidance, classic Design Manager and unrelated Copilot features, not Design Ideas.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not specify what the suggestions contain.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When you add a blank flexible section to your page, you will now be able to open up the Design Ideas panel to get blank section suggestions just as you can for standard sections.",
@@ -47,21 +91,54 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "summary; What's changing; Why it matters; Governance guidance",
+      "n": 7,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says authors can already get these suggestions for standard sections.",
+      "claim": "The roadmap does not specify what the suggestions are based on.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "get blank section suggestions just as you can for standard sections.",
+      "quote": "When you add a blank flexible section to your page, you will now be able to open up the Design Ideas panel to get blank section suggestions just as you can for standard sections.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: status; summary; What's changing; Risk assessment; Governance guidance",
+      "n": 8,
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap lists the feature as Launched.",
+      "claim": "The roadmap does not specify what happens to a section when an author picks a suggestion.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When you add a blank flexible section to your page, you will now be able to open up the Design Ideas panel to get blank section suggestions just as you can for standard sections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The default state is user-opt-in: each author chooses whether to open and use the panel.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"Design Ideas\" tenant site disable Graph admin switch; SharePoint \"Design Ideas\" disable admin Set-SPOTenant settings. Read roadmap's author-opened panel, modern-page creation guidance, Graph settings update and searched Set-SPOTenant; no Design Ideas admin switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[0]; summary; What's changing; Governance controls",
+      "type": "absence",
+      "claim": "No tenant or site Design Ideas switch is documented in the admin UI, Set-SPOTenant or Graph SharePoint settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"Design Ideas\" tenant site disable Graph admin switch; SharePoint \"Design Ideas\" disable admin Set-SPOTenant settings. Opened modern-page creation and Graph settings update; searched the fetched Set-SPOTenant reference for Design Ideas, flexible and design; no relevant control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: status; summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap lists the item as Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -69,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 12,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists General Availability as the release phase.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -80,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 13,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is March CY2025.",
+      "claim": "The roadmap target date is March CY2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"March CY2025\"",
@@ -91,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 14,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -102,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 15,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Desktop is the platform listed in the roadmap.",
+      "claim": "The roadmap lists Desktop as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\"]",
@@ -113,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 16,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -124,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 17,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC.",
@@ -135,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 18,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC High.",
@@ -146,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 19,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists DoD.",
@@ -157,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 20,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified on 2026-12-17T00:06:38.",
+      "claim": "The roadmap record was modified at 2026-12-17T00:06:38.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-12-17T00:06:38\"",
@@ -168,73 +245,7 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not describe Design Ideas at the time of writing in December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint\" \"Design Ideas\"; SharePoint blank flexible section Design Ideas support Microsoft suggestions. No relevant feature passage; opened SharePoint service description, modern page creation guidance, Set-SPOTenant and Graph settings update.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap does not say what the suggestions contain.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When you add a blank flexible section to your page, you will now be able to open up the Design Ideas panel to get blank section suggestions just as you can for standard sections.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap does not say what the suggestions are based on.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When you add a blank flexible section to your page, you will now be able to open up the Design Ideas panel to get blank section suggestions just as you can for standard sections.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap does not say what happens to the section when an author picks a suggestion.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When you add a blank flexible section to your page, you will now be able to open up the Design Ideas panel to get blank section suggestions just as you can for standard sections.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[0]; summary; What's changing; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no tenant or site Design Ideas switch in an admin centre, Set-SPOTenant or Graph SharePoint settings.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint\" \"Design Ideas\" disable; \"DesignIdeas\" SharePoint Set-SPOSite; \"SharePoint\" \"Design Ideas\" \"Graph\". Opened page creation guidance, Set-SPOTenant and Graph settings update; searched reference text for Design Ideas/DesignIdeas; none found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "Design Ideas is user-opt-in: the author chooses to open the panel in the editor.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "you will now be able to open up the Design Ideas panel to get blank section suggestions. Searched: \"SharePoint\" \"Design Ideas\" disable; Set-SPOTenant and Graph settings update contain no Design Ideas switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
+      "n": 21,
       "where": "Why it matters",
       "type": "record",
       "claim": "The roadmap describes no change to existing pages.",
@@ -245,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap names no new data source.",
+      "claim": "The roadmap names no new data source for the blank-section suggestions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When you add a blank flexible section to your page, you will now be able to open up the Design Ideas panel to get blank section suggestions just as you can for standard sections.",
@@ -256,18 +267,18 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 23,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not described what the suggestions are based on.",
+      "claim": "Microsoft has not described what the blank flexible section suggestions are based on.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"SharePoint\" \"Design Ideas\" suggestions data; SharePoint Design Ideas flexible sections license pricing meter suggestions content undo; SharePoint blank flexible section Design Ideas support Microsoft suggestions. No relevant passage; opened the cited product and control references.",
+      "quote": "Searched: \"SharePoint\" \"Design Ideas\"; SharePoint Design Ideas blank flexible sections admin disable licensing. Read the roadmap description and Learn search excerpts; no relevant documentation of the suggestion inputs or content access was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 24,
       "where": "Risk assessment: Security & identity; rationale: risk",
       "type": "record",
       "claim": "The roadmap names no new permission.",
@@ -278,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 25,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap names no new identity.",
@@ -289,164 +300,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes nothing done without the author.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When you add a blank flexible section to your page, you will now be able to open up the Design Ideas panel to get blank section suggestions just as you can for standard sections.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 26,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The SharePoint service description lists Pages among features available across plans including SharePoint and standalone SharePoint plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-      "quote": "Unless otherwise noted, the following table lists the major features available across all plans (Small Business, Enterprise, Education, GCC, GCC-High, and DOD Plans) that include SharePoint, and all SharePoint standalone plans. ... Page approval and Pages",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The same SharePoint service description includes Web parts in that cross-plan feature list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-      "quote": "Unless otherwise noted, the following table lists the major features available across all plans ... that include SharePoint, and all SharePoint standalone plans. ... Themes (Change the look)Web parts",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.model; Cost and licensing",
-      "type": "licensing",
-      "claim": "The licensing model is included, using SharePoint's existing product entitlement for this editor option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence specific to Design Ideas as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint\" \"Design Ideas\" license price; SharePoint Design Ideas flexible sections license pricing meter suggestions content undo. Opened SharePoint service description and SharePoint plans and pricing; no Design Ideas-specific licence passage found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no price specific to Design Ideas as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"SharePoint\" \"Design Ideas\" license price; SharePoint Design Ideas flexible sections license pricing meter suggestions content undo. Opened SharePoint service description and SharePoint plans and pricing; no Design Ideas-specific price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter specific to Design Ideas as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint Design Ideas flexible sections license pricing meter suggestions content undo; \"SharePoint\" \"Design Ideas\" license price. Opened SharePoint service description and SharePoint plans and pricing; no Design Ideas meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The organisation-level page creation control is at SharePoint admin center > Settings > Pages > Allow users to create new modern pages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-      "quote": "Go to Settings in the SharePoint admin center ... Select Pages. ... Select or clear Allow users to create new modern pages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "PATCH /v1.0/admin/sharepoint/settings updates tenant-level SharePoint settings, including page creation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0",
-      "quote": "Update one or more tenant-level settings for SharePoint and OneDrive. ... PATCH https://graph.microsoft.com/v1.0/admin/sharepoint/settings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The Graph request body uses isSitePagesCreationEnabled to set whether creating new modern pages is allowed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0",
-      "quote": "isSitePagesCreationEnabled | Boolean | Indicates whether creating new modern pages is allowed on SharePoint sites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].note; Scope: Admin role; Governance controls",
-      "type": "role",
-      "claim": "At least SharePoint Administrator is required to change the organisation-level page creation setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-      "quote": "If you have at least a SharePoint Administrator role or more in Microsoft 365, you can allow or prevent users from creating modern pages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Preventing modern page creation hides New > Page on the Site Pages and Site contents pages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-      "quote": "Preventing users from creating modern pages hides the following options: On the Site Pages and Site contents pages > New > Page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Preventing modern page creation also hides Settings > Add a page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-      "quote": "Preventing users from creating modern pages hides the following options: ... Settings > Add a page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Users can still add pages from other modern pages when that page creation setting is cleared.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-      "quote": "Users can still add pages from other modern pages, either from the New menu or from modern webparts (such as News).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "Microsoft advises setting the Members group to Read in Site Pages library permissions to prevent members creating or modifying any pages on a site.",
+      "claim": "Microsoft advises setting the Members group to Read in Site Pages library permissions to prevent site members creating or modifying any pages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
       "quote": "If you want to prevent members from creating or modifying any SharePoint pages on a site, go to Site Pages, select Settings > Library settings > Permissions for this document library, and then set the Members group to Read.",
@@ -454,26 +311,191 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[1].governs; controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The listed tenant control governs modern page creation from the named entry points, not Design Ideas.",
+      "n": 27,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes an author-opened panel and nothing done without the author.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When you add a blank flexible section to your page, you will now be able to open up the Design Ideas panel to get blank section suggestions just as you can for standard sections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The SharePoint service description lists Pages among major features across all listed plans that include SharePoint and all standalone SharePoint plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "the following table lists the major features available across all plans (Small Business, Enterprise, Education, GCC, GCC-High, and DOD Plans) that include SharePoint, and all SharePoint standalone plans. ... Page approval and Pages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The same service description lists Web parts among those major features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "the following table lists the major features available across all plans ... that include SharePoint, and all SharePoint standalone plans. ... Themes (Change the look) ... Web parts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing model is included, as an option within the licensed SharePoint product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence requirement specific to Design Ideas.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"Design Ideas\" license pricing meter; \"SharePoint\" \"Design Ideas\". Opened SharePoint service description and read pricing search excerpts; no Design Ideas-specific licence requirement was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no price specific to Design Ideas.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"Design Ideas\" license pricing meter. Opened SharePoint service description and read pricing results, including document processing and SharePoint Embedded billing excerpts; none documented a Design Ideas price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter specific to Design Ideas.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"Design Ideas\" license pricing meter. Opened SharePoint service description and read pricing results, including document processing and SharePoint Embedded billing excerpts; none documented a Design Ideas meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The page creation control is at SharePoint admin center > Settings > Pages > Allow users to create new modern pages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-      "quote": "Select or clear Allow users to create new modern pages. ... Preventing users from creating modern pages hides the following options: On the Site Pages and Site contents pages > New > Page. ... Settings > Add a page.",
+      "quote": "Go to Settings in the SharePoint admin center ... Select Pages. ... Select or clear Allow users to create new modern pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].api; controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /v1.0/admin/sharepoint/settings updates the page creation control through isSitePagesCreationEnabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/admin/sharepoint/settings ... isSitePagesCreationEnabled | Boolean | Indicates whether creating new modern pages is allowed on SharePoint sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].note; Scope: Admin role; Governance controls",
+      "type": "role",
+      "claim": "Changing the organisation-level page creation setting requires at least SharePoint Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "If you have at least a SharePoint Administrator role or more in Microsoft 365, you can allow or prevent users from creating modern pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].scope; Governance controls table",
+      "type": "applicability",
+      "claim": "The listed page creation setting has tenant-wide scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "You can do this at the organization level by changing settings in the SharePoint admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The listed control governs modern page creation, not Design Ideas.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "Select or clear Allow users to create new modern pages. ... Users can still add pages from other modern pages, either from the New menu or from modern webparts (such as News).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].governs; Governance controls",
+      "type": "behaviour",
+      "claim": "Preventing modern page creation hides New > Page on the Site Pages page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "Preventing users from creating modern pages hides the following options: ... On the Site Pages and Site contents pages > New > Page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].governs; Governance controls",
+      "type": "behaviour",
+      "claim": "Preventing modern page creation hides New > Page on the Site contents page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "Preventing users from creating modern pages hides the following options: ... On the Site Pages and Site contents pages > New > Page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].governs; Governance controls",
+      "type": "behaviour",
+      "claim": "Preventing modern page creation hides Settings > Add a page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "Preventing users from creating modern pages hides the following options: ... Settings > Add a page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Users can still add pages from other modern pages when the organisation-level page creation option is cleared.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "Users can still add pages from other modern pages, either from the New menu or from modern webparts (such as News).",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T23:36:18.541Z",
+    "at": "2027-01-02T08:40:36.319Z",
     "summary": {
       "links": 5,
-      "unreachable": 0,
+      "unreachable": 4,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -484,23 +506,23 @@
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -509,22 +531,26 @@
         "side": "ui",
         "governs": "Whether users can create new modern pages from Site Pages, Site contents and the Settings menu",
         "docs": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Pages",
           "Allow users to create new modern pages"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Pages",
+          "Allow users to create new modern pages"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether users can create new modern pages from Site Pages, Site contents and the Settings menu",
         "docs": "https://learn.microsoft.com/graph/api/sharepointsettings-update?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/admin/sharepoint",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -538,6 +564,12 @@
     },
     {
       "date": "2026-12-17",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

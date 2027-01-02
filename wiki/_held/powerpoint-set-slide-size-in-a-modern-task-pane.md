@@ -91,18 +91,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-25"
+  status: "held"
+  date: "2027-01-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 49
+  confirmed: 48
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "411b7f1453b983844e95d807b23332e3"
 ---
 
@@ -192,4 +194,10 @@ No setting in Microsoft Learn turns the slide size task pane on or off at the ti
 risk: Low. The roadmap item describes a new way to change an existing presentation setting in PowerPoint for Mac, and describes no new data access, sharing or automated action.
 cost: Low. Microsoft publishes no separate licence or meter for the task pane. PowerPoint downloaded from the Mac App Store requires a Microsoft 365 or Office 365 subscription to activate; other Office for Mac installations can also use volume licensing. The cost is help desk and guidance time.
 impact: Low. The change concerns slide sizing for PowerPoint for Mac users; the roadmap lists Mac as its only platform. Microsoft has not stated when the pane appears.
+-->
+
+<!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] licensing.notes; Cost and licensing; Open questions / licensing: Whether the new pane reaches Office LTSC for Mac 2024 is not yet published and remains an open eligibility question. | Found: Keep in mind that Office LTSC for Mac 2024 and Office LTSC for Mac 2021 don't receive new features. If you want to get new Office features on an ongoing basis, you should consider upgrading to a Microsoft 365 plan that includes Office. | Fix: Replace the LTSC entitlement sentence in licensing.notes and Cost and licensing with 'Microsoft states that Office LTSC for Mac 2024 and Office LTSC for Mac 2021 do not receive new features.' Cite https://learn.microsoft.com/microsoft-365-apps/mac/overview. Remove the Open questions bullet asking whether this new feature reaches Office LTSC for Mac 2024. | Source: https://learn.microsoft.com/microsoft-365-apps/mac/overview
 -->

@@ -89,15 +89,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-25"
+  status: "verified-with-gaps"
+  date: "2027-01-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -191,4 +193,10 @@ Microsoft Learn documents no setting for remote monitoring or remote control of 
 risk: Medium. It opens a live view of, and input into, Windows sessions that unattended runs keep locked today, and Microsoft has not yet documented who may use it or how to turn it off.
 cost: Low. No licence or meter specific to remote monitoring is published; the unattended runs it would watch already need the Power Automate Process plan or pay-as-you-go, so the known cost is admin time.
 impact: Medium. Noticed by makers, RPA operators and support teams who run or troubleshoot unattended desktop flows; no change for other users is described.
+-->
+
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: Before rollout / admin-path: Power Automate > Monitor > Machines is the place to inventory machine groups. | Found: View list of machine groups ... Go to Monitor > Machines. ... Select Machine groups. | Fix: Change the parenthesis in the first Before rollout bullet to '(Power Automate > Monitor > Machines; select Machine groups for groups)' and cite https://learn.microsoft.com/power-automate/desktop-flows/manage-machine-groups as 'Manage machine groups'. | Source: https://learn.microsoft.com/power-automate/desktop-flows/manage-machine-groups
 -->

@@ -122,15 +122,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 108 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 108
-  confirmed: 108
+  claims: 106
+  confirmed: 106
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -248,7 +250,7 @@ cost: Medium. Learn lists a Microsoft Agent 365 or Microsoft 365 E7 licence as a
 impact: Low. Learn lists the SharePoint Administrator or AI Administrator role as the prerequisite, so admins are the people who see the heatmap; end users are affected only if an admin applies a site restriction.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] controls[1].api; Governance controls table / command: Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables restricted content discovery. | Found: Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true | Fix: Keep the call. Add: 'The Set-SPOSite reference lists a narrower set of valid parameters for group-connected sites that omits RestrictContentOrgWideSearch, although the restricted content discovery guide documents this command.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery

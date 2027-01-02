@@ -3,7 +3,7 @@
   "roadmapId": 565027,
   "title": "SharePoint: agent access heatmap for SharePoint and OneDrive sites",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2027-01-02",
   "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,41 +14,30 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 108,
-    "confirmed": 108,
+    "claims": 106,
+    "confirmed": 106,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: the heatmap's prerequisites, reporting limits, controls and rollout statements are supported. Two minor qualifications remain: the Set-SPOSite reference gives narrower valid-parameter lists for some site types than the feature guides do.",
+  "summary": "The briefing passes: the report controls, licence prerequisites, reporting limits and rollout statements are supported. Two minor qualifications remain: the site-policy guides document the PowerShell commands, but the Set-SPOSite reference gives narrower parameter lists for some site types.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title",
+      "where": "front matter: status; summary; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap describes an agent activity heatmap for detecting patterns, hotspots and unusual access behaviour on SharePoint and OneDrive sites.",
+      "claim": "The roadmap record lists the item as Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "SharePoint: Agent Access Insights heatmap for SharePoint and OneDrive sites; Provides a visual heatmap of agent activity to help admins quickly detect patterns, hotspots, and unusual access behavior.",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: status; summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: releasePhase; What's changing",
+      "where": "front matter: releasePhase; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
@@ -58,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is July CY2026.",
@@ -69,21 +58,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"Worldwide (Standard Multi-Tenant)\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
@@ -91,32 +69,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC High.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"GCC High\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"DoD\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -124,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 6,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap record has no preview date.",
@@ -135,131 +91,21 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: products",
+      "n": 7,
+      "where": "title; What's changing",
       "type": "record",
-      "claim": "The roadmap products are OneDrive and SharePoint.",
+      "claim": "The roadmap describes a visual heatmap of agent activity for SharePoint and OneDrive sites to detect patterns, hotspots and unusual access behaviour.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"OneDrive\", \"SharePoint\"]",
+      "quote": "Provides a visual heatmap of agent activity to help admins quickly detect patterns, hotspots, and unusual access behavior.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing: MC1577171",
-      "type": "record",
-      "claim": "Microsoft's notice gives the Worldwide public preview rollout start as mid-November 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1577171",
-      "quote": "Public Preview (Worldwide): We will begin rolling out on mid-November 2026 and expect to complete by mid-December 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing: MC1577171",
-      "type": "record",
-      "claim": "Microsoft expects the Worldwide public preview rollout to complete by mid-December 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1577171",
-      "quote": "Public Preview (Worldwide): We will begin rolling out on mid-November 2026 and expect to complete by mid-December 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing: MC1577171",
-      "type": "record",
-      "claim": "Microsoft's notice gives the general availability rollout start as early December 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1577171",
-      "quote": "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out early December 2026 and expect to complete by late December 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing: MC1577171",
-      "type": "record",
-      "claim": "Microsoft expects the general availability rollout to complete by late December 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1577171",
-      "quote": "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out early December 2026 and expect to complete by late December 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing: MC1577171",
-      "type": "record",
-      "claim": "Microsoft's notice lists Worldwide for general availability.",
-      "status": "supported",
-      "source": "Message Center post MC1577171",
-      "quote": "General Availability (Worldwide, GCC, GCC High, DoD)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing: MC1577171; Open questions",
-      "type": "record",
-      "claim": "Microsoft's notice lists GCC for general availability.",
-      "status": "supported",
-      "source": "Message Center post MC1577171",
-      "quote": "General Availability (Worldwide, GCC, GCC High, DoD)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing: MC1577171; Open questions",
-      "type": "record",
-      "claim": "Microsoft's notice lists GCC High for general availability.",
-      "status": "supported",
-      "source": "Message Center post MC1577171",
-      "quote": "General Availability (Worldwide, GCC, GCC High, DoD)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing: MC1577171; Open questions",
-      "type": "record",
-      "claim": "Microsoft's notice lists DoD for general availability.",
-      "status": "supported",
-      "source": "Message Center post MC1577171",
-      "quote": "General Availability (Worldwide, GCC, GCC High, DoD)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing: MC1577171",
-      "type": "record",
-      "claim": "Microsoft's notice sets no act-by date.",
-      "status": "supported",
-      "source": "Message Center post MC1577171",
-      "quote": "Act by: none; [Action Required/Recommendations:] This feature requires a Microsoft 365 E7 license or an A365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing: MC1577171",
-      "type": "record",
-      "claim": "Microsoft's notice requires a Microsoft 365 E7 license or an A365 license.",
-      "status": "supported",
-      "source": "Message Center post MC1577171",
-      "quote": "This feature requires a Microsoft 365 E7 license or an A365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
+      "n": 8,
       "where": "summary; What's changing; controls[0].note; Open questions",
-      "type": "behaviour",
-      "claim": "Learn still marks the heatmap as preview, unlike the roadmap's Launched status.",
+      "type": "availability",
+      "claim": "Microsoft Learn still marks the agent access heatmap as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
       "quote": "The agent access heatmap is in preview.",
@@ -267,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 9,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "Learn says features and terminology might change before general availability.",
+      "claim": "Learn says heatmap features and terminology might change before general availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
       "quote": "Features and terminology described in this article might change before general availability.",
@@ -278,43 +124,197 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 10,
       "where": "summary; What's changing",
       "type": "behaviour",
       "claim": "The heatmap is available in the new Agent governance node of the SharePoint admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
-      "quote": "It's a content-first view of agent activity across your Microsoft 365 content, available in the new Agent governance node in the SharePoint admin center.",
+      "quote": "available in the new Agent governance node in the SharePoint admin center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Why it matters; Scope",
+      "type": "behaviour",
+      "claim": "The heatmap reports agent activity on SharePoint sites, OneDrive accounts and Teams-connected sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
+      "quote": "The heatmap shows agent activity on SharePoint sites, OneDrive accounts, and Teams-connected sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The heatmap is included within the Microsoft Agent 365 or Microsoft 365 E7 licence requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
+      "quote": "Before you start using the heatmap report, make sure you have: Microsoft Agent 365 or Microsoft 365 E7 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "licensing.notes; summary; controls[0].note; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Learn lists Microsoft Agent 365 or Microsoft 365 E7 as the heatmap licence prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "License | Microsoft Agent 365 or Microsoft 365 E7 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The heatmap pages refer licensing questions to Microsoft Product Terms or a Microsoft account representative.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
+      "quote": "For licensing questions, see Microsoft Product Terms or contact your Microsoft account representative.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; Risk assessment; Scope; Governance guidance; Governance controls; rationale: impact",
+      "type": "role",
+      "claim": "The heatmap prerequisites list SharePoint Administrator or AI Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "Admin role | SharePoint Administrator or AI Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing",
+      "type": "role",
+      "claim": "The agent governance overview lists SharePoint Administrator as its required role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-overview",
+      "quote": "To access the agent governance overview, make sure you have: SharePoint Administrator role",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The heatmap's reporting capability is admin-opt-in because an administrator must generate its reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "In the SharePoint admin center, in the navigation pane, expand Agent governance, and then select Agent access heatmap. Select Generate report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; controls[0].note; What's changing; Why it matters; Governance guidance",
+      "type": "default",
+      "claim": "Data collection may already be on, and an administrator turns it on if prompted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "If you're prompted to turn on data collection, turn it on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters; Scope; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Heatmap reports use audit data collected after data collection is turned on and exclude earlier activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "Data collection starts when you turn it on, so activity from before that point isn't included.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Heatmap report data comes from the Microsoft 365 unified audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "Report data comes from the Microsoft 365 unified audit log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "An administrator can generate reports for the last 1, 7, 14 or 28 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "Select a reporting period: the last 1, 7, 14, or 28 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Why it matters",
+      "type": "default",
+      "claim": "Learn says insights are not generated automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-overview",
+      "quote": "Insights aren't generated automatically. Select Generate insights to fill the page with data from the last seven days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[3].note; What's changing; Governance guidance; Governance controls",
+      "type": "availability",
+      "claim": "The existing agent access insights report under Reports > Agent insights remains available alongside the heatmap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
+      "quote": "If you use the agent access insights report under Reports > Agent insights, that report remains available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The heatmap is a grid.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
+      "quote": "Heatmap | A grid with agent platforms as rows and business groups or sensitivity labels as columns.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "What's changing: heatmap grid",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Heatmap rows are agent platforms including Copilot declarative agents, Copilot Studio agents, agents in SharePoint, custom engine agents and third-party agents.",
+      "claim": "Heatmap rows represent agent platforms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "The agent platforms responsible for the most activity, such as Copilot declarative agents, Copilot Studio agents, agents in SharePoint, custom engine agents, and third-party agents.",
+      "quote": "Rows | The agent platforms responsible for the most activity",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "What's changing: heatmap grid; Why it matters",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The business group view uses business groups as heatmap columns.",
+      "claim": "Learn lists Copilot declarative agents, Copilot Studio agents, agents in SharePoint, custom engine agents and third-party agents as platform examples.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "Columns | Business groups or sensitivity labels, depending on the view you select.",
+      "quote": "such as Copilot declarative agents, Copilot Studio agents, agents in SharePoint, custom engine agents, and third-party agents",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What's changing: heatmap grid; Why it matters",
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The sensitivity view uses sensitivity labels as heatmap columns.",
+      "claim": "Heatmap columns represent business groups or sensitivity labels, depending on the selected view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
       "quote": "Columns | Business groups or sensitivity labels, depending on the view you select.",
@@ -323,18 +323,18 @@
     },
     {
       "n": 28,
-      "where": "summary; What's changing: heatmap grid; Scope",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Each cell counts the sites, OneDrive accounts and Teams-connected sites accessed by agents from that platform.",
+      "claim": "Each cell counts resources accessed by agents from that platform in the business group or sensitivity level.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
-      "quote": "Each cell shows how many sites, OneDrive accounts, and Teams-connected sites agents from that platform accessed.",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "Cells | How many resources (sites, OneDrive accounts, and Teams-connected sites) agents from that platform accessed in that business group or at that sensitivity level.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "What's changing: heatmap grid",
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "Darker heatmap cells indicate more resources.",
       "status": "supported",
@@ -345,42 +345,42 @@
     },
     {
       "n": 30,
-      "where": "What's changing: heatmap grid",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Selecting a cell opens a details pane.",
+      "claim": "An administrator can select a heatmap cell and drill into a site from its details pane.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "Select a cell to open the details pane for that combination of agent platform and business group or sensitivity label.",
+      "quote": "Select a cell to open the details pane for that combination of agent platform and business group or sensitivity label. Select a site in the details pane to open the site view.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "What's changing: heatmap grid",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "An administrator can drill into a site and see its top agents and their actions.",
+      "claim": "The site view lists the top agents using that site with their platforms and actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "Select a site in the details pane to open the site view. The site view shows who owns the site and lists the top 20 agents that access it by request volume, with each agent's platform and actions.",
+      "quote": "The site view shows who owns the site and lists the top 20 agents that access it by request volume, with each agent's platform and actions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Reported operations include FileAccessed and FileModified.",
+      "claim": "The displayed actions include audit operations such as FileAccessed and FileModified.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "For each agent and resource, the heatmap lists the top three operations recorded in the audit log, such as FileAccessed, FileModified, or FileUploaded, with a count for each.",
+      "quote": "such as FileAccessed, FileModified, or FileUploaded, with a count for each",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "What's changing; controls[1].governs; controls[2].governs; Governance guidance",
+      "where": "What's changing; Risk assessment; controls[1].governs; controls[2].governs",
       "type": "applicability",
-      "claim": "Restricted content discovery and restricted site access can be applied as site actions from the heatmap.",
+      "claim": "Administrators can apply restricted content discovery or restricted site access directly from the heatmap details pane or site view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
       "quote": "You can act on a site directly from the details pane or the site view, without switching to another page. Select Restrict content discovery or Restrict site access.",
@@ -389,86 +389,53 @@
     },
     {
       "n": 34,
-      "where": "What's changing; rationale: risk",
-      "type": "behaviour",
-      "claim": "Heatmap report data comes from the Microsoft 365 unified audit log.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1577171 gives Worldwide public preview rollout from mid-November 2026, expected to complete by mid-December 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "Report data comes from the Microsoft 365 unified audit log.",
+      "source": "Message Center post MC1577171",
+      "quote": "Public Preview (Worldwide): We will begin rolling out on mid-November 2026 and expect to complete by mid-December 2026.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "What's changing; Why it matters; Scope; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "Reports use activity collected after data collection was turned on, not earlier activity.",
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "MC1577171 gives general availability rollout for Worldwide, GCC, GCC High and DoD from early December 2026, expected to complete by late December 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "Data collection starts when you turn it on, so activity from before that point isn't included.",
+      "source": "Message Center post MC1577171",
+      "quote": "General Availability (Worldwide, GCC, GCC High, DoD): We will begin rolling out early December 2026 and expect to complete by late December 2026.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "summary; What's changing; Why it matters; controls[0].note; Governance guidance",
-      "type": "default",
-      "claim": "An administrator turns on data collection if prompted; it may already be on.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1577171 sets no act-by date.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
-      "quote": "In the SharePoint admin center, expand Agent governance, select Agent access heatmap, and turn on data collection if it isn't already on.",
+      "source": "Message Center post MC1577171",
+      "quote": "Act by: none",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The reporting capability is admin-opt-in: an administrator generates the heatmap report rather than insights being generated automatically.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1577171 says the feature requires a Microsoft 365 E7 license or an A365 license.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "The heatmap is built from a report of agent activity over a period you choose. Select Generate report. Select a reporting period: the last 1, 7, 14, or 28 days. Select Generate.",
+      "source": "Message Center post MC1577171",
+      "quote": "This feature requires a Microsoft 365 E7 license or an A365 license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "Heatmap reports cover the last 1, 7, 14 or 28 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "Select a reporting period: the last 1, 7, 14, or 28 days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "What's changing; controls[3].note; Governance controls; Governance guidance",
-      "type": "behaviour",
-      "claim": "The existing Reports > Agent insights report remains available and is separate from the heatmap.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
-      "quote": "If you use the agent access insights report under Reports > Agent insights, that report remains available. The heatmap, the business group and sensitivity views, and actions are available in Agent governance.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Why it matters; Scope: prerequisites",
-      "type": "behaviour",
-      "claim": "Both site sensitivity labels and business groups are needed for the full heatmap experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
-      "quote": "The business group and sensitivity views rely on two features that not every organization uses: business groups (departments) in catalog management and sensitivity labels applied to sites. Organizations that use both get the full heatmap experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Without either site sensitivity labels or business groups, neither view is available and activity is grouped by site template.",
+      "claim": "A tenant with neither site sensitivity labels nor business groups gets neither corresponding view and activity is grouped by site template.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
       "quote": "No | No | Neither view. Activity is grouped by site template instead.",
@@ -476,10 +443,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Scope: prerequisites",
+      "n": 39,
+      "where": "Scope: Prerequisites for the full view",
       "type": "behaviour",
-      "claim": "A tenant configured for just one of site labels and business groups gets that one view.",
+      "claim": "Using both site sensitivity labels and business groups gives the full heatmap experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
+      "quote": "Organizations that use both get the full heatmap experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Prerequisites for the full view",
+      "type": "behaviour",
+      "claim": "A tenant using only one of site sensitivity labels and business groups gets that one view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
       "quote": "If your organization uses only one, the heatmap shows the view for that one.",
@@ -487,7 +465,51 @@
       "fix": null
     },
     {
+      "n": 41,
+      "where": "Scope: Prerequisites for the full view",
+      "type": "behaviour",
+      "claim": "The sensitivity view uses sensitivity labels applied to sites, also called container labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "The sensitivity view uses Microsoft Purview sensitivity labels that are applied to sites (container labels).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Prerequisites for the full view",
+      "type": "behaviour",
+      "claim": "Sensitivity labels applied only to individual files or emails are not used in the sensitivity view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "Labels applied only to individual files or emails aren't used.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 43,
+      "where": "Scope: Prerequisites for the full view",
+      "type": "behaviour",
+      "claim": "The business group view uses the Department category from catalog management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "The business group view uses the Department category from catalog management in SharePoint Advanced Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Prerequisites for the full view",
+      "type": "behaviour",
+      "claim": "Catalog management assigns sites to departments using the Microsoft Entra ID department attribute of each site's owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "Catalog management assigns each site to a department based on the Microsoft Entra ID department attribute of the site's owner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The detailed report download contains up to 1 million rows.",
@@ -498,32 +520,87 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Data exposure",
+      "n": 46,
+      "where": "Risk assessment: Data exposure; Security & identity",
       "type": "behaviour",
-      "claim": "The detailed download includes site and owner details, department, agent metadata, request volume, operations, sensitivity and site governance flags.",
+      "claim": "The detailed report includes site details and owner.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "includes site details and owner, business group (department), agent ID, name, type, and platform, request volume, operations, site sensitivity, and whether restricted content discovery, restricted site access, and external sharing are enabled for each site.",
+      "quote": "includes site details and owner",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 47,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The detailed report includes business group or department.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "business group (department)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Data exposure; Security & identity",
+      "type": "behaviour",
+      "claim": "The detailed report includes agent ID, name, type and platform.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "agent ID, name, type, and platform",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The detailed report includes request volume and operations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "request volume, operations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The detailed report includes site sensitivity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "site sensitivity",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The detailed report shows whether restricted content discovery, restricted site access and external sharing are enabled for each site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "whether restricted content discovery, restricted site access, and external sharing are enabled for each site",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The heatmap does not show end-user identities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
-      "quote": "it doesn't show end-user identities.",
+      "quote": "it doesn't show end-user identities",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 53,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The heatmap reports on a chosen period, not in real time.",
+      "claim": "The heatmap reports on a chosen period rather than in real time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
       "quote": "The heatmap reports on a period you choose. It isn't real-time monitoring.",
@@ -531,21 +608,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance; rationale: impact",
-      "type": "role",
-      "claim": "Learn lists SharePoint Administrator or AI Administrator as the heatmap's admin-role prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "Admin role | SharePoint Administrator or AI Administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment: Security & identity; controls[2].governs",
-      "type": "applicability",
-      "claim": "Restricted site access limits site access to members of the chosen groups.",
+      "n": 54,
+      "where": "controls[2].governs; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Restrict site access limits site access to members of the chosen groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
       "quote": "Restrict site access | Limits access to the site to members of the groups you choose.",
@@ -553,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 55,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Users outside a restricted access control group cannot access the site or content even with prior permissions or a shared link.",
+      "claim": "Users outside the specified restricted access control group cannot access the site or content even with prior permissions or a shared link.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
       "quote": "Users not in the specified group can't access the site or its content, even if they had prior permissions or a shared link.",
@@ -564,10 +630,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 56,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "On shared channel sites, restricted access control applies only to internal users in the resource tenant.",
+      "claim": "For shared channel sites, restricted access control applies only to internal users in the resource tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
       "quote": "For shared channel sites, restricted access control applies only to internal users in the resource tenant.",
@@ -575,21 +641,32 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 57,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "External shared-channel participants from another tenant are not evaluated against restricted access control and remain governed by shared-channel and site permissions.",
+      "claim": "External shared-channel participants from another tenant are not evaluated against the restricted access control policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
-      "quote": "External participants accessing the shared channel from another tenant aren't evaluated against the restricted access control policy. Their access continues to be determined by the permissions granted to the shared channel and the associated SharePoint site.",
+      "quote": "External participants accessing the shared channel from another tenant aren't evaluated against the restricted access control policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Risk assessment: Security & identity; controls[1].governs; Cost and licensing",
-      "type": "applicability",
-      "claim": "Restricted content discovery keeps site content out of Microsoft 365 Copilot agent search and organisation-wide discovery.",
+      "n": 58,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "External shared-channel participants' access continues to depend on shared-channel and associated SharePoint site permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "Their access continues to be determined by the permissions granted to the shared channel and the associated SharePoint site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[1].governs; Risk assessment: Security & identity; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Restrict content discovery keeps the site's content out of Microsoft 365 Copilot agent search and discovery and organisation-wide search.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses",
@@ -597,7 +674,7 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 60,
       "where": "controls[1].note; Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Restricted content discovery does not change existing permissions.",
@@ -608,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 61,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Users lose AI-powered entry points such as the Copilot button on a restricted-content-discovery site.",
+      "claim": "Users lose AI-powered entry points such as the Copilot button on a site with restricted content discovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
       "quote": "Users don't see entry points such as the Copilot button, AI actions menus (including creating agents), or Create pages with AI.",
@@ -619,21 +696,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Risk assessment: Autonomy & actions; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "The heatmap itself observes activity and does not enforce agent blocking; its governance actions operate on sites.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint agent access heatmap PowerShell Microsoft Graph API report data collection; opened agent-access-heatmap-overview and agent-governance-generate-agent-access-report. They describe visibility and site actions, not heatmap agent blocking.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
+      "n": 62,
       "where": "Risk assessment: Autonomy & actions; Governance controls",
       "type": "applicability",
-      "claim": "Content guardrails on Settings in Agent governance apply intent to every agent in scope, including future agents.",
+      "claim": "Learn says content guardrails on Agent governance's Settings page apply intent to every agent in scope, including agents created in future.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
       "quote": "To apply your intent to every agent in scope, including agents created in the future, use content guardrails on the Settings page in Agent governance.",
@@ -641,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 63,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The heatmap shows the top three audit operations per agent and resource to distinguish reading from creation and updates.",
+      "claim": "Actions show whether agents read or create and update content using the top three audit operations per agent and resource.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
       "quote": "Actions show whether agents only read content or also create and update it. For each agent and resource, the heatmap lists the top three operations recorded in the audit log",
@@ -652,7 +718,7 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 64,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "The heatmap considers the 500 resources with the most agent activity.",
@@ -663,54 +729,32 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 65,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The heatmap shows the top five agent platforms.",
+      "claim": "The grid shows the top five agent platforms and the top five business groups or sensitivity labels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "shows the top five agent platforms and the top five business groups or sensitivity labels, ranked by request volume.",
+      "quote": "shows the top five agent platforms and the top five business groups or sensitivity labels, ranked by request volume",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The heatmap shows the top five business groups or sensitivity labels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "shows the top five agent platforms and the top five business groups or sensitivity labels, ranked by request volume.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
+      "n": 66,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "The Report tab lists the top 100 sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "The Report tab lists the top 100 sites agents accessed, with each site's sensitivity label and governance settings.",
+      "quote": "The Report tab lists the top 100 sites agents accessed",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The detailed report is the route to the full report data, subject to its stated row limit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "To analyze all of the data, select Download detailed report. The download contains up to 1 million rows",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
+      "n": 67,
       "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "Applying a policy from a report does not update that report's policy status.",
+      "claim": "Applying a policy from a report does not update the policy status in that existing report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
       "quote": "After you apply a policy from a report, the policy status in that report doesn't update.",
@@ -718,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 68,
       "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "The next generated report reflects a site policy change.",
+      "claim": "The next generated report reflects a policy change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
       "quote": "The next report you generate reflects the change.",
@@ -729,10 +773,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 69,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "One report can exist per reporting period, for up to four reports total.",
+      "claim": "Only one report is kept per reporting period, for up to four reports total.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
       "quote": "You can have one report for each reporting period at a time, so up to four reports in total.",
@@ -740,18 +784,18 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 70,
       "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "A new report replaces the existing report for the same period, so the old report should be downloaded first if it is to be kept.",
+      "claim": "Generating a new report for a period replaces the existing report for that period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "Generating a new report for a period replaces the existing report for that period. To keep the earlier report, download it first.",
+      "quote": "Generating a new report for a period replaces the existing report for that period.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 71,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "A new report can be generated once every 24 hours.",
@@ -762,153 +806,10 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "front matter: licensing.model and notes; summary; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "The heatmap is included with the documented prerequisite licence, Microsoft Agent 365 or Microsoft 365 E7.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
-      "quote": "Before you start using the heatmap report, make sure you have: Microsoft Agent 365 or Microsoft 365 E7 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Learn directs licensing questions to Microsoft Product Terms or a Microsoft account representative.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
-      "quote": "For licensing questions, see Microsoft Product Terms or contact your Microsoft account representative.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Cost and licensing: Licence",
-      "type": "role",
-      "claim": "The agent governance overview lists SharePoint Administrator as its role prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-governance-overview",
-      "quote": "To access the agent governance overview, make sure you have: SharePoint Administrator role",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter and price; rationale: cost",
-      "type": "absence",
-      "claim": "The cited heatmap and overview pages give no licence price or separate heatmap price.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"agent access heatmap\" \"price\" \"meter\" license; opened agent-access-heatmap-overview, agent-governance-generate-agent-access-report and agent-governance-overview. These pages list licences and refer licensing questions elsewhere, without prices.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 72,
-      "where": "Cost and licensing: Meter and price; rationale: cost",
-      "type": "absence",
-      "claim": "The heatmap pages describe no heatmap meter or credit rate.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint agent access heatmap pricing meter credits data collection storage audit retention cost; \"agent access heatmap\" \"price\" \"meter\" license. Opened both heatmap pages and agent-governance-overview; no heatmap meter or credit rate stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Cost and licensing: Indirect cost",
+      "where": "Scope: Timing; Governance guidance",
       "type": "behaviour",
-      "claim": "Excessive restricted content discovery can reduce search and AI-response completeness and relevance.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Excessive use can reduce the amount of content available to organization-wide search and Microsoft Copilot experiences, which can affect the completeness and relevance of search results and AI-generated responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Cost and licensing: Other licences; controls[3].note",
-      "type": "licensing",
-      "claim": "The existing agent access insights PowerShell route requires a SharePoint Advanced Management add-on or Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
-      "quote": "Make sure your organization has a license for the SharePoint Advanced Management add-on or Microsoft Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Cost and licensing: Other licences",
-      "type": "behaviour",
-      "claim": "The existing agent access insights report requires enabling data collection when there is no SharePoint Advanced Management licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
-      "quote": "If you don't have a Microsoft SharePoint Advanced Management license, you need to enable data collection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "controls[1].note; Cost and licensing; Governance guidance",
-      "type": "licensing",
-      "claim": "Restricted content discovery requires the organisation to be licensed for Copilot and to have SharePoint Advanced Management available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Scope: prerequisites",
-      "type": "behaviour",
-      "claim": "The sensitivity view uses sensitivity labels applied to sites, or container labels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "The sensitivity view uses Microsoft Purview sensitivity labels that are applied to sites (container labels).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Scope: prerequisites",
-      "type": "behaviour",
-      "claim": "Labels applied only to files or emails are not used in the sensitivity view.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "Labels applied only to individual files or emails aren't used.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "Scope: prerequisites",
-      "type": "behaviour",
-      "claim": "The business group view uses the Department category from catalog management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "The business group view uses the Department category from catalog management in SharePoint Advanced Management.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "Scope: prerequisites",
-      "type": "behaviour",
-      "claim": "Catalog management assigns a site's department from its owner's Microsoft Entra ID department attribute.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "Catalog management assigns each site to a department based on the Microsoft Entra ID department attribute of the site's owner.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "Scope: Timing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The report-generation page specifies that the first report can be generated after 24 hours.",
+      "claim": "The report-generation page says the first report can be generated after 24 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
       "quote": "You can generate your first report after 24 hours.",
@@ -916,8 +817,8 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "Scope: Timing; Governance guidance: At rollout",
+      "n": 73,
+      "where": "Scope: Timing; Governance guidance",
       "type": "behaviour",
       "claim": "For large tenants, data can take up to 48 hours to become available.",
       "status": "supported",
@@ -927,10 +828,10 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 74,
       "where": "Scope: Timing",
       "type": "behaviour",
-      "claim": "The heatmap overview instead says the first report can be generated within a few hours.",
+      "claim": "The heatmap overview separately says the first report can be generated within a few hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
       "quote": "You can generate your first heatmap report within a few hours.",
@@ -938,7 +839,7 @@
       "fix": null
     },
     {
-      "n": 84,
+      "n": 75,
       "where": "Scope: Timing",
       "type": "behaviour",
       "claim": "Data collection turns off automatically if no report is generated for three months.",
@@ -949,10 +850,10 @@
       "fix": null
     },
     {
-      "n": 85,
+      "n": 76,
       "where": "Scope: Timing",
       "type": "behaviour",
-      "claim": "Data collection can be turned on again.",
+      "claim": "Data collection can be turned back on after it automatically turns off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
       "quote": "You can turn it back on at any time.",
@@ -960,43 +861,10 @@
       "fix": null
     },
     {
-      "n": 86,
-      "where": "Governance guidance: Before rollout; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Learn advises involving the site owner before restricting access because the owner usually knows whether an agent belongs with the content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "The site owner usually knows whether an agent belongs with that content, so bring them into the decision before you restrict access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Learn suggests starting with sensitivity, filtering to the most sensitive labels, then switching to the business group view.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "Start with sensitivity. Filter to your most sensitive labels first, and then switch to the business group view to see whose content is involved.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "A heatmap report opens on the Dashboard tab.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-      "quote": "A report opens on the Dashboard tab, which contains the summary cards and the heatmap.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
+      "n": 77,
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
       "type": "admin-path",
-      "claim": "The heatmap report entry point is SharePoint admin center > Agent governance > Agent access heatmap > Generate report.",
+      "claim": "The heatmap report route is SharePoint admin center > Agent governance > Agent access heatmap > Generate report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
       "quote": "In the SharePoint admin center, in the navigation pane, expand Agent governance, and then select Agent access heatmap. Select Generate report.",
@@ -1004,18 +872,18 @@
       "fix": null
     },
     {
-      "n": 90,
+      "n": 78,
       "where": "controls[0].api; Governance controls table; Open questions",
       "type": "absence",
-      "claim": "A PowerShell or API operation for the heatmap report and its data collection is not yet documented.",
+      "claim": "A PowerShell cmdlet or API for the heatmap report and its data collection is not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint agent access heatmap PowerShell Microsoft Graph API report data collection; \"agent access heatmap\" \"API\" \"PowerShell\". Opened both heatmap pages, agent-governance-overview and insights-on-agent-access; automation found is for the separate legacy report.",
+      "quote": "Searched: SharePoint agent access heatmap report data collection PowerShell Microsoft Graph API; \"agent access heatmap\" \"PowerShell\" \"API\" \"Graph\". Opened heatmap overview, report guide and legacy agent-access guide; results document legacy reporting, not heatmap automation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 91,
+      "n": 79,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
       "claim": "Restricted content discovery is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
@@ -1026,7 +894,7 @@
       "fix": null
     },
     {
-      "n": 92,
+      "n": 80,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
       "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables restricted content discovery.",
@@ -1037,29 +905,7 @@
       "fix": "Keep the call. Add: 'The Set-SPOSite reference lists a narrower set of valid parameters for group-connected sites that omits RestrictContentOrgWideSearch, although the restricted content discovery guide documents this command.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps."
     },
     {
-      "n": 93,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "Restricted content discovery applies to SharePoint sites only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "You can only apply this feature to SharePoint sites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 94,
-      "where": "controls[1].note; Governance controls; Open questions",
-      "type": "applicability",
-      "claim": "Restricted content discovery is not supported for OneDrive sites, although the heatmap reports on OneDrive accounts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "It's not supported for OneDrive sites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 95,
+      "n": 81,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
       "claim": "Restricted site access is at SharePoint admin center > Sites > Active sites > site > Settings > Restricted site access > Edit > Restrict SharePoint site access to only users in specified groups.",
@@ -1070,7 +916,7 @@
       "fix": null
     },
     {
-      "n": 96,
+      "n": 82,
       "where": "controls[2].api; Governance controls table",
       "type": "command",
       "claim": "Set-SPOSite -Identity <siteurl> -RestrictedAccessControl $true enables restricted site access.",
@@ -1081,10 +927,54 @@
       "fix": "Keep the call. Add: 'The Set-SPOSite reference lists narrower valid-parameter sets for OneDrive and group-connected sites that omit RestrictedAccessControl, although the restricted access control guide documents the command and includes these site types.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite?view=sharepoint-ps."
     },
     {
-      "n": 97,
+      "n": 83,
+      "where": "controls[3].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The separate agent access insights report is at SharePoint admin center > Reports > Agent insights > Agent access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "In the navigation pane, expand Reports, and then select Agent insights. Select Agent access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "controls[3].api; Governance controls table; Governance controls",
+      "type": "command",
+      "claim": "Start-SPOM365AgentAccessInsightsReport -ReportPeriodInDays 28 generates the separate agent access insights report for 28 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "You can specify a different duration (7, 14, or 28 days) by using the -ReportPeriodInDays parameter. Start-SPOM365AgentAccessInsightsReport -ReportPeriodInDays <28>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "controls[1].note; Governance controls; Open questions",
+      "type": "applicability",
+      "claim": "Restricted content discovery applies only to SharePoint sites and is not supported for OneDrive sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can only apply this feature to SharePoint sites. It's not supported for OneDrive sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "controls[1].note; Cost and licensing; Governance guidance",
+      "type": "licensing",
+      "claim": "Restricted content discovery can be configured if the organisation is licensed for Copilot and has SharePoint Advanced Management available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
       "where": "controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Site-level access restriction must first be enabled for the organisation before it can be configured for individual sites.",
+      "type": "applicability",
+      "claim": "Site-level access restriction must be enabled for the organisation before it can be configured for individual sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
       "quote": "You must enable site-level access restriction for your organization before you can configure it for individual sites.",
@@ -1092,10 +982,10 @@
       "fix": null
     },
     {
-      "n": 98,
-      "where": "controls[2].note; Governance controls table",
+      "n": 88,
+      "where": "controls[2].note",
       "type": "behaviour",
-      "claim": "At least one group is needed to apply site access restriction to a site.",
+      "claim": "At least one group must be added to apply a site access restriction policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
       "quote": "To apply site access restriction to the site, you must add at least one group to the site access restriction policy.",
@@ -1103,32 +993,10 @@
       "fix": null
     },
     {
-      "n": 99,
-      "where": "controls[3].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "The existing agent access insights report is at SharePoint admin center > Reports > Agent insights > Agent access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
-      "quote": "Go to the SharePoint admin center and sign in. In the navigation pane, expand Reports, and then select Agent insights. Select Agent access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 100,
-      "where": "controls[3].api; Governance controls table",
-      "type": "command",
-      "claim": "Start-SPOM365AgentAccessInsightsReport -ReportPeriodInDays 28 creates the existing agent access insights report for 28 days in SharePoint Online Management Shell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
-      "quote": "You can specify a different duration (7, 14, or 28 days) by using the -ReportPeriodInDays parameter. For example, to create a report for the past 28 days, run: Start-SPOM365AgentAccessInsightsReport -ReportPeriodInDays <28>",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 101,
-      "where": "controls[3].note; Governance controls table",
+      "n": 89,
+      "where": "controls[3].note",
       "type": "role",
-      "claim": "The existing report's PowerShell route requires at least SharePoint administrator.",
+      "claim": "The separate report's PowerShell route requires at least SharePoint administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
       "quote": "You must have at least a SharePoint administrator assigned in Microsoft 365.",
@@ -1136,62 +1004,161 @@
       "fix": null
     },
     {
-      "n": 102,
-      "where": "Governance controls: roles",
-      "type": "role",
-      "claim": "By default only SharePoint administrators can manage restricted content discovery.",
+      "n": 90,
+      "where": "controls[3].note; Cost and licensing",
+      "type": "licensing",
+      "claim": "PowerShell access to the separate agent access insights report requires a SharePoint Advanced Management add-on or Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "Make sure your organization has a license for the SharePoint Advanced Management add-on or Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Without a SharePoint Advanced Management licence, data collection for the separate agent access insights report must be enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
+      "quote": "If you don't have a Microsoft SharePoint Advanced Management license, you need to enable data collection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "The restricted content discovery page cautions that excessive use can reduce result completeness and relevance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
+      "quote": "Excessive use can reduce the amount of content available to organization-wide search and Microsoft Copilot experiences, which can affect the completeness and relevance of search results and AI-generated responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "By default only SharePoint administrators manage restricted content discovery, but a tenant setting can delegate management to site administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery. If you want site administrators to manage the setting for their own sites, enable delegation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft documents restricted site access as applying to OneDrive as well as SharePoint sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
+      "quote": "You can apply this policy on Microsoft 365 group-connected, Teams-connected, nongroup connected sites, and OneDrive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The cited heatmap and agent governance pages give no licence price or separate heatmap price.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint agent access heatmap Microsoft Agent 365 E7 licensing price meter credits; \"agent access heatmap\" \"price\" \"meter\". Opened heatmap overview, report guide and governance overview: licence prerequisites and Product Terms referrals, but no prices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The cited pages describe no meter or credit rate for the heatmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint agent access heatmap Microsoft Agent 365 E7 licensing price meter credits; \"agent access heatmap\" \"price\" \"meter\". Read heatmap overview, report guide and governance overview; no heatmap meter or credit rate is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 97,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The heatmap does not replace audit log analysis, per-file diagnostics or security investigations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
+      "quote": "It doesn't replace audit log analysis, per-file diagnostics, or security investigations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "Risk assessment: Autonomy & actions; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "The heatmap is a visibility tool rather than an agent-blocking control; its governance actions change site-level policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
+      "quote": "The heatmap is a governance visibility tool. Governance actions | Actions you can take on a site directly from the heatmap, such as restricting content discovery or restricting site access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 99,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "The detailed report provides the full report data for analysis outside the admin centre.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "To analyze all of the data, select Download detailed report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 100,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A generated report opens on the Dashboard tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "A report opens on the Dashboard tab, which contains the summary cards and the heatmap.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 101,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Learn suggests starting with sensitivity, filtering to the most sensitive labels and then switching to the business group view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "Start with sensitivity. Filter to your most sensitive labels first, and then switch to the business group view to see whose content is involved.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 102,
+      "where": "Governance guidance: Before rollout; After rollout",
+      "type": "behaviour",
+      "claim": "Learn says the site owner usually knows whether an agent belongs with the content and should be involved before access is restricted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "The site owner usually knows whether an agent belongs with that content, so bring them into the decision before you restrict access.",
       "severity": null,
       "fix": null
     },
     {
       "n": 103,
-      "where": "Governance controls: roles",
-      "type": "behaviour",
-      "claim": "A tenant setting can delegate restricted content discovery management to site administrators.",
+      "where": "Governance controls: row 4 notes",
+      "type": "availability",
+      "claim": "The Start-SPOM365AgentAccessInsightsReport reference still says its associated feature will be rolling out soon.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "If you want site administrators to manage the setting for their own sites, enable delegation by using the following PowerShell command: Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spom365agentaccessinsightsreport?view=sharepoint-ps",
+      "quote": "The feature associated with this cmdlet will be rolling out soon.",
       "severity": null,
       "fix": null
     },
     {
       "n": 104,
-      "where": "Governance controls: roles",
-      "type": "applicability",
-      "claim": "Microsoft documents restricted site access for OneDrive as well as SharePoint sites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/restricted-access-control",
-      "quote": "You can apply this policy on Microsoft 365 group-connected, Teams-connected, nongroup connected sites, and OneDrive by using Microsoft 365 groups or Microsoft Entra security groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 105,
-      "where": "Governance controls: legacy report",
-      "type": "behaviour",
-      "claim": "The Start-SPOM365AgentAccessInsightsReport reference still says its associated feature will be rolling out soon, whereas the guide documents its use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spom365agentaccessinsightsreport?view=sharepoint-ps",
-      "quote": "The feature associated with this cmdlet will be rolling out soon. The possible values of ReportPeriodInDays are: 1, 7, 14, 28.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 106,
-      "where": "Governance controls: visibility tool",
-      "type": "behaviour",
-      "claim": "Learn says the heatmap does not replace audit log analysis, per-file diagnostics or security investigations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
-      "quote": "The heatmap is a governance visibility tool. It doesn't replace audit log analysis, per-file diagnostics, or security investigations",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 107,
       "where": "Scope: Who and what",
       "type": "behaviour",
       "claim": "The heatmap includes declarative agents, Agent 365 agents, and Microsoft and third-party agents registered in Microsoft Entra ID.",
@@ -1202,26 +1169,37 @@
       "fix": null
     },
     {
-      "n": 108,
-      "where": "Cost and licensing: Licence",
+      "n": 105,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The agent governance overview lists the same Microsoft Agent 365 or Microsoft 365 E7 licence prerequisite as the heatmap.",
+      "claim": "The agent governance overview lists Microsoft Agent 365 or Microsoft 365 E7 as its licence requirement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/agent-governance-overview",
-      "quote": "To access the agent governance overview, make sure you have: SharePoint Administrator role; Microsoft Agent 365 or Microsoft 365 E7 license.",
+      "quote": "Microsoft Agent 365 or Microsoft 365 E7 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 106,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "After applying a policy, administrators can check the current site settings through Sites > Active sites instead of relying on the existing report's policy status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
+      "quote": "To see the current status, select the policy, or open the site from Sites > Active sites and review its settings.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T23:36:17.713Z",
+    "at": "2027-01-02T08:40:35.643Z",
     "summary": {
       "links": 9,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 4,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 3,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1237,38 +1215,38 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/agent-access-heatmap-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/agent-governance-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/restricted-access-control",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spom365agentaccessinsightsreport?view=sharepoint-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1277,43 +1255,52 @@
         "side": "ui",
         "governs": "The agent access heatmap, its data collection and its reports",
         "docs": "https://learn.microsoft.com/sharepoint/agent-governance-generate-agent-access-report",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Agent governance",
           "Agent access heatmap",
           "Generate report"
         ],
-        "missing": []
+        "missing": [
+          "Agent governance",
+          "Agent access heatmap",
+          "Generate report"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether a site's content is discoverable by Copilot and organisation-wide search (heatmap site action)",
         "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Sites",
           "Active sites",
           "Settings",
           "Restrict content from Microsoft Copilot"
         ],
-        "missing": []
+        "missing": [
+          "Sites",
+          "Active sites",
+          "Settings",
+          "Restrict content from Microsoft Copilot"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether a site's content is discoverable by Copilot and organisation-wide search (heatmap site action)",
         "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-SPOSite",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which groups can access a site (restricted site access, a site action offered from the heatmap)",
         "docs": "https://learn.microsoft.com/sharepoint/restricted-access-control",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Sites",
           "Active sites",
@@ -1322,38 +1309,49 @@
           "Edit",
           "Restrict SharePoint site access to only users in specified groups"
         ],
-        "missing": []
+        "missing": [
+          "Sites",
+          "Active sites",
+          "Settings",
+          "Restricted site access",
+          "Edit",
+          "Restrict SharePoint site access to only users in specified groups"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which groups can access a site (restricted site access, a site action offered from the heatmap)",
         "docs": "https://learn.microsoft.com/sharepoint/restricted-access-control",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-SPOSite",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "The existing agent access insights report under Reports > Agent insights (today's alternative, not the heatmap)",
         "docs": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Reports",
           "Agent insights",
           "Agent access"
         ],
-        "missing": []
+        "missing": [
+          "Reports",
+          "Agent insights",
+          "Agent access"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "The existing agent access insights report under Reports > Agent insights (today's alternative, not the heatmap)",
         "docs": "https://learn.microsoft.com/sharepoint/insights-on-agent-access",
-        "reachable": true,
+        "reachable": false,
         "token": "Start-SPOM365AgentAccessInsightsReport",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1391,6 +1389,12 @@
     },
     {
       "date": "2026-12-17",
+      "status": "verified-with-gaps",
+      "version": 5,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified-with-gaps",
       "version": 5,
       "model": "gpt-6.1-sol"

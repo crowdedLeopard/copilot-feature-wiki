@@ -1,11 +1,11 @@
 # Lint report
 
-Generated 2027-01-02T08:11:06.368Z. 1973 briefings, 113 concepts, 0 quarantined.
-Independent check: 612 verified, 1474 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 15 held and not published.
+Generated 2027-01-02T09:12:14.229Z. 1972 briefings, 113 concepts, 0 quarantined.
+Independent check: 610 verified, 1475 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 16 held and not published.
 
 ## Errors (0)
 
-## Warnings (29)
+## Warnings (30)
 - _held/agent-365-control-plane-for-agents.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 30, 71, 73, 75)
 - _held/copilot-studio-computer-use-for-web-browsing-on-microsoft-copilot-harness.md: held (parked since 2026-11-16, 6 attempts): 5 blocking findings (claims 28, 48, 64, 66, 73)
 - _held/copilot-studio-mcp-tools-in-agents.md: held (parked since 2026-11-16, 6 attempts): 6 blocking findings (claims 20, 50, 51, 52, 68, 72)
@@ -14,11 +14,12 @@ Independent check: 612 verified, 1474 verified with gaps, 0 awaiting correction 
 - _held/m365-admin-center-cross-tenant-orchestrated-migration.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 25, 53, 59, 70)
 - _held/microsoft-copilot-studio-conversational-configuration-of-connectors-in-copilot-studio.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 28, 70)
 - _held/microsoft-purview-integration-with-entra-gsa-internet-access-to-enable-sensitive-file-filt.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 68, 73)
-- _held/outlook-calendar-support-for-copying-cutting-and-pasting-events-and-appointments.md: held (failed since 2027-01-02, 1 attempt): 1 blocking finding (claim 11)
-- _held/outlook-status-bar-in-outlook-for-windows-and-web.md: held (failed since 2027-01-02, 1 attempt): 1 blocking finding (claim 17)
+- _held/outlook-calendar-support-for-copying-cutting-and-pasting-events-and-appointments.md: held (failed since 2027-01-02, 2 attempts): 1 blocking finding (claim 31)
 - _held/planner-support-for-microsoft-information-protection-mip-content-sensitivity-labels.md: held (parked since 2026-12-03, 5 attempts): 3 blocking findings (claims 25, 45, 54)
 - _held/power-apps-manage-model-driven-app-ai-features-from-consolidated-settings.md: held (parked since 2026-11-18, 6 attempts): 8 blocking findings (claims 24, 26, 27, 28, 29, 80, 81, 82)
-- _held/power-apps-use-power-platform-connectors-in-generative-pages.md: held (failed since 2027-01-02, 1 attempt): 1 blocking finding (claim 58)
+- _held/power-apps-use-the-modern-attachments-control-in-production-canvas-apps.md: held (failed since 2027-01-02, 1 attempt): 1 blocking finding (claim 75)
+- _held/power-pages-track-power-pages-performance-and-usage-with-monitor-hub.md: held (failed since 2027-01-02, 1 attempt): 1 blocking finding (claim 26)
+- _held/powerpoint-set-slide-size-in-a-modern-task-pane.md: held (failed since 2027-01-02, 1 attempt): 1 blocking finding (claim 28)
 - _held/retention.md: held (parked since 2026-11-18, 4 attempts): 4 blocking findings (claims 71, 73, 77, 115)
 - _held/table-permissions.md: held (parked since 2026-12-01, 4 attempts): 1 blocking finding (claim 90)
 - features/m365-copilot-copilot-in-sharepoint.md: status drift. Briefing says cancelled, roadmap says launched (queued for refresh)
@@ -36,7 +37,7 @@ Independent check: 612 verified, 1474 verified with gaps, 0 awaiting correction 
 - concepts/sensitivity-labels.md: body link to missing concepts/retention
 - concepts/version-history.md: body link to missing concepts/retention
 
-## Info (2338)
+## Info (2314)
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: control "Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes" has neither an admin UI nor an API documented
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: low confidence, roadmap text only
 - features/access-design-access-forms-and-reports-without-22-inch-size-constraints.md: control "Whether designers can build forms and reports wider than 22 inches" has neither an admin UI nor an API documented
@@ -586,8 +587,11 @@ Independent check: 612 verified, 1474 verified with gaps, 0 awaiting correction 
 - features/microsoft-intune-recovery-lock-management-for-macos.md: last checked 7 days ago (re-check due)
 - features/microsoft-intune-windows-quality-update-management-policies-501449.md: last checked 7 days ago (re-check due)
 - features/microsoft-power-platform-governance-and-administration-auto-claim-power-apps-premium-licen.md: control "Whether auto-claim also assigns licences to users covered by a Copilot Managed Runtime spending policy" has neither an admin UI nor an API documented
+- features/microsoft-power-platform-governance-and-administration-export-monitor-metrics-via-api-or-p.md: related "power-pages-track-power-pages-performance-and-usage-with-monitor-hub" is held and not published (the link is dropped from the page until it returns)
+- features/microsoft-power-platform-governance-and-administration-low-latency-alerts-and-metrics-in-m.md: related "power-pages-track-power-pages-performance-and-usage-with-monitor-hub" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-power-platform-governance-and-administration-multi-grader-comparison.md: control "Admin switch for multi-grader comparison" has neither an admin UI nor an API documented
 - features/microsoft-power-platform-governance-and-administration-multi-grader-comparison.md: low confidence, roadmap text only
+- features/microsoft-power-platform-governance-and-administration-operational-health-metrics-for-powe.md: related "power-pages-track-power-pages-performance-and-usage-with-monitor-hub" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-power-platform-governance-and-administration-secure-dataverse-record-with-column.md: control "Tenant-wide availability switch for filter-based security" has neither an admin UI nor an API documented
 - features/microsoft-power-platform-governance-and-administration-security-and-compliance-prevent-sen.md: last checked 7 days ago (re-check due)
 - features/microsoft-purview-adaptive-scope-evaluation-control-with-recipient-and-site-owner-lifecycl.md: control "Whether a scope evaluates active, inactive and soft-deleted recipients and site owners" has neither an admin UI nor an API documented
@@ -1360,6 +1364,8 @@ Independent check: 612 verified, 1474 verified with gaps, 0 awaiting correction 
 - features/outlook-sort-your-subfolders-from-a-to-z.md: low confidence, roadmap text only
 - features/outlook-spell-check-before-sending-emails-in-new-outlook.md: last checked 7 days ago (re-check due)
 - features/outlook-spell-check-before-sending-emails-in-new-outlook.md: control "Organisation-wide or policy-wide enforcement of the spelling check before sending in new Outlook" has neither an admin UI nor an API documented
+- features/outlook-status-bar-in-outlook-for-windows-and-web.md: control "Whether the status bar shows in Outlook for Windows and Outlook on the web" has neither an admin UI nor an API documented
+- features/outlook-status-bar-in-outlook-for-windows-and-web.md: low confidence, roadmap text only
 - features/outlook-support-for-enhanced-calendar-sharing-architecture-in-the-new-outlook-for-windows.md: control "Whether the enhanced calendar-sharing architecture is used in new Outlook and Outlook on the web" has neither an admin UI nor an API documented
 - features/outlook-support-for-storing-s-mime-certificates-in-contacts-in-new-outlook.md: last checked 7 days ago (re-check due)
 - features/outlook-support-for-storing-s-mime-certificates-in-contacts-in-new-outlook.md: control "Whether users can store S/MIME certificates on contacts, or new Outlook uses them" has neither an admin UI nor an API documented
@@ -1415,17 +1421,16 @@ Independent check: 612 verified, 1474 verified with gaps, 0 awaiting correction 
 - features/power-apps-access-updated-visuals-for-row-summaries-across-forms-and-views.md: control "Separate switch for the refreshed row summary layout" has neither an admin UI nor an API documented
 - features/power-apps-browse-data-with-automatic-loading-and-numbered-pages-in-data-grid.md: control "Tenant or environment switch to turn Data Grid pagination off" has neither an admin UI nor an API documented
 - features/power-apps-build-model-driven-apps-with-copilot-cowork.md: control "Tenant-wide switch for the model-app-builder skill in Cowork" has neither an admin UI nor an API documented
-- features/power-apps-expand-model-access-and-maker-studio-availability-for-generative-pages-via-gith.md: related "power-apps-use-power-platform-connectors-in-generative-pages" is held and not published (the link is dropped from the page until it returns)
 - features/power-apps-expand-model-access-and-maker-studio-availability-for-generative-pages-via-gith.md: control "Switch specific to generative pages or to GitHub-hosted models" has neither an admin UI nor an API documented
 - features/power-apps-form-fill-assistance-using-m365-files-in-model-driven-apps.md: control "Switch specific to Microsoft 365 files as a source" has neither an admin UI nor an API documented
 - features/power-apps-form-fill-assistance-using-speech-as-input-in-model-driven-apps.md: control "Speech-specific switch" has neither an admin UI nor an API documented
+- features/power-apps-monitor-generative-pages-with-out-of-the-box-application-insights-telemetry.md: related "power-pages-track-power-pages-performance-and-usage-with-monitor-hub" is held and not published (the link is dropped from the page until it returns)
 - features/power-apps-monitor-generative-pages-with-out-of-the-box-application-insights-telemetry.md: control "Telemetry switch for an individual generative page" has neither an admin UI nor an API documented
 - features/power-apps-new-view-layout-in-model-driven-apps.md: control "Tenant or environment switch for the calendar and card layouts" has neither an admin UI nor an API documented
 - features/power-apps-new-view-layout-in-model-driven-apps.md: low confidence, roadmap text only
 - features/power-apps-start-sharepoint-connected-canvas-apps-with-a-modern-responsive-template-previe.md: control "Availability of the updated SharePoint list app template" has neither an admin UI nor an API documented
 - features/power-apps-use-dataverse-custom-apis-in-generative-pages.md: control "Switch specific to custom APIs in generative pages" has neither an admin UI nor an API documented
-- features/power-apps-use-the-modern-attachments-control-in-production-canvas-apps.md: last checked 8 days ago (re-check due)
-- features/power-apps-use-the-modern-attachments-control-in-production-canvas-apps.md: control "Tenant- or environment-wide switch for modern controls or the Attachments control" has neither an admin UI nor an API documented
+- features/power-apps-use-power-platform-connectors-in-generative-pages.md: control "Switch specific to connectors in generative pages" has neither an admin UI nor an API documented
 - features/power-apps-use-the-modernized-personal-settings-experience.md: control "Admin switch for the modern Personal settings panel and its Switch to classic button" has neither an admin UI nor an API documented
 - features/power-automate-access-desktop-flow-execution-logs-from-external-logging-systems.md: control "External logging URL that desktop flow runs in an environment link to" has neither an admin UI nor an API documented
 - features/power-automate-access-desktop-flow-execution-logs-from-external-logging-systems.md: low confidence, roadmap text only
@@ -1438,12 +1443,10 @@ Independent check: 612 verified, 1474 verified with gaps, 0 awaiting correction 
 - features/power-automate-build-and-maintain-desktop-flows-with-ai-coding-assistants-using-the-power.md: low confidence, roadmap text only
 - features/power-automate-build-and-visualize-desktop-flows-using-flowchart-mode.md: last checked 7 days ago (re-check due)
 - features/power-automate-build-and-visualize-desktop-flows-using-flowchart-mode.md: control "Tenant or environment switch that allows or blocks flowchart mode" has neither an admin UI nor an API documented
-- features/power-automate-built-in-power-automate-credential-vault.md: last checked 8 days ago (re-check due)
 - features/power-automate-built-in-power-automate-credential-vault.md: control "Whether makers can store credentials in the built-in Power Automate vault" has neither an admin UI nor an API documented
 - features/power-automate-built-in-power-automate-credential-vault.md: low confidence, roadmap text only
 - features/power-automate-cloud-flows-share-process-license-capacity-across-workflows.md: last checked 7 days ago (re-check due)
 - features/power-automate-cloud-flows-share-process-license-capacity-across-workflows.md: control "Tenant or environment switch to turn flow groups off" has neither an admin UI nor an API documented
-- features/power-automate-cloud-flows-view-property-value-expanded-inline-in-new-cloud-flow-designer.md: last checked 8 days ago (re-check due)
 - features/power-automate-cloud-flows-view-property-value-expanded-inline-in-new-cloud-flow-designer.md: control "Tenant or environment switch for the inline property value view" has neither an admin UI nor an API documented
 - features/power-automate-credentials-integration-with-delinea-secret-server.md: control "Setup and availability of the Delinea Secret Server credential provider" has neither an admin UI nor an API documented
 - features/power-automate-desktop-flow-libraries.md: control "Whether desktop flow libraries are available in an environment or tenant" has neither an admin UI nor an API documented
@@ -1454,14 +1457,12 @@ Independent check: 612 verified, 1474 verified with gaps, 0 awaiting correction 
 - features/power-automate-direct-triggers-for-desktop-flows.md: last checked 7 days ago (re-check due)
 - features/power-automate-direct-triggers-for-desktop-flows.md: control "Whether direct triggers can be used, or switched off" has neither an admin UI nor an API documented
 - features/power-automate-direct-triggers-for-desktop-flows.md: low confidence, roadmap text only
-- features/power-automate-find-ui-elements-visually-with-computer-vision-in-desktop-flows.md: last checked 8 days ago (re-check due)
 - features/power-automate-find-ui-elements-visually-with-computer-vision-in-desktop-flows.md: control "Tenant-wide switch for computer vision in desktop flows" has neither an admin UI nor an API documented
 - features/power-automate-find-ui-elements-visually-with-computer-vision-in-desktop-flows.md: low confidence, roadmap text only
 - features/power-automate-get-help-while-you-build-desktop-flows-with-ai-assisted-authoring.md: last checked 7 days ago (re-check due)
 - features/power-automate-get-help-while-you-build-desktop-flows-with-ai-assisted-authoring.md: control "Tenant-wide admin switch for all Copilot capabilities in Power Automate for desktop" has neither an admin UI nor an API documented
 - features/power-automate-invoke-llm-with-expanded-model-and-tool-support-in-desktop-flows.md: control "Tenant or environment switch for the Invoke LLM action" has neither an admin UI nor an API documented
 - features/power-automate-invoke-llm-with-expanded-model-and-tool-support-in-desktop-flows.md: control "Which model endpoints the action may send prompts and files to" has neither an admin UI nor an API documented
-- features/power-automate-power-automate-for-desktop-invoke-computer-use-action-in-public-preview.md: last checked 8 days ago (re-check due)
 - features/power-automate-power-automate-for-desktop-invoke-computer-use-action-in-public-preview.md: low confidence, roadmap text only
 - features/power-automate-process-mining-analyze-processes-using-object-centric-process-mining.md: control "Switch to turn object-centric process mining on or off" has neither an admin UI nor an API documented
 - features/power-automate-process-mining-analyze-your-processes-in-the-process-intelligence-experienc.md: control "Switch to turn the process intelligence experience on or off, or to limit tab sharing" has neither an admin UI nor an API documented
@@ -1469,7 +1470,6 @@ Independent check: 612 verified, 1474 verified with gaps, 0 awaiting correction 
 - features/power-automate-process-mining-enable-process-intelligence-studio-in-object-centric-process.md: control "Switch for Process Intelligence Studio or object-centric models" has neither an admin UI nor an API documented
 - features/power-automate-process-mining-get-support-for-normalized-schema-import-for-data-ingestion.md: last checked 7 days ago (re-check due)
 - features/power-automate-process-mining-get-support-for-normalized-schema-import-for-data-ingestion.md: control "Admin switch to turn normalized-schema import off" has neither an admin UI nor an API documented
-- features/power-automate-remote-monitoring-and-controlling-of-unattended-machine-runs.md: last checked 8 days ago (re-check due)
 - features/power-automate-remote-monitoring-and-controlling-of-unattended-machine-runs.md: control "Whether remote monitoring and control of unattended runs is available" has neither an admin UI nor an API documented
 - features/power-automate-replay-desktop-flow-runs-in-the-designer.md: control "Admin switch to turn run replay in the designer on or off" has neither an admin UI nor an API documented
 - features/power-automate-schedule-desktop-flows-directly-with-scheduled-triggers.md: last checked 7 days ago (re-check due)
@@ -1484,71 +1484,51 @@ Independent check: 612 verified, 1474 verified with gaps, 0 awaiting correction 
 - features/power-pages-first-class-support-for-connector-apis-in-power-pages.md: last checked 7 days ago (re-check due)
 - features/power-pages-first-class-support-for-connector-apis-in-power-pages.md: control "Power Pages-specific control for connector APIs" has neither an admin UI nor an API documented
 - features/power-pages-first-class-support-for-connector-apis-in-power-pages.md: low confidence, roadmap text only
-- features/power-pages-plugin-support-for-github-copilot-cli-and-claude-code-to-create-and-edit-tradi.md: last checked 8 days ago (re-check due)
 - features/power-pages-plugin-support-for-github-copilot-cli-and-claude-code-to-create-and-edit-tradi.md: control "Admin switch for the coding-agent plugin" has neither an admin UI nor an API documented
 - features/power-pages-power-pages-copilot-use-power-pages-mcp-server-capabilities.md: control "Tenant-wide switch for the Power Pages MCP server" has neither an admin UI nor an API documented
 - features/power-pages-professional-developer-experiences-control-power-pages-components-using-client.md: control "Tenant or site switch to turn the client API off" has neither an admin UI nor an API documented
 - features/power-pages-sdk-software-development-kit.md: control "Whether the SDK can be switched off for a site or tenant" has neither an admin UI nor an API documented
 - features/power-pages-sdk-software-development-kit.md: low confidence, roadmap text only
-- features/power-pages-track-power-pages-performance-and-usage-with-monitor-hub.md: last checked 8 days ago (re-check due)
-- features/power-pages-track-power-pages-performance-and-usage-with-monitor-hub.md: control "Power Pages-specific enablement or scoping switch in Monitor" has neither an admin UI nor an API documented
-- features/power-platform-maker-guidelines-copilot-studio.md: last checked 8 days ago (re-check due)
-- features/powerapps-building-modern-apps-use-cli-to-discover-create-and-wire-connectors-in-code-apps.md: related "power-apps-use-power-platform-connectors-in-generative-pages" is held and not published (the link is dropped from the page until it returns)
 - features/powerapps-building-modern-apps-use-cli-to-discover-create-and-wire-connectors-in-code-apps.md: last checked 7 days ago (re-check due)
 - features/powerpoint-async-notifications-for-copilot-in-powerpoint.md: control "Whether Copilot notifications in PowerPoint can be turned on or off, or limited to users" has neither an admin UI nor an API documented
 - features/powerpoint-async-notifications-for-powerpoint-agent-web.md: control "Notifications from the PowerPoint agent on the web" has neither an admin UI nor an API documented
 - features/powerpoint-async-notifications-for-powerpoint-agent-windows-desktop.md: control "Whether agent notifications can be turned on or off, or limited to users or devices" has neither an admin UI nor an API documented
-- features/powerpoint-clear-view-only-messaging.md: last checked 8 days ago (re-check due)
 - features/powerpoint-clear-view-only-messaging.md: control "Whether PowerPoint shows the "Viewing Only" message bar, or what it tells users" has neither an admin UI nor an API documented
 - features/powerpoint-clear-view-only-messaging.md: low confidence, roadmap text only
 - features/powerpoint-create-and-edit-images-with-the-model-of-your-choice-559477.md: control "Which image models users may choose in Copilot in PowerPoint" has neither an admin UI nor an API documented
 - features/powerpoint-create-and-edit-images-with-the-model-of-your-choice-559478.md: control "Which image models users may choose in Copilot in PowerPoint" has neither an admin UI nor an API documented
 - features/powerpoint-create-and-edit-images-with-the-model-of-your-choice.md: control "Which image models users may choose in Copilot in PowerPoint" has neither an admin UI nor an API documented
 - features/powerpoint-create-on-brand-presentations-with-additional-brand-assets.md: control "Tenant-wide switch for brand assets in PowerPoint" has neither an admin UI nor an API documented
-- features/powerpoint-customize-your-presenter-view-layout-579891.md: last checked 8 days ago (re-check due)
 - features/powerpoint-customize-your-presenter-view-layout-579891.md: control "Switch for Presenter view layout customisation in PowerPoint desktop" has neither an admin UI nor an API documented
 - features/powerpoint-customize-your-presenter-view-layout.md: last checked 7 days ago (re-check due)
 - features/powerpoint-customize-your-presenter-view-layout.md: control "Switch for Presenter view layout customisation in PowerPoint for Mac" has neither an admin UI nor an API documented
 - features/powerpoint-present-with-confidence-on-a-single-screen-in-slide-show.md: control "Tenant-wide switch for the single-screen Slide Show controls" has neither an admin UI nor an API documented
 - features/powerpoint-present-with-confidence-on-a-single-screen-in-slide-show.md: low confidence, roadmap text only
-- features/powerpoint-present-with-ease-using-a-modernized-presenter-view-577178.md: last checked 8 days ago (re-check due)
 - features/powerpoint-present-with-ease-using-a-modernized-presenter-view-577178.md: control "Tenant-wide switch for the modernised Presenter View" has neither an admin UI nor an API documented
 - features/powerpoint-present-with-ease-using-a-modernized-presenter-view-577178.md: low confidence, roadmap text only
 - features/powerpoint-present-with-ease-using-a-modernized-presenter-view.md: control "Switch for the modernised Presenter View in PowerPoint for Mac" has neither an admin UI nor an API documented
 - features/powerpoint-set-slide-size-in-a-modern-powerpoint-pane.md: control "Tenant-wide switch for the slide size task pane" has neither an admin UI nor an API documented
 - features/powerpoint-set-slide-size-in-a-modern-powerpoint-pane.md: low confidence, roadmap text only
-- features/powerpoint-set-slide-size-in-a-modern-task-pane.md: last checked 8 days ago (re-check due)
-- features/powerpoint-set-slide-size-in-a-modern-task-pane.md: control "Whether the slide size task pane is available in PowerPoint for Mac" has neither an admin UI nor an API documented
-- features/powerpoint-set-slide-size-in-a-modern-task-pane.md: low confidence, roadmap text only
 - features/powerpoint-skills-in-brand-kit.md: control "Tenant-wide switch for skills in Brand Kit" has neither an admin UI nor an API documented
-- features/purview-dlp-block-sensitive-data-in-copilot-web-search.md: last checked 8 days ago (re-check due)
-- features/purview-retention-last-accessed-sharepoint-onedrive.md: last checked 8 days ago (re-check due)
 - features/purview-retention-last-accessed-sharepoint-onedrive.md: control "Last-accessed start option in the retention policy wizard" has neither an admin UI nor an API documented
-- features/sharepoint-additional-support-on-spac-to-identify-different-types-of-embedded-containers-a.md: last checked 8 days ago (re-check due)
 - features/sharepoint-admin-center-detailed-report-on-everyone-except-external-user-permissions.md: last checked 7 days ago (re-check due)
-- features/sharepoint-admin-policy-for-expiring-people-in-your-organization-links.md: last checked 8 days ago (re-check due)
 - features/sharepoint-advanced-management-inactive-files-policy.md: last checked 7 days ago (re-check due)
-- features/sharepoint-agent-access-insights-heatmap-for-sharepoint-and-onedrive-sites.md: last checked 8 days ago (re-check due)
-- features/sharepoint-agent-chat-web-part.md: last checked 8 days ago (re-check due)
 - features/sharepoint-ai-citations-analytics-for-documents-and-pages.md: control "Whether AI citations analytics is available, and who can see it" has neither an admin UI nor an API documented
 - features/sharepoint-ai-citations-analytics-for-documents-and-pages.md: low confidence, roadmap text only
 - features/sharepoint-ai-in-sharepoint-can-generate-code-to-translate-your-intent-into-reliable-workf.md: control "Tenant-wide switch for code generation in Copilot in SharePoint" has neither an admin UI nor an API documented
 - features/sharepoint-ai-input-widget-and-content-preview-in-copilot.md: control "Tenant-wide switch for the preview area and HTML form interaction alone" has neither an admin UI nor an API documented
 - features/sharepoint-ai-overview-for-sharepoint-news-posts-in-the-sharepoint-app-for-teams.md: control "Tenant-wide or per-user switch for the AI audio summary of News posts" has neither an admin UI nor an API documented
 - features/sharepoint-ai-overview-for-sharepoint-news-posts-in-the-sharepoint-app-for-teams.md: low confidence, roadmap text only
-- features/sharepoint-authoritative-sites.md: last checked 8 days ago (re-check due)
 - features/sharepoint-copilot-search-in-sharepoint-and-onedrive.md: control "Deferring the updated search experience at tenant and site level" has neither an admin UI nor an API documented
 - features/sharepoint-create-charts-on-pages-with-ai.md: control "Tenant or site switch for AI chart creation on pages alone" has neither an admin UI nor an API documented
 - features/sharepoint-create-word-excel-and-powerpoint-files-with-ai.md: control "Tenant-wide switch for Copilot in SharePoint, or for its file creation alone, after November 1, 2026" has neither an admin UI nor an API documented
 - features/sharepoint-cross-post-sharepoint-news-to-engage.md: control "Tenant-wide switch for SharePoint News to Engage cross-posting" has neither an admin UI nor an API documented
 - features/sharepoint-dark-mode-support-in-sharepoint-admin-center.md: control "Tenant-wide switch for dark mode in the SharePoint admin center" has neither an admin UI nor an API documented
 - features/sharepoint-dark-mode-support-in-sharepoint-admin-center.md: low confidence, roadmap text only
-- features/sharepoint-design-ideas-for-blank-flexible-sections.md: last checked 8 days ago (re-check due)
 - features/sharepoint-design-ideas-for-blank-flexible-sections.md: control "Tenant-wide or site switch for Design Ideas" has neither an admin UI nor an API documented
 - features/sharepoint-design-ideas-for-blank-flexible-sections.md: low confidence, roadmap text only
 - features/sharepoint-design-ideas-for-quick-links-webpart.md: control "Tenant or site switch for Design ideas suggestions on Quick links web parts" has neither an admin UI nor an API documented
 - features/sharepoint-design-ideas-for-quick-links-webpart.md: low confidence, roadmap text only
-- features/sharepoint-design-ideas-suggests-images-from-org-assets.md: last checked 8 days ago (re-check due)
 - features/sharepoint-design-ideas-suggests-images-from-org-assets.md: control "Tenant-wide or site switch for Design ideas or its organisation image suggestions" has neither an admin UI nor an API documented
 - features/sharepoint-document-libraries-a-new-forms-experience-for-streamlined-document-collection.md: control "Whether forms in document libraries are available in the tenant or on a site" has neither an admin UI nor an API documented
 - features/sharepoint-enterprise-store-plugins-in-copilot-in-sharepoint.md: last checked 7 days ago (re-check due)
@@ -1558,7 +1538,6 @@ Independent check: 612 verified, 1474 verified with gaps, 0 awaiting correction 
 - features/sharepoint-extending-ai-in-sharepoint-using-custom-skills.md: control "Tenant-wide switch to turn skills on or off" has neither an admin UI nor an API documented
 - features/sharepoint-file-actions-in-sharepoint.md: control "Switch that turns file actions on or off separately from the rest of Copilot in SharePoint" has neither an admin UI nor an API documented
 - features/sharepoint-flexible-section-authoring-improvements.md: control "Tenant-wide switch for Flexible Sections or their new authoring tools" has neither an admin UI nor an API documented
-- features/sharepoint-governance-reviews-dashboard-for-site-owners.md: last checked 8 days ago (re-check due)
 - features/sharepoint-governance-reviews-dashboard-for-site-owners.md: control "Whether the Governance Hub is available to site owners" has neither an admin UI nor an API documented
 - features/sharepoint-inline-comments-and-notifications-for-markdown-files.md: control "Switch for Markdown inline comments separate from other file comments" has neither an admin UI nor an API documented
 - features/sharepoint-inline-comments-and-notifications-for-markdown-files.md: low confidence, roadmap text only
@@ -1567,7 +1546,6 @@ Independent check: 612 verified, 1474 verified with gaps, 0 awaiting correction 
 - features/sharepoint-lists-refreshed-user-experience.md: control "Tenant-wide switch to turn the refreshed Lists experience on or off" has neither an admin UI nor an API documented
 - features/sharepoint-lists-refreshed-user-experience.md: low confidence, roadmap text only
 - features/sharepoint-m365-agent-access-insights-for-sharepoint-and-onedrive-sites.md: last checked 7 days ago (re-check due)
-- features/sharepoint-m365-archive-file-level-archiving.md: last checked 8 days ago (re-check due)
 - features/sharepoint-m365-archive-in-gcc-l.md: last checked 8 days ago (re-check due)
 - features/sharepoint-microsoft-designed-dark-themes-for-sharepoint-sites.md: last checked 8 days ago (re-check due)
 - features/sharepoint-microsoft-designed-dark-themes-for-sharepoint-sites.md: control "Hiding only the dark default themes while keeping the light ones" has neither an admin UI nor an API documented
@@ -2254,8 +2232,8 @@ Independent check: 612 verified, 1474 verified with gaps, 0 awaiting correction 
 - features/outlook-show-teammates-calendars-in-the-left-navigation-pane.md: orphan (no inbound related links)
 - features/outlook-sort-improvements-to-the-message-list.md: orphan (no inbound related links)
 - features/outlook-spell-check-before-sending-emails-in-new-outlook.md: orphan (no inbound related links)
+- features/outlook-status-bar-in-outlook-for-windows-and-web.md: orphan (no inbound related links)
 - features/outlook-support-for-storing-s-mime-certificates-in-contacts-in-new-outlook.md: orphan (no inbound related links)
-- features/outlook-upcoming-visual-improvements-and-a-more-consistent-outlook-experience.md: orphan (no inbound related links)
 - features/outlook-updated-compose-actions-in-outlook-mobile.md: orphan (no inbound related links)
 - features/outlook-updated-multi-select-actions-in-outlook-mobile.md: orphan (no inbound related links)
 - features/outlook-upgraded-video-and-audio-player-for-ios.md: orphan (no inbound related links)
@@ -2274,13 +2252,14 @@ Independent check: 612 verified, 1474 verified with gaps, 0 awaiting correction 
 - features/planner-smart-backgrounds-for-basic-plans.md: orphan (no inbound related links)
 - features/planner-task-chat-and-mentions-in-basic-plans.md: orphan (no inbound related links)
 - features/planner-undo-and-redo-in-unified-plans.md: orphan (no inbound related links)
+- features/power-apps-browse-data-with-automatic-loading-and-numbered-pages-in-data-grid.md: orphan (no inbound related links)
 - features/power-apps-build-model-driven-apps-with-copilot-cowork.md: orphan (no inbound related links)
 - features/power-apps-create-responsive-multi-column-forms-for-sharepoint-lists-preview.md: orphan (no inbound related links)
 - features/power-apps-form-fill-assistance-in-apps-can-provide-suggestions-for-existing-values.md: orphan (no inbound related links)
 - features/power-apps-form-fill-assistance-supports-more-field-types.md: orphan (no inbound related links)
 - features/power-apps-modern-refreshed-look-for-embedded-model-driven-apps.md: orphan (no inbound related links)
 - features/power-apps-prompt-columns-multiple-lines-of-text-output.md: orphan (no inbound related links)
-- features/power-apps-use-the-modern-attachments-control-in-production-canvas-apps.md: orphan (no inbound related links)
+- features/power-apps-start-sharepoint-connected-canvas-apps-with-a-modern-responsive-template-previe.md: orphan (no inbound related links)
 - features/power-automate-access-desktop-flow-execution-logs-from-external-logging-systems.md: orphan (no inbound related links)
 - features/power-automate-auto-recovery-of-desktop-flows.md: orphan (no inbound related links)
 - features/power-automate-automatically-create-and-maintain-tests-for-desktop-flows-with-ai-assisted.md: orphan (no inbound related links)
@@ -2304,7 +2283,6 @@ Independent check: 612 verified, 1474 verified with gaps, 0 awaiting correction 
 - features/powerpoint-create-on-brand-presentations-with-additional-brand-assets.md: orphan (no inbound related links)
 - features/powerpoint-customize-your-presenter-view-layout-579891.md: orphan (no inbound related links)
 - features/powerpoint-set-slide-size-in-a-modern-powerpoint-pane.md: orphan (no inbound related links)
-- features/powerpoint-set-slide-size-in-a-modern-task-pane.md: orphan (no inbound related links)
 - features/sharepoint-additional-support-on-spac-to-identify-different-types-of-embedded-containers-a.md: orphan (no inbound related links)
 - features/sharepoint-admin-center-detailed-report-on-everyone-except-external-user-permissions.md: orphan (no inbound related links)
 - features/sharepoint-admin-policy-for-expiring-people-in-your-organization-links.md: orphan (no inbound related links)
@@ -2360,7 +2338,6 @@ Independent check: 612 verified, 1474 verified with gaps, 0 awaiting correction 
 - concepts/archive-mailboxes.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/auditing.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/backup-and-recovery.md: related "retention" is held and not published (the link is dropped from the page until it returns)
-- concepts/connection-references.md: related "power-apps-use-power-platform-connectors-in-generative-pages" is held and not published (the link is dropped from the page until it returns)
 - concepts/copilot-notebooks.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/data-subject-requests.md: related "retention" is held and not published (the link is dropped from the page until it returns)
 - concepts/ediscovery.md: related "retention" is held and not published (the link is dropped from the page until it returns)

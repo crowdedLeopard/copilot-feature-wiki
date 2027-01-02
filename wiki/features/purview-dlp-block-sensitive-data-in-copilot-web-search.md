@@ -135,15 +135,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -233,8 +235,8 @@ cost: Low. For tenants already meeting the documented E5 requirement, the cost i
 impact: Medium. Affects which prompts get web-grounded answers for users in scope.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: DSPM for AI / behaviour: DSPM for AI can display policy matches. | Found: This article is for the classic version of Data Security Posture Management for AI that's now replaced with a new version. Select Activity explorer to see details of the data collected from your policies. | Fix: In Governance controls, replace 'DSPM for AI can display matches and activate protective policies' with 'DSPM for AI (classic) can display matches and activate protective policies', matching the version documented at https://learn.microsoft.com/purview/dspm-for-ai. | Source: https://learn.microsoft.com/purview/dspm-for-ai
+- [supported, minor] Governance controls: DSPM for AI / behaviour: DSPM for AI can display policy matches. | Found: This article is for the classic version of Data Security Posture Management for AI that's now replaced with a new version Select Activity explorer to see details of the data collected from your policies. | Fix: Replace 'DSPM for AI can display matches and activate protective policies' with 'DSPM for AI (classic) can display matches and activate protective policies', matching https://learn.microsoft.com/purview/dspm-for-ai. | Source: https://learn.microsoft.com/purview/dspm-for-ai
 -->

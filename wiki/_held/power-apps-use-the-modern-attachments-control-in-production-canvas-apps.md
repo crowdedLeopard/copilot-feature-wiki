@@ -121,18 +121,20 @@ changes:
     note: "Corrected licensing: users need an entitlement suited to the app and its environment, and in managed environments all active usage, Standard apps included, needs a qualifying licence; per user plan noted as Power Apps Premium; data policy path completed."
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 77 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-25"
+  status: "held"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 77
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "381c8e0145a5102c54cea3942f576bfd"
 ---
 
@@ -230,4 +232,10 @@ The environment-level controls are general ones. Data policies decide which conn
 risk: Low. The control stages files until the app's own formula saves or sends them, through connectors that existing data policies and Dataverse file-type settings already govern.
 cost: Low. The Learn page names no separate licence or meter; app users need the Power Apps licence the app's designation and environment require (in managed environments, a qualifying licence even for Standard apps), and the cost is admin and maker time.
 impact: Low. Makers who choose to add the control, and the users of those apps, notice it; no source says existing apps or the classic Attachments control change.
+-->
+
+<!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] rationale: cost / licensing: App users need the Power Apps licence the app's designation and environment require. | Found: The Power Apps per-app meter enables users to use any type of app without needing to have a Power Apps license. The Power Apps per-app meter provides access to both canvas, and model-driven apps for authenticated users. | Fix: Replace the rationale's licensing clause with 'app users need an entitlement suited to the app and its environment, through an appropriate plan or the Power Apps per-app pay-as-you-go meter'. Retain the managed-environment qualification already given. This agrees with Cost and licensing and https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters. | Source: https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters
 -->

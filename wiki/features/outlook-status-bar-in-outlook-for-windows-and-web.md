@@ -13,7 +13,7 @@ targetDate: "January CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
-impact: "medium"
+impact: "high"
 defaultState: "unknown"
 action: "prepare"
 licensing:
@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap 583068"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=583068"
     kind: "roadmap"
+  - title: "Release notes for Outlook for Windows (new)"
+    url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-new"
+    kind: "learn"
   - title: "Understand licensing in new Outlook for Windows"
     url: "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options"
     kind: "learn"
@@ -44,7 +47,7 @@ controls:
     note: "Microsoft Learn documents no admin setting, mailbox policy parameter or Cloud Policy setting for the status bar or its zoom control at the time of writing (December 2026)."
 confidence: "low"
 created: "2026-12-16"
-updated: "2026-12-16"
+updated: "2027-01-02"
 roadmapModified: "2026-12-16T00:02:55"
 changes:
   - date: "2026-12-16"
@@ -55,26 +58,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
   - date: "2027-01-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 39 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2027-01-02"
+    note: "Corrected: Microsoft Learn's December 4, 2026 new Outlook release notes already mention a status bar with classic Outlook styling; impact raised to high and its rationale reworded."
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2027-01-02"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 36
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "56f8b7d62c65d422ead66a430f290de1"
+  claims: 49
+  confirmed: 49
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "540cb667374144079ea4e146b9121879"
 ---
 
 ## What's changing
 
 Microsoft plans to add a status bar along the bottom of the Outlook window. The roadmap item says it will show the number of items and unread items in the current folder, show the user's reminder count, and let the user adjust the zoom level without leaving the inbox.
 
-Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. The item is titled for Outlook for Windows and web and lists the Desktop and Web platforms; it does not say whether the Windows part is classic Outlook, new Outlook or both. Microsoft has not stated whether the status bar appears for everyone on arrival or whether users can hide it.
+Microsoft Learn's December 4, 2026 release notes for new Outlook for Windows say it now shows a status bar when classic Outlook styling is enabled. The supplied roadmap record still lists this Windows and web item as In development with a January CY2027 target; the release note does not establish that all of this item's planned counts and zoom capabilities have shipped. The item is titled for Outlook for Windows and web and lists the Desktop and Web platforms; it does not say whether the Windows part is classic Outlook, new Outlook or both. Microsoft has not stated whether the status bar appears for everyone on arrival or whether users can hide it.
 
 The roadmap item is **In development**, with a General Availability target of **January CY2027**, for the Worldwide (Standard Multi-Tenant) cloud.
 
@@ -149,14 +156,5 @@ Microsoft Learn documents no admin setting for the status bar at the time of wri
 <!-- rationale
 risk: Low. The roadmap item describes a display of counts and a zoom control for the user's own view, not new access to mail, new sharing or any action taken on messages.
 cost: Low. Microsoft publishes no separate licence or meter for this feature; it comes with the licence Outlook already needs, and the known cost is a line in user and service desk communications.
-impact: Medium. The roadmap places the status bar at the bottom of the Outlook window for Windows and web users, so many people will see it, though it changes no workflow.
--->
-
-<!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing / absence: Microsoft Learn does not describe this status bar feature yet. | Found: December 4, 2026 Outlook now shows a status bar when classic Outlook styling is enabled. | Fix: Replace the paragraph's opening sentence with: 'Microsoft Learn's December 4, 2026 release notes for new Outlook for Windows say it now shows a status bar when classic Outlook styling is enabled. The supplied roadmap record still lists this Windows and web item as In development with a January CY2027 target; the release note does not establish that all of this item's planned counts and zoom capabilities have shipped.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: The status bar changes no workflow. | Found: Searched: Outlook status bar folder counts zoom mail access permissions sharing message actions workflow. Read roadmap, Policy Management and new Outlook release notes. They do not establish the absolute absence of workflow changes. | Fix: Remove 'though it changes no workflow' from the impact rationale.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating agrees with the rationale that many Windows and web Outlook users will notice the change. | Found: impact: "medium"; rationale: "Windows and web users, so many people will see it". The scale defines medium as specific roles or one business unit, and high as most users or a change to default behaviour. | Fix: Set impact to 'high' and replace its rationale with: 'High. The roadmap targets Outlook for Windows and Outlook on the web, so the planned window change has a broad user audience; its arrival default is not stated.'
+impact: High. The roadmap targets Outlook for Windows and Outlook on the web, so the planned window change has a broad user audience; its arrival default is not stated.
 -->

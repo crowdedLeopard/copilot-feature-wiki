@@ -88,15 +88,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,8 +201,9 @@ cost: Variable. The roadmap item says the action adds no Power Automate for desk
 impact: Medium. Desktop flow makers choose to use it; the people who notice are RPA makers and the owners of the applications and machines the flows operate.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls / admin-path: Power Platform admin center > Security > Settings > Data and privacy > Data policy > + New Policy reaches data-policy creation. | Found: In the Data protection and privacy screen, select the Data policy section. Select + New Policy. In the Pre-built connectors page, review the various attributes and settings you can make on the Assign connectors screen. | Fix: Extend controls[1].ui.path and the rendered path to 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > Assign connectors', as documented at https://learn.microsoft.com/power-platform/admin/prevent-data-loss. The current path stops early, before connector classification. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+- [supported, minor] controls[1].ui; Governance controls / admin-path: Power Platform admin center > Security > Settings > Data and privacy > Data policy > + New Policy reaches data-policy creation. | Found: In the Data protection and privacy screen, select the **Data policy** section. Select **+ New Policy**. In the Pre-built connectors page, review the various attributes and settings you can make on the **Assign connectors** screen. | Fix: Extend controls[1].ui.path and the rendered path to 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > Assign connectors', as documented at https://learn.microsoft.com/power-platform/admin/prevent-data-loss. The current path reaches the right wizard but stops before connector classification. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+- [supported, minor] Governance controls / behaviour: Power Automate for desktop supports desktop UI automation endpoint filtering, which validates actions in the UI automation group against permitted applications. | Found: Validation occurs on any action within the UI automation group. Endpoint filtering isn't enforced if the relevant attributes (**Process** or **Name**) aren't part of the selector. | Fix: Replace the endpoint-filtering sentence with: 'Power Automate for desktop also supports desktop UI automation endpoint filtering (preview). It checks Process or Name selector attributes against application rules; filtering is not enforced when those attributes are absent, and dynamic values bypass filtering under Allow *. Microsoft has not said whether Invoke computer use belongs to the UI automation group.' Cite https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering alongside the existing desktop DLP reference. | Source: https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering
 -->

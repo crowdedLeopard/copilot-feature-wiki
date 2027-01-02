@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap item 483489"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=483489"
     kind: "roadmap"
+  - title: "Release notes for Outlook for Windows (new) Targeted Release"
+    url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted"
+    kind: "learn"
   - title: "View or modify policy properties in Exchange Online for Outlook on the web and the new Outlook for Windows"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
     kind: "learn"
@@ -61,7 +64,7 @@ controls:
     note: "Covers the whole calendar, not only the shortcuts. The CalendarEnabled PowerShell reference says that parameter is functional only in on-premises Exchange. Changes might take up to 60 minutes to take effect."
 confidence: "low"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2027-01-02"
 roadmapModified: "2026-12-02T23:58:27"
 changes:
   - date: "2026-12-04"
@@ -78,24 +81,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
   - date: "2027-01-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 36 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2027-01-02"
+    note: "Corrected: replaced the statement that Microsoft Learn does not describe this feature; the Outlook Targeted Release notes describe copying, cutting and pasting calendar events to different times."
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 41 statements contradicted, 3 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2027-01-02"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 35
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "80aef565b8a0ae9e5a993cc9ccac1ca4"
+  claims: 41
+  confirmed: 38
+  unconfirmed: 3
+  contradicted: 0
+  attempts: 2
+  hash: "77ed96994a7269304dbe9b3e4d3ab318"
 ---
 
 ## What's changing
 
-Users can copy, cut and paste meetings and appointments in their calendar in the new Outlook with the Ctrl+C, Ctrl+X and Ctrl+V keyboard shortcuts. Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description.
+Users can copy, cut and paste meetings and appointments in their calendar in the new Outlook with the Ctrl+C, Ctrl+X and Ctrl+V keyboard shortcuts. Microsoft Learn's [Outlook Targeted Release notes](https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted) describe copying, cutting and pasting calendar events to different times.
 
 The roadmap item says that customers "can now" use the shortcuts on calendar items. It does not say what happens to attendees, meeting invitations or recurring series when a meeting is cut and pasted to a new slot. It also does not say whether paste works across calendars, such as a shared or delegated calendar.
 
@@ -175,5 +182,8 @@ impact: Low. Only users who select an event and press the shortcuts notice it. N
 <!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: first paragraph / absence: Microsoft Learn does not describe this feature yet. | Found: October 3, 2025. Version: 20250926009.05. Calendar: Copy, cut, and paste events to different times. | Fix: Replace the second sentence with: 'Microsoft Learn's Outlook Targeted Release notes describe copying, cutting and pasting calendar events to different times.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted
+- [unsupported, major] Why it matters: first paragraph / behaviour: The feature only acts when a user selects an event and presses a shortcut. | Found: Searched: new Outlook calendar copy cut paste keyboard shortcuts administrator disable mailbox policy; new Outlook calendar copy paste attendees. Read the roadmap and Targeted Release notes; neither states this exclusive selection requirement. | Fix: Replace 'It only acts when a user selects an event and presses a shortcut' with 'The roadmap describes user-triggered keyboard shortcuts'.
+- [unsupported, blocker] rationale: cost / cost: The only cost is help desk awareness. | Found: Searched: new Outlook calendar copy cut paste feature license pricing meter charge. Read the Targeted Release notes, Outlook access licensing prerequisite and linked licensing blog. They do not state that there is no other cost; no published separate charge is not a no-charge assurance. | Fix: Replace the cost rationale with 'Low. Plan for help desk awareness; Microsoft publishes no separate licence, meter or charge for these shortcuts, and Outlook's existing licensing requirements still apply.'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [unsupported, minor] rationale: impact / behaviour: Only users who select an event and press the shortcuts notice this change. | Found: Searched: new Outlook calendar copy paste attendees; new Outlook copy cut paste calendar meetings attendees invitations recurring shared delegated calendar. Read roadmap and Targeted Release notes; neither says effects are noticeable only to the person using the shortcuts. | Fix: Replace 'Only users who select an event and press the shortcuts notice it' with 'The change adds a keyboard operation for calendar users'.
 -->

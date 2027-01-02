@@ -87,16 +87,18 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
-  unconfirmed: 0
+  claims: 44
+  confirmed: 42
+  unconfirmed: 1
   contradicted: 1
   attempts: 0
   hash: "b7cce3d5e4c8afa810ea07ed5188005d"
@@ -189,9 +191,10 @@ cost: Low. The SharePoint service description lists Pages and the Organization a
 impact: Low. Only page authors who use Design ideas in a tenant with an organisation image library notice, and only the first three ideas change.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout / command: Get-SPOOrgAssetsLibrary lists designated libraries and provides the asset type needed to identify image libraries. | Found: Once this cmdlet is run, it will display the name and URL of the site where assets are originally stored, as well as the display name, server relative library URL, list ID, OrgAssetType and thumbnail URL for any associated libraries. | Fix: Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spoorgassetslibrary beside the Get-SPOOrgAssetsLibrary instruction; that reference explicitly documents the OrgAssetType output. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spoorgassetslibrary
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The library-inventory checklist instruction has no corresponding controls-table row. | Found: Run Get-SPOOrgAssetsLibrary to list which libraries are designated as organisation asset libraries and which hold images. ... The table contains only the Design ideas switch, library designation and library removal. | Fix: Remove the checklist bullet 'Run Get-SPOOrgAssetsLibrary to list which libraries are designated as organisation asset libraries and which hold images.' The inventory step has no controls-table row; do not add a row in this correction.
+- [supported, minor] Governance guidance: Before rollout / command: Get-SPOOrgAssetsLibrary lists designated libraries and their asset types, allowing image libraries to be identified. | Found: Once this cmdlet is run, it will display the name and URL of the site where assets are originally stored, as well as the display name, server relative library URL, list ID, OrgAssetType and thumbnail URL for any associated libraries. | Fix: Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spoorgassetslibrary beside the Get-SPOOrgAssetsLibrary instruction if that instruction is retained; this reference explicitly documents the OrgAssetType output. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/get-spoorgassetslibrary
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The library-inventory checklist instruction has no corresponding controls-table row. | Found: Run Get-SPOOrgAssetsLibrary to list which libraries are designated as organisation asset libraries and which hold images. The controls table contains only the Design ideas switch, library designation and library removal. | Fix: Remove the checklist bullet 'Run Get-SPOOrgAssetsLibrary to list which libraries are designated as organisation asset libraries and which hold images.' It has no corresponding controls-table row; do not add a row.
+- [unsupported, minor] rationale: risk / behaviour: An author chooses whether to use a Design ideas suggestion. | Found: Searched: SharePoint "Design ideas" "apply"; SharePoint "Design ideas" "images" "stock". Read roadmap record and organization-assets-library; neither states how an idea is applied. The optional Support search could not be opened because web fetching required approval. | Fix: Replace 'and an author chooses whether to use an idea' in the risk rationale with 'and the roadmap describes image suggestions rather than saying images are applied automatically'.
 -->

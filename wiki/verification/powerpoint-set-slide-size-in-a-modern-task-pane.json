@@ -2,36 +2,42 @@
   "slug": "powerpoint-set-slide-size-in-a-modern-task-pane",
   "roadmapId": 573150,
   "title": "PowerPoint for Mac: change slide size from a task pane with social media presets",
-  "status": "verified",
-  "date": "2026-12-25",
+  "status": "held",
+  "date": "2027-01-02",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2027-01-02",
+    "reasons": [
+      "1 blocking finding (claim 28)"
+    ]
+  },
   "counts": {
-    "claims": 50,
-    "confirmed": 50,
+    "claims": 49,
+    "confirmed": 48,
     "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
+    "contradicted": 1,
+    "blocker": 1,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its planned functionality and target dates match the roadmap, and Microsoft documents the update-channel controls and product licensing it gives. It correctly leaves feature-specific availability, licensing details and slide-content behaviour open rather than presenting the overdue targets as a completed release.",
+  "summary": "Hold: the briefing treats Office LTSC for Mac eligibility as an unanswered question, although Microsoft documents that those editions do not receive new features. The roadmap facts, Mac update controls and subscription requirements are supported; the cited Learn pages opened successfully in this check.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "title; summary; What's changing; Governance guidance",
       "type": "record",
       "claim": "Microsoft plans a task pane for changing slide size in PowerPoint for Mac.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Change slide size in PowerPoint from a modern task pane that keeps you in the flow of editing with real-time slide changes. platforms: [\"Mac\"]",
+      "quote": "Change slide size in PowerPoint from a modern task pane ... platforms: [\"Mac\"]",
       "severity": null,
       "fix": null
     },
@@ -39,10 +45,10 @@
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "Slides update as the user changes the size in the planned task pane.",
+      "claim": "The planned pane updates slides as their size changes.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "a modern task pane that keeps you in the flow of editing with real-time slide changes",
+      "quote": "Change slide size in PowerPoint from a modern task pane that keeps you in the flow of editing with real-time slide changes.",
       "severity": null,
       "fix": null
     },
@@ -72,7 +78,7 @@
       "n": 5,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Users will be able to specify custom slide dimensions.",
+      "claim": "Users will be able to enter custom dimensions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "or customize dimensions with a cleaner, more approachable experience.",
@@ -83,7 +89,7 @@
       "n": 6,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status remains In development.",
+      "claim": "The roadmap record still shows In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -92,17 +98,6 @@
     },
     {
       "n": 7,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The general availability target is November CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"November CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The preview target is October CY2026.",
@@ -113,13 +108,24 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: releasePhase; Scope",
+      "n": 8,
+      "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The record lists Preview and General Availability release phases.",
+      "claim": "The general availability target is November CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"targetDate\": \"November CY2026\", \"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "Both target months have passed while the supplied record remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"targetDate\": \"November CY2026\", \"previewDate\": \"October CY2026\"",
       "severity": null,
       "fix": null
     },
@@ -147,12 +153,12 @@
     },
     {
       "n": 12,
-      "where": "What's changing; Open questions",
+      "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "Both target months have passed as of this run while the supplied record still says In development.",
+      "claim": "The listed release phases are Preview and General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\"; \"targetDate\": \"November CY2026\"; \"previewDate\": \"October CY2026\"",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
@@ -163,7 +169,7 @@
       "claim": "Microsoft Learn does not yet describe this modern slide size task pane.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"PowerPoint\" \"slide size\" \"modern\" \"pane\"; PowerPoint Mac \"slide size\" \"task pane\" presets licensing admin policy default. Read returned pane/add-in and PageSetup excerpts; no description of this feature.",
+      "quote": "Searched: PowerPoint Mac modern slide size task pane social media presets admin policy preference licensing; PowerPoint \"slide size\" \"task pane\" default rollout. Read results and Office for Mac release notes; results describe add-in panes, not this feature.",
       "severity": null,
       "fix": null
     },
@@ -171,10 +177,10 @@
       "n": 14,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated whether the task pane replaces the existing slide size experience.",
+      "claim": "Microsoft has not stated whether this pane replaces or sits beside the existing slide size experience.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"PowerPoint\" \"slide size\" \"modern\" \"pane\". Read the roadmap, returned pane and PageSetup excerpts, and searched Office for Mac release notes; no replacement statement.",
+      "quote": "Searched: PowerPoint Mac modern slide size task pane resize content presets replace. Read results, roadmap description and Office for Mac release notes; none states whether the new pane replaces the existing experience.",
       "severity": null,
       "fix": null
     },
@@ -182,21 +188,21 @@
       "n": 15,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft has not published the particular presets offered by this task pane.",
+      "claim": "Microsoft has not published which individual social media presets the new pane offers.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PowerPoint Mac slide size task pane social media presets license price meter LTSC default resize content. Read roadmap and returned excerpts; roadmap names social media presets but gives no individual presets.",
+      "quote": "Searched: PowerPoint Mac modern slide size task pane resize content presets replace; PowerPoint Mac modern slide size task pane social media presets admin policy preference licensing. Read results and release notes; the roadmap names no individual preset.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Risk assessment; Open questions",
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated how this new pane rescales existing slide content or whether it prompts first.",
+      "claim": "Microsoft has not stated whether resizing in the new pane rescales existing content automatically or asks first.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PowerPoint Mac slide size task pane social media presets license price meter LTSC default resize content. Read roadmap and returned pane/PageSetup excerpts; none describes content handling in the new pane.",
+      "quote": "Searched: PowerPoint Mac modern slide size task pane resize content presets replace. Read results, roadmap and release notes; no passage describes existing-content handling in this pane. References to older resizing behaviour do not establish the new pane's behaviour.",
       "severity": null,
       "fix": null
     },
@@ -207,7 +213,7 @@
       "claim": "The Office for Mac release notes do not list this feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: fetched learn.microsoft.com/officeupdates/release-notes-office-for-mac for slide size, social media, task pane and 573150, case-insensitively; no matches.",
+      "quote": "Searched: fetched https://learn.microsoft.com/officeupdates/release-notes-office-for-mac for slide siz, social media and task pane; no matches. Also searched PowerPoint \"slide size\" \"task pane\" default rollout.",
       "severity": null,
       "fix": null
     },
@@ -215,40 +221,40 @@
       "n": 18,
       "where": "front matter: defaultState; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "The feature's default state is unknown: Microsoft has not stated whether the pane appears for everyone on arrival.",
+      "claim": "The arrival default is unknown: Microsoft has not stated whether the new pane appears for everyone.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"PowerPoint\" \"slide size\" \"task pane\" administrator role default enable disable. Read roadmap, returned excerpts, Mac preference pages and release notes; no default or automatic availability statement for this pane.",
+      "quote": "Searched: PowerPoint \"slide size\" \"task pane\" default rollout. Read search results, roadmap description and Office for Mac release notes; none specifies automatic availability, default enforcement or an opt-in requirement for this pane.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes no new data access, storage or transmission by this task pane.",
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that existing presentations change merely because this pane arrives.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Change slide size in PowerPoint from a modern task pane that keeps you in the flow of editing with real-time slide changes. Choose common slide sizes including new social media presets, or customize dimensions with a cleaner, more approachable experience.",
+      "source": null,
+      "quote": "Searched: PowerPoint \"slide size\" \"task pane\" default rollout; PowerPoint Mac modern slide size task pane resize content presets replace. Read results, roadmap and release notes; no arrival-time alteration of existing presentations is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "Risk assessment: Security & identity",
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap names no new sign-in requirement.",
+      "claim": "The described resizing operation is a choice made by the user.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Change slide size in PowerPoint from a modern task pane that keeps you in the flow of editing with real-time slide changes. Choose common slide sizes including new social media presets, or customize dimensions with a cleaner, more approachable experience.",
+      "quote": "Change slide size in PowerPoint from a modern task pane ... Choose common slide sizes including new social media presets, or customize dimensions",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "Risk assessment: Security & identity",
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap names no new permission requirement.",
+      "claim": "The roadmap description names no new data access, storage, sending or sharing mechanism.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Change slide size in PowerPoint from a modern task pane that keeps you in the flow of editing with real-time slide changes. Choose common slide sizes including new social media presets, or customize dimensions with a cleaner, more approachable experience.",
@@ -257,9 +263,9 @@
     },
     {
       "n": 22,
-      "where": "Risk assessment: Security & identity",
+      "where": "Risk assessment: Security & identity; Why it matters",
       "type": "record",
-      "claim": "The roadmap names no new connection.",
+      "claim": "The roadmap description names no new sign-in, permission or connection.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Change slide size in PowerPoint from a modern task pane that keeps you in the flow of editing with real-time slide changes. Choose common slide sizes including new social media presets, or customize dimensions with a cleaner, more approachable experience.",
@@ -268,73 +274,172 @@
     },
     {
       "n": 23,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The planned resizing operation is initiated by a user choosing a size or dimensions.",
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Word, Excel, PowerPoint and Outlook downloaded from the Mac App Store require a Microsoft 365 or Office 365 subscription to activate.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Choose common slide sizes including new social media presets, or customize dimensions",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/deploy-mac-app-store",
+      "quote": "Word, Excel, PowerPoint, and Outlook require a Microsoft 365 (or Office 365) subscription to activate.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source states that existing presentations change merely when this feature arrives.",
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 E1 does not include downloadable Office apps.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Mac slide size task pane social media presets license price meter LTSC default resize content; administrator role default enable disable. Read roadmap, returned excerpts and release notes; no automatic presentation-change statement.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/deploy-mac-app-store",
+      "quote": "Some Microsoft 365 (and Office 365) subscriptions don't include access to downloadable Office apps. For example, the Office 365 E1 and Microsoft 365 Business Basic plans.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "PowerPoint for Mac > Help > Check for Updates > Advanced... > Current Channel (Preview) selects the preview update channel.",
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Business Basic does not include downloadable Office apps.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/insider/deploy/microsoft-autoupdate",
-      "quote": "Open any app, such as Word, and then select Check for Updates on the Help menu. In the Microsoft AutoUpdate dialog that appears, select Advanced... Select either Current Channel (Preview) or Beta Channel for the update channel.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/deploy-mac-app-store",
+      "quote": "Some Microsoft 365 (and Office 365) subscriptions don't include access to downloadable Office apps. For example, the Office 365 E1 and Microsoft 365 Business Basic plans.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "defaults write com.microsoft.autoupdate2 ChannelName -string Preview sets the MAU channel to Preview.",
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Other Office for Mac installations can use volume licensing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/mau-configure-organization-specific-updates",
-      "quote": "defaults write com.microsoft.autoupdate2 ChannelName -string Custom; cited preference page: Domain com.microsoft.autoupdate2; Key ChannelName; if you want certain Mac users to have Current Channel (Preview), set the value to Preview.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/overview-of-activation-for-office-for-mac",
+      "quote": "How you activate Office for Mac depends on whether your organization has a Microsoft 365 plan or has a volume license agreement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[0].note; Risk assessment: Change & support",
-      "type": "default",
-      "claim": "ChannelName defaults to Current.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Included is the licensing model for this new option inside licensed PowerPoint for Mac.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/mau-preferences",
-      "quote": "ChannelName specifies which update channel Microsoft AutoUpdate receives updates from. Default Value | Current",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/deploy-mac-app-store",
+      "quote": "Word, Excel, PowerPoint, and Outlook require a Microsoft 365 (or Office 365) subscription to activate.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[0].note; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "ChannelName accepts Current, Preview and Beta values.",
+      "where": "licensing.notes; Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "Whether the new pane reaches Office LTSC for Mac 2024 is not yet published and remains an open eligibility question.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/overview",
+      "quote": "Keep in mind that Office LTSC for Mac 2024 and Office LTSC for Mac 2021 don't receive new features. If you want to get new Office features on an ongoing basis, you should consider upgrading to a Microsoft 365 plan that includes Office.",
+      "severity": "blocker",
+      "fix": "Replace the LTSC entitlement sentence in licensing.notes and Cost and licensing with 'Microsoft states that Office LTSC for Mac 2024 and Office LTSC for Mac 2021 do not receive new features.' Cite https://learn.microsoft.com/microsoft-365-apps/mac/overview. Remove the Open questions bullet asking whether this new feature reaches Office LTSC for Mac 2024."
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for the slide size task pane.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/insider/deploy/preference",
-      "quote": "Domain | com.microsoft.autoupdate2; Key | ChannelName; Possible values | Current Preview Beta",
+      "source": null,
+      "quote": "Searched: PowerPoint \"slide size\" \"task pane\" license price meter LTSC. Read results and the Mac App Store deployment, Office for Mac activation and release notes pages; none names a meter for this pane.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[0].note; Scope",
+      "n": 30,
+      "where": "Cost and licensing: Specific to this feature; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence specific to this task pane.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint \"slide size\" \"task pane\" license price meter LTSC. Read results, Mac App Store deployment, Office for Mac activation and release notes; product licensing is documented but no separate pane licence is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Specific to this feature",
+      "type": "absence",
+      "claim": "Microsoft publishes no add-on specific to this task pane.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint \"slide size\" \"task pane\" license price meter LTSC. Read results, Mac App Store deployment, Office for Mac activation and release notes; none names an add-on for this pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Specific to this feature",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price for this task pane.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint \"slide size\" \"task pane\" license price meter LTSC. Read results, Mac App Store deployment, Office for Mac activation and release notes; none states a separate price for the pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Users",
+      "type": "licensing",
+      "claim": "The subscription user scope is PowerPoint for Mac users whose Microsoft 365 or Office 365 plan includes the desktop apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/deploy-mac-app-store",
+      "quote": "Word, Excel, PowerPoint, and Outlook require a Microsoft 365 (or Office 365) subscription to activate. ... Some Microsoft 365 (and Office 365) subscriptions don't include access to downloadable Office apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "PowerPoint for Mac > Help > Check for Updates > Advanced... > Current Channel (Preview) reaches the update channel choice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/insider/deploy/microsoft-autoupdate",
+      "quote": "Open any app, such as Word, and then select Check for Updates on the Help menu. ... select Advanced... ... Select either Current Channel (Preview) or Beta Channel for the update channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "defaults write com.microsoft.autoupdate2 ChannelName -string Preview sets the MAU channel to Preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/mau-configure-organization-specific-updates",
+      "quote": "defaults write com.microsoft.autoupdate2 ChannelName -string Custom; cited preference reference: Domain com.microsoft.autoupdate2; Key ChannelName; Possible values Current Preview Beta; set the value to Preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note; Risk assessment: Change & support",
+      "type": "default",
+      "claim": "The MAU ChannelName preference defaults to Current.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/mau-preferences",
+      "quote": "ChannelName specifies which update channel Microsoft AutoUpdate receives updates from. ... Default Value | Current",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Current, Preview and Beta are accepted ChannelName values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/insider/deploy/preference",
+      "quote": "Domain | com.microsoft.autoupdate2 ... Key | ChannelName ... Possible values | Current Preview Beta",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; Scope: Rollout mechanics",
       "type": "behaviour",
       "claim": "Beta Channel is not supported.",
       "status": "supported",
@@ -344,175 +449,21 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[0].note; Risk assessment; Governance controls",
-      "type": "applicability",
-      "claim": "The MAU channel setting controls the channel from which Office for Mac applications, including PowerPoint, receive updates.",
+      "n": 39,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Preview provides a preview of official releases.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/mac/mau-preferences",
-      "quote": "ChannelName specifies which update channel Microsoft AutoUpdate receives updates from. Applications example: /Applications/Microsoft PowerPoint.app; Application ID PPT32019.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "Selecting an update channel does not establish whether this particular task pane appears in its builds.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint\" \"slide size\" \"modern\" \"pane\"; administrator role default enable disable. Read roadmap, MAU preferences and Insider channel comparison; no channel-to-feature availability mapping is published for this pane.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].note; Scope; Governance controls",
-      "type": "availability",
-      "claim": "Office installations from the Mac App Store can use Current Channel only.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/insider/deploy/microsoft-autoupdate",
-      "quote": "Mac users can't choose a Microsoft 365 Insider channel if the installation comes from the Mac App Store. Current Channel is the only channel available for those installations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included, using the existing Office for Mac product entitlement rather than a published separate pane licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/overview-of-activation-for-office-for-mac",
-      "quote": "To use Office for Mac in your organization, it needs to be activated. How you activate Office for Mac depends on whether your organization has a Microsoft 365 plan or has a volume license agreement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "PowerPoint downloaded from the Mac App Store requires a Microsoft 365 or Office 365 subscription to activate.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/deploy-mac-app-store",
-      "quote": "Word, Excel, PowerPoint, and Outlook require a Microsoft 365 (or Office 365) subscription to activate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Office 365 E1 does not include access to downloadable Office apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/deploy-mac-app-store",
-      "quote": "Some Microsoft 365 (and Office 365) subscriptions don't include access to downloadable Office apps. For example, the Office 365 E1 and Microsoft 365 Business Basic plans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Business Basic does not include access to downloadable Office apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/deploy-mac-app-store",
-      "quote": "Some Microsoft 365 (and Office 365) subscriptions don't include access to downloadable Office apps. For example, the Office 365 E1 and Microsoft 365 Business Basic plans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Other Office for Mac installations can use volume licensing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/overview-of-activation-for-office-for-mac",
-      "quote": "To activate a volume licensed version of Office for Mac, such as Office LTSC for Mac 2024 or Office LTSC for Mac 2021, use the Volume License (VL) Serializer.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Entitlement to this new pane in Office LTSC for Mac is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint\" \"slide size\" \"task pane\" \"LTSC\". Read roadmap, Mac activation, Mac App Store deployment, release notes and returned excerpts; none names LTSC entitlement for this new pane.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No meter is documented for the slide size task pane.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint\" \"slide size\" \"task pane\" license subscription pricing meter. Read roadmap, Mac App Store licensing, activation and returned pricing excerpts; no meter for this feature.",
+      "quote": "Preview – This channel provides a preview of official releases. Microsoft 365 apps are typically available two weeks before the official release.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Cost and licensing: Specific to this feature; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate licence for this task pane.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint\" \"slide size\" \"task pane\" license subscription pricing meter. Read roadmap, Mac activation, Mac App Store deployment and returned excerpts; no separate pane licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Cost and licensing: Specific to this feature",
-      "type": "absence",
-      "claim": "Microsoft publishes no add-on for this task pane.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint\" \"slide size\" \"task pane\" license subscription pricing meter. Read roadmap, Mac activation, Mac App Store deployment and returned pricing/add-on excerpts; no pane add-on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing: Specific to this feature",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate price for this task pane.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"PowerPoint\" \"slide size\" \"task pane\" license subscription pricing meter. Read roadmap, Mac activation, Mac App Store deployment and returned pricing excerpts; no separate task pane price.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Scope: Rollout mechanics",
+      "where": "Why it matters; Scope: Rollout mechanics; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Office for Mac applications deployed from Microsoft's CDN receive updates through Microsoft AutoUpdate.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/deploy-mac-app-store",
-      "quote": "Conversely, apps deployed from Microsoft's CDN are updated through the Microsoft AutoUpdate (MAU) tool.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Scope: Rollout mechanics",
-      "type": "behaviour",
-      "claim": "Office for Mac applications deployed through the Mac App Store are updated by the App Store.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/deploy-mac-app-store",
-      "quote": "When Office apps are deployed through the Mac App Store, it's the sole responsibility of the App Store to keep those apps up to date.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Why it matters; Scope; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Current Channel (Preview) and Beta Channel provide early access to Microsoft 365 Apps features.",
+      "claim": "Current Channel (Preview) and Beta Channel provide early access to features on Mac.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/insider/compare-channels",
       "quote": "The Microsoft 365 Insider program provides early access to Microsoft 365 Apps features through two channels: Beta Channel; Current Channel (Preview). These channels are available for both Windows and Mac devices.",
@@ -520,41 +471,85 @@
       "fix": null
     },
     {
+      "n": 41,
+      "where": "controls[0].note; Scope; Governance controls",
+      "type": "availability",
+      "claim": "Mac App Store installations can use only Current Channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/insider/deploy/microsoft-autoupdate",
+      "quote": "Mac users can't choose a Microsoft 365 Insider channel if the installation comes from the Mac App Store. Current Channel is the only channel available for those installations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Rollout mechanics",
+      "type": "behaviour",
+      "claim": "Office for Mac apps deployed from Microsoft's CDN are updated through Microsoft AutoUpdate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/deploy-mac-app-store",
+      "quote": "Conversely, apps deployed from Microsoft's CDN are updated through the Microsoft AutoUpdate (MAU) tool.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Rollout mechanics",
+      "type": "behaviour",
+      "claim": "Office apps deployed through the Mac App Store are updated by the App Store.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/deploy-mac-app-store",
+      "quote": "When Office apps are deployed through the Mac App Store, it's the sole responsibility of the App Store to keep those apps up to date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The update channel control selects the builds a Mac receives rather than guaranteeing this feature appears in them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/mac/mau-preferences",
+      "quote": "ChannelName specifies which update channel Microsoft AutoUpdate receives updates from.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1]; summary; Risk assessment; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No feature-specific admin UI, Cloud Policy setting, Mac preference or automation to enable, disable or retain the previous slide size pane is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint Mac \"slide size\" \"task pane\" Cloud Policy preference disable admin; PowerPoint Mac slide size modern task pane PowerShell Graph disable setting. Read results, per-app preferences, MAU preferences and release notes; no feature-specific control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 46,
       "where": "Scope: Roles",
       "type": "absence",
-      "claim": "No administrator role is named for configuring this feature.",
+      "claim": "No admin role is named for configuring this feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"PowerPoint\" \"slide size\" \"task pane\" administrator role default enable disable. Read roadmap, per-app preferences, MAU pages and returned excerpts; no feature-specific configuration role.",
+      "quote": "Searched: PowerPoint Mac \"slide size\" \"task pane\" Cloud Policy preference disable admin. Read results, roadmap, per-app preference and release notes pages; no feature configuration control or associated admin role is named.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "controls[1]; summary; Risk assessment; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No admin centre, Cloud Policy or Mac preference UI or automation control is documented to enable, disable or retain the previous experience for this task pane.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The ChannelName key is CFPreferences-compatible.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Mac slide size task pane Cloud Policy preference disable admin; \"PowerPoint\" \"slide size\" \"task pane\" policy API preference. Read per-app preferences, MAU pages and returned policy/API excerpts; no pane availability control.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/insider/deploy/preference",
+      "quote": "This key is CFPreferences-compatible",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "ChannelName is CFPreferences-compatible.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/insider/deploy/preference",
-      "quote": "This key is CFPreferences-compatible, which means that it can be set by using enterprise management software for Mac, such as Jamf Pro.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Governance controls; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Mac management software such as Jamf Pro can set ChannelName.",
       "status": "supported",
@@ -564,26 +559,26 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 49,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Setting DisableInsiderCheckbox to TRUE disables the pull-down through which users select Beta or Preview channels.",
+      "claim": "Setting DisableInsiderCheckbox to TRUE disables the pull-down users use to select Beta or Preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/mac/mau-preferences",
-      "quote": "DisableInsiderCheckbox: When set to TRUE, this is used to disable the pulldown menu to select Beta/Preview channels. Comments: Should be used to disable channel selection by end users.",
+      "quote": "DisableInsiderCheckbox ... When set to TRUE, this is used to disable the pulldown menu to select Beta/Preview channels.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T23:36:16.719Z",
+    "at": "2027-01-02T08:40:34.435Z",
     "summary": {
       "links": 11,
-      "unreachable": 0,
+      "unreachable": 10,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -594,53 +589,53 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/insider/deploy/microsoft-autoupdate",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/insider/deploy/preference",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/mac/mau-preferences",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/mac/mau-configure-organization-specific-updates",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/insider/compare-channels",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/mac/deploy-mac-app-store",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/mac/overview-of-activation-for-office-for-mac",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/release-notes-office-for-mac",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/mac/set-preference-per-app",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/mac/deploy-updates-for-office-for-mac",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -649,23 +644,28 @@
         "side": "ui",
         "governs": "Which update channel Office for Mac apps, PowerPoint included, receive builds from",
         "docs": "https://learn.microsoft.com/microsoft-365-apps/insider/deploy/microsoft-autoupdate",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Help",
           "Check for Updates",
           "Advanced",
           "Current Channel"
         ],
-        "missing": []
+        "missing": [
+          "Help",
+          "Check for Updates",
+          "Advanced",
+          "Current Channel"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which update channel Office for Mac apps, PowerPoint included, receive builds from",
         "docs": "https://learn.microsoft.com/microsoft-365-apps/mac/mau-configure-organization-specific-updates",
-        "reachable": true,
+        "reachable": false,
         "token": "defaults write",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -685,6 +685,12 @@
     },
     {
       "date": "2026-12-17",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

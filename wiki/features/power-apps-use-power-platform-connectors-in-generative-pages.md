@@ -12,7 +12,7 @@ platforms: ["Web"]
 targetDate: "January CY2027"
 previewDate: "September CY2026"
 risk: "medium"
-cost: "low"
+cost: "variable"
 impact: "medium"
 defaultState: "user-opt-in"
 action: "review"
@@ -58,6 +58,9 @@ sources:
   - title: "New-DlpPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest"
     kind: "learn"
+  - title: "Power Platform data policy SDK"
+    url: "https://learn.microsoft.com/power-platform/admin/data-loss-prevention-sdk"
+    kind: "learn"
   - title: "Create enhanced data connectors (preview)"
     url: "https://learn.microsoft.com/connectors/custom-connectors/enhanced-connectors#structured-data"
     kind: "learn"
@@ -71,7 +74,7 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block"
+      path: "Security > Settings > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block"
       docs: "https://learn.microsoft.com/power-platform/admin/prevent-data-loss"
     api:
       kind: "powershell"
@@ -82,7 +85,7 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Security > Data and privacy > Data policy > policy > Edit policy > Prebuilt Connectors > connector > Configure connector > Connector endpoints"
+      path: "Security > Settings > Data and privacy > Data policy > policy > Edit policy > Prebuilt Connectors > connector > Configure connector > Connector endpoints"
       docs: "https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering"
     api:
       kind: "powershell"
@@ -106,7 +109,7 @@ controls:
     api: null
 confidence: "high"
 created: "2026-11-14"
-updated: "2026-12-12"
+updated: "2027-01-02"
 roadmapModified: "2026-12-11T23:02:19"
 changes:
   - date: "2026-11-14"
@@ -147,19 +150,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2027-01-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 7
+  - date: "2027-01-02"
+    note: "Corrected after the check: cost rated variable for GitHub AI Credits used by optional designer models; data policy and endpoint filtering paths now include the Settings heading; data policy SDK page added to sources."
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 8
 verification:
-  status: "held"
+  status: "verified"
   date: "2027-01-02"
-  version: 7
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 60
-  confirmed: 59
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "c97cdf3453796bac4e33fb8d065659b5"
+  contradicted: 0
+  attempts: 0
+  hash: "d1b292dd6fbe000c78ad8733526ab4a3"
 ---
 
 ## What's changing
@@ -221,8 +228,8 @@ Makers of model-driven apps. Clouds: Worldwide, GCC and GCC High. The roadmap gi
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which connectors may be used in an environment</strong><br><small>Environment</small><br><small class="controls__note">Platform data policies can disable connections whose connectors are blocked; resources using inactive connections fail at runtime. The feature-specific enforcement sequence is not described.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Data and privacy › Data policy › New Policy › Prebuilt connectors › connector › Block <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpPolicy -NewPolicy $NewPolicy</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Endpoint filtering for supported prebuilt connectors (preview)</strong><br><small>Environment</small><br><small class="controls__note">Preview platform control for supported connectors and static endpoints selected at design time; rules do not apply to environment variables, custom inputs or dynamically bound runtime endpoints.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Data and privacy › Data policy › policy › Edit policy › Prebuilt Connectors › connector › Configure connector › Connector endpoints <a href="https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-PowerAppDlpPolicyConnectorConfigurations -TenantId $TenantId -PolicyName $PolicyName -NewDlpPolicyConnectorConfigurations $ConnectorConfigurations</code> <a href="https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering#powershell-support-for-endpoint-filtering" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which connectors may be used in an environment</strong><br><small>Environment</small><br><small class="controls__note">Platform data policies can disable connections whose connectors are blocked; resources using inactive connections fail at runtime. The feature-specific enforcement sequence is not described.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy › New Policy › Prebuilt connectors › connector › Block <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpPolicy -NewPolicy $NewPolicy</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Endpoint filtering for supported prebuilt connectors (preview)</strong><br><small>Environment</small><br><small class="controls__note">Preview platform control for supported connectors and static endpoints selected at design time; rules do not apply to environment variables, custom inputs or dynamically bound runtime endpoints.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy › policy › Edit policy › Prebuilt Connectors › connector › Configure connector › Connector endpoints <a href="https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-PowerAppDlpPolicyConnectorConfigurations -TenantId $TenantId -PolicyName $PolicyName -NewDlpPolicyConnectorConfigurations $ConnectorConfigurations</code> <a href="https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering#powershell-support-for-endpoint-filtering" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Connection reference the page uses</strong><br><small>Maker</small><br><small class="controls__note">Updates an existing connection reference; the request body sets connectionid, the Id of the connection in API hub. Default Solution comes from the generative pages prerequisites.</small></td><td data-label="Admin UI"><strong>Power Apps (maker)</strong><br>Solutions › solution › New › More › Connection Reference <a href="https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH [organization URI]/api/data/v9.2/connectionreferences(&lt;connectionreferenceid&gt;)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/connectionreference?view=dataverse-latest" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Switch specific to connectors in generative pages</strong><br><small>Environment</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -243,16 +250,6 @@ A connection reference is a solution component that points to a connection; duri
 
 <!-- rationale
 risk: Medium. Generated pages will read external data through connections, so connection identity and permissions decide what users can see. How data policy enforcement works for these pages is not described.
-cost: Low. Connector adoption needs maker and admin time for review and piloting; optional additional AI models in the designer (preview) consume GitHub AI Credits billed to the connected account. Licensing specific to this feature is not yet published; model-driven apps already need a licence with Power Apps premium use rights.
+cost: Variable. Review and piloting take maker and admin time. Optional additional AI models in the designer (preview) consume GitHub AI Credits billed to the connected GitHub account; connector-specific licensing is not yet published, and model-driven apps already need Power Apps premium use rights.
 impact: Medium. Makers gain new data sources and app users see data from outside Dataverse.
--->
-
-<!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The low cost rating represents indirect costs only despite the same briefing including billed GitHub AI Credits consumption. | Found: cost: "low" ... cost: Low. ... optional additional AI models in the designer (preview) consume GitHub AI Credits billed to the connected account. | Fix: Set cost to 'variable' and replace the cost rationale with 'Variable. Review and piloting take maker and admin time. Optional additional AI models in the designer (preview) consume GitHub AI Credits billed to the connected GitHub account; connector-specific licensing is not yet published, and model-driven apps already need Power Apps premium use rights.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: Connector blocking is reached through Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block. | Found: Select Security in the navigation pane. ... In the Security pane, under Settings, select Data and privacy. ... select the Data policy section. Select + New Policy. ... For connectors like SharePoint that aren't blockable, the Block action isn't available | Fix: Set controls[0].ui.path and the rendered path to 'Security > Settings > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block'. Settings is an omitted section heading, not a required selection. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
-- [supported, minor] controls[0].api / command: New-DlpPolicy -NewPolicy $NewPolicy can create a policy whose supplied object classifies connectors into a blocked group. | Found: Creates a new DLP policy in the tenant by using the NewPolicy DLPPolicyDefinition object. ... New-DlpPolicy -NewPolicy $NewPolicy ... Creates a new policy with the $NewPolicy object. | Fix: Keep the call and add https://learn.microsoft.com/power-platform/admin/data-loss-prevention-sdk to sources. It documents the SDK creating policies for a single environment that classify connectors into Business, Non-business and Blocked groups. | Source: https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/new-dlppolicy?view=pa-ps-latest
-- [supported, minor] controls[1].ui / admin-path: Endpoint filtering is reached through Security > Data and privacy > Data policy > policy > Edit policy > Prebuilt Connectors > connector > Configure connector > Connector endpoints. | Found: The Endpoint configurable column on the Prebuilt Connectors page in Data Policies indicates whether the endpoint filtering capability is supported for the connector. ... selecting Configure connector > Connector endpoints. | Fix: Set controls[1].ui.path and the rendered path to 'Security > Settings > Data and privacy > Data policy > policy > Edit policy > Prebuilt Connectors > connector > Configure connector > Connector endpoints'. The already-cited Manage data policies page supplies navigation and Edit Policy; Settings is an omitted heading. | Source: https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering
 -->

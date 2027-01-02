@@ -3,7 +3,7 @@
   "roadmapId": 472030,
   "title": "Microsoft Purview: retention based on last accessed date for SharePoint and OneDrive files",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2027-01-02",
   "version": 7,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 89,
-    "confirmed": 89,
+    "claims": 80,
+    "confirmed": 80,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing accurately distinguishes the announced Purview deletion option from the separate SharePoint archiving preview. The retention-policy navigation needs one minor correction to include the wizard's administrative-units page and its default selection. Default availability is announced, but automatic enforcement or changes to existing retention configurations are not stated.",
+  "summary": "The briefing passes: its rollout details, licensing qualifications and commands are supported, and it keeps the separate archive preview distinct from Purview deletion. The retention-policy path needs one minor correction to include the administrative-units page and its default selection. The earlier HTTP 429 findings were not reproduced; the cited Microsoft pages opened successfully.",
   "claims": [
     {
       "n": 1,
-      "where": "title; What's changing",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap describes retention based on when a user last accessed a SharePoint or OneDrive item.",
+      "claim": "The roadmap describes retention for SharePoint and OneDrive items based on when a user last accessed them.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This creates the ability to apply Retention to each SharePoint or OneDrive item based on when it was last accessed by a user.",
@@ -37,138 +37,6 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "MC999442 announces retention policies for OneDrive and SharePoint files nobody in the organisation has accessed after a period of time.",
-      "status": "supported",
-      "source": "Message Center post MC999442",
-      "quote": "Enable admins to apply retention policy or retention label in OneDrive and SharePoint for files that have not been accessed by anyone in the organization after a period of time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "MC999442 also announces retention labels for the last-accessed capability.",
-      "status": "supported",
-      "source": "Message Center post MC999442",
-      "quote": "Enable admins to apply retention policy or retention label in OneDrive and SharePoint",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "This release enables delete policies based on Last Accessed Date.",
-      "status": "supported",
-      "source": "Message Center post MC999442",
-      "quote": "In this release, users will be able to set up delete policies based on Last Accessed Date of Office file types.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "summary; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "Office file types are in scope for the announced release.",
-      "status": "supported",
-      "source": "Message Center post MC999442",
-      "quote": "In this release, users will be able to set up delete policies based on Last Accessed Date of Office file types.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Risk assessment: Data exposure; Scope; Open questions",
-      "type": "record",
-      "claim": "Non-Office file types are not supported in this release.",
-      "status": "supported",
-      "source": "Message Center post MC999442",
-      "quote": "Non-office file types are not supported in this release.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; Governance controls",
-      "type": "behaviour",
-      "claim": "An existing retention start option is when content was created.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "When the content was created. The default start of the retention period.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing; Governance controls",
-      "type": "behaviour",
-      "claim": "Starting retention when content was last modified is supported only for files in SharePoint, OneDrive and Microsoft 365 Groups locations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "When the content was last modified. Supported only for files in the SharePoint, OneDrive, and Microsoft 365 Groups locations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing; Governance controls",
-      "type": "behaviour",
-      "claim": "Retention labels can start retention when content was labelled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "When the content was labeled. Available with retention labels, for documents in SharePoint and OneDrive, and for email items.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Governance controls",
-      "type": "behaviour",
-      "claim": "Event-based retention labels can start retention when an event occurs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "When an event occurs. Available with retention labels that are configured for event-based retention, such as when employees leave the organization or contracts expire.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The item announces last accessed as an additional retention start option beyond the four documented options.",
-      "status": "supported",
-      "source": "Message Center post MC999442",
-      "quote": "After the rollout, admins can use the retention control When items were last accessed when configuring labels and policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap description is tagged #copilotcontrolsystem.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "#copilotcontrolsystem",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "Microsoft says deleting obsolete data with the feature will improve the quality and relevance of Microsoft 365 Copilot responses.",
-      "status": "supported",
-      "source": "Message Center post MC999442",
-      "quote": "This feature will help delete obsolete data, which will improve the quality and relevance of Microsoft 365 Copilot responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -179,21 +47,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview target is January CY2027.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"January CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap General Availability target is March CY2027.",
+      "claim": "General Availability is targeted for March CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"March CY2027\"",
@@ -201,32 +58,21 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: clouds; What's changing; Scope",
+      "n": 4,
+      "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "Preview is targeted for January CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"previewDate\": \"January CY2027\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 5,
       "where": "front matter: releasePhase",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "claim": "The release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -234,7 +80,29 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), not government clouds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The platform listed is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap item was created in December 2024.",
@@ -245,10 +113,21 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 9,
       "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft revised the notice's timeline in its November 30, 2026 update.",
+      "claim": "The roadmap description is tagged #copilotcontrolsystem.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "#copilotcontrolsystem",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice's November 30, 2026 update revised the timeline.",
       "status": "supported",
       "source": "Message Center post MC999442",
       "quote": "Updated November 30, 2026: We have updated the timeline. Thank you for your patience.",
@@ -256,10 +135,65 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 11,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The notice plans to begin preview rollout in late January 2027.",
+      "claim": "Microsoft announces retention policies for OneDrive and SharePoint files not accessed by anyone in the organization after a period of time.",
+      "status": "supported",
+      "source": "Message Center post MC999442",
+      "quote": "Enable admins to apply retention policy or retention label in OneDrive and SharePoint for files that have not been accessed by anyone in the organization after a period of time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The announcement also covers retention labels based on last access.",
+      "status": "supported",
+      "source": "Message Center post MC999442",
+      "quote": "Enable admins to apply retention policy or retention label in OneDrive and SharePoint",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Risk assessment; Scope",
+      "type": "record",
+      "claim": "This release supports delete policies based on Last Accessed Date for Office file types.",
+      "status": "supported",
+      "source": "Message Center post MC999442",
+      "quote": "In this release, users will be able to set up delete policies based on Last Accessed Date of Office file types.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment; Scope",
+      "type": "record",
+      "claim": "Non-Office file types are not supported in this release.",
+      "status": "supported",
+      "source": "Message Center post MC999442",
+      "quote": "Non-office file types are not supported in this release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice says deleting obsolete data will improve the quality and relevance of Microsoft 365 Copilot responses.",
+      "status": "supported",
+      "source": "Message Center post MC999442",
+      "quote": "This feature will help delete obsolete data, which will improve the quality and relevance of Microsoft 365 Copilot responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Preview rollout begins late January 2027, previously mid-January.",
       "status": "supported",
       "source": "Message Center post MC999442",
       "quote": "Preview: We will begin rolling out late January 2027 (previously mid-January)",
@@ -267,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 17,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice expects preview rollout to complete by early March 2027.",
+      "claim": "Preview rollout is expected to complete by early March 2027, previously late February.",
       "status": "supported",
       "source": "Message Center post MC999442",
       "quote": "expect to complete by early March 2027 (previously late February)",
@@ -278,43 +212,21 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 18,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice previously planned preview rollout to begin in mid-January.",
+      "claim": "Worldwide General Availability rollout begins early March 2027, previously late February.",
       "status": "supported",
       "source": "Message Center post MC999442",
-      "quote": "late January 2027 (previously mid-January)",
+      "quote": "General Availability (Worldwide): We will begin rolling out early March 2027 (previously late February)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 19,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice previously expected preview completion in late February.",
-      "status": "supported",
-      "source": "Message Center post MC999442",
-      "quote": "early March 2027 (previously late February)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice plans Worldwide General Availability rollout to begin in early March 2027.",
-      "status": "supported",
-      "source": "Message Center post MC999442",
-      "quote": "General Availability (Worldwide): We will begin rolling out early March 2027",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice expects General Availability rollout to complete by early April 2027.",
+      "claim": "General Availability rollout is expected to complete by early April 2027, previously late March.",
       "status": "supported",
       "source": "Message Center post MC999442",
       "quote": "expect to complete by early April 2027 (previously late March)",
@@ -322,32 +234,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 20,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice previously planned General Availability rollout to begin in late February.",
-      "status": "supported",
-      "source": "Message Center post MC999442",
-      "quote": "early March 2027 (previously late February)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice previously expected General Availability completion in late March.",
-      "status": "supported",
-      "source": "Message Center post MC999442",
-      "quote": "early April 2027 (previously late March)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The supplied notice has no act-by date.",
+      "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC999442",
       "quote": "Act by: none",
@@ -355,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 21,
       "where": "What's changing; Scope",
       "type": "record",
       "claim": "The notice says the feature will be available by default.",
@@ -366,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 22,
       "where": "What's changing; Scope",
       "type": "record",
       "claim": "The notice says rollout will happen automatically.",
@@ -377,21 +267,32 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "What's changing; Why it matters",
+      "n": 23,
+      "where": "What's changing; Why it matters; Governance guidance",
       "type": "record",
       "claim": "Microsoft requires no administrator action before rollout.",
       "status": "supported",
       "source": "Message Center post MC999442",
-      "quote": "no admin action required before the rollout",
+      "quote": "with no admin action required before the rollout.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 24,
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "The notice asks administrators to review their current configuration.",
+      "status": "supported",
+      "source": "Message Center post MC999442",
+      "quote": "Review your current configuration to determine the impact for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "What's changing; controls[2].note",
       "type": "record",
-      "claim": "The announced retention control is named When items were last accessed.",
+      "claim": "After rollout, administrators can use When items were last accessed when configuring labels and policies.",
       "status": "supported",
       "source": "Message Center post MC999442",
       "quote": "After the rollout, admins can use the retention control When items were last accessed when configuring labels and policies.",
@@ -399,21 +300,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing; Scope",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether rollout automatically changes existing retention configurations.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview last accessed latency history existing files automatically retention; read MC999442, retention, retention-settings and create-retention-policies. No statement of automatic migration to last-accessed retention.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What's changing; Governance guidance: Before rollout; Open questions",
+      "n": 26,
+      "where": "What's changing; Governance guidance; Open questions",
       "type": "record",
-      "claim": "Microsoft says it will update MC999442 with documentation before rollout.",
+      "claim": "Microsoft says it will update the notice with documentation before rollout.",
       "status": "supported",
       "source": "Message Center post MC999442",
       "quote": "Before rollout, we will update this post with new documentation.",
@@ -421,32 +311,230 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 27,
       "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Published retention guidance supports starting the retention period when content was created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "When the content was created. The default start of the retention period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Starting from last modification is supported only for files in SharePoint, OneDrive and Microsoft 365 Groups locations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "When the content was last modified. Supported only for files in the SharePoint, OneDrive, and Microsoft 365 Groups locations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Retention labels can start retention when content was labelled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "When the content was labeled. Available with retention labels, for documents in SharePoint and OneDrive, and for email items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Retention labels can start retention when an event occurs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "When an event occurs. Available with retention labels that are configured for event-based retention",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the announced Purview last-accessed option.",
+      "claim": "The current Learn guidance lists four retention start points, with last access announced as an additional point.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview retention last accessed When items were last accessed licensing latency existing files retention labels policies; opened retention, retention-settings and create-retention-policies. Results document older starts or separate archiving, not this option.",
+      "quote": "Searched: Purview \"last accessed\" retention; read retention, retention-settings and MC999442. Learn's start-period list contains creation, modification, labelling and events; the notice adds last access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Governance controls",
+      "type": "absence",
+      "claim": "Learn does not yet describe the announced last-accessed Purview option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"retention based on last accessed\"; \"Purview\" \"last accessed\" \"retention\". Opened retention, retention-settings and create-retention-policies; searched their text for last access. No description of this Purview option found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Scope",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether existing retention configurations change automatically for this option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview last accessed retention default enforcement existing configurations; read MC999442, retention and retention-settings. The notice promises availability, not automatic changes to existing rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Risk assessment; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not published Purview's precise definition of last access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview last accessed retention access update latency history existing files; opened retention, retention-settings and manage-inactive-files. Only the separate SharePoint archive preview defines the recorded human-access signal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Why it matters; Risk assessment; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Purview-specific access-update latency is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview last accessed retention access update latency; read retention, retention-settings, MC999442 and manage-inactive-files. The 30-day statement belongs to the archive preview, not this Purview option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Why it matters; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Purview-specific access-history limits are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview last accessed retention history existing files; read retention, retention-settings, MC999442 and manage-inactive-files. No Purview access-recording boundary was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "The last-accessed clock's treatment of files already existing when a policy is created is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview last accessed retention existing files; opened retention, retention-settings and create-retention-policies. General retention-age examples exist, but no last-access-specific existing-file semantics were found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "What's changing; controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The SharePoint Advanced Management inactive files policy is a separate archiving capability, not Purview deletion.",
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not said whether Purview shares the archive preview's exclusions for automated access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
-      "quote": "Inactive files policies in SharePoint Advanced Management help administrators automatically archive eligible SharePoint files based on when they were last accessed.",
+      "source": null,
+      "quote": "Searched: Purview last accessed retention identity permissions access update latency; read MC999442, retention, retention-settings and manage-inactive-files. The archive article explicitly does not cover Purview retention configuration.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "What's changing; Risk assessment: Change & support",
+      "where": "Risk assessment; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Retain-only support specific to the last-accessed option is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview last accessed retention retain-only retain-then-delete evaluation simulation disposition review adaptive scopes; read retention-settings and MC999442. General retain-only settings exist; the announcement specifies delete policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Retain-then-delete support specific to the last-accessed option is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview last accessed retention retain-only retain-then-delete evaluation simulation disposition review adaptive scopes; read retention-settings and MC999442. General retain-and-delete settings do not document this new trigger.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "An evaluation mode specific to Purview last-accessed deletion is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview last accessed retention evaluation simulation; read New-RetentionCompliancePolicy, retention-settings and manage-inactive-files. General simulation parameters and archive simulation do not state support for this Purview trigger.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Disposition review support specific to last-accessed deletion still needs confirmation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview last accessed retention disposition review; read retention's capability comparison, retention-settings and the disposition search excerpts. None describes disposition review with this new trigger.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No new identity or permission surface is described for this option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview last accessed retention identity permissions; read MC999442, get-started-with-data-lifecycle-management and Purview permissions search excerpts. No new identity or permission surface for this option was described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions; rationale: impact",
       "type": "behaviour",
-      "claim": "The archive preview's last access date records when a human last accessed a file.",
+      "claim": "Deletion is the eventual permanent-deletion action of a retention delete policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "Delete-only: Permanently delete content after a specified period of time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Disposition review is a retention-label capability, not a retention-policy capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "| Capability | Retention policy | Retention label | ... | Disposition review | No | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing; controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "SharePoint Advanced Management inactive files policies archive files rather than implement Purview deletion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "Archiving changes the file's storage and access state; it doesn't replace retention requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The archive preview's last access date is the recorded date a human last accessed a file.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
       "quote": "Last access date (LAD) is the recorded date a human last accessed a file.",
@@ -454,8 +542,8 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "What's changing; Risk assessment: Change & support",
+      "n": 48,
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
       "claim": "AI agent access does not update the archive preview's last access date.",
       "status": "supported",
@@ -465,8 +553,8 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "What's changing; Risk assessment: Change & support",
+      "n": 49,
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
       "claim": "Application access does not update the archive preview's last access date.",
       "status": "supported",
@@ -476,8 +564,8 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "What's changing; Risk assessment: Change & support",
+      "n": 50,
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
       "claim": "Script access does not update the archive preview's last access date.",
       "status": "supported",
@@ -487,7 +575,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 51,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "System access does not update the archive preview's last access date.",
@@ -498,19 +586,19 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "n": 52,
+      "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
-      "claim": "Last access date updates in the archive preview can take up to 30 days.",
+      "claim": "Archive-preview last access date updates can take up to 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
-      "quote": "Last access date updates can take up to 30 days.",
+      "quote": "Last access date updates can take up to 30 days. Recent human access might not yet be reflected in the recorded LAD used by an inactive files policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "n": 53,
+      "where": "What's changing; Why it matters; Risk assessment",
       "type": "behaviour",
       "claim": "Human access before July 2025 might not have been captured for the archive preview.",
       "status": "supported",
@@ -520,219 +608,98 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "What's changing; Why it matters; Risk assessment; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not published whether Purview shares the archive preview's definition of last access.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview last accessed latency history existing files automatically retention; read MC999442, retention, retention-settings and manage-inactive-files. Access semantics and the 30-day/July-2025 qualifications are documented for archiving only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "No new identity or permission surface is described for the Purview last-accessed option.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview last accessed retention default enforcement identity permissions retention policies; read MC999442, retention and get-started-with-data-lifecycle-management. No new feature-specific identity or permission surface was described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "role",
-      "claim": "Microsoft recommends the Compliance Administrator role group for creating and managing retention policies and labels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/get-started-with-data-lifecycle-management#permissions",
-      "quote": "To grant permissions for this limited administration, we recommend that you add users to the Compliance Administrator admin role group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The delete action in retention is permanent deletion.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "Delete content | Permanently delete content from your organization",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Support for retain-only configurations with last-accessed retention is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview last accessed retain simulation adaptive; read MC999442, retention and retention-settings. General retain-only settings exist, but the last-accessed release is described only as delete policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Support for retain-then-delete configurations with last-accessed retention is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview last accessed retain simulation adaptive; read MC999442, retention and retention-settings. General retain-and-delete settings exist, but no passage extends them to the announced last-accessed option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout; Open questions",
-      "type": "absence",
-      "claim": "An evaluation mode for last-accessed deletion is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview last accessed retain simulation adaptive; Purview last accessed retention PowerShell ExpirationDateOption retain delete evaluation disposition review. Read retention-settings, Set-RetentionComplianceRule and simulation search excerpts; none documents this option's evaluation mode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Disposition review is supported by retention labels, not retention policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "| Disposition review | No | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 54,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Disposition review support for last-accessed deletion needs feature-specific confirmation.",
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "An inactivity period entirely after July 2025 offers a more complete observation period but does not exclude files with older recorded dates.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview last accessed retention PowerShell ExpirationDateOption retain delete evaluation disposition review; read retention and retention-settings and disposition search excerpts. General label review exists, but no passage confirms it for last-accessed deletion.",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "For critical content, choose an inactivity period that falls entirely after July 2025. This provides a more complete observation period; it doesn't exclude files with older LADs.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "How the last-accessed clock applies to files that already exist when a policy is created is not yet documented.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "General organization-wide, location-wide and include/exclude retention policies have user rights under Microsoft 365 E5/A5/G5/E3/A3/G3 and Business Premium.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview last accessed latency history existing files automatically retention; read MC999442, retention and retention-settings. Existing-file examples concern creation or modification dates, not last-accessed history.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "For organization-wide, location-wide, or include/exclude retention policies, the following licenses provide user rights: ... Microsoft 365 E5/A5/G5/E3/A3/G3, Business Premium",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "summary; licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Licence requirements specific to the last-accessed retention option are not yet published.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The included licensing model describes a new retention option inside a licensed product, with feature-specific requirements explicitly left open.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview last accessed license billing retention; read Microsoft Purview service description, get-started-with-data-lifecycle-management, retention-settings and billing-models search excerpt. General entitlements are published; no last-accessed-specific requirement is stated.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "For organization-wide, location-wide, or include/exclude retention policies, the following licenses provide user rights: ... Microsoft 365 E5/A5/G5/E3/A3/G3, Business Premium",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No meter is documented for the Purview last-accessed retention option.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "SharePoint Plan 2 also provides user rights for a retention-policy location in SharePoint or OneDrive for Business.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview last accessed license billing retention; read service description, retention-settings, get-started-with-data-lifecycle-management and billing-models search excerpt. Published AI-interaction and archive meters do not state a meter for this option.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "If the retention policy location is SharePoint or OneDrive for Business, the following licenses also provide user rights: ... SharePoint Plan 2",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "front matter: licensing.model",
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The licensing model is included, based on published general retention-policy entitlements rather than a confirmed feature-specific licence.",
+      "claim": "Adaptive retention-policy scopes require a listed qualifying licence, including Microsoft 365 E5/A5/G5 or Microsoft Purview Suite/EDU/GOV/FLW.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "For organization-wide, location-wide, or include/exclude retention policies, the following licenses provide user rights: Microsoft 365 E5/A5/G5/E3/A3/G3, Business Premium",
+      "quote": "If the retention policy uses an adaptive policy scope, then one of the following licenses is required to provide user rights: ... Microsoft 365 E5/A5/G5 ... Microsoft Purview Suite/EDU/GOV/FLW",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 E5/A5/G5/E3/A3/G3 and Business Premium are among the plans granting rights to organisation-wide, location-wide or include/exclude retention policies.",
+      "where": "summary; licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Requirements specific to last-accessed retention are not yet published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "For organization-wide, location-wide, or include/exclude retention policies, the following licenses provide user rights: Microsoft 365 E5/A5/G5/E3/A3/G3, Business Premium",
+      "source": null,
+      "quote": "Searched: \"Purview\" \"last accessed\" \"license\"; Purview retention last accessed licensing; opened the Purview service description and retention-settings, and searched for last access. Found general retention rights, not a feature-specific requirement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "SharePoint Plan 2 additionally provides retention-policy rights for SharePoint or OneDrive for Business locations.",
+      "where": "Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to last-accessed retention is documented; the low cost assessment describes known indirect administrator effort.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "If the retention policy location is SharePoint or OneDrive for Business, the following licenses also provide user rights: SharePoint Plan 2",
+      "source": null,
+      "quote": "Searched: Purview retention last accessed licensing default; \"Purview\" \"last accessed\" \"license\". Read service description, retention-settings and archive-pricing. No last-accessed deletion meter found; archive storage pricing is a separate service.",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
       "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 E5/A5/G5 or Microsoft Purview Suite/EDU/GOV/FLW are among the licences required for adaptive retention-policy scopes.",
+      "type": "cost",
+      "claim": "The Microsoft 365 Archive per-GB monthly storage meter applies when archived plus active SharePoint storage exceeds the tenant's included or licensed capacity.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "If the retention policy uses an adaptive policy scope, then one of the following licenses is required to provide user rights: Microsoft 365 E5/A5/G5; Microsoft Purview Suite/EDU/GOV/FLW",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing?view=o365-worldwide",
+      "quote": "Storage consumption is charged at a per-GB monthly rate. This meter is charged only when archived storage plus active storage in SharePoint exceeds the included or licensed allocated SharePoint storage capacity limit of the tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Microsoft 365 Archive is a separate storage option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
-      "quote": "Microsoft 365 Archive provides the archive storage tier and file reactivation experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Microsoft 365 Archive storage consumption uses a per-GB monthly meter.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing?view=o365-worldwide",
-      "quote": "Storage consumption is charged at a per-GB monthly rate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The SharePoint archive storage meter is charged only when combined archived and active storage exceeds the tenant's included or licensed allocated SharePoint storage capacity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing?view=o365-worldwide",
-      "quote": "This meter is charged only when archived storage plus active storage in SharePoint exceeds the included or licensed allocated SharePoint storage capacity limit of the tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
       "where": "Scope",
       "type": "record",
-      "claim": "The notice names OneDrive and SharePoint, not Teams, Exchange or Microsoft 365 Groups mailboxes, as locations for this release.",
+      "claim": "The notice names OneDrive and SharePoint, not Teams, Exchange or Microsoft 365 Groups mailboxes.",
       "status": "supported",
       "source": "Message Center post MC999442",
       "quote": "Enable admins to apply retention policy or retention label in OneDrive and SharePoint for files",
@@ -740,29 +707,29 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Scope",
-      "type": "record",
-      "claim": "Government clouds are not listed on the roadmap item.",
+      "n": 63,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Microsoft recommends the Compliance Administrator role group for managing retention policies and retention labels.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "source": "https://learn.microsoft.com/purview/get-started-with-data-lifecycle-management#permissions",
+      "quote": "To grant permissions for this limited administration, we recommend that you add users to the Compliance Administrator admin role group.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 64,
       "where": "Scope",
       "type": "role",
-      "claim": "An administrator restricted to administrative units cannot configure a retention policy including SharePoint sites; an unrestricted administrator is required.",
+      "claim": "A restricted administrator assigned administrative units cannot configure a retention policy including SharePoint sites; an unrestricted administrator is required.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy",
       "quote": "you won't be able to configure a retention policy that includes SharePoint sites or Exchange public folders. For these locations, you must be an unrestricted administrator.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 65,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
       "claim": "The printed Microsoft Purview portal path reaches the static retention-policy wizard's retain-or-delete settings page.",
@@ -770,32 +737,32 @@
       "source": "https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy",
       "quote": "For the Assign admin units page, keep the default of Full directory. Currently, admin units aren't supported for this policy.",
       "severity": "minor",
-      "fix": "Replace the path with 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > Decide if you want to retain content, delete it, or both'. The omitted administrative-units page retains its documented default."
+      "fix": "Replace the path with 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > Decide if you want to retain content, delete it, or both' in the front matter and rendered table. The omitted page keeps its documented default."
     },
     {
-      "n": 69,
+      "n": 66,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "Set-RetentionComplianceRule -Identity <rule-name> -RetentionComplianceAction <action> -RetentionDuration <days> modifies action and duration on an existing retention rule.",
+      "claim": "Set-RetentionComplianceRule -Identity <rule-name> -RetentionComplianceAction <action> -RetentionDuration <days> modifies an existing retention rule's action and duration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancerule?view=exchange-ps",
-      "quote": "Use the Set-RetentionComplianceRule cmdlet to modify existing retention rules in the Microsoft Purview compliance portal.",
+      "quote": "Use the Set-RetentionComplianceRule cmdlet to modify existing retention rules ... [-Identity] <ComplianceRuleIdParameter> ... [-RetentionComplianceAction <String>] ... [-RetentionDuration <Unlimited>]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
+      "n": 67,
       "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "RetentionComplianceAction accepts Delete, Keep or KeepAndDelete.",
+      "claim": "RetentionComplianceAction accepts Delete, Keep and KeepAndDelete.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancerule?view=exchange-ps",
-      "quote": "The RetentionComplianceAction parameter specifies the retention action for the rule. Valid values are: Delete; Keep; KeepAndDelete",
+      "quote": "The RetentionComplianceAction parameter specifies the retention action for the rule. Valid values are: ... Delete ... Keep ... KeepAndDelete",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
+      "n": 68,
       "where": "controls[0].note; Governance controls table",
       "type": "command",
       "claim": "An integer RetentionDuration is a duration in days.",
@@ -806,65 +773,54 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 69,
       "where": "controls[0].note; Governance controls table",
-      "type": "behaviour",
+      "type": "command",
       "claim": "Policy and rule creation are separate prerequisites to modifying an existing retention rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy?view=exchange-ps",
-      "quote": "Creating a new policy also requires use of the New-RetentionComplianceRule cmdlet.",
+      "quote": "Use the New-RetentionCompliancePolicy cmdlet to create new retention policies and new retention label policies ... Creating a new policy also requires use of the New-RetentionComplianceRule cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The printed rule-modification command does not set the announced last-accessed trigger.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancerule?view=exchange-ps",
+      "quote": "The ExpirationDateOption parameter specifies whether the expiration date is calculated from the content creation date or last modification date. Valid values are: ... CreationAgeInDays ... ModificationAgeInDays",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "The archive preview has no documented admin UI management path; PowerShell is its only supported management experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint inactive files policy preview admin UI PowerShell New-SPOFileArchivePolicy; opened manage-inactive-files and New-SPOFileArchivePolicy. The archive article says the current preview is available only through PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "New-SPOFileArchivePolicy -Name <n> -PolicyType <t> -LastAccessDateCriteria <months> -IsWhatIfMode $true creates an archive policy with a months-based inactivity criterion and simulation enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/new-spofilearchivepolicy",
+      "quote": "Specifies the number of months since a file was last accessed before it becomes eligible for archiving. ... When set to $true, the policy will evaluate which files meet the archiving criteria and report the results, but will not actually archive any files.",
       "severity": null,
       "fix": null
     },
     {
       "n": 73,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The printed action-and-duration command does not set the announced last-accessed option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancerule?view=exchange-ps",
-      "quote": "The RetentionComplianceAction parameter specifies the retention action for the rule. The RetentionDuration parameter specifies the hold duration for the retention rule.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "controls[1].ui; Governance controls",
-      "type": "absence",
-      "claim": "An admin UI for the inactive-files archive preview is not documented; PowerShell is its only supported management experience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint Advanced Management inactive files policy admin UI PowerShell only; opened manage-inactive-files and read archive-manage search excerpt. Both state the current preview is PowerShell-only; SharePoint Admin Agent support is planned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "New-SPOFileArchivePolicy -Name <n> -PolicyType <t> -LastAccessDateCriteria <months> -IsWhatIfMode $true creates a tenant file archive policy with a last-access threshold and simulation enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/new-spofilearchivepolicy",
-      "quote": "New-SPOFileArchivePolicy [-Name <String>] -PolicyType <SPOFileArchivePolicyType> [-LastAccessDateCriteria <Int32>] [-FileTypeCriteria <String[]>] [-FileTypeExclusionCriteria <String[]>] [-IsWhatIfMode <Boolean>]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "controls[1].note; What's changing; Governance controls",
-      "type": "availability",
-      "claim": "Inactive-files archive policies are currently in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/new-spofilearchivepolicy",
-      "quote": "This cmdlet is part of the file archive policies feature which is currently in preview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
       "where": "controls[1].note; Governance controls table",
       "type": "licensing",
-      "claim": "The inactive-files archive preview needs SharePoint Advanced Management entitlement.",
+      "claim": "The inactive files archive preview requires SharePoint Advanced Management entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
       "quote": "Your tenant has the required SharePoint Advanced Management entitlement.",
@@ -872,32 +828,21 @@
       "fix": null
     },
     {
-      "n": 78,
-      "where": "controls[2].ui; controls[2].api; Governance controls",
-      "type": "absence",
-      "claim": "Learn does not yet document the last-accessed retention start option's wizard route or a cmdlet parameter for it.",
+      "n": 74,
+      "where": "What's changing; controls[1].note; Governance controls",
+      "type": "availability",
+      "claim": "The separately documented file archive policy feature is marked preview.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview last accessed retention PowerShell ExpirationDateOption retain delete evaluation disposition review; opened retention, retention-settings, create-retention-policies and Set-RetentionComplianceRule. The reference lists CreationAgeInDays and ModificationAgeInDays, not last accessed.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/new-spofilearchivepolicy",
+      "quote": "This cmdlet is part of the file archive policies feature which is currently in preview.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
-      "where": "front matter: defaultState",
-      "type": "absence",
-      "claim": "The default enforcement state of the new last-accessed retention control is not stated, represented as unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview last accessed retention default enforcement identity permissions retention policies; read MC999442, retention and retention-settings. MC announces default availability, not default enforcement or automatic changes to existing configurations; SCHEMA treats new controls separately.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
+      "n": 75,
       "where": "Governance controls",
-      "type": "default",
-      "claim": "A newly created archive policy is Inactive.",
+      "type": "behaviour",
+      "claim": "A new archive policy is created Inactive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/new-spofilearchivepolicy",
       "quote": "The policy is created in an Inactive state and must be activated using Set-SPOFileArchivePolicy with -State Active before it takes effect.",
@@ -905,114 +850,70 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 76,
       "where": "Governance controls",
       "type": "command",
-      "claim": "Set-SPOFileArchivePolicy -PolicyId <guid> -State Active activates an existing archive policy.",
+      "claim": "Set-SPOFileArchivePolicy -PolicyId <guid> -State Active activates an archive policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spofilearchivepolicy",
-      "quote": "Set-SPOFileArchivePolicy -PolicyId \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\" -State \"Active\". Activates the specified file archive policy.",
+      "quote": "Set-SPOFileArchivePolicy -PolicyId \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\" -State \"Active\" ... Activates the specified file archive policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 82,
+      "n": 77,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "A SelectedSites archive policy needs at least one included site before activation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spofilearchivepolicy",
-      "quote": "To activate a SelectedSites policy, at least one site must have been added as an inclusion using Add-SPOSiteToFileArchivePolicy without -Exclude. Excluded sites don't satisfy this requirement.",
+      "quote": "To activate a SelectedSites policy, at least one site must have been added as an inclusion using Add-SPOSiteToFileArchivePolicy without -Exclude.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 83,
-      "where": "Governance controls; Governance guidance: After rollout",
+      "n": 78,
+      "where": "Governance controls; Governance guidance",
       "type": "behaviour",
-      "claim": "An Active archive policy with IsWhatIfMode true evaluates and reports without archiving.",
+      "claim": "An Active archive policy with IsWhatIfMode true evaluates and reports without archiving files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
-      "quote": "Active | $true | Evaluate and report without archiving files.",
+      "quote": "| Active | $true | Evaluate and report without archiving files. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Choosing an archive inactivity period entirely after July 2025 provides a more complete observation period.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
-      "quote": "For critical content, choose an inactivity period that falls entirely after July 2025. This provides a more complete observation period",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Choosing an archive inactivity period after July 2025 does not exclude files with older recorded access dates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
-      "quote": "it doesn't exclude files with older LADs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "Open questions",
+      "n": 79,
+      "where": "controls[2]; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Support for adaptive scopes with the announced last-accessed deletion option is not yet confirmed.",
+      "claim": "Learn publishes neither a configuration path nor a cmdlet parameter for the announced last-accessed trigger.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview last accessed retain simulation adaptive; read MC999442, retention, create-retention-policies and adaptive-scopes search excerpts. General adaptive scopes are documented, but none describes support for this announced last-accessed option.",
+      "quote": "Searched: \"Set-RetentionComplianceRule\" \"LastAccess\"; \"Purview\" \"last accessed\" \"retention\". Read retention, retention-settings, create-retention-policies and Set-RetentionComplianceRule. MC999442 announces the label, but no Learn path or cmdlet parameter was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 87,
-      "where": "What's changing; Why it matters; Risk assessment; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Purview's access-update latency for the last-accessed option is not yet published.",
+      "n": 80,
+      "where": "front matter: defaultState; What's changing; Scope",
+      "type": "default",
+      "claim": "The default state of the new retention control's enforcement is unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview last accessed latency history existing files automatically retention; read MC999442, retention, retention-settings and manage-inactive-files. Only the separate archive preview states an access-update latency.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "What's changing; Why it matters; Risk assessment; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Purview's access-history coverage and recording boundary for last-accessed retention are not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview last accessed latency history existing files automatically retention; read MC999442, retention, retention-settings and manage-inactive-files. The July-2025 access-history warning is stated for the separate archive preview, not Purview last-accessed retention.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "Why it matters",
-      "type": "record",
-      "claim": "Microsoft asks administrators to review their current configuration.",
-      "status": "supported",
-      "source": "Message Center post MC999442",
-      "quote": "Review your current configuration to determine the impact for your organization.",
+      "quote": "Searched: Purview last accessed retention default enforcement existing configurations; read MC999442, retention and retention-settings. The notice says available by default, but does not say the control starts enforcing or changes existing retention settings.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T23:36:17.410Z",
+    "at": "2027-01-02T08:40:35.056Z",
     "summary": {
       "links": 14,
-      "unreachable": 0,
+      "unreachable": 12,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1028,63 +929,63 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/retention",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/retention-settings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/get-started-with-data-lifecycle-management#permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing?view=o365-worldwide",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy?view=exchange-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancerule?view=exchange-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/new-spofilearchivepolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spofilearchivepolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/retention#retention-policies-and-retention-labels",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1093,7 +994,7 @@
         "side": "ui",
         "governs": "Retention policies for SharePoint and OneDrive",
         "docs": "https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Solutions",
           "Data Lifecycle Management",
@@ -1105,25 +1006,35 @@
           "Choose locations",
           "Decide if you want to retain content, delete it, or both"
         ],
-        "missing": []
+        "missing": [
+          "Solutions",
+          "Data Lifecycle Management",
+          "Policies",
+          "Retention policies",
+          "New retention policy",
+          "Choose the type of retention policy to create",
+          "Static",
+          "Choose locations",
+          "Decide if you want to retain content, delete it, or both"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Retention policies for SharePoint and OneDrive",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-retentioncompliancerule?view=exchange-ps",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-RetentionComplianceRule",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Archiving files by last access date (SharePoint Advanced Management)",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/new-spofilearchivepolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "New-SPOFileArchivePolicy",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1179,6 +1090,12 @@
     },
     {
       "date": "2026-12-17",
+      "status": "verified-with-gaps",
+      "version": 7,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified-with-gaps",
       "version": 7,
       "model": "gpt-6.1-sol"

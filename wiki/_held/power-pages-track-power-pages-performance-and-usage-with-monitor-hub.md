@@ -105,18 +105,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 53 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-25"
+  status: "held"
+  date: "2027-01-02"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 53
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "e3ae32e08ecb26bbf24a0355b1a4808b"
 ---
 
@@ -197,4 +199,12 @@ The monitor hub is the [Monitor area](https://learn.microsoft.com/power-platform
 risk: Low. The roadmap describes metrics, trends and report downloads for existing sites in the admin center; it does not describe autonomous site actions.
 cost: Low. Power Pages is licensed by website-user capacity, and Microsoft publishes no licence or meter specific to this Monitor integration; the only known cost is admin time to review the metrics. Confirm any storage or data export costs when details appear.
 impact: Low. The roadmap describes an admin-center reporting capability for site owners, makers and administrators.
+-->
+
+<!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Security & identity; Open questions / absence: Additional Power Pages-specific role requirements for the metrics are not yet published. | Found: | Power Platform administrator | All sites in the tenant | | Dynamics 365 administrator | All sites in the tenant | | System administrator | Only sites in environments where you have the System administrator role | | Fix: Replace the unpublished-role sentence with: 'Power Pages preview guidance requires Power Platform administrator or Dynamics 365 administrator to view all sites in the tenant, or System administrator to view only sites in environments where that role is held.' Cite https://learn.microsoft.com/power-pages/admin/monitor-site-usage-performance. Remove the first Open questions bullet about unpublished Power Pages-specific roles. | Source: https://learn.microsoft.com/power-pages/admin/monitor-site-usage-performance
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Security & identity / role: General Monitor documentation requires the environment system administrator role to view resource names. | Found: You must be assigned to the system administrator role of the environment to view the name of resources that belong to the environment. | Fix: Qualify this sentence: 'The general Monitor overview requires the environment system administrator role to view resource names; the Power Pages-specific preview guidance lists Power Platform and Dynamics 365 administrators as able to view all sites in the tenant, and System administrators as able to view only sites in their environments.' Cite https://learn.microsoft.com/power-pages/admin/monitor-site-usage-performance alongside the overview. | Source: https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview
 -->
