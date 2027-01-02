@@ -132,15 +132,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -252,10 +254,10 @@ cost: Medium. The roadmap ties the feature to a Teams Premium licence for organi
 impact: Low. Town hall organisers, co-organisers and presenters with production tools see new options; attendees see a different stage only when a producer chooses a customisation.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, licensing bullet / admin-path: Microsoft 365 admin center > Billing > Licenses is the route given to check organizers' product license assignments. | Found: In the admin center, go to the Billing > Licenses page. ... Select a product. ... Direct user assignments ... the user appears individually in the list of assignments for that product. | Fix: Expand the checklist route to 'Microsoft 365 admin center > Billing > Licenses > product' to reach that product's license assignments, as documented at https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
-- [supported, minor] Governance guidance: Before rollout, organization backgrounds bullet / admin-path: Teams admin center > Meetings > Customization policies is the route given for uploading organization backgrounds. | Found: Within your chosen policy, navigate to the Meeting Backgrounds section. ... When you toggle Use background images from my organization to On, an +Add button appears. | Fix: Expand the route to 'Teams admin center > Meetings > Customization policies > policy > Meeting backgrounds > Use background images from my organization > +Add', as documented at https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds. | Source: https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds
-- [supported, minor] Governance guidance: Before rollout, events policy bullet / admin-path: Teams admin center > Meetings > Events policies is the route given to check creation and attendance settings. | Found: In the left navigation of the Teams admin center, go to Meetings > Events policies. ... Select an existing policy or create a new one. | Fix: Expand the route to 'Teams admin center > Meetings > Events policies > policy', then name 'Events optimized for a large audience' and 'Who can attend events optimized for a large audience' as the settings to check, as documented at https://learn.microsoft.com/microsoftteams/set-up-events. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
+- [supported, minor] Governance guidance: Before rollout, licensing bullet / admin-path: Microsoft 365 admin center > Billing > Licenses is the checklist route for checking organizers' product license assignments. | Found: In the admin center, go to the Billing > Licenses page. ... Select a product. ... If a license is assigned directly to a user, the user appears individually in the list of assignments for that product. | Fix: Expand the checklist route to 'Microsoft 365 admin center > Billing > Licenses > product' to reach the product's license assignments, as documented at https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [supported, minor] Governance guidance: Before rollout, organization backgrounds bullet / admin-path: Teams admin center > Meetings > Customization policies is the checklist route for uploading organization backgrounds. | Found: Within your chosen policy, navigate to the Meeting Backgrounds section. ... When you toggle Use background images from my organization to On, an +Add button appears. | Fix: Expand the checklist route to 'Teams admin center > Meetings > Customization policies > policy > Meeting backgrounds > Use background images from my organization > +Add', as documented at https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds. | Source: https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds
+- [supported, minor] Governance guidance: Before rollout, events policy bullet / admin-path: Teams admin center > Meetings > Events policies is the checklist route for checking creation and attendance settings. | Found: In the left navigation of the Teams admin center, go to Meetings > Events policies. ... Select an existing policy or create a new one. | Fix: Expand the checklist route to 'Teams admin center > Meetings > Events policies > policy', naming 'Events optimized for a large audience' and 'Who can attend events optimized for a large audience' as the settings to check, as documented at https://learn.microsoft.com/microsoftteams/set-up-events. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
 -->

@@ -128,15 +128,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 86 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 75 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 85
+  claims: 75
+  confirmed: 74
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -245,8 +247,8 @@ cost: Low. Learn says the feature is currently included with Teams Rooms Pro and
 impact: Medium. People who meet in rooms with Teams Rooms Pro devices see a Take notes button and an on-screen Facilitator.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Any person standing in a licensed room can start AI transcription and summarisation with one tap. | Found: Searched: "Facilitator" "in-person" "anyone" "notes". Read Rooms Facilitator and general Facilitator setup and limitations. Documentation describes users and in-room participants; it does not expressly state unrestricted eligibility for any person present. | Fix: Replace the first sentence with: 'In-room participants can start AI-generated notes by tapping Take notes on the room console, without requiring a scheduled or hybrid meeting.'
+- [unsupported, major] Why it matters / behaviour: Any person standing in a licensed room can start AI transcription and summarisation with one tap. | Found: Searched: "Facilitator" "in-person" "anyone" "notes"; Facilitator Teams Rooms in-person anyone participants start notes room account transcription policy retention eDiscovery audit. Read Rooms Facilitator and general setup; neither explicitly establishes unrestricted eligibility. | Fix: Replace the first sentence with: 'In-room participants can start AI-generated notes by tapping Take notes on the room console, without requiring a scheduled or hybrid meeting.' This is the experience documented at https://learn.microsoft.com/microsoftteams/rooms/facilitator-teams-rooms.
 -->

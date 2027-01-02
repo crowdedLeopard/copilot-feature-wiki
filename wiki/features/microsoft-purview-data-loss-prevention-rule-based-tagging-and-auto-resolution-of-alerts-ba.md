@@ -122,15 +122,17 @@ changes:
     note: "Correction: removed the unsupported statement that the preview and general availability targets moved one month later; expanded the Defender alert tuning path, noted that detection-source selection is in preview, and cited the Graph Update alert reference."
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0

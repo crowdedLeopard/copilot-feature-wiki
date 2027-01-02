@@ -128,15 +128,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-25"
+  status: "verified-with-gaps"
+  date: "2027-01-02"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 88
+  confirmed: 88
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -236,4 +238,11 @@ Role groups decide who configures the policy and who sees agent alerts. Members 
 risk: Medium. Learn says the Risky Agents policy is automatically present and ready to generate alerts, so agent prompts, responses and file access become alert material that Insider Risk Management role groups can review.
 cost: Low. The cost Microsoft's pages show is the Insider Risk Management subscription and analyst time; some Insider Risk Management indicators bill pay-as-you-go, and a meter or rate specific to agent monitoring is not yet published.
 impact: Low. Insider risk analysts, compliance administrators and the owners of monitored agents notice it; the sources describe no change for people who use the agents.
+-->
+
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters / role: Agent risk visibility extends beyond the Insider Risk Management role groups. | Found: Roles and role groups that can view-only in Data Security Posture Management: ... Microsoft Purview Security Reader role group ... AI Administrator role from Entra | Fix: Cite https://learn.microsoft.com/purview/data-security-posture-management-permissions for the statement that risk visibility extends beyond Insider Risk Management role groups. | Source: https://learn.microsoft.com/purview/data-security-posture-management-permissions
+- [supported, minor] controls[1].ui; Governance controls / admin-path: The cited permissions page gives Microsoft Purview portal > Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users. | Found: Select Settings ... select Roles and groups, then select Roles groups ... Select the Insider Risk Management role group, then select Edit. ... Select Choose users | Fix: Keep the cited route, but add: 'The general Purview permissions page instead gives Settings > Roles and scopes > Role groups > role group > Edit > Choose users.' Cite https://learn.microsoft.com/purview/purview-permissions alongside the existing permissions source. | Source: https://learn.microsoft.com/purview/insider-risk-management-permissions
 -->

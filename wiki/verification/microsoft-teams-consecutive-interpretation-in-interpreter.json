@@ -3,7 +3,7 @@
   "roadmapId": 557180,
   "title": "Microsoft Teams: consecutive interpretation in Interpreter, billed in Copilot Credits",
   "status": "verified",
-  "date": "2026-12-25",
+  "date": "2027-01-02",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 105,
-    "confirmed": 105,
+    "claims": 111,
+    "confirmed": 111,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing's licensing, billing prerequisites, spending controls and meeting-policy command are supported by Microsoft's documentation. It accurately reports the roadmap and tenant notice, and explicitly identifies Microsoft's differing statements about organiser eligibility, platforms and administrator permissions.",
+  "summary": "The briefing passes: Microsoft's documentation supports the spending-policy controls, Interpreter command, licensing prerequisites and credit estimates. The previously throttled sources were accessible, and the briefing correctly reports the documented disagreements about activation rights, platforms and administrator permissions.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title",
-      "type": "behaviour",
-      "claim": "Interpreter in Teams offers simultaneous and consecutive interpretation modes.",
+      "where": "title; What's changing",
+      "type": "record",
+      "claim": "Roadmap item 557180 concerns consecutive interpretation in Teams Interpreter.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Interpreter offers two modes: simultaneous interpretation and consecutive interpretation.",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams: Consecutive interpretation in Interpreter",
       "severity": null,
       "fix": null
     },
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -70,28 +70,6 @@
     },
     {
       "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; Scope",
-      "type": "record",
-      "claim": "The roadmap platforms are Android, Desktop, iOS and Mac.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap lists General Availability and Targeted Release.",
@@ -102,10 +80,32 @@
       "fix": null
     },
     {
+      "n": 6,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android, Desktop, iOS and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 8,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap associates this item with Microsoft Teams and Microsoft Copilot (Microsoft 365).",
+      "claim": "The roadmap products are Microsoft Teams and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\"]",
@@ -116,7 +116,7 @@
       "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified on 16 December 2026.",
+      "claim": "The roadmap record was modified on December 16, 2026 at 00:24:48.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-12-16T00:24:48\"",
@@ -125,174 +125,31 @@
     },
     {
       "n": 10,
-      "where": "front matter: defaultState; summary; Why it matters",
-      "type": "default",
-      "claim": "Consecutive interpretation requires administrator configuration of spending policies before use, matching admin-opt-in.",
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Consecutive interpretation waits for a speaker to finish before playing interpreted speech for everyone.",
       "status": "supported",
       "source": "Message Center post MC1239927",
-      "quote": "You will need to set up spending policies to enable consecutive interpretation for eligible meeting organizers.",
+      "quote": "this turn-by-turn experience interprets each statement after a speaker finishes and then plays the interpreted audio for all meeting participants to hear.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is mixed: a Copilot licence prerequisite together with usage-based Copilot Credits billing.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Consecutive interpretation supports interactive conversations across two languages.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "The experience is activated by a meeting organizer, who requires Microsoft Copilot (Premium) as a prerequisite, with Copilot Credits usage-based billing enabled through the applicable spending policy.",
+      "source": "roadmap record",
+      "quote": "creating a turn-based flow that supports interactive discussions across two languages.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Cost is variable because consecutive interpretation consumes Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Consecutive interpretation is a usage-based billing experience that consumes Copilot Credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "An eligible Microsoft 365 base licence is an organiser prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "The following list contains the prerequisites for meeting organizers to activate consecutive interpretation in Teams meetings: ... An eligible Microsoft 365 base license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "An eligible Teams licence is an organiser prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "An eligible Microsoft Teams license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing; Risk assessment; Scope",
-      "type": "licensing",
-      "claim": "A Microsoft Copilot licence is an organiser prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "A Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "Learn specifically names Microsoft Copilot (Premium) for the organiser.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "The experience is activated by a meeting organizer, who requires Microsoft Copilot (Premium) as a prerequisite",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "The Copilot Credits Guide instead names Microsoft Copilot USL.",
-      "status": "supported",
-      "source": "https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide",
-      "quote": "The activator in the meeting must have the below: ... Microsoft Copilot USL",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "title; summary; front matter: licensing.notes; Cost and licensing",
-      "type": "cost",
-      "claim": "Consecutive interpretation is billed in Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Consecutive interpretation is a usage-based billing experience that consumes Copilot Credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.notes; What's changing; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The eligible organiser's applicable billing policy is charged.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "The eligible meeting organizer's applicable billing policy is charged for consecutive interpretation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: licensing.notes; What's changing; Risk assessment",
-      "type": "licensing",
-      "claim": "Participants do not need a Copilot licence to receive interpreted audio after an eligible organiser activates the mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Once activated by an eligible meeting organizer, consecutive interpretation provides interpreted audio for all meeting participants regardless of whether they have a Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "summary; What's changing; Risk assessment",
-      "type": "record",
-      "claim": "Consecutive interpretation waits until a speaker finishes before interpreting their statement.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Interpretation happens after each speaker finishes talking, creating a turn-based flow that supports interactive discussions across two languages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "summary; What's changing; Why it matters; rationale: impact",
-      "type": "record",
-      "claim": "All meeting participants hear the shared AI-generated spoken interpretation across two languages.",
-      "status": "supported",
-      "source": "Message Center post MC1239927",
-      "quote": "Consecutive interpretation waits for each speaker to finish, then provides AI-generated spoken interpretation so that all participants hear the same interpreted speech.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "Microsoft's notice gives the meeting route More > Interpreter > Consecutive interpretation (uses credits).",
-      "status": "supported",
-      "source": "Message Center post MC1239927",
-      "quote": "In a meeting, an eligible organizer can select More > Interpreter > Consecutive interpretation (uses credits), then choose the two spoken languages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The organiser chooses two spoken languages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "The organizer selects two languages for the shared conversation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
       "where": "What's changing",
       "type": "record",
-      "claim": "The existing simultaneous mode is a personal listening experience.",
+      "claim": "Simultaneous interpretation is a personal listening experience.",
       "status": "supported",
       "source": "Message Center post MC1239927",
       "quote": "It's still a personal listening experience that includes 20 hours of interpreted audio per month through a Copilot license or a Teams Rooms Pro license.",
@@ -300,43 +157,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Cost and licensing",
-      "type": "cost",
-      "claim": "Consecutive interpretation is a distinct mode billed separately from simultaneous interpretation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Consecutive interpretation is a distinct mode from simultaneous interpretation and is billed separately.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Risk assessment; Governance controls",
-      "type": "applicability",
-      "claim": "An applicable spending policy is a prerequisite for consecutive interpretation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "with Copilot Credits usage-based billing enabled through the applicable spending policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
+      "n": 13,
       "where": "What's changing",
       "type": "record",
-      "claim": "Usage charges can start after an administrator configures a spending policy and an eligible organiser turns the experience on.",
-      "status": "supported",
-      "source": "Message Center post MC1239927",
-      "quote": "Usage charges can begin after an administrator configures a spending policy and an eligible meeting organizer turns on the experience for their meeting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice says simultaneous interpretation is unchanged by this release.",
+      "claim": "The existing simultaneous interpretation mode is unchanged.",
       "status": "supported",
       "source": "Message Center post MC1239927",
       "quote": "The existing simultaneous interpretation mode in Interpreter for Teams meetings and Rooms, which is generally available, hasn't changed.",
@@ -344,21 +168,32 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The supplied notice was updated in November 2026.",
+      "n": 14,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Microsoft's notice gives the in-meeting path More > Interpreter > Consecutive interpretation (uses credits).",
       "status": "supported",
       "source": "Message Center post MC1239927",
-      "quote": "Updated November 16, 2026: We have updated the timeline.",
+      "quote": "In a meeting, an eligible organizer can select More > Interpreter > Consecutive interpretation (uses credits), then choose the two spoken languages.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 15,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice gives early May 2026 as the beginning of Targeted Release rollout.",
+      "claim": "The organizer chooses the two spoken languages when activating the experience.",
+      "status": "supported",
+      "source": "Message Center post MC1239927",
+      "quote": "then choose the two spoken languages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "MC1239927 gives early May 2026 as the Targeted Release rollout start.",
       "status": "supported",
       "source": "Message Center post MC1239927",
       "quote": "Targeted Release: Rollout begins in early May 2026 (previously early April)",
@@ -366,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 17,
       "where": "What's changing",
-      "type": "record",
-      "claim": "The notice gives late May 2026 as the expected Targeted Release completion.",
+      "type": "date",
+      "claim": "MC1239927 gives late May 2026 as the expected Targeted Release completion.",
       "status": "supported",
       "source": "Message Center post MC1239927",
       "quote": "is expected to complete by late May 2026 (previously mid-April).",
@@ -377,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 18,
       "where": "What's changing",
-      "type": "record",
-      "claim": "The notice gives mid-November 2026 as the beginning of General Availability rollout in Worldwide.",
+      "type": "date",
+      "claim": "MC1239927 gives mid-November 2026 as the Worldwide General Availability rollout start.",
       "status": "supported",
       "source": "Message Center post MC1239927",
       "quote": "General Availability (Worldwide): Rollout begins in mid-November 2026",
@@ -388,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 19,
       "where": "What's changing",
-      "type": "record",
-      "claim": "The notice gives early December 2026 as expected General Availability rollout completion.",
+      "type": "date",
+      "claim": "MC1239927 gives early December 2026 as the expected Worldwide General Availability completion.",
       "status": "supported",
       "source": "Message Center post MC1239927",
       "quote": "is expected to complete by early December 2026.",
@@ -399,18 +234,18 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 20,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice describes the mode as in public preview ahead of General Availability.",
+      "claim": "The November 2026 update describes consecutive interpretation as in public preview ahead of General Availability.",
       "status": "supported",
       "source": "Message Center post MC1239927",
-      "quote": "Consecutive interpretation in Interpreter for Teams meetings, currently in public preview, is planned to begin rolling out to general availability.",
+      "quote": "Updated November 16, 2026: We have updated the timeline. Thank you for your patience. Consecutive interpretation in Interpreter for Teams meetings, currently in public preview, is planned to begin rolling out to general availability.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 21,
       "where": "What's changing",
       "type": "record",
       "claim": "The supplied notice sets no act-by date.",
@@ -421,10 +256,87 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Why it matters; Risk assessment; Governance guidance: At rollout",
+      "n": 22,
+      "where": "summary; What's changing; Risk assessment",
       "type": "record",
-      "claim": "Interpretation quality can vary with audio quality, speech patterns, network conditions and language pair.",
+      "claim": "Microsoft asks administrators to set up spending policies to enable consecutive interpretation for eligible organizers.",
+      "status": "supported",
+      "source": "Message Center post MC1239927",
+      "quote": "You will need to set up spending policies to enable consecutive interpretation for eligible meeting organizers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Usage charges can begin after an administrator configures a spending policy and an eligible organizer activates the meeting experience.",
+      "status": "supported",
+      "source": "Message Center post MC1239927",
+      "quote": "Usage charges can begin after an administrator configures a spending policy and an eligible meeting organizer turns on the experience for their meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "licensing",
+      "claim": "Microsoft's notice requires a Copilot license for the meeting organizer.",
+      "status": "supported",
+      "source": "Message Center post MC1239927",
+      "quote": "A Copilot license is also required as a pre-requisite for the organizer of the meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope: Platforms",
+      "type": "record",
+      "claim": "MC1239927 states availability in Teams meetings on Windows, Mac and web.",
+      "status": "supported",
+      "source": "Message Center post MC1239927",
+      "quote": "Available in Teams meetings on Windows, Mac and web",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Scope: Meetings",
+      "type": "record",
+      "claim": "MC1239927 says consecutive interpretation is not currently supported in Teams Events.",
+      "status": "supported",
+      "source": "Message Center post MC1239927",
+      "quote": "not currently supported in Teams Events, calls or Teams Rooms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope: Meetings",
+      "type": "availability",
+      "claim": "Consecutive interpretation is supported in Teams meetings, not calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Consecutive interpretation is supported in Teams meetings only, not calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Meetings",
+      "type": "record",
+      "claim": "MC1239927 says consecutive interpretation is not currently supported in Teams Rooms.",
+      "status": "supported",
+      "source": "Message Center post MC1239927",
+      "quote": "not currently supported in Teams Events, calls or Teams Rooms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft warns that interpretation quality can vary with audio quality, speech patterns, network conditions and language pair.",
       "status": "supported",
       "source": "Message Center post MC1239927",
       "quote": "Interpretation quality may vary depending on audio quality, participant speech patterns, network conditions, and language pair.",
@@ -432,85 +344,30 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Interpreter uses Azure Cognitive Services for speech-to-speech translation.",
+      "n": 30,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No administrator UI control for enabling or disabling Interpreter in meetings is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Interpreter performs real-time speech-to-speech (STS) translation using Azure Cognitive Services",
+      "source": null,
+      "quote": "Searched: Teams Interpreter consecutive interpretation separate meeting policy admin center AIInterpreter disable simultaneous. Read interpreter-agent-teams and matching Learn results: organization management explicitly requires PowerShell; no admin UI route was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "A bot transmits meeting audio for cloud processing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "A bot transmits meeting audio for cloud-based processing and returns translations instantly.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Learn's data, security and privacy information applies to both interpretation modes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "The following information applies to both simultaneous and consecutive interpretation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Voice simulation is available only in simultaneous mode, not consecutive mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Voice simulation is available only with simultaneous interpretation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The shared interpreted audio reaches all meeting participants, including external guests.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Once activated by an eligible meeting organizer, consecutive interpretation provides interpreted audio for all meeting participants regardless of whether they have a Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[0].api; Governance guidance: Before rollout; Governance controls table",
+      "n": 31,
+      "where": "controls[0].api; Governance guidance; Governance controls table",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Disabled turns Interpreter off in meetings.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Disabled disables Interpreter in meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "To turn off Interpreter for your entire organization, use the following script: ... Set-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Disabled",
+      "quote": "To turn off Interpreter for your entire organization, use the following script: Set-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Disabled",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[0].note; Why it matters; Governance controls; controls[6].note",
-      "type": "applicability",
-      "claim": "The meeting-policy Interpreter switch controls both simultaneous and consecutive modes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "The meeting policy setting to turn Interpreter on or off applies to both modes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[0].note; Why it matters",
+      "n": 32,
+      "where": "controls[0].note; Why it matters; Governance controls table",
       "type": "default",
       "claim": "The AIInterpreter meeting-policy parameter is enabled by default.",
       "status": "supported",
@@ -520,10 +377,21 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 33,
+      "where": "controls[0].governs; controls[6].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Interpreter meeting-policy switch governs both simultaneous and consecutive interpretation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "The meeting policy setting to turn Interpreter on or off applies to both modes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "controls[0].note; Why it matters; Governance controls",
       "type": "applicability",
-      "claim": "Enabling the meeting-policy parameter does not replace licence and spending-policy prerequisites.",
+      "claim": "Enabling Interpreter through the meeting policy does not replace consecutive interpretation's license and spending-policy prerequisites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "Turning on Interpreter through this policy doesn't replace the licensing and Copilot Credits spending policy prerequisites for consecutive interpretation.",
@@ -531,164 +399,142 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft does not document an admin UI equivalent for the Interpreter meeting-policy switch.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Interpreter consecutive interpretation separate meeting policy Teams admin center AIInterpreter manage UI. Opened learn.microsoft.com/microsoftteams/interpreter-agent-teams; it requires PowerShell. Search results gave no admin UI route for this switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
+      "n": 35,
+      "where": "controls[1].ui; Governance guidance; Governance controls table",
       "type": "admin-path",
-      "claim": "Service coverage is edited in Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Agents and services.",
+      "claim": "Policy service coverage can be edited at Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Agents and services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "In the Microsoft 365 admin center, go to Copilot > Cost Management. ... Select the Configuration tab. ... Select the spending policy you want to edit. ... Agents and services",
+      "quote": "go to Copilot > Cost Management. Select the Configuration tab. Select the spending policy you want to edit. The spending policy details fly-out opens, where you can modify its settings. This includes: Scope; Agents and services",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 36,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings adds a service setting to a spending policy.",
+      "claim": "POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings adds a service setting to an existing spending policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
-      "quote": "Create a new spendingPolicyServiceSetting object to add a service to an existing spending policy. ... POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b/serviceSettings",
+      "quote": "Create a new spendingPolicyServiceSetting object to add a service to an existing spending policy. POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b/serviceSettings",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 37,
       "where": "controls[1].note; Governance controls",
       "type": "command",
-      "claim": "The service-setting request body supplies serviceId and state.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
-      "quote": "Required properties are serviceId and state.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The service-setting resource gives cowork and workIQ as example service categories.",
+      "claim": "The service-settings request body uses serviceId to identify the governed service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
-      "quote": "The key identifying a governed service category, such as cowork or workIQ. Multiple billable services can share a category.",
+      "quote": "serviceId | String | The key identifying a governed service category, such as cowork or workIQ. Multiple billable services can share a category. This isn't a directory object identifier. Required on create.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 38,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The service-settings request body uses state to govern or exclude the service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
+      "quote": "state | serviceSettingState | Whether the service is governed (enabled) or excluded (disabled). Required on create.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "controls[1].note; Governance controls; Open questions",
       "type": "absence",
-      "claim": "The reference does not give the serviceId value for consecutive interpretation.",
+      "claim": "The cited API references do not give the serviceId for consecutive interpretation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Graph spendingPolicy auto apply new services property consecutive interpretation serviceId. Opened the spendingPolicyServiceSetting resource, its create reference and the Cost Management overview; no consecutive-interpretation serviceId is specified.",
+      "quote": "Searched: \"consecutive interpretation\" \"serviceId\"; Copilot cost management spendingPolicy Auto-apply new services API property consecutive interpretation serviceId. Read spendingPolicyServiceSetting, its Create reference and the API overview; none names this mode's serviceId.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 40,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Policy scope is edited in Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Scope.",
+      "claim": "Policy membership can be edited at Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "In the Microsoft 365 admin center, go to Copilot > Cost Management. ... Select the Configuration tab. ... Select the spending policy you want to edit. ... Scope",
+      "quote": "go to Copilot > Cost Management. Select the Configuration tab. Select the spending policy you want to edit. The spending policy details fly-out opens, where you can modify its settings. This includes: Scope",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 41,
       "where": "controls[2].api; Governance controls table",
       "type": "command",
-      "claim": "POST /beta/copilot/costManagement/spendingPolicies/{id}/microsoft.graph.selectedGroupsSpendingPolicy/assignedGroups/$ref adds a group to policy scope.",
+      "claim": "POST /beta/copilot/costManagement/spendingPolicies/{id}/microsoft.graph.selectedGroupsSpendingPolicy/assignedGroups/$ref adds a group reference to a policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
-      "quote": "Add assignedGroup | POST /copilot/costManagement/spendingPolicies/{id}/microsoft.graph.selectedGroupsSpendingPolicy/assignedGroups/$ref | Add a group reference to a policy.",
+      "quote": "APIs under the /beta version are subject to change. Add assignedGroup | POST /copilot/costManagement/spendingPolicies/{id}/microsoft.graph.selectedGroupsSpendingPolicy/assignedGroups/$ref | Add a group reference to a policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[2].note; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Specific users are added to spending-policy scope through security groups.",
+      "n": 42,
+      "where": "controls[2].note; Governance guidance; Governance controls table",
+      "type": "applicability",
+      "claim": "Specific users are included in spending policies through security groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "At this time, you can only support specific users and resource accounts through security groups.",
+      "quote": "At this time, you can only support specific users and resource accounts through security groups. To add specific users or resource accounts to a spending policy, ensure they're in a security group first",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[1].note; controls[2].note; controls[4].note; Governance controls",
-      "type": "availability",
-      "claim": "The Cost Management API operations shown are beta APIs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
-      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
+      "n": 43,
       "where": "controls[3].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Limits are edited in Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Spending limits.",
+      "claim": "Policy limits can be edited at Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Spending limits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "In the Microsoft 365 admin center, go to Copilot > Cost Management. ... Select the Configuration tab. ... Select the spending policy you want to edit. ... Spending limits",
+      "quote": "go to Copilot > Cost Management. Select the Configuration tab. Select the spending policy you want to edit. The spending policy details fly-out opens, where you can modify its settings. This includes: Scope; Agents and services; Billing method; Spending limits",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 44,
       "where": "controls[3].api; Governance controls table",
       "type": "command",
-      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates spending-policy limits.",
+      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates policy and per-user limits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "PATCH /copilot/costManagement/spendingPolicies/{id} ... The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
+      "quote": "PATCH /copilot/costManagement/spendingPolicies/{id}. The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods. APIs under the /beta version are subject to change.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[3].note",
+      "n": 45,
+      "where": "controls[3].note; Governance controls table",
       "type": "command",
-      "claim": "periodLimit is the request-body property for the policy's consumption limit.",
+      "claim": "periodLimit is the request-body property for the policy's period consumption limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicy",
-      "quote": "periodLimit ... The consumption limit for one period. A period is a UTC calendar month",
+      "quote": "periodLimit | costManagementQuantity | The consumption limit for one period. A period is a UTC calendar month: consumption is counted month-to-date and resets at 00:00 UTC on the first of each month.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[3].note",
+      "n": 46,
+      "where": "controls[3].note; Governance controls table",
       "type": "command",
-      "claim": "perUserLimit is the request-body property for the uniform per-user consumption limit.",
+      "claim": "perUserLimit is the request-body property for the policy's uniform per-user consumption limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicy",
-      "quote": "perUserLimit ... The uniform per-user consumption limit over the same period.",
+      "quote": "perUserLimit | costManagementQuantity | The uniform per-user consumption limit over the same period. Required on create. Supply an unlimitedCostManagementQuantity when no per-user cap is wanted.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[3].note; Risk assessment: Change & support; rationale: risk",
+      "n": 47,
+      "where": "controls[3].note; Risk assessment; rationale: risk",
       "type": "cost",
-      "claim": "Users who reach their policy limit lose access to agents and services for the rest of the month.",
+      "claim": "Users who hit the spending limit lose access to governed agents and services for the remainder of the month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
       "quote": "When users hit the limit, they lose access to agents and services for the rest of the month until credits reset on the first of the month.",
@@ -696,76 +542,43 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[3].note",
+      "n": 48,
+      "where": "controls[3].note; Governance controls table",
       "type": "cost",
-      "claim": "The monthly consumption allowance resets on the first of the month.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicy",
-      "quote": "consumption is counted month-to-date and resets at 00:00 UTC on the first of each month.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Cost and licensing: Limits; Governance guidance: Before rollout",
-      "type": "cost",
-      "claim": "Spending policies support a monthly policy limit and an optional monthly per-user limit.",
+      "claim": "The monthly consumption period resets on the first of the month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "Select the monthly spending limit for this policy. ... Select monthly budget limits for users (optional).",
+      "quote": "until credits reset on the first of the month.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Cost and licensing: Limits",
-      "type": "cost",
-      "claim": "The manage page asks for at least 2,000 credits per user per month.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "Monthly budget limit for users: Set at least 2,000 credits per user per month",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Cost and licensing: Limits",
-      "type": "cost",
-      "claim": "A policy uses prepaid credits first, then pay-as-you-go against its billing method.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "The policy always uses prepaid credits first, whether through capacity packs or through pre-purchase plans, before moving to pay-as-you-go.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[4].ui; Governance controls table; Governance guidance: At rollout",
+      "n": 49,
+      "where": "controls[4].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Policy alerts are edited in Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Alerts, and Email alert settings.",
+      "claim": "Policy alerts are edited at Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Alerts, and Email alert settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "In the Microsoft 365 admin center, go to Copilot > Cost Management. ... Select the Configuration tab. ... Select the spending policy you want to edit. ... Alerts, and Email alert settings",
+      "quote": "go to Copilot > Cost Management. Select the Configuration tab. Select the spending policy you want to edit. The spending policy details fly-out opens, where you can modify its settings. This includes: Alerts, and Email alert settings",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 50,
       "where": "controls[4].api; Governance controls table",
       "type": "command",
-      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id}/emailThresholdSettings configures policy alerts.",
+      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id}/emailThresholdSettings creates or updates policy alert settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementalertsetting-update",
-      "quote": "Create or update the notify-only alert configuration for a spending policy ... PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b/emailThresholdSettings",
+      "quote": "Create or update the notify-only alert configuration for a spending policy. PATCH /copilot/costManagement/spendingPolicies/{id}/emailThresholdSettings. APIs under the /beta version are subject to change.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 51,
       "where": "controls[4].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Policy alerts notify recipients but do not stop usage.",
+      "type": "applicability",
+      "claim": "Policy usage alerts notify recipients but do not stop use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementalertsetting-update",
       "quote": "Create or update the notify-only alert configuration for a spending policy",
@@ -773,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[4].note",
+      "n": 52,
+      "where": "controls[4].note; Governance controls table",
       "type": "command",
-      "claim": "The alert configuration request body can set isEnabled.",
+      "claim": "The alert-settings request body supports isEnabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementalertsetting-update",
       "quote": "\"isEnabled\": true",
@@ -784,21 +597,21 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[4].note",
+      "n": 53,
+      "where": "controls[4].note; Governance controls table",
       "type": "command",
-      "claim": "The alert configuration request body can set thresholds.",
+      "claim": "The alert-settings request body supports thresholds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementalertsetting-update",
-      "quote": "\"thresholds\": [ { \"@odata.type\": \"#microsoft.graph.percentageCostManagementAlertThreshold\", \"value\": 80 } ]",
+      "quote": "Set thresholds to an empty array ([]) to clear all thresholds without removing the configuration or its recipients.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
-      "where": "controls[4].note; Governance controls table",
+      "n": 54,
+      "where": "controls[4].note; Governance guidance; Governance controls table",
       "type": "command",
-      "claim": "Alert recipients are managed through separate Add recipient and Remove recipient reference endpoints, not inline alert updates.",
+      "claim": "Alert recipients are managed through separate Add recipient and Remove recipient reference endpoints.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementalertsetting-update",
       "quote": "Recipients can't be sent inline. Manage them through the recipient $ref endpoints (Add recipient and Remove recipient).",
@@ -806,21 +619,32 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 55,
       "where": "controls[5].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Auto-apply new services is reached through Microsoft 365 admin center > Copilot > Cost Management > Configuration > + Add spending policy > Define the policy scope > Identity > Select agents and services > Auto-apply new services.",
+      "claim": "The Auto-apply new services wizard path is Copilot > Cost Management > Configuration > + Add spending policy > Define the policy scope > Identity > Select agents and services > Auto-apply new services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "Copilot > Cost Management ... Configuration ... + Add spending policy ... Define the policy scope ... choose Identity as the scope ... Select agents and services ... By default, the Auto-apply new services toggle is selected for spending policies.",
+      "quote": "go to Copilot > Cost Management. Select the Configuration tab and then select + Add spending policy. Define the policy scope. choose Identity as the scope. Select agents and services. By default, the Auto-apply new services toggle is selected for spending policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
-      "where": "controls[5].note; Governance controls table",
+      "n": 56,
+      "where": "controls[5].api; Governance controls table; Governance controls",
+      "type": "absence",
+      "claim": "An API setting for Auto-apply new services is not documented, and the spendingPolicy resource lists no such property.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"spendingPolicy\" \"autoApply\" \"services\"; Copilot cost management spendingPolicy Auto-apply new services API property consecutive interpretation serviceId. Read spendingPolicy properties, its Update reference, the API overview and Learn results; no such API setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[5].note; Why it matters; Governance controls table",
       "type": "default",
-      "claim": "Auto-apply new services is on by default for spending policies.",
+      "claim": "Auto-apply new services is enabled by default for spending policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
       "quote": "By default, the Auto-apply new services toggle is selected for spending policies.",
@@ -828,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Why it matters; controls[5].governs; Governance guidance: Before rollout; Open questions",
+      "n": 58,
+      "where": "Why it matters; controls[5].governs; Open questions",
       "type": "behaviour",
-      "claim": "When Auto-apply new services is on, newly supported services and agents are added to that policy automatically.",
+      "claim": "A policy with Auto-apply new services enabled automatically includes newly supported services and agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
       "quote": "When a spending policy has Auto-apply new services turned on, newly supported Microsoft Copilot services and agents are automatically added to the policy as they become available.",
@@ -839,62 +663,139 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "Why it matters; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "Teams: Consecutive interpretation is listed among services managed by usage-based billing.",
+      "n": 59,
+      "where": "controls[6].ui; controls[6].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate meeting-policy setting is documented to disable consecutive interpretation while retaining simultaneous interpretation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
-      "quote": "Services managed by usage-based billing in the Microsoft admin center now include: ... Teams: Consecutive interpretation",
+      "source": null,
+      "quote": "Searched: Teams Interpreter consecutive interpretation separate meeting policy admin center AIInterpreter disable simultaneous. Read interpreter-agent-teams, Set-CsTeamsMeetingPolicy parameter reference and Learn results; documented AIInterpreter governs both modes, with no separate switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Why it matters",
+      "n": 60,
+      "where": "front matter: defaultState; summary",
       "type": "default",
-      "claim": "The default spending-policy setup targets the whole organisation and all users.",
+      "claim": "The feature is admin-opt-in because an administrator must configure spending-policy access before it can be used.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
-      "quote": "The default setup targets your entire organization and all users. Optionally, you can customize the default spending policy to specific groups or change the services it governs",
+      "source": "Message Center post MC1239927",
+      "quote": "You will need to set up spending policies to enable consecutive interpretation for eligible meeting organizers.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
-      "where": "controls[5].api; Governance controls",
-      "type": "absence",
-      "claim": "No API property for Auto-apply new services is documented in the spendingPolicy reference.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Graph spendingPolicy auto apply new services property consecutive interpretation serviceId. Read the spendingPolicy properties and JSON representation, update reference and API overview; none documents an Auto-apply new services property or operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "controls[6]; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "A separate meeting-policy switch that disables consecutive mode while preserving simultaneous mode is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Interpreter consecutive interpretation separate meeting policy Teams admin center AIInterpreter manage UI. Read Manage Interpreter agent, including meeting-policy parameters; it documents AIInterpreter for both modes and no separate consecutive-mode switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "Cost and licensing: Licence",
+      "n": 61,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The 20 interpretation hours per user per month included with a Copilot licence apply to simultaneous interpretation.",
+      "claim": "The mixed licensing model combines an organizer Copilot license with Copilot Credits consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Simultaneous interpretation ... 20 hours of interpretation is included per user per month with a Microsoft Copilot license. Access beyond the hours included is subject to available capacity.",
+      "quote": "The experience is activated by a meeting organizer, who requires Microsoft Copilot (Premium) as a prerequisite, with Copilot Credits usage-based billing enabled through the applicable spending policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
+      "n": 62,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "An organizer activating consecutive interpretation needs an eligible Microsoft 365 base license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "The following list contains the prerequisites for meeting organizers to activate consecutive interpretation in Teams meetings: An eligible Microsoft 365 base license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "An organizer activating consecutive interpretation needs an eligible Teams license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "An eligible Microsoft Teams license. Teams licenses might be included in your Microsoft 365 subscription, or you might need to purchase a separate Teams license if you have Microsoft 365 (no Teams) licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope",
+      "type": "licensing",
+      "claim": "Learn explicitly describes the organizer prerequisite as Microsoft Copilot (Premium).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "The experience is activated by a meeting organizer, who requires Microsoft Copilot (Premium) as a prerequisite",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope",
+      "type": "licensing",
+      "claim": "The Copilot Credits Guide names Microsoft Copilot USL as the activator's prerequisite.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide",
+      "quote": "The activator in the meeting must have the below: Microsoft Teams; Microsoft Copilot USL; Copilot Credits Usage-Based Billing enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "front matter: licensing.notes; What's changing; Why it matters; Risk assessment",
+      "type": "licensing",
+      "claim": "All meeting participants, including external and unlicensed participants, can hear consecutive interpretation without a Copilot license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Once activated by an eligible meeting organizer, consecutive interpretation provides interpreted audio for all meeting participants regardless of whether they have a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "What's changing; Cost and licensing: Licence",
+      "type": "cost",
+      "claim": "Consecutive interpretation is a distinct mode billed separately from simultaneous interpretation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Consecutive interpretation is a distinct mode from simultaneous interpretation and is billed separately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Consecutive interpretation charges the eligible organizer's applicable billing policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "The eligible meeting organizer's applicable billing policy is charged for consecutive interpretation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "title; summary; Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Consecutive interpretation is metered in Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Consecutive interpretation is a usage-based billing experience that consumes Copilot Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Attendees are not billed for consecutive interpretation.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide",
+      "quote": "Credits are billed through the organizer's applicable billing policy; attendees are not billed for use of the feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
       "where": "Cost and licensing: Meter",
       "type": "cost",
       "claim": "Credits are consumed while consecutive interpretation is active.",
@@ -905,10 +806,10 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 72,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "Credit consumption is primarily based on the duration of the interpreted meeting.",
+      "claim": "Consumption is primarily based on interpreted meeting duration.",
       "status": "supported",
       "source": "https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide",
       "quote": "primarily based on the duration of the interpreted meeting. Consumption can vary with the length and flow of the conversation, including pauses and speaker turns.",
@@ -916,54 +817,43 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Attendees are not billed for use of consecutive interpretation.",
-      "status": "supported",
-      "source": "https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide",
-      "quote": "Credits are billed through the organizer's applicable billing policy; attendees are not billed for use of the feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
+      "n": 73,
       "where": "Cost and licensing: Meter; rationale: cost",
       "type": "cost",
       "claim": "The guide estimates 160 to 260 Copilot Credits for a 30-minute interpreted meeting.",
       "status": "supported",
       "source": "https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide",
-      "quote": "Standard Meeting 30 min ... Est Credits 160 - 260 Copilot Credits",
+      "quote": "Standard Meeting 30 min | Est Credits 160 - 260 Copilot Credits",
       "severity": null,
       "fix": null
     },
     {
-      "n": 84,
+      "n": 74,
       "where": "Cost and licensing: Meter",
       "type": "cost",
       "claim": "The guide estimates 190 to 320 Copilot Credits for a 45-minute interpreted meeting.",
       "status": "supported",
       "source": "https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide",
-      "quote": "Longer Conversations 45 min ... Est Credits 190 - 320 Copilot Credits",
+      "quote": "Longer Conversations 45 min | Est Credits 190 - 320 Copilot Credits",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
-      "where": "Cost and licensing: Meter; Cost and licensing: Limits",
+      "n": 75,
+      "where": "Cost and licensing: Meter; Limits worked example",
       "type": "cost",
       "claim": "The guide estimates 300 to 400 Copilot Credits for a 60-minute interpreted meeting.",
       "status": "supported",
       "source": "https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide",
-      "quote": "Extended Discussion 60 min ... Est Credits 300 - 400 Copilot Credits",
+      "quote": "Extended Discussion 60 min | Est Credits 300 - 400 Copilot Credits",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
+      "n": 76,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "The guide describes these figures as rough planning estimates rather than guaranteed consumption.",
+      "claim": "The guide identifies these meeting-credit figures as rough planning estimates rather than fixed charges.",
       "status": "supported",
       "source": "https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide",
       "quote": "These figures are rough planning estimates. Actual Credits may vary with meeting duration and conversation flow.",
@@ -971,10 +861,98 @@
       "fix": null
     },
     {
-      "n": 87,
-      "where": "Scope: Who can activate it; Risk assessment: Change & support; Open questions",
-      "type": "role",
-      "claim": "Learn says only the meeting organiser can activate consecutive interpretation, using Teams desktop.",
+      "n": 77,
+      "where": "Cost and licensing: Limits",
+      "type": "cost",
+      "claim": "The manage page asks for at least 2,000 credits per user per month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "Monthly budget limit for users: Set at least 2,000 credits per user per month",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[3].governs; Cost and licensing: Limits; Governance guidance",
+      "type": "cost",
+      "claim": "Spending policies can set a policy-wide monthly spending limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "Select the monthly spending limit for this policy. Limited monthly budget: When you select a limited monthly budget, you limit the number of credits that this policy can spend each month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[3].governs; Cost and licensing: Limits; Governance guidance",
+      "type": "cost",
+      "claim": "Spending policies can also set an optional monthly limit per user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "Select monthly budget limits for users (optional). Use the toggle to select this option and to set a monthly limit for users to prevent a single person from spending all available credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Cost and licensing: Limits",
+      "type": "cost",
+      "claim": "Policies use prepaid credits first and then pay-as-you-go through their billing method.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "The policy always uses prepaid credits first, whether through capacity packs or through pre-purchase plans, before moving to pay-as-you-go.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Interpreter uses Azure Cognitive Services for speech-to-speech translation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Interpreter performs real-time speech-to-speech (STS) translation using Azure Cognitive Services, supporting multi-speaker, mixed-language conversations in Teams meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "A bot transmits meeting audio for cloud-based processing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "A bot transmits meeting audio for cloud-based processing and returns translations instantly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Learn's data, security and privacy information applies to both interpretation modes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "The following information applies to both simultaneous and consecutive interpretation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Voice simulation is available only with simultaneous interpretation, not consecutive mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Voice simulation is available only with simultaneous interpretation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Scope: Who can activate it; Open questions",
+      "type": "availability",
+      "claim": "Learn says only the meeting organizer can activate consecutive interpretation using Teams desktop.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "Only the meeting organizer can turn on consecutive interpretation, using Teams desktop.",
@@ -982,43 +960,32 @@
       "fix": null
     },
     {
-      "n": 88,
-      "where": "Scope: Who can activate it; Risk assessment: Change & support; Open questions",
-      "type": "role",
-      "claim": "The Copilot Credits Guide instead says the organiser or co-organisers can activate consecutive interpretation.",
-      "status": "supported",
-      "source": "https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide",
-      "quote": "Only the organizer or co-organizers of a meeting are able to activate Consecutive Interpretation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "Scope: Meetings",
+      "n": 86,
+      "where": "Scope: Platforms",
       "type": "availability",
-      "claim": "Consecutive interpretation supports Teams meetings, not calls.",
+      "claim": "Learn says participants can listen on Teams desktop or mobile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Consecutive interpretation is supported in Teams meetings only, not calls.",
+      "quote": "Participants can listen on Teams desktop or mobile.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 90,
-      "where": "Scope: Meetings",
-      "type": "record",
-      "claim": "MC1239927 says the mode is not currently supported in Teams Events, calls or Teams Rooms.",
+      "n": 87,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "Learn says mobile participants cannot activate consecutive interpretation.",
       "status": "supported",
-      "source": "Message Center post MC1239927",
-      "quote": "not currently supported in Teams Events, calls or Teams Rooms.",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Mobile participants can't turn it on.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 91,
+      "n": 88,
       "where": "Scope: Meetings; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Learn gives a maximum of 50 meeting participants for consecutive interpretation.",
+      "type": "availability",
+      "claim": "Consecutive interpretation is designed for small-group discussions with a maximum of 50 meeting participants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "Consecutive interpretation is designed for small-group discussions with a maximum of 50 meeting participants",
@@ -1026,10 +993,10 @@
       "fix": null
     },
     {
-      "n": 92,
+      "n": 89,
       "where": "Scope: Meetings",
-      "type": "behaviour",
-      "claim": "Learn describes 10 to 15 participants as ideal.",
+      "type": "availability",
+      "claim": "Learn gives 10 to 15 participants as the ideal group size.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "ideally with 10–15 participants.",
@@ -1037,29 +1004,7 @@
       "fix": null
     },
     {
-      "n": 93,
-      "where": "Scope: Platforms; Risk assessment: Change & support",
-      "type": "record",
-      "claim": "The notice lists Windows, Mac and web clients.",
-      "status": "supported",
-      "source": "Message Center post MC1239927",
-      "quote": "Available in Teams meetings on Windows, Mac and web",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 94,
-      "where": "Scope: Platforms",
-      "type": "availability",
-      "claim": "Learn says participants can listen on desktop or mobile, but mobile participants cannot activate the mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-      "quote": "Participants can listen on Teams desktop or mobile. Mobile participants can't turn it on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 95,
+      "n": 90,
       "where": "Scope: Languages",
       "type": "availability",
       "claim": "Learn lists nine Interpreter languages, including Chinese (Mandarin).",
@@ -1070,10 +1015,10 @@
       "fix": null
     },
     {
-      "n": 96,
+      "n": 91,
       "where": "Scope: Languages",
       "type": "availability",
-      "claim": "The Copilot Credits Guide lists ten languages for consecutive interpretation, including Simplified Chinese and Traditional Chinese.",
+      "claim": "The Copilot Credits Guide lists ten consecutive-interpretation languages, including Simplified and Traditional Chinese.",
       "status": "supported",
       "source": "https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide",
       "quote": "This experience supports bilingual conversations across 10 languages: English, French, German, Italian, Japanese, Korean, Portuguese, Spanish, Simplified Chinese, and Traditional Chinese.",
@@ -1081,10 +1026,10 @@
       "fix": null
     },
     {
-      "n": 97,
+      "n": 92,
       "where": "Scope: Admin roles",
       "type": "role",
-      "claim": "Initial activation of usage-based billing requires Global administrator or Billing administrator.",
+      "claim": "Global administrator is an authorized role for activating usage-based billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
       "quote": "Sign in to the Microsoft 365 admin center with one of the following administrator roles: Global administrator; Billing administrator",
@@ -1092,65 +1037,87 @@
       "fix": null
     },
     {
-      "n": 98,
-      "where": "Governance controls; Scope: Admin roles",
+      "n": 93,
+      "where": "Scope: Admin roles",
       "type": "role",
-      "claim": "Creating a spending policy requires Global administrator or Billing administrator for delegated administration.",
+      "claim": "Billing administrator is an authorized role for activating usage-based billing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
-      "quote": "With delegated access, only Billing Administrators and Global Administrators can create spending policies.",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
+      "quote": "Sign in to the Microsoft 365 admin center with one of the following administrator roles: Global administrator; Billing administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Scope: Admin roles; Governance controls",
+      "type": "role",
+      "claim": "The setup page says AI administrators can edit spending policies and manage limits and alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
+      "quote": "AI administrator and License administrator roles can edit spending policies, manage limits and alerts, and billing methods.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "Scope: Admin roles; Governance controls",
+      "type": "role",
+      "claim": "The setup page says AI administrators cannot create spending policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
+      "quote": "AI administrator and License administrator roles can edit spending policies, manage limits and alerts, and billing methods. However, they can't create spending policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "Scope: Admin roles; Governance controls",
+      "type": "role",
+      "claim": "The setup page says License administrators can edit spending policies and manage limits and alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
+      "quote": "AI administrator and License administrator roles can edit spending policies, manage limits and alerts, and billing methods.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 97,
+      "where": "Scope: Admin roles; Governance controls",
+      "type": "role",
+      "claim": "The setup page says License administrators cannot create spending policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
+      "quote": "AI administrator and License administrator roles can edit spending policies, manage limits and alerts, and billing methods. However, they can't create spending policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "Scope: Admin roles; Governance controls",
+      "type": "role",
+      "claim": "The same setup page also lists License Administrator among read-only roles unable to change spending policies, limits or alerts, a conflict the briefing discloses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
+      "quote": "AI Reader, Global Reader, License Administrator, and other supported reader-based roles can view consumption dashboards and reports. These roles provide read-only access to consumption information and don't allow administrators to create or change spending policies, limits, alerts",
       "severity": null,
       "fix": null
     },
     {
       "n": 99,
-      "where": "Scope: Admin roles; Governance controls",
-      "type": "role",
-      "claim": "AI administrators can edit existing spending policies, limits and alerts but cannot create policies.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "When multiple policies cover the same service for a user, policy selection starts with the highest per-user limit.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
-      "quote": "AI administrator and License administrator roles can edit spending policies, manage limits and alerts, and billing methods. However, they can't create spending policies.",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "If a user is in more than one policy for the same service, the system assigns the user a policy based on the following order: Highest per-user limit; If tied, the largest overall policy limit; If still tied, the most recently created policy",
       "severity": null,
       "fix": null
     },
     {
       "n": 100,
-      "where": "Scope: Admin roles; Governance controls",
-      "type": "role",
-      "claim": "One passage in the setup page says License administrators can edit policies, limits and alerts but cannot create policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
-      "quote": "AI administrator and License administrator roles can edit spending policies, manage limits and alerts, and billing methods. However, they can't create spending policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 101,
-      "where": "Scope: Admin roles; Governance controls",
-      "type": "role",
-      "claim": "The same setup page also lists License Administrator among read-only roles unable to change policies, limits or alerts, a discrepancy the briefing explicitly reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
-      "quote": "AI Reader, Global Reader, License Administrator, and other supported reader-based roles ... provide read-only access ... and don't allow administrators to create or change spending policies, limits, alerts, request policies, or billing methods.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 102,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "For a user covered by multiple policies for the same service, assignment prioritises the highest per-user limit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "If a user is in more than one policy for the same service, the system assigns the user a policy based on the following order: 1. Highest per-user limit",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 103,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The selected spending policy applies in full rather than combining settings from overlapping policies.",
+      "claim": "The selected spending policy applies in full rather than combining settings from other policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
       "quote": "The chosen policy applies in full and settings from other policies aren't combined.",
@@ -1158,10 +1125,10 @@
       "fix": null
     },
     {
-      "n": 104,
-      "where": "Risk assessment: Change & support",
+      "n": 101,
+      "where": "Risk assessment: Change & support; Governance controls",
       "type": "cost",
-      "claim": "Moving an organiser between groups or spending policies does not reset their consumption.",
+      "claim": "Moving a user between groups or spending policies does not reset that user's consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
       "quote": "Moving a user between groups or spending policies doesn't reset the user's consumption.",
@@ -1169,26 +1136,125 @@
       "fix": null
     },
     {
+      "n": 102,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "The default spending-policy setup targets the entire organization and all users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
+      "quote": "The default setup targets your entire organization and all users. Optionally, you can customize the default spending policy to specific groups or change the services it governs",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 103,
+      "where": "controls[1–4].note; Governance controls",
+      "type": "availability",
+      "claim": "The Cost Management API operations shown are beta APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 104,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Creating a spending policy requires Global administrator or Billing administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
+      "quote": "This section covers the initial setup steps to guide administrators through enabling usage-based billing and creating the first spending policy. Sign in to the Microsoft 365 admin center with one of the following administrator roles: Global administrator; Billing administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 105,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Learn says administrators must use PowerShell to manage Interpreter for their organisation.",
+      "type": "applicability",
+      "claim": "Learn requires PowerShell to manage Interpreter for the organization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "You must use PowerShell to manage Interpreter for your entire organization.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 106,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The service-setting resource gives cowork and workIQ as example serviceId categories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
+      "quote": "The key identifying a governed service category, such as cowork or workIQ.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 107,
+      "where": "Scope: Who can activate it; Open questions",
+      "type": "availability",
+      "claim": "The Copilot Credits Guide says the organizer or co-organizers can activate consecutive interpretation, unlike Learn's organizer-only statement.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide",
+      "quote": "Only the organizer or co-organizers of a meeting are able to activate Consecutive Interpretation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 108,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The 20 hours of interpretation included per month with a Copilot license belong to simultaneous interpretation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Simultaneous interpretation: 20 hours of interpretation is included per user per month with a Microsoft Copilot license. Consecutive interpretation is a distinct mode from simultaneous interpretation and is billed separately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 109,
+      "where": "front matter: cost; rationale: cost; Why it matters",
+      "type": "cost",
+      "claim": "The variable cost rating reflects a new Copilot Credits consumption meter for consecutive interpretation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Consecutive interpretation is a usage-based billing experience that consumes Copilot Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 110,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Teams: Consecutive interpretation is listed among services governed through usage-based billing in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
+      "quote": "Services managed by usage-based billing in the Microsoft admin center now include: Teams: Consecutive interpretation | Manage Interpreter agent for your organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 111,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "The shared consecutive interpretation speech is AI-generated.",
+      "status": "supported",
+      "source": "Message Center post MC1239927",
+      "quote": "Consecutive interpretation waits for each speaker to finish, then provides AI-generated spoken interpretation so that all participants hear the same interpreted speech.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T06:44:49.640Z",
+    "at": "2027-01-02T02:51:19.106Z",
     "summary": {
       "links": 13,
-      "unreachable": 0,
+      "unreachable": 10,
       "uiPaths": 5,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 5,
       "apiCalls": 5,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 5,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1204,23 +1270,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://www.microsoft.com/licensing/guidance/CopilotCreditsGuide",
@@ -1229,33 +1295,33 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementalertsetting-update",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1264,16 +1330,16 @@
         "side": "api",
         "governs": "Whether users can use Interpreter, in both simultaneous and consecutive modes, in meetings",
         "docs": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether a spending policy covers Teams: Consecutive interpretation",
         "docs": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Cost Management",
@@ -1281,23 +1347,29 @@
           "spending policy",
           "Agents and services"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Cost Management",
+          "Configuration",
+          "spending policy",
+          "Agents and services"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether a spending policy covers Teams: Consecutive interpretation",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/copilot/costManagement",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which users and groups a spending policy applies to",
         "docs": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Cost Management",
@@ -1305,14 +1377,20 @@
           "spending policy",
           "Scope"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Cost Management",
+          "Configuration",
+          "spending policy",
+          "Scope"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which users and groups a spending policy applies to",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/copilot/costManagement",
         "found": false
       },
@@ -1321,7 +1399,7 @@
         "side": "ui",
         "governs": "Monthly credit limit for the policy and for each user",
         "docs": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Cost Management",
@@ -1329,23 +1407,29 @@
           "spending policy",
           "Spending limits"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Cost Management",
+          "Configuration",
+          "spending policy",
+          "Spending limits"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Monthly credit limit for the policy and for each user",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/copilot/costManagement",
-        "found": true
+        "found": false
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Policy usage alerts",
         "docs": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Cost Management",
@@ -1353,23 +1437,29 @@
           "spending policy",
           "Alerts, and Email alert settings"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Cost Management",
+          "Configuration",
+          "spending policy",
+          "Alerts, and Email alert settings"
+        ]
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Policy usage alerts",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementalertsetting-update",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/copilot/costManagement",
-        "found": true
+        "found": false
       },
       {
         "index": 5,
         "side": "ui",
         "governs": "Whether a spending policy picks up newly supported services automatically",
         "docs": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Cost Management",
@@ -1380,7 +1470,16 @@
           "Select agents and services",
           "Auto-apply new services"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Cost Management",
+          "Configuration",
+          "+ Add spending policy",
+          "Define the policy scope",
+          "Identity",
+          "Select agents and services",
+          "Auto-apply new services"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -1424,6 +1523,12 @@
     },
     {
       "date": "2026-12-16",
+      "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified",
       "version": 4,
       "model": "gpt-6.1-sol"

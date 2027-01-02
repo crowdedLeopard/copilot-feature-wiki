@@ -3,7 +3,7 @@
   "roadmapId": 554932,
   "title": "Microsoft Teams: backup RTMP stream with automatic failover for town halls",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2027-01-02",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 57,
-    "confirmed": 57,
+    "claims": 66,
+    "confirmed": 66,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The rollout facts, licensing requirements and meeting-policy controls are supported. Add Microsoft's qualification that automatic failover requires the primary stream to drop completely; streaming-quality problems alone do not trigger it.",
+  "summary": "The roadmap facts, meeting-policy controls and licensing statements are supported. Add Microsoft Support's qualification that automatic failover requires the primary source to drop completely; streaming quality problems alone do not trigger it.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
+      "where": "title; summary; What's changing; Scope: Where",
       "type": "record",
-      "claim": "Teams town halls gain support for a backup RTMP stream.",
+      "claim": "The roadmap describes backup RTMP support for Teams town halls.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Teams town halls will soon provide support for a backup RTMP stream to keep a live broadcast running in the event of an interruption with the main stream.",
@@ -37,20 +37,20 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Teams automatically fails over to the backup stream if the primary stream fails, without manual intervention.",
+      "claim": "RTMP stands for Real-Time Messaging Protocol.",
       "status": "supported",
       "source": "Message Center post MC1261595",
-      "quote": "If the primary RTMP stream fails, Teams will automatically fail over to the backup stream with no manual intervention.",
-      "severity": "minor",
-      "fix": "After the failover description in What's changing, add: 'Microsoft Support specifies that failover occurs only when the primary RTMP-In source completely drops from the meeting or event, not when it has streaming quality issues.' Cite and add to sources https://support.microsoft.com/office/use-rtmp-in-in-microsoft-teams-789d6090-8511-4e2e-add6-52a9f551be7f. That page states: 'An additional RTMP-In source will only failover when the primary RTMP-In source completely drops from the meeting or event. It will not failover in the event of streaming quality issues.'"
+      "quote": "Microsoft Teams town halls will soon support a backup Real-Time Messaging Protocol (RTMP) stream.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "where": "summary; What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "Organisers configure the backup stream during event setup in Teams Meeting options under Production tools.",
+      "claim": "Organisers can configure a second RTMP stream as a backup.",
       "status": "supported",
       "source": "Message Center post MC1261595",
       "quote": "Organizers can configure a backup RTMP stream during event setup using Teams Meeting options in Production tools.",
@@ -59,9 +59,42 @@
     },
     {
       "n": 4,
-      "where": "What's changing; Why it matters; rationales: risk and impact",
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "Microsoft says there is no change to the attendee experience.",
+      "claim": "Teams automatically fails over to the backup stream if the primary stream fails.",
+      "status": "supported",
+      "source": "Message Center post MC1261595",
+      "quote": "If the primary RTMP stream fails, Teams will automatically fail over to the backup stream with no manual intervention.",
+      "severity": "minor",
+      "fix": "After the failover description in What's changing, add: 'Microsoft Support specifies that failover occurs only when the primary RTMP-In source completely drops from the meeting or event, not when it has streaming quality issues.' Cite and add to sources https://support.microsoft.com/office/use-rtmp-in-in-microsoft-teams-789d6090-8511-4e2e-add6-52a9f551be7f. Its note states: 'An additional RTMP-In source will only failover when the primary RTMP-In source completely drops from the meeting or event. It will not failover in the event of streaming quality issues.'"
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "MC1261595 places backup-stream configuration in Meeting options under Production tools during event setup.",
+      "status": "supported",
+      "source": "Message Center post MC1261595",
+      "quote": "Organizers can configure a backup RTMP stream during event setup using Teams Meeting options in Production tools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "MC1261595 says failover requires no manual intervention.",
+      "status": "supported",
+      "source": "Message Center post MC1261595",
+      "quote": "If the primary RTMP stream fails, Teams will automatically fail over to the backup stream with no manual intervention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Why it matters; rationale: risk; rationale: impact",
+      "type": "record",
+      "claim": "MC1261595 says there is no change to the attendee experience.",
       "status": "supported",
       "source": "Message Center post MC1261595",
       "quote": "There's no change to the attendee experience.",
@@ -69,32 +102,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "What's changing; Why it matters; controls[1].note",
-      "type": "record",
-      "claim": "Microsoft says the backup capability is available by default.",
-      "status": "supported",
-      "source": "Message Center post MC1261595",
-      "quote": "The feature is available by default; no admin configuration is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "summary; What's changing; controls[1].note; Governance controls",
-      "type": "record",
-      "claim": "Microsoft says the backup capability requires no admin configuration.",
-      "status": "supported",
-      "source": "Message Center post MC1261595",
-      "quote": "The feature is available by default; no admin configuration is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing",
+      "n": 8,
+      "where": "What's changing; controls[0].governs; Governance controls",
       "type": "behaviour",
-      "claim": "RTMP-In is an existing way to produce Teams meetings and events from external hardware or software encoders.",
+      "claim": "RTMP-In lets organisers produce meetings and events from external hardware or software encoders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
       "quote": "RTMP-In enables meeting and event organizers to produce their meetings and events directly from an external hardware or software-based encoder using Real-Time Messaging Protocol (RTMP).",
@@ -102,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "n": 9,
+      "where": "summary; What's changing; Why it matters; Scope: Prerequisites; rationale: risk",
       "type": "applicability",
-      "claim": "Administrators control organisers' RTMP-In access through meeting policies.",
+      "claim": "Admins enable organisers' access to RTMP-In through meeting policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
       "quote": "As an admin, you can use meeting policies to turn on RTMP-In for meeting and event organizers.",
@@ -113,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Organisers allowed RTMP-In can obtain its RTMP link and key through Meeting options.",
+      "claim": "Organisers with the enabled policy get the RTMP link and key through Meeting options.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
       "quote": "Organizers with this policy can access the RTMP link and key needed to start streaming from the encoder through their Meeting options.",
@@ -124,18 +135,40 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the backup stream's behaviour itself.",
+      "claim": "The Learn documentation does not yet describe the backup stream's failover behaviour itself.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams backup RTMP stream admin policy PowerShell AllowedStreamingMediaInput pricing license meter. Opened meetings-rtmp-in, teams-encoder-setup and meetings-events-srt-in; Learn describes additional endpoints, while Microsoft Support describes failover.",
+      "quote": "Searched: Teams town hall backup RTMP stream admin switch PowerShell Set-CsTeamsMeetingPolicy backup; read Manage RTMP-In, Use an encoder, settings/policies and the cmdlet reference. Learn lists additional-stream endpoints; the behavioural description is on Microsoft Support.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "MC1261595 says the backup feature is available by default.",
+      "status": "supported",
+      "source": "Message Center post MC1261595",
+      "quote": "The feature is available by default; no admin configuration is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Why it matters; controls[1].note; Governance controls",
+      "type": "record",
+      "claim": "MC1261595 says no admin configuration is required for the backup feature.",
+      "status": "supported",
+      "source": "Message Center post MC1261595",
+      "quote": "The feature is available by default; no admin configuration is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -146,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 15,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is April CY2026.",
@@ -157,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 16,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -168,21 +201,21 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: releasePhase; What's changing",
+      "n": 17,
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "claim": "The roadmap product is Microsoft Teams.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: clouds; What's changing; Scope",
+      "n": 18,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
@@ -190,10 +223,21 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: platforms; What's changing; Scope",
+      "n": 19,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
-      "claim": "The roadmap platforms are Desktop and Mac.",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap lists Desktop.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
@@ -201,54 +245,43 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: roadmapModified",
+      "n": 21,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-04-22T23:30:25.",
+      "claim": "The roadmap lists Mac.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-04-22T23:30:25\"",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing",
+      "n": 22,
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The supplied Message Center notice was updated on 22 September 2026.",
+      "claim": "The roadmap lists General Availability.",
       "status": "supported",
-      "source": "Message Center post MC1261595",
-      "quote": "Updated September 22, 2026: We have updated the timeline.",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Scope: Rollout",
+      "n": 23,
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The notice gives General Availability in Worldwide and GCC as beginning late April 2026.",
+      "claim": "The roadmap lists Targeted Release.",
       "status": "supported",
-      "source": "Message Center post MC1261595",
-      "quote": "General Availability (Worldwide, GCC): Rollout begins late April 2026 and completes by end of October 2026 (previously mid-September)",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "The notice gives rollout completion as end of October 2026, previously mid-September.",
-      "status": "supported",
-      "source": "Message Center post MC1261595",
-      "quote": "Rollout begins late April 2026 and completes by end of October 2026 (previously mid-September)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
+      "n": 24,
       "where": "What's changing; Scope: Platforms",
       "type": "record",
-      "claim": "The notice applies to Windows desktop, Mac desktop and Teams for the web.",
+      "claim": "MC1261595 identifies the Windows and Mac desktop apps.",
       "status": "supported",
       "source": "Message Center post MC1261595",
       "quote": "This message applies to Teams for Windows desktop, Teams for Mac desktop, and Teams for the web.",
@@ -256,10 +289,65 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 25,
+      "where": "What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "MC1261595 also names Teams for the web.",
+      "status": "supported",
+      "source": "Message Center post MC1261595",
+      "quote": "This message applies to Teams for Windows desktop, Teams for Mac desktop, and Teams for the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "What's changing",
       "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
+      "claim": "The supplied Message Center notice was updated on 22 September 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1261595",
+      "quote": "Updated September 22, 2026: We have updated the timeline. Thank you for your patience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "MC1261595 gives General Availability rollout for Worldwide and GCC as beginning late April 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1261595",
+      "quote": "General Availability (Worldwide, GCC): Rollout begins late April 2026 and completes by end of October 2026 (previously mid-September)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "MC1261595 gives completion by the end of October 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1261595",
+      "quote": "General Availability (Worldwide, GCC): Rollout begins late April 2026 and completes by end of October 2026 (previously mid-September)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1261595 says the previous completion window was mid-September.",
+      "status": "supported",
+      "source": "Message Center post MC1261595",
+      "quote": "completes by end of October 2026 (previously mid-September)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied post sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1261595",
       "quote": "Act by: none",
@@ -267,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 31,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice says no action is required.",
+      "claim": "MC1261595 says no action is required.",
       "status": "supported",
       "source": "Message Center post MC1261595",
       "quote": "No action is required.",
@@ -278,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Scope: Who; rationale: impact",
+      "n": 32,
+      "where": "Why it matters; Scope: Who; rationale: impact",
       "type": "record",
-      "claim": "The notice identifies organisers and producers hosting Teams town halls with RTMP-based production workflows as affected.",
+      "claim": "MC1261595 identifies organisers and producers hosting town halls with RTMP-based production workflows as affected.",
       "status": "supported",
       "source": "Message Center post MC1261595",
       "quote": "Organizers and producers hosting Microsoft Teams town halls using RTMP-based production workflows",
@@ -289,63 +377,41 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Why it matters; Scope: Who and Prerequisites",
-      "type": "applicability",
-      "claim": "Streaming from an encoder requires a Teams meeting policy with RTMP-In or SRT-In enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
-      "quote": "Users must have a Teams meeting policy that has RTMP-In or SRT-In enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Why it matters; controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "An empty AllowedStreamingMediaInput value prevents the user accessing any streaming encoders.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "\"\" - this setting will not allow the user access to any streaming encoders.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The encoder sends the event's audio and video into Teams.",
+      "claim": "An encoder sends the event's audio and video into Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
-      "quote": "The encoder compresses and converts that media into a suitable digital format, and sends it to Teams for live streaming to your audience.",
+      "quote": "An encoder takes audio and video content from various sources you use during a meeting or event, such as a camera, a microphone, or a desktop screen capture. The encoder compresses and converts that media into a suitable digital format, and sends it to Teams for live streaming to your audience.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "absence",
-      "claim": "The descriptions reviewed do not describe new access to Microsoft 365 content.",
+      "claim": "No new access to Microsoft 365 content is described for the backup feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams backup RTMP stream Microsoft 365 content data access permissions. Read MC1261595, meetings-rtmp-in, teams-encoder-setup and Microsoft Support's Use RTMP-In in Microsoft Teams; these describe incoming media and failover, not new content access.",
+      "quote": "Searched: Teams backup RTMP stream Microsoft 365 content data access permissions; read MC1261595, Manage RTMP-In, Use an encoder and Use RTMP-In in Microsoft Teams. They describe incoming audio/video and a backup source, not new Microsoft 365 content access.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 35,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not described credentials specific to the backup stream or whether its link and key can be reset.",
+      "claim": "Microsoft has not specified the backup stream's distinct credentials or whether its link and key can be reset.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams backup additional RTMP stream credentials separate link stream key reset validated encoder backup support. Read meetings-rtmp-in, teams-encoder-setup and Microsoft Support's Use RTMP-In; generic link/key steps do not specify backup credentials or reset.",
+      "quote": "Searched: Teams backup RTMP stream additional source credentials reset stream key; read Use RTMP-In in Microsoft Teams, Manage RTMP-In and Use an encoder. Support documents a generic Server Ingest URL and Stream key or name, not distinct backup credentials or reset behaviour.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Security & identity; Scope: Prerequisites",
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Learn lists *.rtmpingest.mcr.teams.microsoft.com for a Single RTMP Stream.",
       "status": "supported",
@@ -355,8 +421,8 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Security & identity; Scope: Prerequisites",
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Learn lists ports 1935/1936 for a Single RTMP Stream.",
       "status": "supported",
@@ -366,8 +432,8 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Security & identity; Scope: Prerequisites",
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Learn lists *.rtmpingest.mcr.teams.cloud.microsoft for an Additional RTMP Stream.",
       "status": "supported",
@@ -377,8 +443,8 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Security & identity; Scope: Prerequisites",
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Learn lists ports 50118/50119 for an Additional RTMP Stream.",
       "status": "supported",
@@ -388,30 +454,52 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 40,
       "where": "Risk assessment: Security & identity",
       "type": "date",
-      "claim": "Learn says both stream types will transition to *.rtmpingest.mcr.teams.cloud.microsoft and ports 50118/50119 by the end of 2026.",
+      "claim": "Learn says both stream types will transition to *.rtmpingest.mcr.teams.cloud.microsoft by the end of 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
-      "quote": "RTMP domain and port will transition to *.rtmpingest.mcr.teams.cloud.microsoft and 50118/50119 (RTMP/RTMPS) for both Single and Additional RTMP Streams by the end of 2026",
+      "quote": "RTMP domain and port will transition to *.rtmpingest.mcr.teams.cloud.microsoft and 50118/50119 (RTMP/RTMPS) for both Single and Additional RTMP Streams by the end of 2026 so please ensure access to this port and domain.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "date",
+      "claim": "Learn says both stream types will transition to ports 50118/50119 by the end of 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
+      "quote": "RTMP domain and port will transition to *.rtmpingest.mcr.teams.cloud.microsoft and 50118/50119 (RTMP/RTMPS) for both Single and Additional RTMP Streams by the end of 2026 so please ensure access to this port and domain.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters; Risk assessment: Security & identity; Scope: Prerequisites",
+      "type": "applicability",
+      "claim": "The RTMP-In documentation requires network reachability to the listed ingest domains and ports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
+      "quote": "As part of the network connectivity principles, make sure that the Microsoft 365 endpoints are reachable as defined in Microsoft 365 URLs and IP address ranges. Verify that you also have the following domains and ports:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "Risk assessment: Change & support",
       "type": "absence",
       "claim": "Microsoft's validated encoder list does not identify which encoders support a backup stream.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams backup additional RTMP stream credentials separate link stream key reset validated encoder backup support. Read teams-encoder-setup, including its full Supported encoders table; columns identify encoder type, RTMP and SRT, not backup-stream support.",
+      "quote": "Searched: Teams backup RTMP stream additional source credentials reset stream key; read the complete Supported encoders table on Use an encoder for streaming with Microsoft Teams. Its columns are Encoder, Encoder Type, RTMP and SRT, with no backup-stream capability column or statement.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "licensing.notes; Cost and licensing: Licence",
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Each organisational user needs a Teams licence to use Teams, except for joining meetings anonymously.",
       "status": "supported",
@@ -421,21 +509,21 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
       "claim": "The Teams events licensing overview lists RTMP-In among Advanced event features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "Organizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features. ... RTMP-In",
+      "quote": "Organizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features. RTMP-In | Organizers can produce their event directly from an external hardware or software-based encoder.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
-      "claim": "The Advanced event features category includes Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7.",
+      "claim": "Office 365 E1, E3 and E5 are listed in the Advanced event features category.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7",
@@ -443,10 +531,21 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 E3, E5 and E7 are listed in the Advanced event features category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The Advanced event features category includes Office 365 and Microsoft 365 A3 and A5 for Faculty.",
+      "claim": "Office 365 A3 and A5 for Faculty are listed in the Advanced event features category.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Office 365 A3 for Faculty, A5 for FacultyMicrosoft 365 A3 for Faculty, A5 for Faculty",
@@ -454,10 +553,21 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "licensing.notes; Cost and licensing: Licence",
+      "n": 49,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The Advanced event features category includes Teams Premium Legacy.",
+      "claim": "Microsoft 365 A3 and A5 for Faculty are listed in the Advanced event features category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Office 365 A3 for Faculty, A5 for FacultyMicrosoft 365 A3 for Faculty, A5 for Faculty",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Teams Premium Legacy is listed in the Advanced event features category.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Other | Microsoft Teams ExploratoryMicrosoft Teams TrialMicrosoft Teams Essentials | Teams Premium Legacy",
@@ -465,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
-      "claim": "The Microsoft Teams Events service plan must be enabled to use advanced event features.",
+      "claim": "The Microsoft Teams Events service plan must be enabled to use Advanced event features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "To use advanced event features, the Microsoft Teams Events service plan must be enabled.",
@@ -476,65 +586,54 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "licensing.notes; Cost and licensing: Licence; rationale: cost; Open questions",
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost; Open questions",
       "type": "absence",
-      "claim": "A licence specific to the backup stream is not published, and the events licensing overview does not list it separately.",
+      "claim": "A licence specific to the backup stream is not separately published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams RTMP-In backup additional stream licensing price consumption meter charge. Read events-licensing, user-access, meetings-rtmp-in and Microsoft Support's Use RTMP-In; no backup-specific licence or separate backup entry was found.",
+      "quote": "Searched: Teams RTMP-In backup additional stream pricing licensing billing meter; read Teams events licensing overview, Manage Teams licenses, Manage RTMP-In and Use RTMP-In in Microsoft Teams. RTMP-In is listed; no separate backup-stream licence is named.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "Microsoft documents no meter for RTMP-In or the backup stream at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams RTMP-In backup additional stream licensing price consumption meter charge. Read events-licensing, user-access, meetings-rtmp-in and teams-encoder-setup; none documents an RTMP-In or backup-stream consumption meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
+      "n": 53,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is included, with the published Teams licence requirement and no published backup-specific licence.",
+      "claim": "The licensing model is included, with the notes naming Teams and the licences covering RTMP-In.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Organizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features. RTMP-In | Organizers can produce their event directly from an external hardware or software-based encoder.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The backup capability is user-opt-in: available without new admin configuration, but configured by the organiser.",
+      "n": 54,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft documents no meter for RTMP-In or the backup stream.",
       "status": "supported",
-      "source": "Message Center post MC1261595",
-      "quote": "Organizers can configure a backup RTMP stream during event setup using Teams Meeting options in Production tools. ... The feature is available by default; no admin configuration is required.",
+      "source": null,
+      "quote": "Searched: Teams RTMP-In backup additional stream pricing licensing billing meter; \"backup RTMP\" \"license\" \"meter\" Teams. Read Teams events licensing overview, Manage RTMP-In, Use an encoder and Use RTMP-In in Microsoft Teams. No RTMP-In or backup-stream billing meter was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[0].ui; Governance controls table",
+      "n": 55,
+      "where": "controls[0].ui; Governance controls: first row",
       "type": "admin-path",
-      "claim": "The RTMP-In control is at Teams admin center > Meetings > Meeting policies > policy > Audio & video > Allowed streaming media input > RTMP.",
+      "claim": "The RTMP-In control is in Teams admin center > Meetings > Meeting policies > policy > Audio & video > Allowed streaming media input > RTMP.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
-      "quote": "go to Meetings > Meeting policies. ... Select an existing policy or create a new one. ... Go to the Audio & video section. ... For Allowed streaming media input, select or clear the RTMP checkbox from the dropdown.",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select an existing policy or create a new one. Go to the Audio & video section. For Allowed streaming media input, select or clear the RTMP checkbox from the dropdown.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[0].api; Governance controls table",
+      "n": 56,
+      "where": "controls[0].api; Governance controls: first row",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowedStreamingMediaInput \"RTMP\" enables RTMP-In for organisers with that policy.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowedStreamingMediaInput \"RTMP\" turns on RTMP-In for organisers with that policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
       "quote": "To turn on RTMP-In for organizers with this policy, use the following script: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowedStreamingMediaInput \"RTMP\"",
@@ -542,63 +641,63 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[1].ui; controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no separate admin UI switch or automation operation for the backup RTMP stream.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams backup RTMP stream admin center separate switch Set-CsTeamsMeetingPolicy backup AdditionalStreamingMediaInput. Read meetings-rtmp-in, settings-policies-reference, Set-CsTeamsMeetingPolicy and Microsoft Support's Use RTMP-In; no separate admin switch or call found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[0].scope; Governance controls",
+      "n": 57,
+      "where": "controls[0].scope; Governance controls; Scope: Who; Why it matters",
       "type": "applicability",
-      "claim": "The RTMP-In meeting-policy control applies to organisers assigned that policy.",
+      "claim": "Encoder access depends on the user's assigned Teams meeting policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
-      "quote": "To turn on RTMP-In for organizers with this policy, use the following script:",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
+      "quote": "Users must have a Teams meeting policy that has RTMP-In or SRT-In enabled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Selecting the RTMP checkbox under Allowed streaming media input allows RTMP-In.",
+      "n": 58,
+      "where": "controls[0].note; Why it matters; Governance controls",
+      "type": "command",
+      "claim": "An empty AllowedStreamingMediaInput value denies the user access to streaming encoders.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
-      "quote": "Manage whether organizers can use RTMP-In with the Teams admin center ... For Allowed streaming media input, select or clear the RTMP checkbox from the dropdown.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "\"\" - this setting will not allow the user access to any streaming encoders.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Clearing the RTMP checkbox turns RTMP-In off for that policy.",
+      "n": 59,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The cmdlet reference says AllowedStreamingMediaInput enables RTMP-In or SRT-In in meetings, webinars and town halls.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
-      "quote": "Manage whether organizers can use RTMP-In with the Teams admin center ... For Allowed streaming media input, select or clear the RTMP checkbox from the dropdown.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Enables the use of RTMP-In or SRT-In in Teams meetings, webinars or town halls.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 60,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "SRT-In shares the AllowedStreamingMediaInput meeting-policy parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+      "quote": "To manage whether organizers can use SRT-In, use the -AllowedStreamingMediaInput parameter within the CsTeamsMeetingPolicy PowerShell cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
       "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "An empty -AllowedStreamingMediaInput value turns RTMP-In off.",
+      "claim": "Setting AllowedStreamingMediaInput to \"RTMP,SRT\" enables both protocols for organisers with the policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
-      "quote": "To turn off RTMP-In for organizers with this policy, use a null value with -AllowedStreamingMediaInput. ... Set-CsTeamsMeetingPolicy -Identity Global -AllowedStreamingMediaInput \"\"",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+      "quote": "To turn on RTMP-In and SRT-In for organizers with this policy, run the following command: Set-CsTeamsMeetingPolicy -Identity Global -AllowedStreamingMediaInput \"RTMP,SRT\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Governance guidance: Before rollout and After rollout",
+      "n": 62,
+      "where": "Governance guidance: Before rollout; After rollout",
       "type": "command",
       "claim": "Get-CsTeamsMeetingPolicy -Identity <policy name>|fl AllowedStreamingMediaInput displays the policy's RTMP-In status.",
       "status": "supported",
@@ -608,59 +707,59 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "AllowedStreamingMediaInput enables RTMP-In or SRT-In in Teams meetings, webinars and town halls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Enables the use of RTMP-In or SRT-In in Teams meetings, webinars or town halls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[0].note; Governance controls",
+      "n": 63,
+      "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "RTMP-In and SRT-In share the AllowedStreamingMediaInput setting.",
+      "claim": "Selecting or clearing RTMP under Allowed streaming media input controls RTMP-In for that policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "RTMP, SRT - this setting will allow the user access to RTMP-In or SRT-In streaming encoders during a Teams meeting, webinar or town hall.",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
+      "quote": "Manage whether organizers can use RTMP-In with the Teams admin center. For Allowed streaming media input, select or clear the RTMP checkbox from the dropdown.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[0].note; Governance controls",
-      "type": "command",
-      "claim": "The value \"RTMP,SRT\" enables both RTMP-In and SRT-In for organisers with the policy.",
+      "n": 64,
+      "where": "controls[1].ui; controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft does not document a separate admin UI or API switch specific to the backup RTMP stream.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
-      "quote": "To turn on RTMP-In and SRT-In for organizers with this policy, run the following command: Set-CsTeamsMeetingPolicy -Identity Global -AllowedStreamingMediaInput \"RTMP,SRT\"",
+      "source": null,
+      "quote": "Searched: \"backup RTMP\" \"admin\" \"configuration\" Teams; Teams town hall backup RTMP stream admin switch PowerShell Set-CsTeamsMeetingPolicy backup. Read Manage RTMP-In, settings/policies, the cmdlet reference and Microsoft Support. Found the organiser toggle, not a separate admin control.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The encoder uses the RTMP URL and stream key to connect to the scheduled event's RTMP endpoint.",
+      "n": 65,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The backup capability is user-opt-in: available without a new admin switch, but configured by the organiser.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
-      "quote": "RTMP-In creates an RTMP endpoint, which is provided with an RTMP(S) URL and corresponding stream key. The encoder uses the URL and stream key to connect to the RTMP endpoint for the scheduled event.",
+      "source": "Message Center post MC1261595",
+      "quote": "Organizers can configure a backup RTMP stream during event setup using Teams Meeting options in Production tools. The feature is available by default; no admin configuration is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record's modification timestamp is 2026-04-22T23:30:25.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-22T23:30:25\"",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T06:44:45.912Z",
+    "at": "2027-01-02T02:51:16.744Z",
     "summary": {
       "links": 9,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -676,38 +775,38 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/events-licensing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/user-access",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -716,7 +815,7 @@
         "side": "ui",
         "governs": "Whether organisers with a meeting policy can use RTMP-In to produce meetings and events from an external encoder",
         "docs": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Meetings",
           "Meeting policies",
@@ -724,16 +823,22 @@
           "Allowed streaming media input",
           "RTMP"
         ],
-        "missing": []
+        "missing": [
+          "Meetings",
+          "Meeting policies",
+          "Audio & video",
+          "Allowed streaming media input",
+          "RTMP"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether organisers with a meeting policy can use RTMP-In to produce meetings and events from an external encoder",
         "docs": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -765,6 +870,12 @@
     },
     {
       "date": "2026-12-16",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

@@ -2,39 +2,33 @@
   "slug": "microsoft-copilot-studio-enable-express-mode-for-flows-invoked-by-an-agent-or-app",
   "roadmapId": 566999,
   "title": "Copilot Studio: express mode speeds up flows called by an agent or app",
-  "status": "held",
+  "status": "verified",
   "date": "2027-01-02",
-  "version": 3,
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2027-01-02",
-    "reasons": [
-      "1 blocking finding (claim 31)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 80,
-    "confirmed": 79,
+    "claims": 76,
+    "confirmed": 76,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "Hold: the PowerShell example tells administrators to supply environment and flow names, but the command reference requires their IDs. The maker path, administrator UI path, roadmap facts, preview limits and licensing are supported. All six Learn links flagged by the pre-check opened successfully in this run.",
+  "summary": "The briefing passes: the maker setting, administrator path and corrected PowerShell command match Microsoft documentation. It accurately distinguishes the roadmap target from preview availability, explains the documented limits and billing exemptions, and reports both published response-time limits.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "title; summary; What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Express mode can speed up agent flow execution.",
+      "claim": "Express mode can make agent flows execute faster.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
       "quote": "When you use express mode, your flow can achieve faster execution times.",
@@ -43,7 +37,7 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Governance controls; rationale: risk",
+      "where": "summary; What's changing; Governance controls; rationale: impact",
       "type": "behaviour",
       "claim": "Express mode is a setting makers turn on for an individual flow.",
       "status": "supported",
@@ -54,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "What's changing; Scope",
-      "type": "applicability",
-      "claim": "Express mode supports the When an agent calls a flow trigger.",
+      "where": "What's changing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The When an agent calls a flow trigger qualifies a flow for express mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
       "quote": "The flow must have either the When an agent calls a flow or the When an app calls a flow trigger.",
@@ -66,8 +60,8 @@
     {
       "n": 4,
       "where": "What's changing; Scope",
-      "type": "applicability",
-      "claim": "Express mode supports the When an app calls a flow trigger.",
+      "type": "behaviour",
+      "claim": "The When an app calls a flow trigger qualifies a flow for express mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
       "quote": "The flow must have either the When an agent calls a flow or the When an app calls a flow trigger.",
@@ -76,9 +70,9 @@
     },
     {
       "n": 5,
-      "where": "What's changing; Scope; Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "A flow needs a Response action, either Respond to agent or Respond to app, for express mode.",
+      "where": "What's changing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Express mode requires a Response action, with Respond to agent an accepted action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
       "quote": "The flow must have a Response action, either Respond to agent or Respond to app.",
@@ -87,20 +81,31 @@
     },
     {
       "n": 6,
-      "where": "front matter: licensing.notes; What's changing; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "Express mode is available only for flows with an associated Copilot Studio plan.",
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Respond to app is an accepted Response action for express mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "The flow must have a Copilot Studio plan associated with it. Express mode is available only for flows under the Copilot Studio plan.",
+      "quote": "The flow must have a Response action, either Respond to agent or Respond to app.",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "What's changing; Risk assessment: Change & support; Scope",
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The flow must have a Copilot Studio plan associated with it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
+      "quote": "The flow must have a Copilot Studio plan associated with it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Risk assessment; Scope",
       "type": "availability",
-      "claim": "Express mode requires an upgraded Power Automate environment on the new infrastructure.",
+      "claim": "Express mode is available only in upgraded Power Automate environments on the new infrastructure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
       "quote": "Express mode is currently available only for upgraded environments that use the new supported architecture.",
@@ -108,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Without express mode, an agent flow fails if it takes longer than two minutes to respond to the calling agent or app.",
+      "claim": "The express mode page describes a default two-minute response timeout for agent flows called by an agent or app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
       "quote": "By default, an agent or app initiates an agent flow that fails if it takes longer than two minutes to respond to the calling agent or app.",
@@ -119,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "n": 10,
+      "where": "summary; What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Express mode increases the likelihood that an agent flow completes and responds within two minutes.",
+      "claim": "Express mode increases the likelihood of completing within the two-minute response window.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
       "quote": "This feature increases the likelihood that agent flows can complete within the two-minute window and provide a response in time.",
@@ -130,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The express mode documentation still requires flows to complete within two minutes.",
+      "claim": "With express mode enabled, flows must still complete in two minutes or time out.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
       "quote": "When you turn on express mode, flows must complete in two minutes. Flows that take longer time out.",
@@ -141,40 +146,18 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "Why it matters; rationale: impact",
-      "type": "behaviour",
-      "claim": "A flow response failure affects the calling agent or app.",
+      "n": 12,
+      "where": "summary; What's changing; controls[0].note; Governance guidance; Open questions",
+      "type": "availability",
+      "claim": "Learn describes express mode as preview with prerelease documentation subject to change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "This failure affects the functionality and usability of the agent or app that calls the flow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes express mode as accelerating flow run times to give agents and apps timely, reliable responses.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Express mode ensures agents and apps receive timely and reliable responses by dramatically accelerating flow run times.",
+      "quote": "This article contains Microsoft Copilot Studio preview documentation and is subject to change.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes a reduction in flow failures and interruptions caused by timeout issues.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This reduces flow failures, improves user experience, and eliminates costly interruptions caused by timeout issues.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "front matter: status; What's changing; Governance guidance",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -185,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap target is November CY2026.",
@@ -196,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is November CY2025.",
@@ -207,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 16,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and no other cloud.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -218,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 17,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -229,10 +212,21 @@
       "fix": null
     },
     {
+      "n": 18,
+      "where": "front matter: releasePhase; Scope",
+      "type": "record",
+      "claim": "General Availability is a release phase listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 19,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "General Availability is a release phase listed on the roadmap record.",
+      "claim": "Preview is a release phase listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -241,12 +235,12 @@
     },
     {
       "n": 20,
-      "where": "front matter: releasePhase; Scope",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "Preview is a release phase listed on the roadmap record.",
+      "claim": "The roadmap associates the feature with Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Microsoft Copilot Studio\"]",
       "severity": null,
       "fix": null
     },
@@ -254,7 +248,7 @@
       "n": 21,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap lists Microsoft Copilot (Microsoft 365) and Microsoft Copilot Studio as its products.",
+      "claim": "The roadmap associates the feature with Microsoft Copilot Studio.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Microsoft Copilot Studio\"]",
@@ -263,64 +257,42 @@
     },
     {
       "n": 22,
-      "where": "summary; What's changing; controls[0].note; Governance guidance",
-      "type": "availability",
-      "claim": "Microsoft Learn documents express mode as preview.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-07-10T21:58:35.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "This article contains Microsoft Copilot Studio preview documentation and is subject to change.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-07-10T21:58:35\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing; Governance guidance: After rollout; Open questions",
-      "type": "behaviour",
-      "claim": "The express mode prerelease documentation, including its limits and behaviour, is subject to change.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes faster flow runs as providing timely, reliable agent and app responses and reducing timeout failures.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "[This article is prerelease documentation and is subject to change.]",
+      "source": "roadmap record",
+      "quote": "Express mode ensures agents and apps receive timely and reliable responses by dramatically accelerating flow run times. This reduces flow failures, improves user experience, and eliminates costly interruptions caused by timeout issues.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "What's changing; Open questions",
-      "type": "behaviour",
-      "claim": "Create an agent flow as a tool specifies a 100-second action limit for responding to an agent on the standard harness.",
+      "where": "controls[0].ui; Governance controls table; What's changing",
+      "type": "admin-path",
+      "claim": "The Copilot Studio maker path is Workflows > flow > Overview > Details > Edit > Express mode.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/advanced-flow-create",
-      "quote": "This article describes features used in agents or agent flows powered by the standard harness. Respond to the agent within the 100-second action limit.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
+      "quote": "Select Flows (labeled Workflows in the Copilot Studio navigation menu), and then select the flow for which you want to turn on express mode. In the Details section of the Overview page, select Edit. Turn on Express mode.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "What's changing",
+      "where": "controls[0].note; What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "Create an agent flow as a tool links to the express mode documentation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/advanced-flow-create",
-      "quote": "Learn more in Speed up agent flow execution with express mode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The maker path is Copilot Studio (maker) > Workflows > flow > Overview > Details > Edit > Express mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "Select Flows (labeled Workflows in the Copilot Studio navigation menu), and then select the flow for which you want to turn on express mode. In the Details section of the Overview page, select Edit. The Details panel appears. Turn on Express mode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[0].note; What's changing; Governance controls",
-      "type": "admin-path",
-      "claim": "A maker can also turn on express mode on the agent-call or app-call trigger card in the flow designer.",
+      "claim": "Express mode can also be enabled on the agent-call or app-call trigger card in the designer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
       "quote": "You can also turn on express mode from the When an agent calls a flow or the When an app calls a flow trigger itself while you're building the flow in the designer on the trigger card.",
@@ -328,130 +300,64 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 26,
       "where": "controls[0].api; controls[0].note; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No API for the individual express mode toggle is documented.",
+      "claim": "Microsoft Learn documents no API for the express mode toggle.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Automate express mode API workflow Dataverse table express mode PowerShell pac admin; \"express mode\" \"workflow\" API Dataverse. Read express-mode documentation; searched Workflow entity reference, PowerShell support and pac admin reference: no express-mode setting.",
+      "quote": "Searched: express mode flow toggle API Dataverse workflow clientdata Power Automate Power Platform CLI PowerShell; \"express mode\" \"API\" workflow Dataverse. Read express-mode documentation, CLI and PowerShell excerpts; opened Work with cloud flows using code and searched its text for express mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1]; summary; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no tenant-wide or environment-level administrator switch specifically for express mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio express mode tenant environment administrator switch default enabled off; \"express mode\" tenant environment administrator toggle. Read express-mode documentation and Tenant settings, Manage feature settings and Copilot hub search excerpts; none documents this switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "User-opt-in is the appropriate default-state classification for the documented per-flow maker capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
+      "quote": "Select the flow for which you want to turn on express mode. Turn on Express mode. Searched: \"express mode\" tenant environment administrator toggle; no express-mode administrator switch was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[1]; summary; Governance controls; Open questions",
+      "where": "Why it matters; Open questions",
       "type": "absence",
-      "claim": "Microsoft documents no tenant-wide or environment-level administrator switch specifically for express mode.",
+      "claim": "Microsoft has not explicitly stated the express mode toggle's initial default.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio express mode tenant environment administrator setting default on off existing flows. Read Speed up agent flow execution with express mode, Tenant settings and environment architecture; no express-mode administrator switch found.",
+      "quote": "Searched: \"express mode\" \"default\" \"Copilot\"; Copilot Studio express mode tenant environment administrator switch default enabled off. Opened the express-mode page: its default statement concerns the response timeout, not the toggle's initial value.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "controls[2].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The whole-flow disable path is Power Platform admin center > Manage > Environments > environment > Resources > Flows > flow > Disable.",
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No reviewed source says existing flows automatically change behaviour by enabling express mode themselves.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-power-automate",
-      "quote": "In the navigation pane, select Manage. In the Manage pane, select Environments. On the Environments page, select an environment. In the Resources web part, select Flows. On the Flows page, select the flow you want to manage. Disable or Enable | Disable or enable the flow.",
+      "source": null,
+      "quote": "Searched: \"express mode\" \"default\" \"Copilot\"; \"express mode\" tenant environment administrator toggle. Read the roadmap record, express-mode page and architecture page; they document manual flow enablement and automatic infrastructure upgrades, not automatic toggle activation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "controls[2].api; Governance controls",
-      "type": "command",
-      "claim": "Disable-AdminFlow -EnvironmentName <environment name> -FlowName <flow name> stops the flow using environment and flow names as its target values.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/disable-adminflow",
-      "quote": "-EnvironmentName: Environment ID where the specified flow is located. -FlowName: Specifies the flow ID. The Disable-AdminFlow cmdlet stops the specified flow.",
-      "severity": "blocker",
-      "fix": "Replace the call in controls[2].api and the rendered table with 'Disable-AdminFlow -EnvironmentName <environment ID> -FlowName <flow ID>'. The cited reference requires IDs rather than display names; the cmdlet, parameters and stopping operation are otherwise correct."
-    },
-    {
-      "n": 32,
-      "where": "controls[2].note; Governance controls",
-      "type": "role",
-      "claim": "An Environment Admin can manage and disable flows.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-power-automate",
-      "quote": "If you're an Environment Admin, Global admin, or Power Platform admin, you can manage the flows created in your organization. Admins can do the following from the Power Platform admin center: Disable the flow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[2].note; Governance controls",
-      "type": "role",
-      "claim": "A Global admin can manage and disable flows.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-power-automate",
-      "quote": "If you're an Environment Admin, Global admin, or Power Platform admin, you can manage the flows created in your organization. Admins can do the following from the Power Platform admin center: Disable the flow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[2].note; Governance controls",
-      "type": "role",
-      "claim": "A Power Platform admin can manage and disable flows.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-power-automate",
-      "quote": "If you're an Environment Admin, Global admin, or Power Platform admin, you can manage the flows created in your organization. Admins can do the following from the Power Platform admin center: Disable the flow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[2].governs; controls[2].note; Governance controls",
-      "type": "applicability",
-      "claim": "The existing Disable control stops the entire flow rather than changing the express mode setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/disable-adminflow",
-      "quote": "Stops the specified flow. The Disable-AdminFlow cmdlet stops the specified flow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: defaultState; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "User-opt-in is the appropriate default-state classification for this maker-selected capability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio express mode tenant environment administrator setting default on off existing flows; \"express mode\" \"default\" Copilot Studio. Read express-mode Turn on express mode and Tenant settings: a maker toggle is documented, no administrator switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the express mode toggle initially defaults to on or off.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"express mode\" \"default\" Copilot Studio. Read express-mode prerequisites, Turn on express mode and Availability; the default two-minute timeout is stated, but no initial on/off state for the toggle is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source states that existing flows automatically change behaviour when express mode arrives.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio express mode tenant environment administrator setting default on off existing flows; \"express mode\" \"default\" Copilot Studio. Read roadmap record and express-mode documentation; no automatic change to existing flows stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
       "where": "What's changing; Scope",
-      "type": "availability",
+      "type": "behaviour",
       "claim": "Microsoft is upgrading environments to support express mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
@@ -460,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 32,
       "where": "What's changing",
-      "type": "availability",
-      "claim": "The express mode page says no action is needed to upgrade the environment.",
+      "type": "behaviour",
+      "claim": "The express mode page says no action is required to upgrade an environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
       "quote": "You don't need to take any action to upgrade your environment.",
@@ -471,120 +377,54 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Scope; Governance guidance: Before rollout",
+      "n": 33,
+      "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "Some flows can block or delay an environment upgrade.",
+      "claim": "The separate tool-creation page for the standard harness states a 100-second agent action limit and links to express mode.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/environment-architecture",
-      "quote": "(If the value is LogicApps) Some flows might block environment upgrades.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/advanced-flow-create",
+      "quote": "Respond to the agent within the 100-second action limit. Optimize the flow logic, queries, and the amount of data returned so that a typical run is below this limit. Learn more in Speed up agent flow execution with express mode.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Governance guidance: Before rollout",
+      "n": 34,
+      "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Microsoft recommends updating flows that might block the automatic environment upgrade.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/environment-architecture",
-      "quote": "We strongly recommend you update these flows, which unblock environment upgrades.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "The architecture page documents checking environmentFlowHostingType to identify the environment architecture.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/environment-architecture",
-      "quote": "Press Ctrl + Alt + A to view environment debug info and search for environmentFlowHostingType. If the value is SelfHostMultiTenant, your environment is already on the new SelfHost Multitenant architecture.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Scope; Governance guidance: Before rollout",
-      "type": "availability",
-      "claim": "Microsoft's express mode availability test is to look for its toggle on the trigger card of an agent flow.",
+      "claim": "Data-heavy flows can fail under express mode because of its data and memory limits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "Ensure you have a simple agent flow in Copilot Studio with either the When an agent calls a flow or When an app calls a flow trigger, and some action. Check for the express mode toggle in the designer on the trigger card.",
+      "quote": "Express mode fails during test due to a variable size limit or memory limit. If the flow fails during a test, you're likely to hit these issues when the flow is deployed and run in production.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Change & support; Scope",
-      "type": "availability",
-      "claim": "If the express mode toggle does not appear, the environment does not support the feature yet.",
+      "n": 35,
+      "where": "Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "A flow response failure affects the calling agent or app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "If express mode doesn't appear, your environment doesn't support this feature yet.",
+      "quote": "This failure affects the functionality and usability of the agent or app that calls the flow.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "behaviour",
-      "claim": "Delay actions are not supported when express mode is on.",
+      "n": 36,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "The express mode page describes no new data access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "Delay and webhook actions in the flow aren't supported when express mode is turned on.",
+      "source": null,
+      "quote": "Searched: Copilot Studio express mode data access connections identity administrator role. Read the complete express-mode page; it describes performance, prerequisites, licensing and limits but no new data-access permission or capability.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; Governance guidance",
+      "n": 37,
+      "where": "Risk assessment; Governance guidance; Open questions",
       "type": "behaviour",
-      "claim": "Webhook actions are not supported when express mode is on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "Delay and webhook actions in the flow aren't supported when express mode is turned on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Saving an express mode flow with unsupported Delay or webhook actions produces errors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "Delay and webhook actions in the flow aren't supported when express mode is turned on. Errors appear when saving the flow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Runtime error messages explain failures caused by the documented express mode runtime limitations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "The runtime error messaging details why the flow failed if it's due to any of the previously mentioned runtime limitations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Data exposure; Change & support; Governance guidance; Open questions",
-      "type": "behaviour",
-      "claim": "Express mode has a variable content limit of 1,024 characters.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "Variable content limit: 1,024 characters.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Data exposure; Change & support; Governance guidance; Open questions",
-      "type": "behaviour",
-      "claim": "Express mode limits data passed in an individual action or connector response to 64 KB.",
+      "claim": "The message size limit for an individual action's connector response is 64 KB.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
       "quote": "The message size limit for data passed in an individual action (connector response) is 64 KB.",
@@ -592,21 +432,76 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Risk assessment: Change & support; Governance guidance; Open questions",
+      "n": 38,
+      "where": "Risk assessment; Governance guidance; Open questions",
       "type": "behaviour",
-      "claim": "Microsoft recommends a safe limit of 100 actions per express mode flow run.",
+      "claim": "The variable content limit is 1,024 characters.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "Don't include more than 100 actions in a flow run. 100 actions is a safe limit for flow size.",
+      "quote": "Variable content limit: 1,024 characters.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The express mode page does not describe changes to flow connections or execution identity.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio express mode data access connections identity administrator role. Read the entire express-mode page and connection-related search excerpts; the express-mode page specifies no connection or execution-identity change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Delay actions are not supported when express mode is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
+      "quote": "Delay and webhook actions in the flow aren't supported when express mode is turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Webhook actions are not supported when express mode is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
+      "quote": "Delay and webhook actions in the flow aren't supported when express mode is turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Unsupported Delay or webhook actions produce errors when saving the flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
+      "quote": "Delay and webhook actions in the flow aren't supported when express mode is turned on. Errors appear when saving the flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "Microsoft recommends no more than 100 actions per run as a safe flow-size limit rather than an absolute ceiling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
+      "quote": "Don't include more than 100 actions in a flow run. 100 actions is a safe limit for flow size. In practice, you might be able to include more than 100 actions, depending on how large the flow is, and on how much data processing the flow does.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The action count includes loops, counting one action for each loop iteration.",
+      "claim": "Loops count as one action for each loop iteration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
       "quote": "The actions count includes loops, which count as one action for each loop iteration.",
@@ -614,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 45,
       "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "An Apply to each loop in express mode has a maximum of 100 items.",
+      "claim": "An Apply to each loop on an array has a maximum of 100 items.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
       "quote": "Apply to each loop on an array: max 100 items",
@@ -625,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 46,
       "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "A Do until loop in express mode has a maximum of 100 iterations.",
+      "claim": "A Do until loop has a maximum of 100 iterations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
       "quote": "Do until loop: max 100 iterations",
@@ -636,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 47,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "More than 100 actions may work depending on flow size and the amount of data processing.",
+      "claim": "More than 100 actions may work depending on flow size and data processing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
       "quote": "In practice, you might be able to include more than 100 actions, depending on how large the flow is, and on how much data processing the flow does.",
@@ -647,7 +542,7 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 48,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Automatic testing does not work in the flow designer for these flows.",
@@ -658,7 +553,7 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 49,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Loop iterations may be missing from Run details when a connector response exceeds the memory limit.",
@@ -669,65 +564,32 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 50,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Live activity does not display while an express mode flow is running.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "In Express mode, live activity doesn't display while the flow is running. You can only view the inputs and outputs of triggers and actions once the run is complete.",
+      "quote": "In Express mode, live activity doesn't display while the flow is running.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Microsoft advises testing in a development environment and then turning on express mode for debugging before publication.",
+      "n": 51,
+      "where": "Risk assessment: Change & support; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "If the express mode toggle is absent from a qualifying flow's trigger card, the environment does not yet support the feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "Test your flow in a development environment, and then turn on express mode for debugging before you publish to production.",
+      "quote": "Check for the express mode toggle in the designer on the trigger card. If express mode doesn't appear, your environment doesn't support this feature yet.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "A variable-size or memory-limit failure during express mode testing is likely to recur in production.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "Express mode fails during test due to a variable size limit or memory limit. If the flow fails during a test, you're likely to hit these issues when the flow is deployed and run in production.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
-      "type": "cost",
-      "claim": "There is no added charge for running a flow in express mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "There's no added cost to running your flows in this mode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
-      "type": "cost",
-      "claim": "Flow actions remain billed by their action count under Copilot Studio metering.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "You're still billed for the number of actions used under Copilot Studio metering.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
+      "n": 52,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The express mode licensing model is included in the Copilot Studio plan, rather than a separate express mode add-on.",
+      "claim": "Express mode is included as an option within the required Copilot Studio plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
       "quote": "Express mode is available only for flows under the Copilot Studio plan. There's no added cost to running your flows in this mode.",
@@ -735,43 +597,43 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "cost",
+      "claim": "Running flows in express mode adds no surcharge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
+      "quote": "There's no added cost to running your flows in this mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "front matter: cost; licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "cost",
+      "claim": "Express mode flows remain billed by action under Copilot Studio metering, subject to the stated exemptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
+      "quote": "You're still billed for the number of actions used under Copilot Studio metering.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "The express mode prerequisites document no separate express mode licence.",
+      "claim": "The feature's prerequisites name a Copilot Studio plan but no separate express mode licence is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"express mode\" \"license\" \"separate\"; Copilot Studio express mode pricing license budget spending cap. Read express-mode Prerequisites and Licensing and Billing rates and management; the Copilot Studio plan is named, no separate express-mode licence found.",
+      "quote": "Searched: Copilot Studio express mode pricing license rate budget cap spending limit. Read express-mode prerequisites and Licensing and the Billing rates and management page; the feature requires a Copilot Studio plan and documents no separate express-mode licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
+      "n": 56,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "cost",
-      "claim": "Qualifying agent-triggered flow runs are free of flow-action charges for authenticated Microsoft 365 Copilot licensed users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management#overage-enforcement",
-      "quote": "When a user who is authenticated with a Microsoft 365 Copilot license interacts with an agent, and the agent calls an agent flow that uses the When an agent calls the flow trigger, the agent flow actions are included at no charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "cost",
-      "claim": "The Microsoft 365 Copilot user exemption does not cover flow runs called by an autonomous agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management#overage-enforcement",
-      "quote": "Agent flow runs called by an autonomous agent consume Copilot Credits and are subject to enforcement, even if the users in your organization have Microsoft 365 Copilot licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "cost",
-      "claim": "Agent flow test runs do not consume capacity for agent flow actions.",
+      "claim": "Agent-flow test runs are exempt from agent-flow action capacity consumption and enforcement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management#overage-enforcement",
       "quote": "Agent flow runs that the agent starts from the test chat in Copilot Studio and test runs that you start in the flow designer, don't consume capacity for agent flow actions and aren't blocked by enforcement.",
@@ -779,10 +641,32 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 57,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "cost",
+      "claim": "Qualifying agent-triggered flow actions are included at no charge when an authenticated Microsoft 365 Copilot licensed user interacts with the agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management#overage-enforcement",
+      "quote": "When a user who is authenticated with a Microsoft 365 Copilot license interacts with an agent, and the agent calls an agent flow that uses the When an agent calls the flow trigger, the agent flow actions are included at no charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "cost",
+      "claim": "The Microsoft 365 Copilot user exemption does not cover flow runs started by autonomous agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management#overage-enforcement",
+      "quote": "Agent flow runs called by an autonomous agent consume Copilot Credits and are subject to enforcement, even if the users in your organization have Microsoft 365 Copilot licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "AI tools running inside an agent flow are metered separately from agent flow actions.",
+      "claim": "AI tools running inside agent flows are metered separately from agent-flow action exemptions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management#overage-enforcement",
       "quote": "These exemptions apply to agent flow actions. AI tools that run inside an agent flow, such as prompts, are metered separately.",
@@ -790,168 +674,234 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 60,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft publishes no separate express mode rate.",
+      "claim": "No distinct express mode rate is published; the express mode page names no separate rate.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio express mode pricing license budget spending cap. Read express-mode Licensing and Billing rates and management: existing agent-flow action rates are documented, and express mode has no added cost; no separate express-mode rate found.",
+      "quote": "Searched: Copilot Studio express mode pricing license rate budget cap spending limit; \"express mode\" \"budget\" \"rate\". Read express-mode Licensing and Billing rates and management: existing agent-flow action rates are published, but no distinct express-mode rate is named.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
+      "n": 61,
       "where": "Cost and licensing",
       "type": "absence",
       "claim": "No cap or budget control specific to express mode is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio express mode pricing license budget spending cap. Read express-mode documentation and Billing rates and management, including Agent flow enforcement: general environment capacity and billing controls are documented, no express-mode-specific budget control found.",
+      "quote": "Searched: Copilot Studio express mode pricing license rate budget cap spending limit; \"express mode\" \"budget\" \"rate\". Read express-mode documentation, billing enforcement and cost-management search excerpts; they give general capacity controls, not an express-mode-specific budget setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "The express mode Learn page names no administrator role required for its toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio express mode data access connections identity administrator role. Read the complete express-mode page, including prerequisites and Turn on express mode; it names no administrator role for enabling this toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "The supported new Power Automate architecture is SelfHost Multitenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/environment-architecture",
+      "quote": "To access faster runtimes and new features like express mode, your environment needs to be on SelfHost Multitenant architecture.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Some flows can block or delay environment upgrades.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/environment-architecture",
+      "quote": "Some flows might block environment upgrades.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "The architecture page explains how to inspect environmentFlowHostingType to identify the environment architecture.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/environment-architecture",
+      "quote": "Press Ctrl + Alt + A to view environment debug info and search for environmentFlowHostingType. If the value is SelfHostMultiTenant, your environment is already on the new SelfHost Multitenant architecture.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends updating flows that block an environment upgrade.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/environment-architecture",
+      "quote": "We strongly recommend you update these flows, which unblock environment upgrades.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends testing in a development environment before publishing express mode flows to production.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
+      "quote": "Test your flow in a development environment, and then turn on express mode for debugging before you publish to production.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "An express mode test failure caused by variable-size or memory limits is likely to recur in production.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
+      "quote": "Express mode fails during test due to a variable size limit or memory limit. If the flow fails during a test, you're likely to hit these issues when the flow is deployed and run in production.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Runtime error messages identify express mode runtime limitations responsible for a failure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
+      "quote": "The runtime error messaging details why the flow failed if it's due to any of the previously mentioned runtime limitations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises turning off express mode for flows failing because of its data limitations or unmet prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
+      "quote": "If you encounter a flow runtime error mentioning a data limitation, turn off express mode, and try it with other flows instead. If you have a flow that doesn't meet the prerequisites for express mode, run the flow with express mode Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The administrator path to disable a flow is Power Platform admin center > Manage > Environments > environment > Resources > Flows > flow > Disable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-power-automate",
+      "quote": "In the navigation pane, select Manage. In the Manage pane, select Environments. On the Environments page, select an environment. In the Resources web part, select Flows. On the Flows page, select the flow you want to manage. Disable or Enable: Disable or enable the flow.",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "The express mode page describes no new data access.",
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Disable-AdminFlow -EnvironmentName <environment ID> -FlowName <flow ID> stops the specified flow using the documented ID parameters.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio express mode data access connections identity security. Read Speed up agent flow execution with express mode in full: performance, prerequisites, metering and size limits are described, but no new data access is described.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/disable-adminflow",
+      "quote": "Module: Microsoft.PowerApps.Administration.PowerShell Module. Disable-AdminFlow -EnvironmentName <String> -FlowName <String>. The Disable-AdminFlow cmdlet stops the specified flow. -EnvironmentName: Environment ID where the specified flow is located. -FlowName: Specifies the flow ID.",
       "severity": null,
       "fix": null
     },
     {
       "n": 73,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The express mode page describes no change to flow connections.",
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "Environment Admin is a documented role for managing, disabling or enabling flows through the admin center.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio express mode data access connections identity security. Read express-mode documentation and Create an agent flow as a tool, including Manage which connections are used by the flow; the express-mode page describes no connection change.",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-power-automate",
+      "quote": "If you're an Environment Admin, Global admin, or Power Platform admin, you can manage the flows created in your organization. Disable or Enable: Disable or enable the flow.",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "The express mode page names no administrator role required for its maker toggle.",
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "Global admin is a documented role for managing, disabling or enabling flows through the admin center.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio express mode tenant environment administrator setting default on off existing flows. Read express-mode Prerequisites and Turn on express mode and Tenant settings; no administrator role for the express-mode toggle is named.",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-power-automate",
+      "quote": "If you're an Environment Admin, Global admin, or Power Platform admin, you can manage the flows created in your organization. Disable or Enable: Disable or enable the flow.",
       "severity": null,
       "fix": null
     },
     {
       "n": 75,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Variable is consistent with the cost scale because flow actions remain metered even though express mode adds no surcharge.",
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "Power Platform admin is a documented role for managing, disabling or enabling flows through the admin center.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "There's no added cost to running your flows in this mode. You're still billed for the number of actions used under Copilot Studio metering.",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-power-automate",
+      "quote": "If you're an Environment Admin, Global admin, or Power Platform admin, you can manage the flows created in your organization. Disable or Enable: Disable or enable the flow.",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The express mode page describes no change to the identity under which a flow runs.",
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "The existing flow-disable control stops the whole flow rather than changing only its express mode toggle.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio express mode data access connections identity security. Read express-mode documentation and Create an agent flow as a tool; the express-mode page describes no change to execution identity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Risk assessment: Data exposure; Why it matters",
-      "type": "behaviour",
-      "claim": "Data-heavy flows can exceed express mode memory limits and fail at runtime.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "Large data amounts exceed the memory limit of express mode. If you encounter a flow runtime error mentioning a data limitation, turn off express mode, and try it with other flows instead.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Microsoft advises turning express mode off when a flow fails with a data-limit error.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-      "quote": "If you encounter a flow runtime error mentioning a data limitation, turn off express mode, and try it with other flows instead.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-07-10T21:58:35.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-07-10T21:58:35\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "front matter: roadmapId; sources",
-      "type": "record",
-      "claim": "The briefing corresponds to Microsoft 365 Roadmap item 566999.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 566999, \"title\": \"Microsoft Copilot Studio: Enable express mode for flows invoked by an agent or app\"",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/disable-adminflow",
+      "quote": "The Disable-AdminFlow cmdlet stops the specified flow.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2027-01-02T01:48:42.093Z",
+    "at": "2027-01-02T02:51:06.405Z",
     "summary": {
       "links": 7,
-      "unreachable": 6,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management#overage-enforcement",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-automate/environment-architecture",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/advanced-flow-create",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/manage-power-automate",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/disable-adminflow",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=566999",
@@ -965,7 +915,7 @@
         "side": "ui",
         "governs": "Whether express mode is turned on for an individual agent flow",
         "docs": "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Workflows",
           "Overview",
@@ -973,20 +923,14 @@
           "Edit",
           "Express mode"
         ],
-        "missing": [
-          "Workflows",
-          "Overview",
-          "Details",
-          "Edit",
-          "Express mode"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether a flow runs at all (existing control, not specific to express mode)",
         "docs": "https://learn.microsoft.com/power-platform/admin/manage-power-automate",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -994,22 +938,16 @@
           "Flows",
           "Disable"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "Resources",
-          "Flows",
-          "Disable"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether a flow runs at all (existing control, not specific to express mode)",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/disable-adminflow",
-        "reachable": false,
+        "reachable": true,
         "token": "Disable-AdminFlow",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1054,6 +992,12 @@
     {
       "date": "2026-12-25",
       "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2027-01-02",
+      "status": "held",
       "version": 3,
       "model": "gpt-6.1-sol"
     }

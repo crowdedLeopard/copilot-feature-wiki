@@ -3,7 +3,7 @@
   "roadmapId": 502526,
   "title": "Microsoft Teams: Channel Agent, a built-in Copilot agent for each Teams channel",
   "status": "verified-with-gaps",
-  "date": "2026-12-25",
+  "date": "2027-01-02",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 103,
-    "confirmed": 103,
+    "claims": 109,
+    "confirmed": 109,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 5
+    "minor": 6
   },
-  "summary": "The briefing passes: its roadmap facts, licensing requirements, default behaviour and documented controls are supported. Minor corrections should acknowledge Microsoft's conflicting PowerShell examples, give the remaining retention-policy steps, and include the published email and meeting approval instructions and selective web-search option.",
+  "summary": "The briefing passes: the roadmap facts, default availability, licensing prerequisites and documented controls are supported. Minor corrections should give the documented email and meeting approval steps, clarify conflicting PowerShell examples, update the licensing pointer and expand the retention path.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
-      "type": "behaviour",
-      "claim": "Channel Agent is a built-in Teams agent for a channel.",
+      "where": "title",
+      "type": "record",
+      "claim": "The roadmap feature is Microsoft Teams: Channel Agent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Built-in Teams agents like Channel Agent, Facilitator, and other built-in agents available across chats, channels, and meetings are managed from the Built-In Teams agents page",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams: Channel Agent",
       "severity": null,
       "fix": null
     },
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap associates the feature with Microsoft Teams and Microsoft Copilot (Microsoft 365).",
+      "claim": "The record lists Microsoft Teams and Microsoft Copilot (Microsoft 365) as products.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\"]",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Rolling out.",
+      "claim": "The roadmap item is Rolling out.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
@@ -59,6 +59,94 @@
     },
     {
       "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "General Availability is a release phase in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "Targeted Release is a release phase in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Android is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Desktop is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "iOS is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Mac is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is September CY2025.",
@@ -69,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 13,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -80,43 +168,32 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: releasePhase; What's changing; Open questions",
+      "n": 14,
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Targeted Release phases.",
+      "claim": "The record's modification timestamp is 2025-09-24T23:15:27.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "quote": "\"modified\": \"2025-09-24T23:15:27\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "n": 15,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Channel Agent is a built-in Teams agent that acts as a channel's assistant.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Built-in Teams agents are embedded directly into core Teams experiences and don't require installation from the app store. Examples include Channel Agent, Facilitator, and other built-in agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The agent adopts its channel's name.",
+      "claim": "The agent adopts the channel's name.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "These agents adopt the channel’s name",
@@ -124,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The agent helps flag deadlines buried in conversations.",
@@ -135,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 18,
       "where": "summary; What's changing",
       "type": "behaviour",
       "claim": "The agent writes status reports.",
@@ -146,7 +223,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The agent helps assign tasks.",
@@ -157,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The agent helps assign due dates.",
@@ -168,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The agent answers questions about the work.",
+      "claim": "The agent answers questions about the channel's work.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "answering questions asked in natural language like What’s the latest on our budget?",
@@ -179,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 22,
       "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
       "type": "record",
-      "claim": "The roadmap describes sending emails.",
+      "claim": "The roadmap describes Channel Agent sending emails.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "It can create status reports, send emails, schedule meetings, co-author documents, and answer questions.",
@@ -190,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 23,
       "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
       "type": "record",
-      "claim": "The roadmap describes scheduling meetings.",
+      "claim": "The roadmap describes Channel Agent scheduling meetings.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "It can create status reports, send emails, schedule meetings, co-author documents, and answer questions.",
@@ -201,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 24,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes co-authoring documents.",
+      "claim": "The roadmap describes Channel Agent co-authoring documents.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "It can create status reports, send emails, schedule meetings, co-author documents, and answer questions.",
@@ -212,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 25,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The scheduling skill schedules only channel meetings in the agent's own channel.",
@@ -223,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 26,
       "where": "summary; What's changing; Why it matters",
       "type": "behaviour",
       "claim": "The agent learns from its channel's messages.",
@@ -234,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 27,
       "where": "summary; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The agent learns from files in its channel's SharePoint folder.",
+      "claim": "The agent learns from files in the channel's SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "In the agent’s channel, the agent automatically uses the channel’s messages and the channel's SharePoint files as its knowledge.",
@@ -245,8 +322,8 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing",
+      "n": 28,
+      "where": "summary; What's changing; Why it matters",
       "type": "behaviour",
       "claim": "The agent can gather knowledge from standard meetings it is added to.",
       "status": "supported",
@@ -256,8 +333,8 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing",
+      "n": 29,
+      "where": "summary; What's changing; Why it matters",
       "type": "behaviour",
       "claim": "The agent can gather knowledge from channel meetings it is added to.",
       "status": "supported",
@@ -267,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Why it matters",
+      "n": 30,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "After a meeting transcript is generated, the agent proposes a summary from it.",
+      "claim": "After the meeting transcript is generated, the agent proposes a summary from it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "after the transcript is generated, the agent sends a message telling users that it will create a summary from the transcript.",
@@ -278,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
+      "n": 31,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Users have 24 hours to approve or reject the created meeting summary.",
+      "claim": "Users have 24 hours to approve or reject the meeting summary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "Users have 24 hours to either approve or reject the created summary.",
@@ -289,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
+      "n": 32,
+      "where": "What's changing; Risk assessment; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "If no action is taken within 24 hours, the agent automatically adds the meeting summary to its knowledge.",
+      "claim": "With no action during that 24-hour window, the summary automatically joins the agent's knowledge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "If no action is taken after the 24-hour window, the agent automatically adds the summary to its knowledge.",
@@ -300,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Cost and licensing",
+      "n": 33,
+      "where": "What's changing; Why it matters; Cost and licensing",
       "type": "behaviour",
-      "claim": "Status reports are saved as .loop files.",
+      "claim": "Status reports are stored as .loop files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "Channel Agents create status reports that are stored in Loop as a `.loop` file.",
@@ -311,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 34,
       "where": "What's changing; Why it matters; Cost and licensing",
       "type": "behaviour",
-      "claim": "Status-report files are stored in the channel folder within its SharePoint site.",
+      "claim": "The status-report file is stored in the channel folder in its SharePoint site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "This file is stored in the Channel folder within the channel's SharePoint site.",
@@ -322,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 35,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The status-report file's author is the user who created the agent.",
+      "claim": "The author of the status-report Loop file is the user who created the agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "The author of the Loop file is the user who created the Channel Agent.",
@@ -333,21 +410,21 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 36,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "Channel Agents are allowed by default, supporting defaultState on.",
+      "claim": "Channel Agents are allowed by default, supporting the defaultState of on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
-      "quote": "Channel Agents are allowed by default. However, if all apps are blocked for your organization, Channel Agents are also blocked.",
+      "quote": "Channel Agents are allowed by default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "summary; What's changing; Why it matters; controls[2].note; rationales",
+      "n": 37,
+      "where": "summary; What's changing; Why it matters; controls[2].note; rationale: impact",
       "type": "default",
-      "claim": "By default a Channel Agent is automatically added to every new channel an eligible user creates.",
+      "claim": "By default, a Channel Agent is automatically added to any new channel an eligible user creates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "By default, for any new channel that an eligible user creates, a Channel Agent is automatically added to the channel.",
@@ -355,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 38,
       "where": "What's changing; Scope; controls[2].note",
       "type": "default",
       "claim": "Auto-creation is off by default for education tenants.",
@@ -366,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing; Scope; Governance guidance",
+      "n": 39,
+      "where": "What's changing; Scope; Governance guidance: At rollout",
       "type": "availability",
-      "claim": "Private channels do not support Channel Agents.",
+      "claim": "Private channels do not currently support Channel Agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "Private channels don't currently support Channel Agents.",
@@ -377,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 40,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "Channel Agents are not supported in tenants that use Customer Key.",
+      "claim": "Channel Agents are not supported in tenants using Customer Key.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "Channel Agents aren't supported in tenants that use Customer Key.",
@@ -388,19 +465,19 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing; Governance guidance; Open questions",
+      "n": 41,
+      "where": "What's changing; Governance guidance: After rollout; Open questions",
       "type": "availability",
-      "claim": "The Teams setup page marks Channel Agent as public preview despite the roadmap's General Availability phase.",
+      "claim": "The Teams setup page marks Channel Agent as public preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
-      "quote": "The following feature is currently in public preview.",
+      "quote": "The following feature is currently in public preview. Features in preview might not be complete and could undergo changes before becoming available in the public release.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing; Open questions",
+      "n": 42,
+      "where": "What's changing; Governance guidance: After rollout; Open questions",
       "type": "availability",
       "claim": "The setup page requires users to be Teams Public preview participants.",
       "status": "supported",
@@ -410,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 43,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "A meeting summary shared with the agent can be used to help any channel member.",
+      "claim": "A meeting summary shared with the agent can help any member of its channel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "When a meeting summary is shared with the agent, it can use the summary to help any member of the channel",
@@ -421,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 44,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Summary knowledge can help channel members who did not attend the meeting.",
+      "claim": "Channel members who did not attend the meeting can benefit from the shared summary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "including people who didn't attend the meeting or don't have access to the chat or transcript.",
@@ -432,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 45,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Summary knowledge can help channel members who cannot access the transcript.",
+      "claim": "Channel members without transcript access can benefit from the shared summary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "including people who didn't attend the meeting or don't have access to the chat or transcript.",
@@ -443,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 46,
       "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "applicability",
-      "claim": "Channel Agents may gather context that crosses Information Barriers.",
+      "claim": "Microsoft states that Channel Agents may gather context crossing Information Barriers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "Channel Agents may gather context that crosses Information Barriers.",
@@ -454,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 47,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The agent visually shows a sensitivity label above its response.",
+      "claim": "The agent visually indicates a sensitivity label above its response.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "The agent visually indicates the sensitivity label above its response",
@@ -465,7 +542,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 48,
       "where": "Risk assessment: Data exposure; Governance guidance; rationale: risk",
       "type": "applicability",
       "claim": "The response does not inherit the sensitivity label's controls.",
@@ -476,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 49,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The response's displayed sensitivity label does not prevent further sharing.",
+      "claim": "The response's label indicator does not prevent further sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "doesn't prevent the information from being further shared.",
@@ -487,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 50,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "New Loop content created from labeled sources supports source-label inheritance.",
+      "claim": "New Loop components created from labeled source content support sensitivity label inheritance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-teams-channel-agent",
       "quote": "AI-generated items that currently support sensitivity label inheritance for Channel Agent in Teams: Loop components and pages, and files in OneDrive and SharePoint.",
@@ -498,21 +575,21 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 51,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "New files created in OneDrive and SharePoint support source-label inheritance.",
+      "claim": "New OneDrive and SharePoint files created from labeled source content support sensitivity label inheritance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-teams-channel-agent",
-      "quote": "AI-generated items that currently support sensitivity label inheritance for Channel Agent in Teams: Loop components and pages, and files in OneDrive and SharePoint.",
+      "quote": "If you use Channel Agent in Teams to create new content based on an item that has a sensitivity label applied, the sensitivity label from the source item is automatically inherited, with the label's protection settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 52,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The agent could summarize encrypted items for an authorized user even when other channel members cannot open those items.",
+      "claim": "The agent could summarize encrypted items for an authorized user even when other channel users cannot open them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-teams-channel-agent",
       "quote": "Currently, Channel Agent could summarize for an authorized user the content of encrypted items that one or more users in the channel don't have permissions to open.",
@@ -520,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 53,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The requesting user is warned about that encrypted-content sharing risk.",
+      "claim": "The requesting user is warned about that encrypted-item sharing risk.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-teams-channel-agent",
       "quote": "The requesting user is warned of this risk",
@@ -531,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 54,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The agent checks the requesting user's file permissions.",
+      "claim": "The agent checks the requesting user's permissions before using a file to answer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "When an agent determines that a file will be the best resource to answer a question, it will check the permissions of the requesting user.",
@@ -542,43 +619,32 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The agent will not use files the requesting user cannot access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
-      "quote": "It won't use files that the requesting user doesn't have access to",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
+      "n": 55,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "The setup page says the agent will not use files whose sensitivity labels prevent extraction.",
+      "claim": "The setup page says files whose sensitivity labels prevent extraction are not used.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
-      "quote": "files whose sensitivity labels prevent extractions",
+      "quote": "It won't use files that the requesting user doesn't have access to, files whose sensitivity labels prevent extractions, or files with DLP policies that prevent AI-usage.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 56,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "The setup page says the agent will not use files with DLP policies that prevent AI usage.",
+      "claim": "The setup page says files with DLP policies preventing AI use are not used.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
-      "quote": "or files with DLP policies that prevent AI-usage.",
+      "quote": "It won't use files that the requesting user doesn't have access to, files whose sensitivity labels prevent extractions, or files with DLP policies that prevent AI-usage.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 57,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "If the agent cannot confirm every recipient's file access, it asks the requesting user before sharing.",
+      "claim": "When the agent cannot check all recipients' file access, it asks the requesting user before group sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "If the agent is unable to check whether or not all users that will receive the message have access to the files used, it will ask the requesting user if they would like to share the response with the group.",
@@ -586,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 58,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "The Purview page lists scanning agent-user messages in Teams conversations as the only supported Channel Agent DLP capability.",
+      "claim": "The Purview page lists scanning agent-user messages in Teams conversations as its only supported DLP capability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-teams-channel-agent",
       "quote": "The following DLP capability only is supported for Channel Agent in Teams: When an agent interacts with a user in a Teams conversation, a DLP policy can scan the messages for sensitive data.",
@@ -597,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 59,
       "where": "Risk assessment: Security & identity; Why it matters",
-      "type": "availability",
-      "claim": "Processing preview data can happen outside the EU Data Boundary.",
+      "type": "behaviour",
+      "claim": "The setup page says preview data processing can happen outside the EU Data Boundary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "Processing data from previews can happen outside of the EU Data Boundaries.",
@@ -608,43 +674,32 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "No admin setting for the 24-hour summary window is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Channel Agent\" \"24 hours\" admin setting approval email scheduling. Read setup page knowledge-management and auto-creation sections; results describe user approval/rejection, not an administrator-adjustable window.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
+      "n": 60,
       "where": "Risk assessment: Autonomy & actions; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn does not describe approval steps for the agent's email action.",
+      "claim": "Microsoft Learn does not describe approval steps for the email action.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Channel Agent\" \"24 hours\" admin setting approval email scheduling; \"Channel Agent\" \"approval\" \"schedule\". Read Learn setup page and Microsoft Support email instructions; the latter documents approval.",
+      "quote": "Searched: \"Channel Agent\" \"24 hours\" admin setting approval email scheduling. Read the Learn setup page and Microsoft Support email instructions; Learn is silent, but Support documents approval.",
       "severity": "minor",
-      "fix": "Replace the email absence clause with: 'Microsoft Support documents that the user reviews the email draft and recipients and selects Allow to send it.' Add https://support.microsoft.com/office/fc597ed9-4de7-4f36-a532-0887b8577494 to sources and remove the email part of the matching Open questions bullet."
+      "fix": "Replace the email absence clause with 'Microsoft Support documents that the user reviews the email draft and recipients and selects Allow to send it.' Cite https://support.microsoft.com/office/fc597ed9-4de7-4f36-a532-0887b8577494 and remove the email part of the approval Open question."
     },
     {
-      "n": 56,
+      "n": 61,
       "where": "Risk assessment: Autonomy & actions; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn does not describe approval steps for the agent's meeting-scheduling action.",
+      "claim": "Microsoft Learn does not describe approval steps for the meeting-scheduling action.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Channel Agent\" \"approval\" \"schedule\". Read Learn setup page and Microsoft Support scheduling instructions; Support documents review followed by Schedule Meeting.",
+      "quote": "Searched: \"Channel Agent\" \"approval\" \"schedule\". Read the Learn setup page and Microsoft Support scheduling instructions; Learn is silent, but Support documents review and Schedule Meeting.",
       "severity": "minor",
-      "fix": "Replace the meeting absence clause with: 'Microsoft Support documents that the user reviews the proposed meeting details and selects Schedule Meeting to send invitations.' Add https://support.microsoft.com/office/2a408119-8b8d-4f82-8166-3f816d86417b to sources and remove the meeting part of the matching Open questions bullet."
+      "fix": "Replace the scheduling absence clause with 'Microsoft Support documents that the user reviews the proposed meeting details and selects Schedule Meeting to send invitations.' Cite https://support.microsoft.com/office/2a408119-8b8d-4f82-8166-3f816d86417b and remove the scheduling part of the approval Open question."
     },
     {
-      "n": 57,
+      "n": 62,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Channel Agent searches the web if a user asks it to.",
+      "claim": "The agent can search the web when a user asks it to.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "A Channel Agent can search the web if the user asks it to.",
@@ -652,43 +707,32 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 63,
       "where": "Risk assessment: Autonomy & actions; Governance controls: web search",
       "type": "applicability",
-      "claim": "The setup page warns that turning off web search for users turns it off for all Copilot features that can search the web.",
+      "claim": "The setup page warns that disabling web search for users also disables it for all Copilot features that search the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "If you choose to turn off web search for users, this action also turns off web search for all Copilot features in Microsoft products that can search the web.",
       "severity": "minor",
-      "fix": "After the setup-page warning, add: 'The web-search policy page also documents a selective option: Disabled in Microsoft Copilot Work mode; Enabled in Microsoft Copilot Web mode and Microsoft Copilot Chat.' Cite https://learn.microsoft.com/copilot/plan/manage-public-web-access. Do not infer how the selective option affects Channel Agent."
+      "fix": "After that warning, add 'The web-search policy page also documents a selective option: Disabled in Microsoft Copilot Work mode; Enabled in Microsoft Copilot Web mode and Microsoft Copilot Chat.' Cite https://learn.microsoft.com/copilot/plan/manage-public-web-access. Do not infer how that option affects Channel Agent."
     },
     {
-      "n": 59,
-      "where": "Risk assessment: Change & support",
-      "type": "default",
-      "claim": "Admin-enabled auto-creation can add an agent when a member creates a channel even if the team owner has disabled members adding and removing apps.",
+      "n": 64,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The setup page requires each user to hold an eligible Microsoft 365 base license and points to the Copilot licensing page for the eligible list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
-      "quote": "the agent will still be auto-created if a member creates a channel and admins allow for auto-creation.",
-      "severity": null,
-      "fix": null
+      "quote": "An eligible Microsoft 365 base license. For the list of eligible base licenses, see Understand licensing requirements for Microsoft Copilot.",
+      "severity": "minor",
+      "fix": "Remove '(the eligible list is on Microsoft's Copilot licensing page)' from Cost and licensing. The linked page now says Copilot is available with Microsoft 365 E7 or as an add-on for eligible plans, and can also be purchased without a qualifying subscription; it no longer supplies the promised list. Keep the explicitly attributed setup-page prerequisite."
     },
     {
-      "n": 60,
+      "n": 65,
       "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Each user needs an eligible Microsoft 365 base license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
-      "quote": "Users must meet all of the following requirements: ... An eligible Microsoft 365 base license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "Each user needs an eligible Microsoft Teams license.",
+      "claim": "The setup page requires each user to hold an eligible Microsoft Teams license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "Have an eligible Microsoft Teams license.",
@@ -696,10 +740,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 66,
       "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Each user needs a Microsoft Copilot license.",
+      "claim": "The setup page requires each user to hold a Microsoft Copilot license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "Have a Microsoft Copilot license.",
@@ -707,10 +751,21 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 67,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is per-user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
+      "quote": "Users must meet all of the following requirements: Licensing requirements: An eligible Microsoft 365 base license. Have an eligible Microsoft Teams license. Have a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 (no Teams) subscriptions require separate Teams licenses.",
+      "claim": "Microsoft 365 (no Teams) subscriptions need separate Teams licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "If you have Microsoft 365 (no Teams) licenses, you need to purchase separate Teams licenses.",
@@ -718,40 +773,40 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is per-user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
-      "quote": "Users must meet all of the following requirements: ... An eligible Microsoft 365 base license. ... Have an eligible Microsoft Teams license. ... Have a Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
+      "n": 69,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The Teams setup page publishes no price specific to Channel Agent.",
+      "claim": "The setup page publishes no price specific to Channel Agent.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Channel Agent\" pricing meter credits license. Read the entire Teams setup page, including Licensing requirements; it names licenses but gives no Channel Agent-specific price.",
+      "quote": "Searched: \"Channel Agent\" licensing price meter Copilot Credits. Read the complete setup page, its Licensing requirements and the linked Copilot licensing page; the setup page has no feature-specific price.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
+      "n": 70,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The Teams setup page publishes no Channel Agent-specific meter or credit charge.",
+      "claim": "The setup page publishes no meter specific to Channel Agent.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Channel Agent\" pricing meter credits license. Read the entire Teams setup page; it specifies licensing prerequisites, not a Channel Agent-specific meter or credit charge. Search results about Copilot Studio do not establish such a meter for this built-in agent.",
+      "quote": "Searched: \"Channel Agent\" licensing price meter Copilot Credits. Read the complete setup page and billing search excerpts; the setup page names licenses but no Channel Agent meter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 71,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The setup page publishes no credit charge specific to Channel Agent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Channel Agent\" licensing price meter Copilot Credits. Read the complete setup page and Copilot Studio billing excerpts; the setup page lists no feature-specific credit charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
       "where": "Scope: Users; rationale: impact",
       "type": "behaviour",
       "claim": "Users not enabled for Channel Agent can see its presence.",
@@ -762,7 +817,7 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 73,
       "where": "Scope: Users; rationale: impact",
       "type": "behaviour",
       "claim": "Users not enabled for Channel Agent can see its messages.",
@@ -773,7 +828,7 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 74,
       "where": "Scope: Users",
       "type": "availability",
       "claim": "Users not enabled for Channel Agent cannot interact with it.",
@@ -784,10 +839,10 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 75,
       "where": "Scope: Who creates it",
       "type": "role",
-      "claim": "A creator must be an owner or member of the team and channel.",
+      "claim": "Creating an agent requires the user to be an owner or member of the team and channel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "In a standard or shared channel, the user must be an owner or member of the team and channel to create an agent.",
@@ -795,10 +850,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 76,
       "where": "Scope: Who creates it",
       "type": "availability",
-      "claim": "Channel Agents can be created in standard and shared channels.",
+      "claim": "Agent creation is supported in standard or shared channels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "In a standard or shared channel, the user must be an owner or member of the team and channel to create an agent.",
@@ -806,10 +861,10 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 77,
       "where": "Scope: Who creates it",
       "type": "role",
-      "claim": "If members adding and removing apps is disabled, only team owners can manually create a Channel Agent.",
+      "claim": "With Allow members to add and remove apps turned off, only team owners can create a Channel Agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "If a Team owner has turned off the default setting Allow members to add and remove apps, only Team owners can create and delete a Channel Agent",
@@ -817,10 +872,10 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 78,
       "where": "Scope: Who creates it",
       "type": "role",
-      "claim": "If members adding and removing apps is disabled, only team owners can delete a Channel Agent.",
+      "claim": "With Allow members to add and remove apps turned off, only team owners can delete a Channel Agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "If a Team owner has turned off the default setting Allow members to add and remove apps, only Team owners can create and delete a Channel Agent",
@@ -828,7 +883,18 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 79,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Disabling member app addition does not prevent permitted auto-creation when a member creates a channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
+      "quote": "however, the agent will still be auto-created if a member creates a channel and admins allow for auto-creation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
       "where": "Scope: Who creates it",
       "type": "behaviour",
       "claim": "Only one Channel Agent is supported per channel.",
@@ -839,10 +905,10 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 81,
       "where": "Scope: Meetings",
       "type": "availability",
-      "claim": "Using the agent within a meeting chat requires membership of the agent's channel.",
+      "claim": "A user must belong to the agent's channel to use it in a meeting chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
       "quote": "In order for licensed and enabled users to use a Channel Agent within a meeting chat, the user must be a member of the channel that the agent is created in.",
@@ -850,8 +916,8 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Scope: Meetings; controls[3].governs; Governance guidance",
+      "n": 82,
+      "where": "Scope: Meetings; controls[3].governs; Governance guidance: Before rollout",
       "type": "applicability",
       "claim": "Loop experiences in Teams must be on for Channel Agents to be used in meetings.",
       "status": "supported",
@@ -861,10 +927,10 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "Scope: Admin role; controls[0].note; Governance guidance",
+      "n": 83,
+      "where": "Scope: Admin role; controls[0].note; Governance guidance: Before rollout",
       "type": "role",
-      "claim": "The Teams admin center requires the Teams Administrator role.",
+      "claim": "The Teams Administrator role is the documented role for using Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks",
@@ -872,8 +938,8 @@
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Scope: Not supported; Governance guidance",
+      "n": 84,
+      "where": "Scope: Not supported; Governance guidance: At rollout",
       "type": "availability",
       "claim": "Channel Agents with external users are not functional.",
       "status": "supported",
@@ -883,129 +949,129 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "controls[0].ui; Governance guidance; Governance controls",
+      "n": 85,
+      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Built-in Teams agents > agent > Edit availability controls access for everyone, specific users or groups, or no one.",
+      "claim": "Teams admin center > Teams apps > Built-in Teams agents > agent > Edit availability makes the agent available to everyone, specific users or groups, or no one.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "go to Teams apps > Built-in Teams agents. ... select one or more agents and choose Edit availability. You can make an agent available to everyone, to specific users or groups, or to no one.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app-id> -AppAssignmentType <String> changes a Teams app's availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone ... Updates the availability value for Bookings app",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "controls[0].note",
-      "type": "absence",
-      "claim": "The Update-M365TeamsApp reference describes Teams apps but does not mention built-in Teams agents.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: the complete Update-M365TeamsApp reference for built-in Teams agents and Channel Agent. Its description and examples concern Microsoft Teams apps and do not mention built-in agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn does not publish Channel Agent's app ID.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Channel Agent\" \"app ID\"; \"Channel Agent\" auto-creation PowerShell Graph Agent settings app ID. Read setup, manage-apps and Update-M365TeamsApp pages. Results about custom Copilot Studio Teams channel app IDs do not give this built-in agent's ID.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The setup page gives Teams admin center > Teams apps > Manage apps > Channel Agent > Actions > Allow or Block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
-      "quote": "select Teams apps > Manage apps. ... Select Channel Agent from the app list. ... In the Actions menu, select Allow or Block, to allow or block the overall app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked $true changes a Teams app's allowed or blocked state.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "This cmdlet allows administrators to modify app state ... Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true ... Unblocks Bookings app",
-      "severity": "minor",
-      "fix": "Append to controls[1].note: 'The PowerShell reference describes its -IsBlocked $true example as unblocking an app, and also describes a $false example as unblocking. Do not treat this example as a verified command to block Channel Agent.'"
-    },
-    {
-      "n": 85,
-      "where": "controls[2].ui; Governance guidance; Governance controls",
-      "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Agent settings > auto-creation controls automatic addition to new channels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
-      "quote": "In the left rail navigation, select Teams apps > Agent settings. ... Toggle auto-creation to On or Off.",
+      "quote": "go to Teams apps > Built-in Teams agents. To change who can use an agent, select one or more agents and choose Edit availability. You can make an agent available to everyone, to specific users or groups, or to no one.",
       "severity": null,
       "fix": null
     },
     {
       "n": 86,
-      "where": "controls[2].api; Open questions",
-      "type": "absence",
-      "claim": "A PowerShell or Graph equivalent of the auto-creation setting is not documented.",
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app-id> -AppAssignmentType <String> is the MicrosoftTeams command for app availability.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Channel Agent\" auto-creation PowerShell Graph Agent settings app ID; \"Channel Agent\" \"auto-creation\". Read setup and Update-M365TeamsApp references; the former gives a UI toggle, the latter no auto-creation parameter.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone\nUpdates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
       "severity": null,
       "fix": null
     },
     {
       "n": 87,
-      "where": "controls[3].ui; Governance controls",
+      "where": "controls[0].note; Governance controls table",
       "type": "absence",
-      "claim": "An admin UI equivalent for the Teams IsLoopEnabled control is not documented.",
+      "claim": "The Update-M365TeamsApp reference describes Teams apps without mentioning built-in Teams agents.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Loop Teams IsLoopEnabled admin UI Cloud Policy. Read Loop admin configuration: Teams uses SharePoint PowerShell; its Microsoft 365 admin center checkbox controls Loop workspaces, not IsLoopEnabled.",
+      "quote": "Searched: \"Channel Agent\" \"app ID\" and \"Channel Agent\" \"auto-creation\" MicrosoftTeams PowerShell reference. Read the complete Update-M365TeamsApp reference; it describes Microsoft Teams apps and has no built-in-agent passage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 88,
-      "where": "controls[3].api; Governance guidance; Governance controls",
-      "type": "command",
-      "claim": "SharePoint PowerShell Set-SPOTenant -IsLoopEnabled $true enables Loop components in Teams.",
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn does not publish Channel Agent's app ID at the time of writing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
-      "quote": "To enable Loop components in Teams, run `Set-SPOTenant -IsLoopEnabled $true`.",
+      "source": null,
+      "quote": "Searched: \"Channel Agent\" \"app ID\"; \"Channel Agent\" \"auto-creation\" PowerShell Graph app ID. Read setup, manage-apps and Update-M365TeamsApp; results describe other agents' IDs, not a published Channel Agent app ID.",
       "severity": null,
       "fix": null
     },
     {
       "n": 89,
-      "where": "controls[3].note; Governance controls",
-      "type": "command",
-      "claim": "Set-SPOTenant -IsLoopEnabled $false disables Loop components in Teams.",
+      "where": "controls[1].ui; Governance controls table and notes",
+      "type": "admin-path",
+      "claim": "The setup page gives Teams admin center > Teams apps > Manage apps > Channel Agent > Actions > Allow or Block.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
-      "quote": "To disable Loop components in Teams, run `Set-SPOTenant -IsLoopEnabled $false`.",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
+      "quote": "In the left rail navigation, select Teams apps > Manage apps. Select Channel Agent from the app list. In the Actions menu, select Allow or Block, to allow or block the overall app.",
       "severity": null,
       "fix": null
     },
     {
       "n": 90,
-      "where": "controls[3].note; Governance controls",
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked $true is a documented command for changing a Teams app's state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\nUnblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
+      "severity": "minor",
+      "fix": "Append to controls[1].note: 'The PowerShell reference describes its -IsBlocked $true example as unblocking an app, and also describes a $false example as unblocking. Do not treat this example as a verified command to block Channel Agent.' The operation and parameter exist, but the reference does not consistently establish the Boolean's effect."
+    },
+    {
+      "n": 91,
+      "where": "controls[2].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Agent settings > auto-creation controls automatic addition to new channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
+      "quote": "In the left rail navigation, select Teams apps > Agent settings. Toggle auto-creation to On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "controls[2].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "No automation equivalent for the auto-creation setting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Channel Agent\" \"auto-creation\" \"Set\" \"Graph\"; \"Channel Agent\" \"auto-creation\" MicrosoftTeams PowerShell reference. Read setup and Update-M365TeamsApp; Graph and PowerShell results give no operation setting auto-creation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "absence",
+      "claim": "An admin UI equivalent for the Teams Loop component setting is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"IsLoopEnabled\" admin center UI Teams Loop components. Read Loop admin configuration and search excerpts; the admin-center checkbox controls Loop workspaces, while Teams components use SharePoint PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "controls[3].api; Governance guidance: Before rollout; Governance controls table",
+      "type": "command",
+      "claim": "SharePoint PowerShell Set-SPOTenant -IsLoopEnabled $true enables Loop components in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
+      "quote": "To enable Loop components in Teams, run Set-SPOTenant -IsLoopEnabled $true.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "controls[3].note; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOTenant -IsLoopEnabled $false disables Loop components in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
+      "quote": "To disable Loop components in Teams, run Set-SPOTenant -IsLoopEnabled $false.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "controls[3].note; Governance controls table",
       "type": "applicability",
       "claim": "Multi-region organizations must disable Loop components in every region for consistent results.",
       "status": "supported",
@@ -1015,54 +1081,32 @@
       "fix": null
     },
     {
-      "n": 91,
-      "where": "controls[4].ui; Governance controls",
+      "n": 97,
+      "where": "controls[4].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Microsoft Purview portal > Data Lifecycle Management > Policies > Retention Policies reaches policies used for Channel Agent interaction retention.",
+      "claim": "Microsoft Purview portal > Data Lifecycle Management > Policies > Retention Policies reaches the policies for Channel Agent interactions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-teams-channel-agent",
       "quote": "In the Microsoft Purview portal, navigate to Data Lifecycle Management > Policies > Retention Policies and create a retention policy with the following policy location: - Teams chats for interactions with a channel agent",
       "severity": "minor",
-      "fix": "For a static policy, expand the path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams chats'. Add https://learn.microsoft.com/purview/create-retention-policies to sources."
+      "fix": "For a static policy, expand the path to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams chats'. Add https://learn.microsoft.com/purview/create-retention-policies to sources. The existing path stops on the correct policy page."
     },
     {
-      "n": 92,
-      "where": "controls[4].api; Governance controls",
+      "n": 98,
+      "where": "controls[4].api; Governance controls table",
       "type": "command",
       "claim": "New-RetentionComplianceRule -Name <String> -Policy <PolicyIdParameter> -RetentionDuration <days-or-Unlimited> -RetentionComplianceAction <Keep-or-KeepAndDelete> creates the retention rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule",
-      "quote": "New-RetentionComplianceRule -Name InternalCompanyRule -Policy \"Internal Company Policy\" -RetentionDuration Unlimited -RetentionComplianceAction Keep ... Valid values are: Delete, Keep, KeepAndDelete",
+      "quote": "New-RetentionComplianceRule -Name SeptOneYear -Policy \"Internal Company Policy\" -RetentionDuration 365 -RetentionComplianceAction KeepAndDelete -ExpirationDateOption ModificationAgeInDays",
       "severity": null,
       "fix": null
     },
     {
-      "n": 93,
-      "where": "controls[4].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The retention rule is applied to an existing retention policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule",
-      "quote": "The retention rule must be added to an existing retention policy using the Policy parameter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 94,
-      "where": "controls[4].note; Governance controls",
-      "type": "command",
-      "claim": "New-RetentionComplianceRule is a Security & Compliance PowerShell command.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule",
-      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 95,
-      "where": "controls[4].governs; Cost and licensing; Governance guidance; Governance controls",
+      "n": 99,
+      "where": "controls[4].governs; Cost and licensing; Governance guidance: At rollout",
       "type": "applicability",
-      "claim": "Channel Agent interactions use retention policies with the Teams chats location.",
+      "claim": "Channel Agent interactions are retained or deleted through the Teams chats retention-policy location.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-teams-channel-agent",
       "quote": "For Channel Agent in Teams interactions, use a retention policy with the Teams chats option.",
@@ -1070,65 +1114,32 @@
       "fix": null
     },
     {
-      "n": 96,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The setup page says blocking all apps for the organization also blocks Channel Agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
-      "quote": "However, if all apps are blocked for your organization, Channel Agents are also blocked.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 97,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The management overview says built-in agents are managed on Built-in Teams agents, not Manage apps or the Microsoft apps setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "These agents are no longer controlled by the Microsoft apps setting. ... Built-in Teams agents like Channel Agent ... are managed from the Built-In Teams agents page, not the Manage apps page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 98,
-      "where": "Governance controls: web search",
-      "type": "applicability",
-      "claim": "The setup page points to the Allow web search in Copilot policy as the control for web search.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
-      "quote": "The primary way that IT admins can control access to web search is by using the Allow web search in Copilot policy",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 99,
-      "where": "Governance controls: web search",
-      "type": "admin-path",
-      "claim": "Allow web search in Copilot is available in Cloud Policy service for Microsoft 365.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
-      "quote": "the Allow web search in Copilot policy, which is available only in Cloud Policy service for Microsoft 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 100,
-      "where": "Governance controls: web search",
-      "type": "applicability",
-      "claim": "The web-search policy applies to Microsoft Copilot and Microsoft Copilot Chat.",
+      "where": "controls[4].note; Governance controls table",
+      "type": "command",
+      "claim": "The retention rule must be added to an existing policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
-      "quote": "This policy applies to both Microsoft Copilot and Microsoft Copilot Chat.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule",
+      "quote": "The retention rule must be added to an existing retention policy using the Policy parameter. Only one rule can be added to each retention policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 101,
+      "where": "controls[4].note; Governance controls table",
+      "type": "command",
+      "claim": "New-RetentionComplianceRule is available in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 102,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Creating a retention policy also requires New-RetentionComplianceRule.",
+      "claim": "Creating a retention policy also requires a retention rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy",
       "quote": "Creating a new policy also requires use of the New-RetentionComplianceRule cmdlet.",
@@ -1136,69 +1147,124 @@
       "fix": null
     },
     {
-      "n": 102,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 2025-09-24 at 23:15:27.",
+      "n": 103,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The Teams app overview says built-in Teams agents are no longer governed by the Microsoft apps setting.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2025-09-24T23:15:27\"",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "These agents are no longer controlled by the Microsoft apps setting. You now manage them from the dedicated Built-in Teams agents page in the Teams admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 103,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The setup page points to Microsoft's Copilot licensing page for the eligible base-license list.",
+      "n": 104,
+      "where": "controls[1].note; Governance controls",
+      "type": "admin-path",
+      "claim": "The Teams app overview places built-in agents, including Channel Agent, on Built-in Teams agents rather than Manage apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Built-in Teams agents like Channel Agent, Facilitator, and other built-in agents available across chats, channels, and meetings are managed from the Built-In Teams agents page, not the Manage apps page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 105,
+      "where": "Governance controls: web search",
+      "type": "applicability",
+      "claim": "Allow web search in Copilot is the documented admin policy referenced for managing the agent's web search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "The primary way that IT admins can control access to web search is by using the Allow web search in Copilot policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 106,
+      "where": "Governance controls: web search",
+      "type": "admin-path",
+      "claim": "Allow web search in Copilot is available in Cloud Policy service for Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "which is available only in Cloud Policy service for Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 107,
+      "where": "Governance controls: web search",
+      "type": "applicability",
+      "claim": "The web-search policy applies to both Microsoft Copilot and Microsoft Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
+      "quote": "This policy applies to both Microsoft Copilot and Microsoft Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 108,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "No admin setting for the 24-hour meeting-summary approval window is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Channel Agent\" \"24-hour\" setting administrator; \"Channel Agent\" \"24 hours\" admin setting approval email scheduling. Read setup and returned Learn excerpts; they describe the fixed window but no administrator setting for it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 109,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The setup page says that blocking all apps for the organization also blocks Channel Agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
-      "quote": "For the list of eligible base licenses, see Understand licensing requirements for Microsoft Copilot",
+      "quote": "However, if all apps are blocked for your organization, Channel Agents are also blocked.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T13:40:02.931Z",
+    "at": "2027-01-02T02:51:17.773Z",
     "summary": {
       "links": 9,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 4,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 4,
       "apiCalls": 4,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 4,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/ai-teams-channel-agent",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/manage-public-web-access",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=502526",
@@ -1207,13 +1273,13 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1222,29 +1288,33 @@
         "side": "ui",
         "governs": "Who can use Channel Agent (everyone, specific users or groups, or no one)",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-apps",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Teams apps",
           "Built-in Teams agents",
           "Edit availability"
         ],
-        "missing": []
+        "missing": [
+          "Teams apps",
+          "Built-in Teams agents",
+          "Edit availability"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Who can use Channel Agent (everyone, specific users or groups, or no one)",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-        "reachable": true,
+        "reachable": false,
         "token": "Update-M365TeamsApp",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether the Channel Agent app is allowed or blocked, as the setup page gives it",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Teams apps",
           "Manage apps",
@@ -1252,60 +1322,74 @@
           "Actions",
           "Allow or Block"
         ],
-        "missing": []
+        "missing": [
+          "Teams apps",
+          "Manage apps",
+          "Channel Agent",
+          "Actions",
+          "Allow or Block"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether the Channel Agent app is allowed or blocked, as the setup page gives it",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-        "reachable": true,
+        "reachable": false,
         "token": "Update-M365TeamsApp",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether a Channel Agent is added automatically to each new channel",
         "docs": "https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Teams apps",
           "Agent settings",
           "auto-creation"
         ],
-        "missing": []
+        "missing": [
+          "Teams apps",
+          "Agent settings",
+          "auto-creation"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Whether Loop experiences in Teams are on, which Channel Agents need in meetings",
         "docs": "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-SPOTenant",
-        "found": true
+        "found": false
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Retention of Channel Agent interactions under the Teams chats location",
         "docs": "https://learn.microsoft.com/purview/ai-teams-channel-agent",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Data Lifecycle Management",
           "Policies",
           "Retention Policies"
         ],
-        "missing": []
+        "missing": [
+          "Data Lifecycle Management",
+          "Policies",
+          "Retention Policies"
+        ]
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Retention of Channel Agent interactions under the Teams chats location",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule",
-        "reachable": true,
+        "reachable": false,
         "token": "New-RetentionComplianceRule",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1337,6 +1421,12 @@
     },
     {
       "date": "2026-12-17",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

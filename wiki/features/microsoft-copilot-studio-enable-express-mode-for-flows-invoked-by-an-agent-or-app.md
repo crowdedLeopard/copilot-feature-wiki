@@ -67,12 +67,12 @@ controls:
       docs: "https://learn.microsoft.com/power-platform/admin/manage-power-automate"
     api:
       kind: "powershell"
-      call: "Disable-AdminFlow -EnvironmentName <environment name> -FlowName <flow name>"
+      call: "Disable-AdminFlow -EnvironmentName <environment ID> -FlowName <flow ID>"
       docs: "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/disable-adminflow"
     note: "Environment Admin, Global admin or Power Platform admin. Stops the whole flow; it does not turn off express mode alone."
 confidence: "high"
 created: "2026-11-18"
-updated: "2026-12-05"
+updated: "2027-01-02"
 roadmapModified: "2026-07-10T21:58:35"
 changes:
   - date: "2026-11-18"
@@ -97,19 +97,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
   - date: "2027-01-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 80 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2027-01-02"
+    note: "Corrected the Disable-AdminFlow command: -EnvironmentName and -FlowName take the environment ID and flow ID, not display names."
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2027-01-02"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 79
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "50cc4cd953172cf9facb832c01693235"
+  contradicted: 0
+  attempts: 0
+  hash: "4cd5714cb45317ae04e7712e580c6b3f"
 ---
 
 ## What's changing
@@ -185,7 +189,7 @@ The meter is therefore the one Copilot Studio flows already use, counted per act
 <tbody>
 <tr><td data-label="Control"><strong>Whether express mode is turned on for an individual agent flow</strong><br><small class="controls__note">Maker-side, preview. Also available on the trigger card in the flow designer. Learn documents no API for the toggle at the time of writing.</small></td><td data-label="Admin UI"><strong>Copilot Studio (maker)</strong><br>Workflows › flow › Overview › Details › Edit › Express mode <a href="https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Tenant or environment switch for express mode</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no administrator setting for express mode at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether a flow runs at all (existing control, not specific to express mode)</strong><br><small>Environment</small><br><small class="controls__note">Environment Admin, Global admin or Power Platform admin. Stops the whole flow; it does not turn off express mode alone.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Resources › Flows › flow › Disable <a href="https://learn.microsoft.com/power-platform/admin/manage-power-automate" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Disable-AdminFlow -EnvironmentName &lt;environment name&gt; -FlowName &lt;flow name&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/disable-adminflow" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a flow runs at all (existing control, not specific to express mode)</strong><br><small>Environment</small><br><small class="controls__note">Environment Admin, Global admin or Power Platform admin. Stops the whole flow; it does not turn off express mode alone.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Resources › Flows › flow › Disable <a href="https://learn.microsoft.com/power-platform/admin/manage-power-automate" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Disable-AdminFlow -EnvironmentName &lt;environment ID&gt; -FlowName &lt;flow ID&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/disable-adminflow" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -204,10 +208,4 @@ The nearest existing administrator control stops a whole flow, so it is a blunt 
 risk: Low. Makers choose it flow by flow, and Microsoft's page describes no new data access; the exposure is flows failing at the documented express mode limits.
 cost: Variable. Express mode adds no surcharge, but flow actions remain subject to Copilot Studio metering and its documented exemptions.
 impact: Low. Makers who build agent flows notice it; Microsoft documents it as a per-flow toggle, and flow response failures can affect the calling agent or app.
--->
-
-<!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api; Governance controls / command: Disable-AdminFlow -EnvironmentName <environment name> -FlowName <flow name> stops the flow using environment and flow names as its target values. | Found: -EnvironmentName: Environment ID where the specified flow is located. -FlowName: Specifies the flow ID. The Disable-AdminFlow cmdlet stops the specified flow. | Fix: Replace the call in controls[2].api and the rendered table with 'Disable-AdminFlow -EnvironmentName <environment ID> -FlowName <flow ID>'. The cited reference requires IDs rather than display names; the cmdlet, parameters and stopping operation are otherwise correct. | Source: https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/disable-adminflow
 -->

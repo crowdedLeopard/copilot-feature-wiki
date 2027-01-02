@@ -85,15 +85,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 86 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 97 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 85
+  claims: 97
+  confirmed: 96
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -193,8 +195,8 @@ cost: Low. The Power Platform export page requires a Managed Environment, which 
 impact: Low. Only Power Platform and tenant administrators call the export; makers and users see no change.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support / behaviour: Exports are the only copy of older history. | Found: Searched: "Monitor" "older history" "export" "Power Platform". Read both export pages, Monitor overview and tenant-level analytics. They establish retention, deletion and external storage, but do not establish exports as the only possible copy of older history. | Fix: Replace the bullet with: "Turning off tenant-level analytics permanently deletes the tenant-level aggregated data." Remove the clause "so exports are the only copy of older history".
+- [unsupported, major] Risk assessment: Change & support / behaviour: Exports are the only copy of older history. | Found: Searched: Power Platform Monitor older history export only copy retention. Read both export pages, Monitor overview and tenant-level analytics. They state retention, deletion and external storage, not that exports are the only possible copy. | Fix: Replace the bullet with: "Turning off tenant-level analytics permanently deletes the tenant-level aggregated data." Remove "so exports are the only copy of older history".
 -->

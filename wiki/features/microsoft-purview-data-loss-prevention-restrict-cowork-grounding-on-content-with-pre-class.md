@@ -92,15 +92,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,8 +201,8 @@ cost: Low. The Purview service description lists DLP to restrict Copilot from pr
 impact: Low. Compliance and security admins configure it; users notice only where a policy keeps content out of their Cowork responses.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: definition of SITs / behaviour: Sensitive information types are the patterns Purview uses to recognise sensitive data. | Found: Sensitive information types (SITs) are pattern-based classifiers. They detect sensitive information like social security, credit card, or bank account numbers to identify sensitive items | Fix: Add https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about to sources to support the definition of sensitive information types. | Source: https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about
+- [supported, minor] What's changing: definition of SITs / behaviour: Sensitive information types are patterns Purview uses to recognise sensitive data. | Found: Sensitive information types (SITs) are pattern-based classifiers. They detect sensitive information like social security, credit card, or bank account numbers to identify sensitive items | Fix: Add https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about to sources to support the definition of sensitive information types. | Source: https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about
 -->

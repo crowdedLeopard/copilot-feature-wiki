@@ -2,8 +2,8 @@
   "slug": "microsoft-purview-insider-risk-management-insider-risk-management-for-agents",
   "roadmapId": 545063,
   "title": "Microsoft Purview Insider Risk Management: monitor agents (GCC, GCC High and DoD)",
-  "status": "verified",
-  "date": "2026-12-25",
+  "status": "verified-with-gaps",
+  "date": "2027-01-02",
   "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 80,
-    "confirmed": 80,
+    "claims": 84,
+    "confirmed": 84,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 2
   },
-  "summary": "The briefing passes: its control paths, audit command, default state and licensing statements are supported. It explicitly reports the differences between the roadmap and Learn on maturity and GCC availability.",
+  "summary": "The briefing passes: the roadmap facts, default policy behavior, licensing statements and auditing controls are supported. Two minor corrections remain: the policy route stops at the dashboard, and the agent registry documentation describes AI observability risk levels differently from the cited Purview guidance.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; rationale: risk",
+      "where": "summary; What's changing; title",
       "type": "record",
-      "claim": "Microsoft Purview Insider Risk Management is being extended from users to AI agents.",
+      "claim": "Microsoft Purview Insider Risk Management is being extended from users to agents.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Purview Insider Risk Management is being expanded to agents",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap describes indicators specific to agents.",
+      "claim": "The roadmap describes agent-specific indicators.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "with specific indicators and insider risk score built for agents based on agentic activities.",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap describes an agent insider risk score based on agentic activities.",
+      "claim": "The roadmap describes an insider risk score built for agents from agentic activity.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "insider risk score built for agents based on agentic activities.",
@@ -59,12 +59,12 @@
     },
     {
       "n": 4,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap says agents can access enterprise data.",
+      "where": "Scope: Prerequisites",
+      "type": "applicability",
+      "claim": "Monitoring agents requires completing the Get started with Insider Risk Management setup steps.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "These agents can interpret intent, access and manipulate enterprise data, execute actions and even make real-time decisions.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
+      "quote": "Before you begin monitoring agents in your organization, you must complete the steps provided in Get started with Insider Risk Management.",
       "severity": null,
       "fix": null
     },
@@ -72,10 +72,10 @@
       "n": 5,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says agents can manipulate enterprise data.",
+      "claim": "The roadmap says agents can access enterprise data.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "These agents can interpret intent, access and manipulate enterprise data, execute actions and even make real-time decisions.",
+      "quote": "access and manipulate enterprise data",
       "severity": null,
       "fix": null
     },
@@ -83,21 +83,21 @@
       "n": 6,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap compares agents' behaviour with human insiders.",
+      "claim": "The roadmap says agents can manipulate enterprise data.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "In many ways, they operate like human insiders only with machine-speed data processing capabilities.",
+      "quote": "access and manipulate enterprise data",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "title; summary; front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Roadmap item 545063 lists GCC, GCC High and DoD.",
+      "where": "Cost and licensing; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "The setup page links subscription requirements for Insider Risk Management.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\n    \"GCC\",\n    \"GCC High\",\n    \"DoD\"\n  ]",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "For more information about subscriptions and licensing, see the subscription requirements for Insider Risk Management.",
       "severity": null,
       "fix": null
     },
@@ -105,7 +105,29 @@
       "n": 8,
       "where": "What's changing",
       "type": "record",
-      "claim": "The other roadmap item for Insider Risk Management for agents, 516032, lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap compares agents to human insiders.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In many ways, they operate like human insiders only with machine-speed data processing capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Roadmap item 545063 lists GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 545063; \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The other roadmap item, 516032, describes the same agent capability for Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"id\": 516032; \"title\": \"Microsoft Purview: Insider Risk Management-Insider risk management for agents\"; \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -113,40 +135,40 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\",\n  \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target date is October CY2026.",
@@ -157,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 15,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "This roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -168,76 +190,76 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Why it matters; Governance guidance; Open questions",
-      "type": "availability",
-      "claim": "Learn labels the Risky Agents policy as preview, unlike the roadmap's General Availability phase.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "The Risky Agents (preview) policy provides out-of-the-box coverage for common risk scenarios associated with AI agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "The Risky Agents policy detects risky prompts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "By default, the policy detects:\n\n- Risky prompts",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 16,
-      "where": "What's changing; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "The Risky Agents policy detects agents generating sensitive responses.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-11-04T00:02:09.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "- Agents generating sensitive responses",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-04T00:02:09\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing",
+      "where": "What's changing; sources",
       "type": "behaviour",
-      "claim": "The Risky Agents policy detects agents accessing sensitive data.",
+      "claim": "Microsoft Learn documents this capability in Monitoring agents in Insider Risk Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "- Agents accessing sensitive data",
+      "quote": "Microsoft Purview Insider Risk Management enables organizations to identify, investigate, and respond to potential insider risks across users and agents.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing; Why it matters",
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "The Risky Agents policy detects access to risky websites.",
+      "claim": "The Risky Agents policy detects risky prompts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "- Accessing risky websites",
+      "quote": "By default, the policy detects:\n- Risky prompts",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Risky Agents detections include access to sensitive or priority SharePoint files.",
+      "claim": "The Risky Agents policy detects agents generating sensitive responses.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
-      "quote": "This policy detects risky prompts, agents generating sensitive responses, agents accessing sensitive or priority SharePoint files, agents accessing risky websites, and agents sharing SharePoint files with people outside of the organization.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
+      "quote": "Agents generating sensitive responses",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Risky Agents policy detects agents accessing sensitive data, including sensitive or priority SharePoint files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
+      "quote": "agents accessing sensitive or priority SharePoint files",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The Risky Agents policy detects agents accessing risky websites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
+      "quote": "Accessing risky websites",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Risky Agents detects agents sharing SharePoint files with people outside the organisation.",
+      "claim": "The policy templates page describes detection of agents sharing SharePoint files outside the organization.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
       "quote": "agents sharing SharePoint files with people outside of the organization.",
@@ -245,10 +267,21 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Risky Agents tracks activity above the agent's usual activity for the day.",
+      "claim": "The Risky Agents policy tracks activity above the agent's baseline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
+      "quote": "It also tracks activity above the agent's baseline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The above-baseline agent activity detection is described in terms of the agent's usual activity for the day.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
       "quote": "Activity is above agent's usual activity for the day",
@@ -256,117 +289,172 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "Copilot Studio agents are supported by the Risky Agents preview policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "The Risky Agents (preview) policy supports the following agent types:\n\n- Copilot Studio agents",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "Microsoft Foundry agents are supported by the Risky Agents preview policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "- Microsoft Foundry agents",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "Agents built using the P4AI SDK are supported by the Risky Agents preview policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "- Agents built using the P4AI SDK",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 25,
-      "where": "What's changing; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Agent alerts use the standard Insider Risk Management alert investigation workflow.",
+      "where": "What's changing; Scope: Agents; Governance guidance",
+      "type": "availability",
+      "claim": "The Risky Agents preview policy supports Copilot Studio agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "When the Risky Agents (preview) policy detects relevant activity, alerts are generated within Insider Risk Management. These alerts can be reviewed and investigated using the standard alert investigation workflow.",
+      "quote": "The Risky Agents (preview) policy supports the following agent types:\n- Copilot Studio agents",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "What's changing; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Insider Risk Management shares calculated agent risk with Data Security Posture Management for AI.",
+      "where": "What's changing; Scope: Agents; Governance guidance",
+      "type": "availability",
+      "claim": "The Risky Agents preview policy supports Microsoft Foundry agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "Agent risk calculated in Microsoft Purview Insider Risk Management is shared with the following solutions:\n\n- Data Security Posture Management for AI",
+      "quote": "Microsoft Foundry agents",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What's changing; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Insider Risk Management shares calculated agent risk with the Microsoft 365 admin center.",
+      "where": "What's changing; Scope: Agents",
+      "type": "availability",
+      "claim": "The Risky Agents preview policy supports agents built using the P4AI SDK.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "Agent risk calculated in Microsoft Purview Insider Risk Management is shared with the following solutions:\n\n- Data Security Posture Management for AI\n- Microsoft 365 admin center",
+      "quote": "Agents built using the P4AI SDK",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "front matter: defaultState; Why it matters; Cost and licensing; rationale: risk",
-      "type": "default",
-      "claim": "The Risky Agents preview policy is on by default for organisations with supported licences, automatically present and ready to generate alerts when the service is set up.",
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Risky Agents policy generates Insider Risk Management alerts when it detects relevant activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "The Risky Agents (preview) policy is available by default to all organizations with supported licenses. When the service is set up, this policy is automatically present and ready to generate alerts based on observed agent activity.",
+      "quote": "When the Risky Agents (preview) policy detects relevant activity, alerts are generated within Insider Risk Management.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Scope: Prerequisites",
-      "type": "applicability",
-      "claim": "Monitoring agents requires completing the Get started with Insider Risk Management steps.",
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Agent alerts can be reviewed and investigated through the standard Insider Risk Management alert workflow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "Before you begin monitoring agents in your organization, you must complete the steps provided in Get started with Insider Risk Management.",
+      "quote": "These alerts can be reviewed and investigated using the standard alert investigation workflow.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What's changing; Why it matters; Scope: Clouds",
-      "type": "absence",
-      "claim": "The Monitoring agents in Insider Risk Management page names no cloud or separate cloud-specific rollout.",
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Agent risk calculated in Insider Risk Management is shared with Data Security Posture Management for AI.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Insider Risk Management Risky Agents GCC GCC High DoD availability cloud. Read the full monitoring-agents page; it gives no cloud names or cloud-specific rollout. The separate Agent 365 GCC entry is reported by the briefing.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
+      "quote": "Agent risk calculated in Microsoft Purview Insider Risk Management is shared with the following solutions:\n- Data Security Posture Management for AI",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Learn does not publish an IRM-specific agent scoring formula.",
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Agent risk calculated in Insider Risk Management is shared with the Microsoft 365 admin center.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: agent Insider Risk Management scoring formula. Read monitoring-agents, policy-templates, policies, ai-agent-365 and agent-registry-overview. Results describe indicators, IRM risk levels and separate Dynamic agent risk, not an IRM-specific agent scoring formula.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
+      "quote": "Agent risk calculated in Microsoft Purview Insider Risk Management is shared with the following solutions:\n- Data Security Posture Management for AI\n- Microsoft 365 admin center",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
+      "where": "What's changing; Why it matters; Governance guidance: After rollout; Open questions",
+      "type": "availability",
+      "claim": "Learn labels the Risky Agents policy preview, unlike the roadmap's General Availability phase.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
+      "quote": "The Risky Agents (preview) policy provides out-of-the-box coverage for common risk scenarios associated with AI agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The agent monitoring policy is on by default once Insider Risk Management is set up with supported licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
+      "quote": "When the service is set up, this policy is automatically present and ready to generate alerts based on observed agent activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Cost and licensing",
+      "type": "licensing",
+      "claim": "Learn says the Risky Agents preview policy is available by default to all organizations with supported licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
+      "quote": "The Risky Agents (preview) policy is available by default to all organizations with supported licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The default policy is automatically present and ready to generate alerts from observed agent activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
+      "quote": "When the service is set up, this policy is automatically present and ready to generate alerts based on observed agent activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Why it matters; Scope: Clouds",
+      "type": "absence",
+      "claim": "The monitoring-agents page names no cloud and gives no separate cloud-specific rollout details.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management agent risk score calculation formula GCC GCC High DoD. Opened Monitoring agents in Insider Risk Management in full; it contains no cloud names or cloud-specific rollout details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "An IRM-specific agent risk scoring formula is not published in the checked Learn documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Risky Agents\" \"risk score\" \"calculated\"; Insider Risk Management agent risk score calculation formula GCC GCC High DoD. Read monitoring-agents, policy templates, policy indicators and ai-agent-365; no IRM-specific agent scoring formula found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Full prompt and response content is unavailable for investigation when guest users interact with agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
+      "quote": "When guest users are interacting with agents, the full prompt and response content isn't available for investigation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "For guest interactions, only indicators of sensitive information detected in prompts and responses are shown.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
+      "quote": "Instead, only indicators of sensitive information detected in those prompts and responses are shown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "Why it matters; Risk assessment: Change & support",
       "type": "role",
       "claim": "Administrative units are not supported for agent alerts.",
@@ -377,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 41,
       "where": "Why it matters; Risk assessment: Change & support",
       "type": "role",
-      "claim": "Scoped analysts cannot see agent-related alerts.",
+      "claim": "A scoped analyst cannot see agent-related alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
       "quote": "If a scoped analyst is signing in, then they can't see agent related alerts.",
@@ -388,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 42,
       "where": "Risk assessment: Change & support",
       "type": "role",
-      "claim": "Unscoped users with alert-investigation permissions can see agent alerts.",
+      "claim": "Unscoped users with alert-investigation permissions can access agent alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "Members who aren't assigned administrative units are unrestricted administrators and have access to all settings, policies, and user data.",
@@ -399,41 +487,8 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Analysts can review detected agent activity through alert investigation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "Through alert investigation, analysts can:\n\n- Review details of the detected activity.\n- Understand the context of agent behavior.\n- Determine whether further action is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Full prompt and response content is unavailable for investigating guest users' agent interactions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "When guest users are interacting with agents, the full prompt and response content isn't available for investigation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "For guest interactions, only indicators of sensitive information detected in the prompts and responses are shown.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-      "quote": "Instead, only indicators of sensitive information detected in those prompts and responses are shown.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Security & identity; Governance controls; rationale: risk",
+      "n": 43,
+      "where": "Risk assessment: Security & identity; rationale: risk",
       "type": "role",
       "claim": "The Insider Risk Management role group can access and investigate alerts.",
       "status": "supported",
@@ -443,8 +498,8 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Security & identity; Governance controls; rationale: risk",
+      "n": 44,
+      "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "The Insider Risk Management Analysts role group can access and investigate alerts.",
       "status": "supported",
@@ -454,8 +509,8 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Security & identity; Governance controls; rationale: risk",
+      "n": 45,
+      "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "The Insider Risk Management Investigators role group can access and investigate alerts.",
       "status": "supported",
@@ -465,32 +520,21 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 46,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Global Administrator alone does not grant access to investigate Insider Risk Management alerts.",
+      "claim": "Global Administrator alone does not grant Insider Risk Management alert-investigation access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Members of the following roles can assign users to Insider Risk Management role groups and have the same solution permissions included with the Insider Risk Management Admins role group:\n\n- Microsoft Entra ID Global Administrator",
+      "quote": "Members of the following roles can assign users to Insider Risk Management role groups and have the same solution permissions included with the Insider Risk Management Admins role group:\n- Microsoft Entra ID Global Administrator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The agent monitoring page describes detection and investigation rather than blocking or remediating the agent.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Insider Risk Management Risky Agents monitoring end user experience block remediation default policy disable scope. Read monitoring-agents in full; no blocking/remediation control there. Entra results concern separate agent identity controls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout; controls[0]",
+      "n": 47,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Learn offers a custom Insider Risk Management policy when the default Risky Agents policy does not meet requirements.",
+      "claim": "Learn permits a custom Insider Risk Management policy when the default agent policy does not meet organizational requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
       "quote": "If the default policy doesn't meet your organizational requirements, you can create a custom Insider Risk Management policy to better align with your risk posture or investigation needs.",
@@ -498,43 +542,54 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "Administrators must verify that the organisation has a supported Insider Risk Management subscription.",
+      "n": 48,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The agent monitoring page describes alert investigation rather than blocking or remediating an agent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "To access and use Insider Risk Management, administrators need to verify their organization has a supported subscription and assign the appropriate licenses to users.",
+      "source": null,
+      "quote": "Searched: \"Risky Agents\" \"disable\" \"policy\"; \"Insider Risk Management\" \"user experience\" changes. Read monitoring-agents in full: it documents investigation and deciding whether further action is required, not an agent blocking or remediation operation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 49,
+      "where": "Cost and licensing; Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "Administrators must verify that their organization has a supported Insider Risk Management subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "To access and use Insider Risk Management, administrators need to verify their organization has a supported subscription",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The setup page requires assigning appropriate licences to users.",
+      "claim": "The setup page requires assigning appropriate licenses to users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "administrators need to verify their organization has a supported subscription and assign the appropriate licenses to users.",
+      "quote": "assign the appropriate licenses to users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 51,
       "where": "Cost and licensing; Governance guidance: Before rollout",
       "type": "licensing",
-      "claim": "The setup page links to subscription requirements for Insider Risk Management.",
+      "claim": "The agent monitoring page points to the setup page's subscriptions and licensing section.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "For more information about subscriptions and licensing, see the subscription requirements for Insider Risk Management.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
+      "quote": "For information about subscriptions, licensing, and permissions, see Subscriptions and licensing and Permissions in Insider Risk Management.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 52,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The setup page suggests Microsoft 365 Enterprise E5 for organisations wanting to try Insider Risk Management.",
+      "claim": "The setup page suggests Microsoft 365 Enterprise E5 for organizations wanting to try Insider Risk Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "If you don't have an existing Microsoft 365 Enterprise E5 plan and want to try Insider Risk Management, you can add Microsoft 365 to your existing subscription or sign up for a trial of Microsoft 365 Enterprise E5.",
@@ -542,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 53,
       "where": "Cost and licensing; Governance guidance: Before rollout; rationale: cost",
       "type": "licensing",
-      "claim": "Some Insider Risk Management indicators require enabling pay-as-you-go billing.",
+      "claim": "Some Insider Risk Management indicators are available only with pay-as-you-go billing enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Some indicators included in Insider Risk Management are only available if you enable the pay-as-you-go billing model for your organization.",
@@ -553,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "front matter: licensing.model; front matter: licensing.notes; Cost and licensing",
+      "n": 54,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The mixed licensing model reflects the documented use of pay-as-you-go billing, per-user licensing, or both for Insider Risk Management.",
+      "claim": "The mixed licensing model reflects Insider Risk Management using pay-as-you-go billing, per-user licensing or both.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "This feature uses pay-as-you-go billing or per-user licensing for Microsoft Purview capabilities or both.",
@@ -564,21 +619,21 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 55,
       "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "The Usage center in the Microsoft Purview portal shows pay-as-you-go and per-user licensing usage.",
+      "type": "cost",
+      "claim": "The Microsoft Purview portal Usage center shows pay-as-you-go and per-user licensing usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-usage",
-      "quote": "The Usage center in the Microsoft Purview portal helps you understand and manage your usage for both billing models. You can view your pay-as-you-go billing usage and your per-user licensing usage for Microsoft Purview capabilities.",
+      "quote": "You can view your pay-as-you-go billing usage and your per-user licensing usage for Microsoft Purview capabilities.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 56,
       "where": "Cost and licensing",
       "type": "availability",
-      "claim": "The Microsoft Purview Usage center is in preview.",
+      "claim": "The Usage center feature is in preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-usage",
       "quote": "The Microsoft Purview Usage center feature is in preview.",
@@ -586,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 57,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The Purview service description says agent capabilities on Microsoft Foundry and Entra-connected AI apps will be supported by Microsoft 365 E7 and Agent365 SKUs.",
+      "claim": "The Purview service description says in future tense that agent capabilities for Foundry and Entra-connected AI apps will be supported by Microsoft 365 E7.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "Microsoft Purview security and compliance capabilities for agents on Microsoft Foundry and Entra-connected AI apps will be supported by Microsoft 365 E7 and Agent365 SKUs.",
@@ -597,7 +652,18 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 58,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Purview service description also names future Agent365 SKU support for these agent workloads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft Purview security and compliance capabilities for agents on Microsoft Foundry and Entra-connected AI apps will be supported by Microsoft 365 E7 and Agent365 SKUs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The Microsoft Agent 365 service description lists extending Insider Risk Management to agents as a premium capability.",
@@ -608,43 +674,43 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 60,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Agent 365 is available as a stand-alone subscription.",
+      "claim": "Agent 365 is available as a stand-alone subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Microsoft Agent 365 is available as a stand-alone subscription for use with eligible Microsoft 365 subscriptions and is also included with Microsoft 365 E7.",
+      "quote": "Microsoft Agent 365 is available as a stand-alone subscription for use with eligible Microsoft 365 subscriptions",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 61,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Agent 365 is included with Microsoft 365 E7.",
+      "claim": "Agent 365 is included with Microsoft 365 E7.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "Microsoft Agent 365 is available as a stand-alone subscription for use with eligible Microsoft 365 subscriptions and is also included with Microsoft 365 E7.",
+      "quote": "is also included with Microsoft 365 E7.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 62,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "A rate or meter specific to Risky Agents monitoring is not yet published.",
+      "claim": "A rate or meter specific to Risky Agents monitoring is not published in the checked documentation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview Insider Risk Management Risky Agents agent monitoring pricing meter rate. Read monitoring-agents, configure, both service descriptions, purview-billing-usage and purview-billing-models; general IRM processing units are documented, not a Risky Agents-specific meter or rate.",
+      "quote": "Searched: Insider Risk Management Risky Agents monitoring pricing meter pay as you go. Read configure, purview-billing-usage, purview-billing-models and both service descriptions. General IRM processing-unit billing is documented; no Risky Agents-specific rate or meter found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 63,
       "where": "Cost and licensing",
       "type": "record",
-      "claim": "The roadmap record provides no licence information.",
+      "claim": "The supplied roadmap record contains no licensing information.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Purview Insider Risk Management is being expanded to agents, with specific indicators and insider risk score built for agents based on agentic activities.",
@@ -652,10 +718,87 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Scope: Prerequisites; controls[1]; Governance guidance; Governance controls",
+      "n": 64,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The Agent 365 service description separately lists GCC availability as No for extending Insider Risk Management to agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
+      "quote": "| Extend Insider Risk Management to agents: detect anomalous and risky agent activities | Purview | No | Yes | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Accessing and configuring recommended actions requires the Insider Risk Management or Insider Risk Management Admins role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "To access and configure recommended actions, users must be assigned to the Insider Risk Management or Insider Risk Management Admins role groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "The Microsoft Purview route Insider Risk Management > Policies > Agent policy reaches the agent-policy dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "Go to the Insider Risk Management solution.\nSelect Policies in the left navigation.\nYour policies are separated into two categories: User policy and Agent policy.",
+      "severity": "minor",
+      "fix": "For viewing a policy's details, extend controls[0].ui.path and the rendered route to 'Insider Risk Management > Policies > Agent policy > policy'. Keep the note that selecting a policy opens its details; the cited policies page documents this selection."
+    },
+    {
+      "n": 67,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Policies dashboard separates User policy and Agent policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "Your policies are separated into two categories: User policy and Agent policy. Switch between the two to locate relevant policy details. Agent policy covers agents from Microsoft Copilot Studio and Microsoft Foundry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No API for managing Insider Risk Management policies, including agent policies, is documented in the checked references.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management agent policies PowerShell Microsoft Graph API; \"Insider Risk Management\" \"policies\" \"PowerShell\" \"API\"; site:learn.microsoft.com/powershell \"Insider Risk Management\" policy cmdlet. Read policies; no policy-management operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "A setting or API specifically turning off the default Risky Agents policy is not documented in the checked references.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Risky Agents\" \"disable\" \"policy\"; site:learn.microsoft.com/purview \"Risky Agents\" \"scope\" \"disable\". Read monitoring-agents and policies. Generic policy deletion and Entra agent disabling do not document disabling this default policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "A setting or API specifically scoping the default Risky Agents policy to selected agents is not documented in the checked references.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management agent policies PowerShell Microsoft Graph API Risky Agents disable scope; site:learn.microsoft.com/purview \"Risky Agents\" \"scope\" \"disable\". Read monitoring-agents and policies; no default Risky Agents scoping setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[1].governs; Scope: Prerequisites; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "Insider Risk Management policies and analytics scans use the Microsoft 365 audit log to detect risk activities, making auditing a prerequisite.",
+      "claim": "Auditing is a prerequisite because Insider Risk Management policies and analytics use the Microsoft 365 audit log.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Turn on auditing: When turned on, Microsoft 365 records user and admin activity in your organization to the audit log. Insider risk policies and analytics scans use this log to detect risk activities.",
@@ -663,140 +806,30 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Scope: Prerequisites",
-      "type": "default",
-      "claim": "Microsoft documents auditing as enabled by default for Microsoft 365 organisations, subject to the exceptions the briefing names.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Audit logging is on by default for Microsoft 365 organizations. However, when you set up a new Microsoft 365 organization, verify the auditing status for your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Scope: Prerequisites",
-      "type": "default",
-      "claim": "Auditing is not enabled by default for Microsoft 365 Business Basic, Business Standard and Business Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Auditing isn't enabled by default for Small and Medium Business (SMB) licenses, including Microsoft 365 Business Basic, Business Standard, and Business Premium.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Scope: Prerequisites",
-      "type": "default",
-      "claim": "Unmanaged tenants using free enterprise licence trials do not have auditing enabled by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Additionally, unmanaged tenants that use free trials of enterprise licenses don't have auditing enabled by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Membership in the Insider Risk Management role group permits accessing and configuring recommended actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "To access and configure recommended actions, users must be assigned to the Insider Risk Management or Insider Risk Management Admins role groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Membership in the Insider Risk Management Admins role group permits accessing and configuring recommended actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-      "quote": "To access and configure recommended actions, users must be assigned to the Insider Risk Management or Insider Risk Management Admins role groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls table",
+      "n": 72,
+      "where": "controls[1].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Microsoft Purview portal > Insider Risk Management > Policies > Agent policy reaches the agent-policy dashboard described in the row's note.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
-      "quote": "Go to the Insider Risk Management solution. Select Policies in the left navigation. Your policies are separated into two categories: User policy and Agent policy. Switch between the two to locate relevant policy details.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[0].note; Governance controls table",
-      "type": "applicability",
-      "claim": "The Agent policy dashboard category covers Copilot Studio and Microsoft Foundry agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
-      "quote": "Agent policy covers agents from Microsoft Copilot Studio and Microsoft Foundry.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The same Policies dashboard separates User policy and Agent policy views.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
-      "quote": "The Policy dashboard lets you quickly see the user and agent policies in your organization",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[0].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Selecting a policy from the dashboard opens its details.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
-      "quote": "On the policy dashboard, select the policy you want to update. On the policy details page, select Edit policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[0].api; Governance controls table and prose; Open questions",
-      "type": "absence",
-      "claim": "No API for managing Insider Risk Management agent policies is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management policies Security Compliance PowerShell cmdlet REST API automation; Insider Risk Management Risky Agents policy disable scope PowerShell New-InsiderRiskPolicy API. Read policies and monitoring-agents; Graph results process content, not configure IRM policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Microsoft Purview portal > Audit > Start recording user and admin activity turns auditing on when it is disabled.",
+      "claim": "Microsoft Purview portal > Audit > Start recording user and admin activity turns on auditing when it is disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Select the Audit solution card. If the Audit solution card isn't displayed, select View all solutions and then select Audit from the Core section. Select the Start recording user and admin activity banner.",
+      "quote": "Select the Audit solution card.\nIf auditing isn't turned on for your organization, a banner is displayed prompting you to start recording user and admin activity.\nSelect the Start recording user and admin activity banner.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[1].api; Governance controls table",
+      "n": 73,
+      "where": "controls[1].api; Governance controls",
       "type": "command",
       "claim": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true turns on auditing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Run the following PowerShell command to turn on auditing.\n\nSet-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
+      "quote": "Run the following PowerShell command to turn on auditing.\nSet-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
-      "where": "controls[1].note; Governance controls table and prose",
+      "n": 74,
+      "where": "controls[1].note; Governance controls",
       "type": "role",
       "claim": "Turning auditing on or off requires the Audit Logs role in Exchange Online.",
       "status": "supported",
@@ -806,54 +839,54 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "controls[1].note; Governance controls table",
+      "n": 75,
+      "where": "controls[1].note; Governance controls",
       "type": "command",
-      "claim": "The audit-enablement command is run in Exchange Online PowerShell.",
+      "claim": "The auditing enablement command must be run in Exchange Online PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Complete the following steps to turn on auditing by using Exchange Online PowerShell:\n\n1. Connect to Exchange Online PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Learn does not document a setting or API specifically to turn off the default Risky Agents policy.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Risky Agents disable scope; Insider Risk Management Risky Agents policy disable scope PowerShell New-InsiderRiskPolicy API. Read monitoring-agents, policies and policy-templates. They do not specify disabling the default policy; Entra agent-disable results govern identities instead.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Learn does not document scoping the default Risky Agents policy to specific agents.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Risky Agents disable scope; Insider Risk Management Risky Agents policy disable scope PowerShell New-InsiderRiskPolicy API. Read monitoring-agents, policies, policy-templates and ai-agent-365. Custom/user-policy scope is described, not scoping the automatically present default policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "Insider Risk Management role groups determine policy-configuration access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Configure policies and settings | Yes | Yes | No | No | No | No |",
+      "quote": "Complete the following steps to turn on auditing by using Exchange Online PowerShell:\n1. Connect to Exchange Online PowerShell.",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
+      "where": "Scope: Prerequisites",
+      "type": "default",
+      "claim": "Microsoft 365 auditing is on by default, subject to the exceptions stated in the briefing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+      "quote": "Audit logging is on by default for Microsoft 365 organizations. However, when you set up a new Microsoft 365 organization, verify the auditing status for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Scope: Prerequisites",
+      "type": "default",
+      "claim": "Microsoft 365 Business Basic, Business Standard and Business Premium are exceptions to default auditing enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+      "quote": "Auditing isn't enabled by default for Small and Medium Business (SMB) licenses, including Microsoft 365 Business Basic, Business Standard, and Business Premium.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Scope: Prerequisites",
+      "type": "default",
+      "claim": "Unmanaged tenants using free trials of enterprise licenses do not have auditing enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+      "quote": "Additionally, unmanaged tenants that use free trials of enterprise licenses don't have auditing enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
       "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "Insider Risk Management role-group membership is managed on the Role groups page in the Microsoft Purview portal.",
+      "type": "role",
+      "claim": "Insider Risk Management permissions are assigned through role groups on the Microsoft Purview portal Role groups page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "The easiest way to assign roles is to add the user to the appropriate role group on the Role groups page in the Microsoft Purview portal.",
@@ -861,21 +894,21 @@
       "fix": null
     },
     {
-      "n": 77,
+      "n": 80,
       "where": "Open questions",
       "type": "behaviour",
-      "claim": "Learn documents agent risk levels determined by Insider Risk Management on the DSPM AI observability page.",
+      "claim": "The Agent 365 Purview guidance documents IRM-derived agent risk levels on the DSPM AI observability page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-agent-365",
-      "quote": "From the AI observability page:\n\n- Review the overview of all agents in your organization with activities in the last 30 days, prioritized with the highest risk level determined by Insider Risk Management.",
-      "severity": null,
-      "fix": null
+      "quote": "Review the overview of all agents in your organization with activities in the last 30 days, prioritized with the highest risk level determined by Insider Risk Management.",
+      "severity": "minor",
+      "fix": "Add to the risk-score open question: 'The agent registry documentation separately says AI observability agent risk levels come from Dynamic Agent Risk (preview).' Its URL is https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview#agent-risks; the existing ai-agent-365 page attributes these levels to Insider Risk Management."
     },
     {
-      "n": 78,
+      "n": 81,
       "where": "Open questions",
       "type": "behaviour",
-      "claim": "Learn documents Insider Risk Management-derived risk levels in an agent's activities.",
+      "claim": "The Agent 365 Purview guidance also documents IRM-derived risk levels in an agent's activities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-agent-365",
       "quote": "Agent activities that include the risk level determined by Insider Risk Management and any risky activities from agent interactions.",
@@ -883,37 +916,48 @@
       "fix": null
     },
     {
-      "n": 79,
+      "n": 82,
       "where": "rationale: impact",
       "type": "absence",
-      "claim": "The cited sources describe no user-facing change for ordinary users or agent users from this monitoring feature.",
+      "claim": "The checked feature sources describe no change to the experience of ordinary users or agent users.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview Insider Risk Management Risky Agents monitoring end user experience block remediation default policy disable scope. Read monitoring-agents and policy-templates; they describe monitoring and analyst investigation, not a changed end-user experience.",
+      "quote": "Searched: \"Risky Agents\" \"Insider Risk Management\" \"user experience\" changes. Read roadmap 545063, monitoring-agents, Risky Agents template and policy dashboard. These describe monitoring and analyst investigation, not an end-user experience change.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
-      "where": "Scope: Clouds",
-      "type": "availability",
-      "claim": "The separate Agent 365 service description lists GCC availability as No for extending Insider Risk Management to agents, differing from the roadmap record.",
+      "n": 83,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Agent policy dashboard covers Copilot Studio and Microsoft Foundry agents.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-      "quote": "| Extend Insider Risk Management to agents: detect anomalous and risky agent activities | Purview | No | Yes | No |",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "Agent policy covers agents from Microsoft Copilot Studio and Microsoft Foundry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Purview as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-25T05:43:49.535Z",
+    "at": "2027-01-02T02:51:14.751Z",
     "summary": {
       "links": 13,
-      "unreachable": 0,
+      "unreachable": 10,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -929,38 +973,38 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-monitoring-agents",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-policies",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
@@ -969,18 +1013,18 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/purview-billing-usage",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/ai-agent-365",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -989,34 +1033,41 @@
         "side": "ui",
         "governs": "Agent policies, including the default Risky Agents policy and any custom agent policy",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-policies",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Insider Risk Management",
           "Policies",
           "Agent policy"
         ],
-        "missing": []
+        "missing": [
+          "Insider Risk Management",
+          "Policies",
+          "Agent policy"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether the unified audit log records activity that Insider Risk Management policies read",
         "docs": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Audit",
           "Start recording user and admin activity"
         ],
-        "missing": []
+        "missing": [
+          "Audit",
+          "Start recording user and admin activity"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether the unified audit log records activity that Insider Risk Management policies read",
         "docs": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-AdminAuditLogConfig",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1078,6 +1129,12 @@
     },
     {
       "date": "2026-12-16",
+      "status": "verified",
+      "version": 5,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-25",
       "status": "verified",
       "version": 5,
       "model": "gpt-6.1-sol"

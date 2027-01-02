@@ -103,15 +103,17 @@ changes:
     note: "Added Microsoft's notice MC1606436: preview from mid-January 2027, admin opt-in, new unlabelled and label conditions for files, Block web search only, Microsoft 365 E5 requirement, and the label-rule change to act on at rollout."
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 85
+  claims: 90
+  confirmed: 88
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -213,11 +215,11 @@ cost: Medium. Microsoft's notice MC1606436 says the sensitivity label, unlabelle
 impact: Medium. Compliance administrators build the new rules, and Cowork users covered by them notice when Cowork declines to use a file they upload or attach.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: explanation of SITs / behaviour: Sensitive information types are patterns used to recognise sensitive data such as card or passport numbers. | Found: Sensitive information types (SITs) are pattern-based classifiers. They detect sensitive information like social security, credit card, or bank account numbers to identify sensitive items | Fix: Add https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about to sources for the pattern-based definition; the already cited Copilot DLP page supplies the card and passport examples. | Source: https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about
-- [supported, minor] controls[1].ui / admin-path: The printed Microsoft Purview policy-creation path is the route to configure sensitivity-label processing restrictions. | Found: To set this up, create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitivity labels condition to exclude items from being processed. | Fix: The path correctly reaches the policy location but stops before the label condition. Replace controls[1].ui.path with 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist asks readers to decide and tune SIT file-blocking controls that have no corresponding controls-table row. | Found: Checklist: 'Decide, per SIT group, whether a match should Block the file or Block web search only' and 'Narrow SITs'. Table: user scoping, sensitivity-label processing and audit search only. | Fix: Replace the Before rollout bullet beginning 'Decide, per SIT group' with 'Decide which users each policy should include or exclude.' Remove the After rollout bullet beginning 'Narrow SITs'; no table row covers changing the SIT file rules.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to review Activity explorer without a corresponding controls-table row. | Found: Checklist: 'Search the audit log for Cowork file uploads and blocked matches, and review them in Activity explorer.' Table: audit search is present, but Activity explorer has no row. | Fix: Replace that checklist bullet with 'Search the audit log for Cowork file uploads and blocked matches.' Keep the independently supported Activity explorer statements elsewhere.
+- [supported, minor] controls[1].ui; rendered governance table / admin-path: The printed policy-creation path is the route to sensitivity-label processing restrictions. | Found: To set this up, create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitivity labels condition to exclude items from being processed. | Fix: The path reaches the right policy location but stops before the condition. Replace controls[1].ui.path and its rendered counterpart with 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels', as documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] What's changing: explanation of SITs / behaviour: Sensitive information types are patterns Purview uses to recognise sensitive data. | Found: Sensitive information types (SITs) are pattern-based classifiers. They detect sensitive information like social security, credit card, or bank account numbers to identify sensitive items | Fix: Add https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about to sources for the existing pattern-based definition. | Source: https://learn.microsoft.com/purview/sit-sensitive-information-type-learn-about
+- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist asks readers to decide and tune SIT file-blocking controls without a corresponding controls-table row. | Found: Checklist: 'Decide, per SIT group, whether a match should Block the file or Block web search only' and 'Narrow SITs'. Controls table: user scoping, sensitivity-label processing and audit search. | Fix: Replace the Before rollout bullet beginning 'Decide, per SIT group' with 'Decide which users each policy should include or exclude.' Remove the After rollout bullet beginning 'Narrow SITs'; the table has no row for changing SIT file rules.
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to review Activity explorer without a corresponding controls-table row. | Found: Checklist: 'Search the audit log for Cowork file uploads and blocked matches, and review them in Activity explorer.' Controls table: audit search, but no Activity explorer row. | Fix: Replace that checklist bullet with 'Search the audit log for Cowork file uploads and blocked matches.' Keep the independently supported Activity explorer statements elsewhere.
 -->

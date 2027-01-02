@@ -120,15 +120,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-25"
+  status: "verified-with-gaps"
+  date: "2027-01-02"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -221,4 +223,11 @@ The Insider Risk Management role groups decide who can configure policies and wh
 risk: Medium. Agent prompts, responses and file access become inputs to Insider Risk Management alerts, and Learn says the Risky Agents policy is present by default; role groups decide who can investigate them.
 cost: Low. Budget admin and analyst time; the service description also names future Microsoft 365 E7 and Agent365 support for Foundry and Entra-connected agent workloads; no meter specific to agent monitoring is documented, though some Insider Risk Management indicators need pay-as-you-go billing.
 impact: Low. Insider risk analysts, compliance administrators and the owners of monitored agents notice it; ordinary users and agent users see no change that the sources describe.
+-->
+
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance guidance: At rollout; Governance controls / admin-path: The Microsoft Purview route Insider Risk Management > Policies > Agent policy reaches the agent-policy dashboard. | Found: Go to the Insider Risk Management solution. Select Policies in the left navigation. Your policies are separated into two categories: User policy and Agent policy. | Fix: For viewing a policy's details, extend controls[0].ui.path and the rendered route to 'Insider Risk Management > Policies > Agent policy > policy'. Keep the note that selecting a policy opens its details; the cited policies page documents this selection. | Source: https://learn.microsoft.com/purview/insider-risk-management-policies
+- [supported, minor] Open questions / behaviour: The Agent 365 Purview guidance documents IRM-derived agent risk levels on the DSPM AI observability page. | Found: Review the overview of all agents in your organization with activities in the last 30 days, prioritized with the highest risk level determined by Insider Risk Management. | Fix: Add to the risk-score open question: 'The agent registry documentation separately says AI observability agent risk levels come from Dynamic Agent Risk (preview).' Its URL is https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview#agent-risks; the existing ai-agent-365 page attributes these levels to Insider Risk Management. | Source: https://learn.microsoft.com/purview/ai-agent-365
 -->

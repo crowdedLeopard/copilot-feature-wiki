@@ -72,13 +72,10 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Control access to Designer Image Generation"
+      path: "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Control access to Designer Image Generation"
       docs: "https://learn.microsoft.com/copilot/manage/watermarks"
-    api:
-      kind: "graph"
-      call: "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}"
-      docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update"
-    note: "Enabled stops users generating images by using AI in Microsoft 365 (Designer, Word, PowerPoint). Office Apps Administrator recommended; Security Administrator and Global Administrator also supported."
+    api: null
+    note: "Enabled stops users generating images by using AI in Microsoft 365 (Designer, Word, PowerPoint). The copilotPolicySetting Graph endpoint supports tenant-level policies only; it cannot update this group-scoped Cloud Policy configuration."
 confidence: "medium"
 created: "2026-12-05"
 updated: "2027-01-02"
@@ -98,19 +95,23 @@ changes:
     note: "Corrected: the Copilot image generation row now gives the Graph Designer setting call; Why it matters and the first checklist step reworded to the roadmap; Cloud Policy roles and path corrected; release notes added as a source."
   - date: "2027-01-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2027-01-02"
+    note: "Corrected: the Designer Image Generation row no longer gives the tenant-level Graph call, which does not support its group-scoped Cloud Policy configuration; its path now includes the Policy configurations page."
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2027-01-02"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 50
+  confirmed: 49
   unconfirmed: 0
   contradicted: 1
-  attempts: 2
-  hash: "acfaeb5dc8694ce37bc939487d5fee18"
+  attempts: 3
+  hash: "f8ae6b36f8cbfe04b2836757039cc3f3"
 ---
 
 ## What's changing
@@ -176,7 +177,7 @@ If nobody acts, the effects are there for users of Create and Copilot Chat to ap
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can use image effects or other individual built-in Create features</strong><br><small>Tenant</small><br><small class="controls__note">The Copilot settings page says built-in Create features aren't configured individually.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether users can use supported Copilot image-generation experiences</strong><br><small>Tenant</small><br><small class="controls__note">Designer automation uses id microsoft.copilot.imagegeneration and body property value; beta preview, tenant-level only. Its mapping to this admin-center switch and its reach over uploaded-image effects are not documented.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › Copilot actions › Copilot image generation <a href="https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether users can generate images with Designer in Microsoft 365 apps</strong><br><small>Group</small><br><small class="controls__note">Enabled stops users generating images by using AI in Microsoft 365 (Designer, Word, PowerPoint). Office Apps Administrator recommended; Security Administrator and Global Administrator also supported.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Start with the basics › Choose the scope › Configure Settings › Control access to Designer Image Generation <a href="https://learn.microsoft.com/copilot/manage/watermarks" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can generate images with Designer in Microsoft 365 apps</strong><br><small>Group</small><br><small class="controls__note">Enabled stops users generating images by using AI in Microsoft 365 (Designer, Word, PowerPoint). The copilotPolicySetting Graph endpoint supports tenant-level policies only; it cannot update this group-scoped Cloud Policy configuration.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings › Control access to Designer Image Generation <a href="https://learn.microsoft.com/copilot/manage/watermarks" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -200,7 +201,7 @@ impact: Low. Only people who edit images in Create or Copilot Chat notice the ne
 <!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api; Governance controls table / command: PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id} is the automation for the row's group-scoped Designer control. | Found: The setting 'microsoft.copilot.copilotchatpinning' is scoped to a group-level policy, which is not supported by this endpoint. Only tenant-level policy settings are supported. | Fix: Set controls[2].api to null and add to its note: 'The copilotPolicySetting Graph endpoint supports tenant-level policies only; it cannot update this row's group-scoped Cloud Policy configuration.' Keep the group-scoped UI. The existing Governance controls prose already states the endpoint's limitation. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update
+- [contradicted, blocker] Risk assessment: Change & support; Cost and licensing; Open questions / absence: Microsoft has not stated whether applying image effects is AI-powered image editing. | Found: By using the Microsoft Copilot app, you can edit an image with AI-powered tools. Crop, adjust, enhance, erase objects, add text, and apply effects to get polished, professional results. | Fix: Replace the classification gap in Cost and licensing with: 'Microsoft Support describes applying effects within its AI-powered image editor and lists an eligible Microsoft 365 subscription as its prerequisite.' Cite https://support.microsoft.com/microsoft-365-copilot/edit-an-image-with-the-microsoft-365-copilot-app. Replace Risk assessment's 'Whether an image effect counts as altering an image by using AI is not stated' with: 'Microsoft describes applying effects within AI-powered image editing; the watermarks page documents metadata for images generated or altered using AI in Microsoft 365.' Keep https://learn.microsoft.com/copilot/manage/watermarks as the metadata source. Remove the first and fourth Open questions, which rest on this classification gap; retain the separate question about access in Copilot Chat without a Copilot licence. | Source: https://support.microsoft.com/microsoft-365-copilot/edit-an-image-with-the-microsoft-365-copilot-app
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Designer policy is reached in Microsoft 365 Apps admin center through Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Control access to Designer Image Generation. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Start with the basics page ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: Include the omitted page heading: 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Control access to Designer Image Generation'. The Cloud Policy overview gives the route; the already-cited watermarks page gives the final policy. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The Microsoft 365 Copilot service description says AI-powered features in Search and Create are only available with a Microsoft 365 Copilot licence. | Found: AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. | Fix: Keep the attributed service-description statement, then add to the licensing notes and Cost and licensing: 'Microsoft Support gives a different Create entitlement: work or school accounts without a Microsoft Copilot licence can still use Create, and its image-editor page lists an eligible Microsoft 365 subscription as the prerequisite.' Cite https://support.microsoft.com/topic/get-started-with-microsoft-365-copilot-create-6e0c616d-69fb-42f2-a4cb-c59e006ec4f5 and https://support.microsoft.com/microsoft-365-copilot/edit-an-image-with-the-microsoft-365-copilot-app. Replace the opening sentence of the cost rationale with: 'Low. Microsoft publishes differing Create entitlement descriptions; the known indirect cost is communication time.' | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

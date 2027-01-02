@@ -101,15 +101,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -204,9 +206,9 @@ cost: Low. The feature comes with the Teams Rooms Pro or Teams Shared Space lice
 impact: Medium. People who book or use rooms fitted with panels, and the facilities team that manages them, notice new future bookings appearing on room calendars.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].note; controls[1].governs; Governance guidance: Before rollout / applicability: A Teams panels configuration profile governs the panels assigned to that profile. | Found: If your organization already uses configuration profiles in Teams Admin Center (TAC) for Teams Rooms on Android devices, IP phones, or Teams Panels ... Room assignments - devices from the TAC profile that are enrolled in PMP are pre-selected | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings, titled "Managing settings for Teams devices", to sources. Its configuration-profile import section documents device assignments for Teams Panels profiles. | Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings
 - [supported, minor] Risk assessment: Autonomy & actions / behaviour: The panels usage guide says an ad hoc reservation cannot be released or unreserved through panels. | Found: However, once reserved, you can't release or unreserve that meeting space through panels. ... When check out is enabled, end users can use a Teams panel to manually release a room. | Fix: Append to this bullet: "The same guide also says that, when check out is enabled, end users can manually release a room from a Teams panel, so its guidance on panel release is inconsistent." Keep the existing source https://learn.microsoft.com/microsoftteams/devices/use-teams-panels. | Source: https://learn.microsoft.com/microsoftteams/devices/use-teams-panels
-- [supported, minor] controls[0].note; controls[1].governs; Governance guidance: Before rollout / applicability: A Teams panels configuration profile governs the panels assigned to that profile. | Found: If your organization already uses configuration profiles in Teams Admin Center (TAC) for Teams Rooms on Android devices, IP phones, or Teams Panels ... Room assignments - devices from the TAC profile that are enrolled in PMP are pre-selected. | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings, titled "Managing settings for Teams devices", to sources; its configuration-profile import section documents device assignments for Teams Panels profiles. | Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings
 -->
