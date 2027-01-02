@@ -98,15 +98,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,8 +201,8 @@ cost: None. Manage what attendees see is listed among the Advanced event feature
 impact: Low. Only the people who run event production (organisers and producers using Manage what attendees see) notice; attendees are not named as affected.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: platforms; Scope: Platforms; Open questions / record: The roadmap lists Android, Desktop, iOS and Mac. | Found: "platforms": ["Android", "Desktop", "iOS", "Mac"] | Fix: Keep the roadmap platform listing, but append to Scope: Platforms: "The Manage what attendees see support article states, 'Presenter view is currently only supported in Teams for desktop and web'; mobile production behaviour for this panel therefore needs confirmation despite the roadmap listing Android and iOS." Cite https://support.microsoft.com/teams/meetings/manage-what-attendees-see-in-microsoft-teams.
+- [supported, minor] front matter: platforms; Scope: Platforms; Open questions / record: The roadmap lists Android, Desktop, iOS and Mac. | Found: "platforms": ["Android", "Desktop", "iOS", "Mac"] | Fix: Keep the roadmap platform listing. Append to Scope: Platforms: "The Manage what attendees see support article states, 'Presenter view is currently only supported in Teams for desktop and web'; mobile production behaviour for this panel therefore needs confirmation despite the roadmap listing Android and iOS." Cite https://support.microsoft.com/teams/meetings/manage-what-attendees-see-in-microsoft-teams.
 -->

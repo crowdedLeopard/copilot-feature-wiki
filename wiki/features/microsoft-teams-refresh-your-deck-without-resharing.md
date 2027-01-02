@@ -68,15 +68,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 30 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 36 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 36
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -163,8 +165,10 @@ cost: Low. The Teams service description lists PowerPoint sharing in Teams Busin
 impact: Low. The change concerns presenters who share through PowerPoint Live and the attendees watching them; the roadmap describes the presenter clicking Refresh to update the shared deck.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; Scope: Who; rationale: impact / behaviour: A PowerPoint Live presentation is visible to meeting participants, including external attendees admitted to the meeting. | Found: If you select one of these files to present, all meeting participants will be able to view the slides during the meeting. Their access permissions to the file outside of the meeting won't change. | Fix: Add 'Present from PowerPoint Live in Microsoft Teams' at https://support.microsoft.com/office/present-from-powerpoint-live-in-microsoft-teams-28b20e74-7165-499c-9bd4-0ad975d448ad to sources for the attendee-visibility premise. | Source: https://support.microsoft.com/office/present-from-powerpoint-live-in-microsoft-teams-28b20e74-7165-499c-9bd4-0ad975d448ad
+- [supported, minor] What's changing / absence: Microsoft Learn does not yet describe the roadmap's Refresh option specifically, so the briefing attributes its behaviour to the roadmap. | Found: Searched: Teams PowerPoint Live Refresh deck refresh button default policy AllowPowerPointSharing. Read content-sharing policies and cmdlet reference; no Refresh-specific Learn instructions found. Microsoft Support separately documents 'Present the latest version'. | Fix: After the roadmap-attribution sentence, add: 'Microsoft Support already describes selecting Present the latest version when a presentation has changed after sharing started; the roadmap names its planned option Refresh and still lists it as In development.' Cite https://support.microsoft.com/office/present-from-powerpoint-live-in-microsoft-teams-28b20e74-7165-499c-9bd4-0ad975d448ad and add that article to sources.
+- [supported, minor] Why it matters; Risk assessment: Data exposure; Scope: Who; rationale: impact / behaviour: PowerPoint Live slides are visible to meeting participants, including external attendees admitted to the meeting. | Found: If you select one of these files to present, all meeting participants will be able to view the slides during the meeting. Their access permissions to the file outside of the meeting won't change. | Fix: Add 'Present from PowerPoint Live in Microsoft Teams' at https://support.microsoft.com/office/present-from-powerpoint-live-in-microsoft-teams-28b20e74-7165-499c-9bd4-0ad975d448ad to sources for the attendee-visibility premise. | Source: https://support.microsoft.com/office/present-from-powerpoint-live-in-microsoft-teams-28b20e74-7165-499c-9bd4-0ad975d448ad
+- [supported, minor] Open questions: private slide navigation / behaviour: PowerPoint Live attendees can navigate through slides independently of the presenter. | Found: As an attendee, you can personalize your viewing experience without affecting what other participants see. Use the navigation arrows to move to different slides and review information at your own pace. | Fix: Add 'Present from PowerPoint Live in Microsoft Teams' at https://support.microsoft.com/office/present-from-powerpoint-live-in-microsoft-teams-28b20e74-7165-499c-9bd4-0ad975d448ad to sources for independent attendee slide navigation. | Source: https://support.microsoft.com/office/present-from-powerpoint-live-in-microsoft-teams-28b20e74-7165-499c-9bd4-0ad975d448ad
 -->

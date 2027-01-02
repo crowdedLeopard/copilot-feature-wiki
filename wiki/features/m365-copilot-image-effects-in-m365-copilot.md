@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "none"
 licensing:
   model: "included"
-  notes: "The Microsoft 365 Copilot service description says AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot licence. Microsoft has not published a licence requirement specific to image effects, including in Copilot Chat."
+  notes: "The Microsoft 365 Copilot service description says AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot licence. Microsoft Support gives a different Create entitlement: work or school accounts without a Microsoft Copilot licence can still use Create, and its image-editor page lists an eligible Microsoft 365 subscription as the prerequisite."
 audiences: ["m365-admin","service-owner","end-user"]
 tags: ["m365-copilot","copilot-chat","copilot-create","image-generation","cloud-policy"]
 sources:
@@ -49,6 +49,12 @@ sources:
   - title: "Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/copilot/improve/release-notes#march-24,-2026"
     kind: "learn"
+  - title: "Edit an image with the Microsoft Copilot app"
+    url: "https://support.microsoft.com/microsoft-365-copilot/edit-an-image-with-the-microsoft-365-copilot-app"
+    kind: "docs"
+  - title: "Get started with Create in the Microsoft Copilot app"
+    url: "https://support.microsoft.com/topic/get-started-with-microsoft-365-copilot-create-6e0c616d-69fb-42f2-a4cb-c59e006ec4f5"
+    kind: "docs"
 videos: []
 related: ["m365-copilot-scatter-image-effect-in-m365-copilot","image-generation","cloud-policy"]
 controls:
@@ -99,19 +105,23 @@ changes:
     note: "Corrected: the Designer Image Generation row no longer gives the tenant-level Graph call, which does not support its group-scoped Cloud Policy configuration; its path now includes the Policy configurations page."
   - date: "2027-01-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2027-01-02"
+    note: "Corrected: Microsoft Support describes effects as part of its AI-powered image editor, so the classification gap and the two open questions resting on it are removed; licensing now notes Support's differing Create entitlement."
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2027-01-02"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
+  claims: 49
   confirmed: 49
   unconfirmed: 0
-  contradicted: 1
-  attempts: 3
-  hash: "f8ae6b36f8cbfe04b2836757039cc3f3"
+  contradicted: 0
+  attempts: 0
+  hash: "b98c43d456ea436bf39ce0271b01a466"
 ---
 
 ## What's changing
@@ -141,11 +151,11 @@ If nobody acts, the effects are there for users of Create and Copilot Chat to ap
 
 **Change & support**
 - Users get new options in Create and in Copilot Chat. Built-in Create features aren't configured individually, so an organisation that wants to withhold the effects has no switch documented for them. The two image-generation controls in the table are documented for image generation, and their reach over effects on uploaded images is not documented.
-- Microsoft's watermarks page says information is added to the metadata of images users generate or alter by using AI in Microsoft 365, and that users can turn on a visible watermark for images in My Account. Whether an image effect counts as altering an image by using AI is not stated.
+- Microsoft's watermarks page says information is added to the metadata of images users generate or alter by using AI in Microsoft 365, and that users can turn on a visible watermark for images in My Account. Microsoft describes applying effects within AI-powered image editing; the watermarks page documents metadata for images generated or altered using AI in Microsoft 365.
 
 ## Cost and licensing
 
-- **Licence:** the Microsoft 365 Copilot service description says AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot licence. Whether image effects count as one of those features, and whether Copilot Chat users without that licence see them, is not yet published.
+- **Licence:** the Microsoft 365 Copilot service description says AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot licence. Microsoft Support gives a different Create entitlement: work or school accounts without a Microsoft Copilot licence can still use Create ([Get started with Create in the Microsoft Copilot app](https://support.microsoft.com/topic/get-started-with-microsoft-365-copilot-create-6e0c616d-69fb-42f2-a4cb-c59e006ec4f5)). Microsoft Support describes applying effects within its AI-powered image editor and lists an eligible Microsoft 365 subscription as its prerequisite ([Edit an image with the Microsoft Copilot app](https://support.microsoft.com/microsoft-365-copilot/edit-an-image-with-the-microsoft-365-copilot-app)).
 - **Indirect cost:** a short note to users and the service desk.
 
 ## Scope
@@ -187,21 +197,18 @@ The Microsoft Graph copilotPolicySetting API is in preview under /beta, supports
 
 ## Open questions
 
-- Do image effects count as AI-powered features of the Create module, so that only Microsoft 365 Copilot licence holders get them? Watch the Microsoft 365 Copilot service description.
 - Do users of Copilot Chat without a Microsoft 365 Copilot licence see image effects in Chat? Watch the Microsoft 365 Copilot release notes.
 - Does turning off **Copilot image generation**, or enabling **Control access to Designer Image Generation**, also remove image effects on uploaded images? Watch the Copilot settings page on Microsoft Learn.
-- Does applying an effect add AI provenance information to an image's metadata, or a watermark where the user has turned watermarks on? Watch the watermarks page on Microsoft Learn.
 
 <!-- rationale
 risk: Low. The roadmap describes visual effects a user chooses to apply to an image they already generated or uploaded; it describes no new data source or action.
-cost: Low. Create's AI-powered features need a Microsoft 365 Copilot licence; no licence or charge specific to image effects is published, so the known cost is communication time.
+cost: Low. Microsoft publishes differing Create entitlement descriptions; the known indirect cost is communication time.
 impact: Low. Only people who edit images in Create or Copilot Chat notice the new effects, and only when they choose to use them.
 -->
 
-<!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support; Cost and licensing; Open questions / absence: Microsoft has not stated whether applying image effects is AI-powered image editing. | Found: By using the Microsoft Copilot app, you can edit an image with AI-powered tools. Crop, adjust, enhance, erase objects, add text, and apply effects to get polished, professional results. | Fix: Replace the classification gap in Cost and licensing with: 'Microsoft Support describes applying effects within its AI-powered image editor and lists an eligible Microsoft 365 subscription as its prerequisite.' Cite https://support.microsoft.com/microsoft-365-copilot/edit-an-image-with-the-microsoft-365-copilot-app. Replace Risk assessment's 'Whether an image effect counts as altering an image by using AI is not stated' with: 'Microsoft describes applying effects within AI-powered image editing; the watermarks page documents metadata for images generated or altered using AI in Microsoft 365.' Keep https://learn.microsoft.com/copilot/manage/watermarks as the metadata source. Remove the first and fourth Open questions, which rest on this classification gap; retain the separate question about access in Copilot Chat without a Copilot licence. | Source: https://support.microsoft.com/microsoft-365-copilot/edit-an-image-with-the-microsoft-365-copilot-app
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The Microsoft 365 Copilot service description says AI-powered features in Search and Create are only available with a Microsoft 365 Copilot licence. | Found: AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. | Fix: Keep the attributed service-description statement, then add to the licensing notes and Cost and licensing: 'Microsoft Support gives a different Create entitlement: work or school accounts without a Microsoft Copilot licence can still use Create, and its image-editor page lists an eligible Microsoft 365 subscription as the prerequisite.' Cite https://support.microsoft.com/topic/get-started-with-microsoft-365-copilot-create-6e0c616d-69fb-42f2-a4cb-c59e006ec4f5 and https://support.microsoft.com/microsoft-365-copilot/edit-an-image-with-the-microsoft-365-copilot-app. Replace the opening sentence of the cost rationale with: 'Low. Microsoft publishes differing Create entitlement descriptions; the known indirect cost is communication time.' | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] What's changing / absence: Microsoft Learn does not yet describe the original image-effects feature. | Found: Searched: 502844; image effects Create Copilot Chat. Read Copilot release notes: they describe the later Scatter effect, not the original set. Read Microsoft Support's image editor page, which describes applying effects. | Fix: Replace the documentation-gap sentence with: 'The original set of effects is described by the roadmap; Microsoft Support describes applying effects in the AI-powered image editor, and Microsoft Learn documents the later Scatter effect.' Keep the existing Support and release-notes citations.
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Support says work or school accounts without a Microsoft Copilot licence can still use Create. | Found: Work or school accounts without a Microsoft Copilot license can still use Create, but quality and performance might vary with service availability. | Fix: Append 'but quality and performance might vary with service availability' to the unlicensed work-or-school Create statement in licensing.notes and Cost and licensing. | Source: https://support.microsoft.com/topic/get-started-with-microsoft-365-copilot-create-6e0c616d-69fb-42f2-a4cb-c59e006ec4f5
 -->

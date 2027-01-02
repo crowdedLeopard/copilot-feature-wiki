@@ -72,15 +72,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
+  claims: 51
+  confirmed: 50
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -172,10 +174,10 @@ cost: Low. The preview is part of Teams chat and channels, which the Teams servi
 impact: Medium. Teams desktop and Mac users who receive files in chats and channels can use the new Preview option, but their existing way of opening files is not described as changing.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; rationale: risk / behaviour: Using the inline preview does not move files, which stay in OneDrive and SharePoint. | Found: Searched: "Teams" "inline preview" "move"; "Teams" "inline preview" license pricing storage permissions. Read the roadmap, Teams/SharePoint integration and file-access troubleshooting; they describe previewing or normal storage, not whether previewing moves files. | Fix: Remove 'The files themselves do not move.' from Why it matters. In the risk rationale remove 'those files stay in OneDrive and SharePoint, and'. Retain the sourced statements about normal chat and channel storage.
+- [unsupported, major] Why it matters; rationale: risk / behaviour: Using the inline preview does not move files, which stay in OneDrive and SharePoint. | Found: Searched: "Teams" "inline preview" "move" "storage"; Teams inline preview files shared chat channels admin disable permissions license pricing 421188. Read roadmap, Teams/SharePoint integration and file-access troubleshooting; none states previewing leaves files unmoved. | Fix: Remove 'The files themselves do not move.' from Why it matters. Remove 'those files stay in OneDrive and SharePoint, and' from the risk rationale. Retain the sourced statements about normal chat and channel storage.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: At rollout; Open questions / behaviour: A sensitivity label can apply encryption to a file, providing the premise for the proposed pilot test. | Found: When a document, email, or meeting invite is encrypted, access to the content is restricted, so that it: - Can be decrypted only by users authorized by the label's encryption settings. | Fix: Cite https://learn.microsoft.com/purview/encryption-sensitivity-labels for the encrypted-file pilot test and add it to sources. Keep this inline preview's handling of encrypted files as a question. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [supported, minor] Governance guidance: At rollout; Open questions / behaviour: A sensitivity label can apply encryption to a file, providing the premise for the proposed pilot. | Found: When a document, email, or meeting invite is encrypted, access to the content is restricted, so that it: - Can be decrypted only by users authorized by the label's encryption settings. | Fix: Cite https://learn.microsoft.com/purview/encryption-sensitivity-labels for the encrypted-file pilot and add it to sources. Keep this inline preview's handling of encrypted files as a question. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 -->

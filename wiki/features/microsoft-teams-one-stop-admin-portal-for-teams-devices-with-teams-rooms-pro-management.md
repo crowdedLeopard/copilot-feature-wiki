@@ -108,15 +108,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 121 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 136 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 121
-  confirmed: 121
+  claims: 136
+  confirmed: 136
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -237,10 +239,10 @@ cost: Low. The transition page ties portal access to Teams Rooms or Teams Shared
 impact: Low. Teams device administrators and help desks change portals, while room and phone users are not described as affected; the TAC retirement dates apply whether or not anyone acts.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing / record: TAC device management is complete in the public cloud. | Found: Device management deprecation in the Teams admin center (TAC): ... Worldwide (public cloud): Complete for all device types. | Fix: Replace 'TAC device management is complete in the public cloud' in the summary with 'TAC device-management deprecation is complete in the public cloud'; the completed event is retirement, not continuing TAC management.
-- [supported, minor] controls[0].ui; Governance controls; Governance guidance: Before rollout / admin-path: Settings > Roles > Create role in PMP reaches the custom-role creation wizard. | Found: go to Settings > Roles. ... Select Create role. ... On the Permissions page, under Role permissions, choose the permissions ... On the Scope page ... type the name of either a room or room group | Fix: The printed path reaches the correct wizard but stops before permissions and scope. Extend controls[0].ui.path and the rendered row to 'Settings > Roles > Create role > General settings > Permissions > Role permissions > Assignments > Members > Scope', following https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
-- [supported, minor] controls[3].ui; Governance controls; Governance guidance: At rollout / admin-path: Settings > Groups > Import from Teams admin center in PMP reaches the TAC-tag import wizard. | Found: Go to Settings > Groups > Import from Teams admin center. ... Select Tags ... Review ... Import: Select Import to create Groups for all selected Tags. | Fix: Extend controls[3].ui.path and the rendered row to 'Settings > Groups > Import from Teams admin center > Select Tags > Review > Import', following https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1; the existing route reaches the wizard but stops before import. | Source: https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1
+- [supported, minor] summary / record: TAC device management is complete in the public cloud. | Found: Device management deprecation in the Teams admin center (TAC): ... Worldwide (public cloud): Complete for all device types. | Fix: Replace 'TAC device management is complete in the public cloud' with 'TAC device-management deprecation is complete in the public cloud' in the summary.
+- [supported, minor] controls[0].ui; Governance controls; Governance guidance: Before rollout / admin-path: PMP > Settings > Roles > Create role reaches the wizard for custom permissions and device/group scope. | Found: go to Settings > Roles. ... Select Create role. ... On the Permissions page, under Role permissions, choose the permissions ... On the Scope page ... type the name of either a room or room group | Fix: Extend controls[0].ui.path and the rendered path to 'Settings > Roles > Create role > General settings > Permissions > Role permissions > Assignments > Members > Scope' as documented at https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac; the existing route reaches the wizard but stops before permissions and scope. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
+- [supported, minor] controls[3].ui; Governance controls; Governance guidance: At rollout / admin-path: PMP > Settings > Groups > Import from Teams admin center reaches the TAC-tag import wizard. | Found: Go to Settings > Groups > Import from Teams admin center. ... Select Tags ... Review ... Import: Select Import to create Groups for all selected Tags. | Fix: Extend controls[3].ui.path and the rendered path to 'Settings > Groups > Import from Teams admin center > Select Tags > Review > Import' as documented at https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1; the existing route reaches the wizard but stops before tag selection and import. | Source: https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1
 -->

@@ -2,50 +2,44 @@
   "slug": "m365-copilot-image-effects-in-m365-copilot",
   "roadmapId": 502844,
   "title": "Microsoft 365 Copilot: image effects for generated and uploaded images in Create and Copilot Chat",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2027-01-02",
-  "version": 3,
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 3,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2027-01-01",
-    "reasons": [
-      "1 blocking finding (claim 40)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 50,
+    "claims": 49,
     "confirmed": 49,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 2
   },
-  "summary": "Hold: Microsoft describes applying effects within its AI-powered image editor and publishes a subscription prerequisite, so the briefing should not treat that classification as unknown. The roadmap facts and control paths are supported, but the licensing discussion must also acknowledge conflicting Microsoft descriptions of access to Create.",
+  "summary": "The briefing passes: the roadmap facts, control paths and tenant-level Graph call are supported. The Cloud Policy route is confirmed across its two cited pages, and the limits of the automation are stated correctly. Two minor corrections would make the documentation gap and the unlicensed Create entitlement more precise.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "Microsoft 365 Copilot gains a set of image effects.",
+      "claim": "Users can apply the new image effects to AI-generated images.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "We’re adding a new set of image effects to Microsoft 365 Copilot that make it easy to enhance your visuals.",
+      "quote": "Whether you're using AI-generated images or uploading your own, you can apply these effects",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; rationale: risk",
+      "where": "title; summary; What's changing; Why it matters; Risk assessment",
       "type": "record",
-      "claim": "Users can apply the effects to AI-generated images.",
+      "claim": "Users can apply the image effects to images they upload.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Whether you're using AI-generated images or uploading your own, you can apply these effects",
@@ -54,12 +48,12 @@
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing; Why it matters; rationale: risk",
+      "where": "title; summary; What's changing; Scope; Governance guidance",
       "type": "record",
-      "claim": "Users can apply the effects to images they upload.",
+      "claim": "The image effects are available in the Create experience.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Whether you're using AI-generated images or uploading your own, you can apply these effects",
+      "quote": "you can apply these effects in the Create experience or directly in Copilot Chat",
       "severity": null,
       "fix": null
     },
@@ -67,7 +61,7 @@
       "n": 4,
       "where": "title; summary; What's changing; Scope; Governance guidance",
       "type": "record",
-      "claim": "The effects are available in the Create experience.",
+      "claim": "The image effects are available directly in Copilot Chat.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "you can apply these effects in the Create experience or directly in Copilot Chat",
@@ -76,17 +70,6 @@
     },
     {
       "n": 5,
-      "where": "title; summary; What's changing; Scope; Governance guidance",
-      "type": "record",
-      "claim": "The effects are available directly in Copilot Chat.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "you can apply these effects in the Create experience or directly in Copilot Chat",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap item is Launched.",
@@ -97,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -108,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is October CY2025.",
@@ -119,10 +102,21 @@
       "fix": null
     },
     {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
+      "claim": "The listed platforms are Android, Desktop, iOS, Mac and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
@@ -142,20 +136,9 @@
     },
     {
       "n": 11,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap products are Microsoft 365 and Microsoft Copilot (Microsoft 365).",
+      "claim": "The roadmap lists Microsoft 365 and Microsoft Copilot (Microsoft 365) as products.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft 365\", \"Microsoft Copilot (Microsoft 365)\"]",
@@ -163,13 +146,24 @@
       "fix": null
     },
     {
+      "n": 12,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-03-10T23:00:58.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-10T23:00:58\"",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 13,
       "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "The effects are user-opt-in: users choose to apply them or ignore them.",
+      "claim": "The effects are user-opt-in: users choose whether to apply them, rather than an administrator enabling an individual effect.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Whether you're using AI-generated images or uploading your own, you can apply these effects in the Create experience or directly in Copilot Chat",
+      "quote": "you can apply these effects in the Create experience or directly in Copilot Chat",
       "severity": null,
       "fix": null
     },
@@ -177,7 +171,7 @@
       "n": 14,
       "where": "controls[0].note; What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "The Copilot settings documentation says built-in Create features aren't configured individually.",
+      "claim": "The Copilot settings page says built-in Create features aren't configured individually.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
       "quote": "Built-in Create features aren't configured individually.",
@@ -186,12 +180,12 @@
     },
     {
       "n": 15,
-      "where": "controls[0]; summary; What's changing; Risk assessment",
+      "where": "controls[0].ui; controls[0].api; summary; What's changing; Risk assessment",
       "type": "absence",
-      "claim": "Microsoft documents no individual image-effects control in an admin UI or API.",
+      "claim": "Microsoft documents no individual admin UI or API switch for image effects.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot image effects PowerShell Graph control disable effects Create. Opened Copilot settings, copilotPolicySetting/update, TCM resources and image-editing documentation. No individual effects control was documented.",
+      "quote": "Searched: Copilot image effects uploaded images admin disable default; image effects individual Create control Microsoft Graph policySettings API disable. Opened Copilot settings and copilotPolicySetting references; neither documents an individual effects switch.",
       "severity": null,
       "fix": null
     },
@@ -199,18 +193,18 @@
       "n": 16,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn does not describe the original image-effects feature specifically.",
+      "claim": "Microsoft Learn does not yet describe the original image-effects feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"image effects\" \"Copilot\"; Microsoft 365 Copilot image editor effects generated uploaded images. Opened current and 2025 Copilot release notes; searched their text for image effects and 502844. Results describe the later Scatter effect, not the original set.",
-      "severity": null,
-      "fix": null
+      "quote": "Searched: 502844; image effects Create Copilot Chat. Read Copilot release notes: they describe the later Scatter effect, not the original set. Read Microsoft Support's image editor page, which describes applying effects.",
+      "severity": "minor",
+      "fix": "Replace the documentation-gap sentence with: 'The original set of effects is described by the roadmap; Microsoft Support describes applying effects in the AI-powered image editor, and Microsoft Learn documents the later Scatter effect.' Keep the existing Support and release-notes citations."
     },
     {
       "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "A later roadmap item adds a Scatter effect to the image editor in Copilot Chat and Create.",
+      "claim": "A later roadmap item adds a Scatter effect to the image editor in Create and Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/improve/release-notes#march-24,-2026",
       "quote": "Roadmap ID: 537288. What changed: The image editor in Copilot Chat and the Create module now includes a Scatter effect.",
@@ -224,7 +218,7 @@
       "claim": "The roadmap describes effects on generated or uploaded images and does not describe a new data source.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Whether you're using AI-generated images or uploading your own, you can apply these effects in the Create experience or directly in Copilot Chat to make your content stand out.",
+      "quote": "Whether you're using AI-generated images or uploading your own, you can apply these effects in the Create experience or directly in Copilot Chat",
       "severity": null,
       "fix": null
     },
@@ -232,10 +226,10 @@
       "n": 19,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft describes no new permission requirement specific to image effects.",
+      "claim": "Microsoft describes no new permission specific to image effects.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot image effects permissions sign-in connections prerequisites. Opened Copilot settings and Edit an image with the Microsoft Copilot app; read Copilot requirements search excerpts. No effects-specific permission was stated.",
+      "quote": "Searched: Microsoft 365 Copilot image effects permissions sign-in connections prerequisites. Read roadmap, Support image editor and Copilot requirements excerpts; no effects-specific permission is described.",
       "severity": null,
       "fix": null
     },
@@ -243,10 +237,10 @@
       "n": 20,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft describes no new sign-in requirement specific to image effects.",
+      "claim": "Microsoft describes no new sign-in specific to image effects.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot image effects permissions sign-in connections prerequisites. Opened Edit an image with the Microsoft Copilot app; read Copilot requirements excerpts. These state existing account/sign-in requirements, not a new effects-specific sign-in.",
+      "quote": "Searched: Microsoft 365 Copilot image effects permissions sign-in connections prerequisites. Read Support image editor and Copilot requirements excerpts: product sign-in is described, but no new effects-specific sign-in.",
       "severity": null,
       "fix": null
     },
@@ -257,7 +251,7 @@
       "claim": "Microsoft describes no new connection specific to image effects.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot image effects permissions sign-in connections prerequisites. Opened Copilot settings and image-editing documentation; read Copilot requirements excerpts. Connector results concern other features, not image effects.",
+      "quote": "Searched: Microsoft 365 Copilot image effects permissions sign-in connections prerequisites. Read roadmap, Support image editor and Copilot requirements excerpts; no effects-specific connection is described.",
       "severity": null,
       "fix": null
     },
@@ -265,7 +259,7 @@
       "n": 22,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes users applying effects, not an autonomous action or an effect applied without their choice.",
+      "claim": "The roadmap describes users applying effects, not effects being applied autonomously.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "you can apply these effects in the Create experience or directly in Copilot Chat",
@@ -274,9 +268,86 @@
     },
     {
       "n": 23,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft adds metadata to images generated or altered using AI in Microsoft 365, even without a visible watermark.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "Even if your users don't turn on watermarks for images, additional information is added to the metadata of images that your users generate or alter by using AI in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users can turn on visible image watermarks in My Account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "your users will be able to turn on watermarks for images by going to My Account > Data and Privacy > Data options > Watermarks for AI-generated content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Change & support; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Microsoft Support describes applying effects within its AI-powered image editor.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/microsoft-365-copilot/edit-an-image-with-the-microsoft-365-copilot-app",
+      "quote": "By using the Microsoft Copilot app, you can edit an image with AI-powered tools. Crop, adjust, enhance, erase objects, add text, and apply effects to get polished, professional results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Support image-editor page lists an eligible Microsoft 365 subscription as a prerequisite.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/microsoft-365-copilot/edit-an-image-with-the-microsoft-365-copilot-app",
+      "quote": "To use this feature, you need an eligible Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description says AI-powered Search and Create features require a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Support says work or school accounts without a Microsoft Copilot licence can still use Create.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/topic/get-started-with-microsoft-365-copilot-create-6e0c616d-69fb-42f2-a4cb-c59e006ec4f5",
+      "quote": "Work or school accounts without a Microsoft Copilot license can still use Create, but quality and performance might vary with service availability.",
+      "severity": "minor",
+      "fix": "Append 'but quality and performance might vary with service availability' to the unlicensed work-or-school Create statement in licensing.notes and Cost and licensing."
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Image editing is included within an eligible product subscription rather than documented as a separately licensed effects feature.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/microsoft-365-copilot/edit-an-image-with-the-microsoft-365-copilot-app",
+      "quote": "To use this feature, you need an eligible Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Supported Copilot image-generation experiences are controlled in Microsoft 365 admin center at Copilot > Settings > Copilot actions > Copilot image generation.",
+      "claim": "Microsoft 365 admin center > Copilot > Settings > Copilot actions > Copilot image generation reaches the supported image-generation control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
       "quote": "Copilot image generation | Allow or prevent supported image-generation experiences. | Copilot > Settings > Copilot actions > Copilot image generation.",
@@ -284,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 31,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id} updates a Copilot policy setting value.",
+      "claim": "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id} updates a supported tenant-level Copilot policy setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
       "quote": "Update the value of a Copilot policy setting. The API resolves the correct underlying policy service and applies the update. PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}",
@@ -295,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 32,
       "where": "controls[1].note; Governance controls",
       "type": "command",
       "claim": "microsoft.copilot.imagegeneration is the supported identifier for Control access to Designer Image Generation.",
@@ -306,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "controls[1].note; Governance controls table",
+      "n": 33,
+      "where": "controls[1].note",
       "type": "command",
-      "claim": "The Graph update uses the request-body property value to set the policy value.",
+      "claim": "The update request sets the policy through the value body property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
       "quote": "value | String | The new value to set for the setting. The format is setting-specific and might be a digit, URL, XML string, or JSON string. Required.",
@@ -317,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 34,
       "where": "controls[1].note; Governance controls",
-      "type": "availability",
-      "claim": "The copilotPolicySetting API is a preview API under Microsoft Graph beta.",
+      "type": "behaviour",
+      "claim": "The copilotPolicySetting API is a preview API under /beta.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
       "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported. This API is currently in preview.",
@@ -328,54 +399,54 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 35,
       "where": "controls[1].note; controls[2].note; Governance controls",
-      "type": "applicability",
+      "type": "command",
       "claim": "The copilotPolicySetting endpoint supports only tenant-level policies and cannot update the group-scoped Cloud Policy configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
-      "quote": "The API addresses settings individually by their identifier, and only tenant-level policies are supported. User-level and group-level policies aren't supported.",
+      "quote": "only tenant-level policies are supported. User-level and group-level policies aren't supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 36,
       "where": "controls[1].note",
       "type": "absence",
-      "claim": "Microsoft does not document a mapping between the Designer Graph policy identifier and the Copilot image generation admin-center switch.",
+      "claim": "The mapping between the Designer Graph setting and the Copilot image generation admin-center switch is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot imagegeneration policySettings Copilot image generation admin center image effects uploaded images. Opened Copilot settings, copilotPolicySetting/update and TCM Copilot resources. They document their controls but do not state this mapping.",
+      "quote": "Searched: Copilot image generation Designer effects; individual Create control Microsoft Graph policySettings. Read Copilot settings, copilotPolicySetting and TCM imagegeneration references; they name their controls without explicitly mapping the admin-center switch to this endpoint.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Why it matters; Risk assessment; Governance guidance; Governance controls; controls[1].note",
+      "n": 37,
+      "where": "controls[1].note; Why it matters; Risk assessment; Governance guidance; Governance controls",
       "type": "absence",
-      "claim": "Microsoft does not document whether Copilot image generation removes effects on uploaded images.",
+      "claim": "Microsoft does not document whether Copilot image generation blocks effects on uploaded images.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot imagegeneration policySettings Copilot image generation admin center image effects uploaded images. Opened Copilot settings and image-editing documentation. Neither states whether this switch removes uploaded-image effects.",
+      "quote": "Searched: Copilot image generation Designer effects; image effects Copilot disable administrator uploaded images. Read Copilot settings, watermarks, Support image editor and TCM imagegeneration: image generation is covered, uploaded-image effects are not specified.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Why it matters; Risk assessment; Governance guidance; Governance controls; controls[1].note",
+      "n": 38,
+      "where": "Why it matters; Risk assessment; Governance guidance; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft does not document whether Control access to Designer Image Generation removes effects on uploaded images.",
+      "claim": "Microsoft does not document whether Control access to Designer Image Generation blocks effects on uploaded images.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot imagegeneration policySettings Copilot image generation admin center image effects uploaded images. Opened watermarks, copilotPolicySetting, TCM resources and image-editing documentation. No uploaded-image effects coverage was stated.",
+      "quote": "Searched: Copilot image generation Designer effects; image effects Copilot disable administrator uploaded images. Read watermarks, copilotPolicySetting, TCM imagegeneration and Support image editor; no passage states this policy removes uploaded-image effects.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 39,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The Designer policy can be reached in Microsoft 365 Apps admin center through Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Control access to Designer Image Generation.",
+      "claim": "Microsoft 365 Apps admin center > Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Control access to Designer Image Generation is a documented Cloud Policy route.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Start with the basics page ... On the Choose the scope page ... On the Configure Settings page, select the policies",
@@ -383,32 +454,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[2].api; Governance controls table",
-      "type": "absence",
-      "claim": "No automation is documented for updating this group-scoped Cloud Policy configuration of Control access to Designer Image Generation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Apps Cloud Policy Graph API group policy configurations update. Opened Cloud Policy overview and copilotPolicySetting/update. Search results document Intune groupPolicyConfiguration, not an operation updating the group-scoped Office Cloud Policy configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[2].scope; Governance controls table",
-      "type": "applicability",
-      "claim": "The Cloud Policy configuration can be scoped to groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
+      "n": 40,
       "where": "controls[2].note; Governance controls table",
       "type": "behaviour",
-      "claim": "Setting Control access to Designer Image Generation to Enabled stops users generating images by using AI in Microsoft 365.",
+      "claim": "Setting Control access to Designer Image Generation to Enabled stops users generating images using AI in Microsoft 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
       "quote": "If you don't want your users to be able to generate images by using AI in Microsoft 365, you can set the \"Control access to Designer Image Generation\" policy to Enabled in Cloud Policy.",
@@ -416,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[2].governs; controls[2].note; Governance controls",
+      "n": 41,
+      "where": "controls[2].note; Governance controls",
       "type": "applicability",
-      "claim": "The Designer policy affects Microsoft Designer and image-generation capabilities in Microsoft 365 apps such as Word and PowerPoint that use Designer.",
+      "claim": "That policy affects Microsoft Designer and Designer-based image generation in Microsoft 365 apps such as Word and PowerPoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
       "quote": "This policy affects Microsoft Designer and image generation capabilities in Microsoft 365 apps, such as Word and PowerPoint, that make use of Designer's capabilities.",
@@ -427,109 +476,32 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The TCM imagegeneration resource controls tenant access to Designer Image Generation in AppChat, BizChat, Copilot Visual Creator and compliant web Copilot experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources#imagegeneration-resource-type",
-      "quote": "Controls tenant access to Designer Image Generation in AppChat, BizChat, Copilot Visual Creator, and compliant web Copilot experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The watermarks page says metadata is added to images users generate or alter using AI in Microsoft 365.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
-      "quote": "Even if your users don't turn on watermarks for images, additional information is added to the metadata of images that your users generate or alter by using AI in Microsoft 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Users can turn on visible image watermarks through My Account.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
-      "quote": "your users will be able to turn on watermarks for images by going to My Account > Data and Privacy > Data options > Watermarks for AI-generated content",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Change & support; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether applying image effects is AI-powered image editing.",
-      "status": "contradicted",
-      "source": "https://support.microsoft.com/microsoft-365-copilot/edit-an-image-with-the-microsoft-365-copilot-app",
-      "quote": "By using the Microsoft Copilot app, you can edit an image with AI-powered tools. Crop, adjust, enhance, erase objects, add text, and apply effects to get polished, professional results.",
-      "severity": "blocker",
-      "fix": "Replace the classification gap in Cost and licensing with: 'Microsoft Support describes applying effects within its AI-powered image editor and lists an eligible Microsoft 365 subscription as its prerequisite.' Cite https://support.microsoft.com/microsoft-365-copilot/edit-an-image-with-the-microsoft-365-copilot-app. Replace Risk assessment's 'Whether an image effect counts as altering an image by using AI is not stated' with: 'Microsoft describes applying effects within AI-powered image editing; the watermarks page documents metadata for images generated or altered using AI in Microsoft 365.' Keep https://learn.microsoft.com/copilot/manage/watermarks as the metadata source. Remove the first and fourth Open questions, which rest on this classification gap; retain the separate question about access in Copilot Chat without a Copilot licence."
-    },
-    {
-      "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The Microsoft 365 Copilot service description says AI-powered features in Search and Create are only available with a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license.",
-      "severity": "minor",
-      "fix": "Keep the attributed service-description statement, then add to the licensing notes and Cost and licensing: 'Microsoft Support gives a different Create entitlement: work or school accounts without a Microsoft Copilot licence can still use Create, and its image-editor page lists an eligible Microsoft 365 subscription as the prerequisite.' Cite https://support.microsoft.com/topic/get-started-with-microsoft-365-copilot-create-6e0c616d-69fb-42f2-a4cb-c59e006ec4f5 and https://support.microsoft.com/microsoft-365-copilot/edit-an-image-with-the-microsoft-365-copilot-app. Replace the opening sentence of the cost rationale with: 'Low. Microsoft publishes differing Create entitlement descriptions; the known indirect cost is communication time.'"
-    },
-    {
       "n": 42,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included within the parent product's subscription rather than a separately published image-effects licence.",
+      "where": "controls[2].scope; Governance controls table",
+      "type": "applicability",
+      "claim": "Cloud Policy configurations can be scoped to groups.",
       "status": "supported",
-      "source": "https://support.microsoft.com/microsoft-365-copilot/edit-an-image-with-the-microsoft-365-copilot-app",
-      "quote": "To use this feature, you need an eligible Microsoft 365 subscription.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "front matter: licensing.notes; rationale: cost",
+      "where": "controls[2].api; Governance controls table",
       "type": "absence",
-      "claim": "Microsoft has not published a separate licence requirement dedicated to image effects.",
+      "claim": "Microsoft does not document automation for this group-scoped Designer Cloud Policy configuration.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot image effects licence licensing price charge Create Copilot Chat; \"image effects\" \"license\". Opened the Copilot service description, Create getting-started and image-editor pages. They state product/subscription requirements, not a separate effects licence.",
+      "quote": "Searched: Cloud Policy service Microsoft 365 group policy configuration API PowerShell Control access Designer Image Generation; Cloud Policy API group configuration Microsoft 365. Read Cloud Policy, Graph update and resource references; no group-scoped setter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not explicitly published whether Copilot Chat users without a Microsoft 365 Copilot licence see these image effects in Chat.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Copilot image effects licence licensing price charge Create Copilot Chat. Opened the service description, current/2025 release notes, Create getting-started and image-editor pages. Create access is described, but these effects' unlicensed Chat availability is not.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "rationale: cost",
-      "type": "absence",
-      "claim": "No charge specific to image effects is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Copilot image effects pricing meter charge. Read Copilot pay-as-you-go meters and billing search excerpts; opened the service description and image-editor pages. No charge specific to image effects was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
       "where": "Scope: Roles; Governance controls",
       "type": "role",
-      "claim": "AI Administrator is an appropriate role for managing Copilot settings in Microsoft 365 admin center.",
+      "claim": "AI Administrator is an appropriate role for managing Copilot settings in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
       "quote": "To manage Copilot settings in the Microsoft 365 admin center, use an appropriate admin role, such as AI Administrator.",
@@ -537,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 45,
       "where": "Scope: Roles; Governance controls",
       "type": "role",
-      "claim": "Global Reader can view Copilot settings but cannot change them.",
+      "claim": "Global Reader can view but not change Copilot settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
       "quote": "If you have the Global Reader role, you can view but not change settings.",
@@ -548,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 46,
       "where": "Scope: Roles; Governance controls",
       "type": "role",
       "claim": "Office Apps Administrator is recommended for managing Cloud Policy.",
@@ -559,7 +531,7 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 47,
       "where": "Scope: Roles; Governance controls",
       "type": "role",
       "claim": "Security Administrator is also supported for accessing and managing Cloud Policy.",
@@ -570,7 +542,7 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 48,
       "where": "Scope: Roles; Governance controls",
       "type": "role",
       "claim": "Global Administrator is also supported for accessing and managing Cloud Policy.",
@@ -579,12 +551,23 @@
       "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature: ... Global Administrator",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The TCM imagegeneration reference describes tenant access to Designer Image Generation in AppChat, BizChat, Copilot Visual Creator and compliant web Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources#imagegeneration-resource-type",
+      "quote": "Controls tenant access to Designer Image Generation in AppChat, BizChat, Copilot Visual Creator, and compliant web Copilot experiences.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2027-01-02T02:51:06.836Z",
+    "at": "2027-01-02T03:52:30.237Z",
     "summary": {
-      "links": 9,
+      "links": 11,
       "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 1,
@@ -635,6 +618,16 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/improve/release-notes#march-24,-2026",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/microsoft-365-copilot/edit-an-image-with-the-microsoft-365-copilot-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/topic/get-started-with-microsoft-365-copilot-create-6e0c616d-69fb-42f2-a4cb-c59e006ec4f5",
         "ok": true,
         "status": 200
       }
@@ -721,6 +714,12 @@
       "date": "2027-01-02",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2027-01-02",
+      "status": "held",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

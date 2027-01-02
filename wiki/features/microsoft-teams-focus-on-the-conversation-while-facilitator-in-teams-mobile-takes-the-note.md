@@ -99,15 +99,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -203,8 +205,8 @@ cost: Low. Learn states Facilitator is included with a Microsoft Copilot licence
 impact: Medium. Copilot-licensed users on Teams mobile get it automatically, and colleagues in the conversation are transcribed without using Teams themselves.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table and prose; Governance guidance: Before rollout / admin-path: The Facilitator setup page documents Teams admin center > Teams apps > Manage apps > Facilitator > Allow or Block. | Found: In the left rail navigation, select **Teams apps** > **Manage apps**. 3. In the apps list's search box, search for **Facilitator**. 4. Select **Facilitator** from the app list. 5. In the actions menu, select **Allow** or **Block**. | Fix: In controls[1].ui.path and the corresponding rendered table cell, replace the path with 'Teams apps > Manage apps > Facilitator > actions menu > Allow or Block', as documented at https://learn.microsoft.com/microsoftteams/facilitator-teams. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
+- [supported, minor] controls[1].ui; Governance controls table and prose; Governance guidance: Before rollout / admin-path: The setup page documents Teams admin center > Teams apps > Manage apps > Facilitator > Allow or Block. | Found: In the left rail navigation, select **Teams apps** > **Manage apps**. Select **Facilitator** from the app list. In the actions menu, select **Allow** or **Block**. | Fix: Replace controls[1].ui.path and the corresponding rendered table route with 'Teams apps > Manage apps > Facilitator > actions menu > Allow or Block', as documented at https://learn.microsoft.com/microsoftteams/facilitator-teams. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
 -->

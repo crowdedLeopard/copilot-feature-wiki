@@ -67,17 +67,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 48
+  confirmed: 47
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "dda6d82390134de6136335769e6bf31b"
 ---
@@ -172,8 +174,9 @@ cost: Low. The only cost the sources show is communication and helpdesk time; li
 impact: Medium. Windows users who have set a Teams file open preference may see links in classic Outlook, Word, Excel and PowerPoint open somewhere other than before.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and licensing.notes; Cost and licensing / licensing: Licensing is represented as unknown because licensing specific to the extension is unpublished. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to included. Add 'Teams users require a Teams licence' to licensing.notes and Cost and licensing, citing https://learn.microsoft.com/microsoftteams/user-access and adding it to sources. Retain the narrower statement that licensing specific to this extension is unpublished and the separate Desktop app prerequisites. | Source: https://learn.microsoft.com/microsoftteams/user-access
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing / licensing: The licensing model is unknown because licensing specific to the extension is unpublished. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to included. Add 'Teams users require a Teams licence' to licensing.notes and Cost and licensing; cite https://learn.microsoft.com/microsoftteams/user-access and add it to sources. Keep the narrower statement that licensing specific to this extension is unpublished and the separate Desktop app prerequisites. | Source: https://learn.microsoft.com/microsoftteams/user-access
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The test checklist tells the reader to set a Teams user file open preference, but no controls row describes that user setting. | Found: set a Teams file open preference and open a SharePoint link ... Table rows: Default app for OneDrive and SharePoint Office file links opened from classic Outlook and Office apps on Windows; Tenant setting for the Teams file open preference or its extension to Microsoft 365 apps. | Fix: The Before rollout test bullet names a user setting absent from the controls table. Replace it with 'Test on a Windows device with a Targeted Release user who has already set a Teams file open preference: open a SharePoint link from classic Outlook and from Word, to see which wins over the policy.' Do not add a controls row.
 -->

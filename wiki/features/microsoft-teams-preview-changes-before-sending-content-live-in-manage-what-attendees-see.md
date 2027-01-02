@@ -91,15 +91,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-25"
+  status: "verified-with-gaps"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -193,4 +195,10 @@ Microsoft documents no tenant or policy setting for Manage what attendees see or
 risk: Low. The preview mode applies only when an organiser picks On with preview for a town hall, and nothing reaches attendees until a producer selects Send live; the one caveat is that unmuted presenters in Preview can be heard while off screen.
 cost: Low. Manage what attendees see sits in Microsoft's Advanced event features licence category (Office 365 E1, E3, E5; Microsoft 365 E3, E5, E7 among others); no separate price for the preview mode is published, so the known cost is producer briefing time.
 impact: Low. Only town hall organisers, co-organisers and presenters with control of production tools notice it, and only when they choose On with preview; attendees see fewer on-screen transitions.
+-->
+
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Governance guidance: Before rollout / admin-path: When creating or editing a town hall, the organiser reaches the preview setting through All options > Production tools. | Found: When you create or edit a town hall meeting, under Set up experience and options, select All options > Production tools. ... Under Manage what attendees see, select On with preview. | Fix: Use the complete route in What's changing and the Before rollout bullet: 'When creating or editing a town hall, under Set up experience and options, select All options > Production tools > Manage what attendees see > On with preview.' | Source: https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16
 -->
