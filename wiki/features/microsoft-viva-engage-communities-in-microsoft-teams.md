@@ -82,15 +82,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -184,8 +186,8 @@ cost: Low. Users on bundled Microsoft 365 plans such as Microsoft 365 Enterprise
 impact: High. Communities appear in the Teams navigation pane for users by default, changing what most Teams users see in Chat or Teams and Channels.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / licensing: Where Engage licensing is not enforced, users can still access the Viva Engage Core experience. | Found: If you don't enforce Viva Engage licensing, users can still access the Viva Engage Core experience. | Fix: Replace the sentence with: "The setup page states that users can still access the Viva Engage Core experience when licensing is not enforced; however, Microsoft's license-management page states that users without correct licensing cannot access Engage in any fashion (https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365)." | Source: https://learn.microsoft.com/viva/engage/setup
+- [supported, minor] Cost and licensing / licensing: Where Engage licensing is not enforced, users can still access the Viva Engage Core experience. | Found: If you don't enforce Viva Engage licensing, users can still access the Viva Engage Core experience. | Fix: Replace the sentence with: "The setup page states that users can still access the Viva Engage Core experience when licensing is not enforced; however, Microsoft's license-management page states that users without correct licensing cannot access Engage in any fashion (https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365)." The latter page says: "Without correct licensing, users can't select or otherwise interact with Engage post links, or access Engage in any fashion." | Source: https://learn.microsoft.com/viva/engage/setup
 -->

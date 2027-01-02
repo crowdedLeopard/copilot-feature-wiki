@@ -95,18 +95,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-25"
+  status: "held"
+  date: "2027-01-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 48
+  confirmed: 47
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "dc7f3f935f79e56e33c06304fdd201f5"
 ---
 
@@ -192,4 +194,12 @@ Microsoft Learn documents no setting that turns saving event templates on or off
 risk: Low. Templates reuse an organiser's own event settings, and Microsoft says existing webinar and town hall policies continue to apply to events created in the Events app.
 cost: Low. Creating events comes with eligible Teams licences; Microsoft publishes no separate licence or meter for event templates, so the known cost is communication and testing time.
 impact: Low. Only event organisers who choose to save and reuse a template notice the change.
+-->
+
+<!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; Open questions: saved settings / absence: Microsoft has not documented which settings a saved event template stores. | Found: Templates carry over all your event settings except for the date and time for you to use again. | Fix: Replace the settings-storage absence in Why it matters and Risk assessment with 'Microsoft states that saved templates carry over all event settings except the date and time.' Cite https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app. Remove the first Open questions bullet asking which settings are stored; retain the separate visibility question. | Source: https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing: first paragraph / absence: Microsoft Learn does not yet describe saving event configurations as templates. | Found: Searched: Teams Events app save event configuration template; opened learn.microsoft.com/microsoftteams/plan-events and support.microsoft.com/teams/meetings-events/create-event-teams-events-app. Learn lacks the description, but Microsoft Support documents it. | Fix: Replace the second sentence with 'Microsoft documents saving templates in Create an event in the Microsoft Teams Events app.' Add https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app to sources and link that sentence to its Save as a template section.
 -->

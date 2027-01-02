@@ -109,17 +109,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-25"
+  status: "verified-with-gaps"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "41d4bb0e64c601355f0fef5541be85bb"
 ---
@@ -234,4 +236,10 @@ Learn also describes a Teams admin center experience to view end-user voice and 
 risk: Medium. Speaker attribution in BYOD rooms is enabled by default and works from voice profiles that users choose to enrol; a PowerShell setting turns it off, but there is no Teams admin center switch.
 cost: Medium. BYOD speaker recognition requires a room host with Teams Premium or a Copilot licence, so hosts without a qualifying licence need an add-on; the cited pages name no separate meter for this setting.
 impact: High. Speaker attribution in BYOD rooms is enabled by default, changing how enrolled speakers are labelled in qualifying meetings.
+-->
+
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: At rollout; controls[2] / consistency: The checklist asks readers to decide the PassiveVoiceEnrollment setting, but the table has no row governing express enrolment. | Found: Decide whether to leave EnrollVoice and PassiveVoiceEnrollment enabled; Learn says setting both to Disabled turns off voice enrolment completely. controls[2].governs: Whether users can enrol a voice profile through active enrolment | Fix: Replace the At rollout enrolment checklist bullet with: 'Decide whether to leave active voice enrolment enabled using EnrollVoice.' PassiveVoiceEnrollment is named in the original checklist but has no controls-table row governing express enrolment.
 -->

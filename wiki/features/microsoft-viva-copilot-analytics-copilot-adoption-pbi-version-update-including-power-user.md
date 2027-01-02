@@ -107,17 +107,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 69 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 72 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 79 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 69
+  claims: 79
+  confirmed: 75
   unconfirmed: 1
-  contradicted: 2
+  contradicted: 3
   attempts: 0
   hash: "8424d65038eb2f391db77c445004af34"
 ---
@@ -215,13 +217,14 @@ cost: Low. Microsoft Copilot plans include advanced analysis for employees with 
 impact: Low. Insights Analysts who run the template, and the leaders they share it with, notice the new layout; other users see nothing.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The report takes no action. | Found: Searched: "Copilot adoption" "report" "takes no action". Read the adoption report, Power BI FAQ and technical privacy guide; they describe analysis and design not to automate decisions, not a categorical guarantee that the report takes no action. | Fix: Replace 'No change: the report reads usage metrics and takes no action.' with 'The report analyses Copilot usage metrics.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The report takes no action. | Found: Searched: Viva Insights Copilot adoption report takes no action automate decisions. Read the adoption report, Power BI FAQ and technical privacy guide; design not to automate decisions does not state a categorical no-action guarantee. | Fix: Replace 'No change: the report reads usage metrics and takes no action.' with 'The report analyses Copilot usage metrics.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AdvancedInsights -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables tenant advanced analysis. | Found: Example: Turn off advanced analysis for your tenant ModuleId : VivaInsights FeatureId : AdvancedInsights Name : DisableFeatureForAll IsFeatureEnabled : false Everyone | Fix: Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources; its syntax and parameter descriptions confirm every printed parameter, the Everyone switch and the $false value. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell
+- [supported, minor] Why it matters; rationale: impact / behaviour: Analysts can share report results with leaders and other recipients. | Found: After initializing the template, you might consider publishing it to the Power BI service to consume and share with others. | Fix: Add https://learn.microsoft.com/viva/insights/advanced/analyst/templates/power-bi-faq-troubleshoot to sources for report sharing and the distinction between creating and receiving reports. | Source: https://learn.microsoft.com/viva/insights/advanced/analyst/templates/power-bi-faq-troubleshoot
+- [supported, minor] controls[0].api; Governance controls table / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AdvancedInsights -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables tenant advanced analysis. | Found: Example: Turn off advanced analysis for your tenant; ModuleId : VivaInsights; FeatureId : AdvancedInsights; Name : DisableFeatureForAll; IsFeatureEnabled : false; Everyone | Fix: Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources; its syntax and parameter descriptions confirm the printed parameters, Everyone switch and $false value. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/control-analysis-powershell
 - [contradicted, minor] rationale: risk / role: The report is open only to Insights Analysts. | Found: Anyone you share the Power BI Desktop file with can access the underlying dataset at the same level of granularity as the analyst role. | Fix: Replace 'is open only to Insights Analysts' in the risk rationale with 'requires the Insights Analyst role to create'. | Source: https://learn.microsoft.com/viva/insights/advanced/analyst/templates/power-bi-faq-troubleshoot
-- [supported, minor] Why it matters; rationale: impact / behaviour: Analysts can share the report with leaders and other recipients. | Found: After initializing the template, you might consider publishing it to the Power BI service to consume and share with others. | Fix: Add https://learn.microsoft.com/viva/insights/advanced/analyst/templates/power-bi-faq-troubleshoot to sources for report sharing and the distinction between creating a report and receiving one. | Source: https://learn.microsoft.com/viva/insights/advanced/analyst/templates/power-bi-faq-troubleshoot
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist's report-level minimum group size and usage-level window controls are represented in the controls table. | Found: At rollout: 'the minimum group size they enter when loading the template'; 'Agree one usage-level window'. The table lists tenant advanced analysis, Insights Analyst assignment and tenant minimum group size, not these report controls. | Fix: Replace the first At rollout bullet with 'Brief Insights Analysts on the new pages and the four usage levels.' Remove the second At rollout bullet beginning 'Agree one usage-level window'. Do not add control rows.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist's report-loading Minimum group size control is represented in the controls table. | Found: At rollout: 'the minimum group size they enter when loading the template'. The controls table lists tenant advanced analysis, Insights Analyst assignment and tenant minimum group size, not the report-loading setting. | Fix: Replace the first At rollout bullet with 'Brief Insights Analysts on the new pages and the four usage levels.' Do not add a control row.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist's report usage-level window control is represented in the controls table. | Found: At rollout: 'Agree one usage-level window (12-week default or 4-week)'. The controls table lists tenant advanced analysis, Insights Analyst assignment and tenant minimum group size, not the report usage-level window. | Fix: Remove the second At rollout bullet beginning 'Agree one usage-level window'. Do not add a control row.
 -->

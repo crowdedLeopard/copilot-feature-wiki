@@ -91,15 +91,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 59 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 68 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 57
+  claims: 68
+  confirmed: 66
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -194,11 +196,12 @@ cost: Low. The only cost the sources show is communication and help-desk time; T
 impact: Medium. Users notice it when they attach cloud files in chats and channels on Teams desktop, Mac and web; it adds to an existing step rather than changing what is shared.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing; Risk assessment: Change & support; Governance guidance; rationales / behaviour: The new search is specifically presented as a search box. | Found: Searched: "quick sharing" "search" "Teams"; Microsoft Teams quick sharing search files permissions results locations ranking previously browse. Read the roadmap, Intro to file collaboration and Share files in Microsoft Teams; none specifies a search box in quick sharing. | Fix: Replace 'search box' with 'search capability' throughout What's changing, Risk assessment, Cost and licensing, Governance guidance and the risk rationale. The roadmap establishes search within quick sharing, not its specific UI design.
-- [unsupported, major] What's changing: first paragraph / behaviour: Users previously had to browse to a file before sharing it. | Found: Searched: Microsoft Teams quick sharing search files permissions results locations ranking previously browse. Read the roadmap, Intro to file collaboration and Share files in Microsoft Teams; none states that browsing was previously required. | Fix: Replace the second sentence of What's changing with: 'The roadmap item states that users can now locate cloud-based files while attaching content.'
+- [unsupported, major] What's changing; Risk assessment; Cost and licensing; Governance guidance; rationale: risk / behaviour: The new search is specifically a search box. | Found: Searched: Microsoft Teams quick sharing search cloud files locations permissions results ranking search box previously browse. Read roadmap, Intro to file collaboration, Teams Files policy references and Share files in Microsoft Teams; none specifies this UI. | Fix: Replace 'search box' with 'search capability' in What's changing, Risk assessment, Cost and licensing, Governance guidance and the risk rationale.
+- [unsupported, major] What's changing: first paragraph / behaviour: Users previously had to browse to a file before sharing it. | Found: Searched: Microsoft Teams quick sharing search cloud files locations permissions results ranking search box previously browse. Read roadmap, Intro to file collaboration and Share files in Microsoft Teams; none states browsing was previously required. | Fix: Replace the second sentence with: 'The roadmap item states that users can now locate cloud-based files while attaching content.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: The user still selects a file and sends the chat or channel message. | Found: In the compose box, select Actions and apps > Attach file. ... Select a file and add an optional message. ... Select Send. | Fix: Cite 'Share files in Microsoft Teams' at https://support.microsoft.com/office/share-files-in-teams-0c4d34ee-5dd8-46d5-ab35-0d227b5e6eb5 for the statement that users select and send the file. | Source: https://support.microsoft.com/office/share-files-in-teams-0c4d34ee-5dd8-46d5-ab35-0d227b5e6eb5
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: The user still chooses which file to attach. | Found: In the compose box, select Actions and apps > Attach file. ... Select a file and add an optional message. | Fix: Cite 'Share files in Microsoft Teams' at https://support.microsoft.com/office/share-files-in-teams-0c4d34ee-5dd8-46d5-ab35-0d227b5e6eb5 for the statement that users choose a file. | Source: https://support.microsoft.com/office/share-files-in-teams-0c4d34ee-5dd8-46d5-ab35-0d227b5e6eb5
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: The user still chooses to send the message containing the attachment. | Found: Select a file and add an optional message. ... Select Send. | Fix: Cite 'Share files in Microsoft Teams' at https://support.microsoft.com/office/share-files-in-teams-0c4d34ee-5dd8-46d5-ab35-0d227b5e6eb5 for the statement that users send the attachment. | Source: https://support.microsoft.com/office/share-files-in-teams-0c4d34ee-5dd8-46d5-ab35-0d227b5e6eb5
 -->

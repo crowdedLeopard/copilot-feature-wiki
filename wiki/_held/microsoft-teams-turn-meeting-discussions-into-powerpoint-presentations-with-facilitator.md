@@ -88,18 +88,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 81 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-25"
+  status: "held"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 81
+  confirmed: 79
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "56ed7df9a2bb94309ba4e2c007b94c99"
 ---
 
@@ -194,4 +196,13 @@ If nobody acts, any user who can already use Facilitator will be able to ask for
 risk: Medium. Decks are new files built from meeting talk, chat and shared files, and Microsoft Purview lists sensitivity labels and data loss prevention as not supported for Facilitator AI interactions.
 cost: Low. Facilitator is included with a Microsoft Copilot licence, so users who already have Facilitator need nothing new; Microsoft has published no separate price for deck creation. Expect admin and communication time.
 impact: Medium. Copilot-licensed users who run Facilitator in meetings get the new skill, and everyone in those meetings sees Facilitator's responses in the meeting conversation.
+-->
+
+<!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].ui and .api; Open questions: separate switch / absence: Microsoft has not documented a control to disable Facilitator deck creation separately from Facilitator as a whole. | Found: Set-PlannerConfiguration -AllowPlannerCopilot $false ... Turning off Planner Agent will also disable document authoring skill of Facilitator. All other Facilitator skills remain unaffected. | Fix: Change the existing third row to governs 'Facilitator document authoring, including deck creation', keep ui null, and set api to powershell 'Set-PlannerConfiguration -AllowPlannerCopilot $false' with docs https://learn.microsoft.com/planner/turn-off-planner-agent. Set its note to 'Also turns off Planner Agent and Planner Agent chat; disables Facilitator document authoring while leaving its other skills unaffected. This is not a deck-only switch.' Replace the separate-switch open question with 'A deck-only switch is not documented; turning off Planner Agent also disables Facilitator document authoring while leaving other Facilitator skills unaffected.' Cite the same page. | Source: https://learn.microsoft.com/planner/turn-off-planner-agent
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].api / command: Update-M365TeamsApp -Id <app id> -AppAssignmentType UsersAndGroups is the documented app-availability operation presented for the Facilitator availability row. | Found: Update-M365TeamsApp -Id ... -AppAssignmentType UsersAndGroups -OperationType Add -Users ... -Groups ... | Fix: Add https://learn.microsoft.com/microsoftteams/app-centric-management to sources for the general app-and-Copilot-agent availability control and its link to Update-M365TeamsApp. Retain the existing qualification that the cmdlet reference does not mention built-in agents. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp
+- [contradicted, minor] front matter: action / consistency: The prepare action rating remains appropriate on the January 2, 2027 run date. | Found: targetDate: "March CY2027"; risk: "medium"; action: "prepare" | Fix: Set action to 'act-now': the standard counts the month-only March CY2027 target from March 1, which is 58 days after the January 2, 2027 run date; the feature reaches existing eligible users without admin action and the briefing identifies a medium-risk governance decision.
 -->
