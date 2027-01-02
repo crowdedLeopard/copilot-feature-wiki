@@ -103,10 +103,12 @@ changes:
     note: "Corrected: the OutlookDataFile Deny value blocks opening new .pst files (not all .pst files), as well as import, export and copy; added roadmap item 486840 as a source for the GCC listing."
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

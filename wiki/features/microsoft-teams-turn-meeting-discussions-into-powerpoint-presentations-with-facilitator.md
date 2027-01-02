@@ -15,7 +15,7 @@ risk: "medium"
 cost: "low"
 impact: "medium"
 defaultState: "user-opt-in"
-action: "prepare"
+action: "act-now"
 licensing:
   model: "included"
   notes: "The Facilitator setup page says Facilitator is included with a Microsoft Copilot license and subject to available capacity; users also need an eligible Microsoft 365 base licence and a Teams licence. No price specific to deck creation is published."
@@ -40,6 +40,12 @@ sources:
   - title: "Update-M365TeamsApp"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
     kind: "learn"
+  - title: "App centric management to manage user access to Teams apps"
+    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
+    kind: "learn"
+  - title: "Turn off or restrict access to Planner Agent and Planner Agent chat in Planner"
+    url: "https://learn.microsoft.com/planner/turn-off-planner-agent"
+    kind: "learn"
 videos: []
 related: ["app-management","microsoft-teams-facilitator-can-help-manage-tasks-and-create-documents","microsoft-teams-meeting-shared-files","m365-copilot-reference-a-teams-meeting-or-chat-when-creating-a-presentation-with-ag-555884","sensitivity-labels"]
 controls:
@@ -62,14 +68,17 @@ controls:
       docs: "https://learn.microsoft.com/microsoftteams/facilitator-teams"
     api: null
     note: "Allowed by default; blocking removes every Facilitator skill. The Update-M365TeamsApp reference describes both -IsBlocked $true and $false as unblocking, so it does not establish the blocking value. Use the admin UI."
-  - governs: "Separate switch for Facilitator's PowerPoint deck creation"
+  - governs: "Facilitator document authoring, including deck creation"
     scope: "tenant"
     ui: null
-    api: null
-    note: "The setup page's per-skill control covers AI-generated notes only."
+    api:
+      kind: "powershell"
+      call: "Set-PlannerConfiguration -AllowPlannerCopilot $false"
+      docs: "https://learn.microsoft.com/planner/turn-off-planner-agent"
+    note: "Also turns off Planner Agent and Planner Agent chat; disables Facilitator document authoring while leaving its other skills unaffected. This is not a deck-only switch."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-12-17"
+updated: "2027-01-02"
 roadmapModified: "2026-12-17T00:04:06"
 changes:
   - date: "2026-11-27"
@@ -90,19 +99,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
   - date: "2027-01-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 81 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2027-01-02"
+    note: "Corrected: the third control row now gives Set-PlannerConfiguration -AllowPlannerCopilot $false, which turns off Facilitator document authoring along with Planner Agent; action moved to act-now as the March CY2027 target is within 60 days."
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2027-01-02"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 79
+  claims: 83
+  confirmed: 82
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "56ed7df9a2bb94309ba4e2c007b94c99"
+  contradicted: 1
+  attempts: 0
+  hash: "ab8f059dedb796cbf0284d749815bc9a"
 ---
 
 ## What's changing
@@ -174,7 +187,7 @@ If nobody acts, any user who can already use Facilitator will be able to ask for
 <tbody>
 <tr><td data-label="Control"><strong>Who can use Facilitator, including deck creation (everyone, specific users or groups, or no one)</strong><br><small>User</small><br><small class="controls__note">Applies to all Facilitator skills. Use -OperationType with -Users or -Groups to set the list. The cmdlet reference describes Teams apps and does not mention built-in agents.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Built-in Teams agents › agent › Edit availability <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType UsersAndGroups</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the Facilitator app is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Allowed by default; blocking removes every Facilitator skill. The Update-M365TeamsApp reference describes both -IsBlocked $true and $false as unblocking, so it does not establish the blocking value. Use the admin UI.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Facilitator › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/facilitator-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Separate switch for Facilitator's PowerPoint deck creation</strong><br><small>Tenant</small><br><small class="controls__note">The setup page's per-skill control covers AI-generated notes only.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Facilitator document authoring, including deck creation</strong><br><small>Tenant</small><br><small class="controls__note">Also turns off Planner Agent and Planner Agent chat; disables Facilitator document authoring while leaving its other skills unaffected. This is not a deck-only switch.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlannerConfiguration -AllowPlannerCopilot $false</code> <a href="https://learn.microsoft.com/planner/turn-off-planner-agent" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -188,7 +201,7 @@ If nobody acts, any user who can already use Facilitator will be able to ask for
 
 - Where is a Facilitator-generated deck saved, and who is it shared with by default? Watch the Facilitator setup page.
 - Will decks inherit the meeting's sensitivity label, or can a label be required on them?
-- Will Microsoft add a setting to turn off deck creation separately from Facilitator as a whole?
+- A deck-only switch is not documented; turning off Planner Agent also disables Facilitator document authoring while leaving other Facilitator skills unaffected ([Planner Agent page](https://learn.microsoft.com/planner/turn-off-planner-agent)). Will Microsoft add a deck-only setting?
 - Does Purview Audit record deck creation as its own event, alongside the notes, moderation and Q&A activity it lists for Facilitator?
 - Will general availability in March CY2027 change the preview behaviour described on Learn, such as drawing on more than one meeting?
 
@@ -198,11 +211,10 @@ cost: Low. Facilitator is included with a Microsoft Copilot licence, so users wh
 impact: Medium. Copilot-licensed users who run Facilitator in meetings get the new skill, and everyone in those meetings sees Facilitator's responses in the meeting conversation.
 -->
 
-<!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].ui and .api; Open questions: separate switch / absence: Microsoft has not documented a control to disable Facilitator deck creation separately from Facilitator as a whole. | Found: Set-PlannerConfiguration -AllowPlannerCopilot $false ... Turning off Planner Agent will also disable document authoring skill of Facilitator. All other Facilitator skills remain unaffected. | Fix: Change the existing third row to governs 'Facilitator document authoring, including deck creation', keep ui null, and set api to powershell 'Set-PlannerConfiguration -AllowPlannerCopilot $false' with docs https://learn.microsoft.com/planner/turn-off-planner-agent. Set its note to 'Also turns off Planner Agent and Planner Agent chat; disables Facilitator document authoring while leaving its other skills unaffected. This is not a deck-only switch.' Replace the separate-switch open question with 'A deck-only switch is not documented; turning off Planner Agent also disables Facilitator document authoring while leaving other Facilitator skills unaffected.' Cite the same page. | Source: https://learn.microsoft.com/planner/turn-off-planner-agent
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api / command: Update-M365TeamsApp -Id <app id> -AppAssignmentType UsersAndGroups is the documented app-availability operation presented for the Facilitator availability row. | Found: Update-M365TeamsApp -Id ... -AppAssignmentType UsersAndGroups -OperationType Add -Users ... -Groups ... | Fix: Add https://learn.microsoft.com/microsoftteams/app-centric-management to sources for the general app-and-Copilot-agent availability control and its link to Update-M365TeamsApp. Retain the existing qualification that the cmdlet reference does not mention built-in agents. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp
-- [contradicted, minor] front matter: action / consistency: The prepare action rating remains appropriate on the January 2, 2027 run date. | Found: targetDate: "March CY2027"; risk: "medium"; action: "prepare" | Fix: Set action to 'act-now': the standard counts the month-only March CY2027 target from March 1, which is 58 days after the January 2, 2027 run date; the feature reaches existing eligible users without admin action and the briefing identifies a medium-risk governance decision.
+- [supported, minor] What's changing / behaviour: The setup page describes Facilitator meeting data as stored in a .loop file. | Found: Facilitator data in meetings is stored as a `.loop` file ... Loop file generation has been discontinued as of July 31, 2026. Facilitator live notes remain unaffected. | Fix: After the storage sentence add: 'The same setup page also says Loop file generation for document generation was discontinued on July 31, 2026, while Facilitator live notes remain unaffected.' Do not treat the meeting-data storage description as the location of generated decks. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
+- [supported, minor] rationale: cost / licensing: Users who already have Facilitator need nothing new for the deck capability. | Found: Facilitator is included with a Microsoft Copilot license and subject to available capacity. ... To use preview experiences, be a Microsoft Teams Public preview participant. | Fix: Replace 'so users who already have Facilitator need nothing new' with 'subject to available capacity; preview users must also be Microsoft Teams Public preview participants'. | Source: https://learn.microsoft.com/microsoftteams/facilitator-teams
+- [contradicted, minor] front matter: action; changes: 2027-01-02 / consistency: The page selects act-now solely because the March target is within 60 days, although deck generation requires a user request. | Found: action: "act-now" ... action moved to act-now as the March CY2027 target is within 60 days ... each licensed user decides whether to ask for a deck. | Fix: Set action to 'review'. Replace the action explanation in the latest change note with 'Action is review because deck creation is a user-requested capability; proximity to the roadmap target alone does not make it act-now.'
 -->

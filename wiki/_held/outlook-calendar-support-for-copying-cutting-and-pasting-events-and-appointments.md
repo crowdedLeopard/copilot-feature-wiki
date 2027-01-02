@@ -76,18 +76,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 35 statements confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 36 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-25"
+  status: "held"
+  date: "2027-01-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
+  claims: 36
+  confirmed: 35
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "80aef565b8a0ae9e5a993cc9ccac1ca4"
 ---
 
@@ -168,4 +170,10 @@ Microsoft Learn documents no setting that switches copy, cut or paste of calenda
 risk: Low. The roadmap describes user-triggered keyboard shortcuts for calendar items.
 cost: Low. It comes with Outlook under the Microsoft 365 or Office 365 licence a work mailbox already needs. The only cost is help desk awareness.
 impact: Low. Only users who select an event and press the shortcuts notice it. No source says the calendar's default behaviour changes.
+-->
+
+<!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: first paragraph / absence: Microsoft Learn does not describe this feature yet. | Found: October 3, 2025. Version: 20250926009.05. Calendar: Copy, cut, and paste events to different times. | Fix: Replace the second sentence with: 'Microsoft Learn's Outlook Targeted Release notes describe copying, cutting and pasting calendar events to different times.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted
 -->

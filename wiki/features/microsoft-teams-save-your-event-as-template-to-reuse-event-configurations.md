@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap: Microsoft Teams: Save your event as template to reuse event configurations"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=561915"
     kind: "roadmap"
+  - title: "Create an event in the Microsoft Teams Events app"
+    url: "https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app"
+    kind: "docs"
   - title: "Plan for Teams events"
     url: "https://learn.microsoft.com/microsoftteams/plan-events"
     kind: "learn"
@@ -78,9 +81,9 @@ controls:
       call: "Set-CsTeamsEventsPolicy -Identity <policy name> -EventAccessType EveryoneInCompanyExcludingGuests"
       docs: "https://learn.microsoft.com/microsoftteams/set-up-events"
     note: "Default is Everyone. Town halls have their own setting, Who can attend events optimized for a large audience."
-confidence: "low"
+confidence: "medium"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2027-01-02"
 roadmapModified: "2026-07-20T22:37:15"
 changes:
   - date: "2026-12-10"
@@ -97,24 +100,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
   - date: "2027-01-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2027-01-02"
+    note: "Corrected: states, from Microsoft Support, that saved templates carry over all event settings except the date and time; cites the Create an event support page and drops the open question on stored settings."
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2027-01-02"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "dc7f3f935f79e56e33c06304fdd201f5"
+  contradicted: 0
+  attempts: 0
+  hash: "a42456cc86dda7d994a08454f1dcabb7"
 ---
 
 ## What's changing
 
-Organisers of Teams events can save an event's configuration as a template in the Events app and use it again for future events. Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description.
+Organisers of Teams events can save an event's configuration as a template in the Events app and use it again for future events. Microsoft documents saving templates in [Create an event in the Microsoft Teams Events app](https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app), in its **Save as a template** section.
 
 The roadmap item states that organisers "will now be able to reuse their event configurations in the Events app in Teams" by saving them as a template. It is something an organiser chooses to do; Microsoft Learn documents no admin setting for event templates at the time of writing (December 2026). The Events app (formerly the Meet app) is where organisers create and manage events, and Microsoft's planning page says it is preinstalled for all Teams users. That page already describes prebuilt webinar and town hall templates; this item adds templates that organisers save from their own events.
 
@@ -124,12 +131,12 @@ The roadmap item is marked **Launched**, with a target of June CY2026, for Gener
 
 Teams that run recurring webinars or town halls can reuse event configurations, which could reduce set-up time and inconsistency between events. Because nothing changes until an organiser saves a template, there is no deadline for administrators.
 
-The governance question is what a template carries forward. Microsoft has not documented which settings a saved template stores or who else can see it, so if a template stores a choice such as who can register, that choice could be repeated in later events without anyone revisiting it. The events policies still decide who can create events and who can attend them, so those remain the place to set the organisation's limits.
+The governance question is what a template carries forward. Microsoft states that saved templates carry over all event settings except the date and time ([Create an event in the Microsoft Teams Events app](https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app)), so a choice such as who can register could be repeated in later events without anyone revisiting it. Who else can see a saved template is not documented. The events policies still decide who can create events and who can attend them, so those remain the place to set the organisation's limits.
 
 ## Risk assessment
 
 **Data exposure**
-- A template reuses an event's configuration. Which settings it stores, and whether other people can see or use a saved template, is not documented. Attendance is still bounded by the events policy: **Who can attend events up to 1k attendees** and its town hall equivalent default to **Everyone**, so public events are possible unless a policy narrows them.
+- A template reuses an event's configuration: Microsoft states that saved templates carry over all event settings except the date and time. Whether other people can see or use a saved template is not documented. Attendance is still bounded by the events policy: **Who can attend events up to 1k attendees** and its town hall equivalent default to **Everyone**, so public events are possible unless a policy narrows them.
 
 **Security & identity**
 - No change described: the roadmap item describes organisers reusing their own configurations and mentions no new sign-in, permission or sharing model.
@@ -185,7 +192,6 @@ Microsoft Learn documents no setting that turns saving event templates on or off
 
 ## Open questions
 
-- Which settings does a saved event template store: registration form, attendee access, custom emails, presenters, co-organisers? Watch the Plan for Teams events page.
 - Who can see and use a saved template: only the organiser who saved it, or co-organisers and others?
 - Will Microsoft add an events policy setting or PowerShell parameter for event templates? Watch Message center and the Set-CsTeamsEventsPolicy reference.
 - Is saving templates a foundational or an advanced event feature in the Teams events licensing overview?
@@ -194,12 +200,4 @@ Microsoft Learn documents no setting that turns saving event templates on or off
 risk: Low. Templates reuse an organiser's own event settings, and Microsoft says existing webinar and town hall policies continue to apply to events created in the Events app.
 cost: Low. Creating events comes with eligible Teams licences; Microsoft publishes no separate licence or meter for event templates, so the known cost is communication and testing time.
 impact: Low. Only event organisers who choose to save and reuse a template notice the change.
--->
-
-<!-- verifier-findings (2027-01-02, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; Open questions: saved settings / absence: Microsoft has not documented which settings a saved event template stores. | Found: Templates carry over all your event settings except for the date and time for you to use again. | Fix: Replace the settings-storage absence in Why it matters and Risk assessment with 'Microsoft states that saved templates carry over all event settings except the date and time.' Cite https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app. Remove the first Open questions bullet asking which settings are stored; retain the separate visibility question. | Source: https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: first paragraph / absence: Microsoft Learn does not yet describe saving event configurations as templates. | Found: Searched: Teams Events app save event configuration template; opened learn.microsoft.com/microsoftteams/plan-events and support.microsoft.com/teams/meetings-events/create-event-teams-events-app. Learn lacks the description, but Microsoft Support documents it. | Fix: Replace the second sentence with 'Microsoft documents saving templates in Create an event in the Microsoft Teams Events app.' Add https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app to sources and link that sentence to its Save as a template section.
 -->

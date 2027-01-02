@@ -67,15 +67,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 42 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
+  claims: 44
+  confirmed: 43
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -171,10 +173,10 @@ cost: Low. The feature sits inside Outlook, which the user's Microsoft 365 plan 
 impact: Medium. People who arrange meetings by email in Outlook on the web and on the desktop will see a new option, and the people they email will see the inserted times.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: Inserting selected availability into an email takes one click. | Found: Searched: Outlook "Share Availability" insert "one click" calendar email; Outlook proposed meeting times insert email share availability admin setting PowerShell policy. Read roadmap and calendar-sharing, Bookings and policy excerpts; one click describes recipient booking, not insertion. | Fix: Replace 'but a one-click insert makes it more common' with 'but inserting selected slots without typing dates and times could make it more common'.
+- [unsupported, major] Why it matters: first paragraph / behaviour: Inserting selected availability into an email takes one click. | Found: Searched: Outlook "share availability" "insert" "click"; Outlook proposed meeting times insert email share availability external recipients sign in sender approval Personal Bookings; read roadmap and Bookings/calendar-sharing excerpts; one click describes recipient booking, not insertion. | Fix: Replace 'but a one-click insert makes it more common' with 'but inserting selected slots without typing dates and times could make it more common'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: first paragraph / behaviour: Information inserted into an email body can travel with that message when it is forwarded. | Found: Forwards the message. ... bodyPrefix ... The prefix to prepend to the original body of the message. ... toRecipients ... The recipients that receive the forwarded message. | Fix: Cite https://learn.microsoft.com/dotnet/api/microsoft.exchange.webservices.data.emailmessage.forward?view=exchange-ews-api for the general statement that forwarding carries the original email body. | Source: https://learn.microsoft.com/dotnet/api/microsoft.exchange.webservices.data.emailmessage.forward?view=exchange-ews-api
+- [supported, minor] Why it matters: first paragraph / behaviour: Information inserted in the email body can travel with the original message when it is forwarded. | Found: Forwards the message. ... The prefix to prepend to the original body of the message. ... The recipients that receive the forwarded message. | Fix: Cite https://learn.microsoft.com/dotnet/api/microsoft.exchange.webservices.data.emailmessage.forward?view=exchange-ews-api for the general statement that forwarding carries the original email body. | Source: https://learn.microsoft.com/dotnet/api/microsoft.exchange.webservices.data.emailmessage.forward?view=exchange-ews-api
 -->

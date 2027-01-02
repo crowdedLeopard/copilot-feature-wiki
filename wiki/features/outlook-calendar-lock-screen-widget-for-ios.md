@@ -102,15 +102,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
   - date: "2026-12-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2027-01-02"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-25"
+  date: "2027-01-02"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -207,9 +209,9 @@ cost: Low. The widget is part of Outlook for iOS, which a qualifying Outlook mob
 impact: Medium. Outlook users on iPhone and iPad notice it if they add the widget; admins and help desks field questions about what shows on locked devices.
 -->
 
-<!-- verifier-findings (2026-12-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2027-01-02, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Apps > Configuration > Create > Managed apps > Basics > Select public apps > app > Settings > General configuration settings is the Intune route for the configuration key. | Found: Choose the Apps > Configuration > Create > Managed apps. ... On the Basics page ... Select public apps ... Next ... Settings page ... General configuration settings | Fix: Keep the path and add to controls[1].note: 'The Intune managed-apps article gives Apps > Configuration > Create > Managed apps; the Outlook configuration article still gives Apps > App configuration policies > Add > Managed apps.' The differing source is https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune#deploying-configuration-scenarios-with-microsoft-intune-for-unenrolled-devices. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-managed-apps
-- [supported, minor] front matter: licensing.notes; Governance controls / licensing: Users benefiting from both Intune controls need Intune licensing. | Found: An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service, including access through a Microsoft API. | Fix: Add https://learn.microsoft.com/intune/fundamentals/licensing to sources, titled 'Microsoft Intune licensing', and cite it for the sentence 'Both controls need users licensed for Intune.' | Source: https://learn.microsoft.com/intune/fundamentals/licensing
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Intune route for the configuration key is Apps > Configuration > Create > Managed apps > Basics > Select public apps > app > Settings > General configuration settings. | Found: Choose the Apps > Configuration > Create > Managed apps. ... On the Basics page ... Select public apps ... Select the app ... Settings page ... General configuration settings | Fix: Keep the path. Add to controls[1].note: 'The Intune managed-apps article gives Apps > Configuration > Create > Managed apps; the Outlook configuration article still gives Apps > App configuration policies > Add > Managed apps.' The differing source is https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-managed-apps
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Intune; Governance controls / licensing: Users benefiting from the two Intune controls need Intune licensing. | Found: An Intune license is required for any user or device that benefits directly or indirectly from the Microsoft Intune service, including access through a Microsoft API. | Fix: Add https://learn.microsoft.com/intune/fundamentals/licensing to sources with the title 'Microsoft Intune licensing', and cite it for 'Both controls need users licensed for Intune.' | Source: https://learn.microsoft.com/intune/fundamentals/licensing
 -->
